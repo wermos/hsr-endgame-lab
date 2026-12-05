@@ -55,6 +55,10 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
   team-sim optimizer (`framework/optimizer`), not the static evaluator.
 - Relic Recon (ends 2026-12-23 03:59 UTC+8): ~120 boxes unopened; only 6 stored slots in total. Target a decision
   around 2026-12-20 (`optimizer --recon`, `runs/recon-2026-12.json`).
+- **PF 40,000-per-node cap (user, 2026-12-06):** the cap hides real value (a patch's featured team saturates it; as content
+  scales, old teams drop below). Uncapped PF points = max x limitAV / clear AV when a node is maxed; "expected" points =
+  E[min(max, uncapped x (1+e))], e within the PF error bar. Switch `--pf-score capped|expected|uncapped`: `expected` for
+  what to field this period, `uncapped` for long-term investments (relic upgrades, Recon).
 - Stages: decisions in `framework/endgame/stage-sim-spec.md` ([D] items). Targeting default (highest-hp) kept:
   sensitivity ≤ 1 cycle, so no playbook.
 
