@@ -27,8 +27,11 @@ observation. Record checks in `framework/validation/ledger.md` and open guesses 
     ledger/NouSR 6711f35). Integration tests can time out when several full suites run at once: rerun alone before
     treating a failure as real.
 - `tools/FiniteHSR/`: reference only (no license: read, never copy); a submodule, actively developed upstream (update with
-  `git -C tools/FiniteHSR pull`, then commit the new pointer). At ea48225 (2026-12-03) its Phainon and The Herta Enhanced
-  Skill were wrong; both were changed by 6809346 (2026-12-05): re-check before citing that verdict.
+  `git -C tools/FiniteHSR pull`, then commit the new pointer). Re-checked at 6809346 against the decoded ability configs
+  (2026-12-06, `framework/validation/review-finitehsr-2026-12.md`): The Herta's Enhanced Skill stack bonus on the final AoE hit
+  is RIGHT there (ours was wrong; fixed, ledger 60); still wrong: her bounce pattern, the other enemies' bonus from their own
+  stacks, the Skill's +1 counted in N, E1 rounding, the reset order. Phainon: right that the first extra turn is immediate
+  (ours fixed, ledger 61); still wrong: transformation length / SPD source, lost buffs, A6 at the Ultimate, Verdict cap.
 - `framework/`: our code; `README.md` has the layout table and how to run everything.
   - `nousr/`: scenarios + results; `run.cjs [regex] [--check]` runs them (`--check` compares with the stored results).
   - `optimizer/`: Starward roster/relic optimizer + Relic Recon (team-sim scored); `runs/`, `recommendations-2026-12.md`.
@@ -49,6 +52,8 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
 - The stack: NouSR (MIT) + Fribbels' kernel, extended with our kits. FiniteHSR is reference only. StarRailSim
   (closed) is an outside cross-check. The cowaii calculator's license forbids using its code.
 - The Herta Enhanced Skill: the in-game check (2026-12-04, 175,300 total) confirmed NouSR/Fribbels' reading.
+  2026-12-06: the total still holds, but the stack bonus belongs on the final all-enemy hit (ability config, ledger 60), not
+  on the first bounce hit as NouSR had it; fixed.
 - Phainon: the transformation is one countdown at 60% (E1 66%) of base SPD 94, with the 8 extra turns spaced evenly
   (≈161 AV at E1). Khaslana keeps all team buffs, frozen through the transformation (ledger 24). See
   `framework/phainon-design.md`.

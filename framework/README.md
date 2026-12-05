@@ -96,4 +96,4 @@ Results and the advice: `optimizer/runs/`, `optimizer/recommendations-2026-12.md
 ## Validation status
 
 Real-stage anchors and every in-game check are in `validation/ledger.md` (MoC node clears, AS scores, The Herta's
-Enhanced Skill, ...). FiniteHSR was compared on 2026-12-04 at ea48225 and dropped (Phainon unusable, The Herta ~2x off; ledger row 1); it has changed both since (6809346): re-check before citing that verdict.
+Enhanced Skill, ...). FiniteHSR was compared on 2026-12-04 at ea48225 and dropped (Phainon unusable, The Herta ~2x off; ledger row 1). Re-checked at 6809346 against the decoded ability configs (2026-12-06, `validation/review-finitehsr-2026-12.md`): right on The Herta's bonus placement (final AoE hit) and Phainon's immediate first extra turn, where ours was wrong (fixed, ledger 60-61); wrong on the rest of The Herta's Enhanced Skill (bounce pattern, others' stacks, +1 in N, rounding, reset order) and on Phainon's transformation length, buffs, A6 and Verdict cap.

@@ -8,7 +8,7 @@ Sources: game text (`tools/nousr/.gamedata`, datamine 957e082, 4.7.0; dump in `p
 
 | Question | Answer (evidence) |
 |---|---|
-| How long is the transformation? | **One countdown at `ratio × Phainon's base SPD (94)`**, the 8 extra turns spaced evenly inside it (1/8 each). E0 ratio 60% → 177 AV; E1 66% → 161 AV (+1.5% per kill, max 84%). Recording: cycle counter 44 → 43 exactly once between the Ult (~1:02) and the final hit (2:22); ~6–7 Khaslana entries queued before one cycle marker; Fandom/guides describe the same "8 extra turns, each 1/8 of the duration". SPD substats do **not** shorten it (base SPD only). |
+| How long is the transformation? | **One countdown at `ratio × Phainon's base SPD (94)`**, the 8 extra turns spaced evenly inside it (1/8 each; **corrected 2026-12-06 from the ability config: the first at once, then every 1/7, the final hit at 7/7**, see "Timing from the ability config" below). E0 ratio 60% → 177 AV; E1 66% → 161 AV (+1.5% per kill, max 84%). Recording: cycle counter 44 → 43 exactly once between the Ult (~1:02) and the final hit (2:22); ~6–7 Khaslana entries queued before one cycle marker; Fandom/guides describe the same "8 extra turns, each 1/8 of the duration". SPD substats do **not** shorten it (base SPD only). |
 | Do teammates leave? | Yes, they are off the timeline; enemies keep acting (Adjudicate, Subdue, Revert Yin and Yang + Extra Action, Hemotort Whip seen during the transformation). |
 | Does Khaslana keep buffs? | **Yes, all of them** (24 buffs on the details screen at 1:10–1:20): The Beatified CRIT DMG +90.2% (Sunday), Cipher + Nocturne ATK +45% (Sparkle), Hymn ×3, Sacerdos' Relived Ordeal ×2, Benison of Paper and Rites +80%, Lushaka ×3, Self-Enshrouded Recluse, DHPT shield + The Sorrowing Body CR +20%, Bide in Flames +45%, Pyric Corpus CD +30%, E1 CD +50%, Wavestrider ATK +48%, Arcadia +36%, Divine Vessel ATK +80% / HP +270%. FiniteHSR's buff-less Khaslana is wrong. |
 | Buff durations during the transformation | IN-GAME CHECK: durations shown (e.g. Wavestrider "1 turn remaining", E1 "3 turns") — whether they count down on Khaslana's extra turns. |
@@ -20,6 +20,8 @@ Stardeath Verdict action totals 1,393,223 (1:26) and 1,460,637 (2:06); final hit
 
 - Ult (12 Coreflame): suspend all allies (`Timeline.suspend`), add a countdown unit with SPD `ratio × 94`, gauge full;
   queue Khaslana's 8 extra turns at `k/8` of its duration. Enemies keep their gauges.
+  **Superseded 2026-12-06 (ledger 61):** the 8 turns fall at `k/7` for k = 0..7 (the first at once, the final hit at the
+  full countdown); the kit runs one countdown unit at `7 × ratio × 94` advanced 100% when it appears. Total length unchanged.
 - Last extra turn: final hit 960% (1056% at Lv12) ATK split over all enemies, then resume allies; +15% SPD to all for 1
   turn; +3 Coreflame (A2) and overflow; Shine with Valor +50% ATK (stacks 2).
 - Each extra turn: Creation: Bloodthorn Ferry (+2 Scourge, 250%/75% blast), Calamity: Soulscorch Edict (+Scourge per
@@ -27,6 +29,23 @@ Stardeath Verdict action totals 1,393,223 (1:26) and 1,460,637 (2:06); final hit
   Scourge bounce + 450% AoE at 4). Policy-driven, Fribbels prices each hit.
 - Coreflame: +2 Skill, +1 when targeted by any ability (ally or enemy), +1 on ally energy regen (A4), +1 at battle
   start (A2; E6 +6), cap 12 + 3 overflow.
+
+## Timing from the ability config (2026-12-06, ledger 61)
+
+Decoded from `Avatar_Phainon_00_Skill03_Phase02` and `Avatar_Phainon_00_Skill03_BattleEvent` (`node tools/gamedata/fetch.mjs --extra
+Config/ConfigAbility/Avatar/Avatar_Phainon_00_Ability.json`, datamine 957e082; `validation/review-finitehsr-2026-12.md` section 3):
+
+- The Ultimate creates `BE_Count` = `Skill03[3]` = 8 battle events (EventID 11408) in one loop, each with base SPD
+  `BE_Speed` = `CDF_SpeedConvertRatio` (0.6; E1 0.66 + 0.015 per kill, max 0.84) × Phainon's `BaseSpeed` property (94).
+- Each event sets its own delay: `SetActionDelay NormalizedValue = BE_Index / max(1, BE_Count − 1)`. The review read the
+  hash 696029444 in this formula as an unknown term X; it is the string hash of `max`, the function that opcode 0x10 calls
+  (the same pattern is `HP / max(1, MaxHP)` in the Voracity configs). So event k acts at k/7 of the countdown: event 0 at
+  once, event 7 (`BE_Index >= BE_Count − 1`) at the full countdown (161 AV at E1, 177 AV at E0).
+- Events 0–6 insert an action for Phainon (`TurnInsertAction`, Khaslana's extra turn); event 7 inserts the final hit.
+- Before 2026-12-06 the kit had the turns at k/8 (k = 1..8): the first extra turn ~20 AV (E1) after the Ultimate, giving the
+  enemies that time to act first. IN-GAME CHECK PH-A (assumptions): no enemy acts between the Ultimate and the first extra
+  turn; the gaps between extra turns are ~23 AV (E1), not ~20. PH-B: whether teammates' gauges are frozen while they depart
+  (the kit: frozen; FiniteHSR: time passes for them).
 
 ## Kits needed before Phainon's team runs
 

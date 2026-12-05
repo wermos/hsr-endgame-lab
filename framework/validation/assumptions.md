@@ -11,7 +11,7 @@ Close an entry by moving it to the ledger with its evidence.
 | A4 | Relic scoring | Damage = Fribbels' default combo for the character | No team sim yet for most characters | Medium for relic choices | Replace with NouSR runs as kits land |
 | A5 | Relic scoring | SPD valued only as a constraint (≥ current) | No timeline for most teams yet | High for the Elation team | Team sims |
 | A6 | Phainon | Buff durations count down on Khaslana's extra turns | Not visible in the footage | Medium | Screenshot buff turns before/after a Khaslana turn |
-| A7 | Phainon | Extra turns are evenly spaced within the countdown | Wiki wording "each 1/8 of the duration" | Low–medium | Count enemy turns between Khaslana turns in footage |
+| A7 | Phainon | ~~Extra turns are evenly spaced within the countdown~~ Replaced 2026-12-06 by the decoded ability config (ledger 61): the first at once, then every 1/7, the final hit at 7/7; the open part is PH-A | Wiki wording "each 1/8 of the duration" | Low–medium | See PH-A |
 | A8 | All sims | Enemies are the generic MoC profile, not the real stage | NouSR default | Medium for absolute numbers; low for comparisons | Use datamined stage enemies for validation runs |
 
 ### Sparkle (buffed, 1306 v1): kit `tools/nousr/src/kits/sparkle.ts`
@@ -92,7 +92,7 @@ transformed (row 9), Blazing Sun persists through extra turns (row 11).
 | # | Assumption | Impact |
 |---|---|---|
 | PH1 | ✅ settled (ledger 18, 24): buff durations clocked on Phainon are frozen through Khaslana's transformation (start, extra turns, end) | — |
-| PH2 | The 8th extra turn is only the final hit (Khaslana acts on 7) | Medium |
+| PH2 | The 8th extra turn is only the final hit (Khaslana acts on 7). Decoded 2026-12-06 (ledger 61): battle events 0-6 insert an action for Phainon, event 7 only the final hit | Medium |
 | PH3 | Team-wide ally abilities (Sparkle Ult, DHPT shields, each Souldragon action) count as "targeting" him (Coreflame, Wavestrider Help); inferred from buffs/shields/heals/energy | Medium |
 | PH4 | ✅ settled (ledger 17): an enemy ability on him gives +1 Coreflame (stage mechanic damage gives none); modelled as min(1, expected hits on him) | Low |
 | PH4b | Does an enemy **AoE** attack (or an enemy counter) give Phainon Coreflame? Seen once: the Winged Serpent's AoE counter gave none (ledger 17). Model: +1 for any enemy attack reaching him (may overcount on AoE-heavy stages) | Medium for Phainon on real stages |
@@ -102,6 +102,8 @@ transformed (row 9), Blazing Sun persists through extra turns (row 11).
 | PH8 | A Grounded Ascent energy scaled by ERR; a new Hymn stack renews duration | Low |
 | PH9 | Ruinous Irontomb's "all enemies have Physical Weakness" doesn't lower RES in pricing (only matters if a scenario's enemies aren't weak to Physical; ours are "all") | ~20% of Khaslana's damage in such scenarios |
 | PH10 | "Khaslana under action advance → the countdown is advanced instead" not modelled (nothing advances him in these teams) | — |
+| PH-A | **Khaslana's first extra turn comes at once after the Ultimate, then one every 1/7 of the countdown; the final hit at the full countdown** (161 AV at E1). Decoded 2026-12-06 (ledger 61): `SetActionDelay NormalizedValue = BE_Index / max(1, BE_Count - 1)` for the 8 battle events (the hash in it is the function name "max"). Before: 1/8 steps starting 1/8 in (~20 AV at E1 for the enemies before his first turn). The alternative kept for the check: 1/8 spacing (the final hit 7/8 in, ~141 AV). Check: in a Phainon recording, does any enemy act between the Ultimate's animation and Khaslana's first extra turn (expected: none), and how many enemy turns fall between consecutive Khaslana turns and between the 7th and the final hit (equal gaps of ~23 AV at E1; 1/8 spacing would leave one slot less before the final hit) | Medium (MoC / AS clear times: enemies act ~20 AV less before his first turn; the Phainon AS runs are timing-sensitive) |
+| PH-B | **Teammates' action gauges are frozen while they depart** (suspended with their gauges, `Timeline.suspend`); the data read does not settle it (FiniteHSR lets time pass for them). Check: note a teammate's action-bar position before the Ultimate and right after the final hit (same position = frozen) | Low–medium (with a 161 AV transformation it moves each teammate by at most one turn) |
 
 ### Silver Wolf LV.999 (1506) + Welcome to the Cosmic City, Punklorde Stage Zero
 Independent review 2026-12-04: all multipliers, params and Eidolons match; no double counting. Fixed: the Ultimate now
@@ -151,6 +153,17 @@ E1–E6 and both modules match; all Fribbels conditionals passed explicitly).
 | YG1 | Great Boon's Elation floor uses her Elation **before** her own Zone share (B), not her in-combat 1.2B | <1% of team damage |
 | YG2 | The Ultimate's RES PEN is applied when the Ultimate is used (so the extra Aha turn's Elation Skills get it) | Low |
 | YG3 | Amaze-In converts fractional SPD above 120 (Fribbels' behaviour) | <1% Elation |
+
+### The Herta (1401): ability config decoded 2026-12-06 (ledger 60; `framework/validation/review-finitehsr-2026-12.md`)
+Kit `tools/nousr/src/kits/theHerta.ts`. Settled by `Avatar_TheHerta_00_Ability.json` (datamine 957e082) and built: the stack bonus on the final
+all-enemy hit (bounces flat), the reset before the hits, toughness 15 per hit including the final hit, Message's 2-Erudition gate and its
+one-at-a-time, cap-skipping stacks. Ledger 1 and 22 match hit by hit. What the game should still show (also `tools/nousr/docs/in-game-checks.md`):
+
+| # | Assumption | Impact |
+|---|---|---|
+| TH-A | **The Interpretation bonus is on the final hit, for EVERY enemy, those 3+ places from the target included** (`N x 4%`, x2 with 2+ Erudition, N the target's count). Ledger 1 / 22 already show the bounce hits carry no bonus. Check: any Hear Me Out on 4-5 enemies aimed at an edge enemy; the far enemies' final hit is about (40% + N x 8%) of the per-% unit, not 40% | Medium (PF, multi-enemy MoC waves: +370-550% ATK per far enemy per Enhanced Skill at N 42-63) |
+| TH-B | **Message From Beyond the Veil's after-attack stacks need 2+ Erudition** (data: `PointB2_Ally` is added only when `_Mage_Count >= 2` at battle start). Check: The Herta with no second Erudition; Basic ATK one enemy and read its stacks: +1 (Aloofly only) as built; +4 would mean ungated | Low for the account's teams (Anaxa or Herta is always the second Erudition); high for any 1-Erudition team |
+| TH-C | **The aimed enemy is reset before the hits, then the Skill's +1**: right after Hear Me Out it holds 2 (E1: 16) plus the after-attack stacks (Aloofly +1, Message if it is the most-stacked hit enemy below 42). Check: the target's Interpretation right after Hear Me Out, before any other ally acts: 3 (E1: 17) as the only Erudition; with 2+ Erudition 3 more if it is the most-stacked hit enemy (the old model: 2 / 16) | Low (~17.6% ATK on that enemy's next Hear Me Out) |
 
 ### Herta (1013, 4-star) + The Birth of the Self, Geniuses' Repose, The Seriousness of Breakfast, Sigonia (2026-12-06; ledger 57)
 Kit `tools/nousr/src/kits/herta.ts`; Talent on the generic `enemyHpChanged` event (`hpFellTo`). Readings settled by her ability config
