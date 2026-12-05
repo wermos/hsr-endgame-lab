@@ -25,7 +25,9 @@ observation. Record checks in `framework/validation/ledger.md` and open guesses 
     stage buffs: `tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/`.
   - Known baseline test noise: `src/levels/levelTables.test.ts` regeneration test fails (our datamine commit is newer
     than NouSR's pin); occasional timeouts under load.
-- `tools/FiniteHSR/`: reference only (no license: read, never copy). Its Phainon and The Herta Enhanced Skill are wrong.
+- `tools/FiniteHSR/`: reference only (no license: read, never copy); a submodule, actively developed upstream (update with
+  `git -C tools/FiniteHSR pull`, then commit the new pointer). At ea48225 (2026-12-03) its Phainon and The Herta Enhanced
+  Skill were wrong; both were changed by 6809346 (2026-12-05): re-check before citing that verdict.
 - `framework/`: our code; `README.md` has the layout table and how to run everything.
   - `nousr/`: scenarios + results; `run.cjs [regex] [--check]` runs them (`--check` compares with the stored results).
   - `optimizer/`: Starward roster/relic optimizer + Relic Recon (team-sim scored); `runs/`, `recommendations-2026-12.md`.
