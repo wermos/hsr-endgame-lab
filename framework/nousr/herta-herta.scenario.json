@@ -1,0 +1,241 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "The Herta / Herta / Tribbie / Hyacine or Dan Heng PT on the account's own builds",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 5,
+    "period": null,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "profile": "generic-moc",
+    "counts": [
+      1,
+      3,
+      5
+    ],
+    "weaknesses": "all"
+  },
+  "teams": [
+    {
+      "id": "herta_herta",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "levels": "max"
+        },
+        {
+          "key": "herta",
+          "character": "1013",
+          "levels": "max",
+          "light_cone": {
+            "id": "21006",
+            "superimposition": 5
+          }
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "levels": "max"
+        },
+        {
+          "key": "hyacine",
+          "character": "1409",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "tribbie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "hyacine",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "ultimate"
+        },
+        {
+          "unit": "herta",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "the_herta",
+          "use": "basic"
+        },
+        {
+          "unit": "herta",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "herta",
+          "use": "basic"
+        },
+        {
+          "unit": "tribbie",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "tribbie",
+          "use": "basic"
+        },
+        {
+          "unit": "hyacine",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "hyacine",
+          "use": "basic"
+        }
+      ]
+    },
+    {
+      "id": "herta_herta_dhpt",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "levels": "max"
+        },
+        {
+          "key": "herta",
+          "character": "1013",
+          "levels": "max",
+          "light_cone": {
+            "id": "21006",
+            "superimposition": 5
+          }
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "levels": "max"
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "tribbie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "dhpt",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "ultimate"
+        },
+        {
+          "unit": "herta",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "the_herta",
+          "use": "basic"
+        },
+        {
+          "unit": "herta",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "herta",
+          "use": "basic"
+        },
+        {
+          "unit": "tribbie",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "tribbie",
+          "use": "basic"
+        },
+        {
+          "unit": "dhpt",
+          "use": "skill",
+          "target": "the_herta",
+          "when": [
+            {
+              "what": "dhpt.has_bondmate",
+              "is": false
+            },
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "basic"
+        }
+      ]
+    }
+  ],
+  "notes": "Herta (1013, the 4-star) in Anaxa's place: herta-anaxa.scenario.json / ../optimizer/teams/herta-dhpt.scenario.json with Anaxa's rules replaced. Light cone: Herta has none equipped. The Birth of the Self S5 (owned; level 70 on the account, the kernel prices level 80: level it) was chosen over Geniuses' Repose S5 (on Himeko, who is not in the PF roster) and The Seriousness of Breakfast S4 (level 40): best summed PF score over pf-2028-4-node1..3 with Delirium, 5 cycles, for both teams, and best on node 3 (ledger row for Herta; differences are within ~1%). Policy: Ultimate whenever ready (216% AoE; E6 ATK +25% after it). Skill at 2+ Skill Points, else Basic ATK: The Herta's rule (Skill at 1+) is untouched, and Herta leaves her the last point. Tested on node 3 / Delirium against Skill at 1+, 3+, 4+ and never: 2+ scored best for herta_herta and tied best for herta_herta_dhpt. Her Talent needs no rule: it follows any ally attack that takes an enemy under 50% HP. DHPT's Bondmate on The Herta, as in herta_dhpt."
+}

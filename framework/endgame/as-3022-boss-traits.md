@@ -6,11 +6,11 @@ After its Weakness is broken, its action is additionally delayed and the DMG it 
 Period rule (Ruinous Embers): when an enemy with Steadfast Safeguard is Weakness Broken, dispels control debuffs for all
 ally targets and activates their Ultimates; Skill DMG taken by all enemy targets +25%, Elation DMG taken +15%.
 
-| Node | Boss | Recommended Types (screen) | Model status (2026-12-05, before this pass) |
+| Node | Boss | Recommended Types (screen) | Model status (2026-12-06, ledger 56) |
 |---|---|---|---|
-| 1 | The Long-Suffering Conductor (Corruption Level 3) | Physical, Fire, Quantum, Imaginary | Daybreak Squadron NOT modelled (summons never appear). **Since ledger 49:** squadron, Forcefield (16 / 75%), boss immunity modelled; Alloy Pommy and Steam Wash not (AS7) |
-| 2 | Guide of Withering and Decay | Ice, Wind, Quantum, Imaginary | modelled (ledger 46–48); trait texts below to cross-check |
-| 3 | Silver Knight of Virtuous Gallantry | Physical, Fire, Ice, Imaginary | stances / statue rules NOT modelled |
+| 1 | The Long-Suffering Conductor (Corruption Level 3) | Physical, Fire, Quantum, Imaginary | Daybreak Squadron NOT modelled (summons never appear). **Since ledger 49:** squadron, Forcefield (16 / 75%), boss immunity modelled; **Since ledger 56:** Alloy Pommy (ally helper), Steam Wash, SoftFrenzy, the Conductor's Punchline attacks modelled (AS8, AS10) |
+| 2 | Guide of Withering and Decay | Ice, Wind, Quantum, Imaginary | modelled (ledger 46–48); **since ledger 56** Tenacious Resolve (AS9) and SoftFrenzy (AS8); Withered Verdure (negative HP) and Tender the Rigid (Arms' Toughness, MonsterConfig) confirmed |
+| 3 | Silver Knight of Virtuous Gallantry | Physical, Fire, Ice, Imaginary | **since ledger 56:** stances, statues, 4-statue Toughness Protection, Soulfreed, Stellar Aegis, SoftFrenzy, Speartip blasts, AI chains modelled (AS11); Skill09 untargetable, Shield taunt, Wreath not |
 
 ## Node 1: The Long-Suffering Conductor
 - **Peak Friendship:** When "Daybreak Squadron" is summoned, it immediately uses "Daybreak Will" to enter the "Daybreak
