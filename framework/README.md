@@ -96,4 +96,4 @@ Results and the advice: `optimizer/runs/`, `optimizer/recommendations-2026-12.md
 ## Validation status
 
 Real-stage anchors and every in-game check are in `validation/ledger.md` (MoC node clears, AS scores, The Herta's
-Enhanced Skill, ...). FiniteHSR was compared on 2026-12-04 and dropped (Phainon unusable, The Herta ~2x off; ledger row 1).
+Enhanced Skill, ...). FiniteHSR was compared on 2026-12-04 at ea48225 and dropped (Phainon unusable, The Herta ~2x off; ledger row 1); it has changed both since (6809346): re-check before citing that verdict.

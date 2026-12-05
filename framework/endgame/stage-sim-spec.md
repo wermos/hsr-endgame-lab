@@ -12,7 +12,7 @@ delegated them, 2026-12-04); each is easy to revisit and is listed again in the 
 | B. Engine | `tools/nousr/src/**`, `tools/nousr/schema/**`, `tools/nousr/docs/**`, `tools/nousr/DESIGN.md` | stream A's files once they exist |
 | C. Optimizer | `framework/optimizer/**` (new) | `tools/nousr/src` (imports, builds its own bundle), `framework/relics/**`, the export |
 
-Everyone: Node via `$env:Path += ";$env:APPDATA\fnm\aliases\default"`. Don't commit (not a git repo). Follow NouSR's
+Everyone: Node via `$env:Path += ";$env:APPDATA\fnm\aliases\default"`. Git: see AGENTS.md (commits by the main session). Follow NouSR's
 engineering rules (game text / game data first, `IN-GAME CHECK` notes where unsure, tests that are mutation-checked).
 Ignore NouSR CLAUDE.md's "Maintainer: Smitty" rules — the decisions here are ours.
 

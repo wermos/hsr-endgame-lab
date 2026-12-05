@@ -1,0 +1,293 @@
+# AGENTS.md: development standards for hsr-endgame-lab
+
+These rules apply to anyone who changes this repository, agents and humans alike. Each rule has an id so a review can cite
+it ("violates D3"), and a one-line **why**. Deeper material is linked, not repeated.
+
+**Reading order.** This file, then [`CLAUDE.md`](CLAUDE.md) (current state, the user's decisions, account details), then
+[`framework/README.md`](framework/README.md) (layout, how to run everything). Engine work also needs
+[`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) and [`tools/nousr/DESIGN.md`](tools/nousr/DESIGN.md). A new
+endgame period follows [`framework/endgame/new-reset.md`](framework/endgame/new-reset.md).
+
+**What the project is.** Team and build decisions for the user's own Honkai: Star Rail account in Memory of Chaos, Pure
+Fiction and Apocalyptic Shadow: fights simulated on the real stages with the account's relics, checked against the user's
+in-game recordings. It will be reused for many resets, so it must stay simple, modular and data-driven.
+
+---
+
+## 1. Decisions
+
+- **G1. The user decides** what the system models, every approximation, file formats and schemas, public interfaces, new
+  dependencies, error bars, and what is recommended. Agents do transcription, tests, plumbing and bug fixes.
+  *Why: a number is only trustworthy if every modelling choice behind it was made in the open.*
+- **G2. Ask with a label:** `[Design · big]`, `[Design · small]`, `[Go-ahead]`, `[In-game]` or `[FYI]`. A design question
+  shows **Today** (current code or behaviour), **Effect** (what goes wrong, with a worked number), **Options** (one line each
+  on what it does to results) and a **Recommendation**. *Why: permission requests and design questions must not look alike,
+  and the user decides fastest from cause and effect (format from NouSR's CONTRIBUTING.md).*
+- **G3. Decisions are records.** A decision the user makes or delegates is written where it applies (`[D]` items in
+  `framework/endgame/stage-sim-spec.md`, a dated `[D, user date]` note in the code header, CLAUDE.md "Decisions so far",
+  NouSR DESIGN.md tables for engine rules) and is never edited away: a reversal is a new dated entry. *Why: a later reader
+  must be able to see why a number is what it is.*
+- **G4. Stay in scope.** Change only what the task needs; no drive-by refactors or reformatting of neighbouring code;
+  remove imports and helpers your own change orphaned. *Why: small diffs are reviewable, and unrelated churn hides errors.*
+
+## 2. Trust model
+
+- **T1. Source order.** When sources disagree, the higher one wins:
+  1. the user's in-game observation (recording, screenshot, results screen), recorded as a ledger row;
+  2. game data at the pinned datamine commit: kit text (`kit-text.mjs`, `lc-text.mjs`), tables and ability configs (`fetch.mjs`);
+  3. Fribbels' kernel at its pinned commit (damage formulas, stat pipeline);
+  4. our documented readings: `IN-GAME CHECK` notes, `[D]` decisions, the assumptions register;
+  5. community sources (wikis, KQM, Prydwen, calculators): cross-checks only, cited with a link;
+  6. memory: never on its own.
+
+  FiniteHSR and StarRailSim are outside cross-checks, never sources. *Why: every number must trace to the game, the
+  datamine, Fribbels or an observation (CLAUDE.md).*
+- **T2. Never resolve a conflict silently.** Find the exact text or data row, the code and the test; follow the higher
+  source; record any deliberate divergence (kit header plus `framework/validation/assumptions.md`, or DESIGN.md "Known
+  approximations"). Where we differ from Fribbels, the kit header says which reading it follows. *Why: a quiet choice
+  becomes an untraceable error.*
+- **T3. Label every claim** given to the user or written in a doc: **Computed** (with the command), **Observed** (ledger
+  row), **Searched** (link) or **Recalled** (memory, flagged as unchecked). *Why: the user acts on claims, so each must be
+  checkable (NouSR's AGENTS.md rule 5, plus Observed for our ledger).*
+- **T4. Refuse rather than approximate.** A mechanic the engine cannot model produces a named run warning
+  (`stage-not-modelled`, `levels-not-modelled`, `modelled: false`) or an error; never a silent default, a "tolerant"
+  fallback or an empty result. *Why: nobody may get a confidently wrong number.*
+- **T5. Evidence covers the commit it was made on.** A review, anchor, green run or checkmark does not carry over to
+  changed code or data; re-check what the change touches. *Why: old checkmarks are how regressions get through.*
+
+## 3. Layout and module boundaries
+
+| Area | Path | Owns | May use |
+|---|---|---|---|
+| Engine (our NouSR fork) | `tools/nousr/src/` | timeline, battle, kits, equipment, modes, periods, stage reader, result format | Fribbels only through `src/kernel/fribbels/` |
+| Generators | `tools/nousr/tools/gamedata/` | `fetch.mjs`, text dumps, `stages/*`, `stage-buffs.mjs`, `level-tables.mjs` | the datamine copies `.gamedata*` (git-ignored) |
+| Generated data | `tools/nousr/data/stages/`, `data/stage-buffs/options.json`, `data/levels/` | nothing by hand | written by the generators only |
+| Framework | `framework/` | scenarios and results, optimizer, relic tools, validation records, endgame research | NouSR through its CLI (`dist/cli.js`) or a bundle built by the framework's `vite.config.ts` |
+| Reference | `tools/FiniteHSR/` | nothing | read only (no license) |
+| Account | `archive_output-*.json` (root) | the user's exports | read by the loaders; never committed |
+
+- **B1. Dependencies point one way:** framework → NouSR → Fribbels. NouSR code never imports framework code (comments
+  citing framework records are fine); only `src/kernel/fribbels/` imports Fribbels. *Why: the engine stays usable and
+  testable on its own, and a kernel bump has one point of contact.*
+- **B2. Period content is data.** Stages, period parameters, Cacophony / Finality's Axiom options, boss phases and enemy
+  mechanics are generated from the datamine onto generic primitives (`src/stage/interactions.ts`,
+  `src/modes/stageEffects.ts`, DESIGN.md "Stages"). New code only for a mechanic no primitive can express: a small, tested
+  primitive documented in DESIGN.md; MoC period rules are modules in `src/periods/` behind the registry. *Why: a reset
+  must be a data change (user, 2026-12-05).*
+- **B3. No id branches in shared code.** Engine, primitives and modes never test a character, enemy or stage id
+  (`if (id === '1015')`). Kit behaviour lives in the kit file; enemy and stage values live in data. *Why: id branches
+  are invisible to the data pipeline and break at the next reset.*
+- **B4. One place per fact, one tool per job.** Stage-level data lives in the stage file; error bars in
+  `framework/optimizer/objective.ts` `errorBar`; the game's display rule in `framework/relics/show.mjs` / `predict.ts`;
+  datamine downloads in `fetch.mjs`. Extend the existing tool rather than add a parallel one; a superseded tool moves to
+  `framework/archive/` with a row in its README. *Why: duplicates drift apart and nobody knows which is right.*
+- **B5. Fork hygiene.** Additions to NouSR's own docs are marked "(local fork, date)"; upstream's public files describe
+  upstream behaviour unless the change is ours to make. The Fribbels pin (`vendor/hsr-optimizer`) and the datamine commit
+  change only by a user decision, in their own commit (see D7). *Why: a pin bump moves every number at once.*
+
+## 4. Data pipeline
+
+- **D1. One fetch path.** Datamine files come only from `node tools/gamedata/fetch.mjs` at the pinned commit (CLAUDE.md);
+  no hand-copied tables or other mirrors. When a rule "should be in the data", fetch the table (`--extra`) and read it.
+  *Why: every input is reproducible from one commit.*
+- **D2. Fail loudly on missing data.** A missing referenced file, an unresolved field or an unknown id throws or emits a
+  named warning; nothing is decoded as "absent means none" unless the datamine itself omits zero values (and the code says
+  so). *Why: missing data read as nothing produced wrong stages before (datamine audit B1, ledger 51).*
+- **D3. Never hand-edit generated files** (`data/stages/*.json`, `data/stage-buffs/options.json`, `data/levels/*`,
+  `framework/nousr/*.result.json`, `framework/optimizer/runs/*`). Change the generator or its hand-read inputs
+  (`rotations.mjs`, `interactions.mjs`, `traits.mjs`, `data/stage-buffs/effects.json`) and regenerate. *Why: a hand edit
+  is lost at the next run and cannot be traced to a source.*
+- **D4. Generators are deterministic and self-checking.** `build-stages.mjs --check` and `stage-buffs.mjs --check` pass;
+  regenerating at the same commit gives byte-identical files. *Why: a diff in generated data must always mean a change in
+  source or code.*
+- **D5. Every hand-read value cites its source** (datamine file and key, or ability and parameter index) and its
+  confidence (`decoded`, `inferred`, `partial`, `auto`, `none`, as in the stage files). *Why: hand reading is where
+  errors enter; the citation makes them checkable.*
+- **D6. Obfuscated field names** are kept in one place in the generator, with a comment naming the table. *Why: a new
+  game version renames them (new-reset.md step 1.3).*
+- **D7. Pin bumps are their own commit:** rerun every generator `--check`, the suite and `run.cjs --check`; explain the
+  result diff; add a ledger row. *Why: the change in numbers must be attributable to the bump alone.*
+
+## 5. Kits, light cones, relic sets, periods
+
+Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add a kit"; these rules add to it.
+
+- **K1. Transcribe from the game's own text** (`kit-text.mjs <id> [--version N]`, `lc-text.mjs`), never from memory or
+  wikis; keep the dump a kit cites (`framework/kit-text-<id>.txt`). *Why: T1.*
+- **K2. Header comment:** sources (game id, command, Fribbels file), each ability and what the kit does, every reading,
+  an `IN-GAME CHECK` note for each reading the text does not settle, and a `NOT MODELLED` list. Each `IN-GAME CHECK` also
+  goes to `framework/validation/assumptions.md` (with an id) and, for engine readings, `tools/nousr/docs/in-game-checks.md`.
+  *Why: a reader must know what a number includes and what is a guess.*
+- **K3. Fribbels parity:** a real-kernel integration test (`src/kernel/fribbels/<name>.integration.test.ts`) shows a single
+  action equals Fribbels' own number; every deliberate difference is named and tested. *Why: the kernel is our damage
+  source of truth.*
+- **K4. Register only when done** (`KITS`, `EQUIPMENT`, `PERIODS`): tested, mutation-checked, header complete. *Why: a
+  registered kit is usable by every scenario and the optimizer.*
+- **K5. Independent review for every new kit** (and for a substantial rewrite): a fresh agent gets only the game text,
+  data and code, not the author's notes, and writes `framework/validation/review-<kit>.md` (model:
+  `review-herta-1013.md`: sources, a findings table with game text / code / verdict / severity / IN-GAME CHECK). Each
+  finding is fixed with a test or recorded as an assumption; the result gets a ledger row. *Why: the author's reading
+  anchors the author's tests.*
+- **K6. Account settings are inputs, not code:** buffed versions via `ability_version`, eidolons and light cones from the
+  export, and every scenario member `"levels": "max"` (max traces rule, user 2026-12-04). *Why: one account, one truth.*
+
+## 6. Testing
+
+- **X1. Fully green.** `npm test`, `npm run typecheck` and `npm run build` in `tools/nousr`, and the framework's
+  `node --test` files (`framework/optimizer/*.test.ts`, `framework/relics/*.test.ts`) pass. No "known failures"; a skip
+  needs a reason in the test (e.g. the data folder is absent). *Why: a tolerated failure hides the next one.*
+- **X2. Compare the failing set, not the count.** If anything fails, list failing test names before and after your
+  change; a different failure under the same total is a regression. *Why: counts mask swaps.*
+- **X3. Flakiness:** integration tests can time out when several full suites run at once. Rerun the failing file alone:
+  passing alone = load (say so in the report), failing alone = real. Never raise a timeout, add a retry, or delete or
+  weaken a test to get green. *Why: a flaky test must be diagnosed, not muted.*
+- **X4. Reproduce before fixing.** A bug fix starts with a test or probe that fails on the current code; it fails on the
+  old code and passes on the new (state both in the report). *Why: a fix nobody saw fail may fix nothing.*
+- **X5. Mutation-check new tests:** break the code on purpose (a multiplier, a flipped condition, a dropped handler, an
+  off-by-one turn count, a swapped event order), confirm a test fails, restore. Report "mutations caught x/y" in the
+  commit; each survivor is either equivalent (say why) or gets a test. *Why: a test that survives a breakage tests
+  nothing.*
+- **X6. A good test** asserts a specific value, event or order, with the worked number in a comment derived from game text
+  or data, not from the code's own output. Unit tests use the fake kernel; integration tests the real one. *Why:
+  expected values computed by the code under test are tautologies (Herta review, ledger 58).*
+- **X7. Test levels and when to run them:**
+  unit (`src/**/*.test.ts`) on every change; integration (`*.integration.test.ts`, real Fribbels) for kits and pricing;
+  scenario regression (`node framework/nousr/run.cjs --check`) for any engine, data or export change; generator checks
+  (`--check`) for any generator or datamine change. A behaviour-preserving refactor shows no diff in the last two.
+  *Why: each level catches what the others cannot.*
+- **X8. Cover the matrix** for a kit or mechanic change (every row that can apply): E0, the account's eidolon and each
+  eidolon that changes the mechanic; 1, 3 and 5 enemies on the generic profile and one real stage with waves, deaths and a
+  phase change; state enter, refresh, exit, and a wave change while it is active; empty, full and overflowing resources;
+  advance, delay, extra turn, out-of-turn Ultimate; summon and memosprite lifecycle; the natural partners in
+  `framework/teams.json`. *Why: a single happy path is not evidence (FiniteHSR's self-verification matrix, adapted).*
+- **X9. Determinism:** the same inputs give the same result file; no randomness, wall-clock or unordered iteration in
+  results. *Why: `run.cjs --check` and every anchor depend on it.*
+
+## 7. Validation and advice
+
+- **V1. Prediction before advice.** Before recommending an action, write a falsifiable prediction the user can check in
+  game into `framework/validation/ledger.md` "Open predictions": id, date made, the predicted value(s), and the command
+  that produced it. It is not edited after the user looks. *Why: a prediction adjusted after the fact proves nothing.*
+- **V2. Close the loop.** Fill in the observed value, move the row to the table with ✅ or ❌, and investigate every ❌ to
+  a root cause before building on that part. Open guesses go to `assumptions.md` (id, assumption, why, impact, how to
+  check); engine readings to `tools/nousr/docs/in-game-checks.md`. *Why: unexplained misses compound.*
+- **V3. Benefit check before any recommendation.** Every recommended move passes `framework/optimizer/robust.ts` (gain
+  positive at every enemy HP scale, mean at least 1%) and `objective.ts` `verdict` (gain larger than the widest error bar
+  of the teams it touches); anything else is reported as "within error bars (no recommendation)". *Why: user,
+  2026-12-05: "it doesn't make sense to recommend things without checking that they are benefitting me".*
+- **V4. Error bars come from anchors.** `errorBar` changes only with a ledger row that it cites; a mode or team without
+  an anchor keeps a nominal bar flagged unvalidated. *Why: the bar decides what counts as a recommendation.*
+- **V5. Results carry provenance:** NouSR commit, export file, datamine commit, and the options used (scorer such as
+  `--pf-score`, targeting). Runs made on an engine or data state that has since changed are labelled PROVISIONAL or moved
+  to a stale folder with a README (model: `optimizer/runs/stale-engine-2026-12-05-0130/`). *Why: a number without its
+  inputs cannot be reproduced or retired.*
+- **V6. In-game requests** give exact steps, what to record, and which prediction or assumption they settle
+  (`framework/validation/test-plan.md`); ask for short recordings, the user is happy to record. *Why: the check must
+  measure the thing predicted.*
+
+## 8. Reporting to the user
+
+- **R1. Game display rule:** character and relic stats go through `framework/relics/show.mjs` / `predict.ts`
+  (percentages truncated to one decimal, flat stats floored); never round by hand. A new kind of number gets a helper
+  there. *Why: the game truncates (ledger 8), and a hand-rounded lookup
+  showed the user wrong values again on 2026-12-05.*
+- **R2. Status on every result:** VALIDATED (anchored, ledger row), UNVALIDATED (nominal bar) or PROVISIONAL (inputs
+  still changing), with the error-bar range. *Why: the user must know how much to trust each line.*
+- **R3. Use the game's units:** MoC "Cycles Used" = NouSR cycle − 1 (ledger 42); PF points name the scorer
+  (capped / expected / uncapped). *Why: comparable with the results screen.*
+- **R4. Lead with the decision,** then the range, what was not modelled or not checked, and links to the
+  recommendations file and run logs. *Why: the user acts on the first line.*
+
+## 9. Git
+
+- **Gi1. Commit at logical checkpoints, one topic per commit;** a docs-only commit touches no code. Agents commit only
+  when the user or the lead session asks (subagents leave changes in the working tree); nobody pushes (the user
+  publishes). *Why: reviewable history, and the user controls what leaves the machine.*
+- **Gi2. NouSR first.** Commit in `tools/nousr` (branch `hsr-framework`, never upstream `main`), then the parent commit
+  that records the new pointer; the parent message names the NouSR commit. Leave the fork's remotes alone. *Why: a parent
+  commit must never point at a NouSR commit that does not exist.*
+- **Gi3. FiniteHSR is a pointer only:** update with `git -C tools/FiniteHSR pull` and a pointer commit; never copy its
+  code or text; adopt ideas in our own words. *Why: it has no license.*
+- **Gi4. Never commit** exports (`archive_output-*.json`), datamine copies (`.gamedata*`), builds (`dist/`),
+  `node_modules/`, local settings or scratch files; check `git status` before committing. *Why: personal data and
+  regenerable bulk.*
+- **Gi5. No absolute paths or personal details** (home folder, user name, UID) in committed files; outputs record
+  repo-relative paths. Check: `git grep -nI -E "C:[\\/]+[U]sers|[A]ppData"` is empty (the brackets keep this line
+  from matching itself). *Why: the repository will be public.*
+- **Gi6. Commit message:** a summary line; a body with what changed and why, ledger / assumption / audit ids, tests
+  added, "Mutations x/y", the suite count, and the NouSR commit for a parent commit; then the attribution trailer the
+  session specifies. *Why: the log is the project's changelog (NouSR's own commits are the model).*
+- **Gi7. No rewriting shared history** (amend, rebase, force) and `git diff --check` is clean before a commit. *Why:
+  history is a record; whitespace and conflict markers slip in on this machine (M5).*
+
+## 10. Parallel work
+
+- **W1. One worktree and branch per agent** (both repositories if it changes NouSR), and a brief that lists the files it
+  owns and the files it only reads; no two agents own the same file (model: the "Work streams" table in
+  `stage-sim-spec.md`). *Why: parallel edits to one file merge badly and silently.*
+- **W2. Shared ids are allocated, not guessed.** Ledger rows, prediction ids, assumption ids and audit ids are given to
+  each agent as a range in its brief, or written as `#?` and numbered by the lead at merge. Existing ids are never
+  renumbered (they are cited elsewhere); rows stay in id order. *Why: parallel streams left the ledger out of order (row
+  8 after 14, rows 44 and 43 after 36).*
+- **W3. Regenerate after merging.** Resolve conflicts in sources, never in generated files; then rerun the generators,
+  `npm run build`, the framework bundles and `run.cjs`, and commit the regenerated files. *Why: a hand-merged generated
+  file matches no source.*
+- **W4. Rebuild before running.** Framework bundles and `dist/cli.js` are rebuilt from the merged NouSR before any run
+  whose numbers are reported. *Why: a run on a stale bundle reports the old engine.*
+- **W5. The lead verifies each merge:** full suite (X1/X2), `run.cjs --check` with every diff explained, and a review for
+  sprawl (parallel tools, duplicated helpers, new id branches). *Why: agents' output is reviewed before it is trusted.*
+- **W6. Worktree setup:** install dependencies in the worktree (`npm ci`, `npm run setup`). If you link `node_modules` or
+  `vendor` by a junction instead, remove the junction itself (`cmd /c rmdir <link>`) before removing the worktree.
+  *Why: a recursive delete through a junction deletes the original.*
+
+## 11. This machine (Windows)
+
+- **M1.** Node 26 from fnm: in tool shells first `$env:Path += ";$env:APPDATA\fnm\aliases\default"`.
+- **M2.** Edit files with the Edit / Write tools or Python, never PowerShell 5.1 `Get-Content` / `Set-Content`. *Why: they
+  read UTF-8 as ANSI and write a BOM (it garbled a U+FEFF in `load.ts` once).*
+- **M3.** The Bash tool turns a doubled backslash into one inside heredocs: build backslashes with `chr(92)` in Python.
+- **M4.** The project path has spaces: quote paths in shells; in code use `path.join` / `path.relative`, never string
+  concatenation with `\`.
+- **M5.** `core.autocrlf` is true: do not mix line endings in a file; `git diff --check` before committing.
+- **M6.** Long runs (the optimizer: tens of minutes on all cores) print their cost first and run in the background.
+
+## 12. A new endgame period
+
+Follow [`framework/endgame/new-reset.md`](framework/endgame/new-reset.md) step by step; do not improvise. When a step
+changes, update the runbook in the same commit and redo its "Dry run" section. Pick a period by its dates, not its name
+(AS 3022 / 3023).
+
+## 13. Definition of done
+
+A change is done when every applicable box holds; anything not checked is said plainly in the report, never presented
+as verified.
+
+- [ ] The expected behaviour was written from game text / data before the code was read or changed (T1, K1).
+- [ ] For a bug: a test failed before the fix and passes after (X4).
+- [ ] New tests are mutation-checked; "x/y caught" is in the commit (X5).
+- [ ] `npm run typecheck`, `npm test`, `npm run build` (NouSR) and the framework `node --test` files pass; failing sets
+      compared if anything failed (X1, X2).
+- [ ] Generators `--check` and `run.cjs --check` show no diff, or every diff is explained (D4, X7).
+- [ ] Headers, `IN-GAME CHECK`s, `NOT MODELLED`, assumptions, ledger rows and docs (DESIGN.md "local fork" sections,
+      framework README, runbook) are updated (K2, V2).
+- [ ] New kit: independent review done and its findings resolved (K5).
+- [ ] Advice: prediction written first, benefit check passed, status label and range given (V1, V3, R2).
+- [ ] No generated file hand-edited, no absolute path or personal data, nothing ignored committed (D3, Gi4, Gi5).
+- [ ] Commits in NouSR-first order with the message fields of Gi6 (when committing was asked for).
+
+## 14. Where records go
+
+| Record | File |
+|---|---|
+| In-game checks done, anchors, second-implementation checks | `framework/validation/ledger.md` (table) |
+| Predictions waiting for the user | `framework/validation/ledger.md` "Open predictions" |
+| Open guesses and kit readings (ids S1, AR1, ...) | `framework/validation/assumptions.md` |
+| Engine readings the text does not settle | `tools/nousr/docs/in-game-checks.md` |
+| What the user still has to play / record | `framework/validation/test-plan.md` (done: `completed-tests.md`) |
+| Independent kit reviews | `framework/validation/review-<kit>.md` |
+| Engine design, primitives, approximations | `tools/nousr/DESIGN.md` ("local fork" sections) |
+| Stage / optimizer decisions | `framework/endgame/stage-sim-spec.md` (`[D]` items) |
+| Datamine audits | `framework/endgame/datamine-audit-<yyyy-mm>.md` (ids A1, B2, ...) |
+| Advice given | `framework/optimizer/recommendations-<yyyy-mm>.md`, runs in `framework/optimizer/runs/` |
+| Project state, the user's decisions, account | `CLAUDE.md` |
+| Superseded tools and outputs | `framework/archive/` (with a README row) |

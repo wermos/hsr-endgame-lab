@@ -30,6 +30,7 @@
  * Cost: sims = sum over relics of (simulated compositions x placements x HP scales), plus ~500 proxy probe sims and 45
  * baseline sims; printed before the run.
  */
+import { basename } from 'node:path'
 import { writeFileSync } from 'node:fs'
 import { arg, flag, num } from './cli'
 import { pfScoreOf } from './objective'
@@ -63,7 +64,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   console.log(`Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; inputs ${files.join(', ')}`)
   const eng = await loadEngine(entryUrl, files, { weights: !flag('self-test') })
   const { ctx, modes } = eng
-  console.log(`  export: ${ctx.exportPath}`)
+  console.log(`  export: ${basename(ctx.exportPath)}`)
   if (flag('self-test')) {
     const d = await eng.selfTest()
     console.log(`  self-test: each member's worn Head copied and put back -> largest change ${d} (must be 0)`)
@@ -194,7 +195,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   }
   writeFileSync(`${out}.md`, md.join('\n'))
   writeFileSync(`${out}.json`, JSON.stringify({
-    date, files, export: ctx.exportPath, pfScore: arg('pf-score') ?? 'uncapped', scales: eng.scales, minRel: eng.minRel, stopP: pStop, top: K, samples: S, placements: P,
+    date, files, export: basename(ctx.exportPath), pfScore: arg('pf-score') ?? 'uncapped', scales: eng.scales, minRel: eng.minRel, stopP: pStop, top: K, samples: S, placements: P,
     modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build, rosterBase: m.rosterBase })),
     prefilter: { candidates: cands.length, positive: nPos, bounds: bounds.slice(0, 200).map((b, i) => ({ rank: i + 1, uid: b.r._uid, bound: b.bound })) },
     relics: main.map(({ root: _r, ...x }) => ({ ...x, tree: x.tree })), trees: Object.fromEntries(main.map(x => [x.uid, x.root])),

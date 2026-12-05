@@ -56,7 +56,7 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
   list's `period` (DESIGN.md "Period modules"); text from `buffText` / the MazeBuff in step 2. Without one the run warns.
 - **PF / AS rules** live in `src/modes/pureFiction.ts` / `apocalypticShadow.ts`: check the period's scoring ability configs
   still match (module headers name them).
-- Tests: `npm test` (green except the known `levelTables` regeneration test), `npm run typecheck`, `npm run build`.
+- Tests: `npm test` (fully green, no exceptions: AGENTS.md X1), `npm run typecheck`, `npm run build`.
 
 ## 5. Scenarios and the optimizer
 - Team base scenarios: `framework/nousr/{elation-team,archer-team,herta-anaxa,phainon-team}.scenario.json` (+

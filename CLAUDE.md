@@ -70,11 +70,12 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
   the user's in-game checks (P22 = cheap PF A/B). Empty-field crash fixed in NouSR (no bundle hot-fix). Runbook:
   `framework/endgame/new-reset.md`.
 - Kits registered and independently reviewed: Sparkle (buffed), Archer, Rin Tohsaka, Robin (1309), Phainon, Sparxie,
-  Pearl, Yao Guang, Silver Wolf LV.999, + their light cones / relic sets. Elation path modelled (`src/battle/elation.ts`,
+  Pearl, Yao Guang, Silver Wolf LV.999, Herta (1013; review `framework/validation/review-herta-1013.md`, fixes ledger 58),
+  + their light cones / relic sets. Elation path modelled (`src/battle/elation.ts`,
   `docs/elation.md`). Open Elation checks: `framework/validation/elation-checklist.md`.
 - Engine: real stages (HP / death / waves / Voracity / boss phases / enemy mechanics as data primitives), PF / AS rules and
   scoring (`src/modes/`), Cacophony / Finality's Axiom as data (`data/stage-buffs/`). Suite fully green.
-- Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`): AS n1 −0.4%, n2 −3.7%; Phainon MoC n3 sim 1–2
+- Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`): AS n1 +0.7%, n2 −9.8% (after ledger 56: Tenacious Resolve; open, AS9); Phainon MoC n3 sim 1–2
   cycles optimistic; Elation MoC ~1 cycle pessimistic; other MoC teams and all of PF unanchored (nominal bars).
 - Advice given: `framework/optimizer/recommendations-2026-12.md` (MoC: Archer + Robin on node 1, Herta + DHPT on node 3).
 - All in-game test sessions A–F are done; `framework/validation/test-plan.md` lists what is left.
