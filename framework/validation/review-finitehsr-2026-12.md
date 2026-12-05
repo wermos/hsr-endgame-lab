@@ -172,6 +172,8 @@ the buffs, A6 and the Verdict cap. It now gets one thing ours does not: the firs
 
 ## 5. In-game checks that would settle what is left
 
+Step-by-step recording instructions: `test-plan.md` Session H (H1 = TH-A + TH-C, H2 = TH-B, H3 = PH-A + PH-B).
+
 - TH-A (settles the placement on video): any Hear Me Out on 3+ enemies. The bounce hits show 80% (88%) only; the final hit
   carries the bonus, and the far enemies show it too. Ledger 1 already shows the first half.
 - TH-B (Message gate, cheap): The Herta with no second Erudition. Basic ATK one enemy, read its stacks: +1 only (Aloofly)
