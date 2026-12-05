@@ -227,7 +227,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     return v
   }
   const orderPairs = modes.map(m => spdOrderPairs(ctx, m.keys))
-  const barOf = (m: ModeCtx, k: string) => barWidth(errorBar(m.mode, ctx.entries[splitKey(k)[0]].team.id))
+  const barOf = (m: ModeCtx, k: string) => { const e = splitKey(k)[0]; const n = m.entries.indexOf(e); return barWidth(errorBar(m.mode, ctx.entries[e].team.id, n >= 0 ? n + 1 : undefined)) }
   const vecCache = new Map<string, StatVec>()
   const vecOf = (r: ScanRelic) => { let v = vecCache.get(r._uid!); if (!v) { v = statVec(parseRelic(ctx.source, r)); vecCache.set(r._uid!, v) } return v }
   /** Objective-unit change -> error-bar units (scale-1 roster value for PF / AS). */

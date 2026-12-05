@@ -374,8 +374,25 @@ export type Mode = 'moc' | ScoreMode
  */
 export interface ErrorBar { lo: number, hi: number, unit: 'cycles' | 'relative', validated: boolean, note: string }
 
-export function errorBar(mode: Mode, team: string): ErrorBar {
-  if (mode === 'as') return { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS +-5% (ledger 45-48)' }
+/**
+ * Apocalyptic Shadow bars per node (user, 2026-12-06: the bar reflects how far each boss's model is trusted; set from the anchors,
+ * narrowed only by new recordings). AS 3022/3023: node 1 Conductor +0.7% (Elation run, ledger 56), node 2 Guide -9.8%
+ * (Archer + Hyacine run, ledger 56, open AS9), node 3 Silver Knight no anchor.
+ */
+export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
+  1: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 1 +-5% (anchor +0.7%, ledger 56)' },
+  2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -9.8%, ledger 56, AS9)' },
+  3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'AS node 3 unanchored: nominal +-5%' },
+}
+
+/** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */
+export function errorBar(mode: Mode, team: string, node?: number): ErrorBar {
+  if (mode === 'as') {
+    if (node !== undefined && AS_NODE_BARS[node]) return AS_NODE_BARS[node]
+    const bars = Object.values(AS_NODE_BARS)
+    const widest = bars.reduce((a, b) => (barWidth(b) > barWidth(a) ? b : a))
+    return { ...widest, validated: bars.every(b => b.validated), note: `AS, node unknown: the widest node bar (${widest.note})` }
+  }
   if (mode === 'pf') return { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'PF unvalidated: nominal +-5%' }
   if (/phainon/i.test(team)) return { lo: 1, hi: 2, unit: 'cycles', validated: true, note: 'Phainon MoC: sim 1-2 cycles optimistic' }
   if (/elation/i.test(team)) return { lo: -1, hi: 0, unit: 'cycles', validated: true, note: 'Elation MoC: sim ~1 cycle pessimistic' }
@@ -390,9 +407,9 @@ export const barWidth = (b: ErrorBar): number => Math.max(Math.abs(b.lo), Math.a
  * are game cycles over the roster; PF / AS gains are relative to the roster's points. Unvalidated bars still decide, but the
  * verdict says so.
  */
-export function verdict(mode: Mode, gain: number, teams: string[]): { recommend: boolean, bar: number, validated: boolean, text: string } {
+export function verdict(mode: Mode, gain: number, teams: Array<string | { team: string, node?: number }>): { recommend: boolean, bar: number, validated: boolean, text: string } {
   if (!teams.length) return { recommend: false, bar: 0, validated: true, text: 'no change' }
-  const bars = teams.map(t => errorBar(mode, t))
+  const bars = teams.map(t => (typeof t === 'string' ? errorBar(mode, t) : errorBar(mode, t.team, t.node)))
   const bar = Math.max(...bars.map(barWidth))
   const validated = bars.every(b => b.validated)
   const recommend = gain > bar + 1e-9
@@ -405,7 +422,7 @@ export function verdict(mode: Mode, gain: number, teams: string[]): { recommend:
 export function rosterRange(mode: Mode, teams: string[], perNode: number[]): [number, number] {
   let lo = 0, hi = 0
   teams.forEach((t, i) => {
-    const b = errorBar(mode, t), v = perNode[i]
+    const b = errorBar(mode, t, i + 1), v = perNode[i]
     if (b.unit === 'cycles') { lo += Math.max(0, v + b.lo); hi += v + b.hi } else { lo += v * (1 + b.lo); hi += v * (1 + b.hi) }
   })
   return [lo, hi]

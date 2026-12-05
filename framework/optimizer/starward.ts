@@ -215,7 +215,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const warnings = new Set<string>()
   for (const e of ctx.entries) for (const u of e.sc.enemies.stage!.stage.unmodelled) warnings.add(`${e.sc.enemies.stage!.stage.id}: ${u}`)
   for (const w of warnings) console.log(`  not modelled: ${w}`)
-  console.log(`  error bars: ${[...new Set(teamIds.map(t => errorBar(mode, t).note))].join('; ')}`)
+  console.log(`  error bars: ${[...new Set(teamIds.flatMap(t => Array.from({ length: NODES }, (_, n) => errorBar(mode, t, n + 1).note)))].join('; ')}`)
 
   const counts = ctx.entries.map(e => e.sc.enemies.counts)
   const cfg: WorkerConfig = { role: 'sim-worker', teams: refs }
@@ -451,7 +451,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       row('joint, SPD floor (recommended)', r.safe.best, ts)
       if (r.free && tf) row('+ SPD-lowering moves', r.free.best, tf)
       const changedTeams = [...new Set(keys.filter(k => JSON.stringify(r.safe.best[k]) !== JSON.stringify(orig[k])).map(k => ctx.entries[splitKey(k)[0]].team.id))]
-      const v = verdict(mode, spec.gain(tb, ts), changedTeams)
+      const v = verdict(mode, spec.gain(tb, ts), changedTeams.map(t => ({ team: t, node: a.teams.indexOf(t) + 1 })))
       const nodesOf = (b: Build) => idxs.map(i => spec.node(jj.teamEval(b, i)))
       console.log(`  error bars: current ${rangeText({ teams: a.teams, nodes: nodesOf(orig) })}; recommended ${rangeText({ teams: a.teams, nodes: nodesOf(r.safe.best) })}`)
       console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})`)
@@ -516,7 +516,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         const teamsChanged = [...new Set([...j.a.teams.filter(t => !current.includes(t)), ...current.filter(t => !j.a.teams.includes(t)),
           ...j.keys.filter(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k])).map(k => ctx.entries[splitKey(k)[0]].team.id),
           ...j.a.teams.filter((t, n) => curBase.teams[n] !== t)])]
-        const v = verdict(mode, spec.gain(curTotals, ts), teamsChanged)
+        // A team's node in this roster when it plays one (a team only in the current roster: node unknown, the widest bar).
+        const v = verdict(mode, spec.gain(curTotals, ts), teamsChanged.map(t => ({ team: t, ...(j.a.teams.includes(t) && { node: j.a.teams.indexOf(t) + 1 }) })))
         console.log(`  ${j.a.teams.join(' / ').padEnd(64)} ${spec.describe(ts)}: ${v.text}`)
         verdicts.push({ teams: j.a.teams, totals: ts, verdict: v, teamsChanged })
       }
