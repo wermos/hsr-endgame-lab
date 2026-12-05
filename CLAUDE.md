@@ -114,7 +114,8 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
 - Optional enemy: `tools/nousr/data/enemies/generic-moc-blast.json` (generic-moc with a Blast); generic-moc stays the baseline.
 - **AS period id:** the live "Navigator's Netherveil" is datamine group **3022** (11-16 → 12-28); our `as-3023-*` stage files come from 3023 (12-28 → 01-28), which has identical stages and buffs. Content correct, label off; fix the naming at the next reset (see `framework/endgame/new-reset.md`).
 - **Git (user, 2026-12-05):** the project is a git repo (`main`); `tools/nousr` is a submodule on our branch
-  `hsr-framework` (upstream `main` untouched). Commit at logical checkpoints (NouSR first, then the parent so it records
+  `hsr-framework` (upstream `main` untouched; remotes: `origin` = the user's public fork wermos/nousr, `upstream` =
+  smttyZ/nousr). Commit at logical checkpoints (NouSR first, then the parent so it records
   the new submodule commit); never push (the user will publish to GitHub). `tools/FiniteHSR` is a submodule too (a pointer only:
   it has no license, so read it, never copy its code). Never commit exports (`archive_output-*.json`, personal), datamine copies (`.gamedata*`), builds (`dist/`). Keep absolute paths and
   personal details out of committed files (outputs record paths relative to the repo).
