@@ -61,6 +61,14 @@ const DEFAULT_CANDIDATES = [
 /** The default candidates as absolute paths (recon.ts finds a team's scenario here). */
 export const DEFAULT_CANDIDATES_ABS = DEFAULT_CANDIDATES.map(c => resolve(HERE, c))
 const NODES = 3
+/**
+ * Play choices searched per team x node by default (kit options with a finite domain): Pearl's Technique target (user's
+ * recording, ledger 41) and The Herta's Enhanced Skill aim (user, 2026-12-06: most stacks vs the boss).
+ */
+const DEFAULT_KIT_VARIANTS = [
+  'elation:pearl.technique_target=sw|sparxie|yaoguang',
+  ...['herta_anaxa', 'herta_dhpt', 'herta_herta', 'herta_herta_dhpt'].map(t => `${t}:the_herta.aim=most-stacks|boss`),
+].join(';')
 /** Simulated cycles per node: MoC runs to the cap; PF (4-cycle limit) and AS (2,000 AV timer) end themselves. */
 export const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
 
@@ -149,7 +157,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const cycles = num('stage-cycles', CYCLES[mode])
   const baseOv = { cycles, ...(arg('targeting') && { targeting: arg('targeting') }), ...(arg('hp-scale') && { hpScale: num('hp-scale', 1) }) }
   // Pearl's Technique target (the Archetype at battle start): every other member of her team, the scenario's choice first.
-  const kitVariants = parseKitVariants(arg('kit-variants') ?? 'elation:pearl.technique_target=sw|sparxie|yaoguang')
+  const kitVariants = parseKitVariants(arg('kit-variants') ?? DEFAULT_KIT_VARIANTS)
 
   // Settings per candidate x node: stage buff (PF / AS) x kit variants.
   const settingsOf = (teamId: string, node: number): Setting[] => {
