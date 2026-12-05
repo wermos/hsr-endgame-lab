@@ -55,6 +55,8 @@ const DEFAULT_CANDIDATES = [
   '../nousr/archer-team.scenario.json:archer_hyacine',
   '../nousr/archer-team.scenario.json:archer_robin',
   '../nousr/phainon-team.scenario.json:phainon_dhpt_sunday_sparkle',
+  '../nousr/herta-herta.scenario.json:herta_herta',
+  '../nousr/herta-herta.scenario.json:herta_herta_dhpt',
 ]
 /** The default candidates as absolute paths (recon.ts finds a team's scenario here). */
 export const DEFAULT_CANDIDATES_ABS = DEFAULT_CANDIDATES.map(c => resolve(HERE, c))
