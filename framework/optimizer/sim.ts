@@ -15,7 +15,7 @@ import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/t
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
-import { cycleEndAV, stageCost, type StageOutcome } from './objective'
+import { barWidth, cycleEndAV, errorBar, pfPoints, stageCost, type PfScore, type StageOutcome } from './objective'
 
 export interface ScenarioOverrides {
   /** Enemy counts to run (replaces `enemies.counts`). */
@@ -135,7 +135,11 @@ export interface SimOut {
   rate: number
   downed: number
   /** A stage run's outcome and its penalised AV (objective.ts `stageCost`, capped at the scenario's cycles). */
-  stage?: StageOutcome & { cost: number, points?: number, stars?: number }
+  /**
+   * PF / AS: `points` = the game's points (capped), `max` = the node's most, `limitAV` = the node's cycle limit in AV (PF:
+   * objective.ts `uncappedPoints`), `mode` = the stage mode ('pf' | 'as').
+   */
+  stage?: StageOutcome & { cost: number, points?: number, stars?: number, max?: number, limitAV?: number, mode?: string }
   error?: string
 }
 
@@ -145,9 +149,14 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
   try {
     const r = runTeam(sc, t, task.count, { kernel })
     const o = stageOutcome(r)
+    const cyc = sc.enemies.stage?.stage.cycles
+    const sc0 = r.stage?.score
     return {
       id: task.id, total: r.totalDamage, rate: damagePerAv(r.damageByCycle), downed: r.downed.length,
-      ...(o && { stage: { ...o, cost: stageCost(o, cycleEndAV(sc.battle.cycles)), ...(r.stage?.score && { points: r.stage.score.points, stars: r.stage.score.stars }) } }),
+      ...(o && { stage: { ...o, cost: stageCost(o, cycleEndAV(sc.battle.cycles)), ...(sc0 && {
+        points: sc0.points, stars: sc0.stars, max: sc0.max, mode: sc0.mode,
+        ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }),
+      }) } }),
     }
   } catch (e) {
     return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
@@ -164,9 +173,22 @@ export function valueOf(objective: Objective, o: SimOut): number {
   if (!o.stage) throw new Error(`the ${objective} objective needs a stage run (enemies.stage or --stage)`)
   if (objective === 'score') {
     if (o.stage.points === undefined) throw new Error('the score objective needs a Pure Fiction / Apocalyptic Shadow stage')
-    return o.stage.points
+    return stagePoints(o.stage)
   }
   return -o.stage.cost
+}
+
+/**
+ * Which Pure Fiction number the 'score' objective uses (objective.ts `pfPoints`; user 2026-12-06): set once per run by the mode
+ * (`setPfScore`; --starward 'expected', --upgrade / --recon 'uncapped'). Main thread only (`valueOf` runs there). AS is unaffected.
+ */
+let pfScore: PfScore = 'capped'
+export const setPfScore = (how: PfScore): void => { pfScore = how }
+export const getPfScore = (): PfScore => pfScore
+/** A score node's points as the objective counts them: PF under the --pf-score setting, AS as the game gives them. */
+export function stagePoints(s: NonNullable<SimOut['stage']>, how: PfScore = pfScore): number {
+  if (s.points === undefined) return NaN
+  return s.mode === 'pf' ? pfPoints({ ...s, points: s.points }, how, barWidth(errorBar('pf', ''))) : s.points
 }
 
 export interface WorkerConfig { role: 'sim-worker', teams: TeamRef[] }

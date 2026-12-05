@@ -18,6 +18,12 @@
  * Other modes later (Pure Fiction / Apocalyptic Shadow score, maximised): a run's value is sim.ts `valueOf(objective, run)`
  * (higher is better) and a roster's is the evaluator's `aggregate` hook (sim.ts `makeRosterEvaluator`); a score objective
  * adds a case to each and a `rosterTotals`-like aggregate here, nothing else changes.
+ *
+ * Pure Fiction cap [D, user 2026-12-06]: a PF node gives at most 40,000, which hides real value (Elation hits it this patch;
+ * The Herta used to). `--pf-score capped|expected|uncapped` (`pfPoints`): `uncappedPoints` extrapolates a node cleared before
+ * its cycle limit (max x limitAV / clearedAt); `expectedPoints` = E[min(max, uncapped x (1 + e))], e ~ U[-bar, +bar]. Defaults:
+ * 'expected' for --starward decisions, 'uncapped' for --upgrade / --recon (relics outlive the patch). Apocalyptic Shadow (boss
+ * HP share + AV left: practically never saturates) and MoC (penalised AV) need no change.
  */
 
 export const PENALTY = {
@@ -293,6 +299,53 @@ export function scoreTotals(nodes: ScoreNode[], mode: ScoreMode): ScoreTotals {
   const tier = !ok ? 'failed (a node errored)'
     : `${stars} star${stars === 1 ? '' : 's'}${prismatic ? ' + Prismatic' : ''}${next !== undefined ? `, ${fmt(next - points)} short of ${fmt(next)}` : `, ${fmt(points - s.prismatic)} above Prismatic`}${downed ? `, ${downed} downed` : ''}`
   return { cost: ok ? -points : Infinity, points, stars, prismatic, margins, tier, downed }
+}
+
+/**
+ * Pure Fiction node points with the cap lifted [D, user 2026-12-06]. A PF node is worth at most `max` (40,000: Ensemble 8,000 +
+ * two rank >= 3 units 16,000 each, NouSR src/modes/pureFiction.ts); a team that defeats every scoring unit (the stage is cleared)
+ * gets the max however early it finished, so the capped score hides how much margin it has (Elation hits the cap this patch).
+ * Uncapped = max x limitAV / clearedAt for a node cleared at `clearedAt` (limitAV = the node's cycle limit in AV, read from the
+ * stage: `cycleEndAV(cycles.limit, first, later)`, 450 AV for PF's 4 cycles); below the max the points as the game gives them.
+ * Continuous at the boundary (a clear exactly at the limit = max). It measures headroom: how much harder the node could get
+ * before the team drops below the max.
+ */
+export function uncappedPoints(o: { points: number, max?: number, cleared: boolean, clearedAt?: number, limitAV?: number }): number {
+  if (!o.cleared || o.clearedAt === undefined || !(o.clearedAt > 0) || o.max === undefined || o.limitAV === undefined) return o.points
+  return o.max * o.limitAV / o.clearedAt
+}
+
+/**
+ * Expected game points of a node under model error [D, user 2026-12-06]: E over e ~ Uniform[-b, +b] of min(max, uncapped x (1 + e)),
+ * b = the PF error bar (`barWidth(errorBar('pf', ...))`), by the midpoint rule on `n` points (exact to ~1e-6 relative at n = 2000).
+ * Far below the cap: about the points; exactly at the cap: less than the max (in game it would fall short half the time); margin
+ * above the cap earns its way back to the max.
+ */
+export function expectedPoints(uncapped: number, max: number, b: number, n = 2000): number {
+  if (!(b > 0)) return Math.min(max, uncapped)
+  let s = 0
+  for (let i = 0; i < n; i++) s += Math.min(max, uncapped * (1 + (-b + (2 * b * (i + 0.5)) / n)))
+  return s / n
+}
+
+/**
+ * Which PF number the objective uses (`--pf-score`): 'capped' = the game's points; 'uncapped' = `uncappedPoints` (relic
+ * investments: they outlive this patch's cap); 'expected' = `expectedPoints` (what to field this period). Apocalyptic Shadow
+ * (boss HP share + AV left; practically never saturates) and MoC (penalised AV) need no such switch.
+ */
+export type PfScore = 'capped' | 'expected' | 'uncapped'
+
+export function pfScoreOf(s: string | undefined, def: PfScore): PfScore {
+  const v = (s ?? def) as PfScore
+  if (v !== 'capped' && v !== 'expected' && v !== 'uncapped') throw new Error(`--pf-score ${s}: use capped, expected or uncapped`)
+  return v
+}
+
+/** A PF node's points under `how` (b = the PF error bar for 'expected'). */
+export function pfPoints(o: { points: number, max?: number, cleared: boolean, clearedAt?: number, limitAV?: number }, how: PfScore, b: number): number {
+  if (how === 'capped') return o.points
+  const u = uncappedPoints(o)
+  return how === 'uncapped' || o.max === undefined ? u : expectedPoints(u, o.max, b)
 }
 
 /**

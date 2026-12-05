@@ -5,6 +5,8 @@
  *              node dist/optimize.js --scenario ../nousr/archer-team.scenario.json --team archer_fuxuan --stage moc-1036-12-node2
  *   A roster:  node dist/optimize.js --roster ../nousr/a.scenario.json:team,../nousr/b.scenario.json:team
  *   Starward:  node dist/optimize.js --starward moc-1036-12 [--current elation,herta_anaxa,archer_fuxuan] [--top 3]   (starward.ts)
+ *   Upgrade:   node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   (upgrade.ts)
+ *   Recon:     node dist/optimize.js --recon <same files>   (recon.ts)
  *   Options:   [--objective damage|av] [--stage <id>] [--targeting highest-hp|lowest-hp-first|lowest-max-hp-first]
  *              [--members sw,sparxie | elation/sw] [--enemies 1,3,5] [--profile generic-moc] [--cycles 5] [--budget 400]
  *              [--no-spd-floor] [--free-budget N] [--workers N] [--unequipped-only] [--min-level 0] [--same-set 3]
@@ -32,6 +34,7 @@ import type { Build, Move } from './search'
 import { evaluateTeams, makeRosterEvaluator, SimPool, splitKey, workerMain, type Objective, type ScenarioOverrides, type TeamRef, type WorkerConfig } from './sim'
 import { starward } from './starward'
 import { recon } from './recon'
+import { upgrade } from './upgrade'
 
 /** One team's numbers in a roster summary: its objective value summed over its runs, before and after. */
 interface TeamSummary { team: string, scenario: string, before: number, after: number }
@@ -46,6 +49,7 @@ async function main(): Promise<void> {
     ...(arg('targeting') && { targeting: arg('targeting') }),
   }
   if (arg('starward')) { await starward(new URL(import.meta.url), arg('starward')!); return }
+  if (arg('upgrade')) { await upgrade(new URL(import.meta.url), arg('upgrade')!.split(',').map(s => s.trim())); return }
   if (arg('recon')) { await recon(new URL(import.meta.url), arg('recon')!.split(',').map(s => s.trim())); return }
   if (arg('compare')) {
     await compareRosters(arg('compare')!.split(';').map(r => r.split(',').map(s => parseRef(s.trim(), ov))))

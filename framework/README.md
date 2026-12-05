@@ -67,8 +67,29 @@ cd ..\..\framework\optimizer
 node dist/optimize.js --starward moc-1036-12 --json runs/starward-moc-1036-12.json   # or pf-2028-4, as-3023-4
 node dist/optimize.js --starward pf-2028-4 --no-optimize                                # current builds only (seconds)
 node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
-node --test objective.test.ts search.test.ts
+node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts
 ```
+
+**PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.
+`uncapped` = max x the node's cycle limit in AV / clear AV for a node cleared early; `expected` = E[min(max, uncapped x (1 + e))]
+with e uniform over the PF error bar. Defaults: `expected` for `--starward` (this period's decisions), `uncapped` for
+`--upgrade` / `--recon` (relics outlive the cap). Starward tables show the game's points with "(unc. ...)" beside them.
+
+**Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade` and `--recon`: per mode the roster the Starward run
+recommends (else the current one), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
+proxy screen, set-keeping first), each team simulated at every enemy-HP scale (0.96..1.04, as the benefit check), value =
+the best placement's mean gain per mode in error-bar units, summed over modes. "Worth it" = the benefit check would keep it
+(gain > 0 at every scale, >= 1% of the roster's value on average). No SPD / ERR or main-stat refusal; only hard rules (one relic
+per slot, Archer slower than Sparkle).
+
+**Upgrade planner (`--upgrade`, `optimizer/upgrade.ts`):** which relics to level and when to stop. Prefilters the export's
+5-star relics below +15 by a proxy best-case bound (`--top 40`), enumerates the line-count compositions of the rolls left (a
+3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest), and gives per relic
+P(worth it), E[value], the placement it wins and a stop rule by milestone (`--stop-p 0.2`: level on while P(worth it | rolls
+so far) >= 20%). `--spot N` values N relics below the cut to check the prefilter. Cost: up to samples x placements x modes x 5
+scales sims per relic (printed first; 25,185 sims / 45 min for the defaults on 14 workers). `--self-test` checks the engine's
+zero point (a copy of each worn Head put back must change nothing). Recon on the engine: 13,025 sims / 29 min (12 samples x 60 box kinds).
 
 Results and the advice: `optimizer/runs/`, `optimizer/recommendations-2026-12.md`.
 

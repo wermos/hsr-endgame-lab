@@ -1,0 +1,92 @@
+﻿Relic Recon on the value engine — PF points uncapped; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json
+MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_robin, n2 elation [pearl.technique_target=yaoguang], n3 herta_dhpt on the recommended build; node values at scale 1: 234.3 AV, 367.9 AV, 1406.7 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 elation [Euphoria + pearl.technique_target=sw], n2 archer_robin [Delirium], n3 herta_dhpt [Delirium] on the recommended build; node values at scale 1: 44902 pts, 39440 pts, 24160 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 archer_fuxuan [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum], n3 elation [Beaming Bliss + pearl.technique_target=sw] on current builds; node values at scale 1: 941 pts, 3211 pts, 3799 pts
+  baselines: 45 sims in 9 s on 14 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04
+  proxy weights (placement screen; mean over the 5 HP scales): 2340 probe sims in 290 s
+
+14 targets, 60 distinct (set, slot) box kinds x 12 samples; at most 10800 sims
+  720 boxes valued in 1447 s (13025 sims so far)
+
+Box kinds that help (value = sum over modes of the best placement, error-bar units; posShare = share of HP scales with a gain, best placement):
+  Head          Diviner of Distant Reach           helps 11/12, worth 3/12, mean posShare 0.58, E[best | 20 boxes] 0.748 +- 0.179, 120: 1.217   -> PF elation/yaoguang (Yao Guang) x11
+  Feet          Genius of Brilliant Stars          helps 6/12, worth 2/12, mean posShare 0.38, E[best | 20 boxes] 0.600 +- 0.187, 120: 1.089   -> AS archer_fuxuan/rin (Rin Tohsaka) x3; MOC archer_robin/archer (Archer) x2
+  Hands         Ever-Glorious Magical Girl         helps 11/12, worth 1/12, mean posShare 0.60, E[best | 20 boxes] 0.459 +- 0.073, 120: 0.633   -> PF elation/sparxie (Sparxie) x10; PF elation/sw (Silver Wolf LV.999) x1
+  Feet          Ever-Glorious Magical Girl         helps 12/12, worth 2/12, mean posShare 0.70, E[best | 20 boxes] 0.439 +- 0.085, 120: 0.639   -> PF elation/sparxie (Sparxie) x12
+  Feet          Dreamlit Actor                     helps 11/12, worth 0/12, mean posShare 0.67, E[best | 20 boxes] 0.351 +- 0.027, 120: 0.441   -> PF elation/pearl (Pearl) x11
+  Link Rope     Bone Collection's Serene Demesne   helps 11/12, worth 0/12, mean posShare 0.65, E[best | 20 boxes] 0.230 +- 0.030, 120: 0.323   -> PF elation/pearl (Pearl) x5; AS herta_anaxa/tribbie (Tribbie) x3
+  Planar Sphere Giant Tree of Rapt Brooding        helps 3/12, worth 1/12, mean posShare 0.25, E[best | 20 boxes] 0.199 +- 0.158, 120: 0.664   -> MOC elation/pearl (Pearl) x2; PF archer_robin/sparkle (Sparkle) x1
+  Hands         Diviner of Distant Reach           helps 12/12, worth 0/12, mean posShare 0.65, E[best | 20 boxes] 0.163 +- 0.018, 120: 0.225   -> PF elation/yaoguang (Yao Guang) x9; AS elation/yaoguang (Yao Guang) x3
+  Feet          Warrior Goddess of Sun and Thunder helps 4/12, worth 1/12, mean posShare 0.25, E[best | 20 boxes] 0.147 +- 0.046, 120: 0.272   -> PF elation/sparxie (Sparxie) x3; MOC herta_dhpt/tribbie (Tribbie) x1
+  Link Rope     Tengoku@Livestream                 helps 12/12, worth 0/12, mean posShare 0.60, E[best | 20 boxes] 0.142 +- 0.011, 120: 0.176   -> PF elation/pearl (Pearl) x10; AS elation/pearl (Pearl) x2
+  Body          Warrior Goddess of Sun and Thunder helps 1/12, worth 0/12, mean posShare 0.07, E[best | 20 boxes] 0.142 +- 0.104, 120: 0.473   -> MOC herta_dhpt/anaxa (Anaxa) x1
+  Head          Ever-Glorious Magical Girl         helps 12/12, worth 0/12, mean posShare 0.45, E[best | 20 boxes] 0.141 +- 0.034, 120: 0.230   -> PF elation/sparxie (Sparxie) x7; AS elation/sw (Silver Wolf LV.999) x4
+  Link Rope     Izumo Gensei and Takama Divine Rea helps 12/12, worth 0/12, mean posShare 0.58, E[best | 20 boxes] 0.139 +- 0.005, 120: 0.146   -> PF elation/pearl (Pearl) x11; AS elation/pearl (Pearl) x1
+  Link Rope     Punklorde Stage Zero               helps 12/12, worth 0/12, mean posShare 0.68, E[best | 20 boxes] 0.139 +- 0.014, 120: 0.173   -> PF elation/pearl (Pearl) x7; AS elation/pearl (Pearl) x4
+  Hands         Poet of Mourning Collapse          helps 2/12, worth 0/12, mean posShare 0.08, E[best | 20 boxes] 0.131 +- 0.103, 120: 0.429   -> MOC herta_dhpt/tribbie (Tribbie) x1; PF herta_dhpt/tribbie (Tribbie) x1
+  Link Rope     Giant Tree of Rapt Brooding        helps 12/12, worth 0/12, mean posShare 0.55, E[best | 20 boxes] 0.130 +- 0.006, 120: 0.146   -> PF elation/pearl (Pearl) x11; AS elation/pearl (Pearl) x1
+  Link Rope     Broken Keel                        helps 12/12, worth 0/12, mean posShare 0.52, E[best | 20 boxes] 0.125 +- 0.006, 120: 0.146   -> PF elation/pearl (Pearl) x11; AS elation/pearl (Pearl) x1
+  Link Rope     Lushaka, the Sunken Seas           helps 12/12, worth 0/12, mean posShare 0.62, E[best | 20 boxes] 0.125 +- 0.007, 120: 0.146   -> PF elation/pearl (Pearl) x9; AS elation/pearl (Pearl) x3
+  Feet          Sacerdos' Relived Ordeal           helps 1/12, worth 0/12, mean posShare 0.07, E[best | 20 boxes] 0.122 +- 0.101, 120: 0.406   -> MOC herta_dhpt/tribbie (Tribbie) x1
+  Hands         The Wind-Soaring Valorous          helps 9/12, worth 0/12, mean posShare 0.55, E[best | 20 boxes] 0.108 +- 0.051, 120: 0.244   -> AS elation/yaoguang (Yao Guang) x7; PF elation/sparxie (Sparxie) x2
+  Feet          Diviner of Distant Reach           helps 12/12, worth 0/12, mean posShare 0.78, E[best | 20 boxes] 0.095 +- 0.036, 120: 0.221   -> AS elation/yaoguang (Yao Guang) x10; PF elation/yaoguang (Yao Guang) x2
+  Planar Sphere Sprightly Vonwacq                  helps 3/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.089 +- 0.039, 120: 0.201   -> AS archer_fuxuan/rin (Rin Tohsaka) x1; PF archer_robin/sparkle (Sparkle) x1
+  Body          Diviner of Distant Reach           helps 11/12, worth 0/12, mean posShare 0.62, E[best | 20 boxes] 0.087 +- 0.019, 120: 0.142   -> AS elation/yaoguang (Yao Guang) x7; PF elation/yaoguang (Yao Guang) x4
+  Head          Warrior Goddess of Sun and Thunder helps 3/12, worth 0/12, mean posShare 0.15, E[best | 20 boxes] 0.085 +- 0.034, 120: 0.148   -> PF elation/sparxie (Sparxie) x3
+  Head          Scholar Lost in Erudition          helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.082 +- 0.051, 120: 0.240   -> MOC herta_dhpt/tribbie (Tribbie) x1; AS herta_anaxa/the_herta (The Herta) x1
+  Hands         Dreamlit Actor                     helps 12/12, worth 0/12, mean posShare 0.65, E[best | 20 boxes] 0.067 +- 0.001, 120: 0.071   -> PF elation/pearl (Pearl) x10; AS elation/pearl (Pearl) x1
+  Planar Sphere Punklorde Stage Zero               helps 12/12, worth 0/12, mean posShare 0.80, E[best | 20 boxes] 0.060 +- 0.024, 120: 0.133   -> AS elation/sw (Silver Wolf LV.999) x11; PF archer_robin/sparkle (Sparkle) x1
+  Hands         Sacerdos' Relived Ordeal           helps 6/12, worth 0/12, mean posShare 0.27, E[best | 20 boxes] 0.059 +- 0.014, 120: 0.095   -> AS archer_fuxuan/sparkle (Sparkle) x3; PF archer_robin/sparkle (Sparkle) x2
+  Planar Sphere Lushaka, the Sunken Seas           helps 4/12, worth 0/12, mean posShare 0.18, E[best | 20 boxes] 0.056 +- 0.024, 120: 0.138   -> AS archer_fuxuan/sparkle (Sparkle) x2; PF archer_robin/sparkle (Sparkle) x1
+  Body          Eagle of Twilight Line             helps 2/12, worth 0/12, mean posShare 0.08, E[best | 20 boxes] 0.043 +- 0.032, 120: 0.135   -> PF herta_dhpt/anaxa (Anaxa) x1; AS herta_anaxa/anaxa (Anaxa) x1
+  Planar Sphere Izumo Gensei and Takama Divine Rea helps 2/12, worth 0/12, mean posShare 0.15, E[best | 20 boxes] 0.042 +- 0.032, 120: 0.140   -> MOC elation/pearl (Pearl) x1; PF archer_robin/sparkle (Sparkle) x1
+  Planar Sphere Bone Collection's Serene Demesne   helps 4/12, worth 0/12, mean posShare 0.25, E[best | 20 boxes] 0.039 +- 0.030, 120: 0.131   -> MOC elation/pearl (Pearl) x3; PF archer_robin/sparkle (Sparkle) x1
+  Hands         Scholar Lost in Erudition          helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.039 +- 0.031, 120: 0.128   -> AS herta_anaxa/the_herta (The Herta) x2
+  Body          Sacerdos' Relived Ordeal           helps 1/12, worth 0/12, mean posShare 0.05, E[best | 20 boxes] 0.037 +- 0.028, 120: 0.124   -> PF archer_robin/sparkle (Sparkle) x1
+  Planar Sphere Broken Keel                        helps 4/12, worth 0/12, mean posShare 0.28, E[best | 20 boxes] 0.037 +- 0.028, 120: 0.123   -> MOC elation/pearl (Pearl) x3; PF archer_robin/sparkle (Sparkle) x1
+  Feet          Self-Enshrouded Recluse            helps 10/12, worth 0/12, mean posShare 0.67, E[best | 20 boxes] 0.034 +- 0.005, 120: 0.047   -> AS elation/yaoguang (Yao Guang) x10
+  Hands         Self-Enshrouded Recluse            helps 8/12, worth 0/12, mean posShare 0.43, E[best | 20 boxes] 0.031 +- 0.004, 120: 0.043   -> AS elation/yaoguang (Yao Guang) x6; PF herta_dhpt/dhpt (Dan Heng • Permansor Terrae) x2
+  Body          Dreamlit Actor                     helps 2/12, worth 0/12, mean posShare 0.10, E[best | 20 boxes] 0.031 +- 0.015, 120: 0.069   -> PF elation/pearl (Pearl) x2
+  Head          The Wind-Soaring Valorous          helps 5/12, worth 0/12, mean posShare 0.17, E[best | 20 boxes] 0.030 +- 0.016, 120: 0.079   -> AS archer_fuxuan/rin (Rin Tohsaka) x3; PF archer_robin/robin (Robin) x1
+  Feet          The Wind-Soaring Valorous          helps 6/12, worth 0/12, mean posShare 0.40, E[best | 20 boxes] 0.025 +- 0.003, 120: 0.030   -> AS elation/yaoguang (Yao Guang) x6
+  Head          Dreamlit Actor                     helps 1/12, worth 0/12, mean posShare 0.05, E[best | 20 boxes] 0.025 +- 0.020, 120: 0.083   -> PF elation/pearl (Pearl) x1
+  Link Rope     Sprightly Vonwacq                  helps 8/12, worth 0/12, mean posShare 0.37, E[best | 20 boxes] 0.024 +- 0.003, 120: 0.030   -> AS elation/yaoguang (Yao Guang) x4; AS archer_fuxuan/rin (Rin Tohsaka) x4
+  Head          Genius of Brilliant Stars          helps 11/12, worth 0/12, mean posShare 0.35, E[best | 20 boxes] 0.019 +- 0.003, 120: 0.028   -> AS archer_fuxuan/rin (Rin Tohsaka) x11
+  Body          Self-Enshrouded Recluse            helps 5/12, worth 0/12, mean posShare 0.18, E[best | 20 boxes] 0.018 +- 0.004, 120: 0.030   -> PF herta_dhpt/dhpt (Dan Heng • Permansor Terrae) x3; AS elation/yaoguang (Yao Guang) x2
+  Head          Self-Enshrouded Recluse            helps 9/12, worth 0/12, mean posShare 0.22, E[best | 20 boxes] 0.017 +- 0.005, 120: 0.036   -> AS archer_fuxuan/rin (Rin Tohsaka) x6; PF herta_dhpt/dhpt (Dan Heng • Permansor Terrae) x2
+  Body          Ever-Glorious Magical Girl         helps 3/12, worth 0/12, mean posShare 0.17, E[best | 20 boxes] 0.015 +- 0.006, 120: 0.030   -> AS elation/sw (Silver Wolf LV.999) x3
+  Body          The Wind-Soaring Valorous          helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.013 +- 0.007, 120: 0.029   -> AS elation/yaoguang (Yao Guang) x2
+  Feet          Eagle of Twilight Line             helps 2/12, worth 0/12, mean posShare 0.12, E[best | 20 boxes] 0.010 +- 0.007, 120: 0.031   -> MOC herta_dhpt/anaxa (Anaxa) x1; PF herta_dhpt/anaxa (Anaxa) x1
+  Hands         Genius of Brilliant Stars          helps 10/12, worth 0/12, mean posShare 0.17, E[best | 20 boxes] 0.009 +- 0.001, 120: 0.012   -> AS archer_fuxuan/rin (Rin Tohsaka) x10
+  Planar Sphere Tengoku@Livestream                 helps 2/12, worth 0/12, mean posShare 0.10, E[best | 20 boxes] 0.009 +- 0.006, 120: 0.029   -> MOC elation/sparxie (Sparxie) x2
+  Body          Genius of Brilliant Stars          helps 2/12, worth 0/12, mean posShare 0.05, E[best | 20 boxes] 0.005 +- 0.003, 120: 0.014   -> AS archer_fuxuan/rin (Rin Tohsaka) x2
+  Body          Poet of Mourning Collapse          helps 1/12, worth 0/12, mean posShare 0.02, E[best | 20 boxes] 0.004 +- 0.003, 120: 0.014   -> PF herta_dhpt/tribbie (Tribbie) x1
+  Head          Eagle of Twilight Line             helps 1/12, worth 0/12, mean posShare 0.02, E[best | 20 boxes] 0.003 +- 0.002, 120: 0.010   -> AS herta_anaxa/anaxa (Anaxa) x1
+  Feet          Scholar Lost in Erudition          helps 1/12, worth 0/12, mean posShare 0.07, E[best | 20 boxes] 0.003 +- 0.002, 120: 0.008   -> PF herta_dhpt/the_herta (The Herta) x1
+  Feet          Poet of Mourning Collapse          helps 2/12, worth 0/12, mean posShare 0.08, E[best | 20 boxes] 0.002 +- 0.001, 120: 0.006   -> PF herta_dhpt/tribbie (Tribbie) x2
+  Head          Sacerdos' Relived Ordeal           helps 1/12, worth 0/12, mean posShare 0.03, E[best | 20 boxes] 0.001 +- 0.001, 120: 0.002   -> PF archer_robin/sparkle (Sparkle) x1
+  Hands         Eagle of Twilight Line             helps 1/12, worth 0/12, mean posShare 0.07, E[best | 20 boxes] 0.000 +- 0.000, 120: 0.000   -> MOC herta_dhpt/anaxa (Anaxa) x1
+
+Per target, all 120 boxes on it: expected gain to the account (best placement anywhere, summed over modes), error-bar units, +- bootstrap s.e.:
+  Yao Guang                      2.035 +- 0.232   Head 1.217, Hands 0.225, Body 0.142, Feet 0.221, Sphere 0.201, Rope 0.030   [Diviner of Distant Reach / Sprightly Vonwacq]
+  Silver Wolf LV.999             1.838 +- 0.103   Head 0.230, Hands 0.633, Body 0.030, Feet 0.639, Sphere 0.133, Rope 0.173   [Ever-Glorious Magical Girl / Punklorde Stage Zero]
+  Sparxie                        1.737 +- 0.091   Head 0.230, Hands 0.633, Body 0.030, Feet 0.639, Sphere 0.029, Rope 0.176   [Ever-Glorious Magical Girl / Tengoku@Livestream]
+  Hyacine                        1.703 +- 0.433   Head 0.148, Hands 0.000, Body 0.473, Feet 0.272, Sphere 0.664, Rope 0.146   [Warrior Goddess of Sun and Thunder / Giant Tree of Rapt Brooding]
+  Rin Tohsaka                    1.413 +- 0.219   Head 0.028, Hands 0.012, Body 0.014, Feet 1.089, Sphere 0.123, Rope 0.146   [Genius of Brilliant Stars / Broken Keel]
+  Archer                         1.349 +- 0.210   Head 0.028, Hands 0.012, Body 0.014, Feet 1.089, Sphere 0.029, Rope 0.176   [Genius of Brilliant Stars / Tengoku@Livestream]
+  Fu Xuan                        1.161 +- 0.264   Head 0.148, Hands 0.000, Body 0.473, Feet 0.272, Sphere 0.123, Rope 0.146   [Warrior Goddess of Sun and Thunder / Broken Keel]
+  Sparkle                        0.911 +- 0.224   Head 0.002, Hands 0.095, Body 0.124, Feet 0.406, Sphere 0.138, Rope 0.146   [Sacerdos' Relived Ordeal / Lushaka, the Sunken Seas]
+  Tribbie                        0.903 +- 0.237   Head 0.000, Hands 0.429, Body 0.014, Feet 0.006, Sphere 0.131, Rope 0.323   [Poet of Mourning Collapse / Bone Collection's Serene Demesne]
+  Pearl                          0.895 +- 0.096   Head 0.083, Hands 0.071, Body 0.069, Feet 0.441, Sphere 0.201, Rope 0.030   [Dreamlit Actor / Sprightly Vonwacq]
+  The Herta                      0.663 +- 0.150   Head 0.240, Hands 0.128, Body 0.000, Feet 0.008, Sphere 0.140, Rope 0.146   [Scholar Lost in Erudition / Izumo Gensei and Takama Divine Realm]
+  Robin                          0.614 +- 0.110   Head 0.079, Hands 0.244, Body 0.029, Feet 0.030, Sphere 0.201, Rope 0.030   [The Wind-Soaring Valorous / Sprightly Vonwacq]
+  Anaxa                          0.462 +- 0.100   Head 0.010, Hands 0.000, Body 0.135, Feet 0.031, Sphere 0.140, Rope 0.146   [Eagle of Twilight Line / Izumo Gensei and Takama Divine Realm]
+  Dan Heng • Permansor Terrae    0.440 +- 0.047   Head 0.036, Hands 0.043, Body 0.030, Feet 0.047, Sphere 0.138, Rope 0.146   [Self-Enshrouded Recluse / Lushaka, the Sunken Seas]
+
+Best allocation of 120 boxes (one stored relic per slot type; up to 3 targets, boxes in steps of 10): 2.885 +- 0.300 error bars
+  Yao Guang                        60 boxes -> keep its Head, Body, Planar Sphere (1.408)
+  Silver Wolf LV.999               20 boxes -> keep its Hands (0.459)
+  Archer                           40 boxes -> keep its Feet, Link Rope (1.018)
+
+13025 sims, 1746 s
+wrote runs/recon-2026-12-value.json

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleOfAV, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, OVER_TARGET, PENALTY, rankAssignments,
-  rankBy, remainingShare, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeResult, type StageOutcome,
+  rankBy, remainingShare, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeResult, type StageOutcome,
 } from './objective.ts'
 
 const cleared = (at: number, extra: Partial<StageOutcome> = {}): StageOutcome => ({
@@ -230,4 +230,42 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.deepEqual(rosterRange('moc', ['elation'], [0]), [0, 0], 'no negative cycles')
   const [lo, hi] = rosterRange('as', ['a', 'b'], [3000, 4000])
   assert.ok(Math.abs(lo - 6650) < 1e-6 && Math.abs(hi - 7350) < 1e-6)
+})
+test('PF uncapped points: max x limitAV / clearedAt when cleared, the points otherwise, continuous at the limit (user 2026-12-06)', () => {
+  const limitAV = cycleEndAV(4) // 450: PF's 4 cycles (read from the stage in sim.ts)
+  assert.equal(limitAV, 450)
+  assert.equal(uncappedPoints({ points: 40000, max: 40000, cleared: true, clearedAt: 450, limitAV }), 40000)
+  assert.equal(uncappedPoints({ points: 40000, max: 40000, cleared: true, clearedAt: 225, limitAV }), 80000)
+  assert.ok(Math.abs(uncappedPoints({ points: 40000, max: 40000, cleared: true, clearedAt: 449.999, limitAV }) - 40000) < 0.1)
+  assert.equal(uncappedPoints({ points: 31200, max: 40000, cleared: false, limitAV }), 31200)
+  // AS-like data without a limit or max: unchanged
+  assert.equal(uncappedPoints({ points: 3400, cleared: true, clearedAt: 300 }), 3400)
+})
+
+test('PF expected points under the error bar: E over U[-b, b] of min(max, uncapped x (1 + e))', () => {
+  const closed = (u: number, M: number, b: number) => {
+    if (u * (1 + b) <= M) return u
+    if (u * (1 - b) >= M) return M
+    const e = M / u - 1
+    return ((u * ((e - -b) + (e * e - b * b) / 2)) + M * (b - e)) / (2 * b)
+  }
+  for (const u of [20000, 38000, 39500, 40000, 41000, 42000, 60000]) {
+    assert.ok(Math.abs(expectedPoints(u, 40000, 0.05) - closed(u, 40000, 0.05)) < 1e-3, `u=${u}: ${expectedPoints(u, 40000, 0.05)} vs ${closed(u, 40000, 0.05)}`)
+  }
+  assert.ok(Math.abs(expectedPoints(30000, 40000, 0.05) - 30000) < 1e-6) // far below the cap: the points
+  assert.ok(expectedPoints(40000, 40000, 0.05) < 40000 - 400) // at the cap: short half the time
+  assert.ok(Math.abs(expectedPoints(40000, 40000, 0.05) - 39500) < 1e-3) // exactly 40,000 x (1 - b/4)
+  assert.equal(expectedPoints(42200, 40000, 0.05), 40000) // margin above the cap: back to the max
+  assert.ok(expectedPoints(41000, 40000, 0.05) > expectedPoints(40000, 40000, 0.05)) // monotone in headroom
+})
+
+test('pfPoints switch and --pf-score parsing', () => {
+  const o = { points: 40000, max: 40000, cleared: true, clearedAt: 300, limitAV: 450 }
+  assert.equal(pfPoints(o, 'capped', 0.05), 40000)
+  assert.equal(pfPoints(o, 'uncapped', 0.05), 60000)
+  assert.equal(pfPoints(o, 'expected', 0.05), 40000)
+  assert.ok(Math.abs(pfPoints({ ...o, clearedAt: 450 }, 'expected', 0.05) - 39500) < 1e-3)
+  assert.equal(pfScoreOf(undefined, 'expected'), 'expected')
+  assert.equal(pfScoreOf('uncapped', 'expected'), 'uncapped')
+  assert.throws(() => pfScoreOf('raw', 'expected'))
 })

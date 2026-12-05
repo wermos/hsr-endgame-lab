@@ -1,0 +1,70 @@
+﻿Upgrade planner — PROVISIONAL (engine still changing); PF points counted uncapped; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json
+MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_robin, n2 elation [pearl.technique_target=yaoguang], n3 herta_dhpt on the recommended build; node values at scale 1: 234.3 AV, 367.9 AV, 1406.7 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 elation [Euphoria + pearl.technique_target=sw], n2 archer_robin [Delirium], n3 herta_dhpt [Delirium] on the recommended build; node values at scale 1: 44902 pts, 39440 pts, 24160 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 archer_fuxuan [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum], n3 elation [Beaming Bliss + pearl.technique_target=sw] on current builds; node values at scale 1: 941 pts, 3211 pts, 3799 pts
+  baselines: 45 sims in 8 s on 14 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04
+  proxy weights (placement screen; mean over the 5 HP scales): 2340 probe sims in 307 s
+  export: archive_output-2026-12-05T22-32-53.json
+
+Prefilter: 2153 five-star relics below +15 (0 unreadable); 1926 have a positive best-case proxy bound; top 40 kept (bound 2.478 .. 1.680 error bars) + 8 spot-check relics below the cut
+    bound 2.478 13399 Head Sacerdos' Relived Ordeal HP: MOC herta_dhpt/tribbie (Tribbie) 0.773; PF archer_robin/sparkle (Sparkle) 1.704
+    bound 2.380 14986 Planar Sphere Giant Tree of Rapt Brooding Quantum DMG Boost: MOC archer_robin/rin (Rin Tohsaka) 0.282; PF archer_robin/sparkle (Sparkle) 1.648; AS herta_anaxa/hyacine (Hyacine) 0.451
+    bound 2.298 14893 Planar Sphere Bone Collection's Serene Demesne DEF: MOC herta_dhpt/tribbie (Tribbie) 0.573; PF archer_robin/sparkle (Sparkle) 1.680; AS elation/pearl (Pearl) 0.045
+    bound 2.263 19950 Planar Sphere Bone Collection's Serene Demesne HP: MOC herta_dhpt/tribbie (Tribbie) 0.828; PF archer_robin/sparkle (Sparkle) 1.399; AS herta_anaxa/tribbie (Tribbie) 0.037
+    bound 2.246 16608 Planar Sphere Bone Collection's Serene Demesne HP: MOC herta_dhpt/tribbie (Tribbie) 0.821; PF archer_robin/sparkle (Sparkle) 1.391; AS elation/pearl (Pearl) 0.033
+    bound 2.157 16571 Planar Sphere Bone Collection's Serene Demesne Quantum DMG Boost: MOC herta_dhpt/tribbie (Tribbie) 0.698; PF archer_robin/sparkle (Sparkle) 1.424; AS elation/pearl (Pearl) 0.035
+    bound 2.060 6268 Feet The Wind-Soaring Valorous SPD: MOC herta_dhpt/tribbie (Tribbie) 1.306; PF archer_robin/robin (Robin) 0.754
+    bound 2.055 9256 Feet The Wind-Soaring Valorous SPD: MOC herta_dhpt/tribbie (Tribbie) 1.306; PF archer_robin/robin (Robin) 0.749
+    bound 2.022 21019 Planar Sphere City of Converging Stars Quantum DMG Boost: MOC archer_robin/rin (Rin Tohsaka) 0.297; PF archer_robin/sparkle (Sparkle) 1.680; AS elation/pearl (Pearl) 0.045
+    bound 2.012 7627 Planar Sphere Sigonia, the Unclaimed Desolation Quantum DMG Boost: MOC archer_robin/rin (Rin Tohsaka) 0.287; PF archer_robin/sparkle (Sparkle) 1.680; AS elation/pearl (Pearl) 0.045
+  planned: 1152 simulated compositions x up to 6 placements x 5 HP scales = at most 34560 sims (fewer: shared builds are cached)
+  [1/48]  13399 Head          +0 Sacerdos' Relived Ordeal   HP                 bound 2.478  P(worth)   7%  E 0.197  24/56 comps, 480 sims, 46 s  -> do not level (P(worth it) 7% < 20%)
+  [2/48]  14986 Planar Sphere +0 Giant Tree of Rapt Broodin Quantum DMG Boost  bound 2.380  P(worth)  82%  E 0.626  24/56 comps, 480 sims, 52 s  -> level to +3, then continue whatever the roll (DEF 76%, ATK% 76%, SPD 96%, Effect RES 80%)
+  [3/48]  14893 Planar Sphere +0 Bone Collection's Serene D DEF                bound 2.298  P(worth)   1%  E 0.135  24/56 comps, 600 sims, 67 s  -> do not level (P(worth it) 1% < 20%)
+  [4/48]  19950 Planar Sphere +0 Bone Collection's Serene D HP                 bound 2.263  P(worth)   2%  E 0.157  24/35 comps, 480 sims, 46 s  -> do not level (P(worth it) 2% < 20%)
+  [5/48]  16608 Planar Sphere +0 Bone Collection's Serene D HP                 bound 2.246  P(worth)   1%  E 0.227  24/35 comps, 480 sims, 45 s  -> do not level (P(worth it) 1% < 20%)
+  [6/48]  16571 Planar Sphere +0 Bone Collection's Serene D Quantum DMG Boost  bound 2.157  P(worth)   2%  E 0.240  24/35 comps, 480 sims, 30 s  -> do not level (P(worth it) 2% < 20%)
+  [7/48]   6268 Feet          +0 The Wind-Soaring Valorous  SPD                bound 2.060  P(worth)   0%  E 0.000  24/56 comps, 360 sims, 35 s  -> do not level: no outcome wins
+  [8/48]   9256 Feet          +0 The Wind-Soaring Valorous  SPD                bound 2.055  P(worth)   0%  E 0.000  24/56 comps, 360 sims, 35 s  -> do not level: no outcome wins
+  [9/48]  21019 Planar Sphere +0 City of Converging Stars   Quantum DMG Boost  bound 2.022  P(worth)   1%  E 0.052  24/56 comps, 480 sims, 39 s  -> do not level (P(worth it) 1% < 20%)
+  [10/48]   7627 Planar Sphere +0 Sigonia, the Unclaimed Des Quantum DMG Boost  bound 2.012  P(worth)   4%  E 0.085  24/56 comps, 480 sims, 38 s  -> do not level (P(worth it) 4% < 20%)
+  [11/48]  25752 Feet          +0 Warrior Goddess of Sun and SPD                bound 1.994  P(worth)   0%  E 0.028  24/56 comps, 360 sims, 38 s  -> do not level: no outcome wins
+  [12/48]   4730 Feet          +0 The Wind-Soaring Valorous  SPD                bound 1.993  P(worth)   0%  E 0.000  24/56 comps, 360 sims, 37 s  -> do not level: no outcome wins
+  [13/48]  13329 Head          +0 Sacerdos' Relived Ordeal   HP                 bound 1.990  P(worth)   4%  E 0.143  24/35 comps, 480 sims, 45 s  -> do not level (P(worth it) 4% < 20%)
+  [14/48]  16656 Head          +0 Sacerdos' Relived Ordeal   HP                 bound 1.938  P(worth)   6%  E 0.186  24/35 comps, 480 sims, 48 s  -> do not level (P(worth it) 6% < 20%)
+  [15/48]  13437 Head          +3 Sacerdos' Relived Ordeal   HP                 bound 1.922  P(worth)   1%  E 0.087  24/35 comps, 480 sims, 47 s  -> do not level (P(worth it) 1% < 20%)
+  [16/48]  17324 Head          +0 Sacerdos' Relived Ordeal   HP                 bound 1.922  P(worth)   1%  E 0.084  24/35 comps, 480 sims, 46 s  -> do not level (P(worth it) 1% < 20%)
+  [17/48]  16582 Planar Sphere +0 Bone Collection's Serene D Imaginary DMG Boost bound 1.905  P(worth)   1%  E 0.135  24/35 comps, 480 sims, 60 s  -> do not level (P(worth it) 1% < 20%)
+  [18/48]  14179 Planar Sphere +0 Broken Keel                Imaginary DMG Boost bound 1.873  P(worth)   1%  E 0.077  24/56 comps, 600 sims, 64 s  -> do not level (P(worth it) 1% < 20%)
+  [19/48]  29863 Planar Sphere +0 Amphoreus, The Eternal Lan Fire DMG Boost     bound 1.862  P(worth)   9%  E 0.177  24/56 comps, 480 sims, 65 s  -> do not level (P(worth it) 9% < 20%)
+  [20/48]  21114 Planar Sphere +0 City of Converging Stars   Imaginary DMG Boost bound 1.857  P(worth)   1%  E 0.118  24/56 comps, 480 sims, 46 s  -> do not level (P(worth it) 1% < 20%)
+  [21/48]  14925 Planar Sphere +0 Bone Collection's Serene D Imaginary DMG Boost bound 1.852  P(worth)   2%  E 0.087  24/35 comps, 600 sims, 77 s  -> do not level (P(worth it) 2% < 20%)
+  [22/48]  27290 Planar Sphere +0 Amphoreus, The Eternal Lan Wind DMG Boost     bound 1.850  P(worth)   4%  E 0.070  24/56 comps, 480 sims, 46 s  -> do not level (P(worth it) 4% < 20%)
+  [23/48]  19900 Planar Sphere +0 Giant Tree of Rapt Broodin Lightning DMG Boost bound 1.850  P(worth)  67%  E 0.550  24/35 comps, 360 sims, 55 s  -> level to +3 (adds the known 4th line CRIT Rate); then level to +6, then continue whatever the roll (HP 54%, SPD 97%, Effect RES 56%, CRIT Rate 61%)
+  [24/48]   9520 Planar Sphere +0 Sigonia, the Unclaimed Des Imaginary DMG Boost bound 1.843  P(worth)   1%  E 0.162  24/56 comps, 480 sims, 45 s  -> do not level (P(worth it) 1% < 20%)
+  [25/48]   1503 Planar Sphere +0 Fleet of the Ageless       Ice DMG Boost      bound 1.832  P(worth)   1%  E 0.065  24/56 comps, 480 sims, 43 s  -> do not level (P(worth it) 1% < 20%)
+  [26/48]  22425 Planar Sphere +0 Amphoreus, The Eternal Lan Lightning DMG Boost bound 1.827  P(worth)   1%  E 0.069  24/56 comps, 480 sims, 40 s  -> do not level (P(worth it) 1% < 20%)
+  [27/48]  25689 Planar Sphere +0 Penacony, Land of the Drea Lightning DMG Boost bound 1.822  P(worth)   4%  E 0.178  24/56 comps, 480 sims, 40 s  -> do not level (P(worth it) 4% < 20%)
+  [28/48]   9815 Planar Sphere +0 The Wondrous BananAmusemen DEF                bound 1.816  P(worth)   1%  E 0.065  24/56 comps, 480 sims, 39 s  -> do not level (P(worth it) 1% < 20%)
+  [29/48]  23667 Planar Sphere +0 Talia: Kingdom of Banditry Physical DMG Boost bound 1.815  P(worth)   1%  E 0.069  24/56 comps, 480 sims, 39 s  -> do not level (P(worth it) 1% < 20%)
+  [30/48]  19529 Planar Sphere +0 Giant Tree of Rapt Broodin Ice DMG Boost      bound 1.799  P(worth)  67%  E 0.537  24/35 comps, 360 sims, 48 s  -> level to +3 (adds the known 4th line Effect RES); then level to +6, then continue whatever the roll (DEF% 61%, SPD 96%, CRIT Rate 58%, Effect RES 52%)
+  [31/48]  19679 Planar Sphere +0 Bone Collection's Serene D Physical DMG Boost bound 1.799  P(worth)   0%  E 0.129  24/35 comps, 480 sims, 55 s  -> do not level (P(worth it) 0% < 20%)
+  [32/48]  16577 Planar Sphere +0 Bone Collection's Serene D DEF                bound 1.796  P(worth)   1%  E 0.021  24/35 comps, 600 sims, 66 s  -> do not level (P(worth it) 1% < 20%)
+  [33/48]  15219 Planar Sphere +0 Broken Keel                Imaginary DMG Boost bound 1.791  P(worth)   2%  E 0.072  24/56 comps, 600 sims, 44 s  -> do not level (P(worth it) 2% < 20%)
+  [34/48]  25659 Planar Sphere +0 Amphoreus, The Eternal Lan Imaginary DMG Boost bound 1.791  P(worth)   3%  E 0.076  24/56 comps, 480 sims, 40 s  -> do not level (P(worth it) 3% < 20%)
+  [35/48]  23570 Planar Sphere +0 Sprightly Vonwacq          ATK                bound 1.778  P(worth)   0%  E 0.060  24/35 comps, 480 sims, 24 s  -> do not level (P(worth it) 0% < 20%)
+  [36/48]  23653 Planar Sphere +0 Sprightly Vonwacq          ATK                bound 1.771  P(worth)   1%  E 0.046  24/35 comps, 480 sims, 26 s  -> do not level (P(worth it) 1% < 20%)
+  [37/48]  14849 Planar Sphere +0 Giant Tree of Rapt Broodin Lightning DMG Boost bound 1.743  P(worth)  68%  E 0.538  24/35 comps, 360 sims, 50 s  -> level to +3 (adds the known 4th line HP); then level to +6, then continue whatever the roll (HP% 63%, SPD 95%, Effect RES 51%, HP 62%)
+  [38/48]  23406 Planar Sphere +0 Sprightly Vonwacq          ATK                bound 1.730  P(worth)  43%  E 0.710  24/35 comps, 600 sims, 74 s  -> level to +3 (adds the known 4th line CRIT Rate); then level to +6, then continue whatever the roll (HP 32%, DEF 33%, SPD 71%, CRIT Rate 35%)
+  [39/48]  29848 Planar Sphere +0 Tengoku@Livestream         ATK                bound 1.696  P(worth)   2%  E 0.053  24/35 comps, 600 sims, 51 s  -> do not level (P(worth it) 2% < 20%)
+  [40/48]  17054 Body          +0 Scholar Lost in Erudition  CRIT DMG           bound 1.680  P(worth)   0%  E 0.000  24/35 comps, 360 sims, 42 s  -> do not level: no outcome wins
+  [41/48] SPOT  30108 Planar Sphere +0 Sprightly Vonwacq          Quantum DMG Boost  bound 1.675  P(worth)  51%  E 0.725  24/35 comps, 720 sims, 100 s  -> level to +3 (adds the known 4th line ATK%); then level to +6, then continue whatever the roll (SPD 80%, CRIT Rate 43%, Effect RES 39%, ATK% 41%)
+  [42/48] SPOT  13998 Planar Sphere +0 The Wondrous BananAmusemen Quantum DMG Boost  bound 1.661  P(worth)   1%  E 0.050  24/35 comps, 480 sims, 43 s  -> do not level (P(worth it) 1% < 20%)
+  [43/48] SPOT  22234 Feet          +0 Ever-Glorious Magical Girl SPD                bound 1.657  P(worth)   0%  E 0.024  24/35 comps, 360 sims, 71 s  -> do not level: no outcome wins
+  [44/48] SPOT   7591 Planar Sphere +0 Izumo Gensei and Takama Di Imaginary DMG Boost bound 1.654  P(worth)   1%  E 0.046  24/35 comps, 600 sims, 65 s  -> do not level (P(worth it) 1% < 20%)
+  [45/48] SPOT  16787 Planar Sphere +0 The Wondrous BananAmusemen Wind DMG Boost     bound 1.494  P(worth)   1%  E 0.047  24/35 comps, 360 sims, 39 s  -> do not level (P(worth it) 1% < 20%)
+  [46/48] SPOT  16635 Body          +0 Scholar Lost in Erudition  CRIT DMG           bound 1.117  P(worth)   0%  E 0.000  24/35 comps, 360 sims, 38 s  -> do not level: no outcome wins
+  [47/48] SPOT  29270 Body          +0 Guard of Wuthering Snow    Outgoing Healing Boost bound 0.010  P(worth)   0%  E 0.030  24/56 comps, 360 sims, 39 s  -> do not level: no outcome wins
+  [48/48] SPOT  27176 Planar Sphere +0 Punklorde Stage Zero       DEF                bound 0.150  P(worth)   0%  E 0.030  24/35 comps, 480 sims, 93 s  -> do not level: no outcome wins
+
+25185 sims, 44.6 min; wrote runs/upgrade-2026-12-06.md and runs/upgrade-2026-12-05.json

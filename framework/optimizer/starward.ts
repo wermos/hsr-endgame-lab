@@ -32,13 +32,14 @@ import {
   setPlansOf, subBuild, type Prediction,
 } from './core'
 import {
-  bestPerRoster, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
+  bestPerRoster, errorBar, gameCycles, pfScoreOf, keepScore, keepWithin, mergeBuilds, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
+import { scaledJudge } from './value'
 import type { Build, Evaluation, SearchResult } from './search'
-import { evaluateTeams, makeRosterEvaluator, rosterKey, SimPool, splitKey, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
+import { evaluateTeams, getPfScore, makeRosterEvaluator, rosterKey, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
 const HERE = resolve(import.meta.dirname, '..')
 /**
@@ -59,7 +60,7 @@ const DEFAULT_CANDIDATES = [
 export const DEFAULT_CANDIDATES_ABS = DEFAULT_CANDIDATES.map(c => resolve(HERE, c))
 const NODES = 3
 /** Simulated cycles per node: MoC runs to the cap; PF (4-cycle limit) and AS (2,000 AV timer) end themselves. */
-const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
+export const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
 
 /** One run setting of a team on a node. */
 interface Setting { label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>> }
@@ -102,7 +103,8 @@ function specFor(mode: Mode): ModeSpec {
     node: (e) => {
       const s = e?.stages?.[0]
       if (!e || e.error || !s || s.points === undefined) return { cost: Infinity, cleared: false, downed: 0, points: NaN }
-      return { cost: -s.points, cleared: s.cleared, downed: s.downed, points: s.points }
+      const points = stagePoints(s)
+      return { cost: -points, cleared: s.cleared, downed: s.downed, points }
     },
     totals: (ns) => scoreTotals(ns, mode),
     headline: (t) => t.points ?? NaN,
@@ -135,6 +137,9 @@ function parseKitVariants(s: string | undefined): Map<string, Array<{ member: st
 export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const t0 = performance.now()
   const mode = modeOf(prefix)
+  // PF points as decisions for this period count them (objective.ts `pfPoints`; user 2026-12-06): expected game points under
+  // the error bar by default.
+  setPfScore(pfScoreOf(arg('pf-score'), 'expected'))
   const spec = specFor(mode)
   const cands = (arg('candidates')?.split(',') ?? DEFAULT_CANDIDATES.map(c => resolve(HERE, c))).map(s => s.trim())
   const nodes = Array.from({ length: NODES }, (_, n) => `${prefix}-node${n + 1}`)
@@ -186,6 +191,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
 
   const what = mode === 'moc' ? `full stars at <= ${STARWARD.target} cycles used (game count) of ${STARWARD.pool}` : `most points over the 3 nodes; Starward lines ${mode === 'pf' ? '60,000 / 75,000 / 90,000, Prismatic 99,000' : '6,000 / 7,800 / 9,900, Prismatic 10,200'}`
   console.log(`Starward roster optimizer — ${mode.toUpperCase()} ${prefix}, nodes ${nodes.join(', ')}; ${what}`)
+  if (mode === 'pf') console.log(`  PF points counted as: ${getPfScore()} (--pf-score capped|expected|uncapped; objective.ts pfPoints); tables show the game's (capped) points with the uncapped value beside them`)
   for (let n = 0; n < NODES; n++) {
     const e = ctx.entries[entryOf[0][n][0]]
     const st = e.sc.enemies.stage!
@@ -516,35 +522,20 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (file) { writeFileSync(file, JSON.stringify(out, null, 2)); console.log(`wrote ${file}`) }
   }
 
-  /** Sims for the benefit check: the given entries at every enemy Max HP scale, in their own pool (robust.ts). */
+  /** Sims for the benefit check: the given entries at every enemy Max HP scale, in their own pool (robust.ts; value.ts `scaledJudge`). */
   function benefitJudge(entries: number[]) {
     const scales = arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
     const minRel = num('gate-min', DEFAULT_MIN_REL)
-    const refsP: TeamRef[] = [], countsP: number[][] = []
-    const teamP = new Map<string, number>() // `${scale index}:${entry}` -> team index in the perturbed pool
-    scales.forEach((f, si) => entries.forEach(i => {
-      teamP.set(`${si}:${i}`, refsP.length)
-      refsP.push({ ...refs[i], overrides: { ...refs[i].overrides, hpScale: f } })
-      countsP.push(counts[i])
-    }))
-    const poolP = new SimPool(entryUrl, { role: 'sim-worker', teams: refsP }, arg('workers') === undefined ? undefined : num('workers', 0))
-    const cacheP = new Map<string, TeamEval>()
-    const keyOf = (b: Build, si: number, i: number) => `${teamP.get(`${si}:${i}`)}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
+    const judge = scaledJudge(entryUrl, ctx, refs, entries, scales, () => spec.objective, arg('workers') === undefined ? undefined : num('workers', 0))
     /** Roster value per build and scale (higher is better: points, or minus the cost). */
     const valueFor = (idxs: number[]) => async (builds: Build[]): Promise<number[][]> => {
-      const todo = new Map<string, { team: number, relics: ReturnType<typeof relicsFor> }>()
-      for (const b of builds) scales.forEach((_, si) => idxs.forEach(i => {
-        const key = keyOf(b, si, i)
-        if (!cacheP.has(key) && !todo.has(key)) todo.set(key, { team: teamP.get(`${si}:${i}`)!, relics: relicsFor(ctx, b, i) })
-      }))
-      const res = await evaluateTeams(poolP, countsP, [...todo.values()], spec.objective)
-      ;[...todo.keys()].forEach((k, n) => cacheP.set(k, res[n]))
+      await judge.ensure(builds.flatMap(b => idxs.map(i => ({ build: b, entry: i }))))
       return builds.map(b => scales.map((_, si) => {
-        const t = spec.totals(idxs.map(i => spec.node(cacheP.get(keyOf(b, si, i)))))
+        const t = spec.totals(idxs.map(i => spec.node(judge.teamEval(b, si, i))))
         return spec.objective === 'score' ? t.points! : -t.cost
       }))
     }
-    return { scales, minRel, valueFor, close: () => poolP.close() }
+    return { scales, minRel, valueFor, close: () => judge.close() }
   }
   function printGate(g: GateResult): void {
     const desc = (c: { member: string, slot: string, from: string, to: string }) => `${rosterLabel(c.member)} ${c.slot} ${c.from || '-'}→${c.to || '-'}`

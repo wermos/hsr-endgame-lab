@@ -16,7 +16,7 @@ import { SUB_VALUES } from '../relics/outcomes'
 import { normName, poolReason, rosterConflicts, type PoolReason } from './pool'
 import { dot, elementOf, parseRelic, setPlansFor, simWeights, statVec, SUB_TO_STAT, type StatVec } from './proxy'
 import { holderOf, pruneNoOps, search, SLOTS, type Build, type Evaluation, type Item, type Move, type SearchResult, type SetPlan } from './search'
-import { evaluateTeams, findTeam, loadScenario, rosterKey, splitKey, type Objective, type SimPool, type TeamEval, type TeamRef } from './sim'
+import { evaluateTeams, findTeam, loadScenario, rosterKey, splitKey, stagePoints, type Objective, type SimPool, type TeamEval, type TeamRef } from './sim'
 
 export const M = (x: number) => `${(x / 1e6).toFixed(2)}M`
 export const pct = (x: number) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(2)}%`
@@ -54,7 +54,14 @@ export function fmtEval(objective: Objective, e: TeamEval | undefined): string {
   if (e.error) return `error: ${e.error.slice(0, 80)}`
   if (objective === 'damage') return M(e.sum)
   if (objective === 'dpav') return `${(e.sum / 1e3).toFixed(2)}k/AV`
-  if (objective === 'score') return (e.stages ?? []).map(s => (!s ? '-' : `${Math.round(s.points ?? NaN).toLocaleString('en-US')} pts${s.downed ? ` ${s.downed} DOWNED` : ''}`)).join(', ')
+  if (objective === 'score') {
+    // PF: the game's (capped) points, and the uncapped value when they differ (objective.ts `uncappedPoints`, user 2026-12-06).
+    return (e.stages ?? []).map(s => {
+      if (!s) return '-'
+      const unc = s.mode === 'pf' ? stagePoints(s, 'uncapped') : NaN
+      return `${Math.round(s.points ?? NaN).toLocaleString('en-US')} pts${Number.isFinite(unc) && Math.round(unc) !== Math.round(s.points ?? NaN) ? ` (unc. ${Math.round(unc).toLocaleString('en-US')})` : ''}${s.downed ? ` ${s.downed} DOWNED` : ''}`
+    }).join(', ')
+  }
   return (e.stages ?? []).map(s => !s ? '-' : s.cleared
     ? `AV ${s.clearedAt!.toFixed(1)} (C${s.cycle}, game ${s.cycle! - 1})${s.withinLimit ? '' : ' OVER LIMIT'}${s.downed ? ` ${s.downed} DOWNED` : ''}`
     : `NOT CLEARED (${(100 * (1 - s.waveHp.reduce((t, h) => t + h.left, 0) / Math.max(1, s.waveHp.reduce((t, h) => t + h.max, 0)))).toFixed(0)}% of reported HP dealt, waves ${s.wavesCleared}/${s.waves})${s.downed ? ` ${s.downed} DOWNED` : ''}`).join(', ')
