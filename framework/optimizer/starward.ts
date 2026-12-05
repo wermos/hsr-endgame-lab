@@ -9,6 +9,8 @@
  *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f]
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
+ *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
+ *        build against that alternative, with the same benefit check)
  *
  * Mode (from the period id): moc = least cycles (objective.ts `rosterTotals`, game "Cycles Used" count, <= 12 over the 3
  * nodes for full stars); pf / as = most points summed over the 3 nodes against the Starward lines (`scoreTotals`).
@@ -238,6 +240,32 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     printRanking(bestPerRoster(baseRank.ranked), 12)
     for (const u of baseRank.unfieldable.filter((x, i, a) => a.findIndex(y => y.why.join() === x.why.join()) === i).slice(0, 6)) console.log(`  not fieldable: ${u.teams.join(' + ')}: ${u.why[0]}`)
     out.base = { matrix: matrixJson(teamIds, idxOf, base), rosters: bestPerRoster(baseRank.ranked).map(assignJson) }
+    if (arg('check-moves')) {
+      // Moves the user already made (or is weighing), checked like a recommendation: --rosters "t1,t2,t3" (node order) and
+      // --check-moves "team/member=uid,uid;..." = the relics the member would wear INSTEAD of the current ones. Each move
+      // from that alternative to the current build is undone in turn at every HP scale (robust.ts).
+      const teams = (arg('rosters') ?? '').split(';')[0].split(',').map(t => t.trim()).filter(Boolean)
+      if (teams.length !== NODES) throw new Error('--check-moves needs --rosters "team1,team2,team3" (one roster, node order)')
+      const idxs = teams.map((t, n) => idxOf(t, n))
+      const keys = idxs.flatMap(i => keysOf(ctx, i))
+      const cur = subBuild(ctx.original, keys)
+      const alt = subBuild(ctx.original, keys)
+      for (const part of arg('check-moves')!.split(';').map(x => x.trim()).filter(Boolean)) {
+        const [who, list] = part.split('=')
+        const k = keys.find(x => rosterLabel(x) === who.trim())
+        if (!k) throw new Error(`--check-moves: no member "${who}" in this roster (${keys.map(rosterLabel).join(', ')})`)
+        for (const uid of list.split(',').map(x => x.trim())) alt[k][ctx.relicOf(uid).slot] = uid
+      }
+      const judgeB = benefitJudge(idxs)
+      try {
+        const g = await gateMoves(alt, cur, judgeB.valueFor(idxs), { scales: judgeB.scales, minRel: judgeB.minRel })
+        console.log('')
+        console.log(`Check of the current build against --check-moves (${teams.map((t, n) => `n${n + 1} ${t} [${settingTag(idxOf(t, n))}]`).join(', ')}):`)
+        printGate(g)
+        out.checkMoves = { teams, alternative: alt, kept: g.kept, dropped: g.dropped }
+      } finally { await judgeB.close() }
+      return
+    }
     if (flag('no-optimize')) return
 
     // (2) Each team x node on its own (chosen settings only).
@@ -377,44 +405,20 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // (5) Benefit check (robust.ts): each move of each recommended build, undone, at several enemy Max HP scales.
     const gates = new Map<number, GateResult>()
     if (!flag('no-gate')) {
-      const scales = arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
-      const minRel = num('gate-min', DEFAULT_MIN_REL)
-      const entries = [...new Set(joint.flatMap(j => j.idxs))]
-      const refsP: TeamRef[] = [], countsP: number[][] = []
-      const teamP = new Map<string, number>() // `${scale index}:${entry}` -> team index in the perturbed pool
-      scales.forEach((f, si) => entries.forEach(i => {
-        teamP.set(`${si}:${i}`, refsP.length)
-        refsP.push({ ...refs[i], overrides: { ...refs[i].overrides, hpScale: f } })
-        countsP.push(counts[i])
-      }))
       const tG = performance.now()
-      const poolP = new SimPool(entryUrl, { role: 'sim-worker', teams: refsP }, arg('workers') === undefined ? undefined : num('workers', 0))
-      const cacheP = new Map<string, TeamEval>()
+      const judgeB = benefitJudge([...new Set(joint.flatMap(j => j.idxs))])
       try {
         for (const [ji, j] of joint.entries()) {
-          const keyOf = (b: Build, si: number, i: number) => `${teamP.get(`${si}:${i}`)}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
-          const value = async (builds: Build[]): Promise<number[][]> => {
-            const todo = new Map<string, { team: number, relics: ReturnType<typeof relicsFor> }>()
-            for (const b of builds) scales.forEach((_, si) => j.idxs.forEach(i => {
-              const key = keyOf(b, si, i)
-              if (!cacheP.has(key) && !todo.has(key)) todo.set(key, { team: teamP.get(`${si}:${i}`)!, relics: relicsFor(ctx, b, i) })
-            }))
-            const res = await evaluateTeams(poolP, countsP, [...todo.values()], spec.objective)
-            ;[...todo.keys()].forEach((k, n) => cacheP.set(k, res[n]))
-            return builds.map(b => scales.map((_, si) => {
-              const t = spec.totals(j.idxs.map(i => spec.node(cacheP.get(keyOf(b, si, i)))))
-              return spec.objective === 'score' ? t.points! : -t.cost
-            }))
-          }
-          const g = await gateMoves(subBuild(ctx.original, j.keys), j.r.safe.best, value, { scales, minRel })
+          const g = await gateMoves(subBuild(ctx.original, j.keys), j.r.safe.best, judgeB.valueFor(j.idxs), { scales: judgeB.scales, minRel: judgeB.minRel })
           gates.set(ji, g)
           if (JSON.stringify(g.build) !== JSON.stringify(j.r.safe.best)) {
             j.r.safe.best = g.build
             await j.jj.evaluate([g.build])
           }
         }
-      } finally { await poolP.close() }
-      console.log(`\n(5) Benefit check: enemy Max HP x ${scales.join(' / ')}; a move stays only if it helps at every scale and by >= ${(100 * minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
+      } finally { await judgeB.close() }
+      console.log('')
+      console.log(`(5) Benefit check: enemy Max HP x ${judgeB.scales.join(' / ')}; a move stays only if it helps at every scale and by >= ${(100 * judgeB.minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
     }
 
     const reports: unknown[] = []
@@ -438,15 +442,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
       console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes)${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
       const g = gates.get(joint.indexOf(j))
-      if (g) {
-        const desc = (c: { member: string, slot: string, from: string, to: string }) => `${rosterLabel(c.member)} ${c.slot} ${c.from || '-'}→${c.to || '-'}`
-        const line = (k: { changes: Array<Parameters<typeof desc>[0]>, gains: number[], mean: number }) =>
-          `${k.changes.map(desc).join(' + ')}: mean ${(100 * k.mean).toFixed(2)}%, per scale ${k.gains.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`
-        console.log(`\nBenefit check (each move undone; roster ${spec.objective === 'score' ? 'points' : 'minus cost'} lost per HP scale; ${g.evaluated} builds):`)
-        for (const k of g.kept) console.log(`  KEPT     ${line(k)}`)
-        for (const k of g.dropped) console.log(`  DROPPED  ${line(k)}`)
-        if (!g.kept.length && !g.dropped.length) console.log('  (no moves)')
-      }
+      if (g) { console.log(''); printGate(g) }
       console.log('\nMoves of the joint search from the merged start (gain = relative change in the roster objective):')
       printMoves(r.first.moves, j.merged.build, rosterLabel, spd)
       if (r.pruned?.length) console.log(`  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): ${r.pruned.map(p => `${rosterLabel(p.member)} ${p.slot} ${p.from}→${p.to}`).join('; ')}`)
@@ -520,6 +516,45 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (file) { writeFileSync(file, JSON.stringify(out, null, 2)); console.log(`wrote ${file}`) }
   }
 
+  /** Sims for the benefit check: the given entries at every enemy Max HP scale, in their own pool (robust.ts). */
+  function benefitJudge(entries: number[]) {
+    const scales = arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
+    const minRel = num('gate-min', DEFAULT_MIN_REL)
+    const refsP: TeamRef[] = [], countsP: number[][] = []
+    const teamP = new Map<string, number>() // `${scale index}:${entry}` -> team index in the perturbed pool
+    scales.forEach((f, si) => entries.forEach(i => {
+      teamP.set(`${si}:${i}`, refsP.length)
+      refsP.push({ ...refs[i], overrides: { ...refs[i].overrides, hpScale: f } })
+      countsP.push(counts[i])
+    }))
+    const poolP = new SimPool(entryUrl, { role: 'sim-worker', teams: refsP }, arg('workers') === undefined ? undefined : num('workers', 0))
+    const cacheP = new Map<string, TeamEval>()
+    const keyOf = (b: Build, si: number, i: number) => `${teamP.get(`${si}:${i}`)}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
+    /** Roster value per build and scale (higher is better: points, or minus the cost). */
+    const valueFor = (idxs: number[]) => async (builds: Build[]): Promise<number[][]> => {
+      const todo = new Map<string, { team: number, relics: ReturnType<typeof relicsFor> }>()
+      for (const b of builds) scales.forEach((_, si) => idxs.forEach(i => {
+        const key = keyOf(b, si, i)
+        if (!cacheP.has(key) && !todo.has(key)) todo.set(key, { team: teamP.get(`${si}:${i}`)!, relics: relicsFor(ctx, b, i) })
+      }))
+      const res = await evaluateTeams(poolP, countsP, [...todo.values()], spec.objective)
+      ;[...todo.keys()].forEach((k, n) => cacheP.set(k, res[n]))
+      return builds.map(b => scales.map((_, si) => {
+        const t = spec.totals(idxs.map(i => spec.node(cacheP.get(keyOf(b, si, i)))))
+        return spec.objective === 'score' ? t.points! : -t.cost
+      }))
+    }
+    return { scales, minRel, valueFor, close: () => poolP.close() }
+  }
+  function printGate(g: GateResult): void {
+    const desc = (c: { member: string, slot: string, from: string, to: string }) => `${rosterLabel(c.member)} ${c.slot} ${c.from || '-'}→${c.to || '-'}`
+    const line = (k: { changes: Array<Parameters<typeof desc>[0]>, gains: number[], mean: number }) =>
+      `${k.changes.map(desc).join(' + ')}: mean ${(100 * k.mean).toFixed(2)}%, per scale ${k.gains.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`
+    console.log(`Benefit check (each move undone; roster ${spec.objective === 'score' ? 'points' : 'minus cost'} lost per HP scale; ${g.evaluated} builds):`)
+    for (const k of g.kept) console.log(`  KEPT     ${line(k)}`)
+    for (const k of g.dropped) console.log(`  DROPPED  ${line(k)}`)
+    if (!g.kept.length && !g.dropped.length) console.log('  (no moves)')
+  }
   function printMatrix(teams: string[], cell: (idx: number) => string, idx: (t: string, n: number) => number): void {
     for (const t of teams) console.log(`  ${t.padEnd(28)} ${Array.from({ length: NODES }, (_, n) => `n${n + 1}: ${cell(idx(t, n))}`).join(' | ')}`)
   }
