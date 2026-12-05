@@ -23,8 +23,9 @@ observation. Record checks in `framework/validation/ledger.md` and open guesses 
     We hold ~26 of 2,317 ExcelOutput tables: when a rule "should be in the data", fetch the table with `--extra`.
   - Stage data: `tools/gamedata/stages/` (`periods.mjs`, `build-stages.mjs --check`, `dump.mjs`) -> `data/stages/`;
     stage buffs: `tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/`.
-  - Known baseline test noise: `src/levels/levelTables.test.ts` regeneration test fails (our datamine commit is newer
-    than NouSR's pin); occasional timeouts under load.
+  - Tests: the suite must be fully green (no "known failures"; the level tables now come from our datamine commit,
+    ledger/NouSR 6711f35). Integration tests can time out when several full suites run at once: rerun alone before
+    treating a failure as real.
 - `tools/FiniteHSR/`: reference only (no license: read, never copy); a submodule, actively developed upstream (update with
   `git -C tools/FiniteHSR pull`, then commit the new pointer). At ea48225 (2026-12-03) its Phainon and The Herta Enhanced
   Skill were wrong; both were changed by 6809346 (2026-12-05): re-check before citing that verdict.
@@ -72,7 +73,7 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
   Pearl, Yao Guang, Silver Wolf LV.999, + their light cones / relic sets. Elation path modelled (`src/battle/elation.ts`,
   `docs/elation.md`). Open Elation checks: `framework/validation/elation-checklist.md`.
 - Engine: real stages (HP / death / waves / Voracity / boss phases / enemy mechanics as data primitives), PF / AS rules and
-  scoring (`src/modes/`), Cacophony / Finality's Axiom as data (`data/stage-buffs/`). Suite 2742/2743 (known levelTables).
+  scoring (`src/modes/`), Cacophony / Finality's Axiom as data (`data/stage-buffs/`). Suite fully green.
 - Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`): AS n1 −0.4%, n2 −3.7%; Phainon MoC n3 sim 1–2
   cycles optimistic; Elation MoC ~1 cycle pessimistic; other MoC teams and all of PF unanchored (nominal bars).
 - Advice given: `framework/optimizer/recommendations-2026-12.md` (MoC: Archer + Robin on node 1, Herta + DHPT on node 3).
