@@ -34,4 +34,6 @@ The few scenarios that reproduce a recorded run name the export of that day and 
 - Game data: [DimbreathBot/TurnBasedGameData](https://github.com/DimbreathBot/TurnBasedGameData), fetched on demand, not
   included here.
 - NouSR (MIT) and Fribbels' hsr-optimizer: see their licenses in `tools/nousr/`.
+- `tools/FiniteHSR`: a submodule pointing at [FiniteHSR](https://github.com/bombit1op-jpg/FiniteHSR), used only as a
+  reference to read. It has no license, so none of its code is copied into this project.
 - Honkai: Star Rail is a trademark of HoYoverse. This project is not affiliated with HoYoverse.
