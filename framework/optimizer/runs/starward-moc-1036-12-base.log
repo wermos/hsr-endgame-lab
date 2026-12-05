@@ -1,0 +1,54 @@
+﻿Starward roster optimizer — MOC moc-1036-12, nodes moc-1036-12-node1, moc-1036-12-node2, moc-1036-12-node3; full stars at <= 12 cycles used (game count) of 45
+  node 1: wave 1: rocking-rebel-5013010 + decaying-shadow-800304016 | wave 2: borisin-warhead-hoolay-2034010; period moc-2026-11-survival-of-the-fittest; Big Help off; targeting highest-hp
+  node 2: wave 1: moonlit-pegasus-402302001 + noontide-gryphon-402301001 | wave 2: blood-of-the-fallen-god-yabuli-5034010; period moc-2026-11-survival-of-the-fittest; Big Help off; targeting highest-hp
+  node 3: wave 1: ichor-memosprite-winged-serpent-4063010 + aurumaton-spectral-envoy-2013020 | wave 2: ichor-memosprite-judge-of-oblivion-4064010; period moc-2026-11-survival-of-the-fittest; Big Help on; targeting highest-hp
+  candidates: elation (Sparxie, Yao Guang, Pearl, Silver Wolf LV.999); herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine); herta_dhpt (The Herta, Anaxa, Tribbie, Dan Heng • Permansor Terrae); archer_fuxuan (Archer, Rin Tohsaka, Sparkle, Fu Xuan); archer_hyacine (Archer, Rin Tohsaka, Sparkle, Hyacine); archer_robin (Archer, Rin Tohsaka, Sparkle, Robin); phainon_dhpt_sunday_sparkle (Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle)
+  current roster: elation + herta_anaxa + archer_fuxuan; simulated up to 30 cycles per node
+  kit variants searched for elation: pearl.technique_target in {sw, sparxie, yaoguang}
+  not modelled: moc-1036-12-node1: rocking-rebel-5013010: attack skill01 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: moc-1036-12-node1: rocking-rebel-5013010: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: moc-1036-12-node1: rocking-rebel-5013010: mechanics not modelled: charge-cancel:aha-instant, buff-allies:spd
+  not modelled: moc-1036-12-node1: decaying-shadow-800304016: mechanics not modelled: charge:gauge-recollection-9, dmg-reduction:basic-skill-ult-fua
+  not modelled: moc-1036-12-node1: borisin-warhead-hoolay-2034010: mechanics not modelled: summon-timer:summon-the-pack, moon-rage
+  not modelled: moc-1036-12-node1: borisin-warhead-hoolay-2034010: summons sableclaw-wolftrooper-203201003, eclipse-wolftrooper-203202004 but has no summon attack; they never appear
+  not modelled: moc-1036-12-node2: moonlit-pegasus-402302001: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: moc-1036-12-node2: moonlit-pegasus-402302001: attack skill04 ("multi") runs as its fallback bounce (hits the locked-on targets once each)
+  not modelled: moc-1036-12-node2: moonlit-pegasus-402302001: mechanics not modelled: mark:oronyx
+  not modelled: moc-1036-12-node2: noontide-gryphon-402301001: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: moc-1036-12-node2: noontide-gryphon-402301001: mechanics not modelled: mark:aquila
+  not modelled: moc-1036-12-node2: noontide-gryphon-402301001: summons meteoric-eagle-402201001, meteoric-eagle-402201001, meteoric-eagle-402201001, meteoric-eagle-402201001 but has no summon attack; they never appear
+  not modelled: moc-1036-12-node2: meteoric-eagle-402201001: mechanics not modelled: support:stormride-extra-action
+  not modelled: moc-1036-12-node2: blood-of-the-fallen-god-yabuli-5034010: during the ceremony each attack on it advances every Seed Germ by PassiveSkill01[0] (8%); SPD +PassiveSkill02[5] while the second barrier stands (enemy turns only); the Seed Germs' Corrosion / Phantom Illusion on allies (Config/ConfigAbility/Monster/Monster_W5_Fallen_00_Ability.json: Monster_W5_Fallen_00_Heal OnAfterBeingAttacked ModifyActionDelay -PassiveSkill01[0]; Skill07 SpeedUp)
+  not modelled: moc-1036-12-node3: ichor-memosprite-winged-serpent-4063010: mechanics not modelled: counter:skill05-while-whirl, charge-cancel:whirl-stacks-5, corrosion-hp-conversion
+  not modelled: moc-1036-12-node3: aurumaton-spectral-envoy-2013020: mechanics not modelled: crowd-control:reverberation, conditional:skill04-on-strong-reverberation
+  not modelled: moc-1036-12-node3: ichor-memosprite-judge-of-oblivion-4064010: mechanics not modelled: corrosion-hp-conversion
+  error bars: Elation MoC: sim ~1 cycle pessimistic; herta_anaxa MoC: no anchor, nominal +-1 cycle; herta_dhpt MoC: no anchor, nominal +-1 cycle; archer_fuxuan MoC: no anchor, nominal +-1 cycle; archer_hyacine MoC: no anchor, nominal +-1 cycle; archer_robin MoC: no anchor, nominal +-1 cycle; Phainon MoC: sim 1-2 cycles optimistic
+
+(0) Settings on current builds (27 sims, 4 s so far); best per team x node kept (ties keep the first = the scenario's own):
+  elation                      n1: pearl.technique_target=sw AV 241.0 (C2, game 1) <- | pearl.technique_target=sparxie AV 273.5 (C2, game 1) | pearl.technique_target=yaoguang AV 253.3 (C2, game 1)
+  elation                      n2: pearl.technique_target=sw AV 391.5 (C3, game 2) <- | pearl.technique_target=sparxie AV 418.0 (C3, game 2) | pearl.technique_target=yaoguang AV 397.5 (C3, game 2)
+  elation                      n3: pearl.technique_target=sw AV 242.1 (C2, game 1) | pearl.technique_target=sparxie AV 292.9 (C2, game 1) | pearl.technique_target=yaoguang AV 230.9 (C2, game 1) <-
+
+(1) Current builds, each team on each node (best setting):
+  elation                      n1: AV 241.0 (C2, game 1) [pearl.technique_target=sw] | n2: AV 391.5 (C3, game 2) [pearl.technique_target=sw] | n3: AV 230.9 (C2, game 1) [pearl.technique_target=yaoguang]
+  herta_anaxa                  n1: AV 1672.0 (C16, game 15) | n2: AV 1978.3 (C19, game 18) | n3: AV 1684.6 (C15, game 14)
+  herta_dhpt                   n1: AV 1526.6 (C14, game 13) | n2: AV 2118.1 (C20, game 19) | n3: AV 1393.6 (C13, game 12)
+  archer_fuxuan                n1: AV 620.6 (C6, game 5) | n2: AV 1233.5 (C11, game 10) | n3: AV 902.3 (C8, game 7)
+  archer_hyacine               n1: AV 671.4 (C6, game 5) | n2: AV 1300.4 (C12, game 11) | n3: AV 1059.8 (C9, game 8)
+  archer_robin                 n1: AV 251.4 (C2, game 1) | n2: NOT CLEARED (54% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (67% of reported HP dealt, waves 1/2) 4 DOWNED
+  phainon_dhpt_sunday_sparkle  n1: AV 742.8 (C6, game 5) | n2: AV 1791.2 (C16, game 15) | n3: AV 994.4 (C8, game 7)
+
+Rosters on current builds (best assignment of each roster):
+  15 cycles (cleared, 3 cycle(s) over 12; 342.9 AV short of 12)  (1+2+12; game 12-17 cycles)   n1 archer_robin, n2 elation, n3 herta_dhpt
+  17 cycles (cleared, 5 cycle(s) over 12; 634.6 AV short of 12)  (1+2+14; game 14-19 cycles)   n1 archer_robin, n2 elation, n3 herta_anaxa
+  19 cycles (cleared, 7 cycle(s) over 12; 712.0 AV short of 12)  (5+2+12; game 16-21 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
+  19 cycles (cleared, 7 cycle(s) over 12; 743.6 AV short of 12)  (5+2+12; game 16-21 cycles)   n1 archer_hyacine, n2 elation, n3 herta_dhpt
+  21 cycles (cleared, 9 cycle(s) over 12; 1005.2 AV short of 12) (5+2+14; game 18-23 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_anaxa   <- current roster
+  21 cycles (cleared, 9 cycle(s) over 12; 1034.6 AV short of 12) (5+2+14; game 20-24 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 elation, n3 herta_anaxa
+  not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
+  not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
+  not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + archer_hyacine: Archer is in 2 teams of the roster (archer_fuxuan, archer_hyacine): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + archer_robin: Archer is in 2 teams of the roster (archer_fuxuan, archer_robin): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + phainon_dhpt_sunday_sparkle: Sparkle is in 2 teams of the roster (archer_fuxuan, phainon_dhpt_sunday_sparkle): a character can be fielded once
+wrote runs/starward-moc-1036-12-base.json

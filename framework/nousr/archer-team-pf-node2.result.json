@@ -1,0 +1,2038 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "e3dcccc5211aa926e15f53da0e10d17e5f85865c",
+    "kernel": "fribbels/hsr-optimizer@31644d9"
+  },
+  "scenario": {
+    "path": "framework\\nousr\\archer-team-pf-node2.scenario.json",
+    "sha256": "0d2ad960d829a1cd73f79ee808b57aff02aed00575d23bdbe6adbdc7f9d6cc35",
+    "account_sha256": "226ba6c4b090ad9c1afcd36a7dda84ff2012e8d3a9223861e4bfc4a66f497f33",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "Archer / Rin Tohsaka / Sparkle / Fu Xuan on the account's own builds - Pure Fiction \"Fiction Made Truth\" node 2",
+      "notes": "Flex variants: Fu Xuan, Hyacine, Robin. Policies from the kit writers' suggestions.",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 4,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        },
+        "notes": "Real stage (data/stages) with the Pure Fiction rules of src/modes/pureFiction.ts: respawning spawn queues, the wave Boss losing 3% Max HP per kill, Grit / Surging Grit / Concordant Truce, and the score (stage.score in the result). 4 cycles per node (ChallengeStoryMazeExtra TurnLimit; the Starward node has no limit in the data, 4 is used)."
+      },
+      "enemies": {
+        "stage": "pf-2028-4-node2",
+        "targeting": "highest-hp",
+        "notes": "Primary target: highest rank, then highest current HP, kept until defeated."
+      },
+      "teams": [
+        {
+          "id": "archer_fuxuan",
+          "members": [
+            {
+              "key": "archer",
+              "character": "1015",
+              "levels": "max"
+            },
+            {
+              "key": "rin",
+              "character": "1508",
+              "levels": "max"
+            },
+            {
+              "key": "sparkle",
+              "character": "1306",
+              "levels": "max"
+            },
+            {
+              "key": "fuxuan",
+              "character": "1208",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "archer",
+              "use": "ultimate"
+            },
+            {
+              "unit": "rin",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sparkle",
+              "use": "ultimate"
+            },
+            {
+              "unit": "fuxuan",
+              "use": "ultimate"
+            },
+            {
+              "unit": "archer",
+              "use": "skill"
+            },
+            {
+              "unit": "archer",
+              "use": "basic"
+            },
+            {
+              "unit": "rin",
+              "use": "skill"
+            },
+            {
+              "unit": "rin",
+              "use": "basic"
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "archer",
+              "when": [
+                {
+                  "what": "sparkle.free_skill",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "archer",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "basic"
+            },
+            {
+              "unit": "fuxuan",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "fuxuan.matrix_turns_left",
+                  "max": 1
+                }
+              ]
+            },
+            {
+              "unit": "fuxuan",
+              "use": "basic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "archer_fuxuan",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23056",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 132.33200073242188,
+            "hp": 2826.6376953125,
+            "def": 1290.1744384765625,
+            "err": 0,
+            "effect_res": 0.08207999914884567
+          }
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24004",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 143.1320037841797,
+            "hp": 3337.024169921875,
+            "def": 1032.1619873046875,
+            "err": 0.24439400434494019,
+            "effect_res": 0.2030400037765503
+          }
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "ability_version": 1,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21018",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 134.39199829101562,
+            "hp": 5781.34912109375,
+            "def": 1108.4996337890625,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1820800006389618
+          }
+        },
+        {
+          "key": "fuxuan",
+          "character": "1208",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24002",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 137.89999389648438,
+            "hp": 7625.60888671875,
+            "def": 1577.1549072265625,
+            "err": 0.19439400732517242,
+            "effect_res": 0.6062400341033936
+          }
+        }
+      ],
+      "levels": [
+        {
+          "member": "fuxuan",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "archer_fuxuan",
+      "enemy_count": 7,
+      "window": {
+        "cycles": 4,
+        "action_value": 450
+      },
+      "total": 28351014.616504945,
+      "per_cycle": [
+        8950763.783985045,
+        5815445.905567933,
+        8125918.788276325,
+        5458886.13867564
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 24172193.52758348,
+          "share": 0.8526041785295153,
+          "actions": {
+            "basic": 1,
+            "skill": 29,
+            "ultimate": 5,
+            "follow_up": 11
+          },
+          "by_ability": {
+            "FUA": 1499455.7315407132,
+            "SKILL": 13307176.456670031,
+            "BREAK": 45084.842543110266,
+            "UNIQUE": 5609428.112982711,
+            "ULT": 3648850.5826005302,
+            "BASIC": 62197.80124638269
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 4056545.998567181,
+          "share": 0.14308292149112736,
+          "actions": {
+            "basic": 1,
+            "skill": 8,
+            "ultimate": 3,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "SKILL": 1791236.120965113,
+            "UNIQUE": 1450738.189651222,
+            "BREAK": 33374.593282305694,
+            "ULT": 767801.1352232283,
+            "BASIC": 13395.959445311615
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 7,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "fuxuan",
+          "damage": 122275.09035428936,
+          "share": 0.004312899979357535,
+          "actions": {
+            "basic": 3,
+            "skill": 3,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 16973.20762715481,
+            "ULT": 98984.33908384186,
+            "BREAK": 6317.543643292684
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true,
+        "cleared": false,
+        "within_limit": false
+      },
+      "stage": {
+        "id": "pf-2028-4-node2",
+        "targeting": "highest-hp",
+        "cleared": false,
+        "cycle_limit": 4,
+        "within_limit": false,
+        "waves": [
+          {
+            "wave": 1,
+            "cleared_at": 117.69268968674334,
+            "cycle": 1
+          },
+          {
+            "wave": 2,
+            "cleared_at": 313.52354223993683,
+            "cycle": 3
+          },
+          {
+            "wave": 3
+          }
+        ],
+        "enemies": [
+          {
+            "id": "enemy1",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 78.9470318771951
+          },
+          {
+            "id": "enemy2",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 78.9470318771951
+          },
+          {
+            "id": "enemy3",
+            "name": "furbo-journalist-501211002",
+            "wave": 1,
+            "max_hp": 525255,
+            "hp": 0,
+            "defeated_at": 66.87084641292235
+          },
+          {
+            "id": "enemy4",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 78.9470318771951
+          },
+          {
+            "id": "enemy5",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 78.9470318771951
+          },
+          {
+            "id": "enemy6",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 66.87084641292235
+          },
+          {
+            "id": "enemy7",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 66.87084641292235
+          },
+          {
+            "id": "enemy8",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 66.87084641292235
+          },
+          {
+            "id": "enemy9",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 66.87084641292235
+          },
+          {
+            "id": "enemy10",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 66.87084641292235
+          },
+          {
+            "id": "enemy11",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 78.9470318771951
+          },
+          {
+            "id": "enemy12",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy13",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy14",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy15",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy16",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy17",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy18",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy19",
+            "name": "furbo-journalist-501211002",
+            "wave": 1,
+            "max_hp": 525255,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy20",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy21",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy22",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy23",
+            "name": "furiae-philosopher-4012020",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy24",
+            "name": "meteoric-eagle-4022010",
+            "wave": 1,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 117.69268968674334
+          },
+          {
+            "id": "enemy25",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 184.56353609966573
+          },
+          {
+            "id": "enemy26",
+            "name": "juvenile-sting-8022010",
+            "wave": 2,
+            "max_hp": 393940,
+            "hp": 0,
+            "defeated_at": 184.56353609966573
+          },
+          {
+            "id": "enemy27",
+            "name": "moonlit-pegasus-402302002",
+            "wave": 2,
+            "max_hp": 14444520,
+            "hp": 0,
+            "defeated_at": 313.52354223993683
+          },
+          {
+            "id": "enemy28",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 184.56353609966573
+          },
+          {
+            "id": "enemy29",
+            "name": "juvenile-sting-8022010",
+            "wave": 2,
+            "max_hp": 393940,
+            "hp": 0,
+            "defeated_at": 184.56353609966573
+          },
+          {
+            "id": "enemy30",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 251.43438251258806
+          },
+          {
+            "id": "enemy31",
+            "name": "juvenile-sting-8022010",
+            "wave": 2,
+            "max_hp": 393940,
+            "hp": 0,
+            "defeated_at": 288.5235422399368
+          },
+          {
+            "id": "enemy32",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 251.43438251258806
+          },
+          {
+            "id": "enemy33",
+            "name": "juvenile-sting-8022010",
+            "wave": 2,
+            "max_hp": 393940,
+            "hp": 0,
+            "defeated_at": 288.5235422399368
+          },
+          {
+            "id": "enemy34",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 302.2562257864092
+          },
+          {
+            "id": "enemy35",
+            "name": "juvenile-sting-8022010",
+            "wave": 2,
+            "max_hp": 393940,
+            "hp": 0,
+            "defeated_at": 313.52354223993683
+          },
+          {
+            "id": "enemy36",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 313.52354223993683
+          },
+          {
+            "id": "enemy37",
+            "name": "juvenile-sting-8022010",
+            "wave": 2,
+            "max_hp": 393940,
+            "hp": 0,
+            "defeated_at": 313.52354223993683
+          },
+          {
+            "id": "enemy38",
+            "name": "memory-zone-meme-heartbreaker-3012020",
+            "wave": 2,
+            "max_hp": 245120,
+            "hp": 0,
+            "defeated_at": 313.52354223993683
+          },
+          {
+            "id": "enemy39",
+            "name": "everwinter-shadewalker-1022010",
+            "wave": 3,
+            "max_hp": 1129309,
+            "hp": 663469.012399931
+          },
+          {
+            "id": "enemy40",
+            "name": "black-tides-corroded-axe-4032030",
+            "wave": 3,
+            "max_hp": 2559747,
+            "hp": 2091053.6553288666
+          },
+          {
+            "id": "enemy41",
+            "name": "cocolia-100401012",
+            "wave": 3,
+            "max_hp": 62111479,
+            "hp": 58074215.06640474
+          },
+          {
+            "id": "enemy42",
+            "name": "everwinter-shadewalker-1022010",
+            "wave": 3,
+            "max_hp": 1129309,
+            "hp": 663469.012399931
+          },
+          {
+            "id": "enemy43",
+            "name": "black-tides-corroded-axe-4032030",
+            "wave": 3,
+            "max_hp": 2559747,
+            "hp": 2091053.6553288666
+          }
+        ],
+        "overkill": 3595930.933852081,
+        "big_help": false,
+        "score": {
+          "mode": "pf",
+          "points": 25040,
+          "max": 40000,
+          "stars": 2,
+          "pace_thresholds": [
+            20000,
+            25000,
+            30000
+          ],
+          "targets": [
+            60000,
+            75000,
+            90000
+          ],
+          "nodes": 3,
+          "parts": [
+            {
+              "label": "wave 1 Ensemble",
+              "points": 8000,
+              "max": 8000,
+              "detail": "0% HP left"
+            },
+            {
+              "label": "wave 2 Boss",
+              "points": 16000,
+              "max": 16000,
+              "detail": "defeated"
+            },
+            {
+              "label": "wave 3 Boss",
+              "points": 1040,
+              "max": 16000,
+              "detail": "93.5% HP left"
+            }
+          ],
+          "stats": {
+            "kills": 29,
+            "surging_grit": 1,
+            "grit_left": 75,
+            "concordant_truce_damage": 891155.1794884998
+          },
+          "prismatic": {
+            "target": 99000,
+            "pace": 33000,
+            "reached": false
+          }
+        }
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 196055.0768139807,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 2,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 67506.70527221238,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 3,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 4,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 174570.4740943146,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 5,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 905354.2078151031,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy5": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 6,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 105819.62244548422,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 7,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 228071.6737791108,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy6"
+        },
+        {
+          "serial": 8,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 371600.0063504841,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy7"
+        },
+        {
+          "serial": 9,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 399998.17284393037,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy8"
+        },
+        {
+          "serial": 10,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 10,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy9"
+        },
+        {
+          "serial": 11,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 458115.5776980751,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy9"
+        },
+        {
+          "serial": 12,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 384817.0852663831,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy10"
+        },
+        {
+          "serial": 13,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "fuxuan",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 14,
+          "at": 78.9470318771951,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 220896.18105943163,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy11": 1
+          },
+          "target": "enemy11"
+        },
+        {
+          "serial": 15,
+          "at": 78.9470318771951,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 130456.44951545639,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 16,
+          "at": 78.9470318771951,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 254390.18372334098,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy11": 1,
+            "enemy12": 1,
+            "enemy13": 1,
+            "enemy14": 1,
+            "enemy15": 1
+          },
+          "target": "enemy11"
+        },
+        {
+          "serial": 17,
+          "at": 78.9470318771951,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 136438.4104157852,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy13": 1
+          },
+          "target": "enemy11"
+        },
+        {
+          "serial": 18,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy13"
+        },
+        {
+          "serial": 19,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 273917.4891289428,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy13"
+        },
+        {
+          "serial": 20,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 913262.2492662149,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 4,
+          "debuffed": {
+            "enemy15": 1
+          },
+          "target": "enemy13"
+        },
+        {
+          "serial": 21,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 385863.2992527016,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy16"
+        },
+        {
+          "serial": 22,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 628691.8584707449,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 23,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 628691.8584707449,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy17"
+        },
+        {
+          "serial": 24,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 805639.6739086553,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy20"
+        },
+        {
+          "serial": 25,
+          "at": 117.69268968674334,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 628691.8584707449,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy22"
+        },
+        {
+          "serial": 26,
+          "at": 134.5483028644224,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 264446.3950932627,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 27,
+          "at": 134.5483028644224,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 161127.93478173102,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 28,
+          "at": 139.3871657936656,
+          "cycle": 1,
+          "actor": "fuxuan",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 5943.0223599371375,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 29,
+          "at": 139.3871657936656,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 161127.93478173102,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 30,
+          "at": 139.3871657936656,
+          "cycle": 1,
+          "actor": "fuxuan",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 59270.38290654362,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy26": 1,
+            "enemy29": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 31,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 32,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 298549.4459826369,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 33,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1544365.0270158288,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 34,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 472854.04780012416,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 35,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 647158.6496176113,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 36,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 661443.58476593,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy27": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 37,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 719065.1662417904,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 38,
+          "at": 184.56353609966573,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 921448.9073538177,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 39,
+          "at": 190.1495738516497,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 228479.73338135253,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 40,
+          "at": 190.1495738516497,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 184289.78147076353,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 41,
+          "at": 208.8798720073544,
+          "cycle": 2,
+          "actor": "fuxuan",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 42,
+          "at": 245.75084483887696,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 13395.959445311615,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 43,
+          "at": 245.75084483887696,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 124395.60249276538,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 44,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 45,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 46,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 218141.03832936665,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 47,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 345500.13189896184,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 48,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 472859.2254685571,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 49,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1112724.725684867,
+          "sp_before": 4,
+          "sp_after": 8,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy31": 1,
+            "enemy33": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 50,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 259520.00367310396,
+          "sp_before": 8,
+          "sp_after": 9,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy30": 1,
+            "enemy31": 1,
+            "enemy32": 1,
+            "enemy33": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 51,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 535907.122197698,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 52,
+          "at": 251.43438251258806,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 548049.3170737688,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy27": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 53,
+          "at": 261.6943287297579,
+          "cycle": 3,
+          "actor": "fuxuan",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 5805.36066695667,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 54,
+          "at": 288.5235422399368,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 336963.2349981507,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 55,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 56,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 273917.4891289428,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 57,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1154762.298225817,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy35": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 58,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 433841.01106454554,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 59,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 760881.9142470635,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 60,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 593764.533000148,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 61,
+          "at": 302.2562257864092,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 593764.533000148,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 62,
+          "at": 313.52354223993683,
+          "cycle": 3,
+          "actor": "fuxuan",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 46031.49982059094,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy37": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 63,
+          "at": 313.52354223993683,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 155781.16623710326,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 64,
+          "at": 333.3480863280965,
+          "cycle": 3,
+          "actor": "fuxuan",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 65,
+          "at": 344.1248132271641,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 153995.61037224354,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy39": 1,
+            "enemy42": 1
+          },
+          "target": "enemy41"
+        },
+        {
+          "serial": 66,
+          "at": 344.1248132271641,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 123708.57318828789,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 67,
+          "at": 369.12707219933156,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 68,
+          "at": 369.12707219933156,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 62197.80124638269,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 69,
+          "at": 399.7260842143914,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 29979.27536127027,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 70,
+          "at": 399.7260842143914,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 260859.6448888002,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy39": 1,
+            "enemy40": 1,
+            "enemy41": 1,
+            "enemy42": 1,
+            "enemy43": 1
+          },
+          "target": "enemy41"
+        },
+        {
+          "serial": 71,
+          "at": 402.84079254178533,
+          "cycle": 4,
+          "actor": "fuxuan",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 5224.824600261003,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 72,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 73,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 74,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 246525.74021604855,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 75,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 390456.9099580909,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 76,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 546530.2745762041,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy41": 1
+          },
+          "target": "enemy41"
+        },
+        {
+          "serial": 77,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1444796.6382604728,
+          "sp_before": 4,
+          "sp_after": 8,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 78,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 593764.533000148,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 79,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 760881.9142470635,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 80,
+          "at": 435.99791861225395,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 593764.533000148,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        },
+        {
+          "serial": 81,
+          "at": 441.9830501646842,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 371727.6664713406,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy39": 1,
+            "enemy42": 1
+          },
+          "target": "enemy41"
+        },
+        {
+          "serial": 82,
+          "at": 441.9830501646842,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 152176.38284941265,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy41"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "archer_fuxuan",
+    "ratios": []
+  },
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node2\": moonlit-pegasus-402302002: attack skill02 (\"sweep\") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\": cocolia-100401012: each summon action brings 1 of each of ice-edge-1002011, ice-edge-1002012 (at most 5 enemies on the field); summons leave when their summoner is defeated and are not needed to clear the wave (IN-GAME CHECK).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\": a character whose hit defeats an enemy regenerates 5 Energy (x Energy Regeneration Rate); a memosprite's kill gives none (game data: Config/ConfigAbility/Avatar/Avatar_Common_Ability.json: Avatar_Common_PassiveSkill AddModifier Local_SPAdd MDF_AddValue 10; Local_SPAdd OnTriggerDeath ModifySPNew AddValue (Energy Regeneration Rate applies) on the character that landed the killing blow (memosprites: none); this stage: BattleEvent 31001 binds Local_SPAdd_Modify (Config/ConfigAbility/BattleEvent/FantasticStoryHard_Scoring_Ability.json), which re-adds Local_SPAdd with MDF_AddValue 5 to every ally).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\": Pure Fiction rules decoded from game data (src/modes/pureFiction.ts): respawning spawn queues (5 on the field), the wave ATK/HP ability, the Boss losing 3% Max HP per non-Boss kill (wave 1: the Fictional Ensemble 1/20 per kill), the score (8,000 / 16,000 per wave Boss in steps of 1/400 HP), Grit (+5 per kill, +2 per Punchline gain), Surging Grit (100 AV: DMG taken +50%, Aha SPD +40, Aha extra turn at 20 Punchline with Elation Skill DMG 50%, 5 Grit back per kill up to 30) and Concordant Truce (1 Punchline per kill; 15 Imaginary Elation hits at 350% per Aha Instant).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\": The wave ability gives ATK +p1 and Max HP +p2 (FantasticStory_Wave_Ability_0001 #ADF_1 AttackAddedRatio, #ADF_2 HPAddedRatio; this node: wave 1 ATK x1, HP x5; wave 2 ATK x1.05, HP x10; wave 3 ATK x1.12, HP x43).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\": IN-GAME CHECK: the Concordant Truce hit is priced as a level-80 Elation DMG hit with no Elation stat or CRIT (7535 x 3.5 per hit before the Punchline factor, DEF and RES); Surging Grit starts at once when Grit reaches 100.",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\": Score stars are shown at Starward pace: this node's share of 60000 / 75000 / 90000 (Prismatic 99000) over 3 nodes.",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node2\": Pure Fiction: enemies entering mid-wave get no \"on enter\" effects from kits (The Herta's 1 Interpretation stack).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node2\": no Cacophony is chosen (enemies.stage_buff).",
+      "team": "archer_fuxuan"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node2\" cycle limit 4: per node (ChallengeStoryMazeExtra 20284 TurnLimit).",
+      "team": "archer_fuxuan"
+    }
+  ]
+}

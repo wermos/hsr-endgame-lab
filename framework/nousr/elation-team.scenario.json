@@ -1,0 +1,182 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Elation team: Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 (the user's lineup order and play, as recorded in 21.56.14.24) on the account's own builds",
+  "notes": "Policies from the kit writers' suggestions. Pearl's hits priced on other members' stats are not priced yet (lower bound).",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 5,
+    "period": null,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "profile": "generic-moc",
+    "counts": [
+      1,
+      3,
+      5
+    ],
+    "weaknesses": "all"
+  },
+  "teams": [
+    {
+      "id": "elation",
+      "members": [
+        {
+          "key": "sparxie",
+          "character": "1501",
+          "levels": "max"
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "levels": "max"
+        },
+        {
+          "key": "pearl",
+          "character": "1503",
+          "levels": "max",
+          "kit_options": {
+            "technique_target": "sw",
+            "notes": "Recording 21.56.14.24: SW LV.999 was the active character at combat entry (her technique), so she held the Aesthetic Archetype (ledger row 41)."
+          }
+        },
+        {
+          "key": "sw",
+          "character": "1506",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "yaoguang",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sw",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparxie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "pearl",
+          "use": "ultimate",
+          "target": "sw"
+        },
+        {
+          "unit": "sparxie",
+          "use": "engagement",
+          "when": [
+            {
+              "what": "sparxie.thrill",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "engagement",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sparxie.livestream",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "skill"
+        },
+        {
+          "unit": "sparxie",
+          "use": "basic"
+        },
+        {
+          "unit": "sw",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sw.godmode",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "basic"
+        },
+        {
+          "unit": "yaoguang",
+          "use": "skill",
+          "when": [
+            {
+              "what": "yaoguang.zone_active",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "yaoguang",
+          "use": "basic"
+        },
+        {
+          "unit": "pearl",
+          "use": "basic",
+          "when": [
+            {
+              "what": "pearl.deep_learning",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "skill",
+          "when": [
+            {
+              "what": "pearl.certified_banger",
+              "max": 20
+            },
+            {
+              "what": "team.skill_points",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+﻿Starward roster optimizer — AS as-3023-4, nodes as-3023-4-node1, as-3023-4-node2, as-3023-4-node3; most points over the 3 nodes; Starward lines 6,000 / 7,800 / 9,900, Prismatic 10,200
+  node 1: wave 1: the-long-suffering-conductor-501402404; period none; Big Help off; targeting highest-hp
+    buffs: 3111094 "Magic Time", 3111095 "Empire of Wealth", 3111096 "Demon City's Collapse"
+  node 2: wave 1: guide-of-withering-and-decay-401403604; period none; Big Help off; targeting highest-hp
+    buffs: 3111065 "Unstoppable Force", 3111066 "Innervation", 3111067 "Unstoppable Momentum"
+  node 3: wave 1: silver-knight-of-virtuous-gallantry-302401304; period none; Big Help off; targeting highest-hp
+    buffs: 3111092 "Land of Fertility", 3111093 "Literary Brilliance", 3111089 "Beaming Bliss"
+  candidates: elation (Sparxie, Yao Guang, Pearl, Silver Wolf LV.999); herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine); herta_dhpt (The Herta, Anaxa, Tribbie, Dan Heng • Permansor Terrae); archer_fuxuan (Archer, Rin Tohsaka, Sparkle, Fu Xuan); archer_hyacine (Archer, Rin Tohsaka, Sparkle, Hyacine); archer_robin (Archer, Rin Tohsaka, Sparkle, Robin); phainon_dhpt_sunday_sparkle (Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle)
+  current roster: elation + herta_anaxa + archer_fuxuan; simulated up to 21 cycles per node
+  kit variants searched for elation: pearl.technique_target in {sw, sparxie, yaoguang}
+  not modelled: as-3023-4-node1: the-long-suffering-conductor-501402404: mechanics not modelled: steadfast-safeguard, state:steam-wash-lasting-antibac, ally-summon:alloy-pommy, immunity:daybreak-forcefield
+  not modelled: as-3023-4-node1: the-long-suffering-conductor-501402404: summons daybreak-squadron-blazeweaver-5013052, daybreak-squadron-cinderborne-5013072, daybreak-squadron-azurewing-5013042, daybreak-squadron-dawnlance-5013062 but has no summon attack; they never appear
+  not modelled: as-3023-4-node1: daybreak-squadron-blazeweaver-5013052: mechanics not modelled: state:daybreak-forcefield
+  not modelled: as-3023-4-node1: daybreak-squadron-cinderborne-5013072: mechanics not modelled: state:daybreak-forcefield
+  not modelled: as-3023-4-node1: daybreak-squadron-azurewing-5013042: mechanics not modelled: state:daybreak-forcefield
+  not modelled: as-3023-4-node1: daybreak-squadron-dawnlance-5013062: mechanics not modelled: state:daybreak-forcefield
+  not modelled: as-3023-4-node2: guide-of-withering-and-decay-401403604: attack skill02 ("distribute") runs as its fallback aoe (total multiplier split evenly over all allies; /4 assumes 4 allies alive)
+  not modelled: as-3023-4-node2: guide-of-withering-and-decay-401403604: mechanics not modelled: steadfast-safeguard, dot:unremovable-atrophy
+  not modelled: as-3023-4-node2: guide-of-withering-and-decay-401403604: not run: Skill06 being fatal to allies in it, the heal of allies while the FoD counter drops (share x SkillP03[1]) and on an Arm break in FoD (SkillP01 of the Arm), Skill04 (restore a broken Arm) as its extra action in FoD, Skill02 of the Arms (blast + 8% Max HP Atrophy) in FoD, the Skill06 step of its second life in FoD (AIFlag 3), +SPD in FoD (Skill05[0] per turn) (Config/ConfigAbility/Monster/Monster_W4_Pollux_00_Ability_IF.json: _SkillP01_NegativeBlood_*, _Strengthen_Shield HealHP, Monster_W4_Pollux_00_Strengthen_SpeedAdded, Monster_W4_Pollux_00_IF_AI Phase2_Strengthen)
+  not modelled: as-3023-4-node3: silver-knight-of-virtuous-gallantry-302401304: the condition on skill14 ("4 Speartip statues are on the field (otherwise it summons them with skill11)") is not evaluated; skill14 is always used
+  not modelled: as-3023-4-node3: silver-knight-of-virtuous-gallantry-302401304: mechanics not modelled: steadfast-safeguard, stances:lance-shield, summon-statues
+  error bars: AS +-5% (ledger 45-48)
+  ERROR elation@n1 [Magic Time + pearl.technique_target=sw]: highestHpAmong needs at least one candidate
+  ERROR elation@n1 [Magic Time + pearl.technique_target=yaoguang]: highestHpAmong needs at least one candidate
+  ERROR elation@n1 [Demon City's Collapse + pearl.technique_target=sparxie]: highestHpAmong needs at least one candidate
+  ERROR elation@n3 [Land of Fertility + pearl.technique_target=yaoguang]: highestHpAmong needs at least one candidate
+  ERROR elation@n3 [Beaming Bliss + pearl.technique_target=sw]: highestHpAmong needs at least one candidate
+  ERROR elation@n3 [Beaming Bliss + pearl.technique_target=sparxie]: highestHpAmong needs at least one candidate
+  ERROR elation@n3 [Beaming Bliss + pearl.technique_target=yaoguang]: highestHpAmong needs at least one candidate
+
+(0) Settings on current builds (81 sims, 8 s so far); best per team x node kept (ties keep the first = the scenario's own):
+  elation                      n1: Magic Time + pearl.technique_target=sw error: highestHpAmong needs at least one candidate | Magic Time + pearl.technique_target=sparxie 3,794 pts <- | Magic Time + pearl.technique_target=yaoguang error: highestHpAmong needs at least one candidate | Empire of Wealth + pearl.technique_target=sw 3,691 pts | Empire of Wealth + pearl.technique_target=sparxie 3,726 pts | Empire of Wealth + pearl.technique_target=yaoguang 3,691 pts | Demon City's Collapse + pearl.technique_target=sw 3,732 pts | Demon City's Collapse + pearl.technique_target=sparxie error: highestHpAmong needs at least one candidate | Demon City's Collapse + pearl.technique_target=yaoguang 3,732 pts
+  elation                      n2: Unstoppable Force + pearl.technique_target=sw 3,315 pts | Unstoppable Force + pearl.technique_target=sparxie 2,610 pts 1 DOWNED | Unstoppable Force + pearl.technique_target=yaoguang 1,011 pts 3 DOWNED | Innervation + pearl.technique_target=sw 3,315 pts | Innervation + pearl.technique_target=sparxie 2,610 pts 1 DOWNED | Innervation + pearl.technique_target=yaoguang 1,011 pts 3 DOWNED | Unstoppable Momentum + pearl.technique_target=sw 3,444 pts <- | Unstoppable Momentum + pearl.technique_target=sparxie 3,382 pts | Unstoppable Momentum + pearl.technique_target=yaoguang 1,075 pts 3 DOWNED
+  elation                      n3: Land of Fertility + pearl.technique_target=sw 3,799 pts <- | Land of Fertility + pearl.technique_target=sparxie 3,799 pts | Land of Fertility + pearl.technique_target=yaoguang error: highestHpAmong needs at least one candidate | Literary Brilliance + pearl.technique_target=sw 3,799 pts | Literary Brilliance + pearl.technique_target=sparxie 3,799 pts | Literary Brilliance + pearl.technique_target=yaoguang 3,799 pts | Beaming Bliss + pearl.technique_target=sw error: highestHpAmong needs at least one candidate | Beaming Bliss + pearl.technique_target=sparxie error: highestHpAmong needs at least one candidate | Beaming Bliss + pearl.technique_target=yaoguang error: highestHpAmong needs at least one candidate
+  herta_anaxa                  n1: Magic Time 517 pts | Empire of Wealth 517 pts | Demon City's Collapse 566 pts <-
+  herta_anaxa                  n2: Unstoppable Force 2,928 pts | Innervation 2,945 pts | Unstoppable Momentum 3,132 pts <-
+  herta_anaxa                  n3: Land of Fertility 95 pts 4 DOWNED <- | Literary Brilliance 91 pts 4 DOWNED | Beaming Bliss 83 pts 4 DOWNED
+  herta_dhpt                   n1: Magic Time 735 pts | Empire of Wealth 735 pts | Demon City's Collapse 818 pts <-
+  herta_dhpt                   n2: Unstoppable Force 135 pts 4 DOWNED | Innervation 138 pts 4 DOWNED | Unstoppable Momentum 172 pts 4 DOWNED <-
+  herta_dhpt                   n3: Land of Fertility 1,028 pts 4 DOWNED <- | Literary Brilliance 1,024 pts 4 DOWNED | Beaming Bliss 1,014 pts 4 DOWNED
+  archer_fuxuan                n1: Magic Time 3,283 pts | Empire of Wealth 3,283 pts | Demon City's Collapse 3,400 pts <-
+  archer_fuxuan                n2: Unstoppable Force 235 pts 4 DOWNED | Innervation 244 pts 4 DOWNED | Unstoppable Momentum 309 pts 4 DOWNED <-
+  archer_fuxuan                n3: Land of Fertility 1,160 pts 4 DOWNED <- | Literary Brilliance 1,050 pts 3 DOWNED | Beaming Bliss 1,050 pts 3 DOWNED
+  archer_hyacine               n1: Magic Time 3,309 pts | Empire of Wealth 3,309 pts | Demon City's Collapse 3,411 pts <-
+  archer_hyacine               n2: Unstoppable Force 3,036 pts | Innervation 3,170 pts | Unstoppable Momentum 3,210 pts <-
+  archer_hyacine               n3: Land of Fertility 136 pts 4 DOWNED <- | Literary Brilliance 116 pts 4 DOWNED | Beaming Bliss 115 pts 4 DOWNED
+  archer_robin                 n1: Magic Time 3,764 pts <- | Empire of Wealth 3,764 pts | Demon City's Collapse 3,764 pts
+  archer_robin                 n2: Unstoppable Force 92 pts 4 DOWNED | Innervation 95 pts 4 DOWNED | Unstoppable Momentum 125 pts 4 DOWNED <-
+  archer_robin                 n3: Land of Fertility 251 pts 4 DOWNED <- | Literary Brilliance 221 pts 4 DOWNED | Beaming Bliss 221 pts 4 DOWNED
+  phainon_dhpt_sunday_sparkle  n1: Magic Time 2,848 pts | Empire of Wealth 2,848 pts | Demon City's Collapse 2,893 pts <-
+  phainon_dhpt_sunday_sparkle  n2: Unstoppable Force 1,106 pts 1 DOWNED | Innervation 1,108 pts 1 DOWNED | Unstoppable Momentum 1,346 pts 1 DOWNED <-
+  phainon_dhpt_sunday_sparkle  n3: Land of Fertility 3,449 pts <- | Literary Brilliance 3,395 pts | Beaming Bliss 3,395 pts
+
+(1) Current builds, each team on each node (best setting):
+  elation                      n1: 3,794 pts [Magic Time + pearl.technique_target=sparxie] | n2: 3,444 pts [Unstoppable Momentum + pearl.technique_target=sw] | n3: 3,799 pts [Land of Fertility + pearl.technique_target=sw]
+  herta_anaxa                  n1: 566 pts [Demon City's Collapse] | n2: 3,132 pts [Unstoppable Momentum] | n3: 95 pts 4 DOWNED [Land of Fertility]
+  herta_dhpt                   n1: 818 pts [Demon City's Collapse] | n2: 172 pts 4 DOWNED [Unstoppable Momentum] | n3: 1,028 pts 4 DOWNED [Land of Fertility]
+  archer_fuxuan                n1: 3,400 pts [Demon City's Collapse] | n2: 309 pts 4 DOWNED [Unstoppable Momentum] | n3: 1,160 pts 4 DOWNED [Land of Fertility]
+  archer_hyacine               n1: 3,411 pts [Demon City's Collapse] | n2: 3,210 pts [Unstoppable Momentum] | n3: 136 pts 4 DOWNED [Land of Fertility]
+  archer_robin                 n1: 3,764 pts [Magic Time] | n2: 125 pts 4 DOWNED [Unstoppable Momentum] | n3: 251 pts 4 DOWNED [Land of Fertility]
+  phainon_dhpt_sunday_sparkle  n1: 2,893 pts [Demon City's Collapse] | n2: 1,346 pts 1 DOWNED [Unstoppable Momentum] | n3: 3,449 pts [Land of Fertility]
+
+Rosters on current builds (best assignment of each roster):
+  10,695 pts (3 stars + Prismatic, 495 above Prismatic)          (3,764+3,132+3,799; game 10,160-11,230 pts)   n1 archer_robin, n2 herta_anaxa, n3 elation
+  10,375 pts (3 stars + Prismatic, 175 above Prismatic)          (3,794+3,132+3,449; game 9,856-10,894 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
+  10,331 pts (3 stars + Prismatic, 131 above Prismatic)          (3,400+3,132+3,799; game 9,814-10,848 pts)   n1 archer_fuxuan, n2 herta_anaxa, n3 elation   <- current roster
+  8,236 pts (2 stars, 1,664 short of 9,900, 4 downed)            (3,764+3,444+1,028; game 7,824-8,648 pts)   n1 archer_robin, n2 elation, n3 herta_dhpt
+  8,032 pts (2 stars, 1,868 short of 9,900, 4 downed)            (3,794+3,210+1,028; game 7,630-8,434 pts)   n1 elation, n2 archer_hyacine, n3 herta_dhpt
+  7,872 pts (2 stars, 2,028 short of 9,900, 4 downed)            (3,400+3,444+1,028; game 7,478-8,266 pts)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
+  not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
+  not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
+  not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + archer_hyacine: Archer is in 2 teams of the roster (archer_fuxuan, archer_hyacine): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + archer_robin: Archer is in 2 teams of the roster (archer_fuxuan, archer_robin): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + phainon_dhpt_sunday_sparkle: Sparkle is in 2 teams of the roster (archer_fuxuan, phainon_dhpt_sunday_sparkle): a character can be fielded once
+wrote runs/starward-as-3023-4-base.json

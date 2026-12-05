@@ -1,0 +1,1517 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "e3dcccc5211aa926e15f53da0e10d17e5f85865c",
+    "kernel": "fribbels/hsr-optimizer@31644d9"
+  },
+  "scenario": {
+    "path": "framework\\nousr\\phainon-team-pf-node3.scenario.json",
+    "sha256": "5efe27fa732436020cd67fc99716180627003907ff1876121b0eee6da51f1024",
+    "account_sha256": "226ba6c4b090ad9c1afcd36a7dda84ff2012e8d3a9223861e4bfc4a66f497f33",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "Phainon / Dan Heng PT / Sunday / Sparkle on the account's own builds - Pure Fiction \"Fiction Made Truth\" Starward (node 3)",
+      "notes": "Phainon E1 (Thus Burns the Dawn S1, Wavestrider 4 + Arcadia). Teammates' Ultimates are held while Phainon is transformed (they depart; the kit stops the run otherwise). Khaslana: Stardeath Verdict at 4 Scourge (and on the last acting turn with any Scourge), Soulscorch Edict against 3+ enemies, else Bloodthorn Ferry. Sunday and Sparkle Skill Phainon; Dan Heng PT makes Phainon his Bondmate, then shields.",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 4,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        },
+        "notes": "Real stage (data/stages) with the Pure Fiction rules of src/modes/pureFiction.ts: respawning spawn queues, the wave Boss losing 3% Max HP per kill, Grit / Surging Grit / Concordant Truce, and the score (stage.score in the result). 4 cycles per node (ChallengeStoryMazeExtra TurnLimit; the Starward node has no limit in the data, 4 is used)."
+      },
+      "enemies": {
+        "stage": "pf-2028-4-node3",
+        "targeting": "highest-hp",
+        "notes": "Primary target: highest rank, then highest current HP, kept until defeated."
+      },
+      "teams": [
+        {
+          "id": "phainon_dhpt_sunday_sparkle",
+          "members": [
+            {
+              "key": "phainon",
+              "character": "1408",
+              "levels": "max"
+            },
+            {
+              "key": "dhpt",
+              "character": "1414",
+              "levels": "max"
+            },
+            {
+              "key": "sunday",
+              "character": "1313",
+              "levels": "max"
+            },
+            {
+              "key": "sparkle",
+              "character": "1306",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "phainon",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sunday",
+              "use": "ultimate",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "stardeath_verdict",
+              "when": [
+                {
+                  "what": "phainon.scourge",
+                  "min": 4
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "stardeath_verdict",
+              "when": [
+                {
+                  "what": "phainon.khaslana_turns_left",
+                  "max": 0
+                },
+                {
+                  "what": "phainon.scourge",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "soulscorch_edict",
+              "when": [
+                {
+                  "what": "phainon.enemy_count",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "bloodthorn_ferry"
+            },
+            {
+              "unit": "phainon",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "basic"
+            },
+            {
+              "unit": "dhpt",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "dhpt.has_bondmate",
+                  "is": false
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "basic"
+            },
+            {
+              "unit": "sunday",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "sunday",
+              "use": "basic"
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "sparkle.free_skill",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "basic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "phainon_dhpt_sunday_sparkle",
+      "members": [
+        {
+          "key": "phainon",
+          "character": "1408",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23044",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 113.5999984741211,
+            "hp": 3461.021728515625,
+            "def": 1229.9769287109375,
+            "err": 0,
+            "effect_res": 0.0777600035071373
+          }
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23004",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 153.53199768066406,
+            "hp": 3056.66796875,
+            "def": 1684.713623046875,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1857599914073944
+          }
+        },
+        {
+          "key": "sunday",
+          "character": "1313",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23034",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 135.99200439453125,
+            "hp": 3413.891845703125,
+            "def": 2180.775146484375,
+            "err": 0.24439400434494019,
+            "effect_res": 0.21887999773025513
+          }
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "ability_version": 1,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21018",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 134.39199829101562,
+            "hp": 5781.34912109375,
+            "def": 1108.4996337890625,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1820800006389618
+          }
+        }
+      ],
+      "levels": [
+        {
+          "member": "dhpt",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "sunday",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "phainon_dhpt_sunday_sparkle",
+      "enemy_count": 7,
+      "window": {
+        "cycles": 4,
+        "action_value": 450
+      },
+      "total": 19725173.4560348,
+      "per_cycle": [
+        4956322.061821902,
+        7515255.031623543,
+        2565446.2525560744,
+        4688150.110033278
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 19646802.957687303,
+          "share": 0.996026879128735,
+          "actions": {
+            "basic": 0,
+            "skill": 17,
+            "ultimate": 3,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "SKILL": 12005624.916507423,
+            "BREAK": 124604.12868415151,
+            "EXTRA": 1118658.4114305438,
+            "FUA": 4594881.391088385,
+            "ULT": 1803034.1099768
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 78370.49834749661,
+          "share": 0.003973120871265121,
+          "actions": {
+            "basic": 2,
+            "skill": 1,
+            "ultimate": 1,
+            "follow_up": 3
+          },
+          "by_ability": {
+            "ULT": 33805.7393150531,
+            "BASIC": 7680.4732264965405,
+            "FUA": 30601.69770682347,
+            "BREAK": 6282.588099123518
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 2,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "sparkle",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 2,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true,
+        "cleared": false,
+        "within_limit": false
+      },
+      "stage": {
+        "id": "pf-2028-4-node3",
+        "targeting": "highest-hp",
+        "cleared": false,
+        "cycle_limit": 4,
+        "within_limit": false,
+        "waves": [
+          {
+            "wave": 1,
+            "cleared_at": 248.94825141863734,
+            "cycle": 2
+          },
+          {
+            "wave": 2
+          },
+          {
+            "wave": 3
+          }
+        ],
+        "enemies": [
+          {
+            "id": "enemy1",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 107.91021144442716
+          },
+          {
+            "id": "enemy2",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 55151.600000000006,
+            "hp": 0,
+            "defeated_at": 148.2067942942015,
+            "revived_at": 107.91021144442716,
+            "relocks": 1
+          },
+          {
+            "id": "enemy3",
+            "name": "furbo-journalist-501211002",
+            "wave": 1,
+            "max_hp": 735357,
+            "hp": 0,
+            "defeated_at": 107.91021144442716
+          },
+          {
+            "id": "enemy4",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 107.91021144442716
+          },
+          {
+            "id": "enemy5",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 275758,
+            "hp": 0,
+            "defeated_at": 107.91021144442716
+          },
+          {
+            "id": "enemy6",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 148.2067942942015
+          },
+          {
+            "id": "enemy7",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 55151.600000000006,
+            "hp": 0,
+            "defeated_at": 188.50337714397583,
+            "revived_at": 148.2067942942015,
+            "relocks": 1
+          },
+          {
+            "id": "enemy8",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 148.2067942942015
+          },
+          {
+            "id": "enemy9",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 275758,
+            "hp": 0,
+            "defeated_at": 148.2067942942015
+          },
+          {
+            "id": "enemy10",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 188.50337714397583
+          },
+          {
+            "id": "enemy11",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 55151.600000000006,
+            "hp": 0,
+            "defeated_at": 228.79995999375015,
+            "revived_at": 188.50337714397583,
+            "relocks": 1
+          },
+          {
+            "id": "enemy12",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 188.50337714397583
+          },
+          {
+            "id": "enemy13",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 275758,
+            "hp": 0,
+            "defeated_at": 188.50337714397583
+          },
+          {
+            "id": "enemy14",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 228.79995999375015
+          },
+          {
+            "id": "enemy15",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 55151.600000000006,
+            "hp": 0,
+            "defeated_at": 231.54012762753484,
+            "revived_at": 228.79995999375015,
+            "relocks": 0
+          },
+          {
+            "id": "enemy16",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 228.79995999375015
+          },
+          {
+            "id": "enemy17",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 275758,
+            "hp": 0,
+            "defeated_at": 228.79995999375015
+          },
+          {
+            "id": "enemy18",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 248.94825141863734
+          },
+          {
+            "id": "enemy19",
+            "name": "furbo-journalist-501211002",
+            "wave": 1,
+            "max_hp": 735357,
+            "hp": 0,
+            "defeated_at": 248.94825141863734
+          },
+          {
+            "id": "enemy20",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 220606.40000000002,
+            "hp": 0,
+            "defeated_at": 248.94825141863734,
+            "revived_at": 248.94825141863734,
+            "relocks": 0
+          },
+          {
+            "id": "enemy21",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 248.94825141863734
+          },
+          {
+            "id": "enemy22",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 275758,
+            "hp": 0,
+            "defeated_at": 248.94825141863734
+          },
+          {
+            "id": "enemy23",
+            "name": "autonomous-wand-5012010",
+            "wave": 1,
+            "max_hp": 306397,
+            "hp": 0,
+            "defeated_at": 248.94825141863734
+          },
+          {
+            "id": "enemy24",
+            "name": "security-doggo-5012020",
+            "wave": 1,
+            "max_hp": 275758,
+            "hp": 0,
+            "defeated_at": 248.94825141863734
+          },
+          {
+            "id": "enemy25",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 0,
+            "defeated_at": 379.7739859677762
+          },
+          {
+            "id": "enemy26",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 0,
+            "defeated_at": 314.87346096086816
+          },
+          {
+            "id": "enemy27",
+            "name": "noontide-gryphon-402301002",
+            "wave": 2,
+            "max_hp": 18777889,
+            "hp": 10465255.177646678
+          },
+          {
+            "id": "enemy28",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 0,
+            "defeated_at": 314.87346096086816
+          },
+          {
+            "id": "enemy29",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 0,
+            "defeated_at": 363.94318556250767
+          },
+          {
+            "id": "enemy30",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 0,
+            "defeated_at": 379.7739859677762
+          },
+          {
+            "id": "enemy31",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 0,
+            "defeated_at": 379.7739859677762
+          },
+          {
+            "id": "enemy32",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 0,
+            "defeated_at": 411.4355867783132
+          },
+          {
+            "id": "enemy33",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 0,
+            "defeated_at": 443.09718758885026
+          },
+          {
+            "id": "enemy34",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 0,
+            "defeated_at": 443.09718758885026
+          },
+          {
+            "id": "enemy35",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 0,
+            "defeated_at": 443.09718758885026
+          },
+          {
+            "id": "enemy36",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 11264.758690970544
+          },
+          {
+            "id": "enemy37",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 455221
+          },
+          {
+            "id": "enemy38",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 2,
+            "max_hp": 569023,
+            "hp": 569023
+          },
+          {
+            "id": "enemy39",
+            "name": "abundance-sprite-wooden-lupus-202205004",
+            "wave": 2,
+            "max_hp": 455221,
+            "hp": 455221
+          }
+        ],
+        "overkill": 4822892.387737364,
+        "big_help": true,
+        "score": {
+          "mode": "pf",
+          "points": 15080,
+          "max": 40000,
+          "stars": 0,
+          "pace_thresholds": [
+            20000,
+            25000,
+            30000
+          ],
+          "targets": [
+            60000,
+            75000,
+            90000
+          ],
+          "nodes": 3,
+          "parts": [
+            {
+              "label": "wave 1 Ensemble",
+              "points": 8000,
+              "max": 8000,
+              "detail": "0% HP left"
+            },
+            {
+              "label": "wave 2 Boss",
+              "points": 7080,
+              "max": 16000,
+              "detail": "55.7% HP left"
+            },
+            {
+              "label": "wave 3 Boss",
+              "points": 0,
+              "max": 16000,
+              "detail": "not reached"
+            }
+          ],
+          "stats": {
+            "kills": 30,
+            "surging_grit": 1,
+            "grit_left": 86,
+            "concordant_truce_damage": 1000012.3349135743
+          },
+          "prismatic": {
+            "target": 99000,
+            "pace": 33000,
+            "reached": false
+          }
+        }
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 36.24676850438848,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 2,
+          "at": 57.87037037037037,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 3,
+          "at": 57.87037037037037,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 33805.7393150531,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 4,
+          "at": 57.87037037037037,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 5,
+          "at": 57.87037037037037,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 6,
+          "at": 57.87037037037037,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 7,
+          "at": 57.87037037037037,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 421504.46066405595,
+          "sp_before": 7,
+          "sp_after": 6,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 8,
+          "at": 82.15934194328054,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2812.5676604071837,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 9,
+          "at": 87.76192001954,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 381526.7023287121,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 10,
+          "at": 87.76192001954,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 11,
+          "at": 107.91021144442716,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1593084.9418680058,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 12,
+          "at": 128.05850286931434,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy6"
+        },
+        {
+          "serial": 13,
+          "at": 128.05850286931434,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 976071.3224089236,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy6"
+        },
+        {
+          "serial": 14,
+          "at": 148.2067942942015,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1547516.3275767448,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy6"
+        },
+        {
+          "serial": 15,
+          "at": 168.35508571908866,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy10"
+        },
+        {
+          "serial": 16,
+          "at": 168.35508571908866,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 954940.2878766016,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy10"
+        },
+        {
+          "serial": 17,
+          "at": 188.50337714397583,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1514162.1754928818,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy10"
+        },
+        {
+          "serial": 18,
+          "at": 208.651668568863,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy14"
+        },
+        {
+          "serial": 19,
+          "at": 208.651668568863,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 954940.2878766016,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy14"
+        },
+        {
+          "serial": 20,
+          "at": 228.79995999375015,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1514162.1754928818,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy14"
+        },
+        {
+          "serial": 21,
+          "at": 248.94825141863734,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 1803034.1099768,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 22,
+          "at": 248.94825141863734,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 774015.9949077788,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 23,
+          "at": 278.2153341822883,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 24,
+          "at": 278.2153341822883,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 862943.5980707176,
+          "sp_before": 7,
+          "sp_after": 6,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 25,
+          "at": 283.2867009854839,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 26,
+          "at": 283.2867009854839,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701016.64765364,
+          "sp_before": 7,
+          "sp_after": 6,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 27,
+          "at": 291.37249384287975,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 28,
+          "at": 299.32860134658034,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4867.905566089356,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 29,
+          "at": 332.2815847519706,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 30,
+          "at": 348.11238515723915,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 996618.1012656267,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 31,
+          "at": 363.94318556250767,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 32,
+          "at": 363.94318556250767,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 569936.7301156938,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 33,
+          "at": 379.7739859677762,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 990033.7509725328,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 34,
+          "at": 395.6047863730447,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 35,
+          "at": 395.6047863730447,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 569496.3814052826,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 36,
+          "at": 411.4355867783132,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 985525.6890646617,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 37,
+          "at": 427.26638718358174,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 38,
+          "at": 427.26638718358174,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 569496.3814052825,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 39,
+          "at": 443.09718758885026,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1003661.177069826,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "phainon_dhpt_sunday_sparkle",
+    "ratios": []
+  },
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node3\": noontide-gryphon-402301002: attack skill02 (\"sweep\") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node3\": paramount-bliss-inverted-illwish-archlotus-5024014: summons illwish-lotus-5022010 but has no summon attack; they never appear.",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": noontide-gryphon-402301002: its summons meteoric-eagle-4022010, meteoric-eagle-4022010, meteoric-eagle-4022010, meteoric-eagle-4022010 come with the skill that summons them (skill-summons, interactions); they leave when it is defeated and are not needed to clear the wave (IN-GAME CHECK).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": noontide-gryphon-402301002: each skill02 summons meteoric-eagle-4022010 (first turn after 0.5 gauge), meteoric-eagle-4022010 (first turn after 0.8 gauge), meteoric-eagle-4022010 (first turn after 1.1 gauge), meteoric-eagle-4022010 (first turn after 1.5 gauge); the ones it brought with it before leave first (decoded from game data; IN-GAME CHECK).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": noontide-gryphon-402301002: its first turn comes after 0.5 x a full action gauge (MonsterTemplateConfig InitialDelayRatio; IN-GAME CHECK).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": illwish-lotus-5022010: its first turn comes after 0 x a full action gauge (MonsterTemplateConfig InitialDelayRatio, absent in the data = 0: it acts at once when it appears; IN-GAME CHECK).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": paramount-bliss-inverted-illwish-archlotus-5024014: its first turn comes after 0.5 x a full action gauge (MonsterTemplateConfig InitialDelayRatio; IN-GAME CHECK).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": a character whose hit defeats an enemy regenerates 5 Energy (x Energy Regeneration Rate); a memosprite's kill gives none (game data: Config/ConfigAbility/Avatar/Avatar_Common_Ability.json: Avatar_Common_PassiveSkill AddModifier Local_SPAdd MDF_AddValue 10; Local_SPAdd OnTriggerDeath ModifySPNew AddValue (Energy Regeneration Rate applies) on the character that landed the killing blow (memosprites: none); this stage: BattleEvent 31001 binds Local_SPAdd_Modify (Config/ConfigAbility/BattleEvent/FantasticStoryHard_Scoring_Ability.json), which re-adds Local_SPAdd with MDF_AddValue 5 to every ally).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Voracity Corrosion level 3 on security-doggo-5012020 (pattern 10), comediologist-8012040 (pattern 10): revive x0.8 (multi-phase x1.44), extra loss 1 / Elation 3, dies once 60% suppressed (decoded from game data, framework/endgame/data-report.md). IN-GAME CHECK: the re-lock heal is capped at the suppressed Max HP; which hits count as Elation DMG (the kernel’s Elation-tagged hits).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Aha's Big Help is on for every ally (ATK +300, DEF +240, Max HP +600, SPD +12, CRIT DMG +30%; memosprites and summons do not get it here). Set enemies.big_help false to turn it off.",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": Pure Fiction rules decoded from game data (src/modes/pureFiction.ts): respawning spawn queues (5 on the field), the wave ATK/HP ability, the Boss losing 3% Max HP per non-Boss kill (wave 1: the Fictional Ensemble 1/20 per kill), the score (8,000 / 16,000 per wave Boss in steps of 1/400 HP), Grit (+5 per kill, +2 per Punchline gain), Surging Grit (100 AV: DMG taken +50%, Aha SPD +40, Aha extra turn at 20 Punchline with Elation Skill DMG 50%, 5 Grit back per kill up to 30) and Concordant Truce (1 Punchline per kill; 15 Imaginary Elation hits at 350% per Aha Instant).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": The wave ability gives ATK +p1 and Max HP +p2 (FantasticStory_Wave_Ability_0001 #ADF_1 AttackAddedRatio, #ADF_2 HPAddedRatio; this node: wave 1 ATK x1, HP x7; wave 2 ATK x1.05, HP x13; wave 3 ATK x1.12, HP x58).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": IN-GAME CHECK: the Concordant Truce hit is priced as a level-80 Elation DMG hit with no Elation stat or CRIT (7535 x 3.5 per hit before the Punchline factor, DEF and RES); Surging Grit starts at once when Grit reaches 100.",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\": Score stars are shown at Starward pace: this node's share of 60000 / 75000 / 90000 (Prismatic 99000) over 3 nodes.",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node3\": Pure Fiction: enemies entering mid-wave get no \"on enter\" effects from kits (The Herta's 1 Interpretation stack).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node3\": no Cacophony is chosen (enemies.stage_buff).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node3\": the stage file has no cycle limit for this node ([object Object]); 4 cycles are used, as for the other nodes.",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node3\" cycle limit undefined: not found in the tables for the Starward node (ChallengeStoryMazeTierce has no turn-limit field we can identify).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    }
+  ]
+}

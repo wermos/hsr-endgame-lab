@@ -1,0 +1,1303 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "e3dcccc5211aa926e15f53da0e10d17e5f85865c",
+    "kernel": "fribbels/hsr-optimizer@31644d9"
+  },
+  "scenario": {
+    "path": "framework\\nousr\\elation-team-as-node3.scenario.json",
+    "sha256": "8ea21d62d99e8ff651ccc8590c23635039b268921a813148e6890a718c743e3d",
+    "account_sha256": "226ba6c4b090ad9c1afcd36a7dda84ff2012e8d3a9223861e4bfc4a66f497f33",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "Elation team (Pearl / Silver Wolf LV.999 / Yao Guang / Sparxie) on the account's own builds - Apocalyptic Shadow \"Navigator's Netherveil\" Starward (node 3)",
+      "notes": "Policies from the kit writers' suggestions. Pearl's hits priced on other members' stats are not priced yet (lower bound).",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 20,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        },
+        "notes": "Real stage (data/stages) with the Apocalyptic Shadow rules of src/modes/apocalypticShadow.ts: 2,000 AV timer (community value), Steadfast Safeguard, Ruinous Embers (+25% Skill / +15% Elation DMG taken), Boss phases at full HP, and the score (stage.score in the result). 20 cycles cover the 2,000 AV timer; the battle ends when it runs out."
+      },
+      "enemies": {
+        "stage": "as-3023-4-node3",
+        "targeting": "highest-hp",
+        "notes": "Primary target: highest rank, then highest current HP, kept until defeated."
+      },
+      "teams": [
+        {
+          "id": "elation",
+          "members": [
+            {
+              "key": "pearl",
+              "character": "1503",
+              "levels": "max"
+            },
+            {
+              "key": "sw",
+              "character": "1506",
+              "levels": "max"
+            },
+            {
+              "key": "yaoguang",
+              "character": "1502",
+              "levels": "max"
+            },
+            {
+              "key": "sparxie",
+              "character": "1501",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "yaoguang",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sw",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sparxie",
+              "use": "ultimate"
+            },
+            {
+              "unit": "pearl",
+              "use": "ultimate",
+              "target": "sparxie"
+            },
+            {
+              "unit": "sparxie",
+              "use": "engagement",
+              "when": [
+                {
+                  "what": "sparxie.thrill",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "sparxie",
+              "use": "engagement",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "sparxie",
+              "use": "basic",
+              "when": [
+                {
+                  "what": "sparxie.livestream",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sparxie",
+              "use": "skill"
+            },
+            {
+              "unit": "sparxie",
+              "use": "basic"
+            },
+            {
+              "unit": "sw",
+              "use": "basic",
+              "when": [
+                {
+                  "what": "sw.godmode",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sw",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "sw",
+              "use": "basic"
+            },
+            {
+              "unit": "yaoguang",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "yaoguang.zone_active",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "yaoguang",
+              "use": "basic"
+            },
+            {
+              "unit": "pearl",
+              "use": "basic",
+              "when": [
+                {
+                  "what": "pearl.deep_learning",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "pearl",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "pearl.certified_banger",
+                  "max": 20
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 4
+                }
+              ]
+            },
+            {
+              "unit": "pearl",
+              "use": "basic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "elation",
+      "members": [
+        {
+          "key": "pearl",
+          "character": "1503",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23055",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 161.9720001220703,
+            "hp": 3262.427001953125,
+            "def": 4246.30224609375,
+            "err": 0.19439400732517242,
+            "effect_res": 0.3980799913406372
+          }
+        },
+        {
+          "key": "sw",
+          "character": "1506",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23057",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 196.03199768066406,
+            "hp": 4026.161376953125,
+            "def": 1897.5816650390625,
+            "err": 0,
+            "effect_res": 0.0777600035071373
+          }
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23054",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 184.8719940185547,
+            "hp": 4170.91162109375,
+            "def": 1277.2276611328125,
+            "err": 0.24439400434494019,
+            "effect_res": 0.3110400140285492
+          }
+        },
+        {
+          "key": "sparxie",
+          "character": "1501",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21064",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 146.1320037841797,
+            "hp": 2897.0390625,
+            "def": 1245.8585205078125,
+            "err": 0,
+            "effect_res": 0
+          }
+        }
+      ],
+      "kit_options": [
+        {
+          "member": "pearl",
+          "options": {},
+          "defaulted": [
+            "technique_target"
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "member": "pearl",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            },
+            "elation": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "elation",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 20,
+        "action_value": 2050
+      },
+      "total": 30056720.255459845,
+      "unattributed": 3484408.784109882,
+      "per_cycle": [
+        20789452.394575447,
+        9267267.8608844,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_member": [
+        {
+          "member": "pearl",
+          "damage": 54644.88022072575,
+          "share": 0.0018180586489904675,
+          "actions": {
+            "basic": 2,
+            "skill": 0,
+            "ultimate": 3,
+            "follow_up": 0,
+            "elation_skill": 5
+          },
+          "by_ability": {
+            "BASIC": 36112.90859299923,
+            "ELATION_SKILL": 18531.971627726518
+          }
+        },
+        {
+          "member": "sw",
+          "damage": 20296926.82808604,
+          "share": 0.6752874783268835,
+          "actions": {
+            "basic": 4,
+            "skill": 0,
+            "ultimate": 2,
+            "follow_up": 0,
+            "elation_skill": 5
+          },
+          "by_ability": {
+            "UNIQUE": 6507490.222430108,
+            "BIG_FLIPPING_SWORD": 541247.6889405632,
+            "BASIC": 6514731.3374767555,
+            "EXTRA": 713170.6273679286,
+            "ELATION_SKILL": 6017299.3897464955,
+            "BREAK": 2987.5621241946033
+          }
+        },
+        {
+          "member": "yaoguang",
+          "damage": 1761370.12604075,
+          "share": 0.05860154105539159,
+          "actions": {
+            "basic": 2,
+            "skill": 1,
+            "ultimate": 3,
+            "follow_up": 0,
+            "elation_skill": 5
+          },
+          "by_ability": {
+            "BASIC": 31469.402413606855,
+            "ELATION_SKILL": 1491733.428687395,
+            "EXTRA": 238167.29493974795
+          }
+        },
+        {
+          "member": "sparxie",
+          "damage": 7943778.421112322,
+          "share": 0.2642929219687342,
+          "actions": {
+            "basic": 6,
+            "skill": 0,
+            "ultimate": 4,
+            "follow_up": 0,
+            "elation_skill": 5
+          },
+          "by_ability": {
+            "ELATION_SKILL": 3411813.362157731,
+            "EXTRA": 457964.6537446048,
+            "BASIC": 3330964.5777621544,
+            "ULT": 544009.8644284358,
+            "BREAK": 199025.963019397
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true,
+        "cleared": true,
+        "within_limit": true
+      },
+      "stage": {
+        "id": "as-3023-4-node3",
+        "targeting": "highest-hp",
+        "cleared": true,
+        "cleared_at": 164.23507088457683,
+        "clear_cycle": 2,
+        "within_limit": true,
+        "waves": [
+          {
+            "wave": 1,
+            "cleared_at": 164.23507088457683,
+            "cycle": 2
+          }
+        ],
+        "enemies": [
+          {
+            "id": "enemy1",
+            "name": "silver-knight-of-virtuous-gallantry-302401304",
+            "wave": 1,
+            "max_hp": 13198637,
+            "hp": 0,
+            "defeated_at": 164.23507088457683,
+            "phase": 2
+          },
+          {
+            "id": "enemy2",
+            "name": "the-honored-3021022",
+            "wave": 1,
+            "max_hp": 844713,
+            "hp": 0,
+            "defeated_at": 95.80379134933646,
+            "summoner": "enemy1"
+          },
+          {
+            "id": "enemy3",
+            "name": "speartip-3021032",
+            "wave": 1,
+            "max_hp": 791918,
+            "hp": 0,
+            "defeated_at": 123.47813192975936,
+            "summoner": "enemy1"
+          },
+          {
+            "id": "enemy4",
+            "name": "the-shield-3021042",
+            "wave": 1,
+            "max_hp": 950302,
+            "hp": 0,
+            "defeated_at": 133.82805188948078,
+            "summoner": "enemy1"
+          }
+        ],
+        "overkill": 1072513.2554598392,
+        "big_help": false,
+        "score": {
+          "mode": "as",
+          "points": 3835,
+          "max": 4000,
+          "stars": 3,
+          "pace_thresholds": [
+            2000,
+            2600,
+            3300
+          ],
+          "targets": [
+            6000,
+            7800,
+            9900
+          ],
+          "nodes": 3,
+          "parts": [
+            {
+              "label": "Boss HP",
+              "points": 2000,
+              "max": 2000,
+              "detail": "defeated"
+            },
+            {
+              "label": "action value left",
+              "points": 1835,
+              "max": 2000,
+              "detail": "defeated at 164.2 of 2000 AV"
+            }
+          ],
+          "stats": {
+            "boss_breaks": 2,
+            "timer_av": 2000,
+            "phase": 2,
+            "defeated_at": 164.23507088457683
+          },
+          "prismatic": {
+            "target": 10200,
+            "pace": 3400,
+            "reached": true
+          }
+        }
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 5745.051905691711,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 2,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 3,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 4,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 147854.3603455287,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 5,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "signal_overflow",
+          "kind": "elation_skill",
+          "damage": 293982.9169199496,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 6,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 7,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 8,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 9,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "bloom",
+          "kind": "basic",
+          "damage": 205635.55231461764,
+          "sp_before": 1.6451145889535748,
+          "sp_after": 2.6451145889535748,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 10,
+          "at": 32.45488875615097,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1142055.878207314,
+          "sp_before": 2.6451145889535748,
+          "sp_after": 4.645114588953574,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 11,
+          "at": 47.90189567466824,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "bloom",
+          "kind": "basic",
+          "damage": 135063.10033522642,
+          "sp_before": 1.4021170483372263,
+          "sp_after": 2.4021170483372263,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 12,
+          "at": 47.90189567466824,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 52999.50077791688,
+          "sp_before": 2.4021170483372263,
+          "sp_after": 2.4021170483372263,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 13,
+          "at": 61.739065964879686,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 68528.27980034857,
+          "sp_before": 2.4021170483372263,
+          "sp_after": 3.4021170483372263,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 14,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 3.4021170483372263,
+          "sp_after": 3.4021170483372263,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 15,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 206421.4679255143,
+          "sp_before": 3.4021170483372263,
+          "sp_after": 4.402117048337226,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 16,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "signal_overflow",
+          "kind": "elation_skill",
+          "damage": 659801.9010332626,
+          "sp_before": 4.402117048337226,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 17,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 2846733.342905615,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 18,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 19,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 189550.7628044685,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 20,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 21,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 22,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 529583.2613782939,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 23,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "signal_overflow",
+          "kind": "elation_skill",
+          "damage": 1163245.700828268,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 24,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 2533659.298260497,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 25,
+          "at": 66.91402594474039,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "bloom",
+          "kind": "basic",
+          "damage": 1375318.0451873306,
+          "sp_before": 1.420714819069217,
+          "sp_after": 2.420714819069217,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 26,
+          "at": 83.46696902015964,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2609870.834094355,
+          "sp_before": 2.420714819069217,
+          "sp_after": 4.420714819069217,
+          "expected_enemies_hit": 4,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy3": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 27,
+          "at": 86.54637001640258,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25724.350507915144,
+          "sp_before": 4.420714819069217,
+          "sp_after": 5,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 28,
+          "at": 95.80379134933646,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "bloom",
+          "kind": "basic",
+          "damage": 220617.38320054882,
+          "sp_before": 1.5153392607742193,
+          "sp_after": 2.515339260774219,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 29,
+          "at": 123.47813192975936,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 152482.18555691928,
+          "sp_before": 2.515339260774219,
+          "sp_after": 3.515339260774219,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 30,
+          "at": 133.82805188948078,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 3.515339260774219,
+          "sp_after": 3.515339260774219,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy4": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 31,
+          "at": 133.82805188948078,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 305324.91355818626,
+          "sp_before": 3.515339260774219,
+          "sp_after": 4.515339260774219,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy4": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 32,
+          "at": 133.82805188948078,
+          "cycle": 1,
+          "actor": "sparxie",
+          "action": "signal_overflow",
+          "kind": "elation_skill",
+          "damage": 511945.01644505246,
+          "sp_before": 4.515339260774219,
+          "sp_after": 4.515339260774219,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy4": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 33,
+          "at": 133.82805188948078,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1083575.0363592429,
+          "sp_before": 4.515339260774219,
+          "sp_after": 4.515339260774219,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 34,
+          "at": 134.47904928416833,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2032480.4231580417,
+          "sp_before": 4.515339260774219,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 35,
+          "at": 140.6378512766542,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 36,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sparxie",
+          "action": "bloom",
+          "kind": "basic",
+          "damage": 182651.67180069035,
+          "sp_before": 1.5700755590090019,
+          "sp_after": 2.570075559009002,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 37,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sparxie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 209593.29598228267,
+          "sp_before": 2.570075559009002,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 38,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 39,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sparxie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 191379.2863734662,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 40,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 41,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 42,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 540716.7204196199,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 43,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sparxie",
+          "action": "signal_overflow",
+          "kind": "elation_skill",
+          "damage": 1173949.8770489593,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 44,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 45,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 46,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sparxie",
+          "action": "bloom",
+          "kind": "basic",
+          "damage": 1211678.8249237407,
+          "sp_before": 1.591977101144845,
+          "sp_after": 2.591977101144845,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 47,
+          "at": 164.23507088457683,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 4564143.2309911,
+          "sp_before": 2.591977101144845,
+          "sp_after": 4.5919771011448445,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "elation",
+    "ratios": []
+  },
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"as-3023-4-node3\": silver-knight-of-virtuous-gallantry-302401304: the condition on skill14 (\"4 Speartip statues are on the field (otherwise it summons them with skill11)\") is not evaluated; skill14 is always used.",
+      "team": "elation"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"as-3023-4-node3\": silver-knight-of-virtuous-gallantry-302401304: mechanics not modelled: steadfast-safeguard, stances:lance-shield, summon-statues.",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\": silver-knight-of-virtuous-gallantry-302401304: phase 2 (decoded from game data: Config/ConfigAbility/Monster/Monster_W2_Argenti_00_Ability_IF.json: Monster_W2_Argenti_00_IF_Initiate OnLimboWaitHeal -> Monster_W2_Argenti_00_PhaseChange_Insert -> GlobalTaskListTemplate Monster_ChangePhase) starts after the action that takes phase 1's HP to 0: Max HP x1; full HP and a full, unbroken toughness bar; it acts at once; the debuffs on it removed; then (skill11 skill14 skill14 skill01 skill14 skill01 skill01) repeating. Voracity Corrosion, if any, works in the last phase only. IN-GAME CHECK: phase 2's HP bar and the first action after the change.",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\": silver-knight-of-virtuous-gallantry-302401304: each summon action brings 1 of each of the-honored-3021022, speartip-3021032, the-shield-3021042 (at most 5 enemies on the field); summons leave when their summoner is defeated and are not needed to clear the wave (IN-GAME CHECK).",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\": a character whose hit defeats an enemy regenerates 10 Energy (x Energy Regeneration Rate); a memosprite's kill gives none (game data: Config/ConfigAbility/Avatar/Avatar_Common_Ability.json: Avatar_Common_PassiveSkill AddModifier Local_SPAdd MDF_AddValue 10; Local_SPAdd OnTriggerDeath ModifySPNew AddValue (Energy Regeneration Rate applies) on the character that landed the killing blow (memosprites: none)).",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\": Apocalyptic Shadow rules (src/modes/apocalypticShadow.ts): score = 2,000 x Boss HP share removed, + 2,000 x action value left / 2000 when the Boss is defeated (game data); the battle ends when the timer runs out; enemies take +25% Skill DMG and +15% Elation DMG; Steadfast Safeguard on the Boss: RES +50% until broken, then +150% action delay, DMG taken +100% while broken, and all Energy and Skill Points filled.",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\": IN-GAME CHECK: the 2000 AV timer (community value); Steadfast Safeguard's numbers in the text's order; each Boss phase refills the HP bar to that phase's Max HP (the decoded phases).",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\": Score stars are shown at Starward pace: this node's share of 6000 / 7800 / 9900 (Prismatic 10200) over 3 nodes.",
+      "team": "elation"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"as-3023-4-node3\": no Finality's Axiom is chosen (enemies.stage_buff).",
+      "team": "elation"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"as-3023-4-node3\" cycle limit undefined: Apocalyptic Shadow uses an action-value timer (ScoringGroup 902 \"Remaining Action Value\", display Countdown): ConstValueChallengeCommon Strong_Challenge_Battle_MaxDelaySlice 200 (the HUD shows 2,000 AV; read as slices of 10 AV), used by StrongChallenge_Scoring_Ability_0002 (src/modes/apocalypticShadow.ts)..",
+      "team": "elation"
+    }
+  ]
+}

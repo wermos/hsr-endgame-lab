@@ -1,0 +1,115 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Validation (user run 2026-12-05): AS Navigator's Netherveil Starward node 2, Archer / Rin Tohsaka / Sparkle / Hyacine + Innervation. In game: 3,293.",
+  "notes": "Flex variants: Fu Xuan, Hyacine, Robin. Policies from the kit writers' suggestions.",
+  "account": "../../archive_output-2026-12-04T20-38-19.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 20,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    },
+    "notes": "Real stage (data/stages) with the Apocalyptic Shadow rules of src/modes/apocalypticShadow.ts: 2,000 AV timer (community value), Steadfast Safeguard, Ruinous Embers (+25% Skill / +15% Elation DMG taken), Boss phases at full HP, and the score (stage.score in the result). 20 cycles cover the 2,000 AV timer; the battle ends when it runs out."
+  },
+  "enemies": {
+    "stage": "as-3023-4-node2",
+    "targeting": "highest-hp",
+    "stage_buff": "Innervation"
+  },
+  "teams": [
+    {
+      "id": "archer_hyacine",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max"
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max"
+        },
+        {
+          "key": "hyacine",
+          "character": "1409",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate"
+        },
+        {
+          "unit": "hyacine",
+          "use": "ultimate"
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "skill"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "hyacine",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

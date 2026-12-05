@@ -1,0 +1,148 @@
+Optimizer — one team
+  elation (Elation team: Pearl / Silver Wolf LV.999 / Yao Guang / Sparxie on the account's own builds (current MoC period)): pearl = Pearl, sw = Silver Wolf LV.999, yaoguang = Yao Guang, sparxie = Sparxie
+    fight: generic-moc, enemy counts 1/3/5, 5 cycles, period moc-2026-11-survival-of-the-fittest
+  optimizing: pearl, sw, yaoguang, sparxie
+  pool: 2501 relics (2277 unequipped, 24 on the roster, 200 worn by others — usable via loadouts; 0 unreadable)
+  10 worker threads
+  start elation: 244.95M (1: 65.19M, 3: 80.58M, 5: 99.19M), 0 downed
+  start runs: 3 sims in 5.0 s wall (in parallel)
+
+Proxy weights from the sim (52 probe builds, 97.8 s): team damage change per mid roll (per 1% for main-only stats)
+  pearl        ERR +0.09%, CRIT Rate +0.02%, DEF% +0.01%, CRIT DMG +0.01%, SPD -0.37%
+  sw           SPD +0.93%, CRIT DMG +0.73%, CRIT Rate +0.66%, OHB -0.03%, Break Effect -0.51%
+  yaoguang     SPD +1.42%, CRIT Rate +0.22%, CRIT DMG +0.14%, ERR +0.13%, Break Effect +0.01%, OHB -0.01%
+  sparxie      CRIT Rate +0.64%, CRIT DMG +0.34%, ERR +0.27%, ATK% +0.21%, Break Effect +0.01%, SPD -0.46%
+  sw: Fribbels-recommended sets with no NouSR module (not tried): Sigonia, the Unclaimed Desolation
+  yaoguang: Fribbels-recommended sets with no NouSR module (not tried): Sigonia, the Unclaimed Desolation, Penacony, Land of the Dreams, City of Converging Stars
+  sparxie: Fribbels-recommended sets with no NouSR module (not tried): Sigonia, the Unclaimed Desolation
+
+Search:
+  start: 1.00000
+    + pearl Head: 29766 -> 29632 (Dreamlit Actor): 1.00000 -> 1.01378 (1.38%)
+    + pearl Planar Sphere: 23353 -> 25310 (Sprightly Vonwacq): 1.01378 -> 1.03074 (1.67%)
+    + pearl Link Rope: 14634 -> 16219 (Lushaka, the Sunken Seas): 1.03074 -> 1.03102 (0.03%)
+    + sw Hands: 19296 -> 18423 (Ever-Glorious Magical Girl): 1.03102 -> 1.03546 (0.43%)
+    + sw 4-pc Ever-Glorious Magical Girl: 1.03546 -> 1.04447 (0.87%)
+    + yaoguang Head: 25265 -> 22311 (Diviner of Distant Reach): 1.04447 -> 1.06554 (2.02%)
+    + yaoguang Feet: 17911 -> 18471 (Diviner of Distant Reach): 1.06554 -> 1.07000 (0.42%)
+    + yaoguang Planar Sphere: 23353 -> 8888 (Sprightly Vonwacq): 1.07000 -> 1.07634 (0.59%)
+    + sparxie Head: 21401 -> 19047 (Ever-Glorious Magical Girl): 1.07634 -> 1.10058 (2.25%)
+    + sparxie Body: 18977 -> 21565 (Ever-Glorious Magical Girl): 1.10058 -> 1.10450 (0.36%)
+    + sparxie Link Rope: 25608 -> 27744 (Tengoku@Livestream): 1.10450 -> 1.11074 (0.57%)
+  pass 1 done: 1.11074, 94 builds evaluated
+    + pearl Planar Sphere: 25310 -> 5883 (Izumo Gensei and Takama Divine Realm): 1.11074 -> 1.11166 (0.08%)
+  pass 2 done: 1.11166, 163 builds evaluated
+  pass 3 done: 1.11166, 180 builds evaluated
+
+Result (converged: no candidate move improves the score, 3 passes)
+  elation: 244.95M -> 272.30M (+11.17%)  [1: 65.19M -> 71.94M (+10.36%); 3: 80.58M -> 89.92M (+11.60%); 5: 99.19M -> 110.43M (+11.34%)]
+  699 sims (180 team builds searched + 52 probe builds + start), 499 s wall, 1.4 sims/s on 10 workers
+
+Accepted moves (gain = relative score change; for one team, its damage summed over enemy counts):
+   +1.38%  pearl: Head: 29766 -> 29632 (Dreamlit Actor)
+           pearl Head 29766→29632
+   +1.67%  pearl: Planar Sphere: 23353 -> 25310 (Sprightly Vonwacq)
+           pearl Planar Sphere 23353→25310; yaoguang Planar Sphere 25310→23353
+   +0.03%  pearl: Link Rope: 14634 -> 16219 (Lushaka, the Sunken Seas)   [below 0.5%: within model noise]
+           pearl Link Rope 14634→16219
+   +0.43%  sw: Hands: 19296 -> 18423 (Ever-Glorious Magical Girl)   [below 0.5%: within model noise]
+           sw Hands 19296→18423
+   +0.87%  sw: 4-pc Ever-Glorious Magical Girl
+           sw Head 22548→19047
+   +2.02%  yaoguang: Head: 25265 -> 22311 (Diviner of Distant Reach)
+           yaoguang Head 25265→22311
+   +0.42%  yaoguang: Feet: 17911 -> 18471 (Diviner of Distant Reach)   [below 0.5%: within model noise]
+           yaoguang Feet 17911→18471
+   +0.59%  yaoguang: Planar Sphere: 23353 -> 8888 (Sprightly Vonwacq)
+           yaoguang Planar Sphere 23353→8888
+   +2.25%  sparxie: Head: 21401 -> 19047 (Ever-Glorious Magical Girl)
+           sparxie Head 21401→19047; sw Head 19047→21401
+   +0.36%  sparxie: Body: 18977 -> 21565 (Ever-Glorious Magical Girl)   [below 0.5%: within model noise]
+           sparxie Body 18977→21565
+   +0.57%  sparxie: Link Rope: 25608 -> 27744 (Tengoku@Livestream)
+           sparxie Link Rope 25608→27744
+   +0.08%  pearl: Planar Sphere: 25310 -> 5883 (Izumo Gensei and Takama Divine Realm)   [below 0.5%: within model noise]
+           pearl Planar Sphere 25310→5883
+
+Recommended relics (* = changed):
+  pearl (Pearl)
+    * Head           29632  Dreamlit Actor · HP 112.9 · +0 · DEF 21.2, CR 2.9, CD 5.2, EHR 4.3   (unequipped)
+      Hands          29611  Dreamlit Actor · ATK 352.8 · +15 · ATK% 10.4, DEF% 5.4, BE 5.2, SPD 6.9
+      Body           29639  Dreamlit Actor · DEF% 54.0 · +15 · HP 67.7, HP% 3.9, SPD 6.9, BE 19.4
+      Feet           29682  Dreamlit Actor · SPD 25.0 · +15 · HP 67.7, DEF% 10.8, RES 10.8, EHR 3.9
+    * Planar Sphere   5883  Izumo Gensei and Takama Divine Realm · Ice DMG Boost 38.9 · +15 · HP 42.3, DEF 42.3, CR 11.7, BE 12.3   (unequipped)
+    * Link Rope      16219  Lushaka, the Sunken Seas · Energy Regeneration Rate 19.4 · +15 · ATK 40.2, DEF 55.0, DEF% 9.7, CR 5.5   (unequipped)
+  sw (Silver Wolf LV.999)
+    * Head           21401  Ever-Glorious Magical Girl · HP 705.6 · +15 · HP% 12.1, SPD 2.0, CD 18.1, BE 10.4   (from sparxie)
+    * Hands          18423  Ever-Glorious Magical Girl · ATK 352.8 · +15 · ATK% 3.9, DEF% 4.3, SPD 6.9, CR 13.0   (unequipped)
+      Body           20426  Ever-Glorious Magical Girl · CRIT Rate 32.4 · +15 · ATK% 7.8, SPD 7.2, CD 12.3, EHR 7.8
+      Feet           20427  Ever-Glorious Magical Girl · SPD 25.0 · +15 · DEF 16.9, CR 5.5, CD 24.0, EHR 7.3
+      Planar Sphere  23301  Punklorde Stage Zero · HP% 43.2 · +15 · DEF 16.9, CD 13.0, EHR 3.9, SPD 8.0
+      Link Rope      20886  Punklorde Stage Zero · DEF% 54.0 · +15 · SPD 9.8, CR 3.2, BE 11.0, RES 3.9
+  yaoguang (Yao Guang)
+    * Head           22311  Diviner of Distant Reach · HP 705.6 · +15 · SPD 4.6, CR 6.2, CD 12.3, EHR 7.8   (unequipped)
+      Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8
+      Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2
+    * Feet           18471  Diviner of Distant Reach · SPD 25.0 · +15 · DEF% 9.2, CR 9.1, CD 13.0, EHR 7.8   (worn by Trailblazer — loadout)
+    * Planar Sphere   8888  Sprightly Vonwacq · HP% 43.2 · +15 · ATK% 4.3, SPD 5.2, CD 21.4, BE 5.8   (unequipped)
+      Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1
+  sparxie (Sparxie)
+    * Head           19047  Ever-Glorious Magical Girl · HP 705.6 · +15 · ATK 19.1, CR 13.0, CD 10.4, BE 5.2   (unequipped)
+      Hands          22500  Ever-Glorious Magical Girl · ATK 352.8 · +15 · DEF 38.1, ATK% 8.2, SPD 7.2, CR 5.8
+    * Body           21565  Ever-Glorious Magical Girl · CRIT Rate 32.4 · +15 · DEF 69.9, ATK% 3.5, CD 16.8, EHR 4.3   (unequipped)
+      Feet           18689  Ever-Glorious Magical Girl · SPD 25.0 · +15 · ATK 61.4, DEF 36.0, CD 11.7, ATK% 3.9
+      Planar Sphere  27111  Tengoku@Livestream · ATK% 43.2 · +15 · DEF% 15.1, CD 5.2, BE 11.0, CR 5.8
+    * Link Rope      27744  Tengoku@Livestream · ATK% 43.2 · +15 · ATK 59.3, CR 5.8, CD 11.7, BE 6.5   (worn by Archer — loadout)
+
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Pearl — re-run: node ../relics/dist/predict.js --char "1503" --equip 29632,5883,16219
+    HP                                     3262  →  2640
+    ATK                                    1392  →  1432
+    DEF                                    4246  →  3431
+    SPD                     161  (exact 161.97)  →  152  (exact 152.77)
+    CRIT Rate             11.1%  (exact 11.156)  →  25.0%  (exact 25.088)
+    CRIT DMG              55.8%  (exact 55.832)  →  55.1%  (exact 55.184)
+    Break Effect          43.4%  (exact 43.416)  →  36.9%  (exact 36.936)
+    Effect RES            39.8%  (exact 39.808)  →  20.8%  (exact 20.800)
+  Silver Wolf LV.999 — re-run: node ../relics/dist/predict.js --char "1506" --equip 21401,18423
+    HP                                     4026  →  4140
+    ATK                                    1321  →  1317
+    DEF                                    1897  →  1908
+    SPD                     196  (exact 196.03)  →  197  (exact 197.73)
+    CRIT Rate             76.5%  (exact 76.512)  →  77.8%  (exact 77.808)
+    CRIT DMG            139.2%  (exact 139.224)  →  133.3%  (exact 133.392)
+    Break Effect          11.0%  (exact 11.016)  →  21.3%  (exact 21.384)
+    Effect RES              7.7%  (exact 7.776)  →  3.8%  (exact 3.888)
+  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 22311,18471,8888
+    HP                                     4170  →  4137
+    ATK                                    1403  →  1411
+    DEF                                    1277  →  1309
+    SPD                     184  (exact 184.87)  →  194  (exact 194.67)
+    CRIT Rate             59.0%  (exact 59.016)  →  71.3%  (exact 71.328)
+    CRIT DMG            136.1%  (exact 136.184)  →  113.5%  (exact 113.504)
+    Break Effect          28.5%  (exact 28.512)  →  5.8%  (exact 5.832)
+    Effect Hit Rate         6.9%  (exact 6.912)  →  15.5%  (exact 15.552)
+    Effect RES            31.1%  (exact 31.104)  →  27.2%  (exact 27.216)
+  Sparxie — re-run: node ../relics/dist/predict.js --char "1501" --equip 19047,21565,27744
+    HP                                     2897  →  2600
+    ATK                                    2712  →  2747
+    DEF                                    1245  →  1131
+    SPD                     146  (exact 146.13)  →  139  (exact 139.23)
+    CRIT Rate             67.2%  (exact 67.220)  →  79.8%  (exact 79.856)
+    CRIT DMG            141.3%  (exact 141.308)  →  151.0%  (exact 151.028)
+    Break Effect          21.3%  (exact 21.384)  →  22.6%  (exact 22.680)
+    Effect Hit Rate         0.0%  (exact 0.000)  →  4.3%  (exact 4.320)
+
+Flags:
+  - pearl Head: relic 29632 is +0 (priced as it is now; levelling it would add more)
+  - pearl: SPD drops 161.97 → 152.77 (the sim valued the trade; check the turn order in game)
+  - yaoguang: uses relic(s) 18471 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+  - sparxie: SPD drops 146.13 → 139.23 (the sim valued the trade; check the turn order in game)
+  - sparxie: uses relic(s) 27744 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+  - move "pearl: Link Rope: 14634 -> 16219 (Lushaka, the Sunken Seas)" gains +0.03%, below 0.5% (model noise; low priority)
+  - move "sw: Hands: 19296 -> 18423 (Ever-Glorious Magical Girl)" gains +0.43%, below 0.5% (model noise; low priority)
+  - move "yaoguang: Feet: 17911 -> 18471 (Diviner of Distant Reach)" gains +0.42%, below 0.5% (model noise; low priority)
+  - move "sparxie: Body: 18977 -> 21565 (Ever-Glorious Magical Girl)" gains +0.36%, below 0.5% (model noise; low priority)
+  - move "pearl: Planar Sphere: 25310 -> 5883 (Izumo Gensei and Takama Divine Realm)" gains +0.08%, below 0.5% (model noise; low priority)
+
+wrote <scratchpad>/elation2.json

@@ -1,0 +1,2192 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "e3dcccc5211aa926e15f53da0e10d17e5f85865c",
+    "kernel": "fribbels/hsr-optimizer@31644d9"
+  },
+  "scenario": {
+    "path": "framework\\nousr\\herta-anaxa-pf-node1.scenario.json",
+    "sha256": "70f6524589d244d481f56b6ebb2c1b8f059dc3bf6eb655540f68e7e39e2cfccd",
+    "account_sha256": "226ba6c4b090ad9c1afcd36a7dda84ff2012e8d3a9223861e4bfc4a66f497f33",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "The Herta / Anaxa / Tribbie / Hyacine on the account's own builds - Pure Fiction \"Fiction Made Truth\" node 1",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 4,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        },
+        "notes": "Real stage (data/stages) with the Pure Fiction rules of src/modes/pureFiction.ts: respawning spawn queues, the wave Boss losing 3% Max HP per kill, Grit / Surging Grit / Concordant Truce, and the score (stage.score in the result). 4 cycles per node (ChallengeStoryMazeExtra TurnLimit; the Starward node has no limit in the data, 4 is used)."
+      },
+      "enemies": {
+        "stage": "pf-2028-4-node1",
+        "targeting": "highest-hp",
+        "notes": "Primary target: highest rank, then highest current HP, kept until defeated."
+      },
+      "teams": [
+        {
+          "id": "herta_anaxa",
+          "members": [
+            {
+              "key": "the_herta",
+              "character": "1401",
+              "levels": "max"
+            },
+            {
+              "key": "anaxa",
+              "character": "1405",
+              "levels": "max"
+            },
+            {
+              "key": "tribbie",
+              "character": "1403",
+              "levels": "max"
+            },
+            {
+              "key": "hyacine",
+              "character": "1409",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "tribbie",
+              "use": "ultimate"
+            },
+            {
+              "unit": "hyacine",
+              "use": "ultimate"
+            },
+            {
+              "unit": "anaxa",
+              "use": "ultimate"
+            },
+            {
+              "unit": "the_herta",
+              "use": "ultimate"
+            },
+            {
+              "unit": "the_herta",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "the_herta",
+              "use": "basic"
+            },
+            {
+              "unit": "anaxa",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "anaxa",
+              "use": "basic"
+            },
+            {
+              "unit": "tribbie",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "tribbie",
+              "use": "basic"
+            },
+            {
+              "unit": "hyacine",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "hyacine",
+              "use": "basic"
+            }
+          ]
+        }
+      ],
+      "notes": "Account's own builds and light cones (Into the Unreachable Veil, If Time Were a Flower modules now exist)."
+    }
+  },
+  "teams": [
+    {
+      "id": "herta_anaxa",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "ability_version": 0,
+          "eidolon": 2,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23037",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 104,
+            "hp": 3227.13525390625,
+            "def": 999.35009765625,
+            "err": 0,
+            "effect_res": 0.11664000153541565
+          }
+        },
+        {
+          "key": "anaxa",
+          "character": "1405",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "22004",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 147.03199768066406,
+            "hp": 3004.019775390625,
+            "def": 970.1898803710938,
+            "err": 0.19439400732517242,
+            "effect_res": 0.19872000813484192
+          }
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23038",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 88.31999969482422,
+            "hp": 6086.82763671875,
+            "def": 1350.0064697265625,
+            "err": 0.19439400732517242,
+            "effect_res": 0.03455999866127968
+          }
+        },
+        {
+          "key": "hyacine",
+          "character": "1409",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24005",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 176.03199768066406,
+            "hp": 4517.96533203125,
+            "def": 1146.457763671875,
+            "err": 0.19439400732517242,
+            "effect_res": 0.21887999773025513
+          }
+        }
+      ],
+      "levels": [
+        {
+          "member": "the_herta",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "anaxa",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "tribbie",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "hyacine",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            },
+            "memo_skill": {
+              "level": 6,
+              "max": 6
+            },
+            "memo_talent": {
+              "level": 6,
+              "max": 6
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "herta_anaxa",
+      "enemy_count": 7,
+      "window": {
+        "cycles": 4,
+        "action_value": 450
+      },
+      "total": 24022171.622471914,
+      "per_cycle": [
+        4077800.658961414,
+        9742363.041230887,
+        4467354.281386418,
+        5734653.640893196
+      ],
+      "by_member": [
+        {
+          "member": "the_herta",
+          "damage": 14685203.371273424,
+          "share": 0.6113187268021981,
+          "actions": {
+            "basic": 1,
+            "skill": 10,
+            "ultimate": 6,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 11512288.171035571,
+            "ULT": 3150221.28387486,
+            "BASIC": 22693.916362997345
+          }
+        },
+        {
+          "member": "anaxa",
+          "damage": 1513844.4759383611,
+          "share": 0.06301863543936269,
+          "actions": {
+            "basic": 1,
+            "skill": 12,
+            "ultimate": 4,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 791624.703948262,
+            "ULT": 577668.3717277504,
+            "BREAK": 131119.38880846743,
+            "BASIC": 13432.011453881496
+          }
+        },
+        {
+          "member": "tribbie",
+          "damage": 5996301.604361596,
+          "share": 0.24961530117253272,
+          "actions": {
+            "basic": 2,
+            "skill": 1,
+            "ultimate": 7,
+            "follow_up": 13
+          },
+          "by_ability": {
+            "ULT": 1410465.8040998918,
+            "FUA": 1809677.989193199,
+            "UNIQUE": 2592934.1931170323,
+            "BASIC": 183223.61795148463
+          }
+        },
+        {
+          "member": "hyacine",
+          "damage": 1826822.1708985176,
+          "share": 0.07604733658590584,
+          "actions": {
+            "basic": 7,
+            "skill": 9,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "MEMO_SKILL": 1748631.7656177713,
+            "BASIC": 69969.59190350599,
+            "BREAK": 8220.813377240147
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true,
+        "cleared": false,
+        "within_limit": false
+      },
+      "stage": {
+        "id": "pf-2028-4-node1",
+        "targeting": "highest-hp",
+        "cleared": false,
+        "cycle_limit": 4,
+        "within_limit": false,
+        "waves": [
+          {
+            "wave": 1,
+            "cleared_at": 164.2647530607185,
+            "cycle": 2
+          },
+          {
+            "wave": 2,
+            "cleared_at": 425.07754084755425,
+            "cycle": 4
+          },
+          {
+            "wave": 3
+          }
+        ],
+        "enemies": [
+          {
+            "id": "enemy1",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy2",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy3",
+            "name": "furbo-journalist-501211002",
+            "wave": 1,
+            "max_hp": 525255,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy4",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy5",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy6",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy7",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy8",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy9",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy10",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 96.15384615384616
+          },
+          {
+            "id": "enemy11",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 158.65384615384616
+          },
+          {
+            "id": "enemy12",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 158.65384615384616
+          },
+          {
+            "id": "enemy13",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 158.65384615384616
+          },
+          {
+            "id": "enemy14",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy15",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 158.65384615384616
+          },
+          {
+            "id": "enemy16",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy17",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy18",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy19",
+            "name": "furbo-journalist-501211002",
+            "wave": 1,
+            "max_hp": 525255,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy20",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy21",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy22",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy23",
+            "name": "aggressive-reading-material-5012030",
+            "wave": 1,
+            "max_hp": 218855,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy24",
+            "name": "furiae-warrior-4012010",
+            "wave": 1,
+            "max_hp": 227610,
+            "hp": 0,
+            "defeated_at": 164.2647530607185
+          },
+          {
+            "id": "enemy25",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 226.76475306071848
+          },
+          {
+            "id": "enemy26",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 238.04342287463044
+          },
+          {
+            "id": "enemy27",
+            "name": "aurumaton-spectral-envoy-201302012",
+            "wave": 2,
+            "max_hp": 14444520,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy28",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 226.76475306071848
+          },
+          {
+            "id": "enemy29",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 238.04342287463044
+          },
+          {
+            "id": "enemy30",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 238.04342287463044
+          },
+          {
+            "id": "enemy31",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 263.04342287463044
+          },
+          {
+            "id": "enemy32",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 300.5434228746305
+          },
+          {
+            "id": "enemy33",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 306.0558294102392
+          },
+          {
+            "id": "enemy34",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 300.5434228746305
+          },
+          {
+            "id": "enemy35",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 357.0651343119456
+          },
+          {
+            "id": "enemy36",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 333.0147530607185
+          },
+          {
+            "id": "enemy37",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 363.0434228746304
+          },
+          {
+            "id": "enemy38",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 363.0434228746304
+          },
+          {
+            "id": "enemy39",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy40",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 363.0434228746304
+          },
+          {
+            "id": "enemy41",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy42",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy43",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy44",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy45",
+            "name": "servant-of-tides-4052010",
+            "wave": 2,
+            "max_hp": 569030,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy46",
+            "name": "entranced-ingenium-illumination-dragonfish-2012010",
+            "wave": 2,
+            "max_hp": 262630,
+            "hp": 0,
+            "defeated_at": 425.07754084755425
+          },
+          {
+            "id": "enemy47",
+            "name": "silvermane-cannoneer-1002030",
+            "wave": 3,
+            "max_hp": 1581024,
+            "hp": 1422384.1233662702
+          },
+          {
+            "id": "enemy48",
+            "name": "assistant-graffiti-slacker-5012040",
+            "wave": 3,
+            "max_hp": 1882153,
+            "hp": 1732848.02598763
+          },
+          {
+            "id": "enemy49",
+            "name": "gepard-100402014",
+            "wave": 3,
+            "max_hp": 62111436,
+            "hp": 61849132.60779946
+          },
+          {
+            "id": "enemy50",
+            "name": "silvermane-cannoneer-1002030",
+            "wave": 3,
+            "max_hp": 1581024,
+            "hp": 1422384.1233662702
+          },
+          {
+            "id": "enemy51",
+            "name": "assistant-graffiti-slacker-5012040",
+            "wave": 3,
+            "max_hp": 1882153,
+            "hp": 1732848.02598763
+          }
+        ],
+        "overkill": 4446398.2258900395,
+        "big_help": false,
+        "score": {
+          "mode": "pf",
+          "points": 24040,
+          "max": 40000,
+          "stars": 1,
+          "pace_thresholds": [
+            20000,
+            25000,
+            30000
+          ],
+          "targets": [
+            60000,
+            75000,
+            90000
+          ],
+          "nodes": 3,
+          "parts": [
+            {
+              "label": "wave 1 Ensemble",
+              "points": 8000,
+              "max": 8000,
+              "detail": "0% HP left"
+            },
+            {
+              "label": "wave 2 Boss",
+              "points": 16000,
+              "max": 16000,
+              "detail": "defeated"
+            },
+            {
+              "label": "wave 3 Boss",
+              "points": 40,
+              "max": 16000,
+              "detail": "99.6% HP left"
+            }
+          ],
+          "stats": {
+            "kills": 38,
+            "surging_grit": 2,
+            "grit_left": 0,
+            "concordant_truce_damage": 1199971.0195706422
+          },
+          "prismatic": {
+            "target": 99000,
+            "pace": 33000,
+            "reached": false
+          }
+        }
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 81579.37676617916,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 2,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 3,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 4,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 78346.3891563146,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 5,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 197602.35279690454,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 6,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 98652.22935293289,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 7,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 105403.87026172972,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 8,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 212366.9402305477,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 9,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 120095.01344543727,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 10,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1290592.9626805482,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 11,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 635842.1506291565,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy7"
+        },
+        {
+          "serial": 12,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 139579.9000910785,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy7"
+        },
+        {
+          "serial": 13,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 200497.92222326918,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy7"
+        },
+        {
+          "serial": 14,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 546369.7183499334,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 15,
+          "at": 109.50983537381234,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25315.051292749416,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 16,
+          "at": 109.50983537381234,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 147840.91450671962,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 17,
+          "at": 113.22463807238924,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 75260.26672380317,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 18,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 122455.60045410992,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy11": 1,
+            "enemy12": 1,
+            "enemy13": 1,
+            "enemy14": 1,
+            "enemy15": 1
+          },
+          "target": "enemy11"
+        },
+        {
+          "serial": 19,
+          "at": 158.65384615384616,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1033381.2065544648,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy11"
+        },
+        {
+          "serial": 20,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 24448.03538589149,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 21,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 334046.0452601411,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 22,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 539474.8104215232,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 23,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 136531.14867969576,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 24,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 331626.5058543327,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 25,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1502590.568259533,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy19"
+        },
+        {
+          "serial": 26,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 160414.4045481769,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy25": 1,
+            "enemy26": 1,
+            "enemy28": 1,
+            "enemy29": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 27,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 167521.029866156,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy25": 1,
+            "enemy26": 1,
+            "enemy28": 1,
+            "enemy29": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 28,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 288311.6833704868,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy25": 1,
+            "enemy26": 1,
+            "enemy27": 1,
+            "enemy28": 1,
+            "enemy29": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 29,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 213821.66335599808,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 30,
+          "at": 219.01967074762467,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 24668.129340012674,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 31,
+          "at": 226.44927614477845,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 107963.35122768149,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 32,
+          "at": 226.76475306071848,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 2012340.4585104545,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 33,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 142845.26198708563,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy26": 1,
+            "enemy29": 1,
+            "enemy30": 1,
+            "enemy31": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 34,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 173455.5641556388,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy26": 1,
+            "enemy29": 1,
+            "enemy30": 1,
+            "enemy31": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 35,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 712965.1752018398,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 36,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 126545.93769095256,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 37,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 221282.5139951083,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 38,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1488129.547565718,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 39,
+          "at": 263.04342287463044,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 40,
+          "at": 263.04342287463044,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 197707.06397533446,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 41,
+          "at": 263.04342287463044,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 411963.09839133115,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 42,
+          "at": 274.6818822204176,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20550.208245591464,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 43,
+          "at": 274.6818822204176,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 221823.18851944985,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 44,
+          "at": 300.5434228746305,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1016072.9753706058,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 45,
+          "at": 300.5434228746305,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 524853.4792203578,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 46,
+          "at": 300.5434228746305,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 142788.4350932971,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 47,
+          "at": 300.5434228746305,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 199903.80913061596,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 48,
+          "at": 300.5434228746305,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 985602.7661109834,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 49,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 24855.086261345263,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy27": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 50,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 111820.80850205538,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy35": 1,
+            "enemy36": 1,
+            "enemy37": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 51,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 198502.99919858784,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy35": 1,
+            "enemy36": 1,
+            "enemy37": 1,
+            "enemy38": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 52,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 146596.12669578503,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 53,
+          "at": 329.4367999073238,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20550.208245591464,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 54,
+          "at": 329.4367999073238,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 243764.02842548455,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 55,
+          "at": 339.6739142171677,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 56,
+          "at": 357.0651343119456,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 125810.86484491905,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy35": 1,
+            "enemy37": 1,
+            "enemy38": 1,
+            "enemy39": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 57,
+          "at": 357.0651343119456,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 121812.6393470409,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy35": 1,
+            "enemy37": 1,
+            "enemy38": 1,
+            "enemy39": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 58,
+          "at": 357.0651343119456,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 183831.20614485652,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 59,
+          "at": 363.0434228746304,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 33650.7432193133,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 60,
+          "at": 363.0434228746304,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 532916.4195797973,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 61,
+          "at": 363.0434228746304,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 111394.40637254552,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 62,
+          "at": 363.0434228746304,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1109517.8346560323,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 63,
+          "at": 384.19171759422983,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 16063.274954493925,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 64,
+          "at": 384.19171759422983,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 65,
+          "at": 384.19171759422983,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 136960.3357039494,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 66,
+          "at": 384.19171759422983,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 330236.827855609,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 67,
+          "at": 408.24623454219983,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 191744.4699855292,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 68,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 113506.4838799127,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy39": 1,
+            "enemy41": 1,
+            "enemy42": 1,
+            "enemy43": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 69,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 115611.1584081815,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy39": 1,
+            "enemy41": 1,
+            "enemy42": 1,
+            "enemy43": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 70,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 219388.83536027832,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy27": 1,
+            "enemy39": 1,
+            "enemy41": 1,
+            "enemy42": 1,
+            "enemy43": 1
+          },
+          "target": "enemy27"
+        },
+        {
+          "serial": 71,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 144264.88694149337,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 72,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 564098.9599253333,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 73,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 115046.68199131751,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 74,
+          "at": 425.07754084755425,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1157778.1962779404,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy27"
+        },
+        {
+          "serial": 75,
+          "at": 438.94663528113597,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 27808.560407691202,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy49"
+        },
+        {
+          "serial": 76,
+          "at": 438.94663528113597,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 383210.85503695847,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy49"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "herta_anaxa",
+    "ratios": []
+  },
+  "warnings": [
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\": gepard-100402014: each summon action brings 1 of each of silvermane-gunner-1002050, silvermane-cannoneer-1002030 (at most 5 enemies on the field); summons leave when their summoner is defeated and are not needed to clear the wave (IN-GAME CHECK).",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\": a character whose hit defeats an enemy regenerates 5 Energy (x Energy Regeneration Rate); a memosprite's kill gives none (game data: Config/ConfigAbility/Avatar/Avatar_Common_Ability.json: Avatar_Common_PassiveSkill AddModifier Local_SPAdd MDF_AddValue 10; Local_SPAdd OnTriggerDeath ModifySPNew AddValue (Energy Regeneration Rate applies) on the character that landed the killing blow (memosprites: none); this stage: BattleEvent 31001 binds Local_SPAdd_Modify (Config/ConfigAbility/BattleEvent/FantasticStoryHard_Scoring_Ability.json), which re-adds Local_SPAdd with MDF_AddValue 5 to every ally).",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\": Pure Fiction rules decoded from game data (src/modes/pureFiction.ts): respawning spawn queues (5 on the field), the wave ATK/HP ability, the Boss losing 3% Max HP per non-Boss kill (wave 1: the Fictional Ensemble 1/20 per kill), the score (8,000 / 16,000 per wave Boss in steps of 1/400 HP), Grit (+5 per kill, +2 per Punchline gain), Surging Grit (100 AV: DMG taken +50%, Aha SPD +40, Aha extra turn at 20 Punchline with Elation Skill DMG 50%, 5 Grit back per kill up to 30) and Concordant Truce (1 Punchline per kill; 15 Imaginary Elation hits at 350% per Aha Instant).",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\": The wave ability gives ATK +p1 and Max HP +p2 (FantasticStory_Wave_Ability_0001 #ADF_1 AttackAddedRatio, #ADF_2 HPAddedRatio; this node: wave 1 ATK x1, HP x5; wave 2 ATK x1.05, HP x10; wave 3 ATK x1.12, HP x43).",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\": IN-GAME CHECK: the Concordant Truce hit is priced as a level-80 Elation DMG hit with no Elation stat or CRIT (7535 x 3.5 per hit before the Punchline factor, DEF and RES); Surging Grit starts at once when Grit reaches 100.",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\": Score stars are shown at Starward pace: this node's share of 60000 / 75000 / 90000 (Prismatic 99000) over 3 nodes.",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node1\": Pure Fiction: enemies entering mid-wave get no \"on enter\" effects from kits (The Herta's 1 Interpretation stack).",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"pf-2028-4-node1\": no Cacophony is chosen (enemies.stage_buff).",
+      "team": "herta_anaxa"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"pf-2028-4-node1\" cycle limit 4: per node (ChallengeStoryMazeExtra 20284 TurnLimit).",
+      "team": "herta_anaxa"
+    }
+  ]
+}

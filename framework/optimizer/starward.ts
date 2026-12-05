@@ -1,0 +1,536 @@
+/**
+ * Starward roster mode (stage-sim-spec.md "Roster choice"; user 2026-12-05): which teams to field, which node each plays,
+ * the node's settings (Pure Fiction Cacophony / Apocalyptic Shadow Finality's Axiom, kit options such as Pearl's
+ * `technique_target`) and the relics, scored by the team sim on the real stages of one period.
+ *
+ *   node dist/optimize.js --starward moc-1036-12 | pf-2028-4 | as-3023-4
+ *        [--candidates file:team,...] [--current elation,herta_anaxa,archer_fuxuan] [--top 3] [--budget-entry 200]
+ *        [--budget-joint 300] [--free-budget 150] [--stage-cycles N] [--targeting ...] [--kit-variants "team:member.option=a|b;..."]
+ *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f]
+ *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
+ *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
+ *
+ * Mode (from the period id): moc = least cycles (objective.ts `rosterTotals`, game "Cycles Used" count, <= 12 over the 3
+ * nodes for full stars); pf / as = most points summed over the 3 nodes against the Starward lines (`scoreTotals`).
+ *
+ * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant) with current builds, and the
+ * best setting per team x node kept; (1) the matrix of those; (2) each team x node optimized on its own (whole account,
+ * SPD floor), then its settings re-checked on the optimized build; (3) every conflict-free roster x assignment ranked on
+ * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
+ * roster), SPD floor first, then a phase B without it reported apart. Every result carries its margin to the Starward lines
+ * and the error-bar verdict (objective.ts `verdict`: a change is recommended only when its gain exceeds the error bar).
+ */
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { loadStage } from '../../tools/nousr/src/stage/stage'
+import { stageBuffChoices } from '../../tools/nousr/src/modes/stageBuffs'
+import { arg, flag, num, parseRef } from './cli'
+import {
+  conflictsOf, fmtEval, keysOf, loadCtx, makeSpd, memberWeights, printBuilds, printDiff, printMoves, relicsFor, searchTwoPhase,
+  setPlansOf, subBuild, type Prediction,
+} from './core'
+import {
+  bestPerRoster, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
+  verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
+} from './objective'
+import { dot } from './proxy'
+import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
+import type { Build, Evaluation, SearchResult } from './search'
+import { evaluateTeams, makeRosterEvaluator, rosterKey, SimPool, splitKey, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
+
+const HERE = resolve(import.meta.dirname, '..')
+/**
+ * Candidate teams (framework/teams.json and its variants), all on the newest export (`archive_output-*.json`). The Elation
+ * team is set up as the user plays it (lineup order, SW LV.999 as Pearl's technique target; recording 21.56.14.24, ledger 41).
+ * Scenarios that reproduce a recorded run (as-user-run-*, *-moc12-* anchors) stay pinned to that day's export.
+ */
+const DEFAULT_CANDIDATES = [
+  '../nousr/elation-team.scenario.json:elation',
+  '../nousr/herta-anaxa.scenario.json:herta_anaxa',
+  'teams/herta-dhpt.scenario.json:herta_dhpt',
+  '../nousr/archer-team.scenario.json:archer_fuxuan',
+  '../nousr/archer-team.scenario.json:archer_hyacine',
+  '../nousr/archer-team.scenario.json:archer_robin',
+  '../nousr/phainon-team.scenario.json:phainon_dhpt_sunday_sparkle',
+]
+/** The default candidates as absolute paths (recon.ts finds a team's scenario here). */
+export const DEFAULT_CANDIDATES_ABS = DEFAULT_CANDIDATES.map(c => resolve(HERE, c))
+const NODES = 3
+/** Simulated cycles per node: MoC runs to the cap; PF (4-cycle limit) and AS (2,000 AV timer) end themselves. */
+const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
+
+/** One run setting of a team on a node. */
+interface Setting { label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>> }
+
+/** Per-mode maths: the node result, roster totals, prune rule and how to print them. */
+interface ModeSpec {
+  mode: Mode
+  objective: Objective
+  node(e: TeamEval | undefined): NodeResult & ScoreNode
+  totals(nodes: Array<NodeResult & ScoreNode>): { cost: number, tier: string, cycles?: number, gap?: number, points?: number }
+  /** A roster's headline number: game cycles (MoC, lower better) or points (higher better). */
+  headline(t: ReturnType<ModeSpec['totals']>): number
+  /** A node's headline number for the error-bar range: game cycles or points. */
+  perNode(n: NodeResult & ScoreNode): number
+  /** The gain of `to` over `from` for the verdict: game cycles saved (MoC) or relative points. */
+  gain(from: ReturnType<ModeSpec['totals']>, to: ReturnType<ModeSpec['totals']>): number
+  keep(cand: number[], ref: number[], tol: number, roster: boolean): boolean
+  describe(t: ReturnType<ModeSpec['totals']>): string
+}
+
+function specFor(mode: Mode): ModeSpec {
+  if (mode === 'moc') {
+    return {
+      mode, objective: 'av',
+      node: (e) => {
+        const s = e?.stages?.[0]
+        if (!e || e.error || !s) return { cost: Infinity, cleared: false, downed: 0, points: NaN }
+        return { cost: s.cost, cleared: s.cleared, ...(s.clearedAt !== undefined && { clearedAt: s.clearedAt }), ...(s.cycle !== undefined && { cycle: s.cycle }), downed: s.downed, points: NaN }
+      },
+      totals: (ns) => rosterTotals(ns),
+      headline: (t) => t.cycles ?? Infinity,
+      perNode: (n) => (n.cycle !== undefined && n.cleared ? gameCycles(n.cycle) : Infinity),
+      gain: (a, b) => (a.cycles ?? Infinity) - (b.cycles ?? Infinity),
+      keep: (cand, ref, tol, roster) => keepWithin(cand.map(p => -p), ref.map(p => -p), tol, roster ? STARWARD.target : undefined),
+      describe: (t) => `${Number.isFinite(t.cycles!) ? t.cycles : 'X'} cycles (${t.tier}${t.gap! > 0 && Number.isFinite(t.gap!) ? `; ${t.gap!.toFixed(1)} AV short of ${STARWARD.target}` : ''})`,
+    }
+  }
+  return {
+    mode, objective: 'score',
+    node: (e) => {
+      const s = e?.stages?.[0]
+      if (!e || e.error || !s || s.points === undefined) return { cost: Infinity, cleared: false, downed: 0, points: NaN }
+      return { cost: -s.points, cleared: s.cleared, downed: s.downed, points: s.points }
+    },
+    totals: (ns) => scoreTotals(ns, mode),
+    headline: (t) => t.points ?? NaN,
+    perNode: (n) => n.points,
+    gain: (a, b) => (b.points! - a.points!) / Math.max(1, a.points!),
+    keep: (cand, ref, tol, roster) => keepScore(cand, ref, tol, roster ? mode : undefined),
+    describe: (t) => `${Number.isFinite(t.points!) ? Math.round(t.points!).toLocaleString('en-US') : 'X'} pts (${t.tier})`,
+  }
+}
+
+export function modeOf(prefix: string): Mode {
+  const m = /^(moc|pf|as)-/.exec(prefix)?.[1]
+  if (!m) throw new Error(`--starward ${prefix}: the period id must start with moc-, pf- or as-`)
+  return m as Mode
+}
+
+/** "team:member.option=a|b;..." -> per team, the kit option variants (first = the scenario's own unless listed). */
+function parseKitVariants(s: string | undefined): Map<string, Array<{ member: string, option: string, values: string[] }>> {
+  const out = new Map<string, Array<{ member: string, option: string, values: string[] }>>()
+  for (const part of (s ?? '').split(';').map(x => x.trim()).filter(Boolean)) {
+    const m = /^([^:]+):([^.]+)\.([^=]+)=(.+)$/.exec(part)
+    if (!m) throw new Error(`--kit-variants: "${part}" is not team:member.option=a|b`)
+    const list = out.get(m[1]) ?? []
+    list.push({ member: m[2], option: m[3], values: m[4].split('|').map(x => x.trim()) })
+    out.set(m[1], list)
+  }
+  return out
+}
+
+export async function starward(entryUrl: URL, prefix: string): Promise<void> {
+  const t0 = performance.now()
+  const mode = modeOf(prefix)
+  const spec = specFor(mode)
+  const cands = (arg('candidates')?.split(',') ?? DEFAULT_CANDIDATES.map(c => resolve(HERE, c))).map(s => s.trim())
+  const nodes = Array.from({ length: NODES }, (_, n) => `${prefix}-node${n + 1}`)
+  const stages = nodes.map(id => loadStage(id))
+  const cycles = num('stage-cycles', CYCLES[mode])
+  const baseOv = { cycles, ...(arg('targeting') && { targeting: arg('targeting') }), ...(arg('hp-scale') && { hpScale: num('hp-scale', 1) }) }
+  // Pearl's Technique target (the Archetype at battle start): every other member of her team, the scenario's choice first.
+  const kitVariants = parseKitVariants(arg('kit-variants') ?? 'elation:pearl.technique_target=sw|sparxie|yaoguang')
+
+  // Settings per candidate x node: stage buff (PF / AS) x kit variants.
+  const settingsOf = (teamId: string, node: number): Setting[] => {
+    const buffs: Setting[] = mode === 'moc' ? [{ label: '' }] : stageBuffChoices(stages[node]).map(b => ({ label: b.name, stageBuff: b.id, stageBuffName: b.name, buffModelled: b.known }))
+    if (!buffs.length) throw new Error(`${nodes[node]} offers no stage buff`)
+    let out = buffs
+    for (const v of kitVariants.get(teamId) ?? []) {
+      out = out.flatMap(s => v.values.map(val => ({
+        ...s, label: [s.label, `${v.member}.${v.option}=${val}`].filter(Boolean).join(' + '),
+        kitOptions: { ...s.kitOptions, [v.member]: { ...s.kitOptions?.[v.member], [v.option]: val } },
+      })))
+    }
+    return out
+  }
+  const refs: TeamRef[] = []
+  const entryOf: number[][][] = [] // [cand][node][setting] -> entry index
+  const settingOfEntry: Setting[] = []
+  for (const c of cands) {
+    const teamId = parseRef(c, {}).teamId
+    const perNode: number[][] = []
+    for (let n = 0; n < NODES; n++) {
+      perNode.push(settingsOf(teamId, n).map(s => {
+        settingOfEntry.push(s)
+        refs.push(parseRef(c, { ...baseOv, stage: nodes[n], ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }) }))
+        return refs.length - 1
+      }))
+    }
+    entryOf.push(perNode)
+  }
+  const ctx = loadCtx(refs, { minLevel: num('min-level', 0), unequippedOnly: flag('unequipped-only') })
+  const teamIds = cands.map((_, c) => ctx.entries[entryOf[c][0][0]].team.id)
+  if (new Set(teamIds).size !== teamIds.length) throw new Error(`candidate team ids must be distinct: ${teamIds.join(', ')}`)
+  const chosen: number[][] = entryOf.map(perNode => perNode.map(s => s[0]))
+  const idxOf = (team: string, node: number) => chosen[teamIds.indexOf(team)][node]
+  const nodeOfEntry = (idx: number) => entryOf.flatMap(p => p.map((s, n) => (s.includes(idx) ? n : -1))).find(n => n >= 0)!
+  const settingTag = (idx: number) => settingOfEntry[idx].label
+  const tag = (idx: number) => `${ctx.entries[idx].team.id}@n${nodeOfEntry(idx) + 1}`
+  const rosterLabel = (k: string) => `${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`
+  const current = (arg('current') ?? 'elation,herta_anaxa,archer_fuxuan').split(',').map(s => s.trim())
+  for (const t of current) if (!teamIds.includes(t)) throw new Error(`--current: no candidate team "${t}" (${teamIds.join(', ')})`)
+
+  const what = mode === 'moc' ? `full stars at <= ${STARWARD.target} cycles used (game count) of ${STARWARD.pool}` : `most points over the 3 nodes; Starward lines ${mode === 'pf' ? '60,000 / 75,000 / 90,000, Prismatic 99,000' : '6,000 / 7,800 / 9,900, Prismatic 10,200'}`
+  console.log(`Starward roster optimizer — ${mode.toUpperCase()} ${prefix}, nodes ${nodes.join(', ')}; ${what}`)
+  for (let n = 0; n < NODES; n++) {
+    const e = ctx.entries[entryOf[0][n][0]]
+    const st = e.sc.enemies.stage!
+    console.log(`  node ${n + 1}: ${st.stage.waves.map((w, i) => `wave ${i + 1}: ${w.enemies.join(' + ')}`).join(' | ')}; period ${e.sc.battle.period ?? 'none'}; Big Help ${st.bigHelp ? 'on' : 'off'}; targeting ${st.targeting}`)
+    if (mode !== 'moc') console.log(`    buffs: ${stageBuffChoices(stages[n]).map(b => `${b.id} "${b.name}"${b.known ? '' : ' (NOT MODELLED: runs without effect)'}`).join(', ')}`)
+  }
+  console.log(`  candidates: ${teamIds.map((t, c) => `${t} (${ctx.entries[entryOf[c][0][0]].team.members.map(m => ctx.charName(m.character)).join(', ')})`).join('; ')}`)
+  console.log(`  current roster: ${current.join(' + ')}; simulated up to ${cycles} cycles per node`)
+  for (const [t, vs] of kitVariants) console.log(`  kit variants searched for ${t}: ${vs.map(v => `${v.member}.${v.option} in {${v.values.join(', ')}}`).join('; ')}`)
+  for (const n of ctx.notes) console.log(`  note: ${n}`)
+  const warnings = new Set<string>()
+  for (const e of ctx.entries) for (const u of e.sc.enemies.stage!.stage.unmodelled) warnings.add(`${e.sc.enemies.stage!.stage.id}: ${u}`)
+  for (const w of warnings) console.log(`  not modelled: ${w}`)
+  console.log(`  error bars: ${[...new Set(teamIds.map(t => errorBar(mode, t).note))].join('; ')}`)
+
+  const counts = ctx.entries.map(e => e.sc.enemies.counts)
+  const cfg: WorkerConfig = { role: 'sim-worker', teams: refs }
+  const pool = new SimPool(entryUrl, cfg, arg('workers') === undefined ? undefined : num('workers', 0))
+  const conflicts = (teams: string[]) => conflictsOf(ctx, teams.map(t => idxOf(t, 0)))
+  const better = (a: TeamEval | undefined, b: TeamEval | undefined) => (a && !a.error ? a.sum : -Infinity) > (b && !b.error ? b.sum : -Infinity) + 1e-9
+  const out: Record<string, unknown> = { prefix, mode, nodes, candidates: teamIds, current, ...(mode === 'moc' ? { target: STARWARD.target } : {}) }
+  const rank = (result: (t: string, n: number) => NodeResult & ScoreNode) => rankBy(teamIds, NODES, result, conflicts, spec.totals)
+  type A = Assignment<NodeResult & ScoreNode, ReturnType<ModeSpec['totals']>>
+  const rangeText = (a: { teams: string[], nodes: Array<NodeResult & ScoreNode> }) => {
+    const [lo, hi] = rosterRange(mode, a.teams, a.nodes.map(spec.perNode))
+    return mode === 'moc' ? `game ${lo}-${hi} cycles` : `game ${Math.round(lo).toLocaleString('en-US')}-${Math.round(hi).toLocaleString('en-US')} pts`
+  }
+  try {
+    // (0) Every team on every node under every setting, as it is.
+    const all = ctx.entries.map(e => e.idx)
+    const baseList = await evaluateTeams(pool, counts, all.map(i => ({ team: i, relics: relicsFor(ctx, ctx.original, i) })), spec.objective)
+    const base = new Map(all.map((i, j) => [i, baseList[j]]))
+    for (const [i, e] of base) if (e.error) console.log(`  ERROR ${tag(i)} [${settingTag(i)}]: ${e.error}`)
+    const settingRows: unknown[] = []
+    const multi = entryOf.some(p => p.some(s => s.length > 1))
+    if (multi) console.log(`\n(0) Settings on current builds (${all.length} sims, ${((performance.now() - t0) / 1000).toFixed(0)} s so far); best per team x node kept (ties keep the first = the scenario's own):`)
+    entryOf.forEach((perNode, c) => perNode.forEach((ss, n) => {
+      let best = ss[0]
+      for (const i of ss) if (better(base.get(i), base.get(best))) best = i
+      chosen[c][n] = best
+      if (ss.length > 1) {
+        console.log(`  ${teamIds[c].padEnd(28)} n${n + 1}: ${ss.map(i => `${settingTag(i)} ${fmtEval(spec.objective, base.get(i))}${i === best ? ' <-' : ''}`).join(' | ')}`)
+        settingRows.push({ team: teamIds[c], node: n + 1, settings: ss.map(i => ({ setting: settingTag(i), result: base.get(i)?.stages?.[0], chosen: i === best })) })
+      }
+    }))
+    out.settingsBase = settingRows
+
+    console.log(`\n(1) Current builds, each team on each node (best setting):`)
+    printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
+    const baseRank = rank((t, n) => spec.node(base.get(idxOf(t, n))))
+    console.log('\nRosters on current builds (best assignment of each roster):')
+    printRanking(bestPerRoster(baseRank.ranked), 12)
+    for (const u of baseRank.unfieldable.filter((x, i, a) => a.findIndex(y => y.why.join() === x.why.join()) === i).slice(0, 6)) console.log(`  not fieldable: ${u.teams.join(' + ')}: ${u.why[0]}`)
+    out.base = { matrix: matrixJson(teamIds, idxOf, base), rosters: bestPerRoster(baseRank.ranked).map(assignJson) }
+    if (flag('no-optimize')) return
+
+    // (2) Each team x node on its own (chosen settings only).
+    const spd = makeSpd(ctx)
+    const sharedCache = new Map<string, TeamEval>()
+    const baseline = all.map(i => base.get(i)!.sum)
+    const judge = makeRosterEvaluator(pool, counts, ctx.relicOf, baseline, spec.objective, sharedCache)
+    const live = chosen.flat().filter(i => !base.get(i)!.error)
+    const liveKeys = live.flatMap(i => keysOf(ctx, i))
+    const tW = performance.now()
+    const w = await memberWeights(ctx, pool, counts, spec.objective, liveKeys, ctx.original, base)
+    console.log(`\n(2) Proxy weights: ${w.probes} probe builds in ${((performance.now() - tW) / 1000).toFixed(0)} s`)
+    const setPlans = setPlansOf(ctx, liveKeys, num('set-plans', 4))
+    const pruneTol = num('prune-tol', 0.005)
+    const pruneFor = (roster: boolean) => (flag('no-prune') ? {} : { prune: { original: ctx.original, keep: (e: Evaluation, ref: Evaluation) => spec.keep(e.parts, ref.parts, pruneTol, roster) } })
+    const perSlot = { sameSet: num('same-set', 3), otherSet: num('other-set', 2) }
+    const floorOf = (keys: string[], b: Build) => Object.fromEntries(keys.map(k => [k, Math.min(spd(k, ctx.original[k]), spd(k, b[k]))]))
+    const indep = new Map<number, { best: Build, res?: SearchResult }>()
+    const reuseFile = arg('entry-builds') ? JSON.parse(readFileSync(arg('entry-builds')!, 'utf8')) as { independent?: { entries: Record<string, Record<string, Record<string, string>>> }, entries?: Record<string, Record<string, Record<string, string>>> } : undefined
+    const reuse = reuseFile && { entries: reuseFile.independent?.entries ?? reuseFile.entries ?? {} }
+    const tS = performance.now()
+    await Promise.all(live.map(async (i) => {
+      const keys = keysOf(ctx, i)
+      const prev = reuse?.entries[tag(i)]
+      if (prev) { indep.set(i, { best: Object.fromEntries(keys.map(k => [k, { ...prev[splitKey(k)[1]] }])) }); return }
+      const start = subBuild(ctx.original, keys)
+      const r = await searchTwoPhase(ctx, {
+        keys, start, weights: w.weights, setPlans, evaluate: judge.evaluate, budget: num('budget-entry', 200), freeBudget: 0,
+        spdFloor: floorOf(keys, start), spd, perSlot, requireProxyGain: !flag('no-proxy-filter'), ...pruneFor(false),
+      })
+      indep.set(i, { best: r.safe.best, res: r.safe })
+    }))
+    await judge.evaluate([...indep.values()].map(x => x.best))
+    // Settings re-checked on the optimized build: the same relics under the node's other settings.
+    const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(Object.entries(b).map(([k, s]) => [rosterKey(to, splitKey(k)[1]), { ...s }]))
+    const recheck: unknown[] = []
+    const others = [...indep].flatMap(([i, x]) => {
+      const c = chosen.findIndex(p => p.includes(i)), n = nodeOfEntry(i)
+      return entryOf[c][n].filter(j => j !== i).map(j => ({ i, j, b: moved(x.best, i, j) }))
+    })
+    if (others.length) {
+      await judge.evaluate(others.map(o => o.b))
+      for (const [i] of [...indep]) {
+        const c = chosen.findIndex(p => p.includes(i)), n = nodeOfEntry(i)
+        let best = i
+        for (const o of others.filter(o => o.i === i)) if (better(judge.teamEval(o.b, o.j), judge.teamEval(indep.get(best === i ? i : best)!.best, best))) { indep.set(o.j, { best: o.b }); best = o.j }
+        const row = entryOf[c][n].map(j => ({ setting: settingTag(j), result: judge.teamEval(j === i ? indep.get(i)!.best : moved(indep.get(i)!.best, i, j), j)?.stages?.[0] }))
+        recheck.push({ team: teamIds[c], node: n + 1, kept: settingTag(best), was: settingTag(i), settings: row })
+        if (best !== i) {
+          // Same members under another setting: they keep the proxy weights and set plans measured for the old entry.
+          for (const k of keysOf(ctx, i)) { const nk = rosterKey(best, splitKey(k)[1]); w.weights[nk] = w.weights[k]; setPlans[nk] = setPlans[k] }
+        }
+        if (best !== i) { chosen[c][n] = best; console.log(`  setting changed on the optimized build: ${teamIds[c]}@n${n + 1} ${settingTag(i)} -> ${settingTag(best)}`) }
+      }
+      out.settingsOptimized = recheck
+    }
+    const indepEval = new Map<number, TeamEval>()
+    for (const [i, x] of indep) indepEval.set(i, judge.teamEval(x.best, i)!)
+    console.log(`    searched ${live.length} team x node entries in ${((performance.now() - tS) / 1000).toFixed(0)} s (${judge.teamSims()} team builds simulated so far, SPD floor on)`)
+    console.log('\nEach team x node optimized on its own (whole account available; current -> optimized [setting]):')
+    printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))} -> ${fmtEval(spec.objective, indepEval.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
+    const indepRank = rank((t, n) => spec.node(indepEval.get(idxOf(t, n)) ?? base.get(idxOf(t, n))))
+    const perRoster = bestPerRoster(indepRank.ranked)
+    console.log('\nRosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):')
+    printRanking(perRoster, 12)
+    out.independent = {
+      matrix: matrixJson(teamIds, idxOf, indepEval), rosters: perRoster.map(assignJson),
+      entries: Object.fromEntries([...indep].filter(([i]) => chosen.flat().includes(i)).map(([i, x]) => [tag(i), Object.fromEntries(keysOf(ctx, i).map(k => [splitKey(k)[1], x.best[k]]))])),
+      settings: Object.fromEntries(chosen.flatMap(p => p).map(i => [tag(i), settingTag(i)])),
+    }
+
+    // (3)+(4) Joint re-optimization of the current roster and the top others.
+    const curKey = [...current].sort().join('|')
+    const picks: A[] = []
+    if (arg('rosters')) {
+      for (const r of arg('rosters')!.split(';')) {
+        const teams = r.split(',').map(s => s.trim())
+        const a = indepRank.ranked.find(x => x.teams.join('|') === teams.join('|'))
+        if (!a) throw new Error(`--rosters: "${r}" is not a fieldable assignment of the candidates`)
+        picks.push(a)
+      }
+    } else {
+      const curBest = perRoster.find(a => [...a.teams].sort().join('|') === curKey)
+      if (curBest) picks.push(curBest)
+      else console.log(`  the current roster ${current.join(' + ')} is not fieldable`)
+      for (const a of perRoster) { if (picks.length >= num('top', 3) + (curBest ? 1 : 0)) break; if (!picks.includes(a)) picks.push(a) }
+    }
+    const jointFrom = arg('joint-from') ? (JSON.parse(readFileSync(arg('joint-from')!, 'utf8')) as { joint?: Array<{ teams: string[], best: Record<string, Record<string, string>> }> }).joint ?? [] : []
+    console.log(`\n(3) Joint re-optimization of ${picks.length} rosters (relics exclusive inside each roster), SPD floor, then phase B without it`)
+    const tJ = performance.now()
+    const joint = await Promise.all(picks.map(async (a) => {
+      const idxs = a.teams.map((t, n) => idxOf(t, n))
+      const keys = idxs.flatMap(i => keysOf(ctx, i))
+      const gain = (i: number) => Math.abs((indepEval.get(i)?.sum ?? base.get(i)!.sum) - base.get(i)!.sum)
+      const order = [...idxs].sort((x, y) => gain(y) - gain(x)).flatMap(i => keysOf(ctx, i))
+      const optimizedB: Build = {}
+      for (const i of idxs) for (const k of keysOf(ctx, i)) optimizedB[k] = { ...(indep.get(i)?.best[k] ?? ctx.original[k]) }
+      const spdIn = (uid: string | undefined) => (uid ? ctx.vec.get(uid)?.SPD ?? 0 : 0)
+      const origOk: Build = Object.fromEntries(Object.entries(ctx.original).map(([k, s]) => [k, Object.fromEntries(Object.entries(s)
+        .filter(([slot, u]) => !optimizedB[k] || spdIn(u) >= spdIn(optimizedB[k][slot])))]))
+      const merged = mergeBuilds(order, optimizedB, origOk, (member, slot, taken) => {
+        const need = spdIn(optimizedB[member][slot])
+        let best: string | undefined, bv = -Infinity, fastest: string | undefined, fv = -Infinity
+        for (const it of ctx.items) {
+          if (it.slot !== slot || taken.has(it.uid)) continue
+          const s = spdIn(it.uid)
+          if (s > fv) { fv = s; fastest = it.uid }
+          if (s < need) continue
+          const v = dot(w.weights[member] ?? {}, ctx.vec.get(it.uid)!)
+          if (v > bv) { bv = v; best = it.uid }
+        }
+        return best ?? fastest
+      })
+      const baseTotals = spec.totals(idxs.map(i => spec.node(base.get(i))))
+      const aggregate = (evals: TeamEval[]) => {
+        const t = spec.totals(evals.map(spec.node))
+        return spec.objective === 'score' ? t.points! / Math.max(1, baseTotals.points!) : baseTotals.cost / t.cost
+      }
+      const jj = makeRosterEvaluator(pool, counts, ctx.relicOf, baseline, spec.objective, sharedCache, aggregate)
+      const prevJoint = jointFrom.find(p => p.teams.join('|') === a.teams.join('|'))
+      const start = prevJoint ? Object.fromEntries(keys.map(k => [k, { ...prevJoint.best[rosterLabel(k)] }])) : subBuild(merged.build, keys)
+      if (prevJoint) console.log(`  ${a.teams.join(' / ')}: joint search starts from --joint-from's recommended build`)
+      for (const k of keys) {
+        const s0 = spd(k, ctx.original[k]), s1 = spd(k, start[k])
+        if (s1 < s0 - 1e-9) console.log(`  WARNING ${a.teams.join(' / ')}: ${rosterLabel(k)} starts the joint search below the account's SPD (${s0.toFixed(2)} -> ${s1.toFixed(2)}); its floor is the start's`)
+      }
+      const r = await searchTwoPhase(ctx, {
+        keys, start, weights: w.weights, setPlans, evaluate: jj.evaluate, budget: num('budget-joint', 300),
+        freeBudget: num('free-budget', 150), spdFloor: floorOf(keys, start), spd, perSlot, requireProxyGain: !flag('no-proxy-filter'), ...pruneFor(true),
+      })
+      await jj.evaluate([subBuild(ctx.original, keys), subBuild(merged.build, keys)])
+      const totalsOf = (b: Build) => spec.totals(idxs.map(i => spec.node(jj.teamEval(b, i))))
+      return { a, idxs, keys, merged, r, jj, totalsOf, baseTotals }
+    }))
+    console.log(`    ${((performance.now() - tJ) / 1000).toFixed(0)} s`)
+
+    // (5) Benefit check (robust.ts): each move of each recommended build, undone, at several enemy Max HP scales.
+    const gates = new Map<number, GateResult>()
+    if (!flag('no-gate')) {
+      const scales = arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
+      const minRel = num('gate-min', DEFAULT_MIN_REL)
+      const entries = [...new Set(joint.flatMap(j => j.idxs))]
+      const refsP: TeamRef[] = [], countsP: number[][] = []
+      const teamP = new Map<string, number>() // `${scale index}:${entry}` -> team index in the perturbed pool
+      scales.forEach((f, si) => entries.forEach(i => {
+        teamP.set(`${si}:${i}`, refsP.length)
+        refsP.push({ ...refs[i], overrides: { ...refs[i].overrides, hpScale: f } })
+        countsP.push(counts[i])
+      }))
+      const tG = performance.now()
+      const poolP = new SimPool(entryUrl, { role: 'sim-worker', teams: refsP }, arg('workers') === undefined ? undefined : num('workers', 0))
+      const cacheP = new Map<string, TeamEval>()
+      try {
+        for (const [ji, j] of joint.entries()) {
+          const keyOf = (b: Build, si: number, i: number) => `${teamP.get(`${si}:${i}`)}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
+          const value = async (builds: Build[]): Promise<number[][]> => {
+            const todo = new Map<string, { team: number, relics: ReturnType<typeof relicsFor> }>()
+            for (const b of builds) scales.forEach((_, si) => j.idxs.forEach(i => {
+              const key = keyOf(b, si, i)
+              if (!cacheP.has(key) && !todo.has(key)) todo.set(key, { team: teamP.get(`${si}:${i}`)!, relics: relicsFor(ctx, b, i) })
+            }))
+            const res = await evaluateTeams(poolP, countsP, [...todo.values()], spec.objective)
+            ;[...todo.keys()].forEach((k, n) => cacheP.set(k, res[n]))
+            return builds.map(b => scales.map((_, si) => {
+              const t = spec.totals(j.idxs.map(i => spec.node(cacheP.get(keyOf(b, si, i)))))
+              return spec.objective === 'score' ? t.points! : -t.cost
+            }))
+          }
+          const g = await gateMoves(subBuild(ctx.original, j.keys), j.r.safe.best, value, { scales, minRel })
+          gates.set(ji, g)
+          if (JSON.stringify(g.build) !== JSON.stringify(j.r.safe.best)) {
+            j.r.safe.best = g.build
+            await j.jj.evaluate([g.build])
+          }
+        }
+      } finally { await poolP.close() }
+      console.log(`\n(5) Benefit check: enemy Max HP x ${scales.join(' / ')}; a move stays only if it helps at every scale and by >= ${(100 * minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
+    }
+
+    const reports: unknown[] = []
+    for (const j of joint) {
+      const { a, idxs, keys, r, jj, totalsOf } = j
+      const orig = subBuild(ctx.original, keys)
+      const tb = totalsOf(orig), tm = totalsOf(j.merged.build), ts = totalsOf(r.safe.best), tf = r.free ? totalsOf(r.free.best) : undefined
+      console.log(`\n${'='.repeat(110)}\nRoster ${a.teams.map((t, n) => `node ${n + 1}: ${t}${settingTag(idxs[n]) ? ` [${settingTag(idxs[n])}]` : ''}`).join(', ')}\n${'='.repeat(110)}`)
+      const row = (name: string, b: Build, t: ReturnType<typeof totalsOf>) =>
+        console.log(`  ${name.padEnd(30)} ${idxs.map(i => fmtEval(spec.objective, jj.teamEval(b, i)).padEnd(24)).join(' ')} total ${spec.describe(t)}`)
+      console.log(`  ${''.padEnd(30)} ${idxs.map((i, n) => `node ${n + 1}: ${ctx.entries[i].team.id}`.padEnd(24)).join(' ')}`)
+      row('current builds', orig, tb)
+      row('merged team-by-team optima', j.merged.build, tm)
+      row('joint, SPD floor (recommended)', r.safe.best, ts)
+      if (r.free && tf) row('+ SPD-lowering moves', r.free.best, tf)
+      const changedTeams = [...new Set(keys.filter(k => JSON.stringify(r.safe.best[k]) !== JSON.stringify(orig[k])).map(k => ctx.entries[splitKey(k)[0]].team.id))]
+      const v = verdict(mode, spec.gain(tb, ts), changedTeams)
+      const nodesOf = (b: Build) => idxs.map(i => spec.node(jj.teamEval(b, i)))
+      console.log(`  error bars: current ${rangeText({ teams: a.teams, nodes: nodesOf(orig) })}; recommended ${rangeText({ teams: a.teams, nodes: nodesOf(r.safe.best) })}`)
+      console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})`)
+      if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
+      console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes)${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
+      const g = gates.get(joint.indexOf(j))
+      if (g) {
+        const desc = (c: { member: string, slot: string, from: string, to: string }) => `${rosterLabel(c.member)} ${c.slot} ${c.from || '-'}→${c.to || '-'}`
+        const line = (k: { changes: Array<Parameters<typeof desc>[0]>, gains: number[], mean: number }) =>
+          `${k.changes.map(desc).join(' + ')}: mean ${(100 * k.mean).toFixed(2)}%, per scale ${k.gains.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`
+        console.log(`\nBenefit check (each move undone; roster ${spec.objective === 'score' ? 'points' : 'minus cost'} lost per HP scale; ${g.evaluated} builds):`)
+        for (const k of g.kept) console.log(`  KEPT     ${line(k)}`)
+        for (const k of g.dropped) console.log(`  DROPPED  ${line(k)}`)
+        if (!g.kept.length && !g.dropped.length) console.log('  (no moves)')
+      }
+      console.log('\nMoves of the joint search from the merged start (gain = relative change in the roster objective):')
+      printMoves(r.first.moves, j.merged.build, rosterLabel, spd)
+      if (r.pruned?.length) console.log(`  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): ${r.pruned.map(p => `${rosterLabel(p.member)} ${p.slot} ${p.from}→${p.to}`).join('; ')}`)
+      const flags: string[] = []
+      console.log('')
+      const preds = printBuilds(ctx, keys, orig, r.safe.best, rosterLabel, flags)
+      if (r.free) {
+        console.log('\nSPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):')
+        printDiff(keys, r.safe.best, r.free.best, rosterLabel, spd)
+      }
+      for (let n = 0; n < NODES; n++) {
+        const s = settingOfEntry[idxs[n]]
+        if (s.stageBuff !== undefined && s.buffModelled === false) flags.push(`node ${n + 1}: the chosen buff "${s.stageBuffName}" is NOT modelled (ran without effect)`)
+      }
+      console.log('\nFlags:')
+      for (const f of flags.length ? flags : ['(none)']) console.log(`  - ${f}`)
+      reports.push({
+        teams: a.teams, nodes: idxs.map(i => tag(i)), settings: idxs.map(i => settingOfEntry[i]),
+        totals: { current: tb, merged: tm, recommended: ts, withSpdLowering: tf },
+        ranges: { current: rosterRange(mode, a.teams, nodesOf(orig).map(spec.perNode)), recommended: rosterRange(mode, a.teams, nodesOf(r.safe.best).map(spec.perNode)) },
+        verdict: v, changedTeams,
+        stages: { current: idxs.map(i => jj.teamEval(orig, i)?.stages?.[0]), recommended: idxs.map(i => jj.teamEval(r.safe.best, i)?.stages?.[0]), withSpdLowering: r.free ? idxs.map(i => jj.teamEval(r.free!.best, i)?.stages?.[0]) : undefined },
+        best: Object.fromEntries(keys.map(k => [rosterLabel(k), r.safe.best[k]])),
+        pruned: r.pruned, moves: r.first.moves.map(m => ({ member: rosterLabel(m.member), description: m.description, gain: m.gain, changes: m.changes.map(c => ({ ...c, member: rosterLabel(c.member) })) })),
+        spdLowering: r.free && Object.fromEntries(keys.filter(k => JSON.stringify(r.free!.best[k]) !== JSON.stringify(r.safe.best[k])).map(k => [rosterLabel(k), { from: r.safe.best[k], to: r.free!.best[k], spd: [spd(k, r.safe.best[k]), spd(k, r.free!.best[k])] }])),
+        predictions: preds as Prediction[], flags, conflictsResolved: j.merged.lost,
+        benefitCheck: g && { kept: g.kept, dropped: g.dropped, evaluated: g.evaluated },
+      })
+    }
+    out.joint = reports
+    console.log(`\n${'='.repeat(110)}\nSummary (recommended = joint, SPD floor; per node and total; ${mode === 'moc' ? `game cycles, full stars at <= ${STARWARD.target}` : 'points'})`)
+    const sorted = [...joint].sort((x, y) => x.totalsOf(x.r.safe.best).cost - y.totalsOf(y.r.safe.best).cost)
+    for (const j of sorted) {
+      const show = (b: Build) => {
+        const ns = j.idxs.map(i => spec.node(j.jj.teamEval(b, i)))
+        const t = spec.totals(ns)
+        const per = ns.map(n => (mode === 'moc' ? (n.cleared && n.cycle !== undefined ? String(gameCycles(n.cycle)) : 'X') : Number.isFinite(n.points) ? Math.round(n.points).toLocaleString('en-US') : 'X'))
+        return `${per.join('+')} = ${mode === 'moc' ? (Number.isFinite(t.cycles!) ? t.cycles : 'X') : Number.isFinite(t.points!) ? Math.round(t.points!).toLocaleString('en-US') : 'X'}`
+      }
+      console.log(`  ${j.a.teams.join(' / ').padEnd(64)} now ${show(subBuild(ctx.original, j.keys)).padEnd(22)} recommended ${show(j.r.safe.best).padEnd(22)}${j.r.free ? ` +SPD-lowering ${show(j.r.free.best)}` : ''}${[...j.a.teams].sort().join('|') === curKey ? '   <- current roster' : ''}`)
+      const slower = j.keys.filter(k => spd(k, j.r.safe.best[k]) < spd(k, ctx.original[k]) - 1e-9)
+      if (slower.length) console.log(`      recommended build lowers SPD vs the account for: ${slower.map(k => `${rosterLabel(k)} ${spd(k, ctx.original[k]).toFixed(1)}->${spd(k, j.r.safe.best[k]).toFixed(1)}`).join(', ')}`)
+    }
+    // Roster verdicts against the current roster on its current builds (the user's baseline).
+    // Baseline = the current roster in its best assignment ON CURRENT BUILDS (step 1), not the assignment its optimized
+    // builds prefer (that one can be worse on current builds and would inflate every gain).
+    const cur = joint.find(j => [...j.a.teams].sort().join('|') === curKey)
+    const curBase = bestPerRoster(baseRank.ranked).find(a => [...a.teams].sort().join('|') === curKey)
+    if (cur && curBase) {
+      const curTotals = curBase.totals
+      console.log(`\nAgainst the current roster on current builds (${spec.describe(curTotals)}):`)
+      const verdicts: unknown[] = []
+      for (const j of sorted) {
+        const ts = j.totalsOf(j.r.safe.best)
+        const teamsChanged = [...new Set([...j.a.teams.filter(t => !current.includes(t)), ...current.filter(t => !j.a.teams.includes(t)),
+          ...j.keys.filter(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k])).map(k => ctx.entries[splitKey(k)[0]].team.id),
+          ...j.a.teams.filter((t, n) => curBase.teams[n] !== t)])]
+        const v = verdict(mode, spec.gain(curTotals, ts), teamsChanged)
+        console.log(`  ${j.a.teams.join(' / ').padEnd(64)} ${spec.describe(ts)}: ${v.text}`)
+        verdicts.push({ teams: j.a.teams, totals: ts, verdict: v, teamsChanged })
+      }
+      out.vsCurrent = { current: curTotals, verdicts }
+    }
+    const wall = (performance.now() - t0) / 1000
+    console.log(`\n${pool.sims} sims, ${wall.toFixed(0)} s wall, ${(pool.sims / pool.busyMs * 1000).toFixed(1)} sims/s on ${pool.size} workers`)
+    out.sims = pool.sims
+    out.wallSeconds = wall
+  } finally {
+    await pool.close()
+    const file = arg('json')
+    if (file) { writeFileSync(file, JSON.stringify(out, null, 2)); console.log(`wrote ${file}`) }
+  }
+
+  function printMatrix(teams: string[], cell: (idx: number) => string, idx: (t: string, n: number) => number): void {
+    for (const t of teams) console.log(`  ${t.padEnd(28)} ${Array.from({ length: NODES }, (_, n) => `n${n + 1}: ${cell(idx(t, n))}`).join(' | ')}`)
+  }
+  function printRanking(list: A[], n: number): void {
+    for (const a of list.slice(0, n)) {
+      const per = a.nodes.map(x => (mode === 'moc' ? (x.cleared && x.cycle !== undefined ? String(gameCycles(x.cycle)) : 'X') : Number.isFinite(x.points) ? Math.round(x.points).toLocaleString('en-US') : 'X')).join('+')
+      console.log(`  ${spec.describe(a.totals).padEnd(62)} (${per}; ${rangeText(a)})   ${a.teams.map((t, k) => `n${k + 1} ${t}`).join(', ')}${[...a.teams].sort().join('|') === [...current].sort().join('|') ? '   <- current roster' : ''}`)
+    }
+  }
+  function assignJson(a: A) { return { teams: a.teams, totals: a.totals, range: rosterRange(mode, a.teams, a.nodes.map(spec.perNode)), nodes: a.nodes, settings: a.teams.map((t, n) => settingTag(idxOf(t, n))) } }
+  function matrixJson(teams: string[], idx: (t: string, n: number) => number, m: Map<number, TeamEval>) {
+    return Object.fromEntries(teams.map(t => [t, Array.from({ length: NODES }, (_, n) => ({ setting: settingTag(idx(t, n)), ...m.get(idx(t, n))?.stages?.[0] }))]))
+  }
+}

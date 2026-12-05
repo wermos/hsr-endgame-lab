@@ -1,0 +1,204 @@
+# Assumptions register
+
+Everything the system assumes but hasn't verified. **Impact** says how much a wrong guess could change an answer.
+Close an entry by moving it to the ledger with its evidence.
+
+| # | Area | Assumption | Why we think so | Impact | How to check |
+|---|---|---|---|---|---|
+| A1 | Relic Recon | A box's slot is uniform over the 6 slots | The notice doesn't say; normal drops differ for cavern/planar | Medium: changes which slots fill | Open ~20 boxes, count the slots |
+| A2 | Relic Recon | Main stat and initial-line odds = normal drops (Fribbels estTbp) | No info on a bias toward the target character | Medium: a bias would make Recon better for everyone | Compare the first boxes' lines to the odds |
+| A3 | Relic Recon | Guarantee Box not modelled | Its count is unknown | Low: only makes every option better | — |
+| A4 | Relic scoring | Damage = Fribbels' default combo for the character | No team sim yet for most characters | Medium for relic choices | Replace with NouSR runs as kits land |
+| A5 | Relic scoring | SPD valued only as a constraint (≥ current) | No timeline for most teams yet | High for the Elation team | Team sims |
+| A6 | Phainon | Buff durations count down on Khaslana's extra turns | Not visible in the footage | Medium | Screenshot buff turns before/after a Khaslana turn |
+| A7 | Phainon | Extra turns are evenly spaced within the countdown | Wiki wording "each 1/8 of the duration" | Low–medium | Count enemy turns between Khaslana turns in footage |
+| A8 | All sims | Enemies are the generic MoC profile, not the real stage | NouSR default | Medium for absolute numbers; low for comparisons | Use datamined stage enemies for validation runs |
+
+### Sparkle (buffed, 1306 v1): kit `tools/nousr/src/kits/sparkle.ts`
+Independent review 2026-12-04: all numbers, traces and E0–E5 match the game text. One defect was fixed (the Skill's
+CRIT DMG snapshot included her own self-boost; now excluded, with a regression test).
+
+| # | Assumption (Fribbels' or most literal reading) | Impact |
+|---|---|---|
+| S1 | Nocturne's +10% RES PEN reaches only the Skill-boost holder | Low–medium |
+| S2 | Skill CRIT DMG is a snapshot at cast time (self-target: live conversion, as Fribbels) | Medium |
+| S3 | Skill (2 turns) / Cipher (3 turns) count down on the holder's own turn ends; the cast turn doesn't count | Medium |
+| S4 | Figment counts on Sparkle's turns; a new stack refreshes all; a 2-SP spend gives 2 stacks | Medium |
+| S5 | Almanac +1 energy once per consumption (not per SP); her energy bonuses scale with ERR | Low |
+| S6 | Artificial Flower: SP counted per character between turn starts; at most one free Skill banked (free Skill seen in game twice, ledger 19) | Low |
+| S7 | Ultimate overflow SP paid out at any ally character's turn end, never expires | Medium (Archer team SP loop) |
+| S8 | Cipher reaches every ally character incl. herself, not memosprites | Low |
+
+### Archer (1015), Rin Tohsaka (1508), The Finale of a Lie, Tengoku@Livestream
+Independent review 2026-12-04: no wrong numbers, caps, durations, energy, SP or Eidolon gating. One stale test was
+fixed. The engine turn loop (`continuesTurn`) is correct and leaves other kits unchanged. **P5 in the ledger tests
+AR1–AR3 directly.**
+
+| # | Assumption | Impact |
+|---|---|---|
+| AR1 | ✅ settled (ledger 19): Rin's Enhanced Skill gives 3 Gem per SP converted (2 from the Skill + 1 from the Talent) | — |
+| AR2 | ❌→fixed (ledger 19): Rin's "SP ≤ 3" Joint check reads SP right after the Skill's cost, before Archer E1's +2 | — |
+| AR3 | The Joint ATK counts as a teammate attack (Archer's Talent FUA follows it) and as one of Archer's FUAs for Finale; Gem Magecraft CRIT DMG for its +4 SP goes to Rin | Low–medium |
+| AR4 | Skill stacks 0/1/2/2/2 within one Circuit Connection | Medium (well-supported by the text) |
+| AR5 | "SP insufficient" is checked after the Skill and everything it sets off, before the Ultimate window | Medium |
+| AR6 | A gain at the SP cap gives no Guardian / Gem Magecraft / Gem | Low–medium |
+| AR7 | Tengoku counts SP consumed by anyone during one turn; Archer's multi-Skill turn is one turn | Medium |
+| AR8 | Finale's "every 4 follow-ups" counter resets at each grant | Low |
+
+### Robin (1309) + Flowing Nightglow, Sprightly Vonwacq, Wind-Soaring Valorous, Into the Unreachable Veil, If Time Were a Flower
+Independent review 2026-12-04: Robin and four modules match the game text. One defect was fixed: Flowing Nightglow's
+Cadenza "+24% DMG to all allies" missed the wearer's own hits (Fribbels splits it into teammate effects only). Robin's
+kit now injects it on herself, with a real-kernel regression test. Robin's Concerto Additional DMG was under-priced by
+about 16–24% before the fix.
+
+| # | Assumption | Impact |
+|---|---|---|
+| RB1 | Concerto ATK follows her live ATK (not a snapshot at the Ultimate) | Low–medium |
+| RB2 | "All teammates take action" (Ult) advances characters only, not memosprites/summons | Low |
+| RB3 | She takes a regular turn right after the Concerto countdown; Skill duration counts at her turn starts | Medium |
+| RB4 | Talent energy (2) also from her own attacks, once per attacking action, scaled by ERR | Low |
+| RB5 | Concerto Additional DMG once per action (a Joint ATK is one), on the primary target if it was hit | Low |
+| RB6 | Into the Unreachable Veil: "consumed 140+ Energy" = the wearer's max energy (✅ +1 SP on The Herta's Ultimate, ledger 21); 3 turns are the wearer's | Low |
+| RB7 | If Time Were a Flower: energy amounts scaled by ERR; Presage 2 turns are the wearer's | Low–medium |
+| RB8 | Sprightly Vonwacq's 120 SPD check uses out-of-combat SPD | Low |
+| RB9 | E2's +16% SPD to members only (not memosprites); not relevant at E1 | — |
+| RB10 | Flowing Nightglow worn by someone other than Robin still misses the wearer's +24% (modules can't inject buffs) | Low for this account |
+
+### Elation core (`tools/nousr/src/battle/elation.ts`, `docs/elation.md`) + Sparxie, Mushy Shroomy's Adventures, Ever-Glorious Magical Girl
+Independent review 2026-12-04: no definite errors; every Sparxie number matches the game data and Fribbels. One fix:
+Aha now refills Punchline after **every** action, extra turns included (game text "After Aha takes action, gains…").
+Non-Elation teams are unaffected. **Several core constants come from the wiki or community, not game text** (marked W).
+
+| # | Assumption | Source | Impact |
+|---|---|---|---|
+| EL1 | ✅ consistent (ledger 25): Aha SPD = 80 + SPD₁/5 + SPD₂/10 + SPD₃/20 + SPD₄/40 (fandom wiki); Aha acted between Pearl (161) and Sparxie (146) as predicted (149.4) | W | Low |
+| EL2 | +1 Punchline per Elation character at battle start and after every Aha action | W (amount) | Medium |
+| EL3 | 20 Certified Banger at battle start, lasting 2 turns counted at the holder's turn ends | W (amount) + assumption | Medium |
+| EL4 | Aha joins the order with a full gauge at the first Punchline; keeps its gauge while off the bar | Assumption | Medium |
+| EL5 | During a natural Instant the live pool counts (it can grow); Ults/extra turns queue until after it | W | Medium |
+| EL6 | Elation DMG = 7535.107 × multiple × (1+Elation) × (1+Merrymaking) × (1 + 5P/(P+240)) × crit × DEF/RES…; DMG Boost doesn't apply | Fribbels + W (text: only "not affected by DMG Boost") | High (all Elation damage) |
+| EL7 | Elation Skill participants act in party order | Assumption (text: lower ID first) | Low |
+| SX1 | ✅ settled (ledger 30): Sparxie's gifts, pool of 28 with 3 Straight Fire, pity on the 7th draw carried across livestreams: 8 of 48 seen, six exactly at pity | Game | Low |
+| SX2 | Thrill is spent before team SP; the Skill's own Engagement Farming is inside its 1 SP and the cap of 20; Ultimate Punchline gained before its damage | Assumption | Medium |
+| SX3 | E2's extra turn allows Ultimates in the engine (game text: "no Ultimate can be used") | Engine limitation; irrelevant at E0 | — |
+| MG1 | Ever-Glorious Magical Girl "accumulated Punchline" counts from battle start; stacks are the floor of an expected value | Assumption | Low–medium |
+| MS1 | Mushy's debuff: the Elation Skill that applies it already benefits; 2 turns counted on enemies' turns | Assumption | Low |
+
+### Phainon (1408) + Thus Burns the Dawn, Wavestrider Captain, Arcadia of Woven Dreams, A Grounded Ascent
+Independent review 2026-12-04: damage maths sound (every in-game number in the recording is a multiple of one per-100%-ATK
+value — ledger row 10). Fixed: Scourge capped at 7; a test registered modules twice. Verified in game: no Coreflame while
+transformed (row 9), Blazing Sun persists through extra turns (row 11).
+
+| # | Assumption | Impact |
+|---|---|---|
+| PH1 | ✅ settled (ledger 18, 24): buff durations clocked on Phainon are frozen through Khaslana's transformation (start, extra turns, end) | — |
+| PH2 | The 8th extra turn is only the final hit (Khaslana acts on 7) | Medium |
+| PH3 | Team-wide ally abilities (Sparkle Ult, DHPT shields, each Souldragon action) count as "targeting" him (Coreflame, Wavestrider Help); inferred from buffs/shields/heals/energy | Medium |
+| PH4 | ✅ settled (ledger 17): an enemy ability on him gives +1 Coreflame (stage mechanic damage gives none); modelled as min(1, expected hits on him) | Low |
+| PH4b | Does an enemy **AoE** attack (or an enemy counter) give Phainon Coreflame? Seen once: the Winged Serpent's AoE counter gave none (ledger 17). Model: +1 for any enemy attack reaching him (may overcount on AoE-heavy stages) | Medium for Phainon on real stages |
+| PH5 | Leftover Scourge is kept between transformations; Technique's 2 carry into the first | Medium |
+| PH6 | Soulscorch: "take action" = 100% advance; 1 stack per enemy turn; Counter × (1 + 0.2 × stacks) incl. the Edict's own stack | Medium (3–5 enemies) |
+| PH7 | Bide in Flames "once per turn" counted per anyone's turn | Low |
+| PH8 | A Grounded Ascent energy scaled by ERR; a new Hymn stack renews duration | Low |
+| PH9 | Ruinous Irontomb's "all enemies have Physical Weakness" doesn't lower RES in pricing (only matters if a scenario's enemies aren't weak to Physical; ours are "all") | ~20% of Khaslana's damage in such scenarios |
+| PH10 | "Khaslana under action advance → the countdown is advanced instead" not modelled (nothing advances him in these teams) | — |
+
+### Silver Wolf LV.999 (1506) + Welcome to the Cosmic City, Punklorde Stage Zero
+Independent review 2026-12-04: all multipliers, params and Eidolons match; no double counting. Fixed: the Ultimate now
+spends 60 Hidden MMR (data: SPNeed 60, "costs 60 energy"; was free); the Technique's box is Funky Munch Bean (3
+Punchline, no SP); E6 Merrymake only in Godmode. Effect on the Elation team: about −5%.
+
+| # | Assumption | Impact |
+|---|---|---|
+| SW1 | ✅ settled (ledger 26): the Ultimate spends 60 Hidden MMR (net −15 in the current MoC with Secret Level Maxed +20, Welcome to the Cosmic City S1 +20, period +5) | — |
+| SW2 | ✅ settled (ledger 29): Punchline gains become Hidden MMR, including the Archetype's +60, which stays after the Punchline is removed | — |
+| SW3 | Partly settled (ledger 28): at full SP Kaboom is never drawn (Sword / Bean 1/2 each, modelled); below full kept at 1/3 each (Kaboom looked favoured, 7 of 12); the Technique box (looked like Sword + Bean) not modelled | Medium (below-full odds) |
+| SW4 | Enhanced Basic's "+15% per 60 Hidden MMR" covers only bounces + Final Hit (Fribbels), not the Talent hit or boxes | ~12% of an Enhanced Basic |
+| SW5 | Her own SP count for the Zone; a new Ultimate resets box chance to 100%; the Enhanced Basic's 3 boxes always trigger | Medium |
+| SW6 | Punklorde Stage Zero: 32% CRIT DMG at 80% Elation is the total (Fribbels: 20% + 12%) | Low–medium |
+
+### Pearl (1503) + Colors for Tomorrow, Dreamlit Actor; Yao Guang (1502) + When She Decided to See, Diviner of Distant Reach
+Not yet reviewed. Engine gaps closed 2026-12-04: Pearl's three hits priced on other members' stats (her Elation
+Skill proc on each ally's next attack, the Ultimate's 60% Ice Elation DMG on the Aesthetic Archetype's stats, E6's 240%)
+are now priced as Elation "extra hits" that match Fribbels' own Elation hits exactly; Dreamlit Actor gives the non-target
+allies their CRIT DMG +12%; Yao Guang reads the kernel's hit list through a public `Battle.kernelHits`. Readings the text
+leaves open (IN-GAME CHECK, also in `tools/nousr/docs/in-game-checks.md` item 7):
+
+| # | Assumption | Impact |
+|---|---|---|
+| PE1 | The Archetype's 60% Ice Elation DMG hits **every enemy** (text names no target) | High on 3–5 enemies: ×1 vs ×N of that hit |
+| PE2 | It uses the **Punchline taken into account when dealt** (not a Certified Banger count) | Medium: 1 + 5P/(P+240) |
+| PE3 | The 60% follows only an **Imagenate** (Elation Archetype); E6's 240% follows **every** Enhanced Basic ATK | Low at E0 (account's Pearl is E0) |
+| PE4 | That damage is **credited to the Archetype** (priced on its stats) in damage-by-member | Attribution only |
+
+Pearl's Talent is at Lv8 (modelled through a level table). Kit IN-GAME CHECKs are in their headers; the main
+ones: the Archetype extra turn's +60 Punchline counts as gained (SW2); Great Boon's floor uses Yao Guang's Elation
+before the Zone's share; Woe's Whisper counts enemy turns.
+
+**Pearl review 2026-12-04: nothing wrong** (all multipliers, Lv8 Talent 26.25%, energy/SP, traces, E1–E6, both modules
+match the game data and Fribbels; no double counting). Open readings added:
+
+| # | Assumption | Impact |
+|---|---|---|
+| PE5 | The Archetype's 60% follows Imagenate only; the Deep Learning status says "When dealing DMG", which might include Pearl's own Elation Skill proc | Low: ≤1 extra 60% hit per Aha cycle |
+| PE6 | Pearl's "ally target" effects (Repellency, low-HP reduction, heals, procs) cover characters only, not memosprites | None for the Elation team |
+
+**Yao Guang review 2026-12-04: nothing wrong for the account** (every multiplier, hit pattern, energy/SP/Punchline,
+E1–E6 and both modules match; all Fribbels conditionals passed explicitly).
+
+| # | Assumption | Impact |
+|---|---|---|
+| YG1 | Great Boon's Elation floor uses her Elation **before** her own Zone share (B), not her in-combat 1.2B | <1% of team damage |
+| YG2 | The Ultimate's RES PEN is applied when the Ultimate is used (so the extra Aha turn's Elation Skills get it) | Low |
+| YG3 | Amaze-In converts fractional SPD above 120 (Fribbels' behaviour) | <1% Elation |
+
+### Endgame modes (research 2026-12-04, `framework/endgame/README.md`) — NOT MODELLED yet, affects endgame sims
+| # | Gap | Impact |
+|---|---|---|
+| EG1 | **Voracity Corrosion** (revives with scaled Max HP, 200%/400% damage removal) — MoC 12 Node 3, PF, AS, AA | High for clear speed in corroded stages |
+| EG2 | **Aha's Big Help Lv.3** (ATK +300, DEF +240, HP +600, SPD +12, CRIT DMG +30% in corroded stages) | High: every team in corroded stages |
+| EG3 | The MoC period's Punchline +5 per Ult and the cycle-start Aha turn **for non-Elation teams** ("Let There Be Laughter": Aha acts with no Elation Skill user) | Unknown until checked; NouSR currently does nothing for these teams |
+| EG4 | Real stage enemies (lineups, SPD, multi-phase bosses, summons) instead of the generic MoC profile | High for absolute clear-time predictions |
+| EG5 | PF/AS/AA period rules (Grit/Surging Grit, Steadfast Safeguard, Finality's Axiom, AA traits) | Needed for those modes |
+| PF1 | PF wave ability = [ATK +p1, Max HP +p2] (wave 3: HP x43) — param order inferred (hash names not found) | High: all PF scores |
+| PF2 | Concordant Truce hit = level-80 Elation DMG, no Elation/CRIT (7535 x 3.5 x Punchline factor x DEF x RES) | Medium: early-wave kills, Grit |
+| PF3 | Surging Grit starts at once at 100 Grit; one Punchline gain event = +2 Grit | Low |
+| PF4 | Energy from kills (50% in PF) not modelled (no kill Energy anywhere in NouSR) | Low-medium: Ultimate timing in PF |
+| AS1 | ✅ settled (user, 2026-12-05): Apocalyptic Shadow timer = 2,000 AV | — |
+| AS2 | Steadfast Safeguard = RES +50% unbroken, DMG taken +100% while broken, +150% delay on break (params [Common_Defence, WeaknessDMGUpRatio, BreakDelay] by the configs' names; the 50% / 100% are in the in-game trait text, ledger 46). Open: RES vs a plain DMG reduction (same on a Weakness hit); the 150% delay is data only | High: AS clear times |
+| AS3 | ✅ replaced by data (2026-12-05, ledger 37–38): each AS boss phase has Max HP x the decoded ratio (Conductor 1.2, Guide 1, Silver Knight 1); the score counts every phase (`phaseMaxHps`) | — |
+| AS4 | **Guide of Withering and Decay (AS 3023 node 2), MODELLED (ledger 47) as data on generic primitives:** both Long Arms on the field from the start (L before, R after) sharing the Guide's HP (`DefineHPSharedGroup`; never die); an Arm's break: Guide -210 Toughness through Toughness Protection and -3% Max HP after the action, and its Weakness lent to the Guide and the other Arm until it recovers; the Guide has no Weakness of its own; the Arms take 50% less DMG until the Guide breaks, then +100%; charging: DMG x0.1 + Toughness Protection, gauge += 0.2 x ally HP lost / Max HP (memosprites included); Fragrance of Death after the action that fills it (own gauge set to 2 full gauges), counter 30% Max HP lowered by DMG on the Guide or the Arms; at 0 (or a break in it): Weakness Broken (no Break DMG, Steadfast effects) and -15% Max HP; recharges from 0 after the break, protections back only at a phase change. IN-GAME CHECKs: docs/in-game-checks.md "Enemy mechanics". OPEN (AS5): the gauge fills ~3x slower than in the clip | High: AS node 2 score |
+| AS5 | **Guide's ally-side effects, MODELLED (ledger 48):** Atrophy DMG by the target's Max HP (Skill03 3 random x 30%, Skill05 on entering Fragrance of Death 120% to all, Skill06 80%, Skill01/02 +15% in FoD), ThirstBlood DoT (80% ATK x (1 + HP%) per turn), the Arms' 600 retaliation while it charges, Skill01 as an extra action every turn, negative HP / Death Rattle (EP3). Still NOT modelled: heals of allies in FoD, Skill04 (restore a broken Arm) in FoD, the Arms' Skill02 in FoD, phase 2's Skill06 step, +5% SPD per turn in FoD, Skill06 fatal to Death Rattle. Effect now: gauge full at 157.8 AV (clip ~97-104), AS n2 3,170 vs game 3,293 | Medium: AS node 2 score |
+| AS6 | **Long-Suffering Conductor (AS 3022/3023 node 1), Daybreak Squadron MODELLED (ledger 49) as data on generic primitives** (`phase-summons`, `tally-state`, `immunity-from-summons`; numbers from `Monster_W5_Pam_00_Ability_IF` / `Monster_W5_Ranger_00_Ability_IF`): phase 1 Blazeweaver (Fire) + Cinderborne (Physical) at the battle start, phase 2 all four (old ones removed), first turns after DelayRatio 1.2 / 0.6 (1.2 / 0.3 / 0.6 / 0.9) of a gauge, all in the Forcefield at once; in it: own Type 0 DMG, others x0.25 (Indestructible = SkillEX04 0.75), no Toughness loss; exit after 16 tallies (Mountainous Poise; 8 without), +1 per attack that hits it, +2 with Elation DMG, then -30% Max HP, +30% DMG taken / -60% own-Type RES for 2 turns, gauge reset, re-entry on its 4th turn (Blazeweaver's re-applies to all). While any member holds it the Conductor takes 0 DMG of its Type and no Toughness loss. IN-GAME CHECKs: `tools/nousr/docs/in-game-checks.md` "Enemy mechanics" (DelayRatio read as the first-turn gauge; "attack" = one ability use, not per hit; own-Type 0-DMG attacks still count; DoT / Break DMG do not count; the debuff's 2 turns end at its 2nd turn start). Effect: all-Quantum teams (Archer + Rin + Sparkle + Fu Xuan / Robin) cannot hurt the Conductor in phase 2 while Azurewing holds its Forcefield (single-target attacks on the Conductor do not count for Azurewing) and are wiped by the squad's 800% Shadow Dances; Phainon (Physical) is shut out in phase 1 until Cinderborne cracks | High: AS node 1 for every team |
+| AS7 | **Conductor, NOT modelled (warnings):** the Alloy Pommy (ally battle event 20058: charges 1 per Punchline, at 80 an Enhanced Basic ATK that removes 1 Lasting Antibac and reduces the Conductor's Toughness THROUGH Weakness Protected; an extra turn whenever an ally defeats a squad member) - its own ability file was not found in the datamine (BattleEventConfig AbilityList empty, `MAvatar_W5_PamPart_IF_Mark` empty), so its DMG / Toughness numbers are unknown; Steam Wash (Skill03, again at the phase change: DMG dealt +30%, Lasting Antibac 2 x 44% / 4 x 22% DMG reduction that only the Pommy removes); the SoftFrenzyController (SkillEX05 [40, 20, 4, 0.1]). The Pommy helps the player (breaks through the immunity), Steam Wash hurts: the anchor (sim 3,655 / dead 344 AV vs game 3,747 / ~252.6 AV) says the net is in the player's favour in game. Also open: **Aha's Big Help** is off on this node because the loader turns it on only when a WAVE enemy carries Voracity (here only the summons do); the buff text says "in stages affected by the Voracity Corrosion" (Corruption Level 3 is shown): with it on the anchor is 3,715 (dead 284.7 AV). **Decided 2026-12-05 (ledger 50): Big Help is ON on any stage with Voracity, summons included** (literal buff text; anchor 3,715 vs game 3,747). IN-GAME CHECK: Big Help in the node 1 battle's buff list | High: AS node 1 |
+| PB1 | **Boss phases** (decoded, ledger 37): entered at 0 HP after the action; acts at once; debuffs dispelled; Judge's Pheasants killed; Yabuli phase 1 takes no turns. IN-GAME CHECKs in `tools/nousr/docs/in-game-checks.md` "Boss phases" | High: every MoC/AS boss clear time |
+| PB2 | ~~The Judge's phase-2 AI read literally (Clamps every turn)~~ REFUTED by the recording (ledger 44, 48): phase 2 = Clamps, summon, then Name the Culprit + Hemotort Decapitation (one turn), Glower (+2 extra actions), summon-or-Clamps x2, loop; modelled. Who takes Decapitation's 1,400% is the player's choice (sim: by aggro, EP5) | Low |
+| PB3 | **Enemy mechanics, now modelled from data (ledger 39–40):** Yabuli Seed Germs (timer), -2% Max HP per Germ, Blood-Brain Barrier (70% / 30% floor / 65% / non-Elation x0.25 / -35% on its end / Imbalance timer with an undecoded extra term read as 0); Judge super armor and 180 Toughness per Pheasant. Readings: a break by a summon's defeat = base 25% delay, no Break DMG; the Judge's break self-damage = 20% of Max HP as HP loss (could be DEF/RES-reduced: 10%); the hit that ends a barrier still removes Toughness; Germs are not needed to clear | High on MoC 1036 nodes 2 and 3 |
+| PB4 | **Not modelled (warnings):** Yabuli ceremony Germ advance and "attacked -> others advance and lock on", barrier SPD up, Germ heals; Hoolay's Irate/Moon Rage Toughness loss (not decoded); the Guide's FoD-only variants (AS5). Modelled since: the Guide's Long Arms (ledger 47), the Judge's Teethgrind/Saw self-Toughness vs Shields (ledger 48) | Medium |
+
+Kit-specific IN-GAME CHECKs are listed in each kit's header in `tools/nousr/src/kits/*.ts` and copied here when the
+kit is registered.
+
+## Engine
+| ID | Assumption | Impact |
+|---|---|---|
+| EN1 | ✅ settled (ledger 20, 23): equal AV after advances — units made ready by one ability keep their previous order; units ready from an earlier ability stay ahead; advanced before waiting (KQM, unverified) | Low |
+| EN2 | **MoC wave change** (ledger 41, 43, 48): every gauge full again (suspended allies too, kept when they come back) and the cycle in progress restarts as a fresh **150 AV in any cycle**, number unchanged. Seen in cycle 1 (Elation clip) and cycle 2 (Archer clip 20.54.45.18: Rin, SPD 143, two turns before the marker). Not applied to PF/AS | High for 2-wave MoC nodes |
+| EN3 | **SW LV.999 "fatal damage to all enemies" continuation** (EB ends, extra turn when targets appear, remaining bounces): seen at Yabuli's phase change (4:14 -> 4:23.5, ledger 41). The engine now ends a bounce when every enemy has taken fatal damage and reports the hits left (`Battle.bouncesLeft`, ledger 45); the kit's extra turn is NOT MODELLED yet (no anchor run ends an EB with every enemy dead) | Medium (wave/phase kills by an EB) |
+| EN4 | **Game "Cycles Used: Cycle N" = NouSR clear_cycle N+1** (ledger 42). Anchors and the optimizer must convert | High for star targets |
+| EN5 | **Fatal damage and bounces (ledger 45):** an enemy at 0 HP that will be defeated or change phase leaves the field at once; a bounce is shared hit by hit among the enemies still standing in expected value (mean-field: an enemy leaves at the hit where its EXPECTED damage reaches what it had left); inside one attack the non-bounce parts are read as landing before the bounce; a single-target hit of the same action on the dead enemy is wasted, a new action retargets. IN-GAME CHECK (cheap): an AoE + bounce kill of a low-HP add — does the boss take the remaining bounces? | Medium (bounce teams on stages with adds) |
+| EP1 | **OneMore reading (ledger 48):** a monster whose passive adds `OneMorePerTurn` holds `OneMore` on the FIRST action of each turn, so its skills' "holds OneMore" branch applies (the Judge's Glower -> OneMoreCount 2: two extra actions, seen twice). Decoded for any monster by `tools/gamedata/stages/extra-actions.mjs`. Not explained by the data: why the Guide gets an extra action EVERY turn (footage 0:35-0:37; modelled as `per_turn` by hand) while the Judge does not. IN-GAME CHECK on other bosses | High for bosses with OneMore |
+| EP2 | **Atrophy DMG (`DamageValue = _MaxHP x ratio`, ByBaseDamage, DamageBehavior 2) is read as mitigated by DEF / DMG reduction like an ATK hit.** Unmitigated was tried: AS n2 3,109 (gauge full 153 vs 158 AV): does not explain the clip's faster gauge. IN-GAME CHECK: one To Mourn the Departing number vs 30% of the ally's Max HP | Medium: AS node 2 |
+| EP3 | **Negative HP floor -100% Max HP** (the data has EnableNegativeHP and no floor); Death Rattle: -90% DMG as a separate multiplier (FINAL_DMG_MULTIPLY), -50% Break Efficiency, down at the start of its 3rd turn below 0 (countdown 2). IN-GAME CHECK: the lowest negative HP shown | Medium: survival on the Guide's node |
+| EP4 | **Judge lock-on: one lock-on attack per turn** (Charge01 sets AttackFlag at its creation and each turn start, each attack clears it), SPD +50% until the Saw, a break or phase change ends it | Medium: MoC n3 |
+| EP5 | **Name the Culprit's target = by aggro share** (the player chooses; Decapitation 1,400% on it, 450% on the others) and **Decapitation follows at once** (footage twice; not found in the data) | Low for clear time |
+| EP6 | **Shield -> Judge Toughness** in expected value over the share of the attack's hits on shielded allies, floor 1 internal unit, never a break by itself | Medium: MoC n3 with shielders |
+| EP7 | **Ally DoTs** tick at the ally's turn start, chance-weighted (the chance the ally holds it), not a hit (no `allyHit`) | Low |
+| SG1 | **MonsterConfig flat Speed/StanceModifyValue modify the template base before the stage scaling** (ledger 52): (base x ratio + value) x EliteGroup x HardLevel. Matters only for SPD with a level ratio != 1: Seed Germ 190.08 (vs 186.24 if added after). IN-GAME CHECK: the Germ's place on the action bar when it appears (docs/in-game-checks.md, "Datamine audit fixes" 5) | Low (one MoC n2 add) |
+| KE1 | **Kill Energy** (ledger 53): 10 x (1 + ERR) to the character whose hit took the enemy to 0 HP (5 in PF), credited to the hit's attacker; a memosprite's hit (kernel ability MEMO_*) gives none (servants have no `Local_SPAdd` in the data); a Voracity revive is no kill; forced defeats (sweeps, summons leaving) give none; Elation Skill hits credit their character. IN-GAME CHECK: a memosprite kill; the Elation Skill credit | Medium for PF (Ultimate counts) |
+| ID1 | **InitialDelayRatio = first turn after that many full gauges** (ledger 54); **absent = 0 = acts at once** (the export leaves out zeros, as for SpeedBase / StatusResistanceBase). Yabuli, the Conductor and the Illwish Lotus act the moment they appear; it applies at a MoC wave change after the gauge reset. The Gryphon's 0.5 moved the Elation MoC n2 anchor by a cycle (Energy at the cap). IN-GAME CHECK: docs/in-game-checks.md "Datamine audit fixes" 1 | Medium (enemy pressure, first-turn order) |
+| ID2 | **Skill DelayRatio applies to the turn's natural action only** (ledger 54): extra actions (OneMore, `extra_actions`, `per_turn`) do not change the next turn; anything the action itself does to the gauge (a phase change's delay, a mechanic) comes on top. Winged Serpent Skill03 1.5 moved Phainon MoC n3 by a cycle (towards the game) | Medium |
+| PR1 | **PF respawn first turn = 0.3 gauge** (BattleEvent 31001 ParamList[0] via `BattleEventAbility_SummonMonsterInfinite_Insert` SummonMonster DelayRatio; ledger 54); the units on the field when a wave starts use their own InitialDelayRatio | Medium (PF enemy pressure) |
+| SS1 | **Skill summons** (ledger 51, `tools/gamedata/stages/summons.mjs`): the summons a skill's SummonMonster tasks name come at the action's start, in order, while the field has room (5), first turn after their DelayRatio (none: the summon's InitialDelayRatio); ForceKill of CasterSummonedMinions first = the earlier ones leave (forced). Only modifier / phase guards are evaluated; any other guard (unit counts) leaves the skill's summons unmodelled (a warning) | Low today (no room in PF; the MoC Gryphon dies first) |
+| OP1 | **Archer must stay slower than Sparkle's turn cadence** (sim, 2026-12-05): Sparkle's Skill advances him 50% each time, so below her cadence his SPD changes nothing (107–147: identical logs); above it (~149+ with Sparkle at 134) he acts before her and skills unbuffed (node 2: 302 → 451 AV). Mechanism from game text; the cutoff is a sim result — IN-GAME CHECK if he is ever built faster | High for Archer builds |
+| OP2 | Fixed-window damage (5 cycles) is a step function of SPD; SPD values measured on it are noise (σ≈1–1.5%). Rank by AV-to-clear on real stages (scratchpad spd/ study, 2026-12-05) | Methodology |

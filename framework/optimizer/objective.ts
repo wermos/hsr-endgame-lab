@@ -1,0 +1,394 @@
+/**
+ * Stage objective and MoC Starward roster maths (stage-sim-spec.md, "Optimizer" and "Roster choice").
+ * Plain data in, plain data out (no NouSR imports), so `node --test objective.test.ts` runs it directly.
+ *
+ * Objective [D, 2026-12-05]: minimise the **penalised action value to clear** a stage (lower is better):
+ *   - cleared:      AV when the last enemy fell, minus a tie-break of at most TIE_BREAK_AV (0.1 AV) that grows with overkill
+ *                   (the share of the stage's HP dealt beyond what killed it). The clear AV is a step function of stats (it
+ *                   only moves when a kill moves to an earlier action); the tie-break lets the search and the gradient
+ *                   probes see progress on a plateau, and is too small to reorder two clears more than 0.1 AV apart.
+ *   - not cleared:  the simulated cap's AV + NOT_CLEARED + NOT_CLEARED_PER_HP x (share of the stage's HP left), so any
+ *                   clear beats any non-clear, and among non-clears more progress is better.
+ *   - cleared after the stage's own cycle limit: + OVER_LIMIT.
+ *   - each downed ally: + PER_DOWNED (and the search never accepts a move that adds downed allies).
+ * Starward (MoC 12, 3 nodes): cycles used are summed over the nodes against a 45-cycle pool; full stars at <= 12 cycles
+ * used (user, 2026-12-05: 33 cycles left). A roster's cost (`rosterTotals`) is lexicographic in effect: cycles above the
+ * target first (OVER_TARGET each), then the AV still to cut to reach it (`cycleGap`, weighted), then summed penalised AV.
+ *
+ * Other modes later (Pure Fiction / Apocalyptic Shadow score, maximised): a run's value is sim.ts `valueOf(objective, run)`
+ * (higher is better) and a roster's is the evaluator's `aggregate` hook (sim.ts `makeRosterEvaluator`); a score objective
+ * adds a case to each and a `rosterTotals`-like aggregate here, nothing else changes.
+ */
+
+export const PENALTY = {
+  TIE_BREAK_AV: 0.1,
+  NOT_CLEARED: 1000,
+  NOT_CLEARED_PER_HP: 10000,
+  OVER_LIMIT: 5000,
+  PER_DOWNED: 2000,
+  OVER_POOL: 5000,
+} as const
+
+/** AV at the end of cycle `n` in MoC (150 AV first, 100 after). */
+export const cycleEndAV = (n: number, first = 150, later = 100): number => (n <= 0 ? 0 : first + later * (n - 1))
+
+/** The MoC cycle an action value falls in (cycle 1 = AV 0..150, then 100 each). */
+export const cycleOfAV = (av: number, first = 150, later = 100): number => (av <= first ? 1 : Math.ceil((av - first) / later - 1e-9) + 1)
+
+/**
+ * Prune rule (search.ts pruneNoOps) for penalised-AV costs: a put-back is kept when no run's cost rises by more than
+ * max(TIE_BREAK_AV, tolRel x its cost) and no run clears in a later cycle. With `target`, the runs are a Starward roster
+ * (one per node) and the AV still to cut to reach the target (`cycleGap` to the next cycle) may not grow beyond the tie-break.
+ * Costs are positive AV (minus the search's `parts`).
+ */
+export function keepWithin(cand: number[], ref: number[], tolRel: number, target?: number): boolean {
+  for (let i = 0; i < ref.length; i++) {
+    if (cand[i] > ref[i] + Math.max(PENALTY.TIE_BREAK_AV, tolRel * ref[i]) + 1e-9) return false
+    if (cycleOfAV(cand[i]) > cycleOfAV(ref[i])) return false
+  }
+  if (target === undefined) return true
+  const next = (cs: number[]) => {
+    const ns = cs.map(c => ({ clearedAt: c, cycle: cycleOfAV(c) }))
+    const excess = ns.reduce((t, n) => t + gameCycles(n.cycle), 0) - target
+    return excess > 0 ? cycleGap(ns, 1) : 0
+  }
+  return next(cand) <= next(ref) + PENALTY.TIE_BREAK_AV + 1e-9
+}
+
+/** What one stage run says, in plain numbers (from NouSR's `StageResult` and the run's downed list). */
+export interface StageOutcome {
+  cleared: boolean
+  /** AV of the clear. */
+  clearedAt?: number
+  /** Cycle of the clear (the in-game "cycles used"). */
+  cycle?: number
+  withinLimit: boolean
+  overkill: number
+  /** Number of waves in the stage. */
+  waves: number
+  /** Waves cleared. */
+  wavesCleared: number
+  /** Per wave (index 0 = wave 1): HP left and max HP of the enemies the run reported in it (summons included). */
+  waveHp: Array<{ left: number, max: number }>
+  downed: number
+}
+
+/** Share of the stage still to do, 0..1: each wave counts 1/waves; an uncleared wave by its HP left (1 if never reached). */
+export function remainingShare(o: StageOutcome): number {
+  if (o.cleared) return 0
+  let left = 0
+  for (let w = 0; w < o.waves; w++) {
+    if (w < o.wavesCleared) continue
+    const h = o.waveHp[w]
+    left += h && h.max > 0 ? Math.min(1, Math.max(0, h.left / h.max)) : 1
+  }
+  return left / Math.max(1, o.waves)
+}
+
+/** Penalised AV to clear (lower is better). `capAV` = the AV the simulation ran to. */
+export function stageCost(o: StageOutcome, capAV: number): number {
+  const stageHp = o.waveHp.reduce((t, h) => t + h.max, 0)
+  let c: number
+  if (o.cleared && o.clearedAt !== undefined) {
+    c = o.clearedAt - PENALTY.TIE_BREAK_AV * Math.min(1, Math.max(0, o.overkill) / Math.max(1, stageHp))
+    if (!o.withinLimit) c += PENALTY.OVER_LIMIT
+  } else {
+    c = capAV + PENALTY.NOT_CLEARED + PENALTY.NOT_CLEARED_PER_HP * remainingShare(o)
+  }
+  return c + PENALTY.PER_DOWNED * o.downed
+}
+
+/** One team's result on one node, for the roster maths. `cost` = `stageCost`. */
+export interface NodeResult { cost: number, cleared: boolean, clearedAt?: number, cycle?: number, downed: number }
+
+export interface RosterTotals {
+  /** Lower is better: OVER_TARGET per cycle above the target + GAP_WEIGHT x gap + summed node costs (+ OVER_POOL). */
+  cost: number
+  /** Cycles used over the nodes; Infinity when a node was not cleared. */
+  cycles: number
+  /** Least total AV the nodes must lose to bring the cycles down to the target (0 when there; Infinity if impossible). */
+  gap: number
+  withinPool: boolean
+  /** 'full stars (<=12 cycles)', 'cleared (<=45 cycles)', 'failed'. */
+  tier: string
+  downed: number
+}
+
+/**
+ * MoC Starward [user, 2026-12-05]: 45-cycle pool over the 3 nodes; full stars need at least 33 cycles LEFT, i.e. at most
+ * 12 cycles used in total. (The stage file's targets read "win with at least 15 / 30 cycles left"; the user's in-game
+ * reading of the full-star requirement is 33 left, which we use.) Reaching the target is the primary goal, then AV.
+ */
+export const STARWARD = { pool: 45, target: 12 } as const
+
+/**
+ * The game's "Cycles Used" for a node cleared in NouSR cycle `c` [ledger 42, assumptions EN4, 2026-12-05]: the results
+ * screen counts cycle boundaries crossed, so a clear in NouSR's cycle 2 shows "Cycles Used: Cycle 1" (45 - 1 = 44 left).
+ * The 12-cycle target and the 45-cycle pool are in this (game) count.
+ */
+export const gameCycles = (nousrCycle: number): number => nousrCycle - 1
+
+/** Per cycle above the target: larger than any AV difference a build can make, so the target comes first. */
+export const OVER_TARGET = 10000
+/**
+ * Weight of the gap (AV still to cut on the nodes closest to a cycle boundary) while above the target: large, so being
+ * nearer the target outranks a lower AV sum (a gap of 1 vs 10 AV is worth 180 AV elsewhere), but below OVER_TARGET.
+ */
+export const GAP_WEIGHT = 20
+
+/**
+ * Least total AV to cut so the summed cycles drop by `excess`: node i dropping k cycles (k < its cycle) costs
+ * clearedAt_i - cycleEndAV(cycle_i - k); the cheapest split over nodes (exact, small DP).
+ */
+export function cycleGap(nodes: Array<{ clearedAt: number, cycle: number }>, excess: number): number {
+  if (excess <= 0) return 0
+  let best = new Array<number>(excess + 1).fill(Infinity)
+  best[0] = 0
+  for (const n of nodes) {
+    const next = [...best]
+    for (let have = 0; have <= excess; have++) {
+      if (!Number.isFinite(best[have])) continue
+      for (let k = 1; k < n.cycle && have + k <= excess; k++) {
+        const c = best[have] + n.clearedAt - cycleEndAV(n.cycle - k)
+        if (c < next[have + k]) next[have + k] = c
+      }
+    }
+    best = next
+  }
+  return best[excess]
+}
+
+export function rosterTotals(nodes: NodeResult[], o: { pool?: number, target?: number } = {}): RosterTotals {
+  const pool = o.pool ?? STARWARD.pool, target = o.target ?? STARWARD.target
+  const allCleared = nodes.every(n => n.cleared && n.cycle !== undefined && n.clearedAt !== undefined)
+  const cycles = allCleared ? nodes.reduce((t, n) => t + gameCycles(n.cycle!), 0) : Infinity
+  const withinPool = cycles <= pool
+  const downed = nodes.reduce((t, n) => t + n.downed, 0)
+  const sum = nodes.reduce((t, n) => t + n.cost, 0)
+  // Failed rosters (a node not cleared, or over the pool) all count as pool + 1 cycles, then by their node costs (an
+  // uncleared node's cost already carries NOT_CLEARED).
+  const failedExcess = pool + 1 - target
+  let cost: number, gap: number
+  if (!allCleared) {
+    gap = Infinity
+    cost = sum + PENALTY.OVER_POOL + OVER_TARGET * failedExcess
+  } else {
+    const excess = Math.max(0, Math.min(cycles - target, failedExcess))
+    const ns = nodes.map(n => ({ clearedAt: n.clearedAt!, cycle: n.cycle! }))
+    gap = withinPool ? cycleGap(ns, excess) : Infinity
+    // The cost uses the AV to the NEXT cycle down (at most 100 AV, so GAP_WEIGHT x it stays below OVER_TARGET).
+    const next = excess > 0 ? cycleGap(ns, 1) : 0
+    cost = OVER_TARGET * excess + (Number.isFinite(next) ? GAP_WEIGHT * Math.min(next, 150) : 0) + sum + (withinPool ? 0 : PENALTY.OVER_POOL)
+  }
+  const tier = !withinPool ? 'failed' : cycles <= target ? `full stars (<=${target} cycles)` : `cleared, ${cycles - target} cycle(s) over ${target}`
+  return { cost, cycles, gap, withinPool, tier: downed > 0 && withinPool ? `${tier}, ${downed} downed` : tier, downed }
+}
+
+export interface Assignment<N = NodeResult, T extends { cost: number } = RosterTotals> {
+  /** Team per node, in node order. */
+  teams: string[]
+  nodes: N[]
+  totals: T
+}
+
+function* combinations<T>(xs: T[], k: number, from = 0, acc: T[] = []): Generator<T[]> {
+  if (acc.length === k) { yield [...acc]; return }
+  for (let i = from; i <= xs.length - (k - acc.length); i++) yield* combinations(xs, k, i + 1, [...acc, xs[i]])
+}
+
+function* permutations<T>(xs: T[]): Generator<T[]> {
+  if (xs.length <= 1) { yield [...xs]; return }
+  for (let i = 0; i < xs.length; i++) for (const p of permutations([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...p]
+}
+
+/**
+ * Every fieldable roster (one team per node, no conflicts) with every assignment of its teams to the nodes, best first
+ * (lowest roster cost; ties by team ids). `conflicts(teams)` lists why those teams cannot be fielded together (empty = fine).
+ * `only` restricts to rosters made of exactly these teams (any order).
+ */
+export function rankAssignments(
+  teams: string[], nodeCount: number, result: (team: string, node: number) => NodeResult,
+  conflicts: (teams: string[]) => string[], opts: { pool?: number, target?: number, only?: string[] } = {},
+): { ranked: Assignment[], unfieldable: Array<{ teams: string[], why: string[] }> } {
+  return rankBy(teams, nodeCount, result, conflicts, nodes => rosterTotals(nodes, opts), opts.only)
+}
+
+/** `rankAssignments` for any node result and roster totals (lowest `cost` first): Pure Fiction / Apocalyptic Shadow use `scoreTotals`. */
+export function rankBy<N, T extends { cost: number }>(
+  teams: string[], nodeCount: number, result: (team: string, node: number) => N,
+  conflicts: (teams: string[]) => string[], totalsOf: (nodes: N[]) => T, onlyTeams?: string[],
+): { ranked: Array<Assignment<N, T>>, unfieldable: Array<{ teams: string[], why: string[] }> } {
+  const opts = { only: onlyTeams }
+  const rosterTotals = totalsOf
+  const ranked: Array<Assignment<N, T>> = []
+  const unfieldable: Array<{ teams: string[], why: string[] }> = []
+  const only = opts.only && [...opts.only].sort().join('|')
+  for (const combo of combinations(teams, nodeCount)) {
+    if (only !== undefined && [...combo].sort().join('|') !== only) continue
+    const why = conflicts(combo)
+    if (why.length) { unfieldable.push({ teams: combo, why }); continue }
+    for (const p of permutations(combo)) {
+      const nodes = p.map((t, n) => result(t, n))
+      ranked.push({ teams: p, nodes, totals: rosterTotals(nodes) })
+    }
+  }
+  ranked.sort((a, b) => a.totals.cost - b.totals.cost || (a.teams.join('|') < b.teams.join('|') ? -1 : 1))
+  return { ranked, unfieldable }
+}
+
+/** The best assignment of each distinct roster (set of teams), best roster first. */
+export function bestPerRoster<A extends { teams: string[] }>(ranked: A[]): A[] {
+  const seen = new Set<string>()
+  return ranked.filter(a => { const k = [...a.teams].sort().join('|'); if (seen.has(k)) return false; seen.add(k); return true })
+}
+
+// ------------------------------------------------------------------------- Pure Fiction / Apocalyptic Shadow (Starward)
+
+export type ScoreMode = 'pf' | 'as'
+
+/**
+ * Starward lines for the total of the 3 nodes (NouSR src/modes/mode.ts STARWARD, from ChallengeStoryTargetConfig 4000-4003 /
+ * ChallengeBossTargetConfig 5000-5003 and game text): Pure Fiction 60,000 / 75,000 / 90,000 stars, 99,000 Prismatic Star (user confirmed in game);
+ * Apocalyptic Shadow 6,000 / 7,800 / 9,900 stars, 10,200 Prismatic Star.
+ */
+export const SCORE_STARWARD: Readonly<Record<ScoreMode, { lines: readonly number[], prismatic: number }>> = {
+  pf: { lines: [60000, 75000, 90000], prismatic: 99000 },
+  as: { lines: [6000, 7800, 9900], prismatic: 10200 },
+}
+
+/** One team's result on one score node. `points` NaN = the run failed (error). */
+export interface ScoreNode { points: number, downed: number }
+
+export interface ScoreTotals {
+  /** Lower is better: minus the summed points (Infinity when a node failed). */
+  cost: number
+  points: number
+  /** Stars reached (0-3) and whether the Prismatic Star line is reached. */
+  stars: number
+  prismatic: boolean
+  /** Points minus each line (stars 1-3, then Prismatic): positive = above it. */
+  margins: number[]
+  tier: string
+  downed: number
+}
+
+/** Stars a total reaches, with the Prismatic Star as a 4th step. */
+export function scoreSteps(points: number, mode: ScoreMode): number {
+  const s = SCORE_STARWARD[mode]
+  return [...s.lines, s.prismatic].filter(l => points >= l).length
+}
+
+/** A Starward roster's score: the sum of the nodes' points against the lines (maximised; `cost` = minus points). */
+export function scoreTotals(nodes: ScoreNode[], mode: ScoreMode): ScoreTotals {
+  const s = SCORE_STARWARD[mode]
+  const ok = nodes.every(n => Number.isFinite(n.points))
+  const points = ok ? nodes.reduce((t, n) => t + n.points, 0) : NaN
+  const downed = nodes.reduce((t, n) => t + n.downed, 0)
+  const steps = ok ? scoreSteps(points, mode) : 0
+  const stars = Math.min(3, steps)
+  const prismatic = steps > 3
+  const margins = [...s.lines, s.prismatic].map(l => points - l)
+  const fmt = (x: number) => Math.round(x).toLocaleString('en-US')
+  const next = [...s.lines, s.prismatic][steps]
+  const tier = !ok ? 'failed (a node errored)'
+    : `${stars} star${stars === 1 ? '' : 's'}${prismatic ? ' + Prismatic' : ''}${next !== undefined ? `, ${fmt(next - points)} short of ${fmt(next)}` : `, ${fmt(points - s.prismatic)} above Prismatic`}${downed ? `, ${downed} downed` : ''}`
+  return { cost: ok ? -points : Infinity, points, stars, prismatic, margins, tier, downed }
+}
+
+/**
+ * Prune rule for score runs (higher is better; `cand`/`ref` are per-node points): a put-back is kept when no node loses more
+ * than max(1 point, tolRel x its points) and, with `mode`, the summed points reach no fewer Starward steps.
+ */
+export function keepScore(cand: number[], ref: number[], tolRel: number, mode?: ScoreMode): boolean {
+  for (let i = 0; i < ref.length; i++) if (cand[i] < ref[i] - Math.max(1, tolRel * Math.abs(ref[i])) - 1e-9) return false
+  if (mode === undefined) return true
+  const sum = (xs: number[]) => xs.reduce((t, x) => t + x, 0)
+  return scoreSteps(sum(cand), mode) >= scoreSteps(sum(ref), mode)
+}
+
+// ------------------------------------------------------------------------------------------------------------ error bars
+
+export type Mode = 'moc' | ScoreMode
+
+/**
+ * How far the game may sit from the sim [user agreed, 2026-12-05, CLAUDE.md "Error bars"; tighten as recordings arrive]:
+ * MoC in game cycles per node (game = sim + [lo, hi]); PF / AS relative (game = sim x (1 + [lo, hi])).
+ * - MoC Phainon: sim 1-2 cycles optimistic (Node 3; part is the user's SP play) -> [+1, +2].
+ * - MoC Elation: sim ~1 cycle pessimistic (Node 2) -> [-1, 0].
+ * - MoC other teams: no anchor -> nominal [-1, +1], flagged unvalidated [D].
+ * - AS: +-5% (anchors n1 -0.4%, n2 -3.7%).
+ * - PF: unvalidated -> nominal +-5%, flagged [D].
+ */
+export interface ErrorBar { lo: number, hi: number, unit: 'cycles' | 'relative', validated: boolean, note: string }
+
+export function errorBar(mode: Mode, team: string): ErrorBar {
+  if (mode === 'as') return { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS +-5% (ledger 45-48)' }
+  if (mode === 'pf') return { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'PF unvalidated: nominal +-5%' }
+  if (/phainon/i.test(team)) return { lo: 1, hi: 2, unit: 'cycles', validated: true, note: 'Phainon MoC: sim 1-2 cycles optimistic' }
+  if (/elation/i.test(team)) return { lo: -1, hi: 0, unit: 'cycles', validated: true, note: 'Elation MoC: sim ~1 cycle pessimistic' }
+  return { lo: -1, hi: 1, unit: 'cycles', validated: false, note: `${team} MoC: no anchor, nominal +-1 cycle` }
+}
+
+/** Half-width of a bar (the size a gain must exceed). */
+export const barWidth = (b: ErrorBar): number => Math.max(Math.abs(b.lo), Math.abs(b.hi))
+
+/**
+ * Whether a gain is a recommendation [user rule]: it must exceed the widest error bar among the teams it changes. MoC gains
+ * are game cycles over the roster; PF / AS gains are relative to the roster's points. Unvalidated bars still decide, but the
+ * verdict says so.
+ */
+export function verdict(mode: Mode, gain: number, teams: string[]): { recommend: boolean, bar: number, validated: boolean, text: string } {
+  if (!teams.length) return { recommend: false, bar: 0, validated: true, text: 'no change' }
+  const bars = teams.map(t => errorBar(mode, t))
+  const bar = Math.max(...bars.map(barWidth))
+  const validated = bars.every(b => b.validated)
+  const recommend = gain > bar + 1e-9
+  const g = mode === 'moc' ? `${gain} cycle(s)` : `${(100 * gain).toFixed(1)}%`
+  const w = mode === 'moc' ? `${bar} cycle(s)` : `${(100 * bar).toFixed(0)}%`
+  return { recommend, bar, validated, text: `${recommend ? 'RECOMMEND' : 'within error bars (no recommendation)'}: gain ${g} vs bar ${w}${validated ? '' : ' [unvalidated bar]'}` }
+}
+
+/** Game-range of a roster result: MoC game cycles [lo, hi]; PF / AS points [lo, hi]. `teams[i]` played node i. */
+export function rosterRange(mode: Mode, teams: string[], perNode: number[]): [number, number] {
+  let lo = 0, hi = 0
+  teams.forEach((t, i) => {
+    const b = errorBar(mode, t), v = perNode[i]
+    if (b.unit === 'cycles') { lo += Math.max(0, v + b.lo); hi += v + b.hi } else { lo += v * (1 + b.lo); hi += v * (1 + b.hi) }
+  })
+  return [lo, hi]
+}
+
+/**
+ * Joint start for a roster from builds optimized team by team (each with the whole account to itself): members are
+ * visited in the given order (higher-priority teams first); each slot keeps its optimized relic if nobody took it yet,
+ * else goes back to the member's original relic if free, else gets `fallback(member, slot, taken)` (a free relic).
+ * Returns the build and the slots that could not keep their optimized relic.
+ */
+export function mergeBuilds(
+  order: string[],
+  optimized: Record<string, Record<string, string>>,
+  original: Record<string, Record<string, string>>,
+  fallback: (member: string, slot: string, taken: Set<string>) => string | undefined,
+): { build: Record<string, Record<string, string>>, lost: Array<{ member: string, slot: string, wanted: string, got: string }> } {
+  const taken = new Set<string>()
+  const build: Record<string, Record<string, string>> = {}
+  const lost: Array<{ member: string, slot: string, wanted: string, got: string }> = []
+  // Original relics of members visited later are reserved only after the optimized picks: first pass takes optimized
+  // picks in priority order, second pass fills the rest.
+  for (const m of order) {
+    build[m] = {}
+    for (const [slot, uid] of Object.entries(optimized[m])) if (!taken.has(uid)) { build[m][slot] = uid; taken.add(uid) }
+  }
+  for (const m of order) {
+    for (const [slot, uid] of Object.entries(optimized[m])) {
+      if (build[m][slot] !== undefined) continue
+      const orig = original[m]?.[slot]
+      const got = orig !== undefined && !taken.has(orig) ? orig : fallback(m, slot, taken)
+      if (got === undefined) throw new Error(`no free relic for ${m} ${slot}`)
+      build[m][slot] = got
+      taken.add(got)
+      lost.push({ member: m, slot, wanted: uid, got })
+    }
+  }
+  return { build, lost }
+}

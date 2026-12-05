@@ -1,0 +1,18 @@
+{
+  // Type-checks the optimizer with the options NouSR uses for its Fribbels adapter (the optimizer imports both).
+  // From tools/nousr:  node node_modules/typescript/bin/tsc -p ../../framework/optimizer/tsconfig.json
+  "extends": "../../tools/nousr/tsconfig.fribbels.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "paths": { "*": ["../../tools/nousr/vendor/hsr-optimizer/src/*"] },
+    "typeRoots": ["../../tools/nousr/vendor/hsr-optimizer/node_modules/@types", "../../tools/nousr/vendor/hsr-optimizer/node_modules"]
+  },
+  "include": [
+    "*.ts",
+    "../../tools/nousr/vendor/hsr-optimizer/src/types/vite-env.ts",
+    "../../tools/nousr/vendor/hsr-optimizer/src/types/window.ts",
+    "../../tools/nousr/vendor/hsr-optimizer/src/types/i18next.ts",
+    "../../tools/nousr/vendor/hsr-optimizer/src/types/mathml.d.ts"
+  ],
+  "exclude": ["vite.config.ts", "dist"]
+}

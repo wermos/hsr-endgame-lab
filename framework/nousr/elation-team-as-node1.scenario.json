@@ -1,0 +1,174 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Elation team (Pearl / Silver Wolf LV.999 / Yao Guang / Sparxie) on the account's own builds - Apocalyptic Shadow \"Navigator's Netherveil\" node 1",
+  "notes": "Policies from the kit writers' suggestions. Pearl's hits priced on other members' stats are not priced yet (lower bound).",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 20,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    },
+    "notes": "Real stage (data/stages) with the Apocalyptic Shadow rules of src/modes/apocalypticShadow.ts: 2,000 AV timer (community value), Steadfast Safeguard, Ruinous Embers (+25% Skill / +15% Elation DMG taken), Boss phases at full HP, and the score (stage.score in the result). 20 cycles cover the 2,000 AV timer; the battle ends when it runs out."
+  },
+  "enemies": {
+    "stage": "as-3023-4-node1",
+    "targeting": "highest-hp",
+    "notes": "Primary target: highest rank, then highest current HP, kept until defeated."
+  },
+  "teams": [
+    {
+      "id": "elation",
+      "members": [
+        {
+          "key": "pearl",
+          "character": "1503",
+          "levels": "max"
+        },
+        {
+          "key": "sw",
+          "character": "1506",
+          "levels": "max"
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "levels": "max"
+        },
+        {
+          "key": "sparxie",
+          "character": "1501",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "yaoguang",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sw",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparxie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "pearl",
+          "use": "ultimate",
+          "target": "sparxie"
+        },
+        {
+          "unit": "sparxie",
+          "use": "engagement",
+          "when": [
+            {
+              "what": "sparxie.thrill",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "engagement",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sparxie.livestream",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "skill"
+        },
+        {
+          "unit": "sparxie",
+          "use": "basic"
+        },
+        {
+          "unit": "sw",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sw.godmode",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "basic"
+        },
+        {
+          "unit": "yaoguang",
+          "use": "skill",
+          "when": [
+            {
+              "what": "yaoguang.zone_active",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "yaoguang",
+          "use": "basic"
+        },
+        {
+          "unit": "pearl",
+          "use": "basic",
+          "when": [
+            {
+              "what": "pearl.deep_learning",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "skill",
+          "when": [
+            {
+              "what": "pearl.certified_banger",
+              "max": 20
+            },
+            {
+              "what": "team.skill_points",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

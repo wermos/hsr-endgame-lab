@@ -1,0 +1,558 @@
+﻿Starward roster optimizer — PF pf-2028-4, nodes pf-2028-4-node1, pf-2028-4-node2, pf-2028-4-node3; most points over the 3 nodes; Starward lines 60,000 / 75,000 / 90,000, Prismatic 99,000
+  node 1: wave 1: aggressive-reading-material-5012030 + furiae-warrior-4012010 + furbo-journalist-501211002 + aggressive-reading-material-5012030 + furiae-warrior-4012010 | wave 2: aurumaton-spectral-envoy-201302012 | wave 3: gepard-100402014; period none; Big Help off; targeting highest-hp
+    buffs: 3031353 "Euphoria", 3031354 "Delirium", 3031366 "Riddle Fanatic"
+  node 2: wave 1: furiae-philosopher-4012020 + meteoric-eagle-4022010 + furbo-journalist-501211002 + furiae-philosopher-4012020 + meteoric-eagle-4022010 | wave 2: moonlit-pegasus-402302002 | wave 3: cocolia-100401012; period none; Big Help off; targeting highest-hp
+    buffs: 3031353 "Euphoria", 3031354 "Delirium", 3031366 "Riddle Fanatic"
+  node 3: wave 1: autonomous-wand-5012010 + security-doggo-5012020 + furbo-journalist-501211002 + autonomous-wand-5012010 + security-doggo-5012020 | wave 2: noontide-gryphon-402301002 | wave 3: paramount-bliss-inverted-illwish-archlotus-5024014; period none; Big Help off; targeting highest-hp
+    buffs: 3031353 "Euphoria", 3031354 "Delirium", 3031366 "Riddle Fanatic"
+  candidates: elation (Sparxie, Yao Guang, Pearl, Silver Wolf LV.999); herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine); herta_dhpt (The Herta, Anaxa, Tribbie, Dan Heng • Permansor Terrae); archer_fuxuan (Archer, Rin Tohsaka, Sparkle, Fu Xuan); archer_hyacine (Archer, Rin Tohsaka, Sparkle, Hyacine); archer_robin (Archer, Rin Tohsaka, Sparkle, Robin); phainon_dhpt_sunday_sparkle (Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle)
+  current roster: elation + herta_anaxa + archer_fuxuan; simulated up to 5 cycles per node
+  kit variants searched for elation: pearl.technique_target in {sw, sparxie, yaoguang}
+  not modelled: pf-2028-4-node2: moonlit-pegasus-402302002: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: pf-2028-4-node3: noontide-gryphon-402301002: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: pf-2028-4-node3: noontide-gryphon-402301002: summons meteoric-eagle-4022010, meteoric-eagle-4022010, meteoric-eagle-4022010, meteoric-eagle-4022010 but has no summon attack; they never appear
+  not modelled: pf-2028-4-node3: paramount-bliss-inverted-illwish-archlotus-5024014: summons illwish-lotus-5022010 but has no summon attack; they never appear
+  error bars: PF unvalidated: nominal +-5%
+
+(0) Settings on current builds (81 sims, 14 s so far); best per team x node kept (ties keep the first = the scenario's own):
+  elation                      n1: Euphoria + pearl.technique_target=sw 40,000 pts <- | Euphoria + pearl.technique_target=sparxie 40,000 pts | Euphoria + pearl.technique_target=yaoguang 40,000 pts | Delirium + pearl.technique_target=sw 40,000 pts | Delirium + pearl.technique_target=sparxie 37,360 pts | Delirium + pearl.technique_target=yaoguang 40,000 pts | Riddle Fanatic + pearl.technique_target=sw 36,560 pts | Riddle Fanatic + pearl.technique_target=sparxie 36,920 pts | Riddle Fanatic + pearl.technique_target=yaoguang 37,680 pts
+  elation                      n2: Euphoria + pearl.technique_target=sw 38,480 pts | Euphoria + pearl.technique_target=sparxie 39,920 pts <- | Euphoria + pearl.technique_target=yaoguang 38,840 pts | Delirium + pearl.technique_target=sw 38,560 pts | Delirium + pearl.technique_target=sparxie 36,040 pts | Delirium + pearl.technique_target=yaoguang 37,920 pts | Riddle Fanatic + pearl.technique_target=sw 36,520 pts | Riddle Fanatic + pearl.technique_target=sparxie 35,920 pts | Riddle Fanatic + pearl.technique_target=yaoguang 35,960 pts
+  elation                      n3: Euphoria + pearl.technique_target=sw 32,520 pts | Euphoria + pearl.technique_target=sparxie 32,800 pts <- | Euphoria + pearl.technique_target=yaoguang 30,640 pts | Delirium + pearl.technique_target=sw 32,480 pts | Delirium + pearl.technique_target=sparxie 32,520 pts | Delirium + pearl.technique_target=yaoguang 32,720 pts | Riddle Fanatic + pearl.technique_target=sw 30,680 pts | Riddle Fanatic + pearl.technique_target=sparxie 30,000 pts | Riddle Fanatic + pearl.technique_target=yaoguang 31,280 pts
+  herta_anaxa                  n1: Euphoria 20,560 pts | Delirium 22,840 pts <- | Riddle Fanatic 22,800 pts
+  herta_anaxa                  n2: Euphoria 20,560 pts | Delirium 24,120 pts <- | Riddle Fanatic 21,200 pts
+  herta_anaxa                  n3: Euphoria 16,160 pts | Delirium 18,840 pts <- | Riddle Fanatic 17,640 pts
+  herta_dhpt                   n1: Euphoria 20,680 pts | Delirium 24,000 pts <- | Riddle Fanatic 20,200 pts
+  herta_dhpt                   n2: Euphoria 19,640 pts | Delirium 24,040 pts <- | Riddle Fanatic 19,600 pts
+  herta_dhpt                   n3: Euphoria 15,880 pts | Delirium 20,280 pts <- | Riddle Fanatic 15,880 pts
+  archer_fuxuan                n1: Euphoria 24,480 pts | Delirium 24,640 pts <- | Riddle Fanatic 24,480 pts
+  archer_fuxuan                n2: Euphoria 25,840 pts | Delirium 26,120 pts <- | Riddle Fanatic 25,840 pts
+  archer_fuxuan                n3: Euphoria 21,440 pts | Delirium 23,240 pts <- | Riddle Fanatic 21,440 pts
+  archer_hyacine               n1: Euphoria 24,080 pts | Delirium 24,760 pts <- | Riddle Fanatic 24,000 pts
+  archer_hyacine               n2: Euphoria 24,000 pts | Delirium 25,200 pts <- | Riddle Fanatic 24,200 pts
+  archer_hyacine               n3: Euphoria 18,760 pts | Delirium 22,280 pts <- | Riddle Fanatic 18,560 pts
+  archer_robin                 n1: Euphoria 24,560 pts 4 DOWNED | Delirium 28,600 pts 2 DOWNED <- | Riddle Fanatic 24,560 pts 4 DOWNED
+  archer_robin                 n2: Euphoria 28,040 pts | Delirium 28,760 pts <- | Riddle Fanatic 28,040 pts
+  archer_robin                 n3: Euphoria 26,200 pts <- | Delirium 24,960 pts | Riddle Fanatic 26,200 pts
+  phainon_dhpt_sunday_sparkle  n1: Euphoria 23,640 pts | Delirium 25,480 pts <- | Riddle Fanatic 20,840 pts
+  phainon_dhpt_sunday_sparkle  n2: Euphoria 21,440 pts | Delirium 24,000 pts <- | Riddle Fanatic 20,560 pts
+  phainon_dhpt_sunday_sparkle  n3: Euphoria 15,840 pts | Delirium 22,000 pts <- | Riddle Fanatic 16,520 pts
+
+(1) Current builds, each team on each node (best setting):
+  elation                      n1: 40,000 pts [Euphoria + pearl.technique_target=sw] | n2: 39,920 pts [Euphoria + pearl.technique_target=sparxie] | n3: 32,800 pts [Euphoria + pearl.technique_target=sparxie]
+  herta_anaxa                  n1: 22,840 pts [Delirium] | n2: 24,120 pts [Delirium] | n3: 18,840 pts [Delirium]
+  herta_dhpt                   n1: 24,000 pts [Delirium] | n2: 24,040 pts [Delirium] | n3: 20,280 pts [Delirium]
+  archer_fuxuan                n1: 24,640 pts [Delirium] | n2: 26,120 pts [Delirium] | n3: 23,240 pts [Delirium]
+  archer_hyacine               n1: 24,760 pts [Delirium] | n2: 25,200 pts [Delirium] | n3: 22,280 pts [Delirium]
+  archer_robin                 n1: 28,600 pts 2 DOWNED [Delirium] | n2: 28,760 pts [Delirium] | n3: 26,200 pts [Euphoria]
+  phainon_dhpt_sunday_sparkle  n1: 25,480 pts [Delirium] | n2: 24,000 pts [Delirium] | n3: 22,000 pts [Delirium]
+
+Rosters on current builds (best assignment of each roster):
+  90,320 pts (3 stars, 8,680 short of 99,000)                    (40,000+24,120+26,200; game 85,804-94,836 pts)   n1 elation, n2 herta_anaxa, n3 archer_robin
+  90,240 pts (3 stars, 8,760 short of 99,000)                    (40,000+24,040+26,200; game 85,728-94,752 pts)   n1 elation, n2 herta_dhpt, n3 archer_robin
+  87,360 pts (2 stars, 2,640 short of 90,000)                    (40,000+24,120+23,240; game 82,992-91,728 pts)   n1 elation, n2 herta_anaxa, n3 archer_fuxuan   <- current roster
+  87,280 pts (2 stars, 2,720 short of 90,000)                    (40,000+24,040+23,240; game 82,916-91,644 pts)   n1 elation, n2 herta_dhpt, n3 archer_fuxuan
+  86,320 pts (2 stars, 3,680 short of 90,000)                    (40,000+24,040+22,280; game 82,004-90,636 pts)   n1 elation, n2 herta_dhpt, n3 archer_hyacine
+  86,120 pts (2 stars, 3,880 short of 90,000)                    (40,000+24,120+22,000; game 81,814-90,426 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
+  not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
+  not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
+  not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + archer_hyacine: Archer is in 2 teams of the roster (archer_fuxuan, archer_hyacine): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + archer_robin: Archer is in 2 teams of the roster (archer_fuxuan, archer_robin): a character can be fielded once
+  not fieldable: elation + archer_fuxuan + phainon_dhpt_sunday_sparkle: Sparkle is in 2 teams of the roster (archer_fuxuan, phainon_dhpt_sunday_sparkle): a character can be fielded once
+
+(2) Proxy weights: 1092 probe builds in 96 s
+  setting changed on the optimized build: elation@n3 Euphoria + pearl.technique_target=sparxie -> Euphoria + pearl.technique_target=yaoguang
+  setting changed on the optimized build: archer_robin@n3 Euphoria -> Delirium
+    searched 21 team x node entries in 159 s (1790 team builds simulated so far, SPD floor on)
+
+Each team x node optimized on its own (whole account available; current -> optimized [setting]):
+  elation                      n1: 40,000 pts -> 40,000 pts [Euphoria + pearl.technique_target=sw] | n2: 39,920 pts -> 39,920 pts [Euphoria + pearl.technique_target=sparxie] | n3: 30,640 pts -> 33,360 pts [Euphoria + pearl.technique_target=yaoguang]
+  herta_anaxa                  n1: 22,840 pts -> 24,160 pts [Delirium] | n2: 24,120 pts -> 24,120 pts [Delirium] | n3: 18,840 pts -> 21,560 pts [Delirium]
+  herta_dhpt                   n1: 24,000 pts -> 24,480 pts [Delirium] | n2: 24,040 pts -> 24,040 pts [Delirium] | n3: 20,280 pts -> 20,440 pts [Delirium]
+  archer_fuxuan                n1: 24,640 pts -> 25,680 pts [Delirium] | n2: 26,120 pts -> 27,440 pts [Delirium] | n3: 23,240 pts -> 24,160 pts [Delirium]
+  archer_hyacine               n1: 24,760 pts -> 24,760 pts [Delirium] | n2: 25,200 pts -> 28,040 pts [Delirium] | n3: 22,280 pts -> 24,360 pts [Delirium]
+  archer_robin                 n1: 28,600 pts 2 DOWNED -> 36,720 pts [Delirium] | n2: 28,760 pts -> 32,800 pts [Delirium] | n3: 24,960 pts -> 32,120 pts [Delirium]
+  phainon_dhpt_sunday_sparkle  n1: 25,480 pts -> 25,480 pts [Delirium] | n2: 24,000 pts -> 25,120 pts [Delirium] | n3: 22,000 pts -> 23,200 pts [Delirium]
+
+Rosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):
+  98,200 pts (3 stars, 800 short of 99,000)                      (36,720+39,920+21,560; game 93,290-103,110 pts)   n1 archer_robin, n2 elation, n3 herta_anaxa
+  97,080 pts (3 stars, 1,920 short of 99,000)                    (36,720+39,920+20,440; game 92,226-101,934 pts)   n1 archer_robin, n2 elation, n3 herta_dhpt
+  89,000 pts (2 stars, 1,000 short of 90,000)                    (40,000+27,440+21,560; game 84,550-93,450 pts)   n1 elation, n2 archer_fuxuan, n3 herta_anaxa   <- current roster
+  88,760 pts (2 stars, 1,240 short of 90,000)                    (24,480+39,920+24,360; game 84,322-93,198 pts)   n1 herta_dhpt, n2 elation, n3 archer_hyacine
+  88,560 pts (2 stars, 1,440 short of 90,000)                    (24,480+39,920+24,160; game 84,132-92,988 pts)   n1 herta_dhpt, n2 elation, n3 archer_fuxuan
+  87,320 pts (2 stars, 2,680 short of 90,000)                    (40,000+24,120+23,200; game 82,954-91,686 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
+
+(3) Joint re-optimization of 4 rosters (relics exclusive inside each roster), SPD floor, then phase B without it
+  WARNING archer_robin / elation / herta_dhpt: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
+  WARNING herta_dhpt / elation / archer_hyacine: elation/yaoguang starts the joint search below the account's SPD (184.87 -> 180.87); its floor is the start's
+    300 s
+
+==============================================================================================================
+Roster node 1: elation [Euphoria + pearl.technique_target=sw], node 2: archer_fuxuan [Delirium], node 3: herta_anaxa [Delirium]
+==============================================================================================================
+                                 node 1: elation          node 2: archer_fuxuan    node 3: herta_anaxa     
+  current builds                 40,000 pts               26,120 pts               18,840 pts               total 84,960 pts (2 stars, 5,040 short of 90,000)
+  merged team-by-team optima     40,000 pts               26,440 pts               21,560 pts               total 88,000 pts (2 stars, 2,000 short of 90,000)
+  joint, SPD floor (recommended) 40,000 pts               28,400 pts               21,600 pts               total 90,000 pts (3 stars, 9,000 short of 99,000)
+  + SPD-lowering moves           40,000 pts               28,440 pts               21,600 pts               total 90,040 pts (3 stars, 8,960 short of 99,000)
+  error bars: current game 80,712-89,208 pts; recommended game 85,500-94,500 pts
+  build verdict: RECOMMEND: gain 5.9% vs bar 5% [unvalidated bar] (teams changed: archer_fuxuan, herta_anaxa)
+  relic conflicts resolved at the joint start: archer_fuxuan/sparkle Head wanted 13235, got 25145; archer_fuxuan/sparkle Feet wanted 17245, got 1820
+  search: 260 builds (converged, 2 passes), phase B 150 builds (budget)
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +1.14%  archer_fuxuan/archer: Feet: 28136 -> 28449 (Genius of Brilliant Stars)
+           archer_fuxuan/archer Feet 28136→28449
+   +1.21%  archer_fuxuan/sparkle: Planar Sphere: 14266 -> 17150 (Lushaka, the Sunken Seas)
+           archer_fuxuan/sparkle Planar Sphere 14266→17150   [archer_fuxuan/sparkle SPD 141.9→146.8]
+   +0.04%  herta_anaxa/tribbie: Hands: 15558 -> 8584 (Poet of Mourning Collapse)   [below 0.5%]
+           herta_anaxa/tribbie Hands 15558→8584
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_fuxuan/archer Feet 28449→28966; archer_fuxuan/rin Feet 28966→28449; archer_fuxuan/rin Feet 28449→28136
+
+Recommended relics (* = changed from the account now):
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+  archer_fuxuan/archer (Archer) — unchanged
+  archer_fuxuan/rin (Rin Tohsaka) — unchanged
+  archer_fuxuan/sparkle (Sparkle)
+    * Head           25145  Diviner of Distant Reach · HP 705.6 · +15 · ATK% 8.2, SPD 7.5, BE 10.4, HP% 3.9   (unequipped)
+      Hands          11699  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · ATK% 8.6, CR 6.2, CD 19.4, EHR 3.9
+      Body           17456  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP 38.1, DEF 36.0, ATK% 8.6, BE 16.8
+    * Feet            1820  Watchmaker, Master of Dream Machinations · SPD 25.0 · +15 · ATK 59.3, ATK% 8.6, DEF% 4.9, BE 11.0   (worn by Trailblazer now)
+    * Planar Sphere  17150  Lushaka, the Sunken Seas · ATK% 43.2 · +15 · HP 38.1, DEF% 14.0, CR 5.5, SPD 4.9   (worn by Trailblazer now)
+      Link Rope      11483  Lushaka, the Sunken Seas · HP% 43.2 · +15 · DEF% 19.4, SPD 2.3, CD 10.4, BE 5.2
+  archer_fuxuan/fuxuan (Fu Xuan) — unchanged
+  herta_anaxa/the_herta (The Herta)
+    * Head           24051  Diviner of Distant Reach · HP 705.6 · +15 · ATK 36.0, HP% 4.3, ATK% 10.8, SPD 6.6   (unequipped)
+      Hands           5364  Scholar Lost in Erudition · ATK 352.8 · +15 · HP 42.3, ATK% 3.9, CR 8.7, CD 18.1
+      Body           16089  Scholar Lost in Erudition · CRIT Rate 32.4 · +15 · HP% 7.3, ATK% 12.1, DEF% 5.4, CD 18.1
+    * Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1   (from archer_fuxuan/sparkle)
+      Planar Sphere   7269  Izumo Gensei and Takama Divine Realm · Ice DMG Boost 38.9 · +15 · ATK 19.1, CR 5.8, CD 23.3, RES 3.9
+      Link Rope       8198  Izumo Gensei and Takama Divine Realm · ATK% 43.2 · +15 · CR 2.6, CD 16.8, EHR 7.8, RES 7.8
+  herta_anaxa/anaxa (Anaxa) — unchanged
+  herta_anaxa/tribbie (Tribbie)
+      Head           15833  Poet of Mourning Collapse · HP 705.6 · +15 · HP% 11.7, CR 6.5, CD 11.7, EHR 7.8
+    * Hands           8584  Poet of Mourning Collapse · ATK 352.8 · +15 · HP% 4.3, CR 5.8, CD 16.8, RES 7.8   (unequipped)
+      Body           15818  Poet of Mourning Collapse · CRIT Rate 32.4 · +15 · HP% 7.8, ATK% 8.6, DEF% 10.3, CD 17.5
+      Feet            9170  Poet of Mourning Collapse · HP% 43.2 · +15 · ATK 72.0, DEF 16.9, CR 3.2, CD 10.4
+      Planar Sphere  16614  Bone Collection's Serene Demesne · HP% 43.2 · +15 · ATK 16.9, DEF 38.1, CD 18.1, EHR 6.9
+      Link Rope       6675  Bone Collection's Serene Demesne · Energy Regeneration Rate 19.4 · +15 · ATK 57.2, DEF 55.0, HP% 4.3, CD 13.0
+  herta_anaxa/hyacine (Hyacine) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 25145,1820,17150
+    HP                                     5781  →  4895
+    ATK                                    1606  →  2091
+    DEF                                    1108  →  1256
+    SPD                     134  (exact 134.39)  →  146  (exact 146.79)
+    CRIT Rate             28.0%  (exact 28.004)  →  16.6%  (exact 16.664)
+    CRIT DMG            215.9%  (exact 215.912)  →  168.6%  (exact 168.608)
+    Break Effect          27.8%  (exact 27.864)  →  43.4%  (exact 43.416)
+    Effect Hit Rate       11.2%  (exact 11.232)  →  3.8%  (exact 3.888)
+    Effect RES            18.2%  (exact 18.208)  →  10.0%  (exact 10.000)
+  The Herta — re-run: node ../relics/dist/predict.js --char "1401" --equip 24051,17245
+    HP                                     3227  →  3111
+    ATK                                    3628  →  3035
+    DEF                                     999  →  1018
+    SPD                     104  (exact 104.00)  →  135  (exact 135.63)
+    CRIT Rate             85.9%  (exact 85.912)  →  82.6%  (exact 82.672)
+    CRIT DMG            149.7%  (exact 149.792)  →  144.6%  (exact 144.608)
+    Break Effect            0.0%  (exact 0.000)  →  5.8%  (exact 5.832)
+  Tribbie — re-run: node ../relics/dist/predict.js --char "1403" --equip 8584
+    HP                                     6086  →  6186
+    SPD                       88  (exact 88.32)  →  88  (exact 88.32)
+    CRIT Rate             68.5%  (exact 68.516)  →  64.9%  (exact 64.952)
+    CRIT DMG            200.4%  (exact 200.412)  →  210.7%  (exact 210.780)
+    Effect Hit Rate       26.7%  (exact 26.784)  →  14.6%  (exact 14.688)
+    Effect RES              3.4%  (exact 3.456)  →  7.7%  (exact 7.776)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  archer_fuxuan/archer: Hands 28979→28196   [SPD 132.33 → 132.33]
+
+Flags:
+  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+  - archer_fuxuan/sparkle: uses relic(s) 1820, 17150 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+
+==============================================================================================================
+Roster node 1: archer_robin [Delirium], node 2: elation [Euphoria + pearl.technique_target=sparxie], node 3: herta_anaxa [Delirium]
+==============================================================================================================
+                                 node 1: archer_robin     node 2: elation          node 3: herta_anaxa     
+  current builds                 28,600 pts 2 DOWNED      39,920 pts               18,840 pts               total 87,360 pts (2 stars, 2,640 short of 90,000, 2 downed)
+  merged team-by-team optima     36,720 pts               35,560 pts               17,400 pts               total 89,680 pts (2 stars, 320 short of 90,000)
+  joint, SPD floor (recommended) 36,680 pts               39,920 pts               21,360 pts               total 97,960 pts (3 stars, 1,040 short of 99,000)
+  + SPD-lowering moves           37,560 pts               39,920 pts               21,360 pts               total 98,840 pts (3 stars, 160 short of 99,000)
+  error bars: current game 82,992-91,728 pts; recommended game 93,062-102,858 pts
+  build verdict: RECOMMEND: gain 12.1% vs bar 5% [unvalidated bar] (teams changed: archer_robin, elation, herta_anaxa)
+  relic conflicts resolved at the joint start: herta_anaxa/the_herta Feet wanted 17245, got 18471; elation/yaoguang Link Rope wanted 23393, got 4537
+  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.45%  archer_robin/archer: Hands: 28979 -> 5364 (Scholar Lost in Erudition)   [below 0.5%]
+           archer_robin/archer Hands 28979→5364; herta_anaxa/the_herta Hands 5364→28979
+   +0.40%  archer_robin/rin: Head: 28203 -> 24051 (Diviner of Distant Reach)   [below 0.5%]
+           archer_robin/rin Head 28203→24051; herta_anaxa/the_herta Head 24051→28203   [herta_anaxa/the_herta SPD 141.6→135.6]
+   +0.22%  elation/sparxie: Body: 18977 -> 1130 (Musketeer of Wild Wheat)   [below 0.5%]
+           elation/sparxie Body 18977→1130
+   +1.10%  elation/yaoguang: Head: 25265 -> 22784 (Diviner of Distant Reach)
+           elation/yaoguang Head 25265→22784   [elation/yaoguang SPD 187.5→192.7]
+   +1.79%  elation/yaoguang: Link Rope: 4537 -> 24358 (Sprightly Vonwacq)
+           elation/yaoguang Link Rope 4537→24358   [elation/yaoguang SPD 192.7→189.8]
+   +0.09%  elation/yaoguang: 4-pc Diviner of Distant Reach   [below 0.5%]
+           elation/yaoguang Head 22784→25145; elation/yaoguang Feet 17911→24723   [elation/yaoguang SPD 189.8→192.1]
+   +0.04%  elation/pearl: Link Rope: 14634 -> 16219 (Lushaka, the Sunken Seas)   [below 0.5%]
+           elation/pearl Link Rope 14634→16219
+   +0.51%  herta_anaxa/the_herta: Hands: 28979 -> 18423 (Ever-Glorious Magical Girl)
+           herta_anaxa/the_herta Hands 28979→18423   [herta_anaxa/the_herta SPD 135.6→142.5]
+   +0.26%  herta_anaxa/the_herta: 4-pc Scholar Lost in Erudition (unworn pieces)   [below 0.5%]
+           herta_anaxa/the_herta Head 28203→11649; herta_anaxa/the_herta Hands 18423→13880; herta_anaxa/the_herta Feet 18471→16004   [herta_anaxa/the_herta SPD 142.5→106.0]
+   +2.12%  herta_anaxa/anaxa: Link Rope: 5993 -> 27793 (Tengoku@Livestream)
+           herta_anaxa/anaxa Link Rope 5993→27793
+   +0.04%  herta_anaxa/tribbie: Hands: 15558 -> 8584 (Poet of Mourning Collapse)   [below 0.5%]
+           herta_anaxa/tribbie Hands 15558→8584
+   +0.12%  herta_anaxa/hyacine: Hands: 16447 -> 12162 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
+           herta_anaxa/hyacine Hands 16447→12162   [herta_anaxa/hyacine SPD 176.0→176.3]
+   +0.25%  archer_robin/archer: Head: 28959 -> 19047 (Ever-Glorious Magical Girl)   [below 0.5%]
+           archer_robin/archer Head 28959→19047
+   +0.04%  archer_robin/sparkle: Head: 13450 -> 11740 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           archer_robin/sparkle Head 13450→11740
+   +0.66%  elation/sparxie: Planar Sphere: 27111 -> 10697 (Lushaka, the Sunken Seas)
+           elation/sparxie Planar Sphere 27111→10697   [elation/sparxie SPD 146.1→153.3]
+   +0.78%  elation/sparxie: 4-pc Ever-Glorious Magical Girl (unworn pieces)
+           elation/sparxie Head 21401→24667; elation/sparxie Body 1130→18977; elation/sparxie Feet 18689→18578   [elation/sparxie SPD 153.3→156.2]
+   +0.08%  elation/yaoguang: Planar Sphere: 25310 -> 8888 (Sprightly Vonwacq)   [below 0.5%]
+           elation/yaoguang Planar Sphere 25310→8888   [elation/yaoguang SPD 192.1→197.3]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Hands 5364→28979; archer_robin/rin Head 24051→28203; archer_robin/sparkle Head 11740→13450; elation/sparxie Feet 18578→18689; elation/yaoguang Head 25145→25265; elation/yaoguang Feet 24723→17911; elation/yaoguang Link Rope 24358→23393; archer_robin/rin Link Rope 23393→24358; elation/pearl Link Rope 16219→14634; herta_anaxa/the_herta Hands 13880→5364; archer_robin/archer Head 19047→28959; elation/sparxie Head 24667→21401; elation/sparxie Planar Sphere 10697→27111; elation/yaoguang Planar Sphere 8888→25310
+
+Recommended relics (* = changed from the account now):
+  archer_robin/archer (Archer) — unchanged
+  archer_robin/rin (Rin Tohsaka)
+      Head           28203  Genius of Brilliant Stars · HP 705.6 · +15 · ATK% 7.8, SPD 6.6, CR 5.5, BE 11.7
+      Hands          28181  Genius of Brilliant Stars · ATK 352.8 · +15 · ATK% 12.5, DEF% 9.2, SPD 2.6, CD 12.3
+      Body           27592  Genius of Brilliant Stars · CRIT Rate 32.4 · +15 · EHR 3.9, RES 8.2, BE 11.0, ATK 59.3
+      Feet           28136  Genius of Brilliant Stars · SPD 25.0 · +15 · ATK 76.2, DEF 16.9, EHR 3.5, HP% 8.2
+    * Planar Sphere  23413  Sprightly Vonwacq · Quantum DMG Boost 6.2 · +0 · HP% 3.9, DEF% 4.3, CD 6.5   (unequipped)
+    * Link Rope      24358  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 6.9, CD 5.2, RES 12.1, HP% 4.3   (worn by Silver Wolf now)
+  archer_robin/sparkle (Sparkle) — unchanged
+  archer_robin/robin (Robin) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+  herta_anaxa/the_herta (The Herta) — unchanged
+  herta_anaxa/anaxa (Anaxa)
+      Head            6192  Eagle of Twilight Line · HP 705.6 · +15 · SPD 6.3, CR 5.8, RES 8.2, BE 5.8
+      Hands          14577  Eagle of Twilight Line · ATK 352.8 · +15 · ATK% 11.7, DEF% 4.3, RES 3.5, SPD 7.2
+      Body           22875  Eagle of Twilight Line · CRIT Rate 32.4 · +15 · CD 18.1, RES 8.2, BE 5.2, ATK 40.2
+      Feet            8307  Eagle of Twilight Line · SPD 25.0 · +15 · HP 33.9, DEF% 4.9, CR 8.4, BE 16.8
+      Planar Sphere   6008  Izumo Gensei and Takama Divine Realm · Wind DMG Boost 38.9 · +15 · ATK 21.2, SPD 4.6, CD 22.0, EHR 4.3
+    * Link Rope      27793  Tengoku@Livestream · ATK% 43.2 · +15 · HP 38.1, DEF 57.2, SPD 6.9, CR 5.8   (from archer_robin/rin)
+  herta_anaxa/tribbie (Tribbie)
+      Head           15833  Poet of Mourning Collapse · HP 705.6 · +15 · HP% 11.7, CR 6.5, CD 11.7, EHR 7.8
+    * Hands           8584  Poet of Mourning Collapse · ATK 352.8 · +15 · HP% 4.3, CR 5.8, CD 16.8, RES 7.8   (unequipped)
+      Body           15818  Poet of Mourning Collapse · CRIT Rate 32.4 · +15 · HP% 7.8, ATK% 8.6, DEF% 10.3, CD 17.5
+      Feet            9170  Poet of Mourning Collapse · HP% 43.2 · +15 · ATK 72.0, DEF 16.9, CR 3.2, CD 10.4
+      Planar Sphere  16614  Bone Collection's Serene Demesne · HP% 43.2 · +15 · ATK 16.9, DEF 38.1, CD 18.1, EHR 6.9
+      Link Rope       6675  Bone Collection's Serene Demesne · Energy Regeneration Rate 19.4 · +15 · ATK 57.2, DEF 55.0, HP% 4.3, CD 13.0
+  herta_anaxa/hyacine (Hyacine)
+      Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1
+    * Hands          12162  Warrior Goddess of Sun and Thunder · ATK 56.4 · +0 · DEF% 5.4, SPD 2.6, CD 5.2, BE 5.2   (unequipped)
+      Body           16467  Warrior Goddess of Sun and Thunder · Outgoing Healing Boost 34.6 · +15 · HP 114.3, CD 11.0, BE 11.7, HP% 3.5
+      Feet           25752  Warrior Goddess of Sun and Thunder · SPD 4.0 · +0 · HP 38.1, HP% 4.3, DEF% 4.3, CD 5.8
+      Planar Sphere  19606  Giant Tree of Rapt Brooding · HP% 43.2 · +15 · DEF 19.1, CD 24.0, EHR 7.3, HP 42.3
+      Link Rope       7871  Giant Tree of Rapt Brooding · Energy Regeneration Rate 19.4 · +15 · SPD 9.8, RES 3.9, BE 11.7, ATK% 3.9
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Rin Tohsaka — re-run: node ../relics/dist/predict.js --char "1508" --equip 23413,24358
+    HP                                     3090  →  3157
+    ATK                                    2919  →  2333
+    DEF                                    1010  →  990
+    SPD                     143  (exact 143.13)  →  143  (exact 143.13)
+    CRIT Rate             54.2%  (exact 54.248)  →  42.9%  (exact 42.908)
+    CRIT DMG            111.9%  (exact 111.924)  →  111.2%  (exact 111.276)
+    Effect RES              8.2%  (exact 8.208)  →  20.3%  (exact 20.304)
+    Energy Regen            0.0%  (exact 0.000)  →  24.4%  (exact 24.439)
+  Anaxa — re-run: node ../relics/dist/predict.js --char "1405" --equip 27793
+    HP                                     3004  →  2892
+    ATK                                    2136  →  2521
+    DEF                                     970  →  1027
+    SPD                     147  (exact 147.03)  →  147  (exact 147.03)
+    CRIT DMG              96.6%  (exact 96.656)  →  90.1%  (exact 90.176)
+    Energy Regen          19.4%  (exact 19.439)  →  0.0%  (exact 0.000)
+  Tribbie — re-run: node ../relics/dist/predict.js --char "1403" --equip 8584
+    HP                                     6086  →  6186
+    SPD                       88  (exact 88.32)  →  88  (exact 88.32)
+    CRIT Rate             68.5%  (exact 68.516)  →  64.9%  (exact 64.952)
+    CRIT DMG            200.4%  (exact 200.412)  →  210.7%  (exact 210.780)
+    Effect Hit Rate       26.7%  (exact 26.784)  →  14.6%  (exact 14.688)
+    Effect RES              3.4%  (exact 3.456)  →  7.7%  (exact 7.776)
+  Hyacine — re-run: node ../relics/dist/predict.js --char "1409" --equip 12162
+    HP                                     4517  →  4445
+    ATK                                    1345  →  1009
+    DEF                                    1146  →  1201
+    SPD                     176  (exact 176.03)  →  176  (exact 176.33)
+    CRIT DMG            112.8%  (exact 112.856)  →  96.0%  (exact 96.008)
+    Break Effect          23.3%  (exact 23.328)  →  28.5%  (exact 28.512)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  archer_robin/archer: Head 28959→13234; Hands 28979→20196; Body 28470→12800; Feet 28966→12799   [SPD 132.33 → 107.60]
+
+Flags:
+  - archer_robin/rin Planar Sphere: relic 23413 is +0 (priced as it is now; levelling it would add more)
+  - herta_anaxa/hyacine Hands: relic 12162 is +0 (priced as it is now; levelling it would add more)
+  - archer_robin/rin: uses relic(s) 24358 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+
+==============================================================================================================
+Roster node 1: archer_robin [Delirium], node 2: elation [Euphoria + pearl.technique_target=sparxie], node 3: herta_dhpt [Delirium]
+==============================================================================================================
+                                 node 1: archer_robin     node 2: elation          node 3: herta_dhpt      
+  current builds                 28,600 pts 2 DOWNED      39,920 pts               20,280 pts               total 88,800 pts (2 stars, 1,200 short of 90,000, 2 downed)
+  merged team-by-team optima     36,720 pts               38,240 pts               20,440 pts               total 95,400 pts (3 stars, 3,600 short of 99,000)
+  joint, SPD floor (recommended) 36,720 pts               39,920 pts               20,440 pts               total 97,080 pts (3 stars, 1,920 short of 99,000)
+  + SPD-lowering moves           38,760 pts               39,920 pts               20,440 pts               total 99,120 pts (3 stars + Prismatic, 120 above Prismatic)
+  error bars: current game 84,360-93,240 pts; recommended game 92,226-101,934 pts
+  build verdict: RECOMMEND: gain 9.3% vs bar 5% [unvalidated bar] (teams changed: archer_robin, elation, herta_dhpt)
+  relic conflicts resolved at the joint start: elation/yaoguang Link Rope wanted 23393, got 7871; elation/sw Planar Sphere wanted 23301, got 8321
+  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.04%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Feet 18689→18578
+   +0.42%  elation/yaoguang: Head: 25265 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Head 25265→25145   [elation/yaoguang SPD 187.5→195.0]
+   +0.46%  elation/yaoguang: Planar Sphere: 25310 -> 8888 (Sprightly Vonwacq)   [below 0.5%]
+           elation/yaoguang Planar Sphere 25310→8888   [elation/yaoguang SPD 195.0→200.2]
+   +0.33%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)   [below 0.5%]
+           elation/sw Planar Sphere 8321→23301; herta_dhpt/dhpt Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, herta_dhpt/dhpt SPD 154.3→153.8]
+   +0.04%  herta_dhpt/tribbie: Hands: 15558 -> 8584 (Poet of Mourning Collapse)   [below 0.5%]
+           herta_dhpt/tribbie Hands 15558→8584
+   +0.54%  elation/sparxie: Head: 21401 -> 24667 (Ever-Glorious Magical Girl)
+           elation/sparxie Head 21401→24667   [elation/sparxie SPD 146.1→149.0]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/sparxie Feet 18578→18689; herta_dhpt/tribbie Hands 8584→15558
+
+Recommended relics (* = changed from the account now):
+  archer_robin/archer (Archer) — unchanged
+  archer_robin/rin (Rin Tohsaka)
+      Head           28203  Genius of Brilliant Stars · HP 705.6 · +15 · ATK% 7.8, SPD 6.6, CR 5.5, BE 11.7
+      Hands          28181  Genius of Brilliant Stars · ATK 352.8 · +15 · ATK% 12.5, DEF% 9.2, SPD 2.6, CD 12.3
+      Body           27592  Genius of Brilliant Stars · CRIT Rate 32.4 · +15 · EHR 3.9, RES 8.2, BE 11.0, ATK 59.3
+      Feet           28136  Genius of Brilliant Stars · SPD 25.0 · +15 · ATK 76.2, DEF 16.9, EHR 3.5, HP% 8.2
+    * Planar Sphere  23413  Sprightly Vonwacq · Quantum DMG Boost 6.2 · +0 · HP% 3.9, DEF% 4.3, CD 6.5   (unequipped)
+    * Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1   (from elation/yaoguang)
+  archer_robin/sparkle (Sparkle) — unchanged
+  archer_robin/robin (Robin) — unchanged
+  elation/sparxie (Sparxie)
+    * Head           24667  Ever-Glorious Magical Girl · HP 705.6 · +15 · HP% 12.5, SPD 4.9, CD 5.2, EHR 8.6   (unequipped)
+      Hands          22500  Ever-Glorious Magical Girl · ATK 352.8 · +15 · DEF 38.1, ATK% 8.2, SPD 7.2, CR 5.8
+      Body           18977  Ever-Glorious Magical Girl · CRIT Rate 32.4 · +15 · DEF 59.3, ATK% 7.3, SPD 4.9, HP 33.9
+      Feet           18689  Ever-Glorious Magical Girl · SPD 25.0 · +15 · ATK 61.4, DEF 36.0, CD 11.7, ATK% 3.9
+      Planar Sphere  27111  Tengoku@Livestream · ATK% 43.2 · +15 · DEF% 15.1, CD 5.2, BE 11.0, CR 5.8
+      Link Rope      25608  Tengoku@Livestream · ATK% 43.2 · +15 · HP 33.9, DEF% 14.6, CD 11.0, CR 6.2
+  elation/yaoguang (Yao Guang)
+    * Head           25145  Diviner of Distant Reach · HP 705.6 · +15 · ATK% 8.2, SPD 7.5, BE 10.4, HP% 3.9   (unequipped)
+      Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8
+      Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2
+      Feet           17911  Diviner of Distant Reach · SPD 25.0 · +15 · HP 33.9, DEF 55.0, ATK% 3.5, CD 23.3
+    * Planar Sphere   8888  Sprightly Vonwacq · HP% 43.2 · +15 · ATK% 4.3, SPD 5.2, CD 21.4, BE 5.8   (unequipped)
+    * Link Rope       7871  Giant Tree of Rapt Brooding · Energy Regeneration Rate 19.4 · +15 · SPD 9.8, RES 3.9, BE 11.7, ATK% 3.9   (worn by Hyacine now)
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+  herta_dhpt/the_herta (The Herta) — unchanged
+  herta_dhpt/anaxa (Anaxa) — unchanged
+  herta_dhpt/tribbie (Tribbie) — unchanged
+  herta_dhpt/dhpt (Dan Heng • Permansor Terrae)
+      Head           11591  Self-Enshrouded Recluse · HP 705.6 · +15 · ATK 16.9, ATK% 19.9, DEF% 4.3, CR 2.9
+      Hands          11574  Self-Enshrouded Recluse · ATK 352.8 · +15 · ATK% 8.6, SPD 4.6, CR 5.5, EHR 7.8
+      Body           11587  Self-Enshrouded Recluse · ATK% 43.2 · +15 · ATK 38.1, DEF% 4.9, SPD 4.6, RES 11.2
+      Feet           11974  Self-Enshrouded Recluse · SPD 25.0 · +15 · ATK 38.1, DEF 52.9, HP% 4.3, ATK% 12.1
+    * Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5   (unequipped)
+      Link Rope       9891  Lushaka, the Sunken Seas · ATK% 43.2 · +15 · HP 72.0, SPD 10.1, RES 7.3, BE 5.2
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Rin Tohsaka — re-run: node ../relics/dist/predict.js --char "1508" --equip 23413,23393
+    HP                                     3090  →  3104
+    ATK                                    2919  →  2333
+    DEF                                    1010  →  990
+    SPD                     143  (exact 143.13)  →  143  (exact 143.43)
+    CRIT Rate             54.2%  (exact 54.248)  →  42.9%  (exact 42.908)
+    CRIT DMG            111.9%  (exact 111.924)  →  117.1%  (exact 117.108)
+    Effect RES              8.2%  (exact 8.208)  →  16.4%  (exact 16.416)
+    Energy Regen            0.0%  (exact 0.000)  →  24.4%  (exact 24.439)
+  Sparxie — re-run: node ../relics/dist/predict.js --char "1501" --equip 24667
+    HP                                     2897  →  2905
+    SPD                     146  (exact 146.13)  →  149  (exact 149.03)
+    CRIT DMG            141.3%  (exact 141.308)  →  128.3%  (exact 128.348)
+    Break Effect          21.3%  (exact 21.384)  →  11.0%  (exact 11.016)
+    Effect Hit Rate         0.0%  (exact 0.000)  →  8.6%  (exact 8.640)
+  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 25145,8888,7871
+    HP                                     4170  →  4222
+    ATK                                    1403  →  1566
+    DEF                                    1277  →  1256
+    SPD                     184  (exact 184.87)  →  200  (exact 200.17)
+    CRIT Rate             59.0%  (exact 59.016)  →  56.1%  (exact 56.100)
+    CRIT DMG            136.1%  (exact 136.184)  →  100.5%  (exact 100.544)
+    Break Effect          28.5%  (exact 28.512)  →  27.8%  (exact 27.864)
+    Effect Hit Rate         6.9%  (exact 6.912)  →  0.0%  (exact 0.000)
+    Effect RES            31.1%  (exact 31.104)  →  22.8%  (exact 22.896)
+    Energy Regen          24.4%  (exact 24.439)  →  19.4%  (exact 19.439)
+  Dan Heng • Permansor Terrae — re-run: node ../relics/dist/predict.js --char "1414" --equip 8321
+    HP                                     3056  →  3952
+    ATK                                    3917  →  3431
+    DEF                                    1684  →  1798
+    SPD                     153  (exact 153.53)  →  153  (exact 153.83)
+    CRIT Rate             19.2%  (exact 19.256)  →  13.4%  (exact 13.424)
+    Effect Hit Rate       16.4%  (exact 16.416)  →  7.7%  (exact 7.776)
+    Energy Regen            5.0%  (exact 5.000)  →  0.0%  (exact 0.000)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  archer_robin/archer: Head 28959→13234; Hands 28979→20196; Body 28470→12800; Feet 28966→12799   [SPD 132.33 → 107.60]
+  archer_robin/sparkle: Hands 11699→2193; Link Rope 11483→25705   [SPD 134.39 → 143.29]
+  archer_robin/robin: Hands 2193→11699   [SPD 125.70 → 121.40]
+
+Flags:
+  - archer_robin/rin Planar Sphere: relic 23413 is +0 (priced as it is now; levelling it would add more)
+
+==============================================================================================================
+Roster node 1: herta_dhpt [Delirium], node 2: elation [Euphoria + pearl.technique_target=sparxie], node 3: archer_hyacine [Delirium]
+==============================================================================================================
+                                 node 1: herta_dhpt       node 2: elation          node 3: archer_hyacine  
+  current builds                 24,000 pts               39,920 pts               22,280 pts               total 86,200 pts (2 stars, 3,800 short of 90,000)
+  merged team-by-team optima     24,200 pts               37,360 pts               24,360 pts               total 85,920 pts (2 stars, 4,080 short of 90,000)
+  joint, SPD floor (recommended) 24,480 pts               39,960 pts               24,440 pts               total 88,880 pts (2 stars, 1,120 short of 90,000)
+  + SPD-lowering moves           24,480 pts               39,960 pts               24,440 pts               total 88,880 pts (2 stars, 1,120 short of 90,000)
+  error bars: current game 81,890-90,510 pts; recommended game 84,436-93,324 pts
+  build verdict: within error bars (no recommendation): gain 3.1% vs bar 5% [unvalidated bar] (teams changed: herta_dhpt, elation, archer_hyacine)
+  relic conflicts resolved at the joint start: herta_dhpt/anaxa Head wanted 13235, got 25145; herta_dhpt/anaxa Body wanted 20426, got 4911; elation/yaoguang Hands wanted 24113, got 18809; elation/sw Body wanted 20426, got 19223
+  search: 278 builds (converged, 2 passes), phase B 150 builds (budget)
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.05%  herta_dhpt/anaxa: Head: 25145 -> 13235 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
+           herta_dhpt/anaxa Head 25145→13235; archer_hyacine/hyacine Head 13235→25145   [herta_dhpt/anaxa SPD 155.4→157.4, archer_hyacine/hyacine SPD 181.2→179.2]
+   +0.65%  elation/sparxie: Head: 21401 -> 24667 (Ever-Glorious Magical Girl)
+           elation/sparxie Head 21401→24667   [elation/sparxie SPD 146.1→149.0]
+   +0.79%  elation/yaoguang: Feet: 17911 -> 24723 (Diviner of Distant Reach)
+           elation/yaoguang Feet 17911→24723
+   +0.64%  elation/sw: Body: 19223 -> 20426 (Ever-Glorious Magical Girl)
+           elation/sw Body 19223→20426; archer_hyacine/rin Body 20426→19223   [archer_hyacine/rin SPD 159.2→165.4]
+   +0.46%  archer_hyacine/archer: Planar Sphere: 16557 -> 15171 (Broken Keel)   [below 0.5%]
+           archer_hyacine/archer Planar Sphere 16557→15171
+   +0.54%  archer_hyacine/archer: planar Tengoku@Livestream
+           archer_hyacine/archer Planar Sphere 15171→29820; archer_hyacine/rin Planar Sphere 29820→15171; archer_hyacine/archer Link Rope 20913→27744
+   +0.27%  archer_hyacine/rin: Body: 19223 -> 25381 (Diviner of Distant Reach)   [below 0.5%]
+           archer_hyacine/rin Body 19223→25381; elation/yaoguang Body 25381→19223   [archer_hyacine/rin SPD 165.4→165.1, elation/yaoguang SPD 180.9→181.2]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/sparxie Head 24667→21401; elation/yaoguang Feet 24723→17911
+
+Recommended relics (* = changed from the account now):
+  herta_dhpt/the_herta (The Herta) — unchanged
+  herta_dhpt/anaxa (Anaxa)
+    * Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1   (from archer_hyacine/hyacine)
+      Hands          14577  Eagle of Twilight Line · ATK 352.8 · +15 · ATK% 11.7, DEF% 4.3, RES 3.5, SPD 7.2
+    * Body            4911  Iron Cavalry Against the Scourge · ATK% 43.2 · +15 · HP 118.5, DEF% 5.4, SPD 7.2, EHR 3.5   (worn by Firefly now)
+      Feet            8307  Eagle of Twilight Line · SPD 25.0 · +15 · HP 33.9, DEF% 4.9, CR 8.4, BE 16.8
+      Planar Sphere   6008  Izumo Gensei and Takama Divine Realm · Wind DMG Boost 38.9 · +15 · ATK 21.2, SPD 4.6, CD 22.0, EHR 4.3
+      Link Rope       5993  Izumo Gensei and Takama Divine Realm · Energy Regeneration Rate 19.4 · +15 · HP% 7.8, SPD 6.9, CR 5.8, CD 6.5
+  herta_dhpt/tribbie (Tribbie) — unchanged
+  herta_dhpt/dhpt (Dan Heng • Permansor Terrae) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang)
+      Head           25265  Diviner of Distant Reach · HP 705.6 · +15 · DEF 21.2, CD 29.2, RES 3.9, BE 11.0
+    * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
+    * Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6   (unequipped)
+      Feet           17911  Diviner of Distant Reach · SPD 25.0 · +15 · HP 33.9, DEF 55.0, ATK% 3.5, CD 23.3
+      Planar Sphere  25310  Sprightly Vonwacq · HP% 43.2 · +15 · CR 2.9, CD 16.8, EHR 6.9, BE 17.5
+      Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+  archer_hyacine/archer (Archer) — unchanged
+  archer_hyacine/rin (Rin Tohsaka)
+      Head           28203  Genius of Brilliant Stars · HP 705.6 · +15 · ATK% 7.8, SPD 6.6, CR 5.5, BE 11.7
+    * Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8   (from elation/yaoguang)
+    * Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2   (from elation/yaoguang)
+      Feet           28136  Genius of Brilliant Stars · SPD 25.0 · +15 · ATK 76.2, DEF 16.9, EHR 3.5, HP% 8.2
+    * Planar Sphere  15171  Broken Keel · Quantum DMG Boost 38.9 · +15 · DEF% 9.2, CR 11.0, CD 12.3, EHR 4.3   (worn by Bronya now)
+      Link Rope      27793  Tengoku@Livestream · ATK% 43.2 · +15 · HP 38.1, DEF 57.2, SPD 6.9, CR 5.8
+  archer_hyacine/sparkle (Sparkle)
+      Head           13450  Sacerdos' Relived Ordeal · HP 705.6 · +15 · ATK% 8.2, CR 5.8, CD 11.7, RES 8.2
+      Hands          11699  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · ATK% 8.6, CR 6.2, CD 19.4, EHR 3.9
+      Body           17456  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP 38.1, DEF 36.0, ATK% 8.6, BE 16.8
+      Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
+      Planar Sphere  14266  Lushaka, the Sunken Seas · HP% 43.2 · +15 · ATK% 6.9, CR 2.9, CD 17.5, EHR 7.3
+    * Link Rope      17648  Lushaka, the Sunken Seas · Energy Regeneration Rate 19.4 · +15 · ATK 21.2, DEF 21.2, SPD 4.3, RES 15.1   (worn by Ruan Mei now)
+  archer_hyacine/hyacine (Hyacine)
+    * Head           25145  Diviner of Distant Reach · HP 705.6 · +15 · ATK% 8.2, SPD 7.5, BE 10.4, HP% 3.9   (unequipped)
+    * Hands          26104  Warrior Goddess of Sun and Thunder · ATK 352.8 · +15 · HP% 12.5, SPD 7.5, CR 2.6, HP 42.3   (worn by Fu Xuan now)
+      Body           16467  Warrior Goddess of Sun and Thunder · Outgoing Healing Boost 34.6 · +15 · HP 114.3, CD 11.0, BE 11.7, HP% 3.5
+      Feet           25752  Warrior Goddess of Sun and Thunder · SPD 4.0 · +0 · HP 38.1, HP% 4.3, DEF% 4.3, CD 5.8
+      Planar Sphere  19606  Giant Tree of Rapt Brooding · HP% 43.2 · +15 · DEF 19.1, CD 24.0, EHR 7.3, HP 42.3
+      Link Rope       7871  Giant Tree of Rapt Brooding · Energy Regeneration Rate 19.4 · +15 · SPD 9.8, RES 3.9, BE 11.7, ATK% 3.9
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Anaxa — re-run: node ../relics/dist/predict.js --char "1405" --equip 13235,4911
+    HP                                     3004  →  3205
+    ATK                                    2136  →  2628
+    DEF                                     970  →  1066
+    SPD                     147  (exact 147.03)  →  157  (exact 157.43)
+    CRIT Rate             69.4%  (exact 69.488)  →  40.3%  (exact 40.328)
+    CRIT DMG              96.6%  (exact 96.656)  →  78.5%  (exact 78.512)
+    Break Effect          27.8%  (exact 27.864)  →  16.8%  (exact 16.848)
+    Effect Hit Rate         4.3%  (exact 4.320)  →  7.7%  (exact 7.776)
+    Effect RES            19.8%  (exact 19.872)  →  3.4%  (exact 3.456)
+  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 18809,19223
+    HP                                     4170  →  4250
+    ATK                                    1403  →  1382
+    DEF                                    1277  →  1419
+    SPD                     184  (exact 184.87)  →  181  (exact 181.17)
+    CRIT Rate             59.0%  (exact 59.016)  →  29.8%  (exact 29.856)
+    CRIT DMG            136.1%  (exact 136.184)  →  195.1%  (exact 195.152)
+    Effect RES            31.1%  (exact 31.104)  →  19.0%  (exact 19.008)
+  Rin Tohsaka — re-run: node ../relics/dist/predict.js --char "1508" --equip 24113,25381,15171
+    HP                                     3090  →  3113
+    ATK                                    2919  →  2672
+    DEF                                    1010  →  1027
+    SPD                     143  (exact 143.13)  →  165  (exact 165.05)
+    CRIT Rate             54.2%  (exact 54.248)  →  59.7%  (exact 59.756)
+    CRIT DMG            111.9%  (exact 111.924)  →  105.4%  (exact 105.444)
+    Break Effect          22.6%  (exact 22.680)  →  11.6%  (exact 11.664)
+    Effect Hit Rate         7.3%  (exact 7.344)  →  7.7%  (exact 7.776)
+    Effect RES              8.2%  (exact 8.208)  →  19.0%  (exact 19.008)
+  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 17648
+    HP                                     5781  →  4766
+    ATK                                    1606  →  1628
+    DEF                                    1108  →  958
+    SPD                     134  (exact 134.39)  →  136  (exact 136.39)
+    CRIT DMG            215.9%  (exact 215.912)  →  205.5%  (exact 205.544)
+    Break Effect          27.8%  (exact 27.864)  →  22.6%  (exact 22.680)
+    Effect RES            18.2%  (exact 18.208)  →  33.3%  (exact 33.328)
+    Energy Regen            5.0%  (exact 5.000)  →  24.4%  (exact 24.439)
+  Hyacine — re-run: node ../relics/dist/predict.js --char "1409" --equip 25145,26104
+    HP                                     4517  →  4747
+    ATK                                    1345  →  1381
+    DEF                                    1146  →  1090
+    SPD                     176  (exact 176.03)  →  179  (exact 179.23)
+    CRIT Rate             14.0%  (exact 14.072)  →  7.5%  (exact 7.592)
+    CRIT DMG            112.8%  (exact 112.856)  →  90.8%  (exact 90.824)
+    Break Effect          23.3%  (exact 23.328)  →  33.6%  (exact 33.696)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  (none)
+
+Flags:
+  - herta_dhpt/anaxa: uses relic(s) 4911 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+  - elation/yaoguang: SPD drops 184.87 → 181.17
+  - archer_hyacine/rin: uses relic(s) 15171 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+  - archer_hyacine/sparkle: uses relic(s) 17648 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+
+==============================================================================================================
+Summary (recommended = joint, SPD floor; per node and total; points)
+  archer_robin / elation / herta_anaxa                             now 28,600+39,920+18,840 = 87,360 recommended 36,680+39,920+21,360 = 97,960 +SPD-lowering 37,560+39,920+21,360 = 98,840
+  archer_robin / elation / herta_dhpt                              now 28,600+39,920+20,280 = 88,800 recommended 36,720+39,920+20,440 = 97,080 +SPD-lowering 38,760+39,920+20,440 = 99,120
+  elation / archer_fuxuan / herta_anaxa                            now 40,000+26,120+18,840 = 84,960 recommended 40,000+28,400+21,600 = 90,000 +SPD-lowering 40,000+28,440+21,600 = 90,040   <- current roster
+  herta_dhpt / elation / archer_hyacine                            now 24,000+39,920+22,280 = 86,200 recommended 24,480+39,960+24,440 = 88,880 +SPD-lowering 24,480+39,960+24,440 = 88,880
+      recommended build lowers SPD vs the account for: elation/yaoguang 184.9->181.2
+
+Against the current roster on current builds (84,960 pts (2 stars, 5,040 short of 90,000)):
+  archer_robin / elation / herta_anaxa                             97,960 pts (3 stars, 1,040 short of 99,000): RECOMMEND: gain 15.3% vs bar 5% [unvalidated bar]
+  archer_robin / elation / herta_dhpt                              97,080 pts (3 stars, 1,920 short of 99,000): RECOMMEND: gain 14.3% vs bar 5% [unvalidated bar]
+  elation / archer_fuxuan / herta_anaxa                            90,000 pts (3 stars, 9,000 short of 99,000): RECOMMEND: gain 5.9% vs bar 5% [unvalidated bar]
+  herta_dhpt / elation / archer_hyacine                            88,880 pts (2 stars, 1,120 short of 90,000): within error bars (no recommendation): gain 4.6% vs bar 5% [unvalidated bar]
+
+4589 sims, 569 s wall, 8.1 sims/s on 10 workers
+wrote runs/starward-pf-2028-4.json

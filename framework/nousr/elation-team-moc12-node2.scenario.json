@@ -1,0 +1,178 @@
+﻿{
+    "$schema":  "../../tools/nousr/schema/scenario.schema.json",
+    "format":  "nousr-scenario",
+    "version":  1,
+    "game_version":  "4.7",
+    "name":  "Elation team: Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 (the user\u0027s lineup order, recording 21.56.14.24) on the account\u0027s own builds - MoC 12 \"Survival of the Fittest\" Node 2",
+    "notes":  "Policies from the kit writers\u0027 suggestions. Pearl\u0027s hits priced on other members\u0027 stats are not priced yet (lower bound).",
+    "account":  "../../archive_output-2026-12-04T20-38-19.json",
+    "battle":  {
+                   "mode":  "moc",
+                   "cycles":  30,
+                   "start":  {
+                                 "energy":  0.5,
+                                 "skill_points":  3,
+                                 "techniques":  true
+                             },
+                   "notes":  "Real stage moc-1036-12-node2 (Moonlit Pegasus + Noontide Gryphon, then Blood of the Fallen God: Yabuli). Set up as the user played it in recording 2026.12.04 21.56.14.24 (ledger rows 25, 41): lineup order Sparxie / Yao Guang / Pearl / SW LV.999; SW LV.999 was the overworld leader (Pearl\u0027s technique_target); every Pearl Ultimate went on SW LV.999. Anchor: the game cleared it in its 2nd cycle, shown as \u0027Cycles Used: Cycle 1\u0027 (= NouSR clear_cycle 2)."
+               },
+    "enemies":  {
+                    "stage":  "moc-1036-12-node2",
+                    "targeting":  "highest-hp",
+                    "notes":  "Primary target: highest rank, then highest current HP, kept until defeated. Policy rules may set enemy_target per action."
+                },
+    "teams":  [
+                  {
+                      "id":  "elation",
+                      "members":  [
+                                      {
+                                          "key":  "sparxie",
+                                          "character":  "1501",
+                                          "levels":  "max"
+                                      },
+                                      {
+                                          "key":  "yaoguang",
+                                          "character":  "1502",
+                                          "levels":  "max"
+                                      },
+                                      {
+                                          "key":  "pearl",
+                                          "character":  "1503",
+                                          "levels":  "max",
+                                          "kit_options":  {
+                                                              "technique_target":  "sw",
+                                                              "notes":  "Recording 21.56.14.24: SW LV.999 was the active character at combat entry (her technique), so she held the Aesthetic Archetype (ledger row 41)."
+                                                          }
+                                      },
+                                      {
+                                          "key":  "sw",
+                                          "character":  "1506",
+                                          "levels":  "max"
+                                      }
+                                  ],
+                      "policy":  [
+                                     {
+                                         "unit":  "yaoguang",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "sw",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "sparxie",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "pearl",
+                                         "use":  "ultimate",
+                                         "target":  "sw"
+                                     },
+                                     {
+                                         "unit":  "sparxie",
+                                         "use":  "engagement",
+                                         "when":  [
+                                                      {
+                                                          "what":  "sparxie.thrill",
+                                                          "min":  1
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "sparxie",
+                                         "use":  "engagement",
+                                         "when":  [
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  2
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "sparxie",
+                                         "use":  "basic",
+                                         "when":  [
+                                                      {
+                                                          "what":  "sparxie.livestream",
+                                                          "is":  true
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "sparxie",
+                                         "use":  "skill"
+                                     },
+                                     {
+                                         "unit":  "sparxie",
+                                         "use":  "basic"
+                                     },
+                                     {
+                                         "unit":  "sw",
+                                         "use":  "basic",
+                                         "when":  [
+                                                      {
+                                                          "what":  "sw.godmode",
+                                                          "is":  true
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "sw",
+                                         "use":  "skill",
+                                         "when":  [
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  2
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "sw",
+                                         "use":  "basic"
+                                     },
+                                     {
+                                         "unit":  "yaoguang",
+                                         "use":  "skill",
+                                         "when":  [
+                                                      {
+                                                          "what":  "yaoguang.zone_active",
+                                                          "is":  false
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "yaoguang",
+                                         "use":  "basic"
+                                     },
+                                     {
+                                         "unit":  "pearl",
+                                         "use":  "basic",
+                                         "when":  [
+                                                      {
+                                                          "what":  "pearl.deep_learning",
+                                                          "is":  true
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "pearl",
+                                         "use":  "skill",
+                                         "when":  [
+                                                      {
+                                                          "what":  "pearl.certified_banger",
+                                                          "max":  20
+                                                      },
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  4
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "pearl",
+                                         "use":  "basic"
+                                     }
+                                 ]
+                  }
+              ]
+}

@@ -1,0 +1,4139 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "e3dcccc5211aa926e15f53da0e10d17e5f85865c",
+    "kernel": "fribbels/hsr-optimizer@31644d9"
+  },
+  "scenario": {
+    "path": "framework\\nousr\\herta-anaxa.scenario.json",
+    "sha256": "35a037c6b10b404c8aaa478038ebc51a91befe04c30fa0e0b92333c3d07d9be2",
+    "account_sha256": "226ba6c4b090ad9c1afcd36a7dda84ff2012e8d3a9223861e4bfc4a66f497f33",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "The Herta / Anaxa / Tribbie / Hyacine on the account's own builds",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 5,
+        "period": null,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        }
+      },
+      "enemies": {
+        "profile": "generic-moc",
+        "counts": [
+          1,
+          3,
+          5
+        ],
+        "weaknesses": "all"
+      },
+      "teams": [
+        {
+          "id": "herta_anaxa",
+          "members": [
+            {
+              "key": "the_herta",
+              "character": "1401",
+              "levels": "max"
+            },
+            {
+              "key": "anaxa",
+              "character": "1405",
+              "levels": "max"
+            },
+            {
+              "key": "tribbie",
+              "character": "1403",
+              "levels": "max"
+            },
+            {
+              "key": "hyacine",
+              "character": "1409",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "tribbie",
+              "use": "ultimate"
+            },
+            {
+              "unit": "hyacine",
+              "use": "ultimate"
+            },
+            {
+              "unit": "anaxa",
+              "use": "ultimate"
+            },
+            {
+              "unit": "the_herta",
+              "use": "ultimate"
+            },
+            {
+              "unit": "the_herta",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "the_herta",
+              "use": "basic"
+            },
+            {
+              "unit": "anaxa",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "anaxa",
+              "use": "basic"
+            },
+            {
+              "unit": "tribbie",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "tribbie",
+              "use": "basic"
+            },
+            {
+              "unit": "hyacine",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "hyacine",
+              "use": "basic"
+            }
+          ]
+        }
+      ],
+      "notes": "Account's own builds and light cones (Into the Unreachable Veil, If Time Were a Flower modules now exist)."
+    }
+  },
+  "teams": [
+    {
+      "id": "herta_anaxa",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "ability_version": 0,
+          "eidolon": 2,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23037",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 104,
+            "hp": 3227.13525390625,
+            "def": 999.35009765625,
+            "err": 0,
+            "effect_res": 0.11664000153541565
+          }
+        },
+        {
+          "key": "anaxa",
+          "character": "1405",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "22004",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 147.03199768066406,
+            "hp": 3004.019775390625,
+            "def": 970.1898803710938,
+            "err": 0.19439400732517242,
+            "effect_res": 0.19872000813484192
+          }
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23038",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 88.31999969482422,
+            "hp": 6086.82763671875,
+            "def": 1350.0064697265625,
+            "err": 0.19439400732517242,
+            "effect_res": 0.03455999866127968
+          }
+        },
+        {
+          "key": "hyacine",
+          "character": "1409",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24005",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 176.03199768066406,
+            "hp": 4517.96533203125,
+            "def": 1146.457763671875,
+            "err": 0.19439400732517242,
+            "effect_res": 0.21887999773025513
+          }
+        }
+      ],
+      "levels": [
+        {
+          "member": "the_herta",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "anaxa",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "tribbie",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "hyacine",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            },
+            "memo_skill": {
+              "level": 6,
+              "max": 6
+            },
+            "memo_talent": {
+              "level": 6,
+              "max": 6
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "herta_anaxa",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 7412125.861384596,
+      "per_cycle": [
+        1788484.983069773,
+        1949778.7037916204,
+        705145.6953384503,
+        1703919.9684885468,
+        1264796.5106962053
+      ],
+      "by_member": [
+        {
+          "member": "the_herta",
+          "damage": 4789130.739348971,
+          "share": 0.6461210763162021,
+          "actions": {
+            "basic": 2,
+            "skill": 10,
+            "ultimate": 4,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 4258777.544070976,
+            "ULT": 437752.6961276916,
+            "BREAK": 38134.64879748837,
+            "BASIC": 54465.85035281483
+          }
+        },
+        {
+          "member": "anaxa",
+          "damage": 1203404.4622240025,
+          "share": 0.1623561829263386,
+          "actions": {
+            "basic": 1,
+            "skill": 17,
+            "ultimate": 5,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 1030972.6081785721,
+            "ULT": 128372.76048464145,
+            "BASIC": 15384.299265769503,
+            "BREAK": 28674.794295018528
+          }
+        },
+        {
+          "member": "tribbie",
+          "damage": 1203976.5237413999,
+          "share": 0.162433362068746,
+          "actions": {
+            "basic": 3,
+            "skill": 1,
+            "ultimate": 4,
+            "follow_up": 10
+          },
+          "by_ability": {
+            "ULT": 150327.0749733095,
+            "FUA": 289491.48291502934,
+            "UNIQUE": 651655.8247067817,
+            "BASIC": 112502.14114627935
+          }
+        },
+        {
+          "member": "hyacine",
+          "damage": 215614.13607021864,
+          "share": 0.029089378688712877,
+          "actions": {
+            "basic": 8,
+            "skill": 7,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "MEMO_SKILL": 133770.20915388403,
+            "BASIC": 81843.92691633462
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 16308.543199386499,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 15542.1040452124,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 43244.273394334756,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 68913.4599669026,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 7,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 68913.4599669026,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 8,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 34656.663741553784,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 9,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 21900.237512870677,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 452602.6268504193,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 23641.372595774068,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 136196.9866001587,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 13,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 31398.189978365503,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 50737.36883305869,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 606838.9261069903,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 113.22463807238925,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 53401.48922079279,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 82094.640528525,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 18,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 82094.640528525,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 19,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 27958.902862939998,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 31678.161461761752,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 172.00983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 514634.3607312944,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 173.6111111111111,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 46356.56939916347,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 73833.3878211862,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 24,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 73833.3878211862,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 25,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 39576.59159583739,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 26,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 34200.057148579675,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 219.35743173100093,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20254.000252684826,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 226.44927614477845,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 39372.90459702301,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 85249.52643351349,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 130789.88084110053,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 31,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 29321.440051336976,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 651818.6734416962,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 75450.4296661576,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 34,
+          "at": 238.04342287463044,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 75450.4296661576,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 35,
+          "at": 274.11234941790707,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20769.338007733262,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 297.00983537381234,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 417294.17004940304,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25940.017684250815,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 38,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 67905.38669954184,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 39,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 35170.59724371252,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 40,
+          "at": 329.22787474574244,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18692.40420695994,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 329.22787474574244,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 329.22787474574244,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 32465.849911195106,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 329.22787474574244,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 45452.189875673146,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 329.22787474574244,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 41455.74165998058,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 339.6739142171677,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 357.06513431194566,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 69805.95355331237,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 47,
+          "at": 357.06513431194566,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 104962.52783689761,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 48,
+          "at": 359.50983537381234,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 42506.553996966,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 359.50983537381234,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 132006.7116596164,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 359.50983537381234,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 34600.79242292182,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 359.50983537381234,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 653930.4143903302,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 383.98279243264864,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25369.42311094998,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 383.98279243264864,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 29656.65124444791,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 422.00983537381234,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 342651.1543686753,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 425.07754084755436,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 77562.17061479152,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 56,
+          "at": 425.07754084755436,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 77562.17061479152,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 57,
+          "at": 425.07754084755436,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 41190.182330536736,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 58,
+          "at": 425.07754084755436,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 34600.79242292182,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 59,
+          "at": 438.7377101195548,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 22832.480799854988,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 438.7377101195548,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 14681.9891215308,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 452.8985522895569,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 19727.747328463553,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 452.8985522895569,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 42209.77249908642,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 476.0868457492609,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 67035.68484606784,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 64,
+          "at": 476.0868457492609,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 67035.68484606784,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 65,
+          "at": 484.5098353738123,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 83916.72728502375,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 66,
+          "at": 484.5098353738123,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 114370.32020593018,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 67,
+          "at": 484.5098353738123,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 30149.837499347443,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 68,
+          "at": 484.5098353738123,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 589873.661600763,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 69,
+          "at": 495.5455639856501,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 19551.57287516267,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 544.0992522848695,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 67474.54104997168,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 71,
+          "at": 544.0992522848695,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 67474.54104997168,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 72,
+          "at": 544.0992522848695,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 34739.75159414236,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 73,
+          "at": 544.0992522848695,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 25312.181922277898,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 74,
+          "at": 547.0098353738123,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 35924.48609392871,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "herta_anaxa",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 17878840.183274526,
+      "per_cycle": [
+        4004305.4106197106,
+        4095569.154567178,
+        1975349.3531634922,
+        3900049.0687890053,
+        3903567.196135141
+      ],
+      "by_member": [
+        {
+          "member": "the_herta",
+          "damage": 11725449.611649467,
+          "share": 0.6558283138868541,
+          "actions": {
+            "basic": 0,
+            "skill": 10,
+            "ultimate": 4,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 10348751.979160015,
+            "ULT": 1338562.9836919627,
+            "BREAK": 38134.64879748837
+          }
+        },
+        {
+          "member": "anaxa",
+          "damage": 1654167.5010060444,
+          "share": 0.09252096243656238,
+          "actions": {
+            "basic": 2,
+            "skill": 16,
+            "ultimate": 5,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 1082257.336815853,
+            "ULT": 396058.22759847157,
+            "BREAK": 143373.97147509264,
+            "BASIC": 32477.96511662451
+          }
+        },
+        {
+          "member": "tribbie",
+          "damage": 3684159.3658796847,
+          "share": 0.20606254813587843,
+          "actions": {
+            "basic": 2,
+            "skill": 2,
+            "ultimate": 6,
+            "follow_up": 12
+          },
+          "by_ability": {
+            "ULT": 724853.2339546628,
+            "FUA": 1057788.1731834514,
+            "UNIQUE": 1691498.0892359694,
+            "BASIC": 203664.09470602582,
+            "BREAK": 6355.774799581395
+          }
+        },
+        {
+          "member": "hyacine",
+          "damage": 815063.704739337,
+          "share": 0.04558817554070542,
+          "actions": {
+            "basic": 9,
+            "skill": 8,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "MEMO_SKILL": 702433.7098279771,
+            "BASIC": 89114.64501832429,
+            "BREAK": 23515.349893035767
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 48925.6295981595,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 46626.3121356372,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 129732.82018300428,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 93442.89167893367,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 7,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 93442.89167893367,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 8,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 103969.99122466135,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 9,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 65700.71253861203,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 957623.4417009575,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 23641.372595774068,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 403810.06298351666,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 84775.11294158688,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 199400.06790744173,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1196386.5752984046,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 16,
+          "at": 113.22463807238925,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 113668.88419854468,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 113.22463807238925,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 147998.41298334004,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 174762.407410819,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 19,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 120397.82356138146,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 20,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 27958.902862939998,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 118223.47841391337,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 172.00983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1231329.7683437269,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 108202.67524178447,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 24,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 108202.67524178447,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 25,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 118729.77478751216,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 26,
+          "at": 187.03411797292395,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 102600.17144573903,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 219.35743173100096,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20254.000252684826,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 226.44927614477848,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 89995.21050748116,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 205952.70729051903,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 350716.4209196528,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 79167.88813860985,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 110835.04339405379,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 234.50983537381234,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1201720.0476222003,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 238.04342287463047,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 96026.06523823898,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 35,
+          "at": 238.04342287463047,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 125654.32486633597,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 36,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20769.338007733262,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 297.00983537381234,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1187103.937833366,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 38,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 28822.241871389797,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 39,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 106695.62804248778,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 40,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 117235.32414570841,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 41,
+          "at": 306.05582941023914,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 87964.32015401093,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 328.86726710481327,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18692.40420695994,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 328.86726710481327,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 328.86726710481327,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 106055.10970990399,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 328.86726710481327,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 154111.0662631551,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 339.6739142171677,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 339.6739142171677,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 147899.98292877767,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 357.0651343119457,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 110647.18755569345,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 49,
+          "at": 357.0651343119457,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 110647.18755569345,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 50,
+          "at": 357.0651343119457,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 384203.49550980446,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 357.0651343119457,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 101726.32972339014,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 357.0651343119457,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1317327.859369933,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 383.62218479171946,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 22832.480799854988,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 383.62218479171946,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 176177.87423794545,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 419.5651343119457,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1043101.9124451275,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 425.0775408475544,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 27840.584538021358,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 57,
+          "at": 425.0775408475544,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 131356.0254276476,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 58,
+          "at": 425.0775408475544,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 113948.478828586,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 59,
+          "at": 425.0775408475544,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 95498.18708726423,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 425.0775408475544,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 134251.07460093667,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 438.37710247862566,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25369.42311094998,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 438.37710247862566,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 105120.9679981588,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 452.89855228955696,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 476.08684574926093,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 97874.65767485145,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 65,
+          "at": 476.08684574926093,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 97874.65767485145,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 66,
+          "at": 476.08684574926093,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 343110.9606177905,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 67,
+          "at": 476.08684574926093,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 90449.51249804234,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 68,
+          "at": 476.08684574926093,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1196214.2044237305,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 69,
+          "at": 495.184956344721,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 17596.415587646406,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 533.8699223483875,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18261.558557389788,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 71,
+          "at": 533.8699223483875,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 72,
+          "at": 533.8699223483875,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 93422.13954188893,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 73,
+          "at": 533.8699223483875,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 141298.8652489765,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 74,
+          "at": 533.8699223483875,
+          "cycle": 5,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 108921.16331919139,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 538.586845749261,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1220247.501990924,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 110647.18755569345,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 77,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 140275.4471837905,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 78,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 123570.54699161022,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 79,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 103802.37726876544,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "herta_anaxa",
+      "enemy_count": 5,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 31043908.53783494,
+      "per_cycle": [
+        5784619.930631334,
+        7640613.178973619,
+        8071118.710676096,
+        4378944.875977491,
+        5168611.841576398
+      ],
+      "by_member": [
+        {
+          "member": "the_herta",
+          "damage": 20803249.940404054,
+          "share": 0.6701234129410598,
+          "actions": {
+            "basic": 1,
+            "skill": 12,
+            "ultimate": 6,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 17595739.324788533,
+            "ULT": 3140778.8772854386,
+            "BREAK": 45925.59855181395,
+            "BASIC": 20806.139778239958
+          }
+        },
+        {
+          "member": "anaxa",
+          "damage": 1909852.95349489,
+          "share": 0.06152102114227163,
+          "actions": {
+            "basic": 0,
+            "skill": 18,
+            "ultimate": 5,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 1228254.7064345526,
+            "ULT": 601123.8243614163,
+            "BREAK": 80474.42269892296
+          }
+        },
+        {
+          "member": "tribbie",
+          "damage": 6783600.149432925,
+          "share": 0.21851630380773007,
+          "actions": {
+            "basic": 4,
+            "skill": 0,
+            "ultimate": 8,
+            "follow_up": 14
+          },
+          "by_ability": {
+            "ULT": 1553300.3075938374,
+            "FUA": 1954714.2545847753,
+            "UNIQUE": 2899758.173695092,
+            "BASIC": 364346.0139212699,
+            "BREAK": 11481.399637953487
+          }
+        },
+        {
+          "member": "hyacine",
+          "damage": 1547205.4945031104,
+          "share": 0.049839262108939825,
+          "actions": {
+            "basic": 9,
+            "skill": 9,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "MEMO_SKILL": 1371064.6129589193,
+            "BASIC": 86630.84001586205,
+            "BREAK": 89510.04152832969
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 81542.71599693249,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 77710.52022606201,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 54.75491768690617,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 216221.3669716738,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 117972.32339096474,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 7,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 117972.32339096474,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 8,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 173283.31870776892,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 9,
+          "at": 68.0124065356087,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 109501.18756435337,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1407824.470407619,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 711989.5115635335,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 141291.85490264476,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 242315.53113731067,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 96.15384615384616,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1446130.32731865,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 15,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 29030.67883375047,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 109.50983537381235,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 444228.2047924912,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 113.22463807238925,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 113668.88419854468,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 144479.16923181913,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 19,
+          "at": 119.02171143731523,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 209457.5419962551,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 20,
+          "at": 158.65384615384616,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1851516.5720892607,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 27958.902862939998,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 164.2647530607185,
+          "cycle": 2,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 300481.65660953044,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 145868.4892563927,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 24,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 153468.50195607706,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 25,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 203637.75103172153,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 26,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 183160.30606239336,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 247000.41273974214,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 623782.1693422636,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 183160.30606239336,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 187.03411797292392,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1894445.9636483358,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 219.35743173100093,
+          "cycle": 2,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20254.000252684826,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 226.44927614477848,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 89995.21050748116,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 238.04342287463047,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 124146.74377693617,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 34,
+          "at": 238.04342287463047,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 124146.74377693617,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 35,
+          "at": 249.53411797292395,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1467589.448998526,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 36,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 20769.338007733262,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 164493.6395500552,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 237224.0408347466,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 40,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 309406.23031943874,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 632130.3943365392,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 176037.05285181344,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 274.1123494179071,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1697757.805479974,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 141057.72828588847,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 45,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 141057.72828588847,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 46,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 196211.05355695664,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 47,
+          "at": 306.0558294102392,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 168822.41953821454,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 328.8672671048133,
+          "cycle": 3,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25958.372768979076,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 328.8672671048133,
+          "cycle": 3,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 177761.91970529032,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 336.6123494179072,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1833391.9621958141,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 336.6123494179072,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 238082.89934876407,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 339.6739142171678,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 93092.04275611497,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 339.6739142171678,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 536103.3281035997,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 54,
+          "at": 339.6739142171678,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 145456.31680642965,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 339.6739142171678,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1136304.4379438602,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 357.06513431194577,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 117199.68815269507,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 57,
+          "at": 357.06513431194577,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 117199.68815269507,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 58,
+          "at": 383.6221847917195,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18413.29096762499,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 59,
+          "at": 383.6221847917195,
+          "cycle": 4,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 106358.82986737891,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 402.1739142171678,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1212821.9661314527,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 410.35353535353545,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 186955.8945432066,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 422.97979797979804,
+          "cycle": 4,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 14727.063352733698,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 422.97979797979804,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 493251.0872626789,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 422.97979797979804,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 109323.22299765184,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 65,
+          "at": 422.97979797979804,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1517979.953638544,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 66,
+          "at": 425.0775408475545,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 105475.29249822011,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 67,
+          "at": 425.0775408475545,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 100939.05917881546,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 68,
+          "at": 425.0775408475545,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 167615.7462403258,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 69,
+          "at": 425.0775408475545,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 110684.09299347323,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 452.898552289557,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 67589.87645912915,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 71,
+          "at": 452.898552289557,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 145159.46622094853,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 72,
+          "at": 476.086845749261,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 99660.0600446841,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 73,
+          "at": 476.086845749261,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 99660.0600446841,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 74,
+          "at": 477.7347156667042,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 16363.403725259663,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 477.7347156667042,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 477.7347156667042,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 132367.24858718138,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 77,
+          "at": 477.7347156667042,
+          "cycle": 5,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 166765.19937074938,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 78,
+          "at": 485.479797979798,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1277146.0037258777,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 79,
+          "at": 485.479797979798,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 507645.2587704906,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 80,
+          "at": 485.479797979798,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 130590.0875316727,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 81,
+          "at": 485.479797979798,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1580877.189706598,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 82,
+          "at": 505.0505050505051,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 181375.12157176764,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 83,
+          "at": 532.4896333536103,
+          "cycle": 5,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18413.29096762499,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 84,
+          "at": 532.4896333536103,
+          "cycle": 5,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 211517.67848024936,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 85,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 109060.91691299339,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 86,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 114641.68988443236,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 87,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 151686.134696413,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 88,
+          "at": 544.0992522848696,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 127241.6237488093,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 89,
+          "at": 547.9797979797979,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 30851.531126830167,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "herta_anaxa",
+    "ratios": []
+  },
+  "warnings": []
+}

@@ -1,0 +1,114 @@
+# HSR decision framework — project notes for Claude
+
+The user's goal: optimal Honkai: Star Rail team and build decisions for their own account.
+1. Relic data from the game (done: Reliquary Archiver export).
+2. Accurate team-fight simulation (in progress: NouSR + our kits).
+3. "Is this relic worth levelling for X", best sets/main stats, and one-off questions such as Relic Recon.
+
+The user wants **trustworthy** answers: every number should trace to game text, Fribbels' kernel, or an in-game
+observation. Record checks in `framework/validation/ledger.md` and open guesses in `framework/validation/assumptions.md`.
+
+## Layout
+- `archive_output-*.json`: Reliquary Archiver exports (newest one is used). Format v4: exact substat `count`/`step`;
+  3-liners carry their decided 4th line in `preview_substats`; `recon_relics` lists Relic Recon event pieces.
+- `tools/nousr/`: NouSR (MIT, deterministic expected-value timeline sim, Fribbels damage kernel as submodule). **Our
+  local fork**: we add kits, stages, modes and periods here. Its CLAUDE.md "Maintainer: Smitty" rules are for that
+  maintainer's sessions, not ours; its engineering rules (game text first, IN-GAME CHECK notes, mutation-checked tests)
+  do apply. DESIGN.md "Stages" / "Period modules" and `docs/` describe what we added.
+  - Datamine (DimbreathBot/TurnBasedGameData @ 957e082, game 4.7.0), all fetched by ONE helper,
+    `node tools/gamedata/fetch.mjs [commit] [--stages | --needs | --extra <paths>]` (plain HTTPS; `--stages`/`--needs` also fetch
+    every config / AI / ability file the stage enemies reference, `stages/needs.mjs`; the generator fails on a missing one): `.gamedata/` base
+    tables (+ `ld/` collab tables); `.gamedata-merged/` = base + `*LD` rows (Archer 1015, Rin 1508): the data dir for
+    `kit-text.mjs` / `lc-text.mjs`; `.gamedata-stages/` extra files for the stage generator, paths mirroring the datamine.
+    We hold ~26 of 2,317 ExcelOutput tables: when a rule "should be in the data", fetch the table with `--extra`.
+  - Stage data: `tools/gamedata/stages/` (`periods.mjs`, `build-stages.mjs --check`, `dump.mjs`) -> `data/stages/`;
+    stage buffs: `tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/`.
+  - Known baseline test noise: `src/levels/levelTables.test.ts` regeneration test fails (our datamine commit is newer
+    than NouSR's pin); occasional timeouts under load.
+- `tools/FiniteHSR/`: reference only (no license: read, never copy). Its Phainon and The Herta Enhanced Skill are wrong.
+- `framework/`: our code; `README.md` has the layout table and how to run everything.
+  - `nousr/`: scenarios + results; `run.cjs [regex] [--check]` runs them (`--check` compares with the stored results).
+  - `optimizer/`: Starward roster/relic optimizer + Relic Recon (team-sim scored); `runs/`, `recommendations-2026-12.md`.
+  - `relics/`: relic tools on Fribbels' kernel (`outcomes.ts`, `oracle.ts`, `evaluate.ts`, `predict.ts`, `show.mjs`,
+    `recon.ts` / `recon2.ts` / `orderstats.ts`).
+  - `endgame/`: research, `stage-sim-spec.md`, `data-report.md`, **`new-reset.md` (runbook for each new MoC / PF / AS)**.
+  - `validation/`: ledger, assumptions, test plans. `archive/`: superseded tools/outputs (see its README).
+  - `teams.json` (the account's teams), `phainon-design.md`, `kit-text-*.txt` (game-text dumps).
+
+## Running things (Windows, PowerShell)
+Node 26 comes from fnm. In tool shells, prepend `$env:Path += ";$env:APPDATA\fnm\aliases\default";`. From `tools/nousr`:
+`npm test`, `npm run typecheck`, `npm run build`; framework bundles:
+`node node_modules/vite/bin/vite.js build --config ../../framework/{relics,optimizer}/vite.config.ts`.
+Edit files with Python / the Edit tool, never PowerShell 5.1 `Get-Content`/`Set-Content` (reads UTF-8 as ANSI, writes a BOM:
+it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash into one inside heredocs: build backslashes with `chr(92)`.
+
+## Decisions so far
+- The stack: NouSR (MIT) + Fribbels' kernel, extended with our kits. FiniteHSR is reference only. StarRailSim
+  (closed) is an outside cross-check. The cowaii calculator's license forbids using its code.
+- The Herta Enhanced Skill: the in-game check (2026-12-04, 175,300 total) confirmed NouSR/Fribbels' reading.
+- Phainon: the transformation is one countdown at 60% (E1 66%) of base SPD 94, with the 8 extra turns spaced evenly
+  (≈161 AV at E1). Khaslana keeps all team buffs, frozen through the transformation (ledger 24). See
+  `framework/phainon-design.md`.
+- Relic scoring: a damage-only score is invalid for gear choices (it trades away SPD/ERR). Gear decisions come from the
+  team-sim optimizer (`framework/optimizer`), not the static evaluator.
+- Relic Recon (ends 2026-12-23 03:59 UTC+8): ~120 boxes unopened; only 6 stored slots in total. Target a decision
+  around 2026-12-20 (`optimizer --recon`, `runs/recon-2026-12.json`).
+- Stages: decisions in `framework/endgame/stage-sim-spec.md` ([D] items). Targeting default (highest-hp) kept:
+  sensitivity ≤ 1 cycle, so no playbook.
+
+## Current state (2026-12-05)
+- **2026-12-05 latest:** recommendations in `framework/optimizer/recommendations-2026-12.md` (MoC: Archer+Robin n1 / Elation n2 /
+  Herta+DHPT n3 = 15 game cycles vs current 21; PF: 97,960 3★ with Rin Vonwacq pieces etc., UNVALIDATED; AS: keep roster,
+  Herta n2 → Unstoppable Momentum; Recon: all boxes on The Herta, gain < error bar). Predictions P20–P26 in the ledger await
+  the user's in-game checks (P22 = cheap PF A/B). Empty-field crash fixed in NouSR (no bundle hot-fix). Runbook:
+  `framework/endgame/new-reset.md`.
+- Kits registered and independently reviewed: Sparkle (buffed), Archer, Rin Tohsaka, Robin (1309), Phainon, Sparxie,
+  Pearl, Yao Guang, Silver Wolf LV.999, + their light cones / relic sets. Elation path modelled (`src/battle/elation.ts`,
+  `docs/elation.md`). Open Elation checks: `framework/validation/elation-checklist.md`.
+- Engine: real stages (HP / death / waves / Voracity / boss phases / enemy mechanics as data primitives), PF / AS rules and
+  scoring (`src/modes/`), Cacophony / Finality's Axiom as data (`data/stage-buffs/`). Suite 2742/2743 (known levelTables).
+- Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`): AS n1 −0.4%, n2 −3.7%; Phainon MoC n3 sim 1–2
+  cycles optimistic; Elation MoC ~1 cycle pessimistic; other MoC teams and all of PF unanchored (nominal bars).
+- Advice given: `framework/optimizer/recommendations-2026-12.md` (MoC: Archer + Robin on node 1, Herta + DHPT on node 3).
+- All in-game test sessions A–F are done; `framework/validation/test-plan.md` lists what is left.
+- History of how we got here: `framework/archive/CLAUDE-2026-12-05-before-condense.md` and the ledger.
+
+## Working agreements
+- **I'm the long-term maintainer (user, 2026-12-05).** The base will be reused for many resets of MoC / PF / AS:
+  keep it simple, modular, extensible. Period content (stages, period rules, Cacophony / Finality's Axiom options,
+  boss phases) = DATA generated from the datamine via one pipeline on generic tested primitives; bespoke code only
+  behind documented hooks. Consolidate rather than add parallel tools; review agents' output for sprawl. New reset:
+  follow `framework/endgame/new-reset.md`.
+- **Falsifiable predictions first.** Before recommending an action, write a concrete prediction the user can check
+  in-game (character-screen stats via `framework/relics/predict.ts`, a hit's damage on a known enemy, cycles used)
+  into `framework/validation/ledger.md` "Open predictions", with the command that produced it. Fill in the observed
+  value when the user reports it; investigate every miss before building on that part.
+- Every new kit gets an independent review pass (a fresh agent with only game text + code), an entry in the
+  validation ledger, and its IN-GAME CHECKs in the assumptions list.
+- Ask the user for short recordings for in-game checks. They are happy to record; give exact steps.
+- Account details: Sparkle is the buffed version (ability_version 1). Archer E1, Rin E0, Phainon E1, The Herta E2.
+  Scenarios follow the newest export (`"account": "../../archive_output-*.json"`); anchors of recorded runs stay pinned
+  to 2026-12-04T20-38-19 (ledger 50). A new export changes results: `run.cjs --check` shows what moved.
+- **Max traces rule (user, 2026-12-04):** any character the user uses for anything has max traces and ability levels.
+  Every scenario member sets `"levels": "max"`; the predictor assumes max too.
+- Extra options the user showed (generalist supports): Ruan Mei, Bronya, original Silver Wolf (1006, ability_version 1
+  = Nova Flare buffed). No Ruan Mei / Bronya kits yet.
+- **MoC Starward target (user):** 45-cycle pool, full stars need ≥33 left → **≤12 cycles used over the 3 nodes**. The results
+  screen's "Cycles Used" counts cycle boundaries crossed: game = NouSR cycle − 1 (ledger 42).
+- **Game rule (user):** loadouts exist, so relics/light cones are only exclusive *within one endgame mode's roster*
+  (up to 12 characters fielded together); otherwise any character may use any relic. Optimize per roster.
+  Sparkle is in both the Phainon and Archer teams → those two teams can't share a roster as-is.
+- **Rosters are a decision variable** (user): currently fields Elation + The Herta + Archer ("Phainon E1S1 feels like a
+  brick" without E2) but wants the maths to pick teams/flex sustains.
+- **Targeting default is an assumption to measure** (user): report the sensitivity (team × stage × targeting) before
+  trusting the default; if targeting matters, the optimizer searches it and outputs a per-step playbook.
+- Engine rulings from the user's recordings: allies made ready by one ability keep their previous bar order (EN1, ledger
+  20/23); Aha Instant order = Participant ID = `PriorityValue` in `ElationSkill` (fixed per character); enemy abilities
+  give Coreflame, none while transformed (ledger 9, 17).
+- Optional enemy: `tools/nousr/data/enemies/generic-moc-blast.json` (generic-moc with a Blast); generic-moc stays the baseline.
+- **AS period id:** the live "Navigator's Netherveil" is datamine group **3022** (11-16 → 12-28); our `as-3023-*` stage files come from 3023 (12-28 → 01-28), which has identical stages and buffs. Content correct, label off; fix the naming at the next reset (see `framework/endgame/new-reset.md`).
+- **Git (user, 2026-12-05):** the project is a git repo (`main`); `tools/nousr` is a submodule on our branch
+  `hsr-framework` (upstream `main` untouched). Commit at logical checkpoints (NouSR first, then the parent so it records
+  the new submodule commit); never push (the user will publish to GitHub). Never commit exports (`archive_output-*.json`,
+  personal), `tools/FiniteHSR` (no license), datamine copies (`.gamedata*`), builds (`dist/`). Keep absolute paths and
+  personal details out of committed files (outputs record paths relative to the repo).

@@ -1,0 +1,125 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "The Herta / Anaxa / Tribbie / Hyacine on the account's own builds - Apocalyptic Shadow \"Navigator's Netherveil\" node 2",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 20,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    },
+    "notes": "Real stage (data/stages) with the Apocalyptic Shadow rules of src/modes/apocalypticShadow.ts: 2,000 AV timer (community value), Steadfast Safeguard, Ruinous Embers (+25% Skill / +15% Elation DMG taken), Boss phases at full HP, and the score (stage.score in the result). 20 cycles cover the 2,000 AV timer; the battle ends when it runs out."
+  },
+  "enemies": {
+    "stage": "as-3023-4-node2",
+    "targeting": "highest-hp",
+    "notes": "Primary target: highest rank, then highest current HP, kept until defeated."
+  },
+  "teams": [
+    {
+      "id": "herta_anaxa",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "levels": "max"
+        },
+        {
+          "key": "anaxa",
+          "character": "1405",
+          "levels": "max"
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "levels": "max"
+        },
+        {
+          "key": "hyacine",
+          "character": "1409",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "tribbie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "hyacine",
+          "use": "ultimate"
+        },
+        {
+          "unit": "anaxa",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "the_herta",
+          "use": "basic"
+        },
+        {
+          "unit": "anaxa",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "anaxa",
+          "use": "basic"
+        },
+        {
+          "unit": "tribbie",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "tribbie",
+          "use": "basic"
+        },
+        {
+          "unit": "hyacine",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "hyacine",
+          "use": "basic"
+        }
+      ]
+    }
+  ],
+  "notes": "Account's own builds and light cones (Into the Unreachable Veil, If Time Were a Flower modules now exist)."
+}
