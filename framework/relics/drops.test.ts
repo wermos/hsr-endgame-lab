@@ -18,8 +18,10 @@ const byId = (id: string) => domains.find(d => d.id === id)!
 // The hash below was computed from framework/relics/recon.ts `randomRelic` as committed BEFORE drops.ts existed (git
 // HEAD 2026-12-06, built bundle dist/recon.js): 100 seeds (1000003 * s, the seed scheme of recon.ts), one relic per slot
 // each, set '122' for cavern slots / '322' for planar, uid `g<s>:<slot>`, JSON.stringify of the 600 relics.
-const RECON_GOLDEN_SHA256 = 'c9e2dcf648ddecf66d5626b852790219a3a06505e8a2bae3bbfc1fcefad15620'
-test('recon draws unchanged: a seeded draw gives the same relics as before drops.ts', () => {
+// Re-pinned 2026-12-06 when Feet odds moved to the community count (SPD 0.124, FD5); only Feet draws changed (the pick
+// consumes the same random numbers). Before: c9e2dcf648ddecf66d5626b852790219a3a06505e8a2bae3bbfc1fcefad15620.
+const RECON_GOLDEN_SHA256 = '5d13aa0df5d6f68afe331dab56dca789bc1540d5d60ec610681b1bc3a9b07c07'
+test('recon draws pinned: a seeded draw gives the same relics (golden hash)', () => {
   const out = []
   for (let s = 1; s <= 100; s++) {
     const r = rng(1000003 * s)
@@ -140,9 +142,9 @@ for (const id of ['cavern-1204', 'planar-1012']) {
     // Slot uniform: 1/4 per cavern slot, 1/2 per planar slot (Fribbels probabilityOfCorrectSlot).
     assert.equal(s.slots.size, s.d.slots.length)
     for (const slot of s.d.slots) near(s.slots.get(slot) ?? 0, N, 1 / s.d.slots.length, slot)
-    // Main stat per slot: Fribbels probabilityOfCorrectStat, e.g. Body CRIT Rate 0.1, Feet SPD 0.1, Sphere element 0.64 / 7, Rope ERR 0.05.
+    // Main stat per slot: Fribbels probabilityOfCorrectStat, e.g. Body CRIT Rate 0.1, Feet SPD 0.124 (community count, FD5), Sphere element 0.64 / 7, Rope ERR 0.05.
     const want: Record<string, Record<string, number>> = {
-      Head: { HP: 1 }, Hands: { ATK: 1 }, Feet: { HP: 0.3, ATK: 0.3, DEF: 0.3, SPD: 0.1 },
+      Head: { HP: 1 }, Hands: { ATK: 1 }, Feet: { HP: 0.292, ATK: 0.292, DEF: 0.292, SPD: 0.124 },
       Body: { HP: 0.2, ATK: 0.2, DEF: 0.2, 'CRIT Rate': 0.1, 'CRIT DMG': 0.1, 'Effect Hit Rate': 0.1, 'Outgoing Healing Boost': 0.1 },
       'Planar Sphere': { HP: 0.12, ATK: 0.12, DEF: 0.12, 'Physical DMG Boost': 0.64 / 7, 'Fire DMG Boost': 0.64 / 7, 'Ice DMG Boost': 0.64 / 7,
         'Lightning DMG Boost': 0.64 / 7, 'Wind DMG Boost': 0.64 / 7, 'Quantum DMG Boost': 0.64 / 7, 'Imaginary DMG Boost': 0.64 / 7 },

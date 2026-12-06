@@ -28,6 +28,9 @@ const FRIBBELS = 'Fribbels hsr-optimizer @ 31644d9, src/lib/relics/estTbp/estTbp
 /** Where each number below comes from. */
 export const SOURCES = {
   MAIN_ODDS: `${FRIBBELS} probabilityOfCorrectStat (options match the datamine's RelicMainAffixConfig groups 51-56)`,
+  MAIN_ODDS_FEET: 'Feet SPD 0.124 (HP% / ATK% / DEF% 0.292 each): the live community sheet docs.qq.com/sheet/DYkFxSVFNSGp5YlVv ' +
+    '(孤胆飞客, tab 遗器主属性, 2024-02-25): SPD 615 of 4,949 Feet = 12.43%; English copy 71 of 511 = 13.9%; Fandom wiki Relic/Stats 12%. ' +
+    'Fribbels (estTbp) has 0.1. Read 2026-12-06 (framework/relics/drop-rates-research-2026-12.md)',
   SUB_WEIGHT: `${FRIBBELS} substatLineWeight (Fribbels cites docs.qq.com/sheet/DYkFxSVFNSGp5YlVv; keys match RelicSubAffixConfig group 5)`,
   FOUR_LINE_CHANCE: `${FRIBBELS} scoreTbp: "80% vs 20% to get a 3 liner vs a 4 liner" (pSubUpgrade = 0.8 * three + 0.2 * four). ` +
     'Community count (Bilibili 孤胆飞客 sheet, 2023 game 1.x, English copy): 221 of 1,152 drops = 19.2% (95% 17.0-21.6%); the ' +
@@ -48,7 +51,8 @@ export const MAIN_ODDS: Record<string, Array<[string, number]>> = {
   Head: [['HP', 1]],
   Hands: [['ATK', 1]],
   Body: [['HP', 0.2], ['ATK', 0.2], ['DEF', 0.2], ['CRIT Rate', 0.1], ['CRIT DMG', 0.1], ['Effect Hit Rate', 0.1], ['Outgoing Healing Boost', 0.1]],
-  Feet: [['HP', 0.3], ['ATK', 0.3], ['DEF', 0.3], ['SPD', 0.1]],
+  // Feet: community count, not Fribbels' 0.3 / 0.1 (SOURCES.MAIN_ODDS_FEET, assumptions.md FD5).
+  Feet: [['HP', 0.292], ['ATK', 0.292], ['DEF', 0.292], ['SPD', 0.124]],
   'Planar Sphere': [['HP', 0.12], ['ATK', 0.12], ['DEF', 0.12], ...ELEMS.map(e => [`${e} DMG Boost`, 0.64 / 7] as [string, number])],
   'Link Rope': [['HP', 0.8 / 3], ['ATK', 0.8 / 3], ['DEF', 0.8 / 3], ['Break Effect', 0.15], ['Energy Regeneration Rate', 0.05]],
 }
