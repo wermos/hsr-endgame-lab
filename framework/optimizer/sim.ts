@@ -11,6 +11,7 @@ import type { MessagePort } from 'node:worker_threads'
 import { loadScenarioFile, parseScenario, resolveAccountPath } from '../../tools/nousr/src/scenario/load'
 import { runTeam } from '../../tools/nousr/src/run/run'
 import { FribbelsKernel } from '../../tools/nousr/src/kernel/fribbels/fribbelsKernel'
+import { memoizeKernel } from '../../tools/nousr/src/kernel/memo'
 import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/types'
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
@@ -196,7 +197,8 @@ export interface WorkerConfig { role: 'sim-worker', teams: TeamRef[] }
 /** Worker side: called from the bundle's entry when it runs as a worker. */
 export function workerMain(port: MessagePort, cfg: WorkerConfig): void {
   const loaded = cfg.teams.map(t => { const sc = loadScenario(t.scenarioPath, t.overrides); return { sc, team: findTeam(sc, t.teamId) } })
-  const kernel = new FribbelsKernel()
+  // Kernel answers memoized across this worker's sims (exact; NouSR src/kernel/memo.ts, perf-2026-12.md).
+  const kernel = memoizeKernel(new FribbelsKernel())
   port.on('message', (tasks: SimTask[]) => port.postMessage(tasks.map(t => runTask(loaded[t.team].sc, loaded[t.team].team, kernel, t))))
 }
 
@@ -229,7 +231,7 @@ export class SimPool {
     if (size === 0) {
       this.inline = {
         loaded: cfg.teams.map(t => { const sc = loadScenario(t.scenarioPath, t.overrides); return { sc, team: findTeam(sc, t.teamId) } }),
-        kernel: new FribbelsKernel(),
+        kernel: memoizeKernel(new FribbelsKernel()),
       }
     }
   }
