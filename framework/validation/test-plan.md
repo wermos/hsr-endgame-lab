@@ -30,6 +30,9 @@ scoring, every relic move through the benefit check). PF nodes can be replayed; 
 aims her Enhanced Skill at the enemy with the most Interpretation (her usual play). Record through the score screen.
 Optional A/B (it also tests the new Herta kit): the same with **Herta** instead of Anaxa, Herta on **The Birth of the Self**
 (the sim assumes level 80; yours is 70, so level it first or tell me you didn't).
+Optional second A/B (tests Dan Heng PT's Technique): The Herta / Herta / Tribbie / **Dan Heng PT** instead of Hyacine, with
+**The Herta as the overworld leader** when the fight starts and Dan Heng PT's Technique used (the leader becomes his Bondmate).
+All three line-ups are within 1% of each other in the sim, so pick whichever you like if you only do one.
 
 ## Session J: Memory of Chaos 1036 (predictions P32–P34 in `ledger.md`)
 From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Record each node through the results screen
@@ -53,8 +56,14 @@ Optional A/B: one run on current relics first (the sim says the moves are what g
 
 **J2, Node 2: Elation.** Sparxie / Yao Guang / Pearl / Silver Wolf LV.999, Pearl's Technique on **Yao Guang**. Current relics.
 
-**J3, Node 3: The Herta + Dan Heng PT.** The Herta / Anaxa / Tribbie / Dan Heng PT, current relics. **The Herta aims her
-Enhanced Skill at the boss** every time (the optimizer's pick for this node), even when an add has more Interpretation.
+**J3, Node 3: The Herta + Dan Heng PT, with an A/B on his Technique.** The Herta / Anaxa / Tribbie / Dan Heng PT, current
+relics. **The Herta aims her Enhanced Skill at the boss** every time (the optimizer's pick for this node), even when an add has
+more Interpretation.
+1. Use Dan Heng PT's Technique, with **Anaxa as the overworld leader** when the fight starts (the leader becomes his Bondmate;
+   the sim prefers Anaxa to The Herta here by about 110 AV).
+2. Replay **without** his Technique (enter the fight without using it; anyone leads).
+This node is the noisiest one we have: the two runs differ by only 21 AV in the sim but sit either side of a cycle boundary, so
+the pair tells me how much the node really jitters.
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (predictions P35–P37 in `ledger.md`)
 From the final AS run (`framework/optimizer/runs/starward-as-3023-4.log`, 2026-12-06; per-node error bars). **No relic
@@ -72,7 +81,9 @@ the boss mechanics off the video, so these clips are the anchors that narrow eac
    (AS8: the HUD's remaining-AV counter shows when).
 
 **K2, Node 3 (Silver Knight of Virtuous Gallantry): no anchor at all yet.**
-1. Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**.
+1. Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**. Use Dan Heng PT's Technique with **Phainon as the
+   overworld leader** when the fight starts, so Phainon is his Bondmate from the first turn (the sim: about 140 points more than
+   with Sunday or Sparkle leading).
 2. Let it play out; I read his first turns, which statues he summons and when, the Speartip blast when one dies, and which
    statue gets marked Soulfreed (AS11).
 

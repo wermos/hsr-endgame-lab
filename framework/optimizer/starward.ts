@@ -63,11 +63,15 @@ export const DEFAULT_CANDIDATES_ABS = DEFAULT_CANDIDATES.map(c => resolve(HERE, 
 const NODES = 3
 /**
  * Play choices searched per team x node by default (kit options with a finite domain): Pearl's Technique target (user's
- * recording, ledger 41) and The Herta's Enhanced Skill aim (user, 2026-12-06: most stacks vs the boss).
+ * recording, ledger 41), The Herta's Enhanced Skill aim (user, 2026-12-06: most stacks vs the boss) and Dan Heng PT's
+ * Technique Bondmate (the overworld leader at battle start; every other member, ledger 64).
  */
 const DEFAULT_KIT_VARIANTS = [
   'elation:pearl.technique_target=sw|sparxie|yaoguang',
   ...['herta_anaxa', 'herta_dhpt', 'herta_herta', 'herta_herta_dhpt'].map(t => `${t}:the_herta.aim=most-stacks|boss`),
+  'herta_dhpt:dhpt.technique_bondmate=the_herta|anaxa|tribbie',
+  'herta_herta_dhpt:dhpt.technique_bondmate=the_herta|herta|tribbie',
+  'phainon_dhpt_sunday_sparkle:dhpt.technique_bondmate=phainon|sunday|sparkle',
 ].join(';')
 /** Simulated cycles per node: MoC runs to the cap; PF (4-cycle limit) and AS (2,000 AV timer) end themselves. */
 export const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
@@ -317,6 +321,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       })
       indep.set(i, { best: r.safe.best, res: r.safe })
     }))
+    // Entry order, not search-finish order, so settingsOptimized / independent.entries are the same on every run.
+    const searched = [...indep].sort((a, b) => a[0] - b[0])
+    indep.clear()
+    for (const [i, x] of searched) indep.set(i, x)
     await judge.evaluate([...indep.values()].map(x => x.best))
     // Settings re-checked on the optimized build: the same relics under the node's other settings.
     const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(Object.entries(b).map(([k, s]) => [rosterKey(to, splitKey(k)[1]), { ...s }]))
@@ -327,7 +335,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     })
     if (others.length) {
       await judge.evaluate(others.map(o => o.b))
-      for (const [i] of [...indep]) {
+      for (const [i] of searched) {
         const c = chosen.findIndex(p => p.includes(i)), n = nodeOfEntry(i)
         let best = i
         for (const o of others.filter(o => o.i === i)) if (better(judge.teamEval(o.b, o.j), judge.teamEval(indep.get(best === i ? i : best)!.best, best))) { indep.set(o.j, { best: o.b }); best = o.j }

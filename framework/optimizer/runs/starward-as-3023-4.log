@@ -1,4 +1,4 @@
-﻿Starward roster optimizer — AS as-3023-4, nodes as-3023-4-node1, as-3023-4-node2, as-3023-4-node3; most points over the 3 nodes; Starward lines 6,000 / 7,800 / 9,900, Prismatic 10,200
+Starward roster optimizer — AS as-3023-4, nodes as-3023-4-node1, as-3023-4-node2, as-3023-4-node3; most points over the 3 nodes; Starward lines 6,000 / 7,800 / 9,900, Prismatic 10,200
   node 1: wave 1: the-long-suffering-conductor-501402404; period none; Big Help on; targeting highest-hp
     buffs: 3111094 "Magic Time", 3111095 "Empire of Wealth", 3111096 "Demon City's Collapse"
   node 2: wave 1: guide-of-withering-and-decay-401403604; period none; Big Help off; targeting highest-hp
@@ -9,9 +9,10 @@
   current roster: elation + herta_anaxa + archer_fuxuan; simulated up to 21 cycles per node
   kit variants searched for elation: pearl.technique_target in {sw, sparxie, yaoguang}
   kit variants searched for herta_anaxa: the_herta.aim in {most-stacks, boss}
-  kit variants searched for herta_dhpt: the_herta.aim in {most-stacks, boss}
+  kit variants searched for herta_dhpt: the_herta.aim in {most-stacks, boss}; dhpt.technique_bondmate in {the_herta, anaxa, tribbie}
   kit variants searched for herta_herta: the_herta.aim in {most-stacks, boss}
-  kit variants searched for herta_herta_dhpt: the_herta.aim in {most-stacks, boss}
+  kit variants searched for herta_herta_dhpt: the_herta.aim in {most-stacks, boss}; dhpt.technique_bondmate in {the_herta, herta, tribbie}
+  kit variants searched for phainon_dhpt_sunday_sparkle: dhpt.technique_bondmate in {phainon, sunday, sparkle}
   not modelled: as-3023-4-node1: the-long-suffering-conductor-501402404: mechanics not modelled: steadfast-safeguard
   not modelled: as-3023-4-node2: guide-of-withering-and-decay-401403604: attack skill02 ("distribute") runs as its fallback aoe (total multiplier split evenly over all allies; /4 assumes 4 allies alive)
   not modelled: as-3023-4-node2: guide-of-withering-and-decay-401403604: mechanics not modelled: steadfast-safeguard, dot:unremovable-atrophy
@@ -20,16 +21,16 @@
   not modelled: as-3023-4-node3: silver-knight-of-virtuous-gallantry-302401304: not run: Skill09 "Strength of Honor" (unselectable until its next turn or until no statue is left), The Shield's Taunt (Skill15: position k taunts ally k) and its Weakness change, the statues' per-position Weakness (Physical + Imaginary / Fire + Ice, RES -20%), Wreath stacks for Undeniable Fate (+100% per stack), Regain Enhancement (+8% DMG per collected mark), PowerAdd on later Skill14s, the stance flip on a break (AIFlag 1, Lance <-> Shield), the Speartip assist hits inside Sweeping Lance (Config/ConfigAbility/Monster/Monster_W2_Argenti_00_Ability_IF.json: Skill09_IF_BOSS_Modifier, Config/ConfigAbility/Monster/Monster_W2_ArgentiTotem_00_Ability_IF.json MCommon_CTRL_Taunt_ArgentiTotem_02_IF / _WeaknessChange0N, Argenti_AddWeaknessToAllSummons, Monster_W2_Argenti_00_IF_FlowerPower, MMonster_W2_Argenti_00_IF_AIController OnBeingBreak)
   error bars: AS node 1 +-5% (anchor +0.7%, ledger 56); AS node 2 +-10% (anchor -9.8%, ledger 56, AS9); AS node 3 unanchored: nominal +-5%
 
-(0) Settings on current builds (135 sims, 19 s so far); best per team x node kept (ties keep the first = the scenario's own):
+(0) Settings on current builds (225 sims, 16 s so far); best per team x node kept (ties keep the first = the scenario's own):
   elation                      n1: Magic Time + pearl.technique_target=sw 3,805 pts | Magic Time + pearl.technique_target=sparxie 3,740 pts | Magic Time + pearl.technique_target=yaoguang 3,805 pts | Empire of Wealth + pearl.technique_target=sw 3,747 pts | Empire of Wealth + pearl.technique_target=sparxie 3,740 pts | Empire of Wealth + pearl.technique_target=yaoguang 3,747 pts | Demon City's Collapse + pearl.technique_target=sw 3,808 pts <- | Demon City's Collapse + pearl.technique_target=sparxie 3,740 pts | Demon City's Collapse + pearl.technique_target=yaoguang 3,808 pts
   elation                      n2: Unstoppable Force + pearl.technique_target=sw 3,315 pts | Unstoppable Force + pearl.technique_target=sparxie 2,468 pts 1 DOWNED | Unstoppable Force + pearl.technique_target=yaoguang 1,042 pts 3 DOWNED | Innervation + pearl.technique_target=sw 3,315 pts | Innervation + pearl.technique_target=sparxie 2,468 pts 1 DOWNED | Innervation + pearl.technique_target=yaoguang 1,042 pts 3 DOWNED | Unstoppable Momentum + pearl.technique_target=sw 3,444 pts <- | Unstoppable Momentum + pearl.technique_target=sparxie 3,382 pts | Unstoppable Momentum + pearl.technique_target=yaoguang 1,060 pts 3 DOWNED
   elation                      n3: Land of Fertility + pearl.technique_target=sw 3,799 pts <- | Land of Fertility + pearl.technique_target=sparxie 3,799 pts | Land of Fertility + pearl.technique_target=yaoguang 3,799 pts | Literary Brilliance + pearl.technique_target=sw 3,799 pts | Literary Brilliance + pearl.technique_target=sparxie 3,799 pts | Literary Brilliance + pearl.technique_target=yaoguang 3,799 pts | Beaming Bliss + pearl.technique_target=sw 3,799 pts | Beaming Bliss + pearl.technique_target=sparxie 3,799 pts | Beaming Bliss + pearl.technique_target=yaoguang 3,799 pts
   herta_anaxa                  n1: Magic Time + the_herta.aim=most-stacks 855 pts | Magic Time + the_herta.aim=boss 888 pts | Empire of Wealth + the_herta.aim=most-stacks 855 pts | Empire of Wealth + the_herta.aim=boss 888 pts | Demon City's Collapse + the_herta.aim=most-stacks 1,447 pts | Demon City's Collapse + the_herta.aim=boss 1,633 pts <-
   herta_anaxa                  n2: Unstoppable Force + the_herta.aim=most-stacks 2,754 pts | Unstoppable Force + the_herta.aim=boss 2,855 pts | Innervation + the_herta.aim=most-stacks 2,928 pts | Innervation + the_herta.aim=boss 2,928 pts | Unstoppable Momentum + the_herta.aim=most-stacks 3,211 pts | Unstoppable Momentum + the_herta.aim=boss 3,217 pts <-
   herta_anaxa                  n3: Land of Fertility + the_herta.aim=most-stacks 2,605 pts <- | Land of Fertility + the_herta.aim=boss 2,605 pts | Literary Brilliance + the_herta.aim=most-stacks 2,386 pts | Literary Brilliance + the_herta.aim=boss 2,497 pts | Beaming Bliss + the_herta.aim=most-stacks 2,186 pts | Beaming Bliss + the_herta.aim=boss 2,186 pts
-  herta_dhpt                   n1: Magic Time + the_herta.aim=most-stacks 1,388 pts | Magic Time + the_herta.aim=boss 1,193 pts | Empire of Wealth + the_herta.aim=most-stacks 1,388 pts | Empire of Wealth + the_herta.aim=boss 1,193 pts | Demon City's Collapse + the_herta.aim=most-stacks 1,923 pts | Demon City's Collapse + the_herta.aim=boss 1,938 pts <-
-  herta_dhpt                   n2: Unstoppable Force + the_herta.aim=most-stacks 93 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss 93 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks 96 pts 4 DOWNED | Innervation + the_herta.aim=boss 96 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks 191 pts 4 DOWNED <- | Unstoppable Momentum + the_herta.aim=boss 191 pts 4 DOWNED
-  herta_dhpt                   n3: Land of Fertility + the_herta.aim=most-stacks 2,781 pts <- | Land of Fertility + the_herta.aim=boss 2,781 pts | Literary Brilliance + the_herta.aim=most-stacks 2,757 pts | Literary Brilliance + the_herta.aim=boss 2,757 pts | Beaming Bliss + the_herta.aim=most-stacks 2,496 pts | Beaming Bliss + the_herta.aim=boss 2,496 pts
+  herta_dhpt                   n1: Magic Time + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 1,386 pts | Magic Time + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 1,293 pts | Magic Time + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 1,193 pts | Magic Time + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 1,387 pts | Magic Time + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 1,227 pts | Magic Time + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 1,391 pts | Empire of Wealth + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 1,386 pts | Empire of Wealth + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 1,293 pts | Empire of Wealth + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 1,193 pts | Empire of Wealth + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 1,387 pts | Empire of Wealth + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 1,227 pts | Empire of Wealth + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 1,391 pts | Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 1,838 pts | Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 1,918 pts | Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 1,894 pts | Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 1,959 pts | Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 2,026 pts | Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,093 pts <-
+  herta_dhpt                   n2: Unstoppable Force + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 134 pts 4 DOWNED | Unstoppable Force + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 132 pts 4 DOWNED | Unstoppable Force + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 131 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 134 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 132 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 130 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 137 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 135 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 133 pts 4 DOWNED | Innervation + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 137 pts 4 DOWNED | Innervation + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 135 pts 4 DOWNED | Innervation + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 133 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 203 pts 4 DOWNED <- | Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 199 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 197 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 203 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 199 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 196 pts 4 DOWNED
+  herta_dhpt                   n3: Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 2,707 pts | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 2,775 pts | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 2,815 pts <- | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 2,707 pts | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 2,775 pts | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,815 pts | Literary Brilliance + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 2,692 pts | Literary Brilliance + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 2,563 pts | Literary Brilliance + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 2,593 pts | Literary Brilliance + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 2,692 pts | Literary Brilliance + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 2,563 pts | Literary Brilliance + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,593 pts | Beaming Bliss + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 2,607 pts | Beaming Bliss + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa 2,550 pts | Beaming Bliss + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 2,593 pts | Beaming Bliss + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 2,607 pts | Beaming Bliss + the_herta.aim=boss + dhpt.technique_bondmate=anaxa 2,550 pts | Beaming Bliss + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,593 pts
   archer_fuxuan                n1: Magic Time 909 pts 4 DOWNED | Empire of Wealth 909 pts 4 DOWNED | Demon City's Collapse 941 pts 4 DOWNED <-
   archer_fuxuan                n2: Unstoppable Force 225 pts 4 DOWNED | Innervation 234 pts 4 DOWNED | Unstoppable Momentum 334 pts 4 DOWNED <-
   archer_fuxuan                n3: Land of Fertility 2,089 pts <- | Literary Brilliance 1,872 pts 1 DOWNED | Beaming Bliss 1,872 pts 1 DOWNED
@@ -39,40 +40,40 @@
   archer_robin                 n1: Magic Time 53 pts 4 DOWNED | Empire of Wealth 53 pts 4 DOWNED | Demon City's Collapse 60 pts 4 DOWNED <-
   archer_robin                 n2: Unstoppable Force 87 pts 4 DOWNED | Innervation 90 pts 4 DOWNED | Unstoppable Momentum 123 pts 4 DOWNED <-
   archer_robin                 n3: Land of Fertility 1,548 pts 4 DOWNED <- | Literary Brilliance 999 pts 4 DOWNED | Beaming Bliss 999 pts 4 DOWNED
-  phainon_dhpt_sunday_sparkle  n1: Magic Time 2,070 pts | Empire of Wealth 2,070 pts | Demon City's Collapse 2,408 pts <-
-  phainon_dhpt_sunday_sparkle  n2: Unstoppable Force 2,230 pts | Innervation 2,299 pts | Unstoppable Momentum 2,597 pts <-
-  phainon_dhpt_sunday_sparkle  n3: Land of Fertility 3,389 pts <- | Literary Brilliance 3,334 pts | Beaming Bliss 3,334 pts
+  phainon_dhpt_sunday_sparkle  n1: Magic Time + dhpt.technique_bondmate=phainon 1,823 pts | Magic Time + dhpt.technique_bondmate=sunday 1,285 pts | Magic Time + dhpt.technique_bondmate=sparkle 1,285 pts | Empire of Wealth + dhpt.technique_bondmate=phainon 1,823 pts | Empire of Wealth + dhpt.technique_bondmate=sunday 1,285 pts | Empire of Wealth + dhpt.technique_bondmate=sparkle 1,285 pts | Demon City's Collapse + dhpt.technique_bondmate=phainon 2,179 pts <- | Demon City's Collapse + dhpt.technique_bondmate=sunday 1,253 pts | Demon City's Collapse + dhpt.technique_bondmate=sparkle 1,253 pts
+  phainon_dhpt_sunday_sparkle  n2: Unstoppable Force + dhpt.technique_bondmate=phainon 1,129 pts 1 DOWNED | Unstoppable Force + dhpt.technique_bondmate=sunday 368 pts 1 DOWNED | Unstoppable Force + dhpt.technique_bondmate=sparkle 359 pts 1 DOWNED | Innervation + dhpt.technique_bondmate=phainon 1,165 pts 1 DOWNED | Innervation + dhpt.technique_bondmate=sunday 377 pts 1 DOWNED | Innervation + dhpt.technique_bondmate=sparkle 368 pts 1 DOWNED | Unstoppable Momentum + dhpt.technique_bondmate=phainon 2,447 pts <- | Unstoppable Momentum + dhpt.technique_bondmate=sunday 1,347 pts 1 DOWNED | Unstoppable Momentum + dhpt.technique_bondmate=sparkle 1,347 pts 1 DOWNED
+  phainon_dhpt_sunday_sparkle  n3: Land of Fertility + dhpt.technique_bondmate=phainon 3,387 pts <- | Land of Fertility + dhpt.technique_bondmate=sunday 3,246 pts | Land of Fertility + dhpt.technique_bondmate=sparkle 3,246 pts | Literary Brilliance + dhpt.technique_bondmate=phainon 3,281 pts | Literary Brilliance + dhpt.technique_bondmate=sunday 3,183 pts | Literary Brilliance + dhpt.technique_bondmate=sparkle 3,183 pts | Beaming Bliss + dhpt.technique_bondmate=phainon 3,281 pts | Beaming Bliss + dhpt.technique_bondmate=sunday 3,183 pts | Beaming Bliss + dhpt.technique_bondmate=sparkle 3,183 pts
   herta_herta                  n1: Magic Time + the_herta.aim=most-stacks 599 pts | Magic Time + the_herta.aim=boss 544 pts | Empire of Wealth + the_herta.aim=most-stacks 599 pts | Empire of Wealth + the_herta.aim=boss 544 pts | Demon City's Collapse + the_herta.aim=most-stacks 909 pts | Demon City's Collapse + the_herta.aim=boss 910 pts <-
   herta_herta                  n2: Unstoppable Force + the_herta.aim=most-stacks 2,446 pts | Unstoppable Force + the_herta.aim=boss 2,425 pts | Innervation + the_herta.aim=most-stacks 2,566 pts | Innervation + the_herta.aim=boss 2,566 pts | Unstoppable Momentum + the_herta.aim=most-stacks 2,867 pts <- | Unstoppable Momentum + the_herta.aim=boss 2,730 pts
   herta_herta                  n3: Land of Fertility + the_herta.aim=most-stacks 2,129 pts | Land of Fertility + the_herta.aim=boss 2,129 pts | Literary Brilliance + the_herta.aim=most-stacks 2,130 pts <- | Literary Brilliance + the_herta.aim=boss 2,130 pts | Beaming Bliss + the_herta.aim=most-stacks 2,070 pts | Beaming Bliss + the_herta.aim=boss 2,070 pts
-  herta_herta_dhpt             n1: Magic Time + the_herta.aim=most-stacks 711 pts | Magic Time + the_herta.aim=boss 834 pts | Empire of Wealth + the_herta.aim=most-stacks 711 pts | Empire of Wealth + the_herta.aim=boss 834 pts | Demon City's Collapse + the_herta.aim=most-stacks 1,361 pts <- | Demon City's Collapse + the_herta.aim=boss 961 pts 4 DOWNED
-  herta_herta_dhpt             n2: Unstoppable Force + the_herta.aim=most-stacks 82 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss 82 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks 84 pts 4 DOWNED | Innervation + the_herta.aim=boss 84 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks 147 pts 4 DOWNED <- | Unstoppable Momentum + the_herta.aim=boss 147 pts 4 DOWNED
-  herta_herta_dhpt             n3: Land of Fertility + the_herta.aim=most-stacks 2,773 pts <- | Land of Fertility + the_herta.aim=boss 2,773 pts | Literary Brilliance + the_herta.aim=most-stacks 2,397 pts | Literary Brilliance + the_herta.aim=boss 2,397 pts | Beaming Bliss + the_herta.aim=most-stacks 2,397 pts | Beaming Bliss + the_herta.aim=boss 2,397 pts
+  herta_herta_dhpt             n1: Magic Time + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 724 pts | Magic Time + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 670 pts | Magic Time + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 764 pts | Magic Time + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 719 pts | Magic Time + the_herta.aim=boss + dhpt.technique_bondmate=herta 653 pts | Magic Time + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 705 pts | Empire of Wealth + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 724 pts | Empire of Wealth + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 670 pts | Empire of Wealth + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 764 pts | Empire of Wealth + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 719 pts | Empire of Wealth + the_herta.aim=boss + dhpt.technique_bondmate=herta 653 pts | Empire of Wealth + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 705 pts | Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 1,201 pts | Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 936 pts 2 DOWNED | Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 1,391 pts <- | Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 1,228 pts | Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=herta 910 pts | Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 1,383 pts
+  herta_herta_dhpt             n2: Unstoppable Force + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 81 pts 4 DOWNED | Unstoppable Force + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 87 pts 4 DOWNED | Unstoppable Force + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 88 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 81 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss + dhpt.technique_bondmate=herta 87 pts 4 DOWNED | Unstoppable Force + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 88 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 83 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 89 pts 4 DOWNED | Innervation + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 91 pts 4 DOWNED | Innervation + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 83 pts 4 DOWNED | Innervation + the_herta.aim=boss + dhpt.technique_bondmate=herta 89 pts 4 DOWNED | Innervation + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 91 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 146 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 182 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 184 pts 4 DOWNED <- | Unstoppable Momentum + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 146 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=boss + dhpt.technique_bondmate=herta 182 pts 4 DOWNED | Unstoppable Momentum + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 184 pts 4 DOWNED
+  herta_herta_dhpt             n3: Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 2,599 pts <- | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 2,298 pts | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 2,465 pts | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 2,599 pts | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=herta 2,298 pts | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,465 pts | Literary Brilliance + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 2,389 pts | Literary Brilliance + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 1,993 pts | Literary Brilliance + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 2,108 pts | Literary Brilliance + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 2,389 pts | Literary Brilliance + the_herta.aim=boss + dhpt.technique_bondmate=herta 1,993 pts | Literary Brilliance + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,108 pts | Beaming Bliss + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 2,389 pts | Beaming Bliss + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 1,993 pts | Beaming Bliss + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 2,108 pts | Beaming Bliss + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 2,389 pts | Beaming Bliss + the_herta.aim=boss + dhpt.technique_bondmate=herta 1,993 pts | Beaming Bliss + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 2,108 pts
 
 (1) Current builds, each team on each node (best setting):
   elation                      n1: 3,808 pts [Demon City's Collapse + pearl.technique_target=sw] | n2: 3,444 pts [Unstoppable Momentum + pearl.technique_target=sw] | n3: 3,799 pts [Land of Fertility + pearl.technique_target=sw]
   herta_anaxa                  n1: 1,633 pts [Demon City's Collapse + the_herta.aim=boss] | n2: 3,217 pts [Unstoppable Momentum + the_herta.aim=boss] | n3: 2,605 pts [Land of Fertility + the_herta.aim=most-stacks]
-  herta_dhpt                   n1: 1,938 pts [Demon City's Collapse + the_herta.aim=boss] | n2: 191 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks] | n3: 2,781 pts [Land of Fertility + the_herta.aim=most-stacks]
+  herta_dhpt                   n1: 2,093 pts [Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=tribbie] | n2: 203 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: 2,815 pts [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie]
   archer_fuxuan                n1: 941 pts 4 DOWNED [Demon City's Collapse] | n2: 334 pts 4 DOWNED [Unstoppable Momentum] | n3: 2,089 pts [Land of Fertility]
   archer_hyacine               n1: 3,173 pts [Demon City's Collapse] | n2: 3,109 pts [Innervation] | n3: 2,264 pts [Land of Fertility]
   archer_robin                 n1: 60 pts 4 DOWNED [Demon City's Collapse] | n2: 123 pts 4 DOWNED [Unstoppable Momentum] | n3: 1,548 pts 4 DOWNED [Land of Fertility]
-  phainon_dhpt_sunday_sparkle  n1: 2,408 pts [Demon City's Collapse] | n2: 2,597 pts [Unstoppable Momentum] | n3: 3,389 pts [Land of Fertility]
+  phainon_dhpt_sunday_sparkle  n1: 2,179 pts [Demon City's Collapse + dhpt.technique_bondmate=phainon] | n2: 2,447 pts [Unstoppable Momentum + dhpt.technique_bondmate=phainon] | n3: 3,387 pts [Land of Fertility + dhpt.technique_bondmate=phainon]
   herta_herta                  n1: 910 pts [Demon City's Collapse + the_herta.aim=boss] | n2: 2,867 pts [Unstoppable Momentum + the_herta.aim=most-stacks] | n3: 2,130 pts [Literary Brilliance + the_herta.aim=most-stacks]
-  herta_herta_dhpt             n1: 1,361 pts [Demon City's Collapse + the_herta.aim=most-stacks] | n2: 147 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks] | n3: 2,773 pts [Land of Fertility + the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: 1,391 pts [Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie] | n2: 184 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie] | n3: 2,599 pts [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
 
 Rosters on current builds (best assignment of each roster):
-  10,414 pts (3 stars + Prismatic, 214 above Prismatic)          (3,808+3,217+3,389; game 9,732-11,096 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
-  10,064 pts (3 stars, 136 short of 10,200)                      (3,808+2,867+3,389; game 9,417-10,711 pts)   n1 elation, n2 herta_herta, n3 phainon_dhpt_sunday_sparkle
-  9,698 pts (2 stars, 202 short of 9,900)                        (3,808+3,109+2,781; game 9,058-10,338 pts)   n1 elation, n2 archer_hyacine, n3 herta_dhpt
-  9,690 pts (2 stars, 210 short of 9,900)                        (3,808+3,109+2,773; game 9,050-10,330 pts)   n1 elation, n2 archer_hyacine, n3 herta_herta_dhpt
+  10,412 pts (3 stars + Prismatic, 212 above Prismatic)          (3,808+3,217+3,387; game 9,731-11,093 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
+  10,062 pts (3 stars, 138 short of 10,200)                      (3,808+2,867+3,387; game 9,416-10,708 pts)   n1 elation, n2 herta_herta, n3 phainon_dhpt_sunday_sparkle
+  9,732 pts (2 stars, 168 short of 9,900)                        (3,808+3,109+2,815; game 9,090-10,374 pts)   n1 elation, n2 archer_hyacine, n3 herta_dhpt
+  9,516 pts (2 stars, 384 short of 9,900)                        (3,808+3,109+2,599; game 8,885-10,147 pts)   n1 elation, n2 archer_hyacine, n3 herta_herta_dhpt
   9,114 pts (2 stars, 786 short of 9,900)                        (3,808+3,217+2,089; game 8,497-9,731 pts)   n1 elation, n2 herta_anaxa, n3 archer_fuxuan   <- current roster
   8,764 pts (2 stars, 1,136 short of 9,900)                      (3,808+2,867+2,089; game 8,182-9,346 pts)   n1 elation, n2 herta_herta, n3 archer_fuxuan
   8,573 pts (2 stars, 1,327 short of 9,900, 4 downed)            (3,808+3,217+1,548; game 7,984-9,163 pts)   n1 elation, n2 herta_anaxa, n3 archer_robin
   8,223 pts (2 stars, 1,677 short of 9,900, 4 downed)            (3,808+2,867+1,548; game 7,669-8,778 pts)   n1 elation, n2 herta_herta, n3 archer_robin
-  7,471 pts (1 star, 329 short of 7,800)                         (1,938+3,444+2,089; game 6,925-8,017 pts)   n1 herta_dhpt, n2 elation, n3 archer_fuxuan
-  7,158 pts (1 star, 642 short of 7,800, 4 downed)               (941+3,444+2,773; game 6,628-7,688 pts)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
-  6,930 pts (1 star, 870 short of 7,800, 4 downed)               (1,938+3,444+1,548; game 6,411-7,449 pts)   n1 herta_dhpt, n2 elation, n3 archer_robin
-  6,704 pts (1 star, 1,096 short of 7,800, 4 downed)             (3,808+123+2,773; game 6,363-7,045 pts)   n1 elation, n2 archer_robin, n3 herta_herta_dhpt
+  7,626 pts (1 star, 174 short of 7,800)                         (2,093+3,444+2,089; game 7,073-8,180 pts)   n1 herta_dhpt, n2 elation, n3 archer_fuxuan
+  7,085 pts (1 star, 715 short of 7,800, 4 downed)               (2,093+3,444+1,548; game 6,559-7,611 pts)   n1 herta_dhpt, n2 elation, n3 archer_robin
+  6,984 pts (1 star, 816 short of 7,800, 4 downed)               (941+3,444+2,599; game 6,463-7,505 pts)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
+  6,530 pts (1 star, 1,270 short of 7,800, 4 downed)             (3,808+123+2,599; game 6,197-6,863 pts)   n1 elation, n2 archer_robin, n3 herta_herta_dhpt
   not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
   not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
   not fieldable: elation + herta_anaxa + herta_herta: The Herta is in 2 teams of the roster (herta_anaxa, herta_herta): a character can be fielded once
@@ -80,39 +81,45 @@ Rosters on current builds (best assignment of each roster):
   not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
   not fieldable: elation + herta_dhpt + herta_herta: The Herta is in 2 teams of the roster (herta_dhpt, herta_herta): a character can be fielded once
 
-(2) Proxy weights: 1404 probe builds in 134 s
+(2) Proxy weights: 1404 probe builds in 60 s
   setting changed on the optimized build: archer_hyacine@n2 Innervation -> Unstoppable Momentum
-    searched 27 team x node entries in 337 s (3428 team builds simulated so far, SPD floor on)
+  setting changed on the optimized build: herta_herta_dhpt@n1 Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie -> Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta
+    searched 27 team x node entries in 192 s (3596 team builds simulated so far, SPD floor on)
 
 Each team x node optimized on its own (whole account available; current -> optimized [setting]):
   elation                      n1: 3,808 pts -> 3,808 pts [Demon City's Collapse + pearl.technique_target=sw] | n2: 3,444 pts -> 3,444 pts [Unstoppable Momentum + pearl.technique_target=sw] | n3: 3,799 pts -> 3,799 pts [Land of Fertility + pearl.technique_target=sw]
   herta_anaxa                  n1: 1,633 pts -> 1,906 pts [Demon City's Collapse + the_herta.aim=boss] | n2: 3,217 pts -> 3,217 pts [Unstoppable Momentum + the_herta.aim=boss] | n3: 2,605 pts -> 2,774 pts [Land of Fertility + the_herta.aim=most-stacks]
-  herta_dhpt                   n1: 1,938 pts -> 1,946 pts [Demon City's Collapse + the_herta.aim=boss] | n2: 191 pts 4 DOWNED -> 204 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks] | n3: 2,781 pts -> 3,022 pts [Land of Fertility + the_herta.aim=most-stacks]
+  herta_dhpt                   n1: 2,093 pts -> 2,151 pts [Demon City's Collapse + the_herta.aim=boss + dhpt.technique_bondmate=tribbie] | n2: 203 pts 4 DOWNED -> 209 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: 2,815 pts -> 2,815 pts [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie]
   archer_fuxuan                n1: 941 pts 4 DOWNED -> 2,853 pts [Demon City's Collapse] | n2: 334 pts 4 DOWNED -> 1,032 pts 4 DOWNED [Unstoppable Momentum] | n3: 2,089 pts -> 2,387 pts [Land of Fertility]
   archer_hyacine               n1: 3,173 pts -> 3,173 pts [Demon City's Collapse] | n2: 1,375 pts 1 DOWNED -> 3,326 pts [Unstoppable Momentum] | n3: 2,264 pts -> 2,433 pts [Land of Fertility]
   archer_robin                 n1: 60 pts 4 DOWNED -> 136 pts 4 DOWNED [Demon City's Collapse] | n2: 123 pts 4 DOWNED -> 168 pts 4 DOWNED [Unstoppable Momentum] | n3: 1,548 pts 4 DOWNED -> 1,800 pts 4 DOWNED [Land of Fertility]
-  phainon_dhpt_sunday_sparkle  n1: 2,408 pts -> 2,469 pts [Demon City's Collapse] | n2: 2,597 pts -> 2,706 pts [Unstoppable Momentum] | n3: 3,389 pts -> 3,389 pts [Land of Fertility]
+  phainon_dhpt_sunday_sparkle  n1: 2,179 pts -> 2,472 pts [Demon City's Collapse + dhpt.technique_bondmate=phainon] | n2: 2,447 pts -> 2,720 pts [Unstoppable Momentum + dhpt.technique_bondmate=phainon] | n3: 3,387 pts -> 3,407 pts [Land of Fertility + dhpt.technique_bondmate=phainon]
   herta_herta                  n1: 910 pts -> 932 pts [Demon City's Collapse + the_herta.aim=boss] | n2: 2,867 pts -> 2,956 pts [Unstoppable Momentum + the_herta.aim=most-stacks] | n3: 2,130 pts -> 2,130 pts [Literary Brilliance + the_herta.aim=most-stacks]
-  herta_herta_dhpt             n1: 1,361 pts -> 1,510 pts [Demon City's Collapse + the_herta.aim=most-stacks] | n2: 147 pts 4 DOWNED -> 177 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks] | n3: 2,773 pts -> 2,773 pts [Land of Fertility + the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: 1,201 pts -> 1,556 pts [Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: 184 pts 4 DOWNED -> 214 pts 4 DOWNED [Unstoppable Momentum + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie] | n3: 2,599 pts -> 2,662 pts [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
 
 Rosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):
-  10,414 pts (3 stars + Prismatic, 214 above Prismatic)          (3,808+3,217+3,389; game 9,732-11,096 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
-  10,156 pts (3 stars, 44 short of 10,200)                       (3,808+3,326+3,022; game 9,482-10,830 pts)   n1 elation, n2 archer_hyacine, n3 herta_dhpt
-  10,153 pts (3 stars, 47 short of 10,200)                       (3,808+2,956+3,389; game 9,498-10,808 pts)   n1 elation, n2 herta_herta, n3 phainon_dhpt_sunday_sparkle
-  9,907 pts (3 stars, 293 short of 10,200)                       (3,808+3,326+2,773; game 9,245-10,569 pts)   n1 elation, n2 archer_hyacine, n3 herta_herta_dhpt
+  10,432 pts (3 stars + Prismatic, 232 above Prismatic)          (3,808+3,217+3,407; game 9,750-11,114 pts)   n1 elation, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle
+  10,171 pts (3 stars, 29 short of 10,200)                       (3,808+2,956+3,407; game 9,515-10,827 pts)   n1 elation, n2 herta_herta, n3 phainon_dhpt_sunday_sparkle
+  9,949 pts (3 stars, 251 short of 10,200)                       (3,808+3,326+2,815; game 9,285-10,613 pts)   n1 elation, n2 archer_hyacine, n3 herta_dhpt
   9,869 pts (2 stars, 31 short of 9,900)                         (2,853+3,217+3,799; game 9,215-10,523 pts)   n1 archer_fuxuan, n2 herta_anaxa, n3 elation   <- current roster
+  9,796 pts (2 stars, 104 short of 9,900)                        (3,808+3,326+2,662; game 9,140-10,452 pts)   n1 elation, n2 archer_hyacine, n3 herta_herta_dhpt
   9,608 pts (2 stars, 292 short of 9,900)                        (2,853+2,956+3,799; game 8,980-10,236 pts)   n1 archer_fuxuan, n2 herta_herta, n3 elation
-  9,319 pts (2 stars, 581 short of 9,900)                        (2,853+3,444+3,022; game 8,681-9,957 pts)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
-  9,070 pts (2 stars, 830 short of 9,900)                        (2,853+3,444+2,773; game 8,444-9,696 pts)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
+  9,112 pts (2 stars, 788 short of 9,900)                        (2,853+3,444+2,815; game 8,484-9,740 pts)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
+  8,959 pts (2 stars, 941 short of 9,900)                        (2,853+3,444+2,662; game 8,339-9,579 pts)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
   8,825 pts (2 stars, 1,075 short of 9,900, 4 downed)            (3,808+3,217+1,800; game 8,223-9,427 pts)   n1 elation, n2 herta_anaxa, n3 archer_robin
   8,564 pts (2 stars, 1,336 short of 9,900, 4 downed)            (3,808+2,956+1,800; game 7,988-9,140 pts)   n1 elation, n2 herta_herta, n3 archer_robin
-  7,190 pts (1 star, 610 short of 7,800, 4 downed)               (1,946+3,444+1,800; game 6,658-7,722 pts)   n1 herta_dhpt, n2 elation, n3 archer_robin
-  6,754 pts (1 star, 1,046 short of 7,800, 4 downed)             (1,510+3,444+1,800; game 6,244-7,264 pts)   n1 herta_herta_dhpt, n2 elation, n3 archer_robin
+  7,395 pts (1 star, 405 short of 7,800, 4 downed)               (2,151+3,444+1,800; game 6,853-7,937 pts)   n1 herta_dhpt, n2 elation, n3 archer_robin
+  6,800 pts (1 star, 1,000 short of 7,800, 4 downed)             (1,556+3,444+1,800; game 6,288-7,312 pts)   n1 herta_herta_dhpt, n2 elation, n3 archer_robin
 
 (3) Joint re-optimization of 4 rosters (relics exclusive inside each roster), SPD floor, then phase B without it
-    126 s
+  WARNING elation / herta_anaxa / phainon_dhpt_sunday_sparkle: elation/yaoguang starts the joint search below the account's SPD (184.87 -> 180.87); its floor is the start's
+  WARNING elation / herta_anaxa / phainon_dhpt_sunday_sparkle: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
+  WARNING elation / herta_herta / phainon_dhpt_sunday_sparkle: elation/yaoguang starts the joint search below the account's SPD (184.87 -> 180.87); its floor is the start's
+  WARNING elation / herta_herta / phainon_dhpt_sunday_sparkle: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
+    96 s
+sim cache: 0 hits (0 re-checked), 380 simulated
 
-(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if it helps at every scale and by >= 1.0% on average (25 s)
+(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if it helps at every scale and by >= 1.0% on average (27 s)
 
 ==============================================================================================================
 Roster node 1: archer_fuxuan [Demon City's Collapse], node 2: herta_anaxa [Unstoppable Momentum + the_herta.aim=boss], node 3: elation [Land of Fertility + pearl.technique_target=sw]
@@ -182,34 +189,49 @@ Flags:
   - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
 
 ==============================================================================================================
-Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: herta_anaxa [Unstoppable Momentum + the_herta.aim=boss], node 3: phainon_dhpt_sunday_sparkle [Land of Fertility]
+Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: herta_anaxa [Unstoppable Momentum + the_herta.aim=boss], node 3: phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon]
 ==============================================================================================================
                                  node 1: elation          node 2: herta_anaxa      node 3: phainon_dhpt_sunday_sparkle
-  current builds                 3,808 pts                3,217 pts                3,389 pts                total 10,414 pts (3 stars + Prismatic, 214 above Prismatic)
-  merged team-by-team optima     3,808 pts                3,217 pts                3,389 pts                total 10,414 pts (3 stars + Prismatic, 214 above Prismatic)
-  joint, SPD floor (recommended) 3,808 pts                3,217 pts                3,389 pts                total 10,414 pts (3 stars + Prismatic, 214 above Prismatic)
-  + SPD-lowering moves           3,806 pts                3,241 pts                3,389 pts                total 10,436 pts (3 stars + Prismatic, 236 above Prismatic)
-  error bars: current game 9,732-11,096 pts; recommended game 9,732-11,096 pts
-  build verdict: no change (teams changed: none)
+  current builds                 3,808 pts                3,217 pts                3,387 pts                total 10,412 pts (3 stars + Prismatic, 212 above Prismatic)
+  merged team-by-team optima     3,747 pts                3,217 pts                3,407 pts                total 10,371 pts (3 stars + Prismatic, 171 above Prismatic)
+  joint, SPD floor (recommended) 3,808 pts                3,217 pts                3,387 pts                total 10,412 pts (3 stars + Prismatic, 212 above Prismatic)
+  + SPD-lowering moves           3,806 pts                3,241 pts                3,407 pts                total 10,454 pts (3 stars + Prismatic, 254 above Prismatic)
+  error bars: current game 9,731-11,093 pts; recommended game 9,731-11,093 pts
+  build verdict: within error bars (no recommendation): gain 0.0% vs bar 5% (teams changed: elation)
+  relic conflicts resolved at the joint start: elation/yaoguang Hands wanted 24113, got 18809; elation/sw Planar Sphere wanted 23301, got 8321
   search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster points lost per HP scale; 1 builds):
-  (no moves)
+Benefit check (each move undone; roster points lost per HP scale; 36 builds):
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Link Rope 15862→10590: mean 0.12%, per scale 1.0 / 1.0 / 19.0 / 19.0 / 19.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sparkle Head 13450→3342: mean -0.01%, per scale 21.0 / 3.0 / 3.0 / 3.0 / -33.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Planar Sphere 9789→9892: mean 0.06%, per scale -16.0 / 39.0 / 3.0 / 3.0 / 3.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sparkle Planar Sphere 14266→8321: mean 0.20%, per scale 25.0 / -30.0 / -12.0 / 24.0 / 96.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Head 11740→25145: mean -0.08%, per scale -15.0 / 21.0 / 3.0 / 3.0 / -51.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Hands 5242→18809: mean -0.20%, per scale 1.0 / -17.0 / 1.0 / -35.0 / -53.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sparkle Link Rope 11483→17648: mean 0.03%, per scale 3.0 / 3.0 / 3.0 / 3.0 / 3.0
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +0.01%  elation/yaoguang: Head: 25265 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
-           elation/yaoguang Head 25265→25145   [elation/yaoguang SPD 184.9→192.4]
-   +0.02%  elation/sw: Hands: 19296 -> 22154 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sw Hands 19296→22154   [elation/sw SPD 196.0→203.2]
+   +0.08%  elation/sparxie: Head: 21401 -> 2543 (Messenger Traversing Hackerspace)   [below 0.5%]
+           elation/sparxie Head 21401→2543   [elation/sparxie SPD 146.1→151.3]
+   +0.10%  elation/sparxie: Link Rope: 25608 -> 27793 (Tengoku@Livestream)   [below 0.5%]
+           elation/sparxie Link Rope 25608→27793   [elation/sparxie SPD 151.3→158.2]
+   +0.38%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)   [below 0.5%]
+           elation/sw Planar Sphere 8321→23301; phainon_dhpt_sunday_sparkle/sparkle Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, phainon_dhpt_sunday_sparkle/sparkle SPD 150.7→150.2]
    +0.02%  herta_anaxa/hyacine: Hands: 16447 -> 12162 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
            herta_anaxa/hyacine Hands 16447→12162   [herta_anaxa/hyacine SPD 176.0→176.3]
-   +0.02%  phainon_dhpt_sunday_sparkle/sunday: Head: 11740 -> 3342 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_sparkle/sunday Head 11740→3342   [phainon_dhpt_sunday_sparkle/sunday SPD 136.0→142.3]
-   +0.01%  phainon_dhpt_sunday_sparkle/sunday: Hands: 5242 -> 10980 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_sparkle/sunday Hands 5242→10980   [phainon_dhpt_sunday_sparkle/sunday SPD 142.3→144.6]
-   +0.02%  phainon_dhpt_sunday_sparkle/sunday: Planar Sphere: 9789 -> 8321 (Sprightly Vonwacq)   [below 0.5%]
-           phainon_dhpt_sunday_sparkle/sunday Planar Sphere 9789→8321   [phainon_dhpt_sunday_sparkle/sunday SPD 144.6→152.1]
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/yaoguang Head 25145→25265; elation/sw Hands 22154→19296; herta_anaxa/hyacine Hands 12162→16447; phainon_dhpt_sunday_sparkle/sunday Planar Sphere 8321→9789; phainon_dhpt_sunday_sparkle/sunday Hands 10980→5242; phainon_dhpt_sunday_sparkle/sunday Head 3342→11740
+   +0.02%  phainon_dhpt_sunday_sparkle/sunday: Planar Sphere: 9789 -> 9892 (Lushaka, the Sunken Seas)   [below 0.5%]
+           phainon_dhpt_sunday_sparkle/sunday Planar Sphere 9789→9892   [phainon_dhpt_sunday_sparkle/sunday SPD 158.5→165.1]
+   +0.02%  phainon_dhpt_sunday_sparkle/sparkle: Body: 17456 -> 13507 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           phainon_dhpt_sunday_sparkle/sparkle Body 17456→13507   [phainon_dhpt_sunday_sparkle/sparkle SPD 150.2→152.8]
+   +0.01%  elation/sparxie: 4-pc Ever-Glorious Magical Girl (unworn pieces)   [below 0.5%]
+           elation/sparxie Head 2543→24667; elation/sparxie Hands 22500→22154; elation/sparxie Feet 18689→18578   [elation/sparxie SPD 158.2→155.9]
+   +0.01%  elation/yaoguang: Head: 25265 -> 24051 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Head 25265→24051   [elation/yaoguang SPD 180.9→187.5]
+   +0.02%  elation/yaoguang: Planar Sphere: 25310 -> 24372 (Sprightly Vonwacq)   [below 0.5%]
+           elation/yaoguang Planar Sphere 25310→24372   [elation/yaoguang SPD 187.5→194.4]
+   +0.02%  elation/sw: Hands: 19296 -> 22154 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sw Hands 19296→22154; elation/sparxie Hands 22154→19296   [elation/sw SPD 196.0→203.2, elation/sparxie SPD 155.9→148.7]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/sparxie Hands 19296→22500; elation/sparxie Feet 18578→18689; elation/sparxie Link Rope 27793→25608; elation/yaoguang Head 24051→25265; elation/yaoguang Planar Sphere 24372→25310; elation/sw Hands 22154→19296; herta_anaxa/hyacine Hands 12162→16447; phainon_dhpt_sunday_sparkle/sparkle Body 13507→17456; elation/sparxie Head 24667→21401; elation/yaoguang Hands 18809→24113; phainon_dhpt_sunday_sparkle/sunday Hands 24113→18809
 
 Recommended relics (* = changed from the account now):
   elation/sparxie (Sparxie) — unchanged
@@ -228,61 +250,124 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
   (nothing changes)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  elation/yaoguang: Head 25265→25145   [SPD 184.87 → 192.37]
+  elation/yaoguang: Head 25265→24051   [SPD 184.87 → 191.47]
   elation/sw: Head 22548→13235   [SPD 196.03 → 198.33]
   herta_anaxa/anaxa: Planar Sphere 6008→7591   [SPD 147.03 → 145.03]
   herta_anaxa/hyacine: Head 13235→22548   [SPD 176.03 → 173.73]
+  phainon_dhpt_sunday_sparkle/sunday: Head 11740→25145; Hands 5242→18809; Planar Sphere 9789→9892; Link Rope 15862→10590   [SPD 135.99 → 161.05]
+  phainon_dhpt_sunday_sparkle/sparkle: Head 13450→3342; Planar Sphere 14266→8321; Link Rope 11483→17648   [SPD 134.39 → 150.19]
 
 Flags:
   - (none)
 
 ==============================================================================================================
-Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: archer_hyacine [Unstoppable Momentum], node 3: herta_dhpt [Land of Fertility + the_herta.aim=most-stacks]
+Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: herta_herta [Unstoppable Momentum + the_herta.aim=most-stacks], node 3: phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon]
+==============================================================================================================
+                                 node 1: elation          node 2: herta_herta      node 3: phainon_dhpt_sunday_sparkle
+  current builds                 3,808 pts                2,867 pts                3,387 pts                total 10,062 pts (3 stars, 138 short of 10,200)
+  merged team-by-team optima     3,747 pts                2,956 pts                3,407 pts                total 10,110 pts (3 stars, 90 short of 10,200)
+  joint, SPD floor (recommended) 3,808 pts                2,867 pts                3,387 pts                total 10,062 pts (3 stars, 138 short of 10,200)
+  + SPD-lowering moves           3,807 pts                3,053 pts                3,401 pts                total 10,261 pts (3 stars + Prismatic, 61 above Prismatic)
+  error bars: current game 9,416-10,708 pts; recommended game 9,416-10,708 pts
+  build verdict: within error bars (no recommendation): gain 0.0% vs bar 5% (teams changed: elation)
+  relic conflicts resolved at the joint start: elation/yaoguang Hands wanted 24113, got 18809; elation/sw Planar Sphere wanted 23301, got 8321
+  search: 300 builds (budget, 3 passes), phase B 150 builds (budget)
+
+Benefit check (each move undone; roster points lost per HP scale; 45 builds):
+  DROPPED  elation/sparxie Hands 22500→14577: mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0 / 0.0
+  DROPPED  elation/sparxie Head 21401→6192: mean -0.04%, per scale 0.0 / 0.0 / -1.0 / 0.0 / -17.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Link Rope 15862→10590: mean 0.15%, per scale 0.0 / 19.0 / 19.0 / 19.0 / 19.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sparkle Planar Sphere 14266→8321: mean 0.21%, per scale 25.0 / -30.0 / -12.0 / 24.0 / 96.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Head 11740→25145: mean -0.08%, per scale -15.0 / 21.0 / 3.0 / 3.0 / -51.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sunday Hands 5242→18809: mean -0.21%, per scale 1.0 / -17.0 / 1.0 / -35.0 / -53.0
+  DROPPED  phainon_dhpt_sunday_sparkle/sparkle Link Rope 11483→17648: mean 0.03%, per scale 3.0 / 3.0 / 3.0 / 3.0 / 3.0
+  DROPPED  herta_herta/herta Head 5468→6594: mean 0.82%, per scale 83.0 / 83.0 / 89.0 / 77.0 / 77.0
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.08%  elation/sparxie: Head: 21401 -> 2543 (Messenger Traversing Hackerspace)   [below 0.5%]
+           elation/sparxie Head 21401→2543   [elation/sparxie SPD 146.1→151.3]
+   +0.10%  elation/sparxie: Link Rope: 25608 -> 27793 (Tengoku@Livestream)   [below 0.5%]
+           elation/sparxie Link Rope 25608→27793   [elation/sparxie SPD 151.3→158.2]
+   +0.05%  elation/sparxie: 4-pc Eagle of Twilight Line   [below 0.5%]
+           elation/sparxie Head 2543→6192; elation/sparxie Hands 22500→14577; elation/sparxie Body 18977→6232; elation/sparxie Feet 18689→6178   [elation/sparxie SPD 158.2→157.3]
+   +0.33%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)   [below 0.5%]
+           elation/sw Planar Sphere 8321→23301; phainon_dhpt_sunday_sparkle/sparkle Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, phainon_dhpt_sunday_sparkle/sparkle SPD 150.7→150.2]
+   +0.02%  phainon_dhpt_sunday_sparkle/sunday: Planar Sphere: 9789 -> 9892 (Lushaka, the Sunken Seas)   [below 0.5%]
+           phainon_dhpt_sunday_sparkle/sunday Planar Sphere 9789→9892   [phainon_dhpt_sunday_sparkle/sunday SPD 158.5→165.1]
+   +0.02%  phainon_dhpt_sunday_sparkle/sparkle: Body: 17456 -> 13507 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           phainon_dhpt_sunday_sparkle/sparkle Body 17456→13507   [phainon_dhpt_sunday_sparkle/sparkle SPD 150.2→152.8]
+   +0.01%  elation/sparxie: Planar Sphere: 27111 -> 30160 (Tengoku@Livestream)   [below 0.5%]
+           elation/sparxie Planar Sphere 27111→30160   [elation/sparxie SPD 157.3→159.6]
+   +0.01%  elation/sw: Hands: 19296 -> 22154 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sw Hands 19296→22154   [elation/sw SPD 196.0→203.2]
+   +0.01%  elation/yaoguang: Head: 25265 -> 24051 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Head 25265→24051   [elation/yaoguang SPD 180.9→187.5]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/yaoguang Head 24051→25265; elation/sw Hands 22154→19296; phainon_dhpt_sunday_sparkle/sparkle Body 13507→17456; elation/sparxie Planar Sphere 30160→27111; elation/sparxie Link Rope 27793→25608; phainon_dhpt_sunday_sparkle/sunday Planar Sphere 9892→9789; phainon_dhpt_sunday_sparkle/sparkle Head 3342→13450; elation/sparxie Body 6232→18977; elation/sparxie Feet 6178→18689; elation/yaoguang Hands 18809→24113; phainon_dhpt_sunday_sparkle/sunday Hands 24113→18809
+
+Recommended relics (* = changed from the account now):
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+  herta_herta/the_herta (The Herta) — unchanged
+  herta_herta/herta (Herta) — unchanged
+  herta_herta/tribbie (Tribbie) — unchanged
+  herta_herta/hyacine (Hyacine) — unchanged
+  phainon_dhpt_sunday_sparkle/phainon (Phainon) — unchanged
+  phainon_dhpt_sunday_sparkle/dhpt (Dan Heng • Permansor Terrae) — unchanged
+  phainon_dhpt_sunday_sparkle/sunday (Sunday) — unchanged
+  phainon_dhpt_sunday_sparkle/sparkle (Sparkle) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  (nothing changes)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  elation/sparxie: Head 21401→6192; Hands 22500→14577   [SPD 146.13 → 150.43]
+  herta_herta/herta: Head 5468→11000; Hands 2756→13880; Body 3827→5358; Feet 5623→7421   [SPD 109.80 → 109.50]
+  phainon_dhpt_sunday_sparkle/sunday: Head 11740→25145; Hands 5242→18809; Link Rope 15862→10590   [SPD 135.99 → 154.45]
+  phainon_dhpt_sunday_sparkle/sparkle: Planar Sphere 14266→8321; Link Rope 11483→17648   [SPD 134.39 → 143.89]
+
+Flags:
+  - (none)
+
+==============================================================================================================
+Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: archer_hyacine [Unstoppable Momentum], node 3: herta_dhpt [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie]
 ==============================================================================================================
                                  node 1: elation          node 2: archer_hyacine   node 3: herta_dhpt      
-  current builds                 3,808 pts                1,375 pts 1 DOWNED       2,781 pts                total 7,964 pts (2 stars, 1,936 short of 9,900, 1 downed)
-  merged team-by-team optima     3,742 pts                3,326 pts                2,842 pts                total 9,910 pts (3 stars, 290 short of 10,200)
-  joint, SPD floor (recommended) 3,808 pts                3,322 pts                2,781 pts                total 9,911 pts (3 stars, 289 short of 10,200)
-  + SPD-lowering moves           3,806 pts                3,365 pts                2,924 pts                total 10,095 pts (3 stars, 105 short of 10,200)
-  error bars: current game 7,497-8,431 pts; recommended game 9,249-10,573 pts
-  build verdict: RECOMMEND: gain 24.4% vs bar 10% [unvalidated bar] (teams changed: elation, archer_hyacine, herta_dhpt)
-  relic conflicts resolved at the joint start: herta_dhpt/anaxa Head wanted 28203, got 2543; herta_dhpt/anaxa Feet wanted 17245, got 8307; elation/sw Hands wanted 19296, got 18809
-  search: 276 builds (converged, 2 passes), phase B 150 builds (budget)
+  current builds                 3,808 pts                1,375 pts 1 DOWNED       2,815 pts                total 7,998 pts (2 stars, 1,902 short of 9,900, 1 downed)
+  merged team-by-team optima     3,808 pts                3,326 pts                2,815 pts                total 9,949 pts (3 stars, 251 short of 10,200)
+  joint, SPD floor (recommended) 3,808 pts                3,322 pts                2,815 pts                total 9,945 pts (3 stars, 255 short of 10,200)
+  + SPD-lowering moves           3,808 pts                3,365 pts                2,815 pts                total 9,988 pts (3 stars, 212 short of 10,200)
+  error bars: current game 7,529-8,467 pts; recommended game 9,282-10,608 pts
+  build verdict: RECOMMEND: gain 24.3% vs bar 10% (teams changed: archer_hyacine)
+  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster points lost per HP scale; 66 builds):
-  KEPT     archer_hyacine/sparkle Head 13450→3342: mean 23.44%, per scale 1,751 / 1,941 / 1,947 / 1,840 / 1,906
-  DROPPED  herta_dhpt/the_herta Hands 5364→19296 + elation/sparxie Hands 22500→18809 + elation/sw Hands 19296→22500: mean -0.85%, per scale -6.0 / 0.0 / 47.0 / -168 / -209
-  DROPPED  herta_dhpt/the_herta Head 11649→11077: mean 0.20%, per scale 84.0 / 139 / -43.0 / 8.0 / -103
-  DROPPED  herta_dhpt/anaxa Head 6192→2543: mean 0.38%, per scale -62.0 / -124 / 137 / 98.0 / 98.0
-  DROPPED  archer_hyacine/hyacine Head 13235→19209: mean 0.41%, per scale 45.0 / 45.0 / 45.0 / 45.0 / -14.0
+Benefit check (each move undone; roster points lost per HP scale; 36 builds):
+  KEPT     archer_hyacine/sparkle Head 13450→3342: mean 23.61%, per scale 1,751 / 1,941 / 1,947 / 1,840 / 1,906
+  DROPPED  archer_hyacine/hyacine Head 13235→19209: mean 0.42%, per scale 45.0 / 45.0 / 45.0 / 45.0 / -14.0
   DROPPED  archer_hyacine/hyacine Feet 25752→12191: mean -0.15%, per scale 0.0 / -59.0 / 0.0 / 0.0 / 0.0
-  DROPPED  archer_hyacine/hyacine Hands 16447→26104: mean 0.03%, per scale 0.0 / 14.0 / 0.0 / 0.0 / 0.0
+  DROPPED  archer_hyacine/hyacine Hands 16447→26104: mean 0.04%, per scale 0.0 / 14.0 / 0.0 / 0.0 / 0.0
   DROPPED  archer_hyacine/sparkle Planar Sphere 14266→27295: mean -0.05%, per scale -51.0 / -6.0 / -44.0 / 9.0 / 68.0
   DROPPED  archer_hyacine/sparkle Link Rope 11483→4537: mean 0.33%, per scale 109 / 30.0 / 46.0 / 5.0 / -54.0
   DROPPED  archer_hyacine/sparkle Hands 11699→5242: mean 0.26%, per scale -60.0 / 19.0 / -4.0 / 97.0 / 48.0
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +0.15%  elation/sparxie: Head: 21401 -> 13235 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
+   +0.14%  elation/sparxie: Head: 21401 -> 13235 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
            elation/sparxie Head 21401→13235; archer_hyacine/hyacine Head 13235→21401   [elation/sparxie SPD 146.1→153.6, archer_hyacine/hyacine SPD 202.2→194.7]
-   +0.18%  elation/sparxie: Hands: 22500 -> 18809 (Diviner of Distant Reach)   [below 0.5%]
-           elation/sparxie Hands 22500→18809; elation/sw Hands 18809→22500   [elation/sparxie SPD 153.6→153.9, elation/sw SPD 203.5→203.2]
-   +0.08%  elation/sparxie: Link Rope: 25608 -> 27793 (Tengoku@Livestream)   [below 0.5%]
-           elation/sparxie Link Rope 25608→27793   [elation/sparxie SPD 153.9→160.8]
-   +0.40%  elation/yaoguang: Head: 25265 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
+   +0.02%  elation/yaoguang: Head: 25265 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
            elation/yaoguang Head 25265→25145   [elation/yaoguang SPD 184.9→192.4]
-   +0.01%  elation/yaoguang: Planar Sphere: 25310 -> 24372 (Sprightly Vonwacq)   [below 0.5%]
-           elation/yaoguang Planar Sphere 25310→24372   [elation/yaoguang SPD 192.4→199.3]
+   +0.02%  elation/sw: Hands: 19296 -> 18423 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sw Hands 19296→18423   [elation/sw SPD 196.0→202.9]
    +0.10%  archer_hyacine/sparkle: Planar Sphere: 14266 -> 27295 (Lushaka, the Sunken Seas)   [below 0.5%]
            archer_hyacine/sparkle Planar Sphere 14266→27295   [archer_hyacine/sparkle SPD 145.3→147.6]
    +0.06%  archer_hyacine/sparkle: Link Rope: 11483 -> 4537 (Forge of the Kalpagni Lantern)   [below 0.5%]
            archer_hyacine/sparkle Link Rope 11483→4537   [archer_hyacine/sparkle SPD 147.6→155.1]
    +0.08%  archer_hyacine/hyacine: Head: 21401 -> 19209 (Ever-Glorious Magical Girl)   [below 0.5%]
            archer_hyacine/hyacine Head 21401→19209   [archer_hyacine/hyacine SPD 194.7→197.0]
-   +0.02%  herta_dhpt/the_herta: Feet: 16004 -> 2811 (The Ashblazing Grand Duke)   [below 0.5%]
-           herta_dhpt/the_herta Feet 16004→2811
-   +0.74%  herta_dhpt/anaxa: planar Izumo Gensei and Takama Divine Realm
-           herta_dhpt/anaxa Planar Sphere 25675→6008
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/sparxie Link Rope 27793→25608; elation/yaoguang Head 25145→25265; herta_dhpt/the_herta Feet 2811→16004; herta_dhpt/tribbie Hands 18697→15558; elation/sparxie Head 13235→21401; elation/yaoguang Planar Sphere 24372→25310
+   +0.14%  herta_dhpt/the_herta: Feet: 16004 -> 2373 (Thief of Shooting Meteor)   [below 0.5%]
+           herta_dhpt/the_herta Feet 16004→2373   [herta_dhpt/the_herta SPD 104.0→129.0]
+   +0.01%  elation/yaoguang: Planar Sphere: 25310 -> 8321 (Sprightly Vonwacq)   [below 0.5%]
+           elation/yaoguang Planar Sphere 25310→8321   [elation/yaoguang SPD 192.4→199.9]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/sparxie Head 13235→21401; elation/yaoguang Head 25145→25265; elation/yaoguang Planar Sphere 8321→25310; elation/sw Hands 18423→19296; herta_dhpt/the_herta Feet 2373→16004
 
 Recommended relics (* = changed from the account now):
   elation/sparxie (Sparxie) — unchanged
@@ -313,78 +398,25 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
     Effect RES            18.2%  (exact 18.208)  →  10.0%  (exact 10.000)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  elation/sparxie: Hands 22500→18809   [SPD 146.13 → 146.43]
-  elation/sw: Hands 19296→22500   [SPD 196.03 → 203.23]
   archer_hyacine/sparkle: Hands 11699→5242; Planar Sphere 14266→27295; Link Rope 11483→4537   [SPD 140.69 → 155.09]
   archer_hyacine/hyacine: Head 13235→19209; Hands 16447→26104; Feet 25752→12191   [SPD 176.03 → 197.03]
-  herta_dhpt/the_herta: Head 11649→11077; Hands 5364→19296   [SPD 104.00 → 106.00]
-  herta_dhpt/anaxa: Head 6192→2543   [SPD 147.03 → 147.93]
 
 Flags:
   - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
 
 ==============================================================================================================
-Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: herta_herta [Unstoppable Momentum + the_herta.aim=most-stacks], node 3: phainon_dhpt_sunday_sparkle [Land of Fertility]
-==============================================================================================================
-                                 node 1: elation          node 2: herta_herta      node 3: phainon_dhpt_sunday_sparkle
-  current builds                 3,808 pts                2,867 pts                3,389 pts                total 10,064 pts (3 stars, 136 short of 10,200)
-  merged team-by-team optima     3,808 pts                2,956 pts                3,389 pts                total 10,153 pts (3 stars, 47 short of 10,200)
-  joint, SPD floor (recommended) 3,808 pts                2,867 pts                3,389 pts                total 10,064 pts (3 stars, 136 short of 10,200)
-  + SPD-lowering moves           3,808 pts                3,053 pts                3,389 pts                total 10,250 pts (3 stars + Prismatic, 50 above Prismatic)
-  error bars: current game 9,417-10,711 pts; recommended game 9,417-10,711 pts
-  build verdict: no change (teams changed: none)
-  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
-
-Benefit check (each move undone; roster points lost per HP scale; 3 builds):
-  DROPPED  herta_herta/herta Head 5468→6594: mean 0.82%, per scale 83.0 / 83.0 / 89.0 / 77.0 / 77.0
-
-Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +0.01%  elation/yaoguang: Head: 25265 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
-           elation/yaoguang Head 25265→25145   [elation/yaoguang SPD 184.9→192.4]
-   +0.02%  elation/sw: Hands: 19296 -> 22154 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sw Hands 19296→22154   [elation/sw SPD 196.0→203.2]
-   +0.02%  phainon_dhpt_sunday_sparkle/sunday: Head: 11740 -> 3342 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_sparkle/sunday Head 11740→3342   [phainon_dhpt_sunday_sparkle/sunday SPD 136.0→142.3]
-   +0.01%  phainon_dhpt_sunday_sparkle/sunday: Hands: 5242 -> 10980 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_sparkle/sunday Hands 5242→10980   [phainon_dhpt_sunday_sparkle/sunday SPD 142.3→144.6]
-   +0.02%  phainon_dhpt_sunday_sparkle/sunday: Planar Sphere: 9789 -> 8321 (Sprightly Vonwacq)   [below 0.5%]
-           phainon_dhpt_sunday_sparkle/sunday Planar Sphere 9789→8321   [phainon_dhpt_sunday_sparkle/sunday SPD 144.6→152.1]
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/yaoguang Head 25145→25265; elation/sw Hands 22154→19296; phainon_dhpt_sunday_sparkle/sunday Planar Sphere 8321→9789; phainon_dhpt_sunday_sparkle/sunday Hands 10980→5242; phainon_dhpt_sunday_sparkle/sunday Head 3342→11740
-
-Recommended relics (* = changed from the account now):
-  elation/sparxie (Sparxie) — unchanged
-  elation/yaoguang (Yao Guang) — unchanged
-  elation/pearl (Pearl) — unchanged
-  elation/sw (Silver Wolf LV.999) — unchanged
-  herta_herta/the_herta (The Herta) — unchanged
-  herta_herta/herta (Herta) — unchanged
-  herta_herta/tribbie (Tribbie) — unchanged
-  herta_herta/hyacine (Hyacine) — unchanged
-  phainon_dhpt_sunday_sparkle/phainon (Phainon) — unchanged
-  phainon_dhpt_sunday_sparkle/dhpt (Dan Heng • Permansor Terrae) — unchanged
-  phainon_dhpt_sunday_sparkle/sunday (Sunday) — unchanged
-  phainon_dhpt_sunday_sparkle/sparkle (Sparkle) — unchanged
-Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
-  (nothing changes)
-
-SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  herta_herta/herta: Head 5468→11000; Hands 2756→13880; Body 3827→5358; Feet 5623→7421   [SPD 109.80 → 109.50]
-
-Flags:
-  - (none)
-
-==============================================================================================================
 Summary (recommended = joint, SPD floor; per node and total; points)
-  elation / herta_anaxa / phainon_dhpt_sunday_sparkle              now 3,808+3,217+3,389 = 10,414 recommended 3,808+3,217+3,389 = 10,414 +SPD-lowering 3,806+3,241+3,389 = 10,436
-  elation / herta_herta / phainon_dhpt_sunday_sparkle              now 3,808+2,867+3,389 = 10,064 recommended 3,808+2,867+3,389 = 10,064 +SPD-lowering 3,808+3,053+3,389 = 10,250
-  elation / archer_hyacine / herta_dhpt                            now 3,808+1,375+2,781 = 7,964 recommended 3,808+3,322+2,781 = 9,911 +SPD-lowering 3,806+3,365+2,924 = 10,095
+  elation / herta_anaxa / phainon_dhpt_sunday_sparkle              now 3,808+3,217+3,387 = 10,412 recommended 3,808+3,217+3,387 = 10,412 +SPD-lowering 3,806+3,241+3,407 = 10,454
+  elation / herta_herta / phainon_dhpt_sunday_sparkle              now 3,808+2,867+3,387 = 10,062 recommended 3,808+2,867+3,387 = 10,062 +SPD-lowering 3,807+3,053+3,401 = 10,261
+  elation / archer_hyacine / herta_dhpt                            now 3,808+1,375+2,815 = 7,998 recommended 3,808+3,322+2,815 = 9,945 +SPD-lowering 3,808+3,365+2,815 = 9,988
   archer_fuxuan / herta_anaxa / elation                            now 941+3,217+3,799 = 7,957 recommended 1,482+3,217+3,799 = 8,498 +SPD-lowering 3,166+3,217+3,799 = 10,182   <- current roster
 
 Against the current roster on current builds (9,114 pts (2 stars, 786 short of 9,900)):
-  elation / herta_anaxa / phainon_dhpt_sunday_sparkle              10,414 pts (3 stars + Prismatic, 214 above Prismatic): RECOMMEND: gain 14.3% vs bar 10% [unvalidated bar]
-  elation / herta_herta / phainon_dhpt_sunday_sparkle              10,064 pts (3 stars, 136 short of 10,200): RECOMMEND: gain 10.4% vs bar 10% [unvalidated bar]
-  elation / archer_hyacine / herta_dhpt                            9,911 pts (3 stars, 289 short of 10,200): within error bars (no recommendation): gain 8.7% vs bar 10% [unvalidated bar]
+  elation / herta_anaxa / phainon_dhpt_sunday_sparkle              10,412 pts (3 stars + Prismatic, 212 above Prismatic): RECOMMEND: gain 14.2% vs bar 10% [unvalidated bar]
+  elation / herta_herta / phainon_dhpt_sunday_sparkle              10,062 pts (3 stars, 138 short of 10,200): RECOMMEND: gain 10.4% vs bar 10% [unvalidated bar]
+  elation / archer_hyacine / herta_dhpt                            9,945 pts (3 stars, 255 short of 10,200): within error bars (no recommendation): gain 9.1% vs bar 10% [unvalidated bar]
   archer_fuxuan / herta_anaxa / elation                            8,498 pts (2 stars, 1,402 short of 9,900, 4 downed): within error bars (no recommendation): gain -6.8% vs bar 5% [unvalidated bar]
 
-5860 sims, 641 s wall, 9.5 sims/s on 10 workers
+6371 sims, 391 s wall, 17.7 sims/s on 16 workers
+sim cache: 81 hits (1 re-checked), 6290 simulated
 wrote runs/starward-as-3023-4.json
