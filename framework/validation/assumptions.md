@@ -303,12 +303,12 @@ kit is registered.
 | RM2 | Candle Lights and the Rebloom delay follow her live Break Effect (read after her actions and at turn starts), not a snapshot | Low |
 | RM3 | Rebloom from a random-target attack goes on an enemy hit with a chance of 50% or more (expected-value threshold) | Low (bounce attackers only) |
 | RM4 | Days Wane's 5 energy (`ModifySPNew AddValue`) is ERR-scaled | Low |
-| RM5 | Her Talent SPD +10% goes to the other characters, not memosprites | Low |
-| BR1 | **Bronya's Ultimate CRIT DMG** reads her in-battle CRIT DMG at the cast (`combatStats`, team buffs included); her config reads `CriticalDamageBase`, which may exclude in-battle buffs (kit `tools/nousr/src/kits/bronya.ts`) | Medium for Bronya teams |
+| RM5 | ~~Her Talent SPD +10% goes to the other characters, not memosprites~~ **Settled by the config (2026-12-07):** `MAvatar_RuanMei_Passive` gives `SpeedUp` to `AllTeammate` and, via `OnListenCharacterCreate` (light team), to memosprites created later; modelled (NouSR 0ca0263, review RM-1) | Settled |
+| BR1 | **Bronya's Ultimate CRIT DMG** now snapshots her sheet CRIT DMG (base + traces + light cone + relics + always-on set parts), per the config's `CriticalDamageBase` (NouSR 0ca0263, review BR-1; bronya-team −0.8 to −1.1%). Open: exactly what `CriticalDamageBase` holds (e.g. a 2-piece CRIT DMG bonus) | Low–medium for Bronya teams |
 | BR2 | Her Ultimate's 2 turns with `LifeStepImmediately`: a holder whose turn is in progress counts it (an Ultimate cast after the DPS's action loses one of its turns) | Medium (Ultimate timing) |
 | BR3 | E2's SPD +30% comes after the Skill target's next action of any kind; on herself right after the Skill | Low |
 | BR4 | Battlefield's DEF +20% reaches the kernel only, not the party's DEF against enemy hits (NOT MODELLED) | Low (2 turns at the start) |
-| EQ1 | **But the Battle Isn't Over**: the Skill Point on the 1st, 3rd, 5th... Ultimate on an ally (not the 2nd, 4th...) | Low–medium (SP economy) |
-| EQ2 | An all-ally Ultimate (Bronya's) counts as "on an ally" for that Skill Point | Low–medium |
+| EQ1 | ~~**But the Battle Isn't Over**: the Skill Point on the 1st, 3rd, 5th... Ultimate on an ally~~ **Settled by the config (2026-12-07):** `MEquip_23003_TriggerCD` (no CD -> SP + CD; the next Ultimate of any kind clears the CD). Also settled: its DMG boost and Past and Future's go at the wearer's Skill end to the top-of-order ally (`ByIsTopActionDelayTarget`, review EQ-1); open only whether a memosprite can be picked | Settled |
+| EQ2 | ~~An all-ally Ultimate (Bronya's) counts as "on an ally" for that Skill Point~~ **Settled by the config (2026-12-07):** `ByTargetListIntersects SkillTargetEntityList AllTeamMember` | Settled |
 | EQ3 | Thief of Shooting Meteor 4-piece: 3 energy per enemy the wearer breaks, ERR-scaled | Low |
 | OP2 | Fixed-window damage (5 cycles) is a step function of SPD; SPD values measured on it are noise (σ≈1–1.5%). Rank by AV-to-clear on real stages (scratchpad spd/ study, 2026-12-05) | Methodology |
