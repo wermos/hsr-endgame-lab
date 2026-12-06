@@ -91,7 +91,7 @@ function main(): void {
     }
   }
   const out = arg('json', join(HSR, 'framework/relics/recon.results.json'))!
-  writeFileSync(out, JSON.stringify({ boxes, trials, checkpoints, results }, null, 2))
+  writeFileSync(out, JSON.stringify({ boxes, trials, checkpoints, results }))
   console.log(`wrote ${out}`)
 }
 
