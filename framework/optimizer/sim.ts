@@ -197,12 +197,24 @@ export function stagePoints(s: NonNullable<SimOut['stage']>, how: PfScore = pfSc
 
 export interface WorkerConfig { role: 'sim-worker', teams: TeamRef[] }
 
+/**
+ * The pool's teams, each loaded the first time a task needs it (perf-2026-12.md): a worker of a 135-team Starward pool runs a
+ * few of them, and loading one (its scenario, the 2 MB export, the stage) costs ~40 ms.
+ */
+function lazyTeams(refs: TeamRef[]): (i: number) => { sc: Scenario, team: Team } {
+  const loaded: Array<{ sc: Scenario, team: Team }> = []
+  return (i) => {
+    if (!loaded[i]) { const sc = loadScenario(refs[i].scenarioPath, refs[i].overrides); loaded[i] = { sc, team: findTeam(sc, refs[i].teamId) } }
+    return loaded[i]
+  }
+}
+
 /** Worker side: called from the bundle's entry when it runs as a worker. */
 export function workerMain(port: MessagePort, cfg: WorkerConfig): void {
-  const loaded = cfg.teams.map(t => { const sc = loadScenario(t.scenarioPath, t.overrides); return { sc, team: findTeam(sc, t.teamId) } })
+  const teamAt = lazyTeams(cfg.teams)
   // Kernel answers memoized across this worker's sims (exact; NouSR src/kernel/memo.ts, perf-2026-12.md).
   const kernel = memoizeKernel(new FribbelsKernel())
-  port.on('message', (tasks: SimTask[]) => port.postMessage(tasks.map(t => runTask(loaded[t.team].sc, loaded[t.team].team, kernel, t))))
+  port.on('message', (tasks: SimTask[]) => port.postMessage(tasks.map(t => runTask(teamAt(t.team).sc, teamAt(t.team).team, kernel, t))))
 }
 
 interface Job { task: SimTask, resolve: (o: SimOut) => void, reject: (e: Error) => void }
@@ -221,7 +233,7 @@ export class SimPool {
   /** Wall time with at least one task running. */
   busyMs = 0
 
-  private inline?: { loaded: Array<{ sc: Scenario, team: Team }>, kernel: ScenarioKernel }
+  private inline?: { teamAt: (i: number) => { sc: Scenario, team: Team }, kernel: ScenarioKernel }
   private readonly cache?: SimCache<SimOut>
 
   /** size 0 = run in this thread (no workers). */
@@ -239,7 +251,7 @@ export class SimPool {
     }
     if (size === 0) {
       this.inline = {
-        loaded: cfg.teams.map(t => { const sc = loadScenario(t.scenarioPath, t.overrides); return { sc, team: findTeam(sc, t.teamId) } }),
+        teamAt: lazyTeams(cfg.teams),
         kernel: memoizeKernel(new FribbelsKernel()),
       }
     }
@@ -282,8 +294,8 @@ export class SimPool {
   private async simulate(tasks: SimTask[]): Promise<SimOut[]> {
     if (this.inline) {
       const t0 = performance.now()
-      const { loaded, kernel } = this.inline
-      const res = tasks.map(t => runTask(loaded[t.team].sc, loaded[t.team].team, kernel, t))
+      const { teamAt, kernel } = this.inline
+      const res = tasks.map(t => runTask(teamAt(t.team).sc, teamAt(t.team).team, kernel, t))
       this.sims += tasks.length
       this.busyMs += performance.now() - t0
       return res
