@@ -12,6 +12,9 @@ import { loadScenarioFile, parseScenario, resolveAccountPath } from '../../tools
 import { runTeam } from '../../tools/nousr/src/run/run'
 import { FribbelsKernel } from '../../tools/nousr/src/kernel/fribbels/fribbelsKernel'
 import { memoizeKernel } from '../../tools/nousr/src/kernel/memo'
+import { repoPath } from '../../tools/nousr/src/paths'
+import { STAGE_DIR } from '../../tools/nousr/src/stage/stage'
+import { openSimCache, type SimCache } from './simcache'
 import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/types'
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
@@ -219,9 +222,15 @@ export class SimPool {
   busyMs = 0
 
   private inline?: { loaded: Array<{ sc: Scenario, team: Team }>, kernel: ScenarioKernel }
+  private readonly cache?: SimCache<SimOut>
 
   /** size 0 = run in this thread (no workers). */
   constructor(entry: URL, cfg: WorkerConfig, size = defaultWorkers()) {
+    this.cache = openSimCache<SimOut>(entry, cfg.teams, {
+      // Everything NouSR reads at run time besides the bundle and the scenario + export (which are in each key).
+      dataDirs: [...new Set([repoPath('data'), STAGE_DIR, repoPath('schema'), repoPath('vendor/hsr-optimizer/src/data')])],
+      accountOf: (p, text) => { const a = (JSON.parse(text.replace(/^﻿/, '')) as { account?: unknown }).account; return typeof a === 'string' ? resolveAccountPath(dirname(p), a) : undefined },
+    })
     this.workers = Array.from({ length: size }, () => new Worker(entry, { workerData: cfg, resourceLimits: { maxYoungGenerationSizeMb: 64 } }))
     for (const w of this.workers) {
       w.on('message', (r: SimOut[]) => this.done(w, () => this.current.get(w)!.resolve(r[0])))
@@ -260,7 +269,17 @@ export class SimPool {
     }
   }
 
+  /** Runs tasks through the sim cache across runs (simcache.ts; off with --no-cache): hits count as sims, as if run. */
   async run(tasks: SimTask[]): Promise<SimOut[]> {
+    if (!this.cache) return this.simulate(tasks)
+    let simulated = 0
+    const out = await this.cache.run(tasks, t => { simulated += t.length; return this.simulate(t) })
+    // Every task counts once (the simulated ones were counted as they ran), so reports match a run without the cache.
+    this.sims += tasks.length - simulated
+    return out
+  }
+
+  private async simulate(tasks: SimTask[]): Promise<SimOut[]> {
     if (this.inline) {
       const t0 = performance.now()
       const { loaded, kernel } = this.inline
@@ -277,7 +296,10 @@ export class SimPool {
     return Promise.all(out)
   }
 
-  async close(): Promise<void> { await Promise.all(this.workers.map(w => w.terminate())) }
+  async close(): Promise<void> {
+    if (this.cache && this.cache.hits + this.cache.misses > 0) process.stderr.write(`sim cache: ${this.cache.hits} hits (${this.cache.rechecked} re-checked), ${this.cache.misses} simulated\n`)
+    await Promise.all(this.workers.map(w => w.terminate()))
+  }
 }
 
 export function defaultWorkers(): number {

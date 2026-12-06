@@ -91,6 +91,11 @@ so far) >= 20%). `--spot N` values N relics below the cut to check the prefilter
 scales sims per relic (printed first; 25,185 sims / 45 min for the defaults on 14 workers). `--self-test` checks the engine's
 zero point (a copy of each worn Head put back must change nothing). Recon on the engine: 13,025 sims / 29 min (12 samples x 60 box kinds).
 
+**Sim cache across runs (`optimizer/simcache.ts`):** every sim's result is kept in `optimizer/.simcache/<version>.jsonl` (git-ignored;
+the version changes with the bundle and NouSR's data, so a rebuild starts a new file) and a later run takes the sims it repeats
+from there; 1 in 100 hits is re-simulated and must match exactly. `--no-cache` turns it off; `--self-test` never uses it. Delete
+the folder to reclaim the space. Speed notes: `optimizer/perf-2026-12.md`.
+
 Results and the advice: `optimizer/runs/`, `optimizer/recommendations-2026-12.md`.
 
 ## Validation status
