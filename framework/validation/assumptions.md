@@ -211,6 +211,18 @@ trigger (her own hits extend it), triggers dropped at a new wave. Independent re
 | PB3 | **Enemy mechanics, now modelled from data (ledger 39–40):** Yabuli Seed Germs (timer), -2% Max HP per Germ, Blood-Brain Barrier (70% / 30% floor / 65% / non-Elation x0.25 / -35% on its end / Imbalance timer with an undecoded extra term read as 0); Judge super armor and 180 Toughness per Pheasant. Readings: a break by a summon's defeat = base 25% delay, no Break DMG; the Judge's break self-damage = 20% of Max HP as HP loss (could be DEF/RES-reduced: 10%); the hit that ends a barrier still removes Toughness; Germs are not needed to clear | High on MoC 1036 nodes 2 and 3 |
 | PB4 | **Not modelled (warnings):** Yabuli ceremony Germ advance and "attacked -> others advance and lock on", barrier SPD up, Germ heals; Hoolay's Irate/Moon Rage Toughness loss (not decoded); the Guide's FoD-only variants (AS5). Modelled since: the Guide's Long Arms (ledger 47), the Judge's Teethgrind/Saw self-Toughness vs Shields (ledger 48) | Medium |
 
+### Relic drops and farming domains (`framework/relics/drops.ts`, `domains.mjs` -> `domains.json`; 2026-12-06)
+The domains, their two sets, slots and TP cost are datamine (957e082). The drop odds are not in the client data (the
+domains' DropList ids are server-side pools without counts), so they come from Fribbels' estTbp (hsr-optimizer @ 31644d9,
+`src/lib/relics/estTbp/estTbp.ts`), which cites a community sheet for the line weights.
+
+| ID | Assumption | Why we think so | Impact | How to check |
+|---|---|---|---|---|
+| FD1 | **2.1 five-star relics per 40-TP run at max Equilibrium, caverns and planar extractions alike** | Fribbels `scoreTbp`: `tbpPerRelic = 40 / 2.1`, used for every slot incl. Sphere / Rope; no client table has drop counts | Scales every domain of a kind equally: the ranking among caverns (or among planar domains) does not move; cavern vs planar and "runs needed" scale with it | Count 5-star drops on the results screen over ~20 runs of each kind |
+| FD2 | **A drop is either of the domain's two sets, 50/50** | Fribbels `probabilityOfCorrectSet = 1 / 2`; the datamine shows both sets side by side (DisplayItemList) with no weights | Medium for a domain with one useful set | Tally sets over the same runs |
+| FD3 | **Slot uniform within a domain (1/4 cavern, 1/2 planar); main-stat odds and line weights as Fribbels; 4 initial lines with 20%** | Fribbels `probabilityOfCorrectSlot`, `probabilityOfCorrectStat`, `substatLineWeight`, `scoreTbp` ("80% vs 20%"). The datamine's main/sub options per slot match (drops.test.ts). Cross-check (Observed): 421 of 2,103 +0 5-star relics in the 2026-12-05 export are 4-liners = 20.0% (biased only if the user discards by line count) | Medium: drives the value of every drop | Tally slots / main stats / line counts over the same runs |
+| FD4 | **Planar domain names:** RogueTournCocoonConfig `DisplayID` -> RogueTournMiscDisplay row (201-215) is an inferred link | The table holds exactly those 15 ids; the texts are the extraction stages' names | Low: labels only (sets and costs come from the cocoon row itself) | Compare with the in-game Ornament Extraction list |
+
 Kit-specific IN-GAME CHECKs are listed in each kit's header in `tools/nousr/src/kits/*.ts` and copied here when the
 kit is registered.
 

@@ -5,10 +5,8 @@
  * The event keeps at most one relic per slot, and you keep a new one only if it beats the stored one. Model:
  *  - slot: uniform over the 6 slots (ASSUMED: the notice does not give slot odds)
  *  - set: the character's current 4-piece cavern set for Head/Hands/Body/Feet, current planar set for Sphere/Rope
- *  - main stat: Fribbels' drop odds (estTbp.probabilityOfCorrectStat)
- *  - initial lines: weighted draw without replacement, weights from Fribbels' estTbp.substatLineWeight
- *    (HP/ATK/DEF flat and %: 10, SPD 4, CR/CD 6, EHR/RES/BE 8), main stat excluded
- *  - roll tiers uniform low/mid/high; 5 upgrades uniform over the 4 lines (verified on the account's relics)
+ *  - main stat, initial lines, roll tiers, upgrades: the drop model in drops.ts (`randomRelic`, 4 initial lines;
+ *    Fribbels' estTbp odds, each with its source there)
  *  - NOT modelled: the Guarantee Box (recommended main stat, >= 2 useful lines) — it only makes the event better.
  * Each candidate is compared against what the character wears now (and the box relic stored for that slot).
  * Metrics: 'damage' = Fribbels combo damage (oracle.ts); 'spd' = in-combat SPD from the kernel.
@@ -18,7 +16,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { makeOracle, type ExportFile, type ExportRelic } from './oracle'
-import { subValue } from './outcomes'
+import { SLOTS, randomRelic, rng } from './drops.ts'
 import type { ScannedRelic } from '../../tools/nousr/src/kernel/types'
 
 const HSR = (() => {
@@ -31,53 +29,8 @@ const HSR = (() => {
 })()
 const arg = (n: string, def?: string) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : def }
 
-// ---- drop odds (Fribbels estTbp, 31644d9) ----
-const ELEMS = ['Physical', 'Fire', 'Ice', 'Lightning', 'Wind', 'Quantum', 'Imaginary']
-const MAIN_ODDS: Record<string, Array<[string, number]>> = {
-  Head: [['HP', 1]],
-  Hands: [['ATK', 1]],
-  Body: [['HP', 0.2], ['ATK', 0.2], ['DEF', 0.2], ['CRIT Rate', 0.1], ['CRIT DMG', 0.1], ['Effect Hit Rate', 0.1], ['Outgoing Healing Boost', 0.1]],
-  Feet: [['HP', 0.3], ['ATK', 0.3], ['DEF', 0.3], ['SPD', 0.1]],
-  'Planar Sphere': [['HP', 0.12], ['ATK', 0.12], ['DEF', 0.12], ...ELEMS.map(e => [`${e} DMG Boost`, 0.64 / 7] as [string, number])],
-  'Link Rope': [['HP', 0.8 / 3], ['ATK', 0.8 / 3], ['DEF', 0.8 / 3], ['Break Effect', 0.15], ['Energy Regeneration Rate', 0.05]],
-}
-const SUB_WEIGHT: Record<string, number> = {
-  HP: 10, ATK: 10, DEF: 10, HP_: 10, ATK_: 10, DEF_: 10, SPD: 4,
-  'CRIT Rate_': 6, 'CRIT DMG_': 6, 'Effect Hit Rate_': 8, 'Effect RES_': 8, 'Break Effect_': 8,
-}
-/** The substat a main stat blocks (a relic never has its main stat as a line). */
-function blockedSub(slot: string, main: string): string | undefined {
-  if (slot === 'Head') return 'HP'
-  if (slot === 'Hands') return 'ATK'
-  const m: Record<string, string> = { HP: 'HP_', ATK: 'ATK_', DEF: 'DEF_', SPD: 'SPD', 'CRIT Rate': 'CRIT Rate_', 'CRIT DMG': 'CRIT DMG_',
-    'Effect Hit Rate': 'Effect Hit Rate_', 'Break Effect': 'Break Effect_' }
-  return m[main]
-}
-const SLOTS = ['Head', 'Hands', 'Body', 'Feet', 'Planar Sphere', 'Link Rope']
-
-function rng(seed: number) {
-  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
-}
-function pick<T>(r: () => number, items: Array<[T, number]>): T {
-  const tot = items.reduce((a, [, w]) => a + w, 0)
-  let x = r() * tot
-  for (const [it, w] of items) { if ((x -= w) < 0) return it }
-  return items[items.length - 1][0]
-}
-
-export function randomRelic(r: () => number, slot: string, setId: string, setName: string, uid: string): ScannedRelic {
-  const main = pick(r, MAIN_ODDS[slot])
-  const blocked = blockedSub(slot, main)
-  const pool = Object.entries(SUB_WEIGHT).filter(([k]) => k !== blocked)
-  const lines: Array<{ key: string, count: number, step: number }> = []
-  for (let i = 0; i < 4; i++) {
-    const k = pick(r, pool.filter(([p]) => !lines.some(l => l.key === p)))
-    lines.push({ key: k, count: 1, step: Math.floor(r() * 3) })
-  }
-  for (let u = 0; u < 5; u++) { const l = lines[Math.floor(r() * 4)]; l.count++; l.step += Math.floor(r() * 3) }
-  return { set_id: setId, name: setName, slot, rarity: 5, level: 15, mainstat: main,
-    substats: lines.map(l => ({ ...l, value: subValue(l.key, l.count, l.step) })), location: '', lock: false, discard: false, _uid: uid } as unknown as ScannedRelic
-}
+// The drop odds and the random relic live in drops.ts (one place for the drop model); re-exported for existing importers.
+export { randomRelic }
 
 function main(): void {
   const expFile = readdirSync(HSR).filter(x => /^archive_output-.*\.json$/.test(x)).sort().at(-1)!
