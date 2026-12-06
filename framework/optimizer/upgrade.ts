@@ -209,7 +209,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const pSim = idx.reduce((t, i) => t + comps[i].p, 0)
     idx.forEach((i, n) => vals[n].best.forEach(b => { if (b && b.units > 0) { win.set(eng.who(b), (win.get(eng.who(b)) ?? 0) + comps[i].p * b.units / pSim); winPl.set(eng.who(b), b) } }))
     const top = [...win].sort((a, b) => b[1] - a[1])[0]
-    const withBreak = (w: string | undefined) => (w ? `${w}${winPl.get(w)?.breaks ? ` (${winPl.get(w)!.breaks})` : ''}` : '')
+    const withBreak = (w: string | undefined) => (w ? `${w}${[winPl.get(w)?.breaks, winPl.get(w)?.setting].filter(Boolean).map(x => ` (${x})`).join('')}` : '')
     const nowBest = now.best.filter(b => b && b.units > 0).sort((a, b) => b!.units - a!.units)[0]
     // SPD-lowering placements that would beat the allowed best (left out of the value; CLAUDE.md OP2).
     const lowNotes = new Map<string, number>()
@@ -256,7 +256,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
       winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], rollSpread, decidedAt0, downedNote,
       uid: r._uid, slot: r.slot, set: r.name ?? r.set_id, main: r.mainstat, level: r.level, owner, lines, relic, nextRoll,
       winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '', wornSet, offSet: !!wp && wornSet !== setOf(r as unknown as DisplayRelic),
-      bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}` : '',
+      bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}` : '',
       eValue15, eValue, placement: top ? withBreak(top[0]) : '(none gains)', placementsTried: placements.map(eng.who), spdLowering,
       instruction: instr, tree: plan.previewFirst && tree.decision !== 'stop' ? [`level to +${plan.levels[0]} (adds the known 4th line ${names[3]})`, ...desc] : desc,
       compositions: comps.length, simulated: idx.length, massSimulated: pSim, sims: eng.judge.pool.sims - s0, spot: c.spot, root: tree,

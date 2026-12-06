@@ -1,7 +1,7 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { bestPerMode, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, setTier, significantGain, tierLabel, tiersLost, type ScoredPlacement } from './value-rules.ts'
+import { bestPerMode, bestSettingIndex, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, setTier, significantGain, tierLabel, tiersLost, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -155,4 +155,21 @@ test('set-bonus pricing: a loss from breaking is always charged, a gain from bre
   assert.equal(pricedBonus([0, 0, 0, 0, 0], 0), 0)
   assert.equal(pricedBonus([], 0.5), 0)
   assert.equal(pricedBonus([], -0.5), 0)
+})
+
+test('node settings (ledger 66): labels parse, the run\'s setting is kept first, the best by mean wins', () => {
+  assert.deepEqual(parseSettingLabel('Euphoria + pearl.technique_target=sw'), { stageBuff: 'Euphoria', kitOptions: { pearl: { technique_target: 'sw' } } })
+  assert.deepEqual(parseSettingLabel("Demon City's Collapse"), { stageBuff: "Demon City's Collapse" })
+  assert.deepEqual(parseSettingLabel('the_herta.aim=boss + dhpt.technique_bondmate=anaxa'), { kitOptions: { the_herta: { aim: 'boss' }, dhpt: { technique_bondmate: 'anaxa' } } })
+  assert.deepEqual(parseSettingLabel(''), {})
+  assert.throws(() => parseSettingLabel('Euphoria + Delirium'))
+  // PF 2028 node 1, current builds, uncapped points at enemy HP x1 (ledger 66): Euphoria + YG is the best, not the run's Euphoria + SW.
+  const rows = [{ label: 'E+sw', score: 44902 }, { label: 'E+yg', score: 47469 }, { label: 'D+sw', score: 46379 }, { label: 'R+sp', score: 40287 }, { label: 'x', score: NaN }]
+  assert.deepEqual(topSettings(rows, 'E+sw', 3), ['E+sw', 'E+yg', 'D+sw'])
+  assert.deepEqual(topSettings(rows, 'E+sw', 1), ['E+sw'])
+  assert.deepEqual(topSettings([], '', 3), [''])
+  assert.equal(bestSettingIndex([[1, 2], [3, 0], [2, 2]]), 2) // means 1.5 / 1.5 / 2
+  assert.equal(bestSettingIndex([[1, 1], [1, 1]]), 0) // a tie keeps the run's own
+  assert.equal(bestSettingIndex([[1, 1], [9, NaN]]), 0) // a candidate missing a scale cannot win
+  assert.equal(bestSettingIndex([[-400.9], [-379.2]]), 1) // MoC-style values (minus AV): less AV wins
 })

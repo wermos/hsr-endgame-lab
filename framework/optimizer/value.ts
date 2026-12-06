@@ -40,8 +40,8 @@ import { barWidth, errorBar, rosterTotals, type Mode, type NodeResult } from './
 import { dot, parseRelic, statVec, type StatVec } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
-import { evaluateTeams, getMocScore, SimPool, splitKey, type Objective, type TeamEval, type TeamRef } from './sim'
-import { bestPerMode, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, significantGain, tierLabel, tiersLost } from './value-rules'
+import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef } from './sim'
+import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, sampleStats, setCounts, significantGain, tierLabel, tiersLost, topSettings } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -51,7 +51,7 @@ import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
  * Sims of the given entries at every enemy Max HP scale (sim.ts `hpScale`), in their own pool, cached by the members' relics.
  * Pool team index = scale-major (scale index x entries + position). `relicOf` may resolve hypothetical relics (`addRelic`).
  */
-export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: number[], scales: number[], objectiveOf: (entry: number) => Objective, workers?: number) {
+export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: number[], scales: number[], objectiveOf: (entry: number) => Objective, workers?: number, alts: Map<number, number[]> = new Map()) {
   const refsP: TeamRef[] = [], countsP: number[][] = []
   const teamP = new Map<string, number>() // `${scale index}:${entry}` -> team index in the pool
   scales.forEach((f, si) => entries.forEach(i => {
@@ -65,8 +65,30 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
   const cache = new Map<string, TeamEval>()
   const keyOf = (b: Build, si: number, i: number) => `${teamP.get(`${si}:${i}`)}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
   const relicsOf = (b: Build, i: number) => Object.fromEntries(keysOf(ctx, i).map(k => [splitKey(k)[1], Object.values(b[k]).map(relicOf)]))
-  /** Simulates (build, entry) at the scale indexes `at` (default: every scale) unless cached. */
-  const ensure = async (reqs: Array<{ build: Build, entry: number, at?: number[] }>): Promise<void> => {
+  /**
+   * Node settings (ledger 66): `alts` maps an entry to the same team on the same node under other settings (their own ctx entries).
+   * A build is simulated under each, and `teamEval` answers with the setting that is best for THAT build (mean over the scales
+   * every candidate ran), so a relic is valued at the setting the player would pick with it.
+   */
+  const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(keysOf(ctx, from).map(k => [`${to}/${splitKey(k)[1]}`, b[k]]))
+  const candidatesOf = (b: Build, i: number): Array<{ entry: number, b: Build }> => [{ entry: i, b }, ...(alts.get(i) ?? []).map(j => ({ entry: j, b: moved(b, i, j) }))]
+  const choice = new Map<string, number>()
+  const choose = (b: Build, i: number): { entry: number, b: Build } => {
+    const cands = candidatesOf(b, i)
+    if (cands.length === 1) return cands[0]
+    const ck = keyOf(b, -1, i)
+    let c = choice.get(ck)
+    if (c === undefined) {
+      const at = scales.map((_, si) => si).filter(si => cands.every(x => cache.has(keyOf(x.b, si, x.entry))))
+      c = bestSettingIndex(cands.map(x => at.map(si => cache.get(keyOf(x.b, si, x.entry))!).map(e => (e.error ? -Infinity : e.sum))))
+      if (at.length) choice.set(ck, c)
+    }
+    return cands[c]
+  }
+  /** Simulates (build, entry) at the scale indexes `at` (default: every scale) unless cached; an entry's other settings too. */
+  const ensure = async (reqs0: Array<{ build: Build, entry: number, at?: number[] }>): Promise<void> => {
+    const reqs = reqs0.flatMap(r => candidatesOf(r.build, r.entry).map(x => ({ build: x.b, entry: x.entry, ...(r.at && { at: r.at }) })))
+    for (const r of reqs0) choice.delete(keyOf(r.build, -1, r.entry)) // more scales may have been added: choose again
     const todo = new Map<string, { team: number, relics: Record<string, ScanRelic[]>, objective: Objective }>()
     for (const { build, entry, at } of reqs) for (const si of at ?? scales.map((_, i) => i)) {
       const key = keyOf(build, si, entry)
@@ -81,7 +103,11 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
   }
   return {
     scales, pool, countsP, ensure, relicOf,
-    teamEval: (b: Build, si: number, i: number) => cache.get(keyOf(b, si, i)),
+    teamEval: (b: Build, si: number, i: number) => { const c = choose(b, i); return cache.get(keyOf(c.b, si, c.entry)) },
+    /** The entry's own setting, never another (the proxy probes run on it). */
+    rawEval: (b: Build, si: number, i: number) => cache.get(keyOf(b, si, i)),
+    /** The ctx entry (setting) `teamEval` uses for this build on node entry `i`. */
+    settingEntry: (b: Build, i: number) => choose(b, i).entry,
     addRelic: (r: ScanRelic) => { extra.set(r._uid!, r) },
     close: () => pool.close(),
   }
@@ -96,6 +122,8 @@ interface RunJson {
   current: string[]
   joint: Array<{ teams: string[], settings: Array<{ label: string, stageBuff?: number, kitOptions?: Record<string, Record<string, unknown>> }>, best: Record<string, Record<string, string>> }>
   vsCurrent?: { verdicts: Array<{ teams: string[], verdict: { recommend: boolean } }> }
+  /** Step (0) of the run: every setting of every team x node on current builds (label + node result at enemy HP x1). */
+  settingsBase?: Array<{ team: string, node: number, settings: Array<{ setting: string, result?: Record<string, unknown> & { mode?: string, cost?: number, avCost?: number } }> }>
 }
 
 export interface ModeCtx {
@@ -137,6 +165,8 @@ export interface PlacementValue extends Placement {
   breaks: string
   /** Change in downed allies at enemy HP x1 (summed over the touched nodes; negative = keeps allies alive). */
   downed: number
+  /** Node settings this build plays instead of the baseline's ("plays Euphoria + ...=sw, not ...=yaoguang"), '' when none. */
+  setting?: string
 }
 
 export interface RelicValue {
@@ -177,6 +207,10 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const minRel = num('min-rel', DEFAULT_MIN_REL)
   const allowSpd = flag('allow-spd-lowering')
   const refs: TeamRef[] = []
+  // Node settings (ledger 66): besides the run's own setting, the node's next best ones under THIS engine's scoring (--settings-top).
+  const settingsTop = num('settings-top', 3)
+  const alts = new Map<number, number[]>()
+  const settingLabel = new Map<number, string>()
   const pending: Array<Omit<ModeCtx, 'keys' | 'objective' | 'rosterBase'> & { best?: Record<string, Record<string, string>> }> = []
   for (const file of files) {
     const run = JSON.parse(readFileSync(file, 'utf8')) as RunJson
@@ -188,8 +222,20 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       const path = DEFAULT_CANDIDATES_ABS.find(c => parseRef(c, {}).teamId === team)
       if (!path) throw new Error(`no candidate scenario for team ${team}`)
       const s = j.settings[n]
-      refs.push(parseRef(path, { cycles: CYCLES[mode], stage: `${run.prefix}-node${n + 1}`, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }) }))
-      return refs.length - 1
+      const stage = `${run.prefix}-node${n + 1}`
+      refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }) }))
+      const primary = refs.length - 1
+      settingLabel.set(primary, s.label)
+      const scoreOf = (r: NonNullable<NonNullable<RunJson['settingsBase']>[number]['settings'][number]['result']>): number =>
+        (mode === 'moc' ? -Number(getMocScore() === 'av' ? r.avCost : r.cost) : stagePoints(r as never))
+      const rows = (run.settingsBase?.find(x => x.team === team && x.node === n + 1)?.settings ?? []).map(x => ({ label: x.setting, score: x.result ? scoreOf(x.result) : NaN }))
+      for (const label of topSettings(rows, s.label, settingsTop).slice(1)) {
+        const p = parseSettingLabel(label)
+        refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }) }))
+        alts.set(primary, [...(alts.get(primary) ?? []), refs.length - 1])
+        settingLabel.set(refs.length - 1, label)
+      }
+      return primary
     })
     pending.push({ mode, prefix: run.prefix, file, teams: j.teams, settings: j.settings.map(s => s.label), build: rec ? 'recommended' : 'current', entries, ...(rec && { best: j.best }) })
   }
@@ -207,10 +253,13 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   })
   const modeOfEntry = new Map(modes.flatMap((m, mi) => m.entries.map(i => [i, mi] as const)))
   const all = ctx.entries.map(e => e.idx)
-  const judge = scaledJudge(entryUrl, ctx, refs, all, scales, i => modes[modeOfEntry.get(i)!].objective, arg('workers') === undefined ? undefined : num('workers', 0))
+  for (const [i, js] of alts) for (const j of js) modeOfEntry.set(j, modeOfEntry.get(i)!)
+  const judge = scaledJudge(entryUrl, ctx, refs, all, scales, i => modes[modeOfEntry.get(i)!].objective, arg('workers') === undefined ? undefined : num('workers', 0), alts)
   const t0 = performance.now()
-  // Baselines at every scale (extra scales too: roster values and the MoC roster cost need every node at each scale).
-  await judge.ensure(all.map(i => ({ build, entry: i })))
+  const primaries = modes.flatMap(m => m.entries)
+  // Baselines at every scale (extra scales too: roster values and the MoC roster cost need every node at each scale); each node
+  // under its run setting and its other top settings.
+  await judge.ensure(primaries.map(i => ({ build, entry: i })))
   const teamBase = (i: number) => scales.map((_, si) => { const e = judge.teamEval(build, si, i)!; if (e.error) throw new Error(`${ctx.entries[i].team.id}: ${e.error}`); return e.sum })
   const mocCycles = getMocScore() === 'cycles'
   /** MoC --moc-score cycles: the Starward roster cost of these node results (lower is better), as the benefit check sees it. */
@@ -223,6 +272,13 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0))))
     log(`${m.mode.toUpperCase()} ${m.prefix} (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} on ${m.build === 'recommended' ? 'the recommended build' : 'current builds'}; node values at scale 1: ${m.entries.map(i => (m.objective === 'av' ? `${(-teamBase(i)[0]).toFixed(1)} AV` : `${Math.round(teamBase(i)[0])} pts`)).join(', ')}`)
   }
+  // Node settings: what the baseline plays under this engine's scoring (a relic may switch it; reported per placement).
+  for (const m of modes) m.entries.forEach((i, n) => {
+    const js = alts.get(i) ?? []
+    if (!js.length) return
+    const pick = judge.settingEntry(build, i)
+    log(`  settings ${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id}: ${[i, ...js].map(e => `${settingLabel.get(e) || '(default)'}${e === pick ? ' <- baseline' : ''}`).join(' | ')} (top ${settingsTop} under this run's scoring, --settings-top; the run's own first)`)
+  })
   // Per node: step jitter (value-rules.ts `nodeJitter` on the standard scales), the smallest gain the noise rule detects, and
   // whether the node needs the extra scales (its detectable gain is above the 1% bar of its mode's roster).
   const noiseRows: string[] = []
@@ -261,7 +317,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       for (let si = 0; si < std.length; si++) {
         // The pool's block for scale si: team index si x E + entry (scaledJudge's layout with every entry, in order).
         const view = { run: (tasks: Array<{ team: number }>) => judge.pool.run(tasks.map(t => ({ ...t, team: si * E + t.team })) as never) } as unknown as SimPool
-        const base = new Map(m.entries.map(i => [i, judge.teamEval(build, si, i)!]))
+        const base = new Map(m.entries.map(i => [i, judge.rawEval(build, si, i)!])) // the probes run on the entry's own setting
         const w = await memberWeights(ctx, view, judge.countsP, m.objective, m.keys, build, base)
         per.push(w.weights)
         if (si === std.length - 1 && flag('show-weights')) {
@@ -414,7 +470,9 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
             return t + (e.error ? -Infinity : e.sum - e0.sum)
           }, 0)))
         const { n, mean } = sampleStats(deltas)
-        return { ...pl, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / n, worth: passes(deltas, m.rosterBase, minRel, noiseK), significant: significantGain(deltas, noiseK), spd, spdLowering, breaks,
+        const setting = touched.map(i => [judge.settingEntry(build, i), judge.settingEntry(b, i)]).filter(([x, y]) => x !== y)
+          .map(([x, y]) => `plays ${settingLabel.get(y) || '(default)'}, not ${settingLabel.get(x) || '(default)'}`).join('; ')
+        return { ...pl, setting, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / n, worth: passes(deltas, m.rosterBase, minRel, noiseK), significant: significantGain(deltas, noiseK), spd, spdLowering, breaks,
           downed: touched.reduce((t, i) => t + (judge.teamEval(b, 0, i)!.downed - judge.teamEval(build, 0, i)!.downed), 0) }
       })
       const best = bestPerMode(all, modes.length, allowSpd)
@@ -452,6 +510,6 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const team = ctx.entries[splitKey(pl.key)[0]].team
     return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].mode.toUpperCase()} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
   }
-  return { ctx, modes, scales, std, noiseK, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
+  return { ctx, modes, scales, std, noiseK, settingLabel, alts, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
 }
 export type Engine = Awaited<ReturnType<typeof loadEngine>>

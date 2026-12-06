@@ -148,3 +148,38 @@ export const minDetectable = (jitter: number, n: number, k = DEFAULT_NOISE_K): n
 
 /** n enemy-HP scales evenly over [lo, hi] (the same range as the standard ones), rounded to 1e-6. */
 export const evenScales = (lo: number, hi: number, n: number): number[] => Array.from({ length: n }, (_, i) => Math.round((lo + ((hi - lo) * i) / (n - 1)) * 1e6) / 1e6)
+
+// ------------------------------------------------------------------------------------------- node settings (ledger 66)
+// A node's setting (Cacophony / Finality's Axiom, kit options such as Pearl's Technique target) is the player's choice, made per
+// build: valuing a relic at the setting a Starward run picked under ANOTHER scoring (expected / capped PF points tie at the cap and
+// the first setting wins) inflates or hides gains. The engine re-ranks the node's settings under its own scoring, simulates the top
+// few, and values every build (baseline and with the relic) at its best one.
+
+/** "Euphoria + pearl.technique_target=sw" -> { stageBuff: 'Euphoria', kitOptions: { pearl: { technique_target: 'sw' } } }. */
+export function parseSettingLabel(label: string): { stageBuff?: string, kitOptions?: Record<string, Record<string, string>> } {
+  const out: { stageBuff?: string, kitOptions?: Record<string, Record<string, string>> } = {}
+  for (const part of label.split(' + ').map(s => s.trim()).filter(Boolean)) {
+    const m = /^([^.=\s]+)\.([^=\s]+)=(.+)$/.exec(part)
+    if (m) out.kitOptions = { ...out.kitOptions, [m[1]]: { ...out.kitOptions?.[m[1]], [m[2]]: m[3] } }
+    else if (out.stageBuff !== undefined) throw new Error(`setting "${label}": two stage buffs`)
+    else out.stageBuff = part
+  }
+  return out
+}
+
+/** The labels to simulate for a node: the run's own setting first, then the best others by `score` (higher = better), `k` in all. */
+export function topSettings(rows: Array<{ label: string, score: number }>, chosen: string, k: number): string[] {
+  const others = rows.filter(r => r.label !== chosen && Number.isFinite(r.score)).sort((a, b) => b.score - a.score).map(r => r.label)
+  return [chosen, ...others].slice(0, Math.max(1, k))
+}
+
+/** Index of the best candidate by its mean over the given scales (higher = better); ties keep the earliest (the run's own). */
+export function bestSettingIndex(valuesPerCandidate: number[][]): number {
+  let best = 0, bestMean = -Infinity
+  valuesPerCandidate.forEach((vs, i) => {
+    const ok = vs.filter(Number.isFinite)
+    const mean = ok.length === vs.length && ok.length ? ok.reduce((t, x) => t + x, 0) / ok.length : -Infinity
+    if (mean > bestMean + 1e-9) { best = i; bestMean = mean }
+  })
+  return best
+}

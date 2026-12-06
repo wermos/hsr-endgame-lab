@@ -88,6 +88,11 @@ the best placement's mean gain per mode in error-bar units, summed over modes. "
 (gain > 0 at every scale, >= 1% of the roster's value on average). No SPD / ERR or main-stat refusal; only hard rules (one relic
 per slot, Archer slower than Sparkle). Placements that lower a member's character-screen SPD are left out of the value and
 listed apart (CLAUDE.md OP2; `--allow-spd-lowering` counts them). Pure rules: `value-rules.ts`.
+**Node settings (ledger 66):** a node's setting (Cacophony / Finality's Axiom, Pearl's Technique target, The Herta's aim, the
+Bondmate) is the player's choice per build. The engine re-ranks each node's settings under its own scoring (the Starward run's
+step-0 results), simulates the run's own setting plus the best others (`--settings-top`, default 3), and values every build,
+with or without the relic, at the setting best for it (mean over the scales); a placement that switches setting says so
+("plays X, not Y"). The log lists each node's candidates and the baseline's pick.
 **Noise rule (user 2026-12-06, a statistical test):** each enemy-HP scale is a paired sample (the same scale with and
 without the change); a gain counts only when mean(delta) > k x SE(delta) over the scales (`--noise-k`, default 2; SE = sd /
 sqrt(n)) and is >= 1% of the roster's value. It applies to P(worth levelling), Recon box values and set-bonus pricing (a loss
