@@ -183,6 +183,20 @@ trigger (her own hits extend it), triggers dropped at a new wave. Independent re
 | HE8 | Herta's Talent does not trigger from Pure Fiction's own HP loss (Boss -3% per kill, Concordant Truce): the data's trigger needs an ally source (IN-GAME CHECK whether the stage counts as one) | Low |
 | HE9 | **Pure Fiction reinforcements do not clear pending Talent triggers**: the data clears `Herta_Count` on `OnWaveMonster`; NouSR clears it only on `waveStarted` (a new wave), not when a reinforcement spawns as an enemy dies (`Enemies.reinforce`). If a reinforcement fires `OnWaveMonster`, a trigger from a killing hit (most PF triggers) is dropped before the Follow-Up. Check (review item 2): in PF, kill one enemy from above 50% HP with a teammate's single-target attack while a reinforcement spawns: does Herta's Follow-Up still happen? | **High (PF)** |
 
+### Dan Heng • Permansor Terrae (1414): the Technique (Earthrend), 2026-12-06 (ledger 64; review finding DH-1)
+Modelled from the text and the ability config (`Avatar_DanHengPT_00_Ability.json`, 957e082; `review-inherited-kits-b-2026-12.md`
+DH-1, each point re-read from the data): the free Skill goes to the overworld leader (kit option `technique_bondmate`, default the
+first other member in party order), costs no Skill Point, gives the Skill's 30 energy (ERR-scaled), and runs as an action inserted
+after every battle-start effect (NouSR K37, `Battle.insertAtBattleStart`). The Daze is a map effect with nothing in battle.
+Steps for each check: `tools/nousr/docs/in-game-checks.md`, the DHPT Technique section.
+
+| # | Assumption | Impact |
+|---|---|---|
+| DH-T1 | At the first turn: the leader is the Bondmate, every ally has his Skill Shield, his energy = start + 30 x ERR, Skill Points unchanged (the data says so; the check confirms the reading) | High for every DHPT run with techniques on (a Skill Point, a DHPT turn, the Souldragon a turn earlier) |
+| DH-T2 | The Souldragon appears with a full gauge at battle start: first action at 10000 / 165 = 60.6 AV, earlier by 15% per Bondmate attack | Medium: one Souldragon action (shields; after his Ultimate, its Follow-Up) earlier |
+| DH-T3 | Order at battle entry: after every battle-start effect and before the first Ultimate window; Yao Guang's Technique Skill (inside her `onBattleStart`) comes first | Low: no current team has both; an Ultimate at the start before his Skill would lack the Bondmate's ATK buff |
+| DH-T4 | The leader is the member the scenario lists first (other than him), i.e. the team's main damage dealer; he can't lead (his own Bondmate buffs aren't modelled, DH-11) | Medium: a different leader moves the ATK buff, E1/E4/E6 and Sylvanity's energy to that member until his next Skill (the policies only re-Skill when the Bondmate is gone). A play choice: the optimizer can search it |
+
 ### Endgame modes (research 2026-12-04, `framework/endgame/README.md`) — NOT MODELLED yet, affects endgame sims
 | # | Gap | Impact |
 |---|---|---|
