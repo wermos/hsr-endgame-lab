@@ -6,7 +6,7 @@
  *   node dist/optimize.js --starward moc-1036-12 | pf-2028-4 | as-3023-4
  *        [--candidates file:team,...] [--current elation,herta_anaxa,archer_fuxuan] [--top 3] [--budget-entry 200]
  *        [--budget-joint 300] [--free-budget 150] [--stage-cycles N] [--targeting ...] [--kit-variants "team:member.option=a|b;..."]
- *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f]
+ *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f] [--eidolon key=n,...]
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
@@ -160,7 +160,9 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const nodes = Array.from({ length: NODES }, (_, n) => `${prefix}-node${n + 1}`)
   const stages = nodes.map(id => loadStage(id))
   const cycles = num('stage-cycles', CYCLES[mode])
-  const baseOv = { cycles, ...(arg('targeting') && { targeting: arg('targeting') }), ...(arg('hp-scale') && { hpScale: num('hp-scale', 1) }) }
+  // --eidolon robin=2[,key=n]: price an eidolon the account does not have (members by key, every candidate team that has them).
+  const eidolons = arg('eidolon') ? Object.fromEntries(arg('eidolon')!.split(',').map(kv => { const [k, v] = kv.split('='); return [k!.trim(), Number(v)] })) : undefined
+  const baseOv = { cycles, ...(arg('targeting') && { targeting: arg('targeting') }), ...(arg('hp-scale') && { hpScale: num('hp-scale', 1) }), ...(eidolons && { eidolons }) }
   // Pearl's Technique target (the Archetype at battle start): every other member of her team, the scenario's choice first.
   const kitVariants = parseKitVariants(arg('kit-variants') ?? DEFAULT_KIT_VARIANTS)
 

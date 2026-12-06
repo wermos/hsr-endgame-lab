@@ -39,7 +39,7 @@ Bondmate). The sim: Anaxa line-up 24,080, Herta + Hyacine 24,200, Herta + Dan He
 From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Record each node through the results screen
 ("Cycles Used").
 
-**J1, Node 1: Archer + Robin, with the relic moves (MoC loadout).** In the **MoC loadout**:
+**J1, Node 1: Archer + Robin, with the relic moves (MoC loadout).** Budget (2026-12-07): Node 2 took 1 and Node 3 took 10 Cycles Used, so Node 1 may use **1 cycle** for full stars (≤12). In the **MoC loadout**:
 - Rin Tohsaka: Link Rope back to **27793**: Tengoku@Livestream, +15, main ATK%; subs HP 38, DEF 57, SPD 6, CRIT Rate 5.8%
   (now on Silver Wolf, who is not in the MoC roster). Replaces her Sprightly Vonwacq ERR Rope 24358.
 - Sparkle, all four unequipped (her Sacerdos' Relived Ordeal 4-piece becomes a 2-piece, and her Lushaka 2-piece is broken:
