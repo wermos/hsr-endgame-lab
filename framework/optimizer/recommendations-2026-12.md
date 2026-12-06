@@ -1,5 +1,10 @@
 # Starward recommendations, 2026-12 (MoC 1036, PF 2028, AS 3023) and Relic Recon
 
+> **SUPERSEDED (2026-12-06).** Do not act on this file. Current advice: the final Starward runs
+> (`runs/starward-{moc-1036-12,pf-2028-4,as-3023-4}.log`), predictions P29–P37 in `framework/validation/ledger.md`, and
+> `framework/validation/test-plan.md` Sessions I/J/K. Its Recon advice (all boxes on The Herta) and AS advice (keep the roster)
+> are out of date; the upgrade plan and Recon are being redone. Kept as the record of what was advised on 2026-12-05.
+
 Written 2026-12-05 by the optimizer runs below (engine = tools/nousr at 08:27 + two bundle-only crash guards, see
 "Caveats"). Account export 2026-12-04T20-38-19. Error bars per CLAUDE.md: Phainon MoC sim 1–2 cycles optimistic, Elation MoC
 ~1 cycle pessimistic, other MoC teams no anchor (nominal ±1 cycle, flagged), AS ±5%, PF unvalidated (nominal ±5%,

@@ -71,12 +71,13 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
 - Stages: decisions in `framework/endgame/stage-sim-spec.md` ([D] items). Targeting default (highest-hp) kept:
   sensitivity ≤ 1 cycle, so no playbook.
 
-## Current state (2026-12-05)
-- **2026-12-05 latest:** recommendations in `framework/optimizer/recommendations-2026-12.md` (MoC: Archer+Robin n1 / Elation n2 /
-  Herta+DHPT n3 = 15 game cycles vs current 21; PF: 97,960 3★ with Rin Vonwacq pieces etc., UNVALIDATED; AS: keep roster,
-  Herta n2 → Unstoppable Momentum; Recon: all boxes on The Herta, gain < error bar). Predictions P20–P26 in the ledger await
-  the user's in-game checks (P22 = cheap PF A/B). Empty-field crash fixed in NouSR (no bundle hot-fix). Runbook:
-  `framework/endgame/new-reset.md`.
+## Current state (2026-12-06)
+- **2026-12-06 latest:** the final Starward runs are `framework/optimizer/runs/starward-{moc-1036-12,pf-2028-4,as-3023-4}.*`,
+  with predictions P29–P37 and test plan Sessions I/J/K (MoC: Archer+Robin n1 / Elation n2 / Herta+DHPT n3 = 14 game cycles, 12
+  with Rin/Sparkle relic moves; PF 98,920; AS roster change to 10,414). None of these is checked in game yet. The upgrade plan
+  and Recon are being redone (value-now baseline, smooth MoC AV, 5% stop rule, set breaks priced by sim). The independent
+  review `framework/validation/review-harsh-2026-12.md` (49 findings) is being worked through. `recommendations-2026-12.md`
+  is SUPERSEDED: its Recon (The Herta) and AS (keep roster) advice is out of date.
 - Kits registered and independently reviewed: Sparkle (buffed), Archer, Rin Tohsaka, Robin (1309), Phainon, Sparxie,
   Pearl, Yao Guang, Silver Wolf LV.999, Herta (1013; review `framework/validation/review-herta-1013.md`, fixes ledger 58),
   + their light cones / relic sets. Elation path modelled (`src/battle/elation.ts`,
