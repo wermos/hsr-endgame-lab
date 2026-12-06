@@ -175,9 +175,10 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const comps = compositions(plan.n)
     const idx = pickCompositions(comps, S, rng(20261206 + Number(r._uid))) // per relic: a re-valuation simulates the same compositions
     const hyps = idx.map(i => levelled(r, plan, comps[i].add, 1, comps[i].add.join('')))
-    // Placements: the proxy screen's top-1 per mode for each simulated composition, pooled by probability; the P most likely per mode.
+    // Placements: the proxy screen's top-P per mode for each simulated composition, pooled by probability; the P most likely per
+    // mode (top-1 alone left the second slot empty whenever every composition agreed: Yao Guang's PF sphere was missed, 2026-12-06).
     const tally = new Map<string, { pl: Placement, w: number }>()
-    idx.forEach((i, n) => { for (const pl of eng.screen(hyps[n], 1)) { const k = `${pl.m}|${pl.key}`; const t = tally.get(k) ?? { pl, w: 0 }; t.w += comps[i].p; tally.set(k, t) } })
+    idx.forEach((i, n) => { for (const pl of eng.screen(hyps[n], P)) { const k = `${pl.m}|${pl.key}`; const t = tally.get(k) ?? { pl, w: 0 }; t.w += comps[i].p; tally.set(k, t) } })
     const placements: Placement[] = modes.flatMap((m, mi) => {
       const top = [...tally.values()].filter(t => t.pl.m === mi).sort((a, b) => b.w - a.w).slice(0, P).map(t => t.pl)
       const holder = m.keys.find(k => eng.build[k][r.slot] === r._uid)
@@ -278,7 +279,8 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     if (xs.length < 2 || g.startsWith('none')) continue
     xs.sort(rank)
     const topR = xs[0]
-    if (!(topR.eValue15 > 0) || !topR.winPl) continue
+    // Only a relic the plan would actually level is taken as levelled (P(worth levelling) >= the stop rule).
+    if (!(topR.eValue15 > 0) || !topR.winPl || topR.pWorth < pStop) continue
     const restore = await eng.setBase(topR.winPl.m, topR.winPl.key, topR.repr, topR.uid)
     console.log(`  sequential: ${topR.uid} (${topR.set} ${topR.slot}) taken as levelled on ${eng.who(topR.winPl)}; re-valuing ${xs.length - 1} substitute(s)`)
     for (const x of xs.slice(1)) {
@@ -299,7 +301,9 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   const main0 = rows.filter(x => !x.spot)
   const gOf = new Map<string, Row[]>()
   for (const x of main0) { const k = x.alone ? groupKey({ ...x, winPl: rows.find(y => y.uid === x.after?.split(' ')[0])?.winPl } as Row) : groupKey(x); gOf.set(k, [...(gOf.get(k) ?? []), x]) }
-  const gList = [...gOf.values()].map(xs => xs.sort((a, b) => Number(!!a.after) - Number(!!b.after) || rank(a, b))).sort((a, b) => rank(a[0], b[0]))
+  // Groups in the order of their best row (a substitute valued after the top one can be the group's real candidate).
+  const bestOf = (xs: Row[]) => [...xs].sort(rank)[0]
+  const gList = [...gOf.values()].map(xs => xs.sort((a, b) => Number(!!a.after) - Number(!!b.after) || rank(a, b))).sort((a, b) => rank(bestOf(a), bestOf(b)))
   const main = gList.flat()
   const spots = rows.filter(x => x.spot)
   const rankIn = (x: { pWorth: number, eValue: number }) => main.filter(y => y.pWorth > x.pWorth || (y.pWorth === x.pWorth && y.eValue > x.eValue)).length + 1
