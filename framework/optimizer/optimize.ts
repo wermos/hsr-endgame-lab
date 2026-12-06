@@ -29,9 +29,9 @@ import {
   ConflictError, conflictsOf, fmtEval, loadCtx, makeSpd, memberWeights, NOISE, objectiveFor, pct, printBuilds, printDiff, printMoves, relicsFor,
   searchTwoPhase, setPlansOf, weightLines,
 } from './core'
-import { keepWithin } from './objective'
+import { keepWithin, pruneRuns } from './objective'
 import type { Build, Move } from './search'
-import { evaluateTeams, makeRosterEvaluator, SimPool, splitKey, workerMain, type Objective, type ScenarioOverrides, type TeamRef, type WorkerConfig } from './sim'
+import { evaluateTeams, makeRosterEvaluator, runProvenance, SimPool, splitKey, workerMain, type Objective, type ScenarioOverrides, type TeamRef, type WorkerConfig } from './sim'
 import { starward } from './starward'
 import { recon } from './recon'
 import { upgrade } from './upgrade'
@@ -173,7 +173,7 @@ async function optimizeRoster(refs: TeamRef[]): Promise<RosterSummary> {
     const res = await searchTwoPhase(ctx, {
       keys: optimized, start, weights: w.weights, setPlans, evaluate: judge.evaluate, budget,
       freeBudget: num('free-budget', Math.round(budget / 2)), ...(spdFloor && { spdFloor }), spd,
-      ...(objective === 'av' && !flag('no-prune') && { prune: { original: ctx.original, keep: (e, ref) => keepWithin(e.parts.map(p => -p), ref.parts.map(p => -p), num('prune-tol', 0.005)) } }),
+      ...(objective === 'av' && !flag('no-prune') && { prune: { original: ctx.original, keep: (e, ref) => keepWithin(pruneRuns(e), pruneRuns(ref), num('prune-tol', 0.005)) } }),
       perSlot: { sameSet: num('same-set', 3), otherSet: num('other-set', 2) }, requireProxyGain: !flag('no-proxy-filter'),
       log: (l) => console.log(`  ${l.replace(/(\d+)\/(\w+)/g, (s, t, m) => (ctx.entries[Number(t)] ? label(`${t}/${m}`) : s))}`),
     })
@@ -212,6 +212,7 @@ async function optimizeRoster(refs: TeamRef[]): Promise<RosterSummary> {
       const lab = (b: Build) => Object.fromEntries(Object.entries(b).map(([k, v]) => [label(k), v]))
       const mv = (ms: Move[]) => ms.map(m => ({ member: label(m.member), kind: m.kind, description: m.description, changes: m.changes.map(c => ({ ...c, member: label(c.member) })), gain: gainView(m).gain }))
       writeFileSync(out, JSON.stringify({
+        provenance: runProvenance(ctx.exportPath, [...new Set(ctx.entries.flatMap(e => (e.sc.enemies.stage ? [e.sc.enemies.stage.stage.id] : [])))], { objective }),
         objective, teams: ctx.entries.map(e => ({ scenario: relative(process.cwd(), e.ref.scenarioPath), team: e.team.id, stage: e.sc.enemies.stage?.stage.id, counts: e.sc.enemies.counts, cycles: e.sc.battle.cycles })),
         optimized: optimized.map(label), before: safe.start, after: safe.final, start: lab(start), best: lab(safe.best),
         stages: { before: ctx.entries.map((_, t) => teamEval(start, t)?.stages), after: ctx.entries.map((_, t) => teamEval(safe.best, t)?.stages) },

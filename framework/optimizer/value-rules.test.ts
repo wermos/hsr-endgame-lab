@@ -1,7 +1,7 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { bestPerMode, bestSettingIndex, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, setTier, significantGain, tierLabel, tiersLost, topSettings, type ScoredPlacement } from './value-rules.ts'
+import { bestPerMode, bestSettingIndex, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -172,4 +172,20 @@ test('node settings (ledger 66): labels parse, the run\'s setting is kept first,
   assert.equal(bestSettingIndex([[1, 1], [1, 1]]), 0) // a tie keeps the run's own
   assert.equal(bestSettingIndex([[1, 1], [9, NaN]]), 0) // a candidate missing a scale cannot win
   assert.equal(bestSettingIndex([[-400.9], [-379.2]]), 1) // MoC-style values (minus AV): less AV wins
+})
+
+// Review F-08: a setting picked at HP x1 is a preference only when it beats the runner-up under the noise rule over the scales.
+test('settingPreference: a one-scale edge is no preference; a steady edge is', () => {
+  // P37's shape: Demon City's Collapse 3,808 vs Magic Time 3,805 at x1, the order flipping at other scales.
+  const lucky = settingPreference([3700, 3760, 3808, 3850, 3890], [3710, 3765, 3805, 3852, 3895], 0.01)
+  assert.equal(lucky.preferred, false)
+  // A steady +3% at every scale passes (mean > 2 SE, >= 1%).
+  const steady = settingPreference([1030, 1031, 1029, 1030, 1032], [1000, 1000, 1000, 1000, 1000], 0.01)
+  assert.equal(steady.preferred, true)
+  assert.ok(Math.abs(steady.meanRel - 0.0304) < 1e-9)
+  // Steady but below 1%: not a preference.
+  assert.equal(settingPreference([1005, 1005, 1005, 1005, 1005], [1000, 1000, 1000, 1000, 1000], 0.01).preferred, false)
+  // MoC values are minus the cost: a lower cost is the gain.
+  assert.equal(settingPreference([-300, -301, -299, -300, -300], [-340, -342, -339, -341, -340], 0.01).preferred, true)
+  assert.deepEqual(settingPreference([2, 4], [1, 1], 0.01).deltas, [1, 3])
 })

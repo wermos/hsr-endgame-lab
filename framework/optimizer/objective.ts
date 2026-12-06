@@ -42,39 +42,107 @@ export const PENALTY = {
   OVER_POOL: 5000,
 } as const
 
-/** AV at the end of cycle `n` in MoC (150 AV first, 100 after). */
+/**
+ * AV at the end of cycle `n` from the start of a cycle grid (150 AV first, 100 after). In MoC a wave change starts a fresh grid
+ * (NouSR battle.ts / timeline.ts `restartCycle`, DESIGN.md "Stages", ledger 41 / 48 / 68), so this is NOT the elapsed AV at
+ * which a multi-wave stage's cycle ends: never turn a stage's elapsed AV into a cycle with it. The cycle of a clear is what
+ * NouSR reports (`StageResult.clearCycle`, per wave `waves[i].cycle`); the distance to a boundary is `cycleSegments` +
+ * `cycleGap` (review F-03).
+ */
 export const cycleEndAV = (n: number, first = 150, later = 100): number => (n <= 0 ? 0 : first + later * (n - 1))
 
-/** The MoC cycle an action value falls in (cycle 1 = AV 0..150, then 100 each). */
-export const cycleOfAV = (av: number, first = 150, later = 100): number => (av <= first ? 1 : Math.ceil((av - first) / later - 1e-9) + 1)
+/** A wave's clear as NouSR reports it (`StageResult.waves[i]`): elapsed AV and the cycle it fell in. */
+export interface WaveClear { at: number, cycle: number }
+
+/** A stage run's clear, as NouSR reports it. `waveClears` = the cleared waves in order, given when a wave change restarts the cycle. */
+export interface ClearInfo { cleared?: boolean, clearedAt?: number, cycle?: number, waveClears?: WaveClear[] }
+
+/**
+ * A cleared run cut into cycle grids [review F-03]: in a plain MoC stage each wave change starts the cycle in progress over as a
+ * fresh 150 AV (NouSR `restartCycle`; the cycle NUMBER does not change), so each wave is its own grid: wave i lasts
+ * `clearedAt` = its clear minus the previous wave's clear (elapsed AV) and spans `cycle` = c_i - c_(i-1) + 1 of NouSR's cycles
+ * (c_0 = 1). The run's cycle = 1 + sum(cycle_i - 1). Wave i dropping k of its cycles needs it to end by `cycleEndAV(cycle_i - k)`
+ * from its own start. Without `waveClears` (one wave, or a mode with no restart: PF / AS) the run is one grid.
+ * All cycles come from NouSR, none is recomputed from AV. Throws when the waves do not add up to the reported clear.
+ */
+export function cycleSegments(n: ClearInfo & { clearedAt: number, cycle: number }): Array<{ clearedAt: number, cycle: number }> {
+  const ws = n.waveClears
+  if (!ws || ws.length <= 1) return [{ clearedAt: n.clearedAt, cycle: n.cycle }]
+  const last = ws[ws.length - 1]
+  if (Math.abs(last.at - n.clearedAt) > 1e-6 || last.cycle !== n.cycle) throw new Error(`cycleSegments: the last wave (${last.at} AV, cycle ${last.cycle}) is not the clear (${n.clearedAt} AV, cycle ${n.cycle})`)
+  let at = 0, cyc = 1
+  return ws.map(w => {
+    if (w.cycle < cyc || w.at < at - 1e-9) throw new Error(`cycleSegments: waves out of order (${JSON.stringify(ws)})`)
+    const s = { clearedAt: w.at - at, cycle: w.cycle - cyc + 1 }
+    at = w.at; cyc = w.cycle
+    return s
+  })
+}
+
+/**
+ * The cleared waves (`WaveClear`, NouSR's AV and cycle) of a stage whose wave change restarts the cycle: NouSR does
+ * that for a stage without a mode module (battle.ts, MoC), i.e. one with no `score`. Review F-03: the optimizer's distance to a
+ * cycle boundary is measured per wave from these, never from the elapsed AV on one grid.
+ */
+export function waveClearsOf(s: { score?: unknown, waves: Array<{ clearedAt?: number, cycle?: number }> }): { waveClears?: WaveClear[] } {
+  if (s.score !== undefined || s.waves.length <= 1) return {}
+  const ws: WaveClear[] = []
+  for (const w of s.waves) {
+    if (w.clearedAt === undefined || w.cycle === undefined) break
+    ws.push({ at: w.clearedAt, cycle: w.cycle })
+  }
+  return { waveClears: ws }
+}
+
+/** One run for the prune rule: its cost (positive, lower is better) and its clear as NouSR reports it. */
+export interface PruneRun extends ClearInfo { cost: number }
+
+/** A search Evaluation's runs for `keepWithin`: cost = minus each part, the clear from the matching stage outcome (if any). */
+export function pruneRuns(e: { parts: number[], stages?: Array<ClearInfo | undefined> }): PruneRun[] {
+  return e.parts.map((p, i) => {
+    const s = e.stages?.[i]
+    return {
+      cost: -p, ...(s && { cleared: s.cleared }), ...(s?.clearedAt !== undefined && { clearedAt: s.clearedAt }), ...(s?.cycle !== undefined && { cycle: s.cycle }),
+      ...(s?.waveClears && { waveClears: s.waveClears }),
+    }
+  })
+}
 
 /**
  * Prune rule (search.ts pruneNoOps) for penalised-AV costs: a put-back is kept when no run's cost rises by more than
- * max(TIE_BREAK_AV, tolRel x its cost) and no run clears in a later cycle. With `target`, the runs are a Starward roster
- * (one per node) and the AV still to cut to reach the target (`cycleGap` to the next cycle) may not grow beyond the tie-break.
- * Costs are positive AV (minus the search's `parts`).
+ * max(TIE_BREAK_AV, tolRel x its cost), no cleared run stops clearing and no run clears in a later cycle (NouSR's cycle).
+ * With `target`, the runs are a Starward roster (one per node) and the AV still to cut to reach the target (`cycleGap` to the
+ * next cycle, over `cycleSegments`) may not grow beyond the tie-break.
  */
-export function keepWithin(cand: number[], ref: number[], tolRel: number, target?: number): boolean {
+export function keepWithin(cand: PruneRun[], ref: PruneRun[], tolRel: number, target?: number): boolean {
   for (let i = 0; i < ref.length; i++) {
-    if (cand[i] > ref[i] + Math.max(PENALTY.TIE_BREAK_AV, tolRel * ref[i]) + 1e-9) return false
-    if (cycleOfAV(cand[i]) > cycleOfAV(ref[i])) return false
+    const c = cand[i], r = ref[i]
+    if (c.cost > r.cost + Math.max(PENALTY.TIE_BREAK_AV, tolRel * r.cost) + 1e-9) return false
+    if (r.cleared && c.cleared === false) return false
+    if (c.cycle !== undefined && r.cycle !== undefined && c.cycle > r.cycle) return false
   }
   if (target === undefined) return true
-  const next = (cs: number[]) => {
-    const ns = cs.map(c => ({ clearedAt: c, cycle: cycleOfAV(c) }))
-    const excess = ns.reduce((t, n) => t + gameCycles(n.cycle), 0) - target
-    return excess > 0 ? cycleGap(ns, 1) : 0
+  const next = (rs: PruneRun[]): number | undefined => {
+    if (!rs.every(r => r.cleared !== false && r.cycle !== undefined && r.clearedAt !== undefined)) return undefined
+    const excess = rs.reduce((t, r) => t + gameCycles(r.cycle!), 0) - target
+    return excess > 0 ? cycleGap(rs.flatMap(r => cycleSegments(r as PruneRun & { clearedAt: number, cycle: number })), 1) : 0
   }
-  return next(cand) <= next(ref) + PENALTY.TIE_BREAK_AV + 1e-9
+  const nc = next(cand), nr = next(ref)
+  return nc === undefined || nr === undefined || nc <= nr + PENALTY.TIE_BREAK_AV + 1e-9
 }
 
 /** What one stage run says, in plain numbers (from NouSR's `StageResult` and the run's downed list). */
 export interface StageOutcome {
   cleared: boolean
-  /** AV of the clear. */
+  /** AV of the clear (elapsed AV since the battle started). */
   clearedAt?: number
-  /** Cycle of the clear (the in-game "cycles used"). */
+  /** Cycle of the clear, NouSR's count (game "Cycles Used" = this - 1, `gameCycles`). */
   cycle?: number
+  /**
+   * Cleared waves in order, as NouSR reports them, when a wave change restarts the cycle (plain MoC stages; not PF / AS, whose
+   * mode modules keep the cycle running). `cycleSegments` uses them for the distance to a cycle boundary.
+   */
+  waveClears?: WaveClear[]
   withinLimit: boolean
   overkill: number
   /** Number of waves in the stage. */
@@ -131,8 +199,8 @@ export function mocScoreOf(s: string | undefined, def: MocScore): MocScore {
   return v
 }
 
-/** One team's result on one node, for the roster maths. `cost` = `stageCost`. */
-export interface NodeResult { cost: number, cleared: boolean, clearedAt?: number, cycle?: number, downed: number }
+/** One team's result on one node, for the roster maths. `cost` = `stageCost`; `cycle` / `waveClears` as NouSR reports them. */
+export interface NodeResult { cost: number, cleared: boolean, clearedAt?: number, cycle?: number, waveClears?: WaveClear[], downed: number }
 
 export interface RosterTotals {
   /** Lower is better: OVER_TARGET per cycle above the target + GAP_WEIGHT x gap + summed node costs (+ OVER_POOL). */
@@ -170,8 +238,10 @@ export const OVER_TARGET = 10000
 export const GAP_WEIGHT = 20
 
 /**
- * Least total AV to cut so the summed cycles drop by `excess`: node i dropping k cycles (k < its cycle) costs
- * clearedAt_i - cycleEndAV(cycle_i - k); the cheapest split over nodes (exact, small DP).
+ * Least total AV to cut so the summed cycles drop by `excess`, over cycle grids (`cycleSegments`: one per wave of a MoC node,
+ * since a wave change restarts the cycle): grid i dropping k cycles (k < its cycle) costs clearedAt_i - cycleEndAV(cycle_i - k)
+ * (its own start = 0); the cheapest split over the grids (exact, small DP). A grid that NouSR closed exactly on a boundary
+ * costs 0 to drop (any cut does it).
  */
 export function cycleGap(nodes: Array<{ clearedAt: number, cycle: number }>, excess: number): number {
   if (excess <= 0) return 0
@@ -182,7 +252,7 @@ export function cycleGap(nodes: Array<{ clearedAt: number, cycle: number }>, exc
     for (let have = 0; have <= excess; have++) {
       if (!Number.isFinite(best[have])) continue
       for (let k = 1; k < n.cycle && have + k <= excess; k++) {
-        const c = best[have] + n.clearedAt - cycleEndAV(n.cycle - k)
+        const c = best[have] + Math.max(0, n.clearedAt - cycleEndAV(n.cycle - k))
         if (c < next[have + k]) next[have + k] = c
       }
     }
@@ -207,7 +277,7 @@ export function rosterTotals(nodes: NodeResult[], o: { pool?: number, target?: n
     cost = sum + PENALTY.OVER_POOL + OVER_TARGET * failedExcess
   } else {
     const excess = Math.max(0, Math.min(cycles - target, failedExcess))
-    const ns = nodes.map(n => ({ clearedAt: n.clearedAt!, cycle: n.cycle! }))
+    const ns = nodes.flatMap(n => cycleSegments(n as NodeResult & { clearedAt: number, cycle: number }))
     gap = withinPool ? cycleGap(ns, excess) : Infinity
     // The cost uses the AV to the NEXT cycle down (at most 100 AV, so GAP_WEIGHT x it stays below OVER_TARGET).
     const next = excess > 0 ? cycleGap(ns, 1) : 0
@@ -393,10 +463,10 @@ export type Mode = 'moc' | ScoreMode
 /**
  * How far the game may sit from the sim [user agreed, 2026-12-05, CLAUDE.md "Error bars"; tighten as recordings arrive]:
  * MoC in game cycles per node (game = sim + [lo, hi]); PF / AS relative (game = sim x (1 + [lo, hi])).
- * - MoC Phainon: sim 1-2 cycles optimistic (Node 3; part is the user's SP play) -> [+1, +2].
- * - MoC Elation: sim ~1 cycle pessimistic (Node 2) -> [-1, 0].
+ * - MoC anchored teams: `MOC_ANCHORS` (each bar contains every recorded miss; objective.test.ts checks it against the stored
+ *   anchor results). Validated only on the anchored node; elsewhere the same bar, flagged unvalidated (review F-05).
  * - MoC other teams: no anchor -> nominal [-1, +1], flagged unvalidated [D].
- * - AS: +-5% (anchors n1 -0.4%, n2 -3.7%).
+ * - AS: per node (`AS_NODE_BARS`, user 2026-12-06).
  * - PF: unvalidated -> nominal +-5%, flagged [D].
  */
 export interface ErrorBar { lo: number, hi: number, unit: 'cycles' | 'relative', validated: boolean, note: string }
@@ -412,6 +482,21 @@ export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'AS node 3 unanchored: nominal +-5%' },
 }
 
+/**
+ * MoC anchors [review F-04 / F-33]: a recorded clear against the sim on the pinned scenario (framework/nousr/<scenario>.result.json,
+ * export 2026-12-04T20-38-19, ledger 50). `sim` = its `clear_cycle`; `game` = the game's clears in NouSR's count (results
+ * screen "Cycles Used" + 1, ledger 42); miss = game - sim. The bar must contain every miss (objective.test.ts reads the stored
+ * results, so a rerun that moves `sim` fails the test until the bar is reviewed). Keyed by exact team id, not a pattern.
+ * - elation, node 2: sim 4, game 2 (results "Cycle 1", ledger 32 / 42; the sim moved 3 -> 4 in ledger 54): miss -2 -> [-2, 0]
+ *   (was [-1, 0], which excluded its own anchor).
+ * - phainon_dhpt_sunday_sparkle, node 3: sim 8, game 11 and 10 (results "10" and "9", ledger 36 / 44; the user's run-to-run spread
+ *   is ~1 cycle): misses +3, +2 -> [+1, +3] (was [+1, +2]).
+ */
+export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: string, sim: number, game: readonly number[], lo: number, hi: number, ledger: string }> = [
+  { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', sim: 4, game: [2], lo: -2, hi: 0, ledger: 'ledger 32, 42, 54' },
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 8, game: [11, 10], lo: 1, hi: 3, ledger: 'ledger 36, 44' },
+]
+
 /** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */
 export function errorBar(mode: Mode, team: string, node?: number): ErrorBar {
   if (mode === 'as') {
@@ -421,8 +506,11 @@ export function errorBar(mode: Mode, team: string, node?: number): ErrorBar {
     return { ...widest, validated: bars.every(b => b.validated), note: `AS, node unknown: the widest node bar (${widest.note})` }
   }
   if (mode === 'pf') return { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'PF unvalidated: nominal +-5%' }
-  if (/phainon/i.test(team)) return { lo: 1, hi: 2, unit: 'cycles', validated: true, note: 'Phainon MoC: sim 1-2 cycles optimistic' }
-  if (/elation/i.test(team)) return { lo: -1, hi: 0, unit: 'cycles', validated: true, note: 'Elation MoC: sim ~1 cycle pessimistic' }
+  const a = MOC_ANCHORS.find(x => x.team === team)
+  if (a) {
+    const span = `game = sim ${a.lo >= 0 ? '+' : ''}${a.lo}..${a.hi >= 0 ? '+' : ''}${a.hi} cycles (anchor node ${a.node}: sim ${a.sim}, game ${a.game.join(' / ')}; ${a.ledger})`
+    return { lo: a.lo, hi: a.hi, unit: 'cycles', validated: node === a.node, note: `${team} MoC: ${span}${node === a.node ? '' : `, applied off its node${node === undefined ? '' : ` (node ${node})`}`}` }
+  }
   return { lo: -1, hi: 1, unit: 'cycles', validated: false, note: `${team} MoC: no anchor, nominal +-1 cycle` }
 }
 

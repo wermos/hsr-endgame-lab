@@ -32,15 +32,15 @@ import {
   setPlansOf, subBuild, type Prediction,
 } from './core'
 import {
-  bestPerRoster, errorBar, gameCycles, mocScoreOf, pfScoreOf, keepScore, keepWithin, mergeBuilds, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
+  bestPerRoster, errorBar, gameCycles, mocScoreOf, pfScoreOf, keepScore, keepWithin, mergeBuilds, pruneRuns, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
-import { DEFAULT_NOISE_K } from './value-rules'
+import { DEFAULT_NOISE_K, settingPreference } from './value-rules'
 import type { Build, Evaluation, SearchResult } from './search'
-import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
+import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
 const HERE = resolve(import.meta.dirname, '..')
 /**
@@ -92,7 +92,8 @@ interface ModeSpec {
   perNode(n: NodeResult & ScoreNode): number
   /** The gain of `to` over `from` for the verdict: game cycles saved (MoC) or relative points. */
   gain(from: ReturnType<ModeSpec['totals']>, to: ReturnType<ModeSpec['totals']>): number
-  keep(cand: number[], ref: number[], tol: number, roster: boolean): boolean
+  /** The prune rule (search.ts pruneNoOps): MoC reads NouSR's cycles from the evaluations' stages (review F-03), PF / AS the parts. */
+  keep(cand: Evaluation, ref: Evaluation, tol: number, roster: boolean): boolean
   describe(t: ReturnType<ModeSpec['totals']>): string
 }
 
@@ -103,13 +104,13 @@ function specFor(mode: Mode): ModeSpec {
       node: (e) => {
         const s = e?.stages?.[0]
         if (!e || e.error || !s) return { cost: Infinity, cleared: false, downed: 0, points: NaN }
-        return { cost: s.cost, cleared: s.cleared, ...(s.clearedAt !== undefined && { clearedAt: s.clearedAt }), ...(s.cycle !== undefined && { cycle: s.cycle }), downed: s.downed, points: NaN }
+        return { cost: s.cost, cleared: s.cleared, ...(s.clearedAt !== undefined && { clearedAt: s.clearedAt }), ...(s.cycle !== undefined && { cycle: s.cycle }), ...(s.waveClears && { waveClears: s.waveClears }), downed: s.downed, points: NaN }
       },
       totals: (ns) => rosterTotals(ns),
       headline: (t) => t.cycles ?? Infinity,
       perNode: (n) => (n.cycle !== undefined && n.cleared ? gameCycles(n.cycle) : Infinity),
       gain: (a, b) => (a.cycles ?? Infinity) - (b.cycles ?? Infinity),
-      keep: (cand, ref, tol, roster) => keepWithin(cand.map(p => -p), ref.map(p => -p), tol, roster ? STARWARD.target : undefined),
+      keep: (cand, ref, tol, roster) => keepWithin(pruneRuns(cand), pruneRuns(ref), tol, roster ? STARWARD.target : undefined),
       describe: (t) => `${Number.isFinite(t.cycles!) ? t.cycles : 'X'} cycles (${t.tier}${t.gap! > 0 && Number.isFinite(t.gap!) ? `; ${t.gap!.toFixed(1)} AV short of ${STARWARD.target}` : ''})`,
     }
   }
@@ -125,7 +126,7 @@ function specFor(mode: Mode): ModeSpec {
     headline: (t) => t.points ?? NaN,
     perNode: (n) => n.points,
     gain: (a, b) => (b.points! - a.points!) / Math.max(1, a.points!),
-    keep: (cand, ref, tol, roster) => keepScore(cand, ref, tol, roster ? mode : undefined),
+    keep: (cand, ref, tol, roster) => keepScore(cand.parts, ref.parts, tol, roster ? mode : undefined),
     describe: (t) => `${Number.isFinite(t.points!) ? Math.round(t.points!).toLocaleString('en-US') : 'X'} pts (${t.tier})`,
   }
 }
@@ -246,16 +247,42 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const settingRows: unknown[] = []
     const multi = entryOf.some(p => p.some(s => s.length > 1))
     if (multi) console.log(`\n(0) Settings on current builds (${all.length} sims, ${((performance.now() - t0) / 1000).toFixed(0)} s so far); best per team x node kept (ties keep the first = the scenario's own):`)
+    const pairs: Array<{ row: Record<string, unknown>, label: string, best: number, runner: number }> = []
     entryOf.forEach((perNode, c) => perNode.forEach((ss, n) => {
       let best = ss[0]
       for (const i of ss) if (better(base.get(i), base.get(best))) best = i
       chosen[c][n] = best
       if (ss.length > 1) {
         console.log(`  ${teamIds[c].padEnd(28)} n${n + 1}: ${ss.map(i => `${settingTag(i)} ${fmtEval(spec.objective, base.get(i))}${i === best ? ' <-' : ''}`).join(' | ')}`)
-        settingRows.push({ team: teamIds[c], node: n + 1, settings: ss.map(i => ({ setting: settingTag(i), result: base.get(i)?.stages?.[0], chosen: i === best })) })
+        const row: Record<string, unknown> = { team: teamIds[c], node: n + 1, settings: ss.map(i => ({ setting: settingTag(i), result: base.get(i)?.stages?.[0], chosen: i === best })) }
+        settingRows.push(row)
+        let runner = ss.find(i => i !== best)!
+        for (const i of ss) if (i !== best && better(base.get(i), base.get(runner))) runner = i
+        if (!base.get(best)?.error && !base.get(runner)?.error) pairs.push({ row, label: `${teamIds[c]} n${n + 1}`, best, runner })
       }
     }))
     out.settingsBase = settingRows
+    // Review F-08: the chosen setting against the runner-up at the benefit check's HP scales (a pick at x1 alone can be a lucky
+    // kill step). Not a preference unless it passes; the run still plays the x1 pick, but the report says "no preference".
+    if (pairs.length && !flag('no-setting-check')) {
+      const tC = performance.now()
+      const scales = arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
+      const minRel = num('gate-min', DEFAULT_MIN_REL), noiseK = num('noise-k', DEFAULT_NOISE_K)
+      const entries = [...new Set(pairs.flatMap(p => [p.best, p.runner]))]
+      const sj = scaledJudge(entryUrl, ctx, refs, entries, scales, () => spec.objective, arg('workers') === undefined ? undefined : num('workers', 0))
+      try {
+        const own = (i: number) => subBuild(ctx.original, keysOf(ctx, i))
+        await sj.ensure(entries.map(i => ({ build: own(i), entry: i })))
+        const vals = (i: number) => scales.map((_, si) => { const e = sj.teamEval(own(i), si, i); return e && !e.error ? e.sum : NaN })
+        console.log(`
+(0b) Setting check (review F-08): each chosen setting against the runner-up at enemy HP x ${scales.join(' / ')} (current builds; a preference needs mean gain > ${noiseK} x SE and >= ${(100 * minRel).toFixed(1)}%; ${((performance.now() - tC) / 1000).toFixed(0)} s)`)
+        for (const p of pairs) {
+          const r = settingPreference(vals(p.best), vals(p.runner), minRel, noiseK)
+          p.row.preference = { chosen: settingTag(p.best), runnerUp: settingTag(p.runner), preferred: r.preferred, deltas: r.deltas, meanRel: r.meanRel }
+          console.log(`  ${p.label.padEnd(32)} ${settingTag(p.best) || '(default)'} vs ${settingTag(p.runner) || '(default)'}: ${r.preferred ? 'PREFERRED' : 'within steps (no preference)'}, mean ${(100 * r.meanRel).toFixed(2)}%, per scale ${r.deltas.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`)
+        }
+      } finally { await sj.close() }
+    }
 
     console.log(`\n(1) Current builds, each team on each node (best setting):`)
     printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
@@ -304,7 +331,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     console.log(`\n(2) Proxy weights: ${w.probes} probe builds in ${((performance.now() - tW) / 1000).toFixed(0)} s`)
     const setPlans = setPlansOf(ctx, liveKeys, num('set-plans', 4))
     const pruneTol = num('prune-tol', 0.005)
-    const pruneFor = (roster: boolean) => (flag('no-prune') ? {} : { prune: { original: ctx.original, keep: (e: Evaluation, ref: Evaluation) => spec.keep(e.parts, ref.parts, pruneTol, roster) } })
+    const pruneFor = (roster: boolean) => (flag('no-prune') ? {} : { prune: { original: ctx.original, keep: (e: Evaluation, ref: Evaluation) => spec.keep(e, ref, pruneTol, roster) } })
     const perSlot = { sameSet: num('same-set', 3), otherSet: num('other-set', 2) }
     const floorOf = (keys: string[], b: Build) => Object.fromEntries(keys.map(k => [k, Math.min(spd(k, ctx.original[k]), spd(k, b[k]))]))
     const indep = new Map<number, { best: Build, res?: SearchResult }>()
@@ -466,7 +493,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const v = verdict(mode, spec.gain(tb, ts), changedTeams.map(t => ({ team: t, node: a.teams.indexOf(t) + 1 })))
       const nodesOf = (b: Build) => idxs.map(i => spec.node(jj.teamEval(b, i)))
       console.log(`  error bars: current ${rangeText({ teams: a.teams, nodes: nodesOf(orig) })}; recommended ${rangeText({ teams: a.teams, nodes: nodesOf(r.safe.best) })}`)
-      console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})`)
+      console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`)
       if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
       console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes)${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
       const g = gates.get(joint.indexOf(j))
@@ -490,6 +517,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       reports.push({
         teams: a.teams, nodes: idxs.map(i => tag(i)), settings: idxs.map(i => settingOfEntry[i]),
         totals: { current: tb, merged: tm, recommended: ts, withSpdLowering: tf },
+        // Review F-11: a search that stopped on its budget has not converged; the build is the best found, not the optimum.
+        search: { stoppedBy: r.safe.stoppedBy, evaluations: r.safe.evaluations, passes: r.safe.passes, converged: r.safe.stoppedBy === 'converged', ...(r.free && { phaseB: { stoppedBy: r.free.stoppedBy, evaluations: r.free.evaluations } }) },
         ranges: { current: rosterRange(mode, a.teams, nodesOf(orig).map(spec.perNode)), recommended: rosterRange(mode, a.teams, nodesOf(r.safe.best).map(spec.perNode)) },
         verdict: v, changedTeams,
         stages: { current: idxs.map(i => jj.teamEval(orig, i)?.stages?.[0]), recommended: idxs.map(i => jj.teamEval(r.safe.best, i)?.stages?.[0]), withSpdLowering: r.free ? idxs.map(i => jj.teamEval(r.free!.best, i)?.stages?.[0]) : undefined },
@@ -542,7 +571,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   } finally {
     await pool.close()
     const file = arg('json')
-    if (file) { writeFileSync(file, JSON.stringify(out)); console.log(`wrote ${file}`) }
+    if (file) { writeFileSync(file, JSON.stringify({ provenance: runProvenance(ctx.exportPath, [prefix], { pfScore: getPfScore(), mocScore: getMocScore() }), ...out })); console.log(`wrote ${file}`) }
   }
 
   /** Sims for the benefit check: the given entries at every enemy Max HP scale, in their own pool (robust.ts; value.ts `scaledJudge`). */

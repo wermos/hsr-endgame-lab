@@ -1,8 +1,10 @@
 // node --test objective.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import {
-  barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleOfAV, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, OVER_TARGET, PENALTY, rankAssignments,
+  barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleSegments, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, MOC_ANCHORS, pruneRuns, waveClearsOf, OVER_TARGET, PENALTY, rankAssignments,
   rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeResult, type StageOutcome,
 } from './objective.ts'
 
@@ -136,22 +138,76 @@ test('rankAssignments: the cycle target beats a lower AV sum', () => {
   assert.ok(withQ.totals.cost - ranked[0].totals.cost > OVER_TARGET)
 })
 
-test('cycleOfAV: boundaries at 150, 250, 350', () => {
-  assert.deepEqual([1, 150, 150.01, 250, 250.01, 350].map(x => cycleOfAV(x)), [1, 1, 2, 2, 3, 3])
-})
+/** A one-wave run as NouSR would report it (one grid: 150 AV, then 100 per cycle; a turn on a boundary counts in the ending cycle). */
+const oneGrid = (at: number) => ({ cost: at, cleared: true, clearedAt: at, cycle: at <= 150 ? 1 : Math.ceil((at - 150) / 100 - 1e-9) + 1 })
 
 test('keepWithin: relative tolerance per run, no later cycle, and the roster gap may not grow', () => {
-  assert.ok(keepWithin([300.5], [300], 0.005), '0.5 AV of 300 is within 0.5%')
-  assert.ok(!keepWithin([302], [300], 0.005), '2 AV is not')
-  assert.ok(keepWithin([300.08], [300], 0), 'the tie-break is always tolerated')
-  assert.ok(!keepWithin([250.5], [249.5], 0.01), 'a later cycle is refused even within the tolerance')
+  const k = (cand: number[], ref: number[], tol: number, target?: number) => keepWithin(cand.map(oneGrid), ref.map(oneGrid), tol, target)
+  assert.ok(k([300.5], [300], 0.005), '0.5 AV of 300 is within 0.5%')
+  assert.ok(!k([302], [300], 0.005), '2 AV is not')
+  assert.ok(k([300.08], [300], 0), 'the tie-break is always tolerated')
+  assert.ok(!k([250.5], [249.5], 0.01), 'a later cycle is refused even within the tolerance')
   // Roster game 3 + 4 + 6 = 13 > 12: node 1 at 351 is 1 AV from cycle 3. Losing 0.5 AV there grows the gap: refused with a
   // target, allowed without; losing it on node 3 (not the nearest) is fine.
-  assert.ok(!keepWithin([351.5, 549, 749], [351, 549, 749], 0.005, 12))
-  assert.ok(keepWithin([351.5, 549, 749], [351, 549, 749], 0.005))
-  assert.ok(keepWithin([351, 549, 749.5], [351, 549, 749], 0.005, 12))
+  assert.ok(!k([351.5, 549, 749], [351, 549, 749], 0.005, 12))
+  assert.ok(k([351.5, 549, 749], [351, 549, 749], 0.005))
+  assert.ok(k([351, 549, 749.5], [351, 549, 749], 0.005, 12))
   // Under the target (game 3 + 3 + 4 = 10) the gap does not matter.
-  assert.ok(keepWithin([351.5, 449, 549], [351, 449, 549], 0.005, 12))
+  assert.ok(k([351.5, 449, 549], [351, 449, 549], 0.005, 12))
+  // A run that stops clearing is refused whatever its cost says.
+  assert.ok(!keepWithin([{ cost: 300, cleared: false }], [oneGrid(300)], 0.005))
+})
+
+// Review F-03: a MoC wave change restarts the cycle as a fresh 150 AV (NouSR restartCycle; ledger 41 / 48 / 68), so the
+// cycle of a clear and the distance to a boundary cannot be read off the elapsed AV on one 150/100 grid.
+test('cycleSegments: one grid per wave, cycles from NouSR, AV from each wave start (F-03)', () => {
+  // Wave 1 cleared at 100 AV in cycle 1 -> cycle 1 now ends at 250; the clear at 260 is in NouSR's cycle 2 (one grid: 3).
+  assert.deepEqual(cycleSegments({ clearedAt: 260, cycle: 2, waveClears: [{ at: 100, cycle: 1 }, { at: 260, cycle: 2 }] }), [{ clearedAt: 100, cycle: 1 }, { clearedAt: 160, cycle: 2 }])
+  assert.deepEqual(cycleSegments({ clearedAt: 260, cycle: 3 }), [{ clearedAt: 260, cycle: 3 }], 'no waves given: one grid')
+  assert.throws(() => cycleSegments({ clearedAt: 260, cycle: 3, waveClears: [{ at: 100, cycle: 1 }, { at: 260, cycle: 2 }] }), /not the clear/)
+  // The stored elation-team-moc12-node2 run: wave 1 at 66.9 AV (cycle 1), clear exactly 350 AV later, which NouSR put in cycle 4
+  // (the kill came at the boundary, after cycle 3 ended). Its wave-2 grid spans 4 cycles and drops one for any cut.
+  const e = { clearedAt: 416.914, cycle: 4, waveClears: [{ at: 66.914, cycle: 1 }, { at: 416.914, cycle: 4 }] }
+  assert.ok(Math.abs(cycleGap(cycleSegments(e), 1)) < 1e-9)
+  // Float noise in the wave subtraction (a hair under the boundary) still costs 0, never a negative AV.
+  assert.equal(cycleGap([{ clearedAt: 350 - 1e-10, cycle: 4 }], 1), 0)
+})
+
+test('rosterTotals / cycleGap: the gap is measured from the wave change, not on the elapsed-AV grid (F-03)', () => {
+  const twoWave: NodeResult = { cost: 260, cleared: true, clearedAt: 260, cycle: 2, waveClears: [{ at: 100, cycle: 1 }, { at: 260, cycle: 2 }], downed: 0 }
+  const t = rosterTotals([twoWave], { target: 0 })
+  assert.equal(t.cycles, 1, 'game cycles = NouSR cycle - 1, as reported')
+  // Wave 2 lasts 160 AV: 10 AV short of its own 150 (one grid would say 260 - 150 = 110).
+  assert.ok(Math.abs(t.gap - 10) < 1e-9, `gap ${t.gap}`)
+})
+
+test('keepWithin: NouSR cycle decides "a later cycle", with a wave change shifting the boundaries (F-03)', () => {
+  // Wave 1 at 920 AV (cycle 9, which ends at 950 on one grid) restarts the cycle: boundaries now at 1070, 1170, ...
+  // 1168 AV is NouSR's cycle 10 and 1172 AV its cycle 11; one grid puts both in cycle 12 and would keep the put-back.
+  const ref = { cost: 1168, cleared: true, clearedAt: 1168, cycle: 10, waveClears: [{ at: 920, cycle: 9 }, { at: 1168, cycle: 10 }] }
+  const cand = { cost: 1172, cleared: true, clearedAt: 1172, cycle: 11, waveClears: [{ at: 920, cycle: 9 }, { at: 1172, cycle: 11 }] }
+  assert.ok(!keepWithin([cand], [ref], 0.005), '4 AV is within 0.5% of 1168, but the clear moved to a later cycle')
+  // Roster gap: node A's wave 2 (from 140 AV) ends 1 AV past its own boundary (291 vs 290), node B (one wave, 360 AV) is 10 AV
+  // past 350. Losing 0.5 AV on A grows the true gap 1 -> 1.5: refused. (One grid read A as 41 AV short, B's 10 the nearest: kept.)
+  const a = (at: number) => ({ cost: at, cleared: true, clearedAt: at, cycle: 2, waveClears: [{ at: 140, cycle: 1 }, { at, cycle: 2 }] })
+  assert.ok(!keepWithin([a(291.5), oneGrid(360)], [a(291), oneGrid(360)], 0.005, 0))
+  assert.ok(keepWithin([a(291), oneGrid(360.5)], [a(291), oneGrid(360)], 0.005, 0), 'losing on the farther node is fine')
+})
+
+test('waveClearsOf: NouSR waves of a plain MoC stage, none for a mode (PF / AS keep the cycle) or one wave (F-03)', () => {
+  // NouSR StageResult of archer-team-moc12-node2 (framework/nousr): wave 1 at 184.6 AV in cycle 2, the clear at 1158.2 in cycle 11.
+  const waves = [{ wave: 1, clearedAt: 184.56, cycle: 2 }, { wave: 2, clearedAt: 1158.2, cycle: 11 }]
+  assert.deepEqual(waveClearsOf({ waves }), { waveClears: [{ at: 184.56, cycle: 2 }, { at: 1158.2, cycle: 11 }] })
+  assert.deepEqual(waveClearsOf({ waves, score: { points: 1 } }), {}, 'a mode module: no restart')
+  assert.deepEqual(waveClearsOf({ waves: [waves[0]] }), {})
+  assert.deepEqual(waveClearsOf({ waves: [waves[0], {}] }), { waveClears: [{ at: 184.56, cycle: 2 }] }, 'only cleared waves')
+  // Segment cycles add up to NouSR's clear: 2 + 10 - 1 = 11 (one grid would say 12).
+  assert.deepEqual(cycleSegments({ clearedAt: 1158.2, cycle: 11, ...waveClearsOf({ waves }) }).map(x => x.cycle), [2, 10])
+})
+
+test('pruneRuns: cost = minus the part, the clear from the matching stage', () => {
+  const rs = pruneRuns({ parts: [-300, -1200], stages: [{ cleared: true, clearedAt: 300, cycle: 3 }, undefined] })
+  assert.deepEqual(rs, [{ cost: 300, cleared: true, clearedAt: 300, cycle: 3 }, { cost: 1200 }])
 })
 
 test('mergeBuilds: priority keeps its picks, others fall back to their original, then to a free piece', () => {
@@ -212,8 +268,8 @@ test('keepScore: per-node tolerance, and the roster may not lose a Starward step
 })
 
 test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendation rule', () => {
-  assert.deepEqual([errorBar('moc', 'phainon_dhpt_sunday_sparkle').lo, errorBar('moc', 'phainon_dhpt_sunday_sparkle').hi], [1, 2])
-  assert.deepEqual([errorBar('moc', 'elation').lo, errorBar('moc', 'elation').hi], [-1, 0])
+  assert.deepEqual([errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3).lo, errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3).hi], [1, 3])
+  assert.deepEqual([errorBar('moc', 'elation', 2).lo, errorBar('moc', 'elation', 2).hi], [-2, 0])
   assert.equal(errorBar('moc', 'archer_fuxuan').validated, false)
   assert.equal(barWidth(errorBar('as', 'elation', 1)), 0.05, 'AS node 1: +-5%')
   assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -9.8%)')
@@ -222,16 +278,17 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(verdict('as', 0.07, [{ team: 'herta_anaxa', node: 1 }]).recommend, true, 'node 1: 7% beats 5%')
   assert.equal(verdict('as', 0.07, [{ team: 'herta_anaxa', node: 2 }]).recommend, false, 'node 2: 7% does not beat 10%')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF is unvalidated')
-  assert.equal(verdict('moc', 2, ['phainon_dhpt_sunday_sparkle']).recommend, false, 'Phainon needs more than 2 cycles')
-  assert.equal(verdict('moc', 3, ['phainon_dhpt_sunday_sparkle']).recommend, true)
-  assert.equal(verdict('moc', 1, ['elation']).recommend, false, 'exactly the bar is not more than it')
-  assert.equal(verdict('moc', 2, ['elation', 'phainon_dhpt_sunday_sparkle']).recommend, false, 'the widest bar among the changed teams decides')
+  assert.equal(verdict('moc', 3, ['phainon_dhpt_sunday_sparkle']).recommend, false, 'Phainon needs more than 3 cycles')
+  assert.equal(verdict('moc', 4, ['phainon_dhpt_sunday_sparkle']).recommend, true)
+  assert.equal(verdict('moc', 2, [{ team: 'elation', node: 2 }]).recommend, false, 'exactly the bar is not more than it')
+  assert.equal(verdict('moc', 3, [{ team: 'elation', node: 2 }]).recommend, true)
+  assert.equal(verdict('moc', 3, ['elation', 'phainon_dhpt_sunday_sparkle']).recommend, false, 'the widest bar among the changed teams decides')
   assert.equal(verdict('as', 0.049, [{ team: 'elation', node: 1 }]).recommend, false)
   assert.equal(verdict('as', 0.051, [{ team: 'elation', node: 1 }]).recommend, true)
   assert.match(verdict('pf', 0.08, ['elation']).text, /unvalidated/)
   assert.equal(verdict('pf', 0.08, []).recommend, false, 'no team changed, nothing to recommend')
-  // Ranges: Phainon at sim game-cycles 5 -> game 6..7; Elation at 1 -> 0..1; AS points per node.
-  assert.deepEqual(rosterRange('moc', ['phainon', 'elation'], [5, 1]), [6, 8])
+  // Ranges: Phainon at sim game-cycles 5 -> game 6..8; Elation at 1 -> 0..1 (never below 0); AS points per node.
+  assert.deepEqual(rosterRange('moc', ['phainon_dhpt_sunday_sparkle', 'elation'], [5, 1]), [6, 9])
   assert.deepEqual(rosterRange('moc', ['elation'], [0]), [0, 0], 'no negative cycles')
   const [lo, hi] = rosterRange('as', ['a', 'b'], [3000, 4000])
   // node 1 +-5% (2,850..3,150), node 2 +-10% (3,600..4,400)
@@ -290,4 +347,23 @@ test('MoC plain AV to clear (--moc-score av): no over-limit, downed or cycle pen
   assert.equal(mocScoreOf(undefined, 'av'), 'av')
   assert.equal(mocScoreOf('cycles', 'av'), 'cycles')
   assert.throws(() => mocScoreOf('penalised', 'av'))
+})
+
+// Review F-04 / F-05 / F-33: a MoC bar must contain its own anchor's miss, read from the stored anchor result (run.cjs output).
+test('MoC error bars contain every anchor miss; the stored anchor results still give the sim cycle the bar was set from', () => {
+  for (const a of MOC_ANCHORS) {
+    const r = JSON.parse(readFileSync(join(import.meta.dirname, '../nousr', `${a.scenario}.result.json`), 'utf8').replace(/^﻿/, '')) as { runs: Array<{ team: string, stage: { clear_cycle?: number } }> }
+    const run = r.runs.find(x => x.team === a.team)
+    assert.ok(run, `${a.scenario}: no run of team ${a.team}`)
+    assert.equal(run.stage.clear_cycle, a.sim, `${a.scenario}: the stored sim cycle moved; review the ${a.team} bar`)
+    const b = errorBar('moc', a.team, a.node)
+    assert.ok(b.validated, `${a.team} is validated on its anchored node`)
+    for (const g of a.game) assert.ok(b.lo <= g - a.sim && g - a.sim <= b.hi, `${a.team}: miss ${g - a.sim} outside [${b.lo}, ${b.hi}]`)
+    // Off its node the same numbers, flagged unvalidated (one node's anchor does not validate another boss).
+    const other = errorBar('moc', a.team, a.node === 1 ? 2 : 1)
+    assert.deepEqual([other.lo, other.hi, other.validated], [b.lo, b.hi, false])
+  }
+  // Exact team ids, not a pattern: a future Elation variant does not inherit the anchored bar.
+  assert.equal(errorBar('moc', 'elation_gepard', 2).validated, false)
+  assert.deepEqual([errorBar('moc', 'elation_gepard', 2).lo, errorBar('moc', 'elation_gepard', 2).hi], [-1, 1])
 })

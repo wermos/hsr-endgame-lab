@@ -9,11 +9,12 @@
  *        (writes <out>.md and <out>.json; --relics values just those relics, for probes)
  *
  * 1. Candidates: the export's 5-star relics below +15 (equipped or not; the scenarios read the newest export).
- * 2. Prefilter (cheap upper bound, no sims): per relic and per member slot of every fielded roster, the best case = every
+ * 2. Prefilter (a proxy screen, no sims; NOT an upper bound: the proxy is linear in stats while the sim has set bonuses, SPD
+ *    thresholds and kill steps, so `--spot` checks relics below the cut, review F-11): per relic and per member slot of every fielded roster, the best case = every
  *    random roll into the line the member's sim-derived proxy values most (core.ts `memberWeights` on the mode's build), at
  *    the HIGH tier, priced by the proxy against the worn piece, minus the measured value of any set tier it breaks (value.ts:
  *    each fielded member's active bonuses measured by sim; breaks are judged, not excluded, user 2026-12-06); per mode
- *    the best placement (floored at 0) in error-bar units, summed over modes. The top `--top` relics by this bound go on.
+ *    the best placement (floored at 0) in error-bar units, summed over modes. The top `--top` relics by this screen go on.
  *    `--spot N` also runs the full method on N relics below the cut (half just below it, half at random) to check the cut.
  * 3. Outcomes (upgrade-plan.ts): remaining upgrades = 5 - floor(level / 3); a 3-liner's first upgrade adds its known 4th line
  *    (`preview_substats`); every other roll goes into one of the 4 lines (1/4 each), priced at the MID tier. The line-count
@@ -49,7 +50,7 @@ import { basename } from 'node:path'
 import { writeFileSync } from 'node:fs'
 import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
-import { setMocScore, setPfScore } from './sim'
+import { runProvenance, setMocScore, setPfScore } from './sim'
 import { levellingGain } from './value-rules'
 import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, rollSpreadOf, finalLines, lineName, pickCompositions, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
 import { relicLine, setOf, type DisplayRelic } from '../relics/display'
@@ -358,6 +359,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   }
   writeFileSync(`${out}.md`, md.join('\n'))
   writeFileSync(`${out}.json`, JSON.stringify({
+    provenance: runProvenance(ctx.exportPath, modes.map(m => m.prefix), { pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, inputs: files.join(',') }),
     date, files, export: basename(ctx.exportPath), pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, noiseK: eng.noiseK, standardScales: eng.std, noise: eng.noiseRows, scales: eng.scales, minRel: eng.minRel, stopP: pStop, top: K, samples: S, placements: P,
     modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build, rosterBase: m.rosterBase })),
     prefilter: { candidates: cands.length, positive: nPos, bounds: bounds.slice(0, 200).map((b, i) => ({ rank: i + 1, uid: b.r._uid, bound: b.bound })) },

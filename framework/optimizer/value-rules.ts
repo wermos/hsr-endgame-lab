@@ -54,6 +54,18 @@ export function passes(deltas: number[], base: number[], minRel: number, k = DEF
   return significantGain(deltas, k) && sampleStats(rel).mean >= minRel
 }
 
+/**
+ * Review F-08: a node setting (Cacophony / Finality's Axiom, a kit option such as Pearl's Technique target) is picked as the best
+ * of several deterministic runs at enemy HP x1, which favours a lucky kill step (winner's curse). It counts as a preference only
+ * when it beats the runner-up under the benefit check (`passes`) over the paired HP scales; else "within steps (no preference)".
+ * `best` / `runner`: the node value per scale, higher is better (points, or minus the cost).
+ */
+export function settingPreference(best: number[], runner: number[], minRel: number, k = DEFAULT_NOISE_K): { preferred: boolean, deltas: number[], meanRel: number } {
+  const deltas = best.map((v, s) => v - runner[s])
+  const meanRel = sampleStats(deltas.map((d, s) => d / Math.max(1e-9, Math.abs(runner[s])))).mean
+  return { preferred: passes(deltas, runner, minRel, k), deltas, meanRel }
+}
+
 /** Units that count: an insignificant gain is 0 (a loss keeps its value). */
 export const countedUnits = (v: ScoredPlacement): number => (v.significant === false && v.units > 0 ? 0 : v.units)
 

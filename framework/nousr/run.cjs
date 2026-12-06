@@ -2,9 +2,11 @@
 // Needs tools/nousr/dist/cli.js (`npm run build` in tools/nousr).
 //
 //   node run.cjs [filter]                    run every *.scenario.json whose name matches the regex `filter`; write X.result.json
-//   node run.cjs [filter] --check            run into a temp folder and compare with the stored X.result.json instead of
-//                                            overwriting it (exit 1 if any run differs: use it to prove a refactor changes nothing)
-//   node run.cjs [filter] --scores file      also write the per-run summary rows as JSON (e.g. "-(pf|as)-node" --scores pf-as-scores.json)
+//   node run.cjs [filter] --check            run into a temp folder (deleted afterwards) and compare with the stored X.result.json
+//                                            instead of overwriting it (exit 1 if any run differs: use it to prove a refactor changes
+//                                            nothing). Read-only: it writes nothing in the repo (review F-20).
+//   node run.cjs [filter] --scores file      also write the per-run summary rows as JSON (e.g. "-(pf|as)-node" --scores pf-as-scores.json);
+//                                            with --check the rows are compared with that file instead of written
 const { execFileSync } = require('child_process')
 const fs = require('fs')
 const os = require('os')
@@ -54,7 +56,15 @@ for (const f of files) {
     if (s) rows.push({ file: f.replace('.scenario.json', ''), team: run.team, points: s.points, stars: s.stars, downed: run.downed.length, parts: s.parts.map((p) => `${p.label} ${Math.round(p.points)}${p.detail ? ` (${p.detail})` : ''}`).join('; '), stats: s.stats })
   }
 }
-if (scoresFile) fs.writeFileSync(path.resolve(__dirname, scoresFile), JSON.stringify(rows, null, 2) + '\n')
+const scoresText = JSON.stringify(rows, null, 2) + '\n'
+if (scoresFile && !check) fs.writeFileSync(path.resolve(__dirname, scoresFile), scoresText)
+if (scoresFile && check) {
+  const at = path.resolve(__dirname, scoresFile)
+  const same = fs.existsSync(at) && JSON.stringify(JSON.parse(fs.readFileSync(at, 'utf8'))) === JSON.stringify(rows)
+  if (!same) differ++
+  console.log(`${fs.existsSync(at) ? (same ? 'same   ' : 'DIFFERS') : 'MISSING'} scores file ${scoresFile}`)
+}
+if (tmp) fs.rmSync(tmp, { recursive: true, force: true })
 if (check) {
   console.log(`${files.length} scenarios, ${differ} differ from the stored results`)
   process.exitCode = differ > 0 ? 1 : 0

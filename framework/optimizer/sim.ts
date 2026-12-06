@@ -15,11 +15,13 @@ import { memoizeKernel } from '../../tools/nousr/src/kernel/memo'
 import { repoPath } from '../../tools/nousr/src/paths'
 import { STAGE_DIR } from '../../tools/nousr/src/stage/stage'
 import { openSimCache, type SimCache } from './simcache'
+import { optionsRead } from './cli'
+import { provenance, stageFilesOf, type Provenance } from './provenance'
 import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/types'
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
-import { barWidth, cycleEndAV, errorBar, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome } from './objective'
+import { barWidth, cycleEndAV, errorBar, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
 
 export interface ScenarioOverrides {
   /** Enemy counts to run (replaces `enemies.counts`). */
@@ -116,9 +118,22 @@ export function stageOutcome(r: BattleResult): StageOutcome | undefined {
   }
   return {
     cleared: s.cleared, ...(s.clearedAt !== undefined && { clearedAt: s.clearedAt }), ...(s.clearCycle !== undefined && { cycle: s.clearCycle }),
+    ...waveClearsOf(s),
     withinLimit: s.withinLimit, overkill: s.overkill, waves: s.waves.length, wavesCleared: s.waves.filter(w => w.clearedAt !== undefined).length,
     waveHp, downed: r.downed.length,
   }
+}
+
+/**
+ * A run JSON's provenance (provenance.ts, review F-14): commits, the datamine commit of the periods' stage files (NouSR's
+ * STAGE_DIR), the export's file name, the command line and every option the run read (cli.ts `optionsRead`, defaults
+ * included) plus `extra` (effective values not read through cli.ts, e.g. pfScore / mocScore defaults per mode). Call it when
+ * writing, so every option read during the run is listed.
+ */
+export function runProvenance(exportPath: string, stages: string[], extra: Record<string, unknown> = {}): Provenance {
+  // A period prefix (its 3 nodes) or one stage id (`...-node<n>`).
+  const files = stages.flatMap(p => (/-node\d+$/.test(p) ? [resolve(STAGE_DIR, `${p}.json`)] : stageFilesOf(STAGE_DIR, p)))
+  return provenance({ exportPath, stageFiles: files, options: { ...optionsRead(), ...extra } })
 }
 
 export function findTeam(sc: Scenario, id: string | undefined): Team {
@@ -412,6 +427,8 @@ export function makeRosterEvaluator(
       return {
         score: error ? -Infinity : aggregate ? aggregate(es, ps.map(p => p.t)) : rosterScore(objective, es.map(e => e.sum), ps.map(p => baseline[p.t])),
         parts: es.flatMap(e => e.parts),
+        // Aligned with parts (one stage outcome per run, none for a non-stage run): the prune rule reads NouSR's cycles here.
+        ...(es.some(e => e.stages) && { stages: es.flatMap(e => e.stages ?? e.parts.map(() => undefined)) }),
         downed: es.reduce((t, e) => t + e.downed, 0),
         ...(error && { error }),
       }

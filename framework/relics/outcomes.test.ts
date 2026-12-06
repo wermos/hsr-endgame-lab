@@ -1,20 +1,28 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { outcomes, remainingUpgrades, subValue, type RelicIn } from './outcomes.ts'
 
+// The export is personal data and never committed (review F-31): without one, the tests that read it are skipped with a reason
+// and the rest still run. HSR_EXPORT_DIR = where to look (default: the repo root; the clean-clone test below points it at an
+// empty folder).
 const HSR = resolve(import.meta.dirname, '../..')
-const exportFile = readdirSync(HSR).filter(f => /^archive_output-.*\.json$/.test(f)).sort().at(-1)!
+const EXPORT_DIR = process.env.HSR_EXPORT_DIR ?? HSR
+const exportFile = readdirSync(EXPORT_DIR).filter(f => /^archive_output-.*\.json$/.test(f)).sort().at(-1)
+const needsExport = { skip: exportFile ? false : 'no archive_output-*.json export in the repo root (personal data, not committed)' }
 const relics: Array<RelicIn & { substats: Array<{ key: string, value: number, count: number, step: number }> }> =
-  JSON.parse(readFileSync(join(HSR, exportFile), 'utf-8')).relics
+  exportFile ? JSON.parse(readFileSync(join(EXPORT_DIR, exportFile), 'utf-8')).relics : []
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 const fresh4: RelicIn = { rarity: 5, level: 0, substats: [
   { key: 'CRIT Rate_', count: 1, step: 0 }, { key: 'CRIT DMG_', count: 1, step: 2 },
   { key: 'ATK_', count: 1, step: 1 }, { key: 'SPD', count: 1, step: 0 }] }
 
-test('substat table reproduces every 5-star substat value in the export', () => {
+test('substat table reproduces every 5-star substat value in the export', needsExport, () => {
   let n = 0
   for (const r of relics.filter(r => r.rarity === 5)) {
     for (const s of r.substats) {
@@ -78,14 +86,14 @@ test('3-liner: preview line is added first, then 4 upgrades', () => {
   assert.ok(Math.abs(p0 - 0.75 ** 4) < 1e-12)
 })
 
-test('levelled 3-liner past +3 already has 4 lines; +15 has a single outcome', () => {
+test('levelled 3-liner past +3 already has 4 lines; +15 has a single outcome', needsExport, () => {
   const done = relics.find(r => r.rarity === 5 && r.level === 15)!
   const o = outcomes(done)
   assert.equal(o.length, 1)
   assert.equal(o[0].p, 1)
 })
 
-test('every unlevelled or partly levelled 5-star relic in the export enumerates', () => {
+test('every unlevelled or partly levelled 5-star relic in the export enumerates', needsExport, () => {
   let n = 0
   for (const r of relics.filter(r => r.rarity === 5 && r.level < 15)) {
     const o = outcomes(r)
@@ -93,4 +101,17 @@ test('every unlevelled or partly levelled 5-star relic in the export enumerates'
     n++
   }
   assert.ok(n > 2000)
+})
+
+// Review F-31: on a clean clone (no export) this file must pass with the export tests skipped, not crash at import.
+test('without an export the file still passes, its export tests skipped (clean clone)', { skip: process.env.HSR_EXPORT_DIR !== undefined && 'the child run' }, () => {
+  const empty = mkdtempSync(join(tmpdir(), 'no-export-'))
+  try {
+    const r = spawnSync(process.execPath, ['--test', join(import.meta.dirname, 'outcomes.test.ts')], { env: { ...process.env, NODE_TEST_CONTEXT: undefined, HSR_EXPORT_DIR: empty }, encoding: 'utf8' })
+    assert.equal(r.status, 0, r.stdout + r.stderr)
+    assert.match(r.stdout, /skipped 4/, r.stdout) // the 3 export tests + this one (the child does not recurse)
+    assert.match(r.stdout, /no archive_output-\*\.json export/, 'the skip says why')
+  } finally {
+    rmSync(empty, { recursive: true, force: true })
+  }
 })

@@ -6,6 +6,8 @@
  * in a fixed order, and a move is taken only when it is strictly better than the current build (first one wins ties).
  */
 
+import type { ClearInfo } from './objective'
+
 export const SLOTS = ['Head', 'Hands', 'Body', 'Feet', 'Planar Sphere', 'Link Rope'] as const
 export const RELIC_SLOTS = ['Head', 'Hands', 'Body', 'Feet'] as const
 export const PLANAR_SLOTS = ['Planar Sphere', 'Link Rope'] as const
@@ -29,6 +31,8 @@ export interface Evaluation {
   downed: number
   /** Set when the build cannot be run (e.g. a 2-piece of a set the sim has no module for). */
   error?: string
+  /** Per part, the stage run's clear as NouSR reports it (objective.ts `ClearInfo`; for the prune rule's cycle test). */
+  stages?: Array<ClearInfo | undefined>
 }
 
 /** A set-changing move: 4-piece relic set, 2+2 relic sets, or a 2-piece planar set. */

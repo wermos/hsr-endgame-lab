@@ -24,7 +24,7 @@ import { writeFileSync } from 'node:fs'
 import { arg, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
 import { SLOTS } from './search'
-import { setMocScore, setPfScore } from './sim'
+import { runProvenance, setMocScore, setPfScore } from './sim'
 import { loadEngine, SLOT_SET } from './value'
 import { randomRelic } from '../relics/recon'
 import { expectedSlotGain } from '../relics/orderstats'
@@ -151,6 +151,7 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
   await eng.close()
   const wall = (performance.now() - t0) / 1000
   const out = {
+    provenance: runProvenance(ctx.exportPath, modes.map(m => m.prefix), { pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, inputs: files.join(',') }),
     boxes, samples: S, placements: P, checkpoints: CHECKPOINTS, pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, noiseK: eng.noiseK, standardScales: eng.std, noise: eng.noiseRows, scales: eng.scales,
     modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build })),
     ranked: ranked.map(x => ({ character: targets.get(x.c)!.character, units: x.v, se: x.se, perSlot: Object.fromEntries(SLOTS.map(s => [s, valueAt(x.c, s, boxes)])), sets: targets.get(x.c) })),

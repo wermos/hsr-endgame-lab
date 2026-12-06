@@ -266,7 +266,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const mocRosterCost = (m: ModeCtx, b: Build, si: number) => rosterTotals(m.entries.map((i): NodeResult => {
     const e = judge.teamEval(b, si, i)!, st = e.stages?.[0]
     if (e.error || !st) return { cost: Infinity, cleared: false, downed: 0 }
-    return { cost: st.cost, cleared: st.cleared, ...(st.clearedAt !== undefined && { clearedAt: st.clearedAt }), ...(st.cycle !== undefined && { cycle: st.cycle }), downed: st.downed }
+    return { cost: st.cost, cleared: st.cleared, ...(st.clearedAt !== undefined && { clearedAt: st.clearedAt }), ...(st.cycle !== undefined && { cycle: st.cycle }), ...(st.waveClears && { waveClears: st.waveClears }), downed: st.downed }
   })).cost
   for (const m of modes) {
     m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0))))
