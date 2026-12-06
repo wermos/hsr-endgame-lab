@@ -101,6 +101,8 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
   value when the user reports it; investigate every miss before building on that part.
 - Every new kit gets an independent review pass (a fresh agent with only game text + code), an entry in the
   validation ledger, and its IN-GAME CHECKs in the assumptions list.
+- **Naming relics to the user (user, 2026-12-06):** never a bare uid. Give uid + set + slot + main stat + substats + level +
+  current wearer, from `node framework/relics/show.mjs <uid>` (game display rule), in test plans, recommendations and outputs.
 - Ask the user for short recordings for in-game checks. They are happy to record; give exact steps.
 - Account details: Sparkle is the buffed version (ability_version 1). Archer E1, Rin E0, Phainon E1, The Herta E2.
   Scenarios follow the newest export (`"account": "../../archive_output-*.json"`); anchors of recorded runs stay pinned

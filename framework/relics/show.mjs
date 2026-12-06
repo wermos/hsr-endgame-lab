@@ -19,10 +19,12 @@ export const showPct = (v) => `${(Math.floor(v * 10 + 1e-6) / 10).toFixed(1)}%`
 export const showFlat = (v) => String(Math.floor(v + 1e-6))
 const showSub = (key, v) => (key.endsWith('_') ? `${NAMES[key] ?? key} ${showPct(v)}` : `${key} ${showFlat(v)}`)
 
+/** Main stat as the game names it: HP / ATK / DEF are flat only on Head / Hands, a percentage on every other slot. */
+const mainOf = (r) => (['HP', 'ATK', 'DEF'].includes(r.mainstat) && !['Head', 'Hands'].includes(r.slot) ? `${r.mainstat}%` : r.mainstat)
 function line(r) {
   const owner = exp.characters.find((c) => c.id === r.location)?.name ?? (r.location ? r.location : 'unequipped')
   const subs = r.substats.map((s) => showSub(s.key, +s.value)).join(', ')
-  return `${r._uid.padStart(6)}  ${r.slot.padEnd(13)} +${String(r.level).padEnd(2)} ${String(r.set_name ?? r.set_id).padEnd(32)} main ${r.mainstat}  |  ${subs}  |  ${owner}`
+  return `${r._uid.padStart(6)}  ${r.slot.padEnd(13)} +${String(r.level).padEnd(2)} ${String(r.set_name ?? r.name ?? r.set_id).padEnd(34)} main ${mainOf(r)}  |  ${subs}  |  ${owner}`
 }
 
 const args = process.argv.slice(2)

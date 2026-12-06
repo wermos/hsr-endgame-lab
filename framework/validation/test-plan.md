@@ -19,8 +19,11 @@ scoring, every relic move through the benefit check). PF nodes can be replayed; 
 
 **I2, Node 2: Archer + Robin, with an A/B on Sparkle. Do this one first: it is the cheapest check of the whole PF model.**
 1. Archer / Rin Tohsaka / Sparkle / Robin, Cacophony **"Delirium"**, **current relics**. Record through the score screen.
-2. In the **PF loadout**, give Sparkle Hands **22154** (unequipped) and Planar Sphere **9892** (now on Ruan Mei, who is not in
-   the PF roster). Screenshot Sparkle's character screen.
+2. In the **PF loadout**, give Sparkle these two pieces, then screenshot Sparkle's character screen:
+   - Hands **22154**: Ever-Glorious Magical Girl, +15, main ATK; subs HP% 3.8%, DEF% 4.8%, CRIT DMG 17.4%, SPD 7
+     (unequipped). Replaces her Sacerdos' Relived Ordeal Hands 11699.
+   - Planar Sphere **9892**: Lushaka, the Sunken Seas, +15, main HP%; subs HP 76, DEF 35, SPD 6, CRIT DMG 6.4% (now on
+     Ruan Mei, who is not in the PF roster). Replaces her Lushaka Sphere 14266, so the Lushaka 2-piece stays.
 3. Replay Node 2, same team and Cacophony. Record through the score screen.
 
 **I3, Node 3: The Herta's team.** The Herta / Anaxa / Tribbie / Hyacine, Cacophony **"Delirium"**, current relics; The Herta
@@ -33,8 +36,18 @@ From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Re
 ("Cycles Used").
 
 **J1, Node 1: Archer + Robin, with the relic moves (MoC loadout).** In the **MoC loadout**:
-- Rin Tohsaka: Link Rope back to **27793** (now on Silver Wolf, who is not in the MoC roster).
-- Sparkle: Hands **18809**, Body **19223**, Planar Sphere **8321**, Link Rope **4537** (all unequipped).
+- Rin Tohsaka: Link Rope back to **27793**: Tengoku@Livestream, +15, main ATK%; subs HP 38, DEF 57, SPD 6, CRIT Rate 5.8%
+  (now on Silver Wolf, who is not in the MoC roster). Replaces her Sprightly Vonwacq ERR Rope 24358.
+- Sparkle, all four unequipped (her Sacerdos' Relived Ordeal 4-piece becomes a 2-piece, and her Lushaka 2-piece is broken:
+  the sim trades both set bonuses for SPD 170):
+  - Hands **18809**: Diviner of Distant Reach, +15, main ATK; subs DEF 40, SPD 7, CRIT Rate 3.2%, Effect RES 6.9%
+    (replaces Sacerdos Hands 11699).
+  - Body **19223**: Diviner of Distant Reach, +15, main CRIT DMG; subs DEF 16, HP% 7.7%, SPD 7, DEF% 8.6% (replaces
+    Sacerdos Body 17456).
+  - Planar Sphere **8321**: Sprightly Vonwacq, +15, main HP%; subs HP 67, ATK 16, DEF% 9.1%, SPD 7 (replaces Lushaka
+    Sphere 14266).
+  - Link Rope **4537**: Forge of the Kalpagni Lantern, +15, main Break Effect; subs DEF 40, HP% 4.3%, SPD 9, CRIT DMG 5.8%
+    (replaces Lushaka Rope 11483).
 Screenshot Rin's and Sparkle's character screens, then play Archer / Rin / Sparkle / Robin.
 Optional A/B: one run on current relics first (the sim says the moves are what get Node 1 done in the first cycle).
 
@@ -50,7 +63,9 @@ the boss mechanics off the video, so these clips are the anchors that narrow eac
 
 **K1, Node 2 (Guide of Withering and Decay): the widest bar (±10%), so the most valuable clip.**
 1. The Herta / Anaxa / Tribbie / Hyacine, Finality's Axiom **"Unstoppable Momentum"**. The Herta aims her Enhanced Skill
-   at **the Guide** (not the Long Arms), even when an Arm has more Interpretation.
+   at **the Guide** (the boss's main body in the middle; the two Long Arms of Sorrow flank it and share its HP), even when an
+   Arm has more Interpretation. The sim has the two aims 6 points apart (3,217 vs 3,211), so this is for a like-for-like
+   comparison with the sim, not because it scores more.
 2. A/B: replay with **"Innervation"** (the sim's edge for Momentum is about 10%, right at this node's bar).
 3. What I read from the video, so let it play out: the first hit on the Guide **before any Arm is broken** and a hit
    **after both Arms are broken** (Tenacious Resolve, AS9); the Frenzy icon on the enemies about 400 AV into a phase
