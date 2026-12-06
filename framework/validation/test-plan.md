@@ -52,11 +52,11 @@ From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Re
     Sphere 14266).
   - Link Rope **4537**: Forge of the Kalpagni Lantern, +15, main Break Effect; subs DEF 40, HP% 4.3%, SPD 9, CRIT DMG 5.8%
     (replaces Lushaka Rope 11483).
-Screenshot Rin's and Sparkle's character screens, then play **in the line-up order Rin / Sparkle / Robin / Archer** (slot 1 = leftmost;
-the sim: same 243.9 AV clear, no one downed 97% vs 90.5% in Archer / Rin / Sparkle / Robin: Archer has the lowest HP and in the last slot
-escapes the opening Sweep the Left). What I read off the video (P38, DR2, DR3): **when wave 1 dies relative to the Rocking Rebel's
-"Time to Rock!"** (the sim kills wave 1 at 95 AV, before it; in your practice run it landed), which three allies Sweep the Left hits, and
-whether the Decaying Shadow acts twice on its first turn.
+Screenshot Rin's and Sparkle's character screens, then play **in the line-up order Archer / Sparkle / Robin / Rin** (slot 1 = leftmost; Archer / Robin / Sparkle / Rin is the same).
+The sim: same 243.9 AV clear, no one downed 97.0% vs 95.1% in Archer / Rin / Sparkle / Robin. The opening sweep hits slots 2-4 (you saw
+it), so Archer (lowest HP) stays in slot 1 out of it, and Rin at the end of the line has only one neighbour for Hoolay's blasts. What I
+read off the video (P38, DR3): **when wave 1 dies relative to the Rocking Rebel's "Time to Rock!"** (the sim kills wave 1 at 95 AV, before
+it; in your practice run it landed) and whether the Decaying Shadow acts twice on its first turn.
 Optional A/B: one run on current relics first (the sim says the moves are what get Node 1 done in the first cycle).
 
 **J2, Node 2: Elation.** Sparxie / Yao Guang / Pearl / Silver Wolf LV.999, Pearl's Technique on **Yao Guang**. Current relics.
