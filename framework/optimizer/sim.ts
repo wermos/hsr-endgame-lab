@@ -11,6 +11,10 @@ import type { MessagePort } from 'node:worker_threads'
 import { loadScenarioFile, parseScenario, resolveAccountPath } from '../../tools/nousr/src/scenario/load'
 import { runTeam } from '../../tools/nousr/src/run/run'
 import { FribbelsKernel } from '../../tools/nousr/src/kernel/fribbels/fribbelsKernel'
+import { memoizeKernel } from '../../tools/nousr/src/kernel/memo'
+import { repoPath } from '../../tools/nousr/src/paths'
+import { STAGE_DIR } from '../../tools/nousr/src/stage/stage'
+import { openSimCache, type SimCache } from './simcache'
 import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/types'
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
@@ -201,11 +205,24 @@ export function stagePoints(s: NonNullable<SimOut['stage']>, how: PfScore = pfSc
 
 export interface WorkerConfig { role: 'sim-worker', teams: TeamRef[] }
 
+/**
+ * The pool's teams, each loaded the first time a task needs it (perf-2026-12.md): a worker of a 135-team Starward pool runs a
+ * few of them, and loading one (its scenario, the 2 MB export, the stage) costs ~40 ms.
+ */
+function lazyTeams(refs: TeamRef[]): (i: number) => { sc: Scenario, team: Team } {
+  const loaded: Array<{ sc: Scenario, team: Team }> = []
+  return (i) => {
+    if (!loaded[i]) { const sc = loadScenario(refs[i].scenarioPath, refs[i].overrides); loaded[i] = { sc, team: findTeam(sc, refs[i].teamId) } }
+    return loaded[i]
+  }
+}
+
 /** Worker side: called from the bundle's entry when it runs as a worker. */
 export function workerMain(port: MessagePort, cfg: WorkerConfig): void {
-  const loaded = cfg.teams.map(t => { const sc = loadScenario(t.scenarioPath, t.overrides); return { sc, team: findTeam(sc, t.teamId) } })
-  const kernel = new FribbelsKernel()
-  port.on('message', (tasks: SimTask[]) => port.postMessage(tasks.map(t => runTask(loaded[t.team].sc, loaded[t.team].team, kernel, t))))
+  const teamAt = lazyTeams(cfg.teams)
+  // Kernel answers memoized across this worker's sims (exact; NouSR src/kernel/memo.ts, perf-2026-12.md).
+  const kernel = memoizeKernel(new FribbelsKernel())
+  port.on('message', (tasks: SimTask[]) => port.postMessage(tasks.map(t => runTask(teamAt(t.team).sc, teamAt(t.team).team, kernel, t))))
 }
 
 interface Job { task: SimTask, resolve: (o: SimOut) => void, reject: (e: Error) => void }
@@ -224,10 +241,16 @@ export class SimPool {
   /** Wall time with at least one task running. */
   busyMs = 0
 
-  private inline?: { loaded: Array<{ sc: Scenario, team: Team }>, kernel: ScenarioKernel }
+  private inline?: { teamAt: (i: number) => { sc: Scenario, team: Team }, kernel: ScenarioKernel }
+  private readonly cache?: SimCache<SimOut>
 
   /** size 0 = run in this thread (no workers). */
   constructor(entry: URL, cfg: WorkerConfig, size = defaultWorkers()) {
+    this.cache = openSimCache<SimOut>(entry, cfg.teams, {
+      // Everything NouSR reads at run time besides the bundle and the scenario + export (which are in each key).
+      dataDirs: [...new Set([repoPath('data'), STAGE_DIR, repoPath('schema'), repoPath('vendor/hsr-optimizer/src/data')])],
+      accountOf: (p, text) => { const a = (JSON.parse(text.replace(/^﻿/, '')) as { account?: unknown }).account; return typeof a === 'string' ? resolveAccountPath(dirname(p), a) : undefined },
+    })
     this.workers = Array.from({ length: size }, () => new Worker(entry, { workerData: cfg, resourceLimits: { maxYoungGenerationSizeMb: 64 } }))
     for (const w of this.workers) {
       w.on('message', (r: SimOut[]) => this.done(w, () => this.current.get(w)!.resolve(r[0])))
@@ -236,8 +259,8 @@ export class SimPool {
     }
     if (size === 0) {
       this.inline = {
-        loaded: cfg.teams.map(t => { const sc = loadScenario(t.scenarioPath, t.overrides); return { sc, team: findTeam(sc, t.teamId) } }),
-        kernel: new FribbelsKernel(),
+        teamAt: lazyTeams(cfg.teams),
+        kernel: memoizeKernel(new FribbelsKernel()),
       }
     }
   }
@@ -266,11 +289,21 @@ export class SimPool {
     }
   }
 
+  /** Runs tasks through the sim cache across runs (simcache.ts; off with --no-cache): hits count as sims, as if run. */
   async run(tasks: SimTask[]): Promise<SimOut[]> {
+    if (!this.cache) return this.simulate(tasks)
+    let simulated = 0
+    const out = await this.cache.run(tasks, t => { simulated += t.length; return this.simulate(t) })
+    // Every task counts once (the simulated ones were counted as they ran), so reports match a run without the cache.
+    this.sims += tasks.length - simulated
+    return out
+  }
+
+  private async simulate(tasks: SimTask[]): Promise<SimOut[]> {
     if (this.inline) {
       const t0 = performance.now()
-      const { loaded, kernel } = this.inline
-      const res = tasks.map(t => runTask(loaded[t.team].sc, loaded[t.team].team, kernel, t))
+      const { teamAt, kernel } = this.inline
+      const res = tasks.map(t => runTask(teamAt(t.team).sc, teamAt(t.team).team, kernel, t))
       this.sims += tasks.length
       this.busyMs += performance.now() - t0
       return res
@@ -283,7 +316,10 @@ export class SimPool {
     return Promise.all(out)
   }
 
-  async close(): Promise<void> { await Promise.all(this.workers.map(w => w.terminate())) }
+  async close(): Promise<void> {
+    if (this.cache && this.cache.hits + this.cache.misses > 0) process.stderr.write(`sim cache: ${this.cache.hits} hits (${this.cache.rechecked} re-checked), ${this.cache.misses} simulated\n`)
+    await Promise.all(this.workers.map(w => w.terminate()))
+  }
 }
 
 export function defaultWorkers(): number {
