@@ -218,7 +218,7 @@ async function optimizeRoster(refs: TeamRef[]): Promise<RosterSummary> {
         moves: mv(safe.moves), spdLowering: res.free ? { moves: mv(res.free.moves), best: lab(res.free.best), after: res.free.final } : undefined,
         weights: Object.fromEntries(Object.entries(w.weights).map(([k, v]) => [label(k), v])), predictions, flags,
         sims: pool.sims, builds: safe.evaluations, probes: w.probes, wallSeconds: wall, stoppedBy: safe.stoppedBy,
-      }, null, 2))
+      }))
       console.log(`\nwrote ${out}`)
     }
     return {
@@ -238,6 +238,6 @@ if (!isMainThread && (workerData as WorkerConfig | undefined)?.role === 'sim-wor
     await main()
   } catch (e) {
     console.error(`optimize: ${(e as Error).stack ?? (e as Error).message}`)
-    process.exitCode = 2
+    process.exit(2) // not exitCode: a failed run's sim workers would keep the process alive (a hung detached run)
   }
 }

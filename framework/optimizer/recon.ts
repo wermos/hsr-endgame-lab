@@ -13,7 +13,8 @@
  * `--placements` per mode), simulated at every enemy-HP scale, mean gain per mode, best placement floored at 0, error-bar units
  * summed over modes. No SPD / ERR refusal and no main-stat refusal (fixed 2026-12-06: the old pricing scored 1,498 of ~3,450
  * candidates 0 unsimulated, and every box whose main stat differed from the worn one). Hard rules only (one relic per slot;
- * Archer slower than Sparkle). PF points uncapped by default (objective.ts `pfPoints`).
+ * Archer slower than Sparkle). PF points uncapped and MoC plain AV by default (objective.ts `pfPoints`, `MocScore`); placements
+ * that lower a member's SPD are left out (CLAUDE.md OP2) unless `--allow-spd-lowering`.
  * Then per target and slot: E[best of the boxes landing in the slot] = framework/relics/orderstats.ts `expectedSlotGain`
  * (Binomial(n, 1/6)), with a bootstrap standard error over the samples. Allocation: the event stores one relic per slot type
  * (6 in total); each slot type goes to one target, boxes split over up to 3 targets (steps of 10).
@@ -21,9 +22,9 @@
  */
 import { writeFileSync } from 'node:fs'
 import { arg, num } from './cli'
-import { pfScoreOf } from './objective'
+import { mocScoreOf, pfScoreOf } from './objective'
 import { SLOTS } from './search'
-import { setPfScore } from './sim'
+import { setMocScore, setPfScore } from './sim'
 import { loadEngine, SLOT_SET } from './value'
 import { randomRelic } from '../relics/recon'
 import { expectedSlotGain } from '../relics/orderstats'
@@ -41,10 +42,11 @@ interface BoxSample { set: string, slot: string, units: number[], worth: number,
 export async function recon(entryUrl: URL, files: string[]): Promise<void> {
   const t0 = performance.now()
   setPfScore(pfScoreOf(arg('pf-score'), 'uncapped'))
+  setMocScore(mocScoreOf(arg('moc-score'), 'av'))
   const S = num('samples', 12)
   const boxes = num('boxes', 120)
   const P = num('placements', 1)
-  console.log(`Relic Recon on the value engine — PF points ${arg('pf-score') ?? 'uncapped'}; inputs ${files.join(', ')}`)
+  console.log(`Relic Recon on the value engine — PF points ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; inputs ${files.join(', ')}`)
   const eng = await loadEngine(entryUrl, files)
   const { ctx, modes } = eng
 
@@ -149,7 +151,7 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
   await eng.close()
   const wall = (performance.now() - t0) / 1000
   const out = {
-    boxes, samples: S, placements: P, checkpoints: CHECKPOINTS, pfScore: arg('pf-score') ?? 'uncapped', scales: eng.scales,
+    boxes, samples: S, placements: P, checkpoints: CHECKPOINTS, pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, scales: eng.scales,
     modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build })),
     ranked: ranked.map(x => ({ character: targets.get(x.c)!.character, units: x.v, se: x.se, perSlot: Object.fromEntries(SLOTS.map(s => [s, valueAt(x.c, s, boxes)])), sets: targets.get(x.c) })),
     allocation: best,
@@ -158,5 +160,5 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
   }
   console.log(`\n${eng.judge.pool.sims} sims, ${wall.toFixed(0)} s`)
   const file = arg('json')
-  if (file) { writeFileSync(file, JSON.stringify(out, null, 1)); console.log(`wrote ${file}`) }
+  if (file) { writeFileSync(file, JSON.stringify(out)); console.log(`wrote ${file}`) }
 }

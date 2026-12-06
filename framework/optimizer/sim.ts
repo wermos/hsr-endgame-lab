@@ -15,7 +15,7 @@ import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/t
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
-import { barWidth, cycleEndAV, errorBar, pfPoints, stageCost, type PfScore, type StageOutcome } from './objective'
+import { barWidth, cycleEndAV, errorBar, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome } from './objective'
 
 export interface ScenarioOverrides {
   /** Enemy counts to run (replaces `enemies.counts`). */
@@ -139,7 +139,7 @@ export interface SimOut {
    * PF / AS: `points` = the game's points (capped), `max` = the node's most, `limitAV` = the node's cycle limit in AV (PF:
    * objective.ts `uncappedPoints`), `mode` = the stage mode ('pf' | 'as').
    */
-  stage?: StageOutcome & { cost: number, points?: number, stars?: number, max?: number, limitAV?: number, mode?: string }
+  stage?: StageOutcome & { cost: number, avCost: number, points?: number, stars?: number, max?: number, limitAV?: number, mode?: string }
   error?: string
 }
 
@@ -153,7 +153,7 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
     const sc0 = r.stage?.score
     return {
       id: task.id, total: r.totalDamage, rate: damagePerAv(r.damageByCycle), downed: r.downed.length,
-      ...(o && { stage: { ...o, cost: stageCost(o, cycleEndAV(sc.battle.cycles)), ...(sc0 && {
+      ...(o && { stage: { ...o, cost: stageCost(o, cycleEndAV(sc.battle.cycles)), avCost: plainAvCost(o, cycleEndAV(sc.battle.cycles)), ...(sc0 && {
         points: sc0.points, stars: sc0.stars, max: sc0.max, mode: sc0.mode,
         ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }),
       }) } }),
@@ -175,8 +175,16 @@ export function valueOf(objective: Objective, o: SimOut): number {
     if (o.stage.points === undefined) throw new Error('the score objective needs a Pure Fiction / Apocalyptic Shadow stage')
     return stagePoints(o.stage)
   }
-  return -o.stage.cost
+  return -(mocScore === 'av' ? o.stage.avCost : o.stage.cost)
 }
+
+/**
+ * Which MoC number the 'av' objective uses (objective.ts `MocScore`; 2026-12-06): 'cycles' = `stageCost` (the Starward
+ * objective, default; --starward), 'av' = `plainAvCost` (--upgrade / --recon). Set once per run (`setMocScore`); main thread only.
+ */
+let mocScore: MocScore = 'cycles'
+export const setMocScore = (how: MocScore): void => { mocScore = how }
+export const getMocScore = (): MocScore => mocScore
 
 /**
  * Which Pure Fiction number the 'score' objective uses (objective.ts `pfPoints`; user 2026-12-06): set once per run by the mode

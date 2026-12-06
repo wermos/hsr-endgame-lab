@@ -76,18 +76,34 @@ node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts
 with e uniform over the PF error bar. Defaults: `expected` for `--starward` (this period's decisions), `uncapped` for
 `--upgrade` / `--recon` (relics outlive the cap). Starward tables show the game's points with "(unc. ...)" beside them.
 
+**MoC (`--moc-score cycles|av`, user 2026-12-06, the same principle):** the Starward MoC roster cost counts game cycles first
+(10,000 per cycle over 12), so a roster at a cycle boundary turns tiny changes into +-10,000 steps. `cycles` = that objective
+(default for `--starward`); `av` = plain AV to clear per node, summed (objective.ts `plainAvCost`: no cycle, over-limit or downed
+penalties; a node not cleared keeps its not-cleared penalty), the default for `--upgrade` / `--recon`.
+
 **Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade` and `--recon`: per mode the roster the Starward run
 recommends (else the current one), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
 proxy screen, set-keeping first), each team simulated at every enemy-HP scale (0.96..1.04, as the benefit check), value =
 the best placement's mean gain per mode in error-bar units, summed over modes. "Worth it" = the benefit check would keep it
 (gain > 0 at every scale, >= 1% of the roster's value on average). No SPD / ERR or main-stat refusal; only hard rules (one relic
-per slot, Archer slower than Sparkle).
+per slot, Archer slower than Sparkle). Placements that lower a member's character-screen SPD are left out of the value and
+listed apart (CLAUDE.md OP2; `--allow-spd-lowering` counts them). Pure rules: `value-rules.ts`. Set bonuses (user 2026-12-06):
+each fielded member's active bonus tiers are measured by sim once per run (one piece relabelled to an unworn set, stats
+unchanged; printed per member, e.g. "Sparkle MoC: Sacerdos' Relived Ordeal 2-piece worth X bars"), and a placement that breaks
+a tier is screened at its stat gain minus that value, then simulated like any other and marked "breaks X 4->2". Nodes with
+downed allies at enemy HP x1 are not valued (review F-09); downed-ally changes are reported as notes, not value.
 
 **Upgrade planner (`--upgrade`, `optimizer/upgrade.ts`):** which relics to level and when to stop. Prefilters the export's
 5-star relics below +15 by a proxy best-case bound (`--top 40`), enumerates the line-count compositions of the rolls left (a
 3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest), and gives per relic
-P(worth it), E[value], the placement it wins and a stop rule by milestone (`--stop-p 0.2`: level on while P(worth it | rolls
-so far) >= 20%). `--spot N` values N relics below the cut to check the prefilter. Cost: up to samples x placements x modes x 5
+the value of the relic AS IT IS NOW (* = already worth equipping: an optimizer move, "equip as is"), E[value at +15],
+E[levelling gain] = the difference, P(worth levelling) (the +15 relic's per-scale gain over the as-is relic passes the benefit
+check), the placement it wins and a stop rule by milestone (`--stop-p 0.05`, user 2026-12-06: a large stock of
+materials, so long shots are taken; the .md shows P(worth levelling) at every milestone for a stricter cut). Every relic is
+printed as in game (`relics/display.ts` `relicLine`, shared with `show.mjs`), and a character whose top candidates are mostly
+off-set gets a one-line "farm instead?" flag. Substitutes (review F-10): candidates that win the same member slot are grouped; the top one is
+taken as levelled and the others are re-valued against that build. Rows whose +15 value barely depends on the rolls are marked
+"decided at +0: equip at +0 and check". `--relics uid,uid` values just those relics (probes). `--spot N` values N relics below the cut to check the prefilter. Cost: up to samples x placements x modes x 5
 scales sims per relic (printed first; 25,185 sims / 45 min for the defaults on 14 workers). `--self-test` checks the engine's
 zero point (a copy of each worn Head put back must change nothing). Recon on the engine: 13,025 sims / 29 min (12 samples x 60 box kinds).
 

@@ -1,0 +1,108 @@
+// node --test value-rules.test.ts   (from framework/optimizer)
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { bestPerMode, levellingGain, passes, pricedBonus, relabelSet, relicUnits, setCounts, setTier, tierLabel, tiersLost, type ScoredPlacement } from './value-rules.ts'
+
+// MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
+const BASE = [1930, 1860, 1945, 2064, 2028]
+
+test('benefit-check rule: positive at every scale and a mean of >= 1% of the roster', () => {
+  assert.equal(passes([30, 30, 30, 30, 30], BASE, 0.01), true) // 30 / ~1965 = 1.5%
+  assert.equal(passes([10, 10, 10, 10, 10], BASE, 0.01), false) // 0.5% < 1%
+  assert.equal(passes([90, 90, 90, 90, -1], BASE, 0.01), false) // one scale negative: a kill-timing step
+  assert.equal(passes([], BASE, 0.01), false)
+})
+
+test('levelling gain: a relic that already gains the same at +0 is not worth levelling (Dan Heng PT ATK boots, 2026-12-06)', () => {
+  // The +15 boots and the +0 boots both save ~100 AV on node 3 (the gain comes from losing the SPD-main boots, not from rolls).
+  const now: ScoredPlacement[] = [{ m: 0, deltas: [100, 95, 105, 98, 102], units: 1.0, worth: true }]
+  const at15: ScoredPlacement[] = [{ m: 0, deltas: [101, 96, 104, 99, 103], units: 1.006, worth: true }]
+  // The old rule judged the +15 relic alone: it passes.
+  assert.equal(passes(at15[0].deltas, BASE, 0.01), true)
+  const g = levellingGain(bestPerMode(at15, 1, false), bestPerMode(now, 1, false), [BASE], 0.01)
+  assert.equal(g.worth, false) // the difference is +1 / +1 / -1 / +1 / +1 AV: not positive everywhere, far below 1%
+  assert.ok(Math.abs(g.units - 0.006) < 1e-12)
+  assert.deepEqual(g.perMode[0], [1, 1, -1, 1, 1])
+})
+
+test('levelling gain: worth it when levelling adds a robust >= 1% over the relic as it is', () => {
+  const now: ScoredPlacement[] = [{ m: 0, deltas: [25, 22, 24, 23, 21], units: 0.23, worth: true }]
+  const at15: ScoredPlacement[] = [{ m: 0, deltas: [60, 55, 58, 62, 57], units: 0.58, worth: true }]
+  const g = levellingGain(at15, now, [BASE], 0.01)
+  assert.equal(g.worth, true) // +35 / +33 / +34 / +39 / +36 AV, ~1.8% of the roster
+  assert.deepEqual(g.perMode[0], [35, 33, 34, 39, 36])
+  assert.ok(Math.abs(g.units - 0.35) < 1e-12)
+  // The as-is relic that fails the benefit check (a sign flip) would not be equipped by the optimizer: it counts as no change.
+  const noisy = levellingGain(at15, [{ m: 0, deltas: [5, -3, 4, 2, 1], units: 0.02, worth: false }], [BASE], 0.01)
+  assert.deepEqual(noisy.perMode[0], at15[0].deltas)
+  assert.equal(noisy.worth, true)
+  // A relic not worth equipping now (units <= 0) counts as not equipped: the whole +15 gain is the levelling gain.
+  const g2 = levellingGain(at15, [{ m: 0, deltas: [-5, -5, -5, -5, -5], units: -0.05 }], [BASE], 0.01)
+  assert.deepEqual(g2.perMode[0], at15[0].deltas)
+  assert.ok(Math.abs(g2.units - 0.58) < 1e-12)
+})
+
+test('levelling gain counts each mode separately and is worth it if any mode passes', () => {
+  const now: ScoredPlacement[] = [{ m: 0, deltas: [50, 50, 50, 50, 50], units: 0.5 }, { m: 1, deltas: [0, 0, 0, 0, 0], units: 0 }]
+  const at15: ScoredPlacement[] = [{ m: 0, deltas: [50, 50, 50, 50, 50], units: 0.5 }, { m: 1, deltas: [3000, 3000, 3000, 3000, 3000], units: 0.6 }]
+  const pf = [100000, 100000, 100000, 100000, 100000]
+  const g = levellingGain(bestPerMode(at15, 2, false), bestPerMode(now, 2, false), [BASE, pf], 0.01)
+  assert.equal(g.worth, true) // PF: +3% at every scale
+  assert.deepEqual(g.perMode[0], [0, 0, 0, 0, 0])
+})
+
+test('SPD-lowering placements are left out of the best unless allowed (CLAUDE.md OP2)', () => {
+  const all: ScoredPlacement[] = [
+    { m: 0, deltas: [300, 300, 300, 300, 300], units: 3, spdLowering: true },
+    { m: 0, deltas: [20, 20, 20, 20, 20], units: 0.2 },
+    { m: 0, deltas: [900, 900, 900, 900, 900], units: 9, infeasible: 'Archer would not stay slower than Sparkle' },
+  ]
+  assert.equal(bestPerMode(all, 1, false)[0]!.units, 0.2)
+  assert.equal(bestPerMode(all, 1, true)[0]!.units, 3)
+  assert.equal(relicUnits(bestPerMode(all, 1, false)), 0.2)
+  assert.equal(bestPerMode([all[0]], 2, false).every(x => x === undefined), true)
+})
+
+test('set tiers: 4-piece -> 2-piece and 2-piece -> none when one piece leaves; planar 2 -> 0; 3 of a set loses nothing', () => {
+  const sac = "Sacerdos' Relived Ordeal"
+  assert.deepEqual(tiersLost([sac, sac, sac, sac], 2, 'Other', false), [{ set: sac, from: 2, to: 1 }])
+  assert.equal(tierLabel({ from: 2, to: 1 }, false), '4->2')
+  assert.deepEqual(tiersLost(['A', 'A', 'B', 'B'], 0, 'C', false), [{ set: 'A', from: 1, to: 0 }])
+  assert.equal(tierLabel({ from: 1, to: 0 }, false), '2->0')
+  assert.deepEqual(tiersLost(['A', 'A', 'A', 'B'], 0, 'C', false), []) // 3 -> 2: still the 2-piece
+  assert.deepEqual(tiersLost(['A', 'B', 'C', 'D'], 0, 'E', false), [])
+  assert.deepEqual(tiersLost(['A', 'A', 'B', 'B'], 0, 'A', false), []) // same set: nothing lost
+  assert.deepEqual(tiersLost(['Lushaka', 'Lushaka'], 1, 'Giant Tree', true), [{ set: 'Lushaka', from: 1, to: 0 }])
+  assert.equal(tierLabel({ from: 1, to: 0 }, true), '2->0')
+  assert.equal(setTier(4, false), 2)
+  assert.equal(setTier(2, true), 1)
+  assert.equal(setTier(1, true), 0)
+})
+
+test('the measuring clone: relabelling one piece changes only its set (stats identical) and drops the member\'s tier', () => {
+  const piece = { set_id: '119', name: "Sacerdos' Relived Ordeal", slot: 'Head', rarity: 5, level: 15, mainstat: 'HP', _uid: '13450',
+    substats: [{ key: 'ATK_', value: 8.2, count: 2, step: 1 }, { key: 'CRIT Rate_', value: 5.8, count: 2, step: 0 }] }
+  const clone = relabelSet(piece, '101', 'Passerby of Wandering Cloud', 'setx:0:0/sparkle:Sacerdos')
+  const { set_id: _a, name: _b, _uid: _c, ...stats } = piece
+  const { set_id: a2, name: b2, _uid: c2, ...stats2 } = clone
+  assert.deepEqual(stats2, stats) // main stat, substats, level, slot unchanged
+  assert.deepEqual([a2, b2, c2], ['101', 'Passerby of Wandering Cloud', 'setx:0:0/sparkle:Sacerdos'])
+  assert.equal(piece.set_id, '119') // the original is not mutated
+  const sets = [piece.name, piece.name, piece.name, piece.name]
+  assert.equal(setTier(setCounts(sets).get(piece.name)!, false), 2)
+  assert.equal(setTier(setCounts([clone.name, ...sets.slice(1)]).get(piece.name)!, false), 1) // 4-piece -> 2-piece only
+  assert.equal(setTier(setCounts([clone.name, ...sets.slice(1)]).get(clone.name)!, false), 0) // one piece of the new set: no bonus
+})
+
+test('set-bonus pricing: a loss from breaking is always charged, a gain from breaking only when no scale disagrees', () => {
+  // Anaxa's Eagle 4-piece, MoC 1036 n3 (2026-12-06 self-test): worn minus relabelled AV per scale; the "gain" is step noise.
+  assert.equal(pricedBonus([-21.8, -16.2, 162.6, 137.5, 102.2], -0.729), 0)
+  // Robin's Sprightly Vonwacq 2-piece, MoC n1: 54 AV lost at every scale -> charged at its value.
+  assert.equal(pricedBonus([54, 54, 54, 54, 54], 0.54), 0.54)
+  // A noisy but positive bonus (The Herta's Scholar 4-piece kind) is still charged: never reward a break from noise.
+  assert.equal(pricedBonus([-20, 160, 130, 110, 125], 1.01), 1.01)
+  assert.equal(pricedBonus([-3, 0, -2, -5, -4], -0.03), -0.03) // a bonus that never helps: breaking it is credited
+  assert.equal(pricedBonus([0, 0, 0, 0, 0], 0), 0)
+  assert.equal(pricedBonus([], 0.5), 0)
+  assert.equal(pricedBonus([], -0.5), 0)
+})

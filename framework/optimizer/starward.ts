@@ -32,14 +32,14 @@ import {
   setPlansOf, subBuild, type Prediction,
 } from './core'
 import {
-  bestPerRoster, errorBar, gameCycles, pfScoreOf, keepScore, keepWithin, mergeBuilds, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
+  bestPerRoster, errorBar, gameCycles, mocScoreOf, pfScoreOf, keepScore, keepWithin, mergeBuilds, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
 import type { Build, Evaluation, SearchResult } from './search'
-import { evaluateTeams, getPfScore, makeRosterEvaluator, rosterKey, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
+import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
 const HERE = resolve(import.meta.dirname, '..')
 /**
@@ -150,6 +150,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   // PF points as decisions for this period count them (objective.ts `pfPoints`; user 2026-12-06): expected game points under
   // the error bar by default.
   setPfScore(pfScoreOf(arg('pf-score'), 'expected'))
+  // MoC as the Starward objective (game cycles first; objective.ts MocScore, 2026-12-06): --moc-score av is for relic investments.
+  setMocScore(mocScoreOf(arg('moc-score'), 'cycles'))
   const spec = specFor(mode)
   const cands = (arg('candidates')?.split(',') ?? DEFAULT_CANDIDATES.map(c => resolve(HERE, c))).map(s => s.trim())
   const nodes = Array.from({ length: NODES }, (_, n) => `${prefix}-node${n + 1}`)
@@ -201,6 +203,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
 
   const what = mode === 'moc' ? `full stars at <= ${STARWARD.target} cycles used (game count) of ${STARWARD.pool}` : `most points over the 3 nodes; Starward lines ${mode === 'pf' ? '60,000 / 75,000 / 90,000, Prismatic 99,000' : '6,000 / 7,800 / 9,900, Prismatic 10,200'}`
   console.log(`Starward roster optimizer — ${mode.toUpperCase()} ${prefix}, nodes ${nodes.join(', ')}; ${what}`)
+  if (mode === 'moc') console.log(`  MoC counted as: ${getMocScore()} (--moc-score cycles|av; objective.ts MocScore)`)
   if (mode === 'pf') console.log(`  PF points counted as: ${getPfScore()} (--pf-score capped|expected|uncapped; objective.ts pfPoints); tables show the game's (capped) points with the uncapped value beside them`)
   for (let n = 0; n < NODES; n++) {
     const e = ctx.entries[entryOf[0][n][0]]
@@ -530,7 +533,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   } finally {
     await pool.close()
     const file = arg('json')
-    if (file) { writeFileSync(file, JSON.stringify(out, null, 2)); console.log(`wrote ${file}`) }
+    if (file) { writeFileSync(file, JSON.stringify(out)); console.log(`wrote ${file}`) }
   }
 
   /** Sims for the benefit check: the given entries at every enemy Max HP scale, in their own pool (robust.ts; value.ts `scaledJudge`). */

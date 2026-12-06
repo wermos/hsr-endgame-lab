@@ -172,10 +172,37 @@ export function fillNearest(comps: Composition[], simulated: Map<number, number>
   })
 }
 
-// Display as the game shows relics (framework/relics/show.mjs, ledger row 8): percent TRUNCATED to 0.1, flat values floored.
-const NAMES: Record<string, string> = {
-  HP_: 'HP%', ATK_: 'ATK%', DEF_: 'DEF%', 'CRIT Rate_': 'CRIT Rate', 'CRIT DMG_': 'CRIT DMG', 'Break Effect_': 'Break Effect',
-  'Effect RES_': 'Effect RES', 'Effect Hit Rate_': 'Effect Hit Rate',
+/**
+ * "Farm instead?" flags (user 2026-12-06; a flag, not a farming analysis): per character, its top candidates (the rows it would
+ * win on with E[value at +15] > 0, in rank order, up to `top`); flagged when more than half are off-set (a set other than the
+ * one it wears in that slot).
+ */
+export function farmFlags(rows: Array<{ winner: string, set: string, slot: string, wornSet: string, offSet: boolean, eValue15: number }>, top = 5): string[] {
+  const byChar = new Map<string, typeof rows>()
+  for (const x of rows) if (x.winner && x.eValue15 > 0) byChar.set(x.winner, [...(byChar.get(x.winner) ?? []), x])
+  const out: string[] = []
+  for (const [ch, xs] of byChar) {
+    const topX = xs.slice(0, top)
+    const off = topX.filter(x => x.offSet)
+    if (off.length * 2 > topX.length) out.push(`- **${ch}**: ${off.length} of its top ${topX.length} candidates are off-set (${[...new Set(off.map(x => `${x.set} ${x.slot}`))].join(', ')}; it wears ${[...new Set(off.map(x => `${x.wornSet} in ${x.slot}`))].join(', ')}): farming its own set may beat levelling these.`)
+  }
+  return out
 }
-export const showSub = (key: string, v: number) => (key.endsWith('_') ? `${NAMES[key] ?? key} ${(Math.floor(v * 10 + 1e-6) / 10).toFixed(1)}%` : `${key} ${Math.floor(v + 1e-6)}`)
-export const lineName = (key: string) => NAMES[key] ?? key
+
+/**
+ * "Decided at +0" (F-10, review-harsh-2026-12): how much the +15 value depends on the rolls, (P90 - P10) / E over the
+ * probability-weighted outcomes `{ p, u }` (Infinity when E <= 0). Below DECIDED_SPREAD (and E >= DECIDED_MIN_VALUE error
+ * bars) the value comes from the set / main stat, so "equip at +0 and check" is the cheaper test before levelling.
+ */
+export const DECIDED_SPREAD = 0.5
+export const DECIDED_MIN_VALUE = 0.1
+export function rollSpreadOf(dist: Array<{ p: number, u: number }>): number {
+  const d = [...dist].sort((a, b) => a.u - b.u)
+  const total = d.reduce((t, x) => t + x.p, 0)
+  const e = d.reduce((t, x) => t + x.p * x.u, 0) / total
+  const q = (f: number) => { let t = 0; return (d.find(x => (t += x.p) >= f * total - 1e-12) ?? d[d.length - 1]).u }
+  return e > 1e-9 ? (q(0.9) - q(0.1)) / e : Infinity
+}
+
+// Display as the game shows relics: the one shared helper (framework/relics/display.ts, also behind show.mjs).
+export { lineName, showSub } from '../relics/display.ts'

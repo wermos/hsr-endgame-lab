@@ -1,7 +1,7 @@
 // node --test upgrade-plan.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { compositions, condProb, decisionTree, describeTree, fillNearest, finalLines, multinomial, pickCompositions, planOf, showSub, type PlanRelic } from './upgrade-plan.ts'
+import { compositions, condProb, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, rollSpreadOf, finalLines, multinomial, pickCompositions, planOf, showSub, type PlanRelic } from './upgrade-plan.ts'
 import { outcomes, subValue } from '../relics/outcomes.ts'
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
@@ -126,4 +126,37 @@ test('display rule as show.mjs: percent truncated, flat floored', () => {
   assert.equal(showSub('CRIT DMG_', 21.5999999), 'CRIT DMG 21.6%')
   assert.equal(showSub('CRIT DMG_', 21.69), 'CRIT DMG 21.6%')
   assert.equal(showSub('SPD', 6.9), 'SPD 6')
+})
+
+test('farm-instead flag: a character whose top candidates are mostly off-set, not one with on-set candidates', () => {
+  const row = (winner: string, set: string, wornSet: string, eValue15 = 0.3) => ({ winner, set, slot: 'Body', wornSet, offSet: set !== wornSet, eValue15 })
+  const rows = [
+    row('Anaxa', 'Guard of Wuthering Snow', 'Eagle of Twilight Line'), row('Anaxa', 'Eagle of Twilight Line', 'Eagle of Twilight Line'),
+    row('Anaxa', 'Wavestrider Captain', 'Eagle of Twilight Line'),
+    row('Tribbie', 'Poet of Mourning Collapse', 'Poet of Mourning Collapse'), row('Tribbie', 'Sacerdos', 'Poet of Mourning Collapse'),
+    row('Pearl', 'Dreamlit Actor', 'Sprightly', 0), // no gain: not a candidate
+  ]
+  const f = farmFlags(rows)
+  assert.equal(f.length, 1) // Anaxa 2 of 3 off-set; Tribbie 1 of 2 is not "mostly"; Pearl has no candidate
+  assert.match(f[0], /^- \*\*Anaxa\*\*: 2 of its top 3 candidates are off-set \(Guard of Wuthering Snow Body, Wavestrider Captain Body; it wears Eagle of Twilight Line in Body\)/)
+  assert.equal(farmFlags(rows, 1).length, 1) // top 1 per character: Anaxa's first is off-set, Tribbie's is not
+  // Only the top candidates count: Anaxa's best is on-set, so with top = 1 nothing is flagged, with top = 3 it is.
+  const reordered = [rows[1], rows[0], rows[2]]
+  assert.equal(farmFlags(reordered, 1).length, 0)
+  assert.equal(farmFlags(reordered, 3).length, 1)
+})
+
+test('roll spread: a value that does not depend on the rolls is "decided at +0"; one that does is not', () => {
+  // Giant Tree sphere on Sparkle-like: every outcome 0.60-0.66 bars -> spread (0.66 - 0.60) / 0.63 = 9.5%.
+  const flat = [{ p: 0.2, u: 0.60 }, { p: 0.6, u: 0.63 }, { p: 0.2, u: 0.66 }] // E = 0.63
+  assert.ok(Math.abs(rollSpreadOf(flat) - (0.66 - 0.60) / 0.63) < 1e-9)
+  assert.ok(rollSpreadOf(flat) < DECIDED_SPREAD)
+  // A roll-driven relic: 70% of outcomes worth 0, 30% worth 1 -> P10 = 0, P90 = 1, E = 0.3: spread 333%.
+  const rolls = [{ p: 0.7, u: 0 }, { p: 0.3, u: 1 }]
+  assert.ok(Math.abs(rollSpreadOf(rolls) - 1 / 0.3) < 1e-9)
+  assert.equal(rollSpreadOf([{ p: 1, u: 0 }]), Infinity)
+  assert.ok(Math.abs(rollSpreadOf([{ p: 0.3, u: 1 }, { p: 0.7, u: 0 }]) - 1 / 0.3) < 1e-9) // input order does not matter
+  // P10 / P90, not the extremes: 6% tails at 0 and 2 around 88% at 1 -> P10 = P90 = 1, spread 0.
+  assert.equal(rollSpreadOf([{ p: 0.06, u: 0 }, { p: 0.88, u: 1 }, { p: 0.06, u: 2 }]), 0)
+  assert.equal(DECIDED_MIN_VALUE, 0.1)
 })

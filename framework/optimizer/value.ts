@@ -22,21 +22,26 @@
  *      scale and its mean is >= 1% (DEFAULT_MIN_REL) of the roster's value (summed points, or summed penalised AV for MoC).
  *      About 0.2 error bars. The share of scales with a positive gain is reported too.
  * Placement screen (cost): simulating all ~12 members x 3 modes is 180 sims per relic, so placements are pre-ranked by the
- * sim-derived linear proxy (core.ts `memberWeights`, measured on these builds at scale 1) with set-bonus breaking first
- * (a placement that loses an active 2- or 4-piece bonus ranks after every one that does not), and the top `placements` per mode
- * are simulated. The proxy only orders; every value is a sim.
- * PF points: `--pf-score`, default 'uncapped' here (objective.ts `pfPoints`; relics outlive this patch's 40,000 cap).
+ * sim-derived linear proxy (core.ts `memberWeights`, averaged over the HP scales) minus the MEASURED value of any set tier the
+ * placement breaks (user 2026-12-06: breaks are judged by the sim, not deprioritized; each fielded member's active bonus tiers
+ * are measured once per run by relabelling one piece to an unworn set, value-rules.ts `relabelSet`), and the top `placements`
+ * per mode are simulated. The proxy only orders; every value is a sim, and breaking placements are reported ("breaks X 4->2").
+ * PF points: `--pf-score`, default 'uncapped' here (objective.ts `pfPoints`; relics outlive this patch's 40,000 cap); MoC:
+ * `--moc-score`, default 'av' (plain AV to clear per node, `plainAvCost`; 'cycles' = the Starward roster cost with OVER_TARGET).
+ * SPD-lowering placements (a touched member's character-screen SPD drops) are left out of `best` / `worth` and kept in
+ * `bestSpdLowering` (CLAUDE.md OP2) unless `--allow-spd-lowering`; rules in value-rules.ts.
  *
  * `scaledJudge` (the pooled perturbed sims) is also starward.ts's benefit check.
  */
 import { readFileSync } from 'node:fs'
 import { arg, flag, num, parseRef } from './cli'
 import { keysOf, loadCtx, memberWeights, spdOrderPairs, weightLines, type Ctx } from './core'
-import { barWidth, errorBar, type Mode } from './objective'
+import { barWidth, errorBar, rosterTotals, type Mode, type NodeResult } from './objective'
 import { dot, parseRelic, statVec, type StatVec } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
-import { evaluateTeams, SimPool, splitKey, type Objective, type TeamEval, type TeamRef } from './sim'
+import { evaluateTeams, getMocScore, SimPool, splitKey, type Objective, type TeamEval, type TeamRef } from './sim'
+import { bestPerMode, passes, pricedBonus, relabelSet, relicUnits, setCounts, tierLabel, tiersLost } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -122,14 +127,24 @@ export interface PlacementValue extends Placement {
   /** Passes the benefit check: positive at every scale and mean relative gain >= minRel. */
   worth: boolean
   infeasible?: string
+  /** Character-screen SPD of the members it touches, before -> after (the member, and a swap partner). */
+  spd: Array<{ key: string, before: number, after: number }>
+  /** Some touched member's SPD drops (CLAUDE.md OP2): left out of `best` / `worth` unless --allow-spd-lowering. */
+  spdLowering: boolean
+  /** Set tiers this placement breaks on the member ("breaks Sacerdos' Relived Ordeal 4->2"), '' when none. */
+  breaks: string
+  /** Change in downed allies at enemy HP x1 (summed over the touched nodes; negative = keeps allies alive). */
+  downed: number
 }
 
 export interface RelicValue {
   /** Sum over modes of max(0, best placement units). */
   units: number
   worth: boolean
-  /** Per mode: the best placement (or undefined when the mode has none simulated). */
+  /** Per mode: the best placement (or undefined when the mode has none simulated); SPD-lowering ones only when allowed. */
   best: Array<PlacementValue | undefined>
+  /** Per mode: the best SPD-lowering placement when those are left out (reported apart, not recommended until settled). */
+  bestSpdLowering: Array<PlacementValue | undefined>
   all: PlacementValue[]
 }
 
@@ -148,6 +163,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   // Scale 1 first: its pool block then has team index = entry index (memberWeights runs on it).
   const scales = [1, ...scales0.filter(x => x !== 1)]
   const minRel = num('min-rel', DEFAULT_MIN_REL)
+  const allowSpd = flag('allow-spd-lowering')
   const refs: TeamRef[] = []
   const pending: Array<Omit<ModeCtx, 'keys' | 'objective' | 'rosterBase'> & { best?: Record<string, Record<string, string>> }> = []
   for (const file of files) {
@@ -183,10 +199,26 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const t0 = performance.now()
   await judge.ensure(all.map(i => ({ build, entry: i })))
   const teamBase = (i: number) => scales.map((_, si) => { const e = judge.teamEval(build, si, i)!; if (e.error) throw new Error(`${ctx.entries[i].team.id}: ${e.error}`); return e.sum })
+  const mocCycles = getMocScore() === 'cycles'
+  /** MoC --moc-score cycles: the Starward roster cost of these node results (lower is better), as the benefit check sees it. */
+  const mocRosterCost = (m: ModeCtx, b: Build, si: number) => rosterTotals(m.entries.map((i): NodeResult => {
+    const e = judge.teamEval(b, si, i)!, st = e.stages?.[0]
+    if (e.error || !st) return { cost: Infinity, cleared: false, downed: 0 }
+    return { cost: st.cost, cleared: st.cleared, ...(st.clearedAt !== undefined && { clearedAt: st.clearedAt }), ...(st.cycle !== undefined && { cycle: st.cycle }), downed: st.downed }
+  })).cost
   for (const m of modes) {
-    m.rosterBase = scales.map((_, si) => Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0)))
+    m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0))))
     log(`${m.mode.toUpperCase()} ${m.prefix} (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} on ${m.build === 'recommended' ? 'the recommended build' : 'current builds'}; node values at scale 1: ${m.entries.map(i => (m.objective === 'av' ? `${(-teamBase(i)[0]).toFixed(1)} AV` : `${Math.round(teamBase(i)[0])} pts`)).join(', ')}`)
   }
+  log(`  MoC counted as: ${getMocScore()} (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements ${allowSpd ? 'INCLUDED (--allow-spd-lowering)' : 'left out of the value (reported apart; --allow-spd-lowering to include)'}`)
+  // F-09 (review-harsh-2026-12): a node with downed allies at scale 1 is not valued (its value would be survival, not the
+  // relic's stats); it is flagged instead. Downed-count changes of valued placements are reported apart.
+  const downedNodes = new Map<number, string>()
+  for (const m of modes) m.entries.forEach((i, n) => {
+    const e = judge.teamEval(build, 0, i)!
+    if (e.downed > 0) downedNodes.set(i, `${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id} (${ctx.entries[i].team.members.map(x => ctx.charName(x.character)).join(', ')}): ${e.downed} allies downed at enemy HP x1 on this build`)
+  })
+  for (const d of downedNodes.values()) log(`  NOT VALUED (downed allies, F-09): ${d}`)
   log(`  baselines: ${judge.pool.sims} sims in ${((performance.now() - t0) / 1000).toFixed(0)} s on ${judge.pool.size} workers; enemy HP scales ${scales.join(' / ')}`)
 
   // Proxy weights (placement screen only), per mode on its build, at scale 1.
@@ -243,26 +275,81 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     b[key][slot] = relic._uid!
     return { b, touched: [...touched] }
   }
-  const tier = (n: number, planar: boolean) => (planar ? (n >= 2 ? 1 : 0) : n >= 4 ? 2 : n >= 2 ? 1 : 0)
-  const setName = (uid: string) => judge.relicOf(uid).name ?? judge.relicOf(uid).set_id
-  /** Does putting `relic` in `key`'s slot lose an active set bonus of that member? */
-  const breaksSet = (key: string, relic: ScanRelic) => {
-    const planar = SLOT_SET(relic.slot) === 'planar'
-    const slots = SLOTS.filter(s => (SLOT_SET(s) === 'planar') === planar)
-    const count = (f: (s: string) => string) => { const c = new Map<string, number>(); for (const s of slots) c.set(f(s), (c.get(f(s)) ?? 0) + 1); return c }
-    const before = count(s => setName(build[key][s])), after = count(s => (s === relic.slot ? (relic.name ?? relic.set_id) : setName(build[key][s])))
-    return [...before].some(([set, n]) => tier(n, planar) > tier(after.get(set) ?? 0, planar))
+  // ---- Set bonuses, measured by sim (user 2026-12-06: breaking a set is judged, not excluded). Per mode, fielded member and active
+  // bonus tier: one piece of the set relabelled to a set of the same kind the member does not wear (value-rules.ts `relabelSet`:
+  // stats identical, only the tier drops 4->2, 2->0, planar 2->0), simulated at every HP scale; value = build - relabelled build.
+  const setOfUid = (uid: string) => { const r = judge.relicOf(uid); return r.name ?? r.set_id }
+  const kindSlots = (planar: boolean) => SLOTS.filter(s => (SLOT_SET(s) === 'planar') === planar)
+  const setIds = { cavern: new Map<string, string>(), planar: new Map<string, string>() }
+  for (const r of ctx.exp.relics) if (r.name) setIds[SLOT_SET(r.slot) as 'cavern' | 'planar'].set(r.name, r.set_id)
+  const bonus = new Map<string, { units: number, priced: number, deltas: number[], label: string, base: number[], relabelled: number[], clone: string }>() // `${mode}|${key}|${set}`
+  {
+    const tb = performance.now(), s0 = judge.pool.sims
+    const reqs: Array<{ build: Build, entry: number }> = []
+    const todo: Array<{ mi: number, k: string, set: string, label: string, b: Build }> = []
+    modes.forEach((m, mi) => m.keys.forEach(k => {
+      for (const planar of [false, true]) {
+        const slots = kindSlots(planar), sets = slots.map(s => setOfUid(build[k][s]))
+        for (const set of setCounts(sets).keys()) {
+          const lost = tiersLost(sets, sets.indexOf(set), '\u0000none', planar)
+          if (!lost.length) continue
+          const free = [...setIds[planar ? 'planar' : 'cavern']].filter(([name]) => !sets.includes(name)).sort((a, b) => Number(a[1]) - Number(b[1]))[0]
+          if (!free) throw new Error(`no ${planar ? 'planar' : 'cavern'} set outside ${k}'s build to relabel with`)
+          const slot = slots[sets.indexOf(set)]
+          const clone = relabelSet(judge.relicOf(build[k][slot]), free[1], free[0], `setx:${mi}:${k}:${set}`)
+          judge.addRelic(clone)
+          const b: Build = Object.fromEntries(m.keys.map(x => [x, { ...build[x] }]))
+          b[k][slot] = clone._uid!
+          reqs.push({ build: b, entry: splitKey(k)[0] })
+          todo.push({ mi, k, set, label: `${set} ${tierLabel(lost[0], planar)}`, b })
+        }
+      }
+    }))
+    await judge.ensure(reqs)
+    for (const t of todo) {
+      const m = modes[t.mi], i = splitKey(t.k)[0]
+      const deltas = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, t.b, si) - mocRosterCost(m, build, si) : judge.teamEval(build, si, i)!.sum - judge.teamEval(t.b, si, i)!.sum))
+      const units = toUnits(m, t.k, deltas.reduce((s, x) => s + x, 0) / deltas.length)
+      bonus.set(`${t.mi}|${t.k}|${t.set}`, { units, priced: pricedBonus(deltas, units), deltas, label: t.label, base: scales.map((_, si) => judge.teamEval(build, si, i)!.sum), relabelled: scales.map((_, si) => judge.teamEval(t.b, si, i)!.sum), clone: `${t.b[t.k][Object.keys(t.b[t.k]).find(sl => t.b[t.k][sl].startsWith('setx:'))!]}` })
+    }
+    log(`  set bonuses measured (one piece relabelled to an unworn set, ${scales.length} HP scales): ${judge.pool.sims - s0} sims in ${((performance.now() - tb) / 1000).toFixed(0)} s`)
+    modes.forEach((m, mi) => m.keys.forEach(k => {
+      const xs = [...bonus].filter(([key]) => key.startsWith(`${mi}|${k}|`)).map(([, v]) => `${v.label.replace(/ (\d)->(\d)$/, ' $1-piece')} worth ${v.units.toFixed(2)} bars${v.priced !== v.units && Math.abs(v.units) >= 0.005 ? ` (a gain from breaking at only some HP scales: priced ${v.priced.toFixed(2)})` : ''}`)
+      if (xs.length) log(`    ${ctx.charName(ctx.memberOf.get(k)!.m.character)} ${m.mode.toUpperCase()}: ${xs.join(', ')}`)
+    }))
   }
-  /** Proxy gain of `relic` on `key` in error-bar units, and whether it breaks a set bonus. */
+  /** Set tiers `relic` would break on `key` in mode `mi`, and their measured value (error-bar units; may be negative). */
+  const breakCost = (mi: number, key: string, relic: ScanRelic): { cost: number, label: string } => {
+    const planar = SLOT_SET(relic.slot) === 'planar'
+    const slots = kindSlots(planar), sets = slots.map(s => setOfUid(build[key][s]))
+    const lost = tiersLost(sets, slots.indexOf(relic.slot as never), relic.name ?? relic.set_id, planar)
+    return {
+      cost: lost.reduce((t, l) => t + (bonus.get(`${mi}|${key}|${l.set}`)?.priced ?? 0), 0),
+      label: lost.map(l => `breaks ${l.set} ${tierLabel(l, planar)}`).join(', '),
+    }
+  }
+  /** Proxy gain of `relic` on `key` in error-bar units (stats only; set bonuses priced by `breakCost`). */
   const proxyGain = (m: ModeCtx, key: string, relic: ScanRelic) => {
     const w = weights[key] ?? {}
-    const worn = ctx.relicByUid.get(build[key][relic.slot])!
-    return toUnits(m, key, dot(w, vecOf(relic)) - dot(w, ctx.vec.get(worn._uid)!))
+    // The worn piece may be a hypothetical one (sequential valuation, `setBase`): read it through the judge.
+    return toUnits(m, key, dot(w, vecOf(relic)) - dot(w, vecOf(judge.relicOf(build[key][relic.slot]))))
   }
-  /** Top `p` placements per mode for `relic` by the proxy screen (set-keeping first). */
+  /** The screen's score: stat proxy minus the measured value of any set tier the placement breaks. */
+  const screenScore = (mi: number, key: string, relic: ScanRelic) => proxyGain(modes[mi], key, relic) - breakCost(mi, key, relic).cost
+  /**
+   * Cheap screen test: does `relic` carry less flat SPD than the piece `key` wears (main stat + lines; set SPD% changes are not
+   * seen here, the full valuation measures the character screen)?
+   */
+  const lowersSpd = (key: string, relic: ScanRelic) => (vecOf(relic).SPD ?? 0) < (vecOf(judge.relicOf(build[key][relic.slot])).SPD ?? 0) - 1e-9
+  /** Top `p` placements per mode for `relic` by `screenScore` (breaks priced, not deprioritized; SPD-lowering last unless allowed). */
   const screen = (relic: ScanRelic, p: number): Placement[] => modes.flatMap((m, mi) => m.keys
-    .map(k => ({ m: mi, key: k, breaks: breaksSet(k, relic), g: proxyGain(m, k, relic) }))
-    .sort((a, b) => Number(a.breaks) - Number(b.breaks) || b.g - a.g).slice(0, p).map(({ m, key }) => ({ m, key })))
+    .map(k => ({ m: mi, key: k, low: !allowSpd && lowersSpd(k, relic), g: screenScore(mi, k, relic) }))
+    .sort((a, b) => Number(a.low) - Number(b.low) || b.g - a.g).slice(0, p).map(({ m, key }) => ({ m, key })))
+  /** Per mode the top SPD-lowering placement by `screenScore`, to report what is left out (CLAUDE.md OP2). */
+  const screenLowering = (relic: ScanRelic): Placement[] => modes.flatMap((m, mi) => m.keys
+    .filter(k => lowersSpd(k, relic))
+    .map(k => ({ m: mi, key: k, g: screenScore(mi, k, relic) }))
+    .sort((a, b) => b.g - a.g).slice(0, 1).map(({ m, key }) => ({ m, key })))
 
   /**
    * Values of relics on given placements (all simulated in one batch). `origUid` = the export relic a hypothetical relic is a
@@ -276,26 +363,33 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
         const m = modes[pl.m]
         const { b, touched } = placed(m, pl.key, it.relic, it.origUid)
         const bad = orderPairs[pl.m].find(([slow, fast]) => touched.includes(splitKey(slow)[0]) && spdOf(slow, b[slow]) >= spdOf(fast, b[fast]))
-        if (!bad) for (const i of touched) reqs.push({ build: b, entry: i })
-        return { pl, b, touched, bad }
+        if (!bad && !touched.some(i => downedNodes.has(i))) for (const i of touched) reqs.push({ build: b, entry: i })
+        const spd = m.keys.filter(k => SLOTS.some(sl => b[k][sl] !== build[k][sl])).map(k => ({ key: k, before: spdOf(k, build[k]), after: spdOf(k, b[k]) }))
+        return { pl, b, touched, bad, spd, relic: it.relic }
       })
     })
     await judge.ensure(reqs)
     return plan.map(ps => {
-      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad }) => {
+      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic }) => {
         const m = modes[pl.m]
-        if (bad) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, infeasible: `${ctx.charName(ctx.memberOf.get(bad[0])!.m.character)} would not stay slower than ${ctx.charName(ctx.memberOf.get(bad[1])!.m.character)}` }
-        const deltas = scales.map((_, si) => touched.reduce((t, i) => {
-          const e = judge.teamEval(b, si, i)!, e0 = judge.teamEval(build, si, i)!
-          return t + (e.error ? -Infinity : e.sum - e0.sum)
-        }, 0))
+        const spdLowering = spd.some(x => x.after < x.before - 1e-9)
+        const breaks = breakCost(pl.m, pl.key, relic).label
+        const off = touched.find(i => downedNodes.has(i))
+        if (off !== undefined) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `not valued: ${downedNodes.get(off)}` }
+        if (bad) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `${ctx.charName(ctx.memberOf.get(bad[0])!.m.character)} would not stay slower than ${ctx.charName(ctx.memberOf.get(bad[1])!.m.character)}` }
+        const deltas = scales.map((_, si) => (m.mode === 'moc' && mocCycles
+          ? mocRosterCost(m, build, si) - mocRosterCost(m, b, si)
+          : touched.reduce((t, i) => {
+            const e = judge.teamEval(b, si, i)!, e0 = judge.teamEval(build, si, i)!
+            return t + (e.error ? -Infinity : e.sum - e0.sum)
+          }, 0)))
         const mean = deltas.reduce((t, x) => t + x, 0) / deltas.length
-        const rel = deltas.map((d, si) => d / Math.max(1e-9, m.rosterBase[si]))
-        const relMean = rel.reduce((t, x) => t + x, 0) / rel.length
-        return { ...pl, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / deltas.length, worth: deltas.every(d => d > 0) && relMean >= minRel }
+        return { ...pl, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / deltas.length, worth: passes(deltas, m.rosterBase, minRel), spd, spdLowering, breaks,
+          downed: touched.reduce((t, i) => t + (judge.teamEval(b, 0, i)!.downed - judge.teamEval(build, 0, i)!.downed), 0) }
       })
-      const best = modes.map((_, mi) => all.filter(v => v.m === mi && !v.infeasible).sort((a, b) => b.units - a.units)[0])
-      return { units: best.reduce((t, v) => t + Math.max(0, v?.units ?? 0), 0), worth: all.some(v => v.worth), best, all }
+      const best = bestPerMode(all, modes.length, allowSpd)
+      const bestSpdLowering = allowSpd ? modes.map(() => undefined) : bestPerMode(all.filter(v => v.spdLowering), modes.length, true)
+      return { units: relicUnits(best), worth: all.some(v => v.worth && !v.infeasible && (allowSpd || !v.spdLowering)), best, bestSpdLowering, all }
     })
   }
   /**
@@ -307,12 +401,27 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const v = await value(items)
     return Math.max(...v.flatMap(x => x.all.flatMap(p => p.deltas.map(Math.abs))))
   }
+  /**
+   * Sequential valuation (F-10, review-harsh-2026-12): wear `relic` on `key` in mode `mi` as the new baseline (re-simulated at
+   * every scale; the mode's roster value updated), so substitutes are valued against it. Returns the function that restores it.
+   * Proxy weights and set-bonus values stay as measured on the original build (they only order the screen).
+   */
+  const setBase = async (mi: number, key: string, relic: ScanRelic, origUid?: string): Promise<() => void> => {
+    const m = modes[mi], slot = relic.slot, old = build[key][slot], oldBase = m.rosterBase
+    const holder = origUid ? m.keys.find(k => k !== key && build[k][slot] === origUid) : undefined
+    judge.addRelic(relic)
+    if (holder) build[holder][slot] = old // one relic per member slot: the holder takes the replaced piece
+    build[key][slot] = relic._uid!
+    await judge.ensure(m.entries.map(i => ({ build, entry: i })))
+    m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + judge.teamEval(build, si, i)!.sum, 0))))
+    return () => { build[key][slot] = old; if (holder) build[holder][slot] = origUid!; m.rosterBase = oldBase }
+  }
   const label = (k: string) => `${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`
   /** For people: "Sparkle in PF (team: Archer, Rin Tohsaka, Sparkle, Robin)"; `label` keeps the internal team/member id. */
   const who = (pl: Placement) => {
     const team = ctx.entries[splitKey(pl.key)[0]].team
     return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].mode.toUpperCase()} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
   }
-  return { ctx, modes, scales, minRel, judge, build, weights, screen, proxyGain, breaksSet, value, selfTest, toUnits, label, who, close: () => judge.close() }
+  return { ctx, modes, scales, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
 }
 export type Engine = Awaited<ReturnType<typeof loadEngine>>

@@ -23,7 +23,14 @@
  * The Herta used to). `--pf-score capped|expected|uncapped` (`pfPoints`): `uncappedPoints` extrapolates a node cleared before
  * its cycle limit (max x limitAV / clearedAt); `expectedPoints` = E[min(max, uncapped x (1 + e))], e ~ U[-bar, +bar]. Defaults:
  * 'expected' for --starward decisions, 'uncapped' for --upgrade / --recon (relics outlive the patch). Apocalyptic Shadow (boss
- * HP share + AV left: practically never saturates) and MoC (penalised AV) need no change.
+ * HP share + AV left: practically never saturates) need no change.
+ *
+ * MoC cycle steps [D, user 2026-12-06 (confirmed), the same principle as the PF cap]: the Starward MoC
+ * roster cost is lexicographic (OVER_TARGET = 10,000 per game cycle over 12, then the gap), so for a roster sitting at a cycle
+ * boundary a tiny change reads as +-10,000. `--moc-score cycles|av` (`mocNodeCost`): 'cycles' = the Starward objective as it is
+ * (per node `stageCost`, roster `rosterTotals`); 'av' = plain AV to clear per node (`plainAvCost`: the clear AV with the overkill
+ * tie-break, no over-limit / downed / cycle penalties; a node that does not clear keeps its not-cleared penalty), summed over
+ * the nodes. Defaults: 'cycles' for --starward (this period's decisions), 'av' for --upgrade / --recon (long-term investments).
  */
 
 export const PENALTY = {
@@ -102,6 +109,26 @@ export function stageCost(o: StageOutcome, capAV: number): number {
     c = capAV + PENALTY.NOT_CLEARED + PENALTY.NOT_CLEARED_PER_HP * remainingShare(o)
   }
   return c + PENALTY.PER_DOWNED * o.downed
+}
+
+/**
+ * Plain AV to clear (lower is better; `--moc-score av`): the clear AV with the overkill tie-break, WITHOUT the over-limit and
+ * downed penalties (their effect on the clear is already in the AV); a node not cleared keeps `stageCost`'s not-cleared cost
+ * (cap + NOT_CLEARED + NOT_CLEARED_PER_HP x share left), so any clear still beats any non-clear.
+ */
+export function plainAvCost(o: StageOutcome, capAV: number): number {
+  const stageHp = o.waveHp.reduce((t, h) => t + h.max, 0)
+  if (o.cleared && o.clearedAt !== undefined) return o.clearedAt - PENALTY.TIE_BREAK_AV * Math.min(1, Math.max(0, o.overkill) / Math.max(1, stageHp))
+  return capAV + PENALTY.NOT_CLEARED + PENALTY.NOT_CLEARED_PER_HP * remainingShare(o)
+}
+
+/** `--moc-score`: 'cycles' = the Starward objective (`stageCost`, `rosterTotals`); 'av' = `plainAvCost` summed over nodes. */
+export type MocScore = 'cycles' | 'av'
+
+export function mocScoreOf(s: string | undefined, def: MocScore): MocScore {
+  const v = (s ?? def) as MocScore
+  if (v !== 'cycles' && v !== 'av') throw new Error(`--moc-score ${s}: use cycles or av`)
+  return v
 }
 
 /** One team's result on one node, for the roster maths. `cost` = `stageCost`. */

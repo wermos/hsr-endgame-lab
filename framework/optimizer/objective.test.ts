@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleOfAV, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, OVER_TARGET, PENALTY, rankAssignments,
-  rankBy, remainingShare, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeResult, type StageOutcome,
+  rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeResult, type StageOutcome,
 } from './objective.ts'
 
 const cleared = (at: number, extra: Partial<StageOutcome> = {}): StageOutcome => ({
@@ -274,4 +274,20 @@ test('pfPoints switch and --pf-score parsing', () => {
   assert.equal(pfScoreOf(undefined, 'expected'), 'expected')
   assert.equal(pfScoreOf('uncapped', 'expected'), 'uncapped')
   assert.throws(() => pfScoreOf('raw', 'expected'))
+})
+
+test('MoC plain AV to clear (--moc-score av): no over-limit, downed or cycle penalties; a non-clear keeps its penalty', () => {
+  // Cleared at 1,234.5 AV over the stage limit with 2 allies down: stageCost adds 5,000 + 2 x 2,000; plain AV does not.
+  const o = cleared(1234.5, { withinLimit: false, downed: 2 })
+  assert.equal(stageCost(o, CAP), 1234.5 + PENALTY.OVER_LIMIT + 2 * PENALTY.PER_DOWNED)
+  assert.equal(plainAvCost(o, CAP), 1234.5)
+  // Continuous across a cycle boundary: 249.9 vs 250.1 AV differ by 0.2 (the cycles roster cost would jump by OVER_TARGET).
+  assert.ok(Math.abs(plainAvCost(cleared(250.1), CAP) - plainAvCost(cleared(249.9), CAP) - 0.2) < 1e-9)
+  // Not cleared: cap + 1,000 + 10,000 x share left (half of wave 2 left = 25% of the stage), downed still not added.
+  const nc = notCleared(1, 500, { downed: 1 })
+  assert.equal(plainAvCost(nc, CAP), CAP + PENALTY.NOT_CLEARED + PENALTY.NOT_CLEARED_PER_HP * 0.25)
+  assert.ok(plainAvCost(nc, CAP) > plainAvCost(cleared(CAP), CAP))
+  assert.equal(mocScoreOf(undefined, 'av'), 'av')
+  assert.equal(mocScoreOf('cycles', 'av'), 'cycles')
+  assert.throws(() => mocScoreOf('penalised', 'av'))
 })
