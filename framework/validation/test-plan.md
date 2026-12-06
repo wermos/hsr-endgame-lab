@@ -35,7 +35,7 @@ Optional second A/B (tests Dan Heng PT's Technique): The Herta / Herta / Tribbie
 Bondmate). The sim: Anaxa line-up 24,080, Herta + Hyacine 24,200, Herta + Dan Heng PT 24,600 (The Herta leading 24,360): all within
 2%, so pick whichever you like if you only do one.
 
-## Session J: Memory of Chaos 1036 (predictions P32–P34 in `ledger.md`)
+## Session J: Memory of Chaos 1036 (predictions P32–P34 and P38 in `ledger.md`)
 From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Record each node through the results screen
 ("Cycles Used").
 
@@ -52,7 +52,11 @@ From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Re
     Sphere 14266).
   - Link Rope **4537**: Forge of the Kalpagni Lantern, +15, main Break Effect; subs DEF 40, HP% 4.3%, SPD 9, CRIT DMG 5.8%
     (replaces Lushaka Rope 11483).
-Screenshot Rin's and Sparkle's character screens, then play Archer / Rin / Sparkle / Robin.
+Screenshot Rin's and Sparkle's character screens, then play **in the line-up order Rin / Sparkle / Robin / Archer** (slot 1 = leftmost;
+the sim: same 243.9 AV clear, no one downed 97% vs 90.5% in Archer / Rin / Sparkle / Robin: Archer has the lowest HP and in the last slot
+escapes the opening Sweep the Left). What I read off the video (P38, DR2, DR3): **when wave 1 dies relative to the Rocking Rebel's
+"Time to Rock!"** (the sim kills wave 1 at 95 AV, before it; in your practice run it landed), which three allies Sweep the Left hits, and
+whether the Decaying Shadow acts twice on its first turn.
 Optional A/B: one run on current relics first (the sim says the moves are what get Node 1 done in the first cycle).
 
 **J2, Node 2: Elation.** Sparxie / Yao Guang / Pearl / Silver Wolf LV.999, Pearl's Technique on **Yao Guang**. Current relics.
