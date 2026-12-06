@@ -20,7 +20,8 @@
  * SPD floor), then its settings re-checked on the optimized build; (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
  * roster), SPD floor first, then a phase B without it reported apart. Every result carries its margin to the Starward lines
- * and the error-bar verdict (objective.ts `verdict`: a change is recommended only when its gain exceeds the error bar).
+ * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
+ * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -90,8 +91,6 @@ interface ModeSpec {
   headline(t: ReturnType<ModeSpec['totals']>): number
   /** A node's headline number for the error-bar range: game cycles or points. */
   perNode(n: NodeResult & ScoreNode): number
-  /** The gain of `to` over `from` for the verdict: game cycles saved (MoC) or relative points. */
-  gain(from: ReturnType<ModeSpec['totals']>, to: ReturnType<ModeSpec['totals']>): number
   /** The prune rule (search.ts pruneNoOps): MoC reads NouSR's cycles from the evaluations' stages (review F-03), PF / AS the parts. */
   keep(cand: Evaluation, ref: Evaluation, tol: number, roster: boolean): boolean
   describe(t: ReturnType<ModeSpec['totals']>): string
@@ -109,7 +108,6 @@ function specFor(mode: Mode): ModeSpec {
       totals: (ns) => rosterTotals(ns),
       headline: (t) => t.cycles ?? Infinity,
       perNode: (n) => (n.cycle !== undefined && n.cleared ? gameCycles(n.cycle) : Infinity),
-      gain: (a, b) => (a.cycles ?? Infinity) - (b.cycles ?? Infinity),
       keep: (cand, ref, tol, roster) => keepWithin(pruneRuns(cand), pruneRuns(ref), tol, roster ? STARWARD.target : undefined),
       describe: (t) => `${Number.isFinite(t.cycles!) ? t.cycles : 'X'} cycles (${t.tier}${t.gap! > 0 && Number.isFinite(t.gap!) ? `; ${t.gap!.toFixed(1)} AV short of ${STARWARD.target}` : ''})`,
     }
@@ -125,7 +123,6 @@ function specFor(mode: Mode): ModeSpec {
     totals: (ns) => scoreTotals(ns, mode),
     headline: (t) => t.points ?? NaN,
     perNode: (n) => n.points,
-    gain: (a, b) => (b.points! - a.points!) / Math.max(1, a.points!),
     keep: (cand, ref, tol, roster) => keepScore(cand.parts, ref.parts, tol, roster ? mode : undefined),
     describe: (t) => `${Number.isFinite(t.points!) ? Math.round(t.points!).toLocaleString('en-US') : 'X'} pts (${t.tier})`,
   }
@@ -490,8 +487,11 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       row('joint, SPD floor (recommended)', r.safe.best, ts)
       if (r.free && tf) row('+ SPD-lowering moves', r.free.best, tf)
       const changedTeams = [...new Set(keys.filter(k => JSON.stringify(r.safe.best[k]) !== JSON.stringify(orig[k])).map(k => ctx.entries[splitKey(k)[0]].team.id))]
-      const v = verdict(mode, spec.gain(tb, ts), changedTeams.map(t => ({ team: t, node: a.teams.indexOf(t) + 1 })))
       const nodesOf = (b: Build) => idxs.map(i => spec.node(jj.teamEval(b, i)))
+      // Same roster, same settings: only relics move, so the noise rule (benefit check above) judges them, not the bar (F-07).
+      const v = verdict(mode, a.teams.map((t, n) => ({
+        node: n + 1, fromTeam: t, toTeam: t, from: spec.perNode(nodesOf(orig)[n]), to: spec.perNode(nodesOf(r.safe.best)[n]), swapped: false, relics: changedTeams.includes(t),
+      })))
       console.log(`  error bars: current ${rangeText({ teams: a.teams, nodes: nodesOf(orig) })}; recommended ${rangeText({ teams: a.teams, nodes: nodesOf(r.safe.best) })}`)
       console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`)
       if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
@@ -558,7 +558,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
           ...j.keys.filter(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k])).map(k => ctx.entries[splitKey(k)[0]].team.id),
           ...j.a.teams.filter((t, n) => curBase.teams[n] !== t)])]
         // A team's node in this roster when it plays one (a team only in the current roster: node unknown, the widest bar).
-        const v = verdict(mode, spec.gain(curTotals, ts), teamsChanged.map(t => ({ team: t, ...(j.a.teams.includes(t) && { node: j.a.teams.indexOf(t) + 1 }) })))
+        // Per node (F-06 / F-07): a node whose team (or setting) changes from the current roster's carries its bar (quadrature
+        // over such nodes); a node with the same team and setting but other relics is judged by the noise rule (benefit check).
+        const bestNodes = j.idxs.map(i => spec.node(j.jj.teamEval(j.r.safe.best, i)))
+        const v = verdict(mode, j.a.teams.map((t, n) => {
+          const was = curBase.teams[n]
+          const relics = keysOf(ctx, j.idxs[n]).some(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k]))
+          return { node: n + 1, fromTeam: was, toTeam: t, from: spec.perNode(curBase.nodes[n]), to: spec.perNode(bestNodes[n]), swapped: was !== t || settingTag(idxOf(was, n)) !== settingTag(j.idxs[n]), relics }
+        }))
         console.log(`  ${j.a.teams.join(' / ').padEnd(64)} ${spec.describe(ts)}: ${v.text}`)
         verdicts.push({ teams: j.a.teams, totals: ts, verdict: v, teamsChanged })
       }

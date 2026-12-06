@@ -57,9 +57,14 @@ Fribbels' defaults; damage = Fribbels' default combo for the character. For gear
 `optimizer/` searches rosters, node assignment, per-node settings (Cacophony / Finality's Axiom, Pearl's
 `technique_target`) and relics, scored by NouSR on the period's real stages. MoC = fewest game "Cycles Used" (NouSR
 cycle - 1; full stars at <= 12 over 3 nodes); PF / AS = most points over 3 nodes vs the Starward lines. Every result
-carries its error-bar range, and a change is only called a recommendation when its gain exceeds the error bar
-(`objective.ts` `errorBar` / `verdict`; MoC bars of anchored teams come from `MOC_ANCHORS`, checked against the stored anchor
-results). Cycles are always NouSR's (`clear_cycle`); since a MoC wave change restarts the cycle as a fresh 150 AV, the "AV short
+carries its error-bar range (`objective.ts` `errorBar`; MoC bars of anchored teams come from `MOC_ANCHORS`, checked against the
+stored anchor results). **Recommendation rule (`verdict`, user 2026-12-06, review F-06 / F-07, ledger 69):** a node whose team or
+setting changes must beat its error bars: both the outgoing and the incoming team's for a team swap (two biased sim estimates),
+the team's own once for a setting change; all of them combine in quadrature (sqrt of the sum of squares: MoC in cycles, PF / AS
+in points over the changed nodes). PF / AS gains are relative to the changed
+nodes' points, not the 3-node total. Relic moves inside an unchanged team are judged by the benefit check's HP-scale noise rule
+(mean gain > k x SE over the paired scales, `--noise-k`, plus the 1% floor), not by the level-bias bar. Ranges combine the node
+bars the same way (centred, half-widths in quadrature). Cycles are always NouSR's (`clear_cycle`); since a MoC wave change restarts the cycle as a fresh 150 AV, the "AV short
 of 12" gap is measured per wave from NouSR's wave clears (`cycleSegments`), never from the elapsed AV on one grid (review F-03).
 Each node setting picked at enemy HP x1 is checked against the runner-up at the benefit check's HP scales and reported as
 "PREFERRED" or "within steps (no preference)" (step (0b), `value-rules.ts` `settingPreference`, review F-08; `--no-setting-check`

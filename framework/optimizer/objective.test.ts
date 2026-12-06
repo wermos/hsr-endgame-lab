@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleSegments, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, MOC_ANCHORS, pruneRuns, waveClearsOf, OVER_TARGET, PENALTY, rankAssignments,
-  rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeResult, type StageOutcome,
+  rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeChange, type NodeResult, type StageOutcome,
 } from './objective.ts'
 
 const cleared = (at: number, extra: Partial<StageOutcome> = {}): StageOutcome => ({
@@ -275,24 +275,82 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -9.8%)')
   assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 unanchored')
   assert.equal(barWidth(errorBar('as', 'elation')), 0.10, 'AS without a node: the widest node bar')
-  assert.equal(verdict('as', 0.07, [{ team: 'herta_anaxa', node: 1 }]).recommend, true, 'node 1: 7% beats 5%')
-  assert.equal(verdict('as', 0.07, [{ team: 'herta_anaxa', node: 2 }]).recommend, false, 'node 2: 7% does not beat 10%')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF is unvalidated')
-  assert.equal(verdict('moc', 3, ['phainon_dhpt_sunday_sparkle']).recommend, false, 'Phainon needs more than 3 cycles')
-  assert.equal(verdict('moc', 4, ['phainon_dhpt_sunday_sparkle']).recommend, true)
-  assert.equal(verdict('moc', 2, [{ team: 'elation', node: 2 }]).recommend, false, 'exactly the bar is not more than it')
-  assert.equal(verdict('moc', 3, [{ team: 'elation', node: 2 }]).recommend, true)
-  assert.equal(verdict('moc', 3, ['elation', 'phainon_dhpt_sunday_sparkle']).recommend, false, 'the widest bar among the changed teams decides')
-  assert.equal(verdict('as', 0.049, [{ team: 'elation', node: 1 }]).recommend, false)
-  assert.equal(verdict('as', 0.051, [{ team: 'elation', node: 1 }]).recommend, true)
-  assert.match(verdict('pf', 0.08, ['elation']).text, /unvalidated/)
-  assert.equal(verdict('pf', 0.08, []).recommend, false, 'no team changed, nothing to recommend')
-  // Ranges: Phainon at sim game-cycles 5 -> game 6..8; Elation at 1 -> 0..1 (never below 0); AS points per node.
+})
+
+/** A node of a roster change (objective.ts NodeChange). */
+const nc = (node: number, fromTeam: string, toTeam: string, from: number, to: number, o: { swapped?: boolean, relics?: boolean } = {}): NodeChange =>
+  ({ node, fromTeam, toTeam, from, to, swapped: o.swapped ?? fromTeam !== toTeam, relics: o.relics ?? false })
+
+test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relative to that node)', () => {
+  // AS node 1 (5%): a swap carries both teams' bars, sqrt((5% x 3,240)^2 + (5% x 3,000)^2) / 3,000 = 7.36%: +8% passes; on node 2
+  // (10% each: 14.7%) it does not.
+  assert.equal(verdict('as', [nc(1, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).recommend, true)
+  assert.ok(Math.abs(verdict('as', [nc(1, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).bar - Math.hypot(162, 150) / 3000) < 1e-12)
+  assert.equal(verdict('as', [nc(2, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).recommend, false)
+  // MoC: the outgoing (nominal, 1) and incoming bars in quadrature: Phainon sqrt(1 + 9) = 3.16, Elation on its node sqrt(1 + 4) = 2.24.
+  assert.ok(Math.abs(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 6)]).bar - Math.sqrt(10)) < 1e-12)
+  assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 6)]).recommend, false)
+  assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 5)]).recommend, true)
+  assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 2)]).recommend, false)
+  assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 1)]).recommend, true)
+  assert.match(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).text, /unvalidated/)
+  assert.equal(verdict('pf', [nc(1, 'elation', 'elation', 30000, 30000)]).rule, 'none', 'nothing changed')
+  // A setting change on the same team is a swap (it carries the bar), not a relic move.
+  assert.equal(verdict('as', [nc(1, 'elation', 'elation', 3000, 3100, { swapped: true })]).rule, 'bar')
+  assert.ok(Math.abs(verdict('as', [nc(1, 'elation', 'elation', 3000, 3100, { swapped: true })]).bar - 0.05 * 3100 / 3000) < 1e-12, 'one team: its bar once')
+})
+
+// User decision 2026-12-06 (F-06): the bars of several changed nodes combine in quadrature.
+test('verdict: two and three swapped nodes combine their bars in quadrature (F-06)', () => {
+  // MoC, three swapped nominal nodes: six bars of 1 cycle (outgoing + incoming per node), sqrt(6) = 2.45: 3 cycles saved pass,
+  // 2 do not (incoming bars alone, sqrt(3) = 1.73, would pass 2; a summed bar, 6, would refuse 3).
+  const three = verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 3)])
+  assert.ok(Math.abs(three.bar - Math.sqrt(6)) < 1e-12)
+  assert.deepEqual([three.gain, three.recommend], [3, true])
+  assert.equal(verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 4)]).recommend, false)
+  // MoC, two nodes: nominal -> Elation n2 (1, 2) and nominal -> Phainon n3 (1, 3): sqrt(15) = 3.87; 4 saved pass, 3 do not.
+  assert.ok(Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 7)]).bar - Math.sqrt(15)) < 1e-12)
+  assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 7)]).recommend, true)
+  assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, false)
+  // AS, two swapped nodes (5% and 10%), each 3,000 -> 3,300: gain 10% of the changed nodes; bar
+  // sqrt(165^2 + 150^2 + 330^2 + 300^2) / 6,000 = 8.31%: passes. At 3,210 each (+7%, bar 8.19%) it does not (the widest single
+  // term, 5.35%, would pass it).
+  const as2 = verdict('as', [nc(1, 'a', 'b', 3000, 3300), nc(2, 'c', 'd', 3000, 3300), nc(3, 'e', 'e', 5000, 5000)])
+  assert.ok(Math.abs(as2.gain - 0.1) < 1e-12)
+  assert.ok(Math.abs(as2.bar - Math.hypot(165, 150, 330, 300) / 6000) < 1e-12)
+  assert.equal(as2.recommend, true)
+  assert.equal(verdict('as', [nc(1, 'a', 'b', 3000, 3210), nc(2, 'c', 'd', 3000, 3210), nc(3, 'e', 'e', 5000, 5000)]).recommend, false)
+})
+
+// User decision 2026-12-06 (F-07): PF / AS gains relative to the changed nodes; relic moves in unchanged teams by the noise rule.
+test('verdict: node-relative gains; relic moves inside unchanged teams are judged by the noise rule, not the bar (F-07)', () => {
+  // PF: a swap on node 1 only, +800 on 10,000: 8% of that node beats its bar (both teams at 5%: sqrt(540^2 + 500^2) / 10,000 =
+  // 7.36%); relative to the 60,000 roster total the gain would read 1.3%.
+  const one = verdict('pf', [nc(1, 'a', 'b', 10000, 10800), nc(2, 'c', 'c', 20000, 20000), nc(3, 'd', 'd', 30000, 30000)])
+  assert.ok(Math.abs(one.gain - 0.08) < 1e-12)
+  assert.equal(one.recommend, true)
+  // Relic moves only (same teams, same settings): no level bar; the benefit check's noise rule already kept only real gains.
+  const relics = verdict('moc', [nc(2, 'elation', 'elation', 3, 2, { relics: true })])
+  assert.deepEqual([relics.rule, relics.bar, relics.recommend], ['noise', 0, true])
+  assert.match(relics.text, /noise rule/)
+  assert.equal(verdict('as', [nc(1, 'elation', 'elation', 3000, 3010, { relics: true })]).recommend, true, '+0.3% kept by the noise rule counts')
+  assert.equal(verdict('moc', [nc(1, 'archer_robin', 'archer_robin', 2, 2, { relics: true })]).recommend, false, 'no cycle saved')
+  // Mixed: the bar comes from the swapped node only; the relic node's gain counts in the gain.
+  const mixed = verdict('moc', [nc(1, 'archer_robin', 'archer_robin', 3, 1, { relics: true }), nc(2, 'herta_anaxa', 'elation', 4, 3)])
+  assert.deepEqual([mixed.rule, mixed.gain, mixed.recommend], ['bar', 3, true])
+  assert.ok(Math.abs(mixed.bar - Math.sqrt(5)) < 1e-12, 'herta_anaxa (1) out, Elation (2) in')
+})
+
+test('rosterRange: node bars centred and combined in quadrature (F-06), MoC rounded outwards and never below 0', () => {
+  // Three nominal MoC nodes at 5 game cycles: 15 +- sqrt(3) -> 13..17 (summed bars: 12..18).
+  assert.deepEqual(rosterRange('moc', ['a', 'b', 'c'], [5, 5, 5]), [13, 17])
+  // Phainon n1 [+1, +3] at 5 and Elation n2 [-2, 0] at 1: centre 7 +- sqrt(2) -> 6..9; the floor of 0 per node holds.
   assert.deepEqual(rosterRange('moc', ['phainon_dhpt_sunday_sparkle', 'elation'], [5, 1]), [6, 9])
-  assert.deepEqual(rosterRange('moc', ['elation'], [0]), [0, 0], 'no negative cycles')
+  assert.deepEqual(rosterRange('moc', ['elation', 'elation'], [0, 0]), [0, 0], 'no negative cycles')
+  // AS node 1 +-5% of 3,000 (150), node 2 +-10% of 4,000 (400): 7,000 +- 427.2 (summed: 6,450..7,550).
   const [lo, hi] = rosterRange('as', ['a', 'b'], [3000, 4000])
-  // node 1 +-5% (2,850..3,150), node 2 +-10% (3,600..4,400)
-  assert.ok(Math.abs(lo - 6450) < 1e-6 && Math.abs(hi - 7550) < 1e-6)
+  assert.ok(Math.abs(lo - (7000 - Math.hypot(150, 400))) < 1e-6 && Math.abs(hi - (7000 + Math.hypot(150, 400))) < 1e-6)
 })
 test('PF uncapped points: max x limitAV / clearedAt when cleared, the points otherwise, continuous at the limit (user 2026-12-06)', () => {
   const limitAV = cycleEndAV(4) // 450: PF's 4 cycles (read from the stage in sim.ts)

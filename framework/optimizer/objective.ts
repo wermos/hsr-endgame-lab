@@ -518,29 +518,89 @@ export function errorBar(mode: Mode, team: string, node?: number): ErrorBar {
 export const barWidth = (b: ErrorBar): number => Math.max(Math.abs(b.lo), Math.abs(b.hi))
 
 /**
- * Whether a gain is a recommendation [user rule]: it must exceed the widest error bar among the teams it changes. MoC gains
- * are game cycles over the roster; PF / AS gains are relative to the roster's points. Unvalidated bars still decide, but the
- * verdict says so.
+ * One node of a roster change, for `verdict` [user, 2026-12-06, review F-06 / F-07]. `from` / `to` = the node's headline number
+ * before / after (MoC game cycles, lower is better; PF / AS points, higher is better). `swapped` = the team playing the node (or its
+ * setting) changes; `relics` = the team's relics change.
  */
-export function verdict(mode: Mode, gain: number, teams: Array<string | { team: string, node?: number }>): { recommend: boolean, bar: number, validated: boolean, text: string } {
-  if (!teams.length) return { recommend: false, bar: 0, validated: true, text: 'no change' }
-  const bars = teams.map(t => (typeof t === 'string' ? errorBar(mode, t) : errorBar(mode, t.team, t.node)))
-  const bar = Math.max(...bars.map(barWidth))
-  const validated = bars.every(b => b.validated)
-  const recommend = gain > bar + 1e-9
-  const g = mode === 'moc' ? `${gain} cycle(s)` : `${(100 * gain).toFixed(1)}%`
-  const w = mode === 'moc' ? `${bar} cycle(s)` : `${(100 * bar).toFixed(0)}%`
-  return { recommend, bar, validated, text: `${recommend ? 'RECOMMEND' : 'within error bars (no recommendation)'}: gain ${g} vs bar ${w}${validated ? '' : ' [unvalidated bar]'}` }
+export interface NodeChange { node: number, fromTeam: string, toTeam: string, from: number, to: number, swapped: boolean, relics: boolean }
+
+/** Quadrature [user, F-06]: the combined half-width of independent per-node bars = sqrt(sum of the widths squared). */
+export const quadrature = (widths: number[]): number => Math.sqrt(widths.reduce((t, w) => t + w * w, 0))
+
+export interface Verdict {
+  recommend: boolean
+  /** The gain: game cycles saved (MoC) or points relative to the changed nodes' points (PF / AS). */
+  gain: number
+  /** The bar the gain had to beat, in the gain's units (0 when only relics moved: the noise rule judged those). */
+  bar: number
+  validated: boolean
+  /** 'bar' = some node's team / setting changed; 'noise' = relic moves inside unchanged teams only; 'none' = nothing changed. */
+  rule: 'bar' | 'noise' | 'none'
+  text: string
 }
 
-/** Game-range of a roster result: MoC game cycles [lo, hi]; PF / AS points [lo, hi]. `teams[i]` played node i. */
+/**
+ * Whether a roster change is a recommendation [user rules, 2026-12-06: F-06 quadrature, F-07 node-relative + noise test].
+ * - Gain: MoC = game cycles saved over the roster; PF / AS = points gained over the changed nodes, relative to those nodes'
+ *   points before (not to the 3-node total).
+ * - A node whose team changes carries the error bars of both the outgoing and the incoming team on that node (`errorBar`; two
+ *   sim estimates, each with its own bias); a setting change on the same team carries that team's bar once. All these bars
+ *   combine in quadrature: MoC sqrt(sum w^2) cycles; PF / AS sqrt(sum (w x points)^2), the outgoing team's on its points before
+ *   and the incoming team's on its points after, over the same denominator as the gain. The gain must exceed that bar.
+ * - Relic moves inside an unchanged team are not judged by the level-bias bar: the benefit check (robust.ts `gateMoves`, the
+ *   HP-scale noise rule `significantGain` plus the minRel floor) already kept only moves that pass, so with no swapped node the
+ *   change is recommended when its gain is positive; their gains still count in a change that also swaps a node.
+ * Unvalidated bars still decide, but the text says so.
+ */
+export function verdict(mode: Mode, nodes: NodeChange[]): Verdict {
+  const changed = nodes.filter(n => n.swapped || n.relics || n.from !== n.to)
+  const swapped = nodes.filter(n => n.swapped)
+  const moc = mode === 'moc'
+  const sum = (xs: number[]) => xs.reduce((t, x) => t + x, 0)
+  const denom = moc ? 1 : Math.max(1, sum(changed.map(n => Math.abs(n.from))))
+  const gain = moc ? sum(nodes.map(n => n.from - n.to)) : sum(nodes.map(n => n.to - n.from)) / denom
+  const fmt = (x: number) => (moc ? `${Number.isInteger(x) ? x : x.toFixed(2)} cycle(s)` : `${(100 * x).toFixed(1)}%`)
+  if (!changed.length) return { recommend: false, gain: 0, bar: 0, validated: true, rule: 'none', text: 'no change' }
+  if (!swapped.length) {
+    const recommend = gain > 1e-9
+    return {
+      recommend, gain, bar: 0, validated: true, rule: 'noise',
+      text: `${recommend ? 'RECOMMEND' : 'no gain (no recommendation)'}: gain ${fmt(gain)}${moc ? '' : ' of the changed nodes'}; relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar`,
+    }
+  }
+  // A team swap compares two sim estimates, each with its own bias: the outgoing team's bar (on its points before) and the
+  // incoming team's (on its points after) both enter the quadrature (user, 2026-12-06). A setting change keeps one team: one bar.
+  const terms = swapped.flatMap(n => [
+    { b: errorBar(mode, n.toTeam, n.node), v: n.to },
+    ...(n.fromTeam !== n.toTeam ? [{ b: errorBar(mode, n.fromTeam, n.node), v: n.from }] : []),
+  ])
+  const bars = terms.map(t => t.b)
+  const bar = moc ? quadrature(bars.map(barWidth)) : quadrature(terms.map(t => barWidth(t.b) * Math.abs(t.v))) / denom
+  const validated = bars.every(b => b.validated)
+  const recommend = gain > bar + 1e-9
+  const where = `${swapped.length} node(s) swapped: ${swapped.map(n => `n${n.node} ${n.fromTeam === n.toTeam ? `${n.toTeam} (setting)` : `${n.fromTeam}->${n.toTeam}`}`).join(', ')}${swapped.length > 1 ? ', bars in quadrature' : ''}`
+  return {
+    recommend, gain, bar, validated, rule: 'bar',
+    text: `${recommend ? 'RECOMMEND' : 'within error bars (no recommendation)'}: gain ${fmt(gain)}${moc ? '' : ' of the changed nodes'} vs bar ${fmt(bar)} (${where})${validated ? '' : ' [unvalidated bar]'}`,
+  }
+}
+
+/**
+ * Game range of a roster result [F-06: quadrature]: MoC game cycles, PF / AS points. Each node's bar is shifted to its centre
+ * and the half-widths combine in quadrature (independent nodes); MoC rounds outwards to whole cycles and never goes below the
+ * per-node floor of 0 cycles. `teams[i]` played node i.
+ */
 export function rosterRange(mode: Mode, teams: string[], perNode: number[]): [number, number] {
-  let lo = 0, hi = 0
+  let centre = 0, floor = 0
+  const halves: number[] = []
   teams.forEach((t, i) => {
     const b = errorBar(mode, t, i + 1), v = perNode[i]
-    if (b.unit === 'cycles') { lo += Math.max(0, v + b.lo); hi += v + b.hi } else { lo += v * (1 + b.lo); hi += v * (1 + b.hi) }
+    if (b.unit === 'cycles') { centre += v + (b.lo + b.hi) / 2; halves.push((b.hi - b.lo) / 2); floor += Math.max(0, v + b.lo) } else { centre += v * (1 + (b.lo + b.hi) / 2); halves.push(v * (b.hi - b.lo) / 2) }
   })
-  return [lo, hi]
+  const h = quadrature(halves)
+  if (mode !== 'moc') return [centre - h, centre + h]
+  const lo = Math.floor(Math.max(floor, centre - h) + 1e-9)
+  return [lo + 0, Math.max(lo, Math.ceil(centre + h - 1e-9)) + 0] // + 0: no -0
 }
 
 /**
