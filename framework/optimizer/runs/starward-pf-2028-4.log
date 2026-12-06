@@ -19,7 +19,7 @@ Starward roster optimizer — PF pf-2028-4, nodes pf-2028-4-node1, pf-2028-4-nod
   not modelled: pf-2028-4-node3: paramount-bliss-inverted-illwish-archlotus-5024014: summons illwish-lotus-5022010 but has no summon attack; they never appear
   error bars: PF unvalidated: nominal +-5%
 
-(0) Settings on current builds (225 sims, 28 s so far); best per team x node kept (ties keep the first = the scenario's own):
+(0) Settings on current builds (225 sims, 25 s so far); best per team x node kept (ties keep the first = the scenario's own):
   elation                      n1: Euphoria + pearl.technique_target=sw 40,000 pts (unc. 44,902) <- | Euphoria + pearl.technique_target=sparxie 40,000 pts (unc. 44,116) | Euphoria + pearl.technique_target=yaoguang 40,000 pts (unc. 47,469) | Delirium + pearl.technique_target=sw 40,000 pts (unc. 46,380) | Delirium + pearl.technique_target=sparxie 40,000 pts (unc. 41,650) | Delirium + pearl.technique_target=yaoguang 40,000 pts (unc. 41,242) | Riddle Fanatic + pearl.technique_target=sw 39,800 pts | Riddle Fanatic + pearl.technique_target=sparxie 40,000 pts (unc. 40,286) | Riddle Fanatic + pearl.technique_target=yaoguang 38,840 pts
   elation                      n2: Euphoria + pearl.technique_target=sw 37,440 pts | Euphoria + pearl.technique_target=sparxie 39,320 pts | Euphoria + pearl.technique_target=yaoguang 40,000 pts (unc. 43,387) <- | Delirium + pearl.technique_target=sw 40,000 pts (unc. 40,392) | Delirium + pearl.technique_target=sparxie 40,000 pts (unc. 40,382) | Delirium + pearl.technique_target=yaoguang 40,000 pts (unc. 40,392) | Riddle Fanatic + pearl.technique_target=sw 36,040 pts | Riddle Fanatic + pearl.technique_target=sparxie 36,960 pts | Riddle Fanatic + pearl.technique_target=yaoguang 39,880 pts
   elation                      n3: Euphoria + pearl.technique_target=sw 35,560 pts | Euphoria + pearl.technique_target=sparxie 36,480 pts <- | Euphoria + pearl.technique_target=yaoguang 35,400 pts | Delirium + pearl.technique_target=sw 35,920 pts | Delirium + pearl.technique_target=sparxie 35,640 pts | Delirium + pearl.technique_target=yaoguang 36,280 pts | Riddle Fanatic + pearl.technique_target=sw 35,320 pts | Riddle Fanatic + pearl.technique_target=sparxie 32,800 pts | Riddle Fanatic + pearl.technique_target=yaoguang 32,880 pts
@@ -79,9 +79,9 @@ Rosters on current builds (best assignment of each roster):
   not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
   not fieldable: elation + herta_dhpt + herta_herta: The Herta is in 2 teams of the roster (herta_dhpt, herta_herta): a character can be fielded once
 
-(2) Proxy weights: 1404 probe builds in 113 s
+(2) Proxy weights: 1404 probe builds in 84 s
   setting changed on the optimized build: archer_fuxuan@n1 Euphoria -> Delirium
-    searched 27 team x node entries in 191 s (3267 team builds simulated so far, SPD floor on)
+    searched 27 team x node entries in 200 s (3267 team builds simulated so far, SPD floor on)
 
 Each team x node optimized on its own (whole account available; current -> optimized [setting]):
   elation                      n1: 40,000 pts (unc. 44,902) -> 40,000 pts (unc. 44,902) [Euphoria + pearl.technique_target=sw] | n2: 40,000 pts (unc. 43,387) -> 40,000 pts (unc. 43,387) [Euphoria + pearl.technique_target=yaoguang] | n3: 36,480 pts -> 36,880 pts [Euphoria + pearl.technique_target=sparxie]
@@ -110,10 +110,10 @@ Rosters on team-by-team optimized builds (optimistic: two teams may want the sam
 
 (3) Joint re-optimization of 4 rosters (relics exclusive inside each roster), SPD floor, then phase B without it
   WARNING elation / archer_robin / herta_herta: herta_herta/hyacine starts the joint search below the account's SPD (176.03 -> 174.03); its floor is the start's
-    96 s
+    133 s
 sim cache: 0 hits (0 re-checked), 860 simulated
 
-(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if it helps at every scale and by >= 1.0% on average (41 s)
+(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (57 s)
 
 ==============================================================================================================
 Roster node 1: elation [Euphoria + pearl.technique_target=sw], node 2: archer_fuxuan [Delirium], node 3: herta_anaxa [Delirium + the_herta.aim=most-stacks]
@@ -440,6 +440,6 @@ Against the current roster on current builds (90,600 pts (3 stars, 8,400 short o
   elation / archer_robin / herta_dhpt                              103,547 pts (3 stars + Prismatic, 4,547 above Prismatic): RECOMMEND: gain 14.3% vs bar 5% [unvalidated bar]
   elation / archer_fuxuan / herta_anaxa                            89,920 pts (2 stars, 80 short of 90,000): within error bars (no recommendation): gain -0.8% vs bar 5% [unvalidated bar]
 
-6070 sims, 469 s wall, 14.4 sims/s on 16 workers
-sim cache: 151 hits (1 re-checked), 5919 simulated
+6071 sims, 499 s wall, 13.9 sims/s on 16 workers
+sim cache: 151 hits (1 re-checked), 5920 simulated
 wrote runs/starward-pf-2028-4.json

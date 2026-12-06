@@ -56,14 +56,18 @@ Optional A/B: one run on current relics first (the sim says the moves are what g
 
 **J2, Node 2: Elation.** Sparxie / Yao Guang / Pearl / Silver Wolf LV.999, Pearl's Technique on **Yao Guang**. Current relics.
 
-**J3, Node 3: The Herta + Dan Heng PT, with an A/B on his Technique.** The Herta / Anaxa / Tribbie / Dan Heng PT, current
-relics. **The Herta aims her Enhanced Skill at the boss** every time (the optimizer's pick for this node), even when an add has
-more Interpretation.
-1. Use Dan Heng PT's Technique, with **Anaxa as the overworld leader** when the fight starts (the leader becomes his Bondmate;
-   the sim prefers Anaxa to The Herta here by about 110 AV).
-2. Replay **without** his Technique (enter the fight without using it; anyone leads).
-This node is the noisiest one we have: the two runs differ by only 21 AV in the sim but sit either side of a cycle boundary, so
-the pair tells me how much the node really jitters.
+**J3, Node 3: The Herta + Dan Heng PT, with a Head swap and an A/B on his Technique.** The Herta / Anaxa / Tribbie / Dan Heng
+PT. **The Herta aims her Enhanced Skill at the boss** every time (the optimizer's pick for this node), even when an add has more
+Interpretation. Use Dan Heng PT's Technique with **Anaxa as the overworld leader** when the fight starts (the leader becomes his
+Bondmate) unless a step says otherwise.
+1. Current relics.
+2. In the **MoC loadout**, give The Herta Head **11000**: Scholar Lost in Erudition, +15, main HP; subs SPD 4, CRIT Rate 2.9%,
+   CRIT DMG 12.3%, Break Effect 16.8% (unequipped). Replaces her Scholar Lost in Erudition Head 11649 (subs HP% 7.7%, ATK% 12.5%,
+   CRIT Rate 2.5%, CRIT DMG 11.6%), so her 4-piece stays. Screenshot her character screen, then replay. **This is the run that
+   gets the roster to full stars.**
+3. Optional: replay step 2 **without** his Technique (enter the fight without using it; anyone leads).
+This node is the noisiest one we have: in the sim the Technique helps by a cycle with the new Head but costs one with the old Head,
+so the three runs tell me how much the node really jitters.
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (predictions P35–P37 in `ledger.md`)
 From the final AS run (`framework/optimizer/runs/starward-as-3023-4.log`, 2026-12-06; per-node error bars). **No relic

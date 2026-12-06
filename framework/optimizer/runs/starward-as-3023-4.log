@@ -21,7 +21,7 @@ Starward roster optimizer — AS as-3023-4, nodes as-3023-4-node1, as-3023-4-nod
   not modelled: as-3023-4-node3: silver-knight-of-virtuous-gallantry-302401304: not run: Skill09 "Strength of Honor" (unselectable until its next turn or until no statue is left), The Shield's Taunt (Skill15: position k taunts ally k) and its Weakness change, the statues' per-position Weakness (Physical + Imaginary / Fire + Ice, RES -20%), Wreath stacks for Undeniable Fate (+100% per stack), Regain Enhancement (+8% DMG per collected mark), PowerAdd on later Skill14s, the stance flip on a break (AIFlag 1, Lance <-> Shield), the Speartip assist hits inside Sweeping Lance (Config/ConfigAbility/Monster/Monster_W2_Argenti_00_Ability_IF.json: Skill09_IF_BOSS_Modifier, Config/ConfigAbility/Monster/Monster_W2_ArgentiTotem_00_Ability_IF.json MCommon_CTRL_Taunt_ArgentiTotem_02_IF / _WeaknessChange0N, Argenti_AddWeaknessToAllSummons, Monster_W2_Argenti_00_IF_FlowerPower, MMonster_W2_Argenti_00_IF_AIController OnBeingBreak)
   error bars: AS node 1 +-5% (anchor +0.7%, ledger 56); AS node 2 +-10% (anchor -9.8%, ledger 56, AS9); AS node 3 unanchored: nominal +-5%
 
-(0) Settings on current builds (225 sims, 16 s so far); best per team x node kept (ties keep the first = the scenario's own):
+(0) Settings on current builds (225 sims, 26 s so far); best per team x node kept (ties keep the first = the scenario's own):
   elation                      n1: Magic Time + pearl.technique_target=sw 3,805 pts | Magic Time + pearl.technique_target=sparxie 3,740 pts | Magic Time + pearl.technique_target=yaoguang 3,805 pts | Empire of Wealth + pearl.technique_target=sw 3,747 pts | Empire of Wealth + pearl.technique_target=sparxie 3,740 pts | Empire of Wealth + pearl.technique_target=yaoguang 3,747 pts | Demon City's Collapse + pearl.technique_target=sw 3,808 pts <- | Demon City's Collapse + pearl.technique_target=sparxie 3,740 pts | Demon City's Collapse + pearl.technique_target=yaoguang 3,808 pts
   elation                      n2: Unstoppable Force + pearl.technique_target=sw 3,315 pts | Unstoppable Force + pearl.technique_target=sparxie 2,468 pts 1 DOWNED | Unstoppable Force + pearl.technique_target=yaoguang 1,042 pts 3 DOWNED | Innervation + pearl.technique_target=sw 3,315 pts | Innervation + pearl.technique_target=sparxie 2,468 pts 1 DOWNED | Innervation + pearl.technique_target=yaoguang 1,042 pts 3 DOWNED | Unstoppable Momentum + pearl.technique_target=sw 3,444 pts <- | Unstoppable Momentum + pearl.technique_target=sparxie 3,382 pts | Unstoppable Momentum + pearl.technique_target=yaoguang 1,060 pts 3 DOWNED
   elation                      n3: Land of Fertility + pearl.technique_target=sw 3,799 pts <- | Land of Fertility + pearl.technique_target=sparxie 3,799 pts | Land of Fertility + pearl.technique_target=yaoguang 3,799 pts | Literary Brilliance + pearl.technique_target=sw 3,799 pts | Literary Brilliance + pearl.technique_target=sparxie 3,799 pts | Literary Brilliance + pearl.technique_target=yaoguang 3,799 pts | Beaming Bliss + pearl.technique_target=sw 3,799 pts | Beaming Bliss + pearl.technique_target=sparxie 3,799 pts | Beaming Bliss + pearl.technique_target=yaoguang 3,799 pts
@@ -81,10 +81,10 @@ Rosters on current builds (best assignment of each roster):
   not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
   not fieldable: elation + herta_dhpt + herta_herta: The Herta is in 2 teams of the roster (herta_dhpt, herta_herta): a character can be fielded once
 
-(2) Proxy weights: 1404 probe builds in 60 s
+(2) Proxy weights: 1404 probe builds in 91 s
   setting changed on the optimized build: archer_hyacine@n2 Innervation -> Unstoppable Momentum
   setting changed on the optimized build: herta_herta_dhpt@n1 Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie -> Demon City's Collapse + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta
-    searched 27 team x node entries in 192 s (3596 team builds simulated so far, SPD floor on)
+    searched 27 team x node entries in 202 s (3596 team builds simulated so far, SPD floor on)
 
 Each team x node optimized on its own (whole account available; current -> optimized [setting]):
   elation                      n1: 3,808 pts -> 3,808 pts [Demon City's Collapse + pearl.technique_target=sw] | n2: 3,444 pts -> 3,444 pts [Unstoppable Momentum + pearl.technique_target=sw] | n3: 3,799 pts -> 3,799 pts [Land of Fertility + pearl.technique_target=sw]
@@ -116,10 +116,10 @@ Rosters on team-by-team optimized builds (optimistic: two teams may want the sam
   WARNING elation / herta_anaxa / phainon_dhpt_sunday_sparkle: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
   WARNING elation / herta_herta / phainon_dhpt_sunday_sparkle: elation/yaoguang starts the joint search below the account's SPD (184.87 -> 180.87); its floor is the start's
   WARNING elation / herta_herta / phainon_dhpt_sunday_sparkle: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
-    96 s
+    86 s
 sim cache: 0 hits (0 re-checked), 380 simulated
 
-(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if it helps at every scale and by >= 1.0% on average (27 s)
+(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (27 s)
 
 ==============================================================================================================
 Roster node 1: archer_fuxuan [Demon City's Collapse], node 2: herta_anaxa [Unstoppable Momentum + the_herta.aim=boss], node 3: elation [Land of Fertility + pearl.technique_target=sw]
@@ -127,15 +127,15 @@ Roster node 1: archer_fuxuan [Demon City's Collapse], node 2: herta_anaxa [Unsto
                                  node 1: archer_fuxuan    node 2: herta_anaxa      node 3: elation         
   current builds                 941 pts 4 DOWNED         3,217 pts                3,799 pts                total 7,957 pts (2 stars, 1,943 short of 9,900, 4 downed)
   merged team-by-team optima     2,853 pts                3,217 pts                3,799 pts                total 9,869 pts (2 stars, 31 short of 9,900)
-  joint, SPD floor (recommended) 1,482 pts 4 DOWNED       3,217 pts                3,799 pts                total 8,498 pts (2 stars, 1,402 short of 9,900, 4 downed)
+  joint, SPD floor (recommended) 941 pts 4 DOWNED         3,217 pts                3,799 pts                total 7,957 pts (2 stars, 1,943 short of 9,900, 4 downed)
   + SPD-lowering moves           3,166 pts                3,217 pts                3,799 pts                total 10,182 pts (3 stars, 18 short of 10,200)
-  error bars: current game 7,398-8,516 pts; recommended game 7,912-9,084 pts
-  build verdict: RECOMMEND: gain 6.8% vs bar 5% (teams changed: archer_fuxuan)
+  error bars: current game 7,398-8,516 pts; recommended game 7,398-8,516 pts
+  build verdict: no change (teams changed: none)
   search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
 Benefit check (each move undone; roster points lost per HP scale; 6 builds):
-  KEPT     archer_fuxuan/sparkle Link Rope 11483→25705: mean 7.52%, per scale 73.0 / 58.0 / 541 / 1,893 / 360
   DROPPED  archer_fuxuan/rin Head 28203→24051: mean -0.76%, per scale -1.0 / -74.0 / 1,371 / -1,546 / -3.0
+  DROPPED  archer_fuxuan/sparkle Link Rope 11483→25705: mean 7.52%, per scale 73.0 / 58.0 / 541 / 1,893 / 360
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
    +0.02%  herta_anaxa/hyacine: Hands: 16447 -> 12162 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
@@ -155,13 +155,7 @@ Moves of the joint search from the merged start (gain = relative change in the r
 Recommended relics (* = changed from the account now):
   archer_fuxuan/archer (Archer) — unchanged
   archer_fuxuan/rin (Rin Tohsaka) — unchanged
-  archer_fuxuan/sparkle (Sparkle)
-      Head           13450  Sacerdos' Relived Ordeal · HP 705.6 · +15 · ATK% 8.2, CR 5.8, CD 11.7, RES 8.2
-      Hands          11699  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · ATK% 8.6, CR 6.2, CD 19.4, EHR 3.9
-      Body           17456  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP 38.1, DEF 36.0, ATK% 8.6, BE 16.8
-      Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
-      Planar Sphere  14266  Lushaka, the Sunken Seas · HP% 43.2 · +15 · ATK% 6.9, CR 2.9, CD 17.5, EHR 7.3
-    * Link Rope      25705  Penacony, Land of the Dreams · Energy Regeneration Rate 19.4 · +15 · ATK% 4.3, SPD 6.9, CD 16.8, EHR 8.2   (unequipped)
+  archer_fuxuan/sparkle (Sparkle) — unchanged
   archer_fuxuan/fuxuan (Fu Xuan) — unchanged
   herta_anaxa/the_herta (The Herta) — unchanged
   herta_anaxa/anaxa (Anaxa) — unchanged
@@ -172,21 +166,14 @@ Recommended relics (* = changed from the account now):
   elation/pearl (Pearl) — unchanged
   elation/sw (Silver Wolf LV.999) — unchanged
 Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
-  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 25705
-    HP                                     5781  →  4766
-    ATK                                    1606  →  1647
-    DEF                                    1108  →  937
-    SPD                     134  (exact 134.39)  →  138  (exact 138.99)
-    CRIT DMG            215.9%  (exact 215.912)  →  222.3%  (exact 222.392)
-    Break Effect          27.8%  (exact 27.864)  →  22.6%  (exact 22.680)
-    Effect Hit Rate       11.2%  (exact 11.232)  →  19.4%  (exact 19.440)
-    Energy Regen            5.0%  (exact 5.000)  →  19.4%  (exact 19.439)
+  (nothing changes)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
   archer_fuxuan/rin: Head 28203→24051; Link Rope 24358→3279   [SPD 143.13 → 136.23]
+  archer_fuxuan/sparkle: Link Rope 11483→25705   [SPD 134.39 → 138.99]
 
 Flags:
-  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+  - (none)
 
 ==============================================================================================================
 Roster node 1: elation [Demon City's Collapse + pearl.technique_target=sw], node 2: herta_anaxa [Unstoppable Momentum + the_herta.aim=boss], node 3: phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon]
@@ -409,14 +396,14 @@ Summary (recommended = joint, SPD floor; per node and total; points)
   elation / herta_anaxa / phainon_dhpt_sunday_sparkle              now 3,808+3,217+3,387 = 10,412 recommended 3,808+3,217+3,387 = 10,412 +SPD-lowering 3,806+3,241+3,407 = 10,454
   elation / herta_herta / phainon_dhpt_sunday_sparkle              now 3,808+2,867+3,387 = 10,062 recommended 3,808+2,867+3,387 = 10,062 +SPD-lowering 3,807+3,053+3,401 = 10,261
   elation / archer_hyacine / herta_dhpt                            now 3,808+1,375+2,815 = 7,998 recommended 3,808+3,322+2,815 = 9,945 +SPD-lowering 3,808+3,365+2,815 = 9,988
-  archer_fuxuan / herta_anaxa / elation                            now 941+3,217+3,799 = 7,957 recommended 1,482+3,217+3,799 = 8,498 +SPD-lowering 3,166+3,217+3,799 = 10,182   <- current roster
+  archer_fuxuan / herta_anaxa / elation                            now 941+3,217+3,799 = 7,957 recommended 941+3,217+3,799 = 7,957 +SPD-lowering 3,166+3,217+3,799 = 10,182   <- current roster
 
 Against the current roster on current builds (9,114 pts (2 stars, 786 short of 9,900)):
   elation / herta_anaxa / phainon_dhpt_sunday_sparkle              10,412 pts (3 stars + Prismatic, 212 above Prismatic): RECOMMEND: gain 14.2% vs bar 10% [unvalidated bar]
   elation / herta_herta / phainon_dhpt_sunday_sparkle              10,062 pts (3 stars, 138 short of 10,200): RECOMMEND: gain 10.4% vs bar 10% [unvalidated bar]
   elation / archer_hyacine / herta_dhpt                            9,945 pts (3 stars, 255 short of 10,200): within error bars (no recommendation): gain 9.1% vs bar 10% [unvalidated bar]
-  archer_fuxuan / herta_anaxa / elation                            8,498 pts (2 stars, 1,402 short of 9,900, 4 downed): within error bars (no recommendation): gain -6.8% vs bar 5% [unvalidated bar]
+  archer_fuxuan / herta_anaxa / elation                            7,957 pts (2 stars, 1,943 short of 9,900, 4 downed): within error bars (no recommendation): gain -12.7% vs bar 5% [unvalidated bar]
 
-6371 sims, 391 s wall, 17.7 sims/s on 16 workers
+6371 sims, 432 s wall, 15.8 sims/s on 16 workers
 sim cache: 81 hits (1 re-checked), 6290 simulated
 wrote runs/starward-as-3023-4.json
