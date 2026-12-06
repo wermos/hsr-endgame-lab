@@ -308,7 +308,11 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     return Math.max(...v.flatMap(x => x.all.flatMap(p => p.deltas.map(Math.abs))))
   }
   const label = (k: string) => `${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`
-  const who = (pl: Placement) => `${modes[pl.m].mode.toUpperCase()} ${label(pl.key)} (${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)})`
+  /** For people: "Sparkle in PF (team: Archer, Rin Tohsaka, Sparkle, Robin)"; `label` keeps the internal team/member id. */
+  const who = (pl: Placement) => {
+    const team = ctx.entries[splitKey(pl.key)[0]].team
+    return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].mode.toUpperCase()} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
+  }
   return { ctx, modes, scales, minRel, judge, build, weights, screen, proxyGain, breaksSet, value, selfTest, toUnits, label, who, close: () => judge.close() }
 }
 export type Engine = Awaited<ReturnType<typeof loadEngine>>
