@@ -114,7 +114,7 @@ Punchline, no SP); E6 Merrymake only in Godmode. Effect on the Elation team: abo
 |---|---|---|
 | SW1 | ✅ settled (ledger 26): the Ultimate spends 60 Hidden MMR (net −15 in the current MoC with Secret Level Maxed +20, Welcome to the Cosmic City S1 +20, period +5) | — |
 | SW2 | ✅ settled (ledger 29): Punchline gains become Hidden MMR, including the Archetype's +60, which stays after the Punchline is removed | — |
-| SW3 | **Settled by the config (ledger 73) and modelled** (`LootBoxDraw`): a weighted draw on persistent weights (Kaboom by SP, Bean by Hidden MMR, the last item x0.01, others reset to 1); the Technique box is always a Bean. Open: the battle's first roll (weights start at 0), read as a Sword (1 of 1 seen) | Low |
+| SW3 | **Settled by the config (ledger 73) and modelled** (`LootBoxDraw`): a weighted draw on persistent weights (Kaboom by SP, Bean by Hidden MMR, the last item x0.01, others reset to 1); the Technique box is always a Bean. Open: the battle's first roll (weights start at 0), read as a Sword: 1 Sword (I1) and 1 probable Bean (K3, 1:07.6, +3 Punchline at 1:08.6; uncertain reading) seen, so maybe a uniform draw | Low |
 | SW4 | Enhanced Basic's "+15% per 60 Hidden MMR" covers only bounces + Final Hit (Fribbels), not the Talent hit or boxes | ~12% of an Enhanced Basic |
 | SW5 | Her own SP count for the Zone; a new Ultimate resets box chance to 100%; the Enhanced Basic's 3 boxes always trigger | Medium |
 | SW6 | Punklorde Stage Zero: 32% CRIT DMG at 80% Elation is the total (Fribbels: 20% + 12%) | Low–medium |
