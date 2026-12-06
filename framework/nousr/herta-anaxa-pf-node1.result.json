@@ -4,7 +4,7 @@
   "game_version": "4.7",
   "generator": {
     "nousr": "0.0.0",
-    "nousr_commit": "afefc19c96d1a5a797e318457c37257ffc3cca43",
+    "nousr_commit": "0d3019e9c85a76cd04cf383dc483d6d955bf760c",
     "kernel": "fribbels/hsr-optimizer@07459b8"
   },
   "scenario": {
@@ -409,33 +409,34 @@
         "cycles": 4,
         "action_value": 450
       },
-      "total": 27947229.427599937,
+      "total": 29797962.112799536,
       "per_cycle": [
         4206443.712505311,
         13248615.027862787,
         4804156.848042815,
-        5688013.839189025
+        7538746.5243886225
       ],
       "by_member": [
         {
           "member": "the_herta",
-          "damage": 18482484.8921671,
-          "share": 0.661335140216593,
+          "damage": 19890881.225502376,
+          "share": 0.6675248847624504,
           "actions": {
             "basic": 0,
-            "skill": 11,
-            "ultimate": 5,
+            "skill": 12,
+            "ultimate": 6,
             "follow_up": 0
           },
           "by_ability": {
-            "SKILL": 15517547.221363869,
-            "ULT": 2964937.6708032354
+            "SKILL": 16544451.855908971,
+            "ULT": 3342726.1403741525,
+            "BREAK": 3703.229219268293
           }
         },
         {
           "member": "anaxa",
           "damage": 1205254.1699693685,
-          "share": 0.04312606990584518,
+          "share": 0.040447536828421525,
           "actions": {
             "basic": 2,
             "skill": 9,
@@ -451,18 +452,18 @@
         },
         {
           "member": "tribbie",
-          "damage": 7150295.767342671,
-          "share": 0.2558498968874972,
+          "damage": 7592632.119206989,
+          "share": 0.25480373760008307,
           "actions": {
             "basic": 2,
             "skill": 1,
-            "ultimate": 7,
-            "follow_up": 12
+            "ultimate": 8,
+            "follow_up": 13
           },
           "by_ability": {
-            "ULT": 1809694.3169177503,
-            "FUA": 2068691.984036631,
-            "UNIQUE": 3025886.486690216,
+            "ULT": 2016117.9477877656,
+            "FUA": 2186648.344533783,
+            "UNIQUE": 3143842.8471873677,
             "BASIC": 244171.36508843256,
             "BREAK": 1851.6146096341465
           }
@@ -470,7 +471,7 @@
         {
           "member": "hyacine",
           "damage": 1109194.5981207918,
-          "share": 0.039688892990064374,
+          "share": 0.03722384080904459,
           "actions": {
             "basic": 7,
             "skill": 8,
@@ -861,21 +862,22 @@
             "name": "silvermane-cannoneer-1002030",
             "wave": 3,
             "max_hp": 1581024,
-            "hp": 84483.44576692041
+            "hp": 0,
+            "defeated_at": 439.12998259682047
           },
           {
             "id": "enemy45",
             "name": "assistant-graffiti-slacker-5012040",
             "wave": 3,
             "max_hp": 1882153,
-            "hp": 1082871.152874226
+            "hp": 878930.0916230708
           },
           {
             "id": "enemy46",
             "name": "gepard-100402014",
             "wave": 3,
             "max_hp": 62111436,
-            "hp": 57306909.8427333
+            "hp": 54687424.44976679
           },
           {
             "id": "enemy47",
@@ -890,21 +892,28 @@
             "name": "assistant-graffiti-slacker-5012040",
             "wave": 3,
             "max_hp": 1882153,
-            "hp": 1134272.1861611702
+            "hp": 930331.124910015
           },
           {
             "id": "enemy49",
             "name": "silvermane-cannoneer-1002030",
             "wave": 3,
             "max_hp": 1581024,
-            "hp": 1542534.2191043776
+            "hp": 1087401.312907383
+          },
+          {
+            "id": "enemy50",
+            "name": "assistant-graffiti-slacker-5012040",
+            "wave": 3,
+            "max_hp": 1882153,
+            "hp": 1762115.2046252426
           }
         ],
-        "overkill": 2820530.9137302027,
+        "overkill": 2847585.0161223146,
         "big_help": false,
         "score": {
           "mode": "pf",
-          "points": 25200,
+          "points": 25880,
           "max": 40000,
           "stars": 2,
           "pace_thresholds": [
@@ -933,15 +942,15 @@
             },
             {
               "label": "wave 3 Boss",
-              "points": 1200,
+              "points": 1880,
               "max": 16000,
-              "detail": "92.3% HP left"
+              "detail": "88% HP left"
             }
           ],
           "stats": {
-            "kills": 35,
+            "kills": 36,
             "surging_grit": 1,
-            "grit_left": 75,
+            "grit_left": 82,
             "concordant_truce_damage": 768529.7131758445
           },
           "prismatic": {
@@ -2035,6 +2044,64 @@
           "sp_after": 1,
           "expected_enemies_hit": 5,
           "debuffed": {},
+          "target": "enemy46"
+        },
+        {
+          "serial": 72,
+          "at": 439.12998259682047,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 436766.64981949195,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy46"
+        },
+        {
+          "serial": 73,
+          "at": 439.12998259682047,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 117956.36049715187,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy46"
+        },
+        {
+          "serial": 74,
+          "at": 439.12998259682047,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 206423.63087001577,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy46"
+        },
+        {
+          "serial": 75,
+          "at": 439.12998259682047,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1089586.0440129412,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy49": 1
+          },
           "target": "enemy46"
         }
       ]
