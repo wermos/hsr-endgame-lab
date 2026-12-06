@@ -209,7 +209,7 @@ decide. Steps: `tools/nousr/docs/in-game-checks.md`, section "Inherited kits fro
 | AN3 | Implants and Sublimation do not let anyone break an enemy weak only through him (one weakness list per enemy in the engine; NOT fixed: an engine design call, `Battle` weakness hook) | Medium in stages with poor weakness coverage (lost break windows) |
 | AN4 | Skill energy 6 per base hit (30), the Ode's 3 extra bounces 0 (`SPHitRatio`; the direction of one comparison opcode inferred) | High if wrong (Ult frequency); check AN-C4 (cheap) |
 | AN5 | A Sublimation-time implant takes a new Type with chance (7 - E[Types without Sublimation]) / 7; the data may give (7 - innate - live) / (7 - innate) (one step undecoded) | Low-medium (Disclosure after Sublimation ends). Check AN-C5 |
-| AN6 | Sublimation's turn skip checks Control RES only; the data also requires no Endurance flag (not exposed by the enemy mechanics; NOT fixed) | Low (a free turn for the team when an enemy in an Endurance state is skipped) |
+| AN6 | ~~Sublimation's turn skip (Control RES / Endurance)~~ **Moot (ledger 79):** Sublimation costs no turn; Control RES 0 only decides whether out-of-turn actions are blocked (AN-C6) | Settled |
 | TB1 | Glass Ball sums every character's Max HP, hers included (data `SKL03_PointB2`; implemented 2026-12-06) | Low-medium (~5% of her damage in the Zone). Check TB-C1 |
 | TB2 | Each ally Ultimate gives a talent follow-up at once; the data's insert check (`AbilityOwnerInsertUnusedCount 1`) suggests a second Ultimate while one is queued gives none (NOT changed: needs queued-insert state) | Low-medium (Ultimate chains). Check TB-C2 |
 | TB3 | Pebble energy scales with ERR (`ModifySPNew`, undecided) | Low (only with an ERR rope) |
