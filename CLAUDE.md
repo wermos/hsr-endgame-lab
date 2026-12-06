@@ -84,9 +84,10 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
   `docs/elation.md`). Open Elation checks: `framework/validation/elation-checklist.md`.
 - Engine: real stages (HP / death / waves / Voracity / boss phases / enemy mechanics as data primitives), PF / AS rules and
   scoring (`src/modes/`), Cacophony / Finality's Axiom as data (`data/stage-buffs/`). Suite fully green.
-- Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`): AS n1 +0.7%, n2 −9.8% (after ledger 56: Tenacious Resolve; open, AS9); Phainon MoC n3 sim 1–2
-  cycles optimistic; Elation MoC ~1 cycle pessimistic; other MoC teams and all of PF unanchored (nominal bars).
-- Advice given: `framework/optimizer/recommendations-2026-12.md` (MoC: Archer + Robin on node 1, Herta + DHPT on node 3).
+- Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`, MoC from the table `MOC_ANCHORS`): AS n1 +0.7%, n2 −9.8% (after ledger 56:
+  Tenacious Resolve; open, AS9); MoC Phainon [+1, +3] cycles, Elation [−2, 0]; PF n1 Elation: sim ~1 cycle slow (ledger P29 / 67: the I1
+  recording; enemy death passives now modelled, gap still open: photo rating, Aha Instant size); other teams unanchored (nominal bars).
+- J1 character screens matched exactly (P32); a practice run lost Rin to single-target hits the sim spreads by aggro (ledger 68).
 - All in-game test sessions A–F are done; `framework/validation/test-plan.md` lists what is left.
 - History of how we got here: `framework/archive/CLAUDE-2026-12-05-before-condense.md` and the ledger.
 
