@@ -4,7 +4,7 @@
   "game_version": "4.7",
   "generator": {
     "nousr": "0.0.0",
-    "nousr_commit": "0d3019e9c85a76cd04cf383dc483d6d955bf760c",
+    "nousr_commit": "2fb35d9ecb520541b98f412ec4dd1662ab4191dd",
     "kernel": "fribbels/hsr-optimizer@07459b8"
   },
   "scenario": {
@@ -396,14 +396,14 @@
         "cycles": 30,
         "action_value": 3050
       },
-      "total": 36419785.33658345,
+      "total": 36393254.60223029,
       "per_cycle": [
         5217449.791818977,
         4256560.345088718,
         7118077.354595109,
         6021523.214714885,
         5711982.954022444,
-        4738335.712472853,
+        4711804.978119689,
         3355855.963870464,
         0,
         0,
@@ -432,8 +432,8 @@
       "by_member": [
         {
           "member": "phainon",
-          "damage": 36327518.61587964,
-          "share": 0.9974665770308336,
+          "damage": 36300987.88152648,
+          "share": 0.9974647301618867,
           "actions": {
             "basic": 10,
             "skill": 22,
@@ -445,14 +445,14 @@
             "SKILL": 24332363.185501605,
             "BREAK": 198750.0644160402,
             "BASIC": 4998970.295532217,
-            "ULT": 4209136.660569362,
+            "ULT": 4182605.9262161977,
             "FUA": 1805894.047864864
           }
         },
         {
           "member": "dhpt",
           "damage": 92266.7207038232,
-          "share": 0.002533422969166758,
+          "share": 0.0025352698381135943,
           "actions": {
             "basic": 4,
             "skill": 1,
@@ -574,7 +574,7 @@
             "max_hp": 134425.8,
             "hp": 0,
             "defeated_at": 720.483550094263,
-            "revived_at": 648.1808780907062,
+            "revived_at": 648.1808780907061,
             "relocks": 1,
             "summoner": "enemy3"
           },
@@ -584,7 +584,7 @@
             "wave": 2,
             "max_hp": 672129,
             "hp": 0,
-            "defeated_at": 648.1808780907062,
+            "defeated_at": 648.1808780907061,
             "summoner": "enemy3"
           },
           {
@@ -594,7 +594,7 @@
             "max_hp": 134425.80000000005,
             "hp": 0,
             "defeated_at": 720.483550094263,
-            "revived_at": 648.1808780907062,
+            "revived_at": 648.1808780907061,
             "relocks": 1,
             "summoner": "enemy3"
           },
@@ -604,11 +604,11 @@
             "wave": 2,
             "max_hp": 672129,
             "hp": 0,
-            "defeated_at": 648.1808780907062,
+            "defeated_at": 648.1808780907061,
             "summoner": "enemy3"
           }
         ],
-        "overkill": 4659910.498257019,
+        "overkill": 4633379.763903854,
         "big_help": true
       },
       "actions": [
@@ -1356,12 +1356,12 @@
         },
         {
           "serial": 54,
-          "at": 648.1808780907062,
+          "at": 648.1808780907061,
           "cycle": 6,
           "actor": "phainon",
           "action": "final_hit",
           "kind": "ultimate",
-          "damage": 1444977.4960205636,
+          "damage": 1418446.7616673992,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -1370,7 +1370,7 @@
         },
         {
           "serial": 55,
-          "at": 648.1808780907062,
+          "at": 648.1808780907061,
           "cycle": 6,
           "actor": "dhpt",
           "action": "souldragon",
@@ -1561,7 +1561,7 @@
     {
       "severity": "warning",
       "code": "stage-not-modelled",
-      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-winged-serpent-4063010: mechanics not modelled: counter:skill05-while-whirl, charge-cancel:whirl-stacks-5, corrosion-hp-conversion.",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-winged-serpent-4063010: mechanics not modelled: corrosion-hp-conversion.",
       "team": "phainon_dhpt_sunday_sparkle"
     },
     {
@@ -1579,13 +1579,19 @@
     {
       "severity": "info",
       "code": "stage-mechanic-reading",
-      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: phase 2 (decoded from game data: Config/ConfigAbility/Monster/Monster_W4_Serpent_01_Ability.json: MMonster_W4_Serpent_01_ChangePhaseController OnLimboWaitHeal -> Monster_W4_Serpent_01_ChangePhase1 -> GlobalTaskListTemplate Monster_ChangePhase) starts after the action that takes phase 1's HP to 0: Max HP x1; full HP and a full, unbroken toughness bar; it acts at once; the debuffs on it removed; its summons killed; then skill05 skill02 (skill06 skill07 skill03 skill02 skill02) repeating. Voracity Corrosion, if any, works in the last phase only. IN-GAME CHECK: phase 2's HP bar and the first action after the change.",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-winged-serpent-4063010: skill03 gives it 5 stacks; while it holds any (not Weakness Broken or Frozen), the first attack of each ally that hits it in a turn makes it use skill05 at once (one stack); at 0 stacks or a break the state ends and skill04 is skipped, and its extra action every turn comes back (decoded from game data; IN-GAME CHECK).",
       "team": "phainon_dhpt_sunday_sparkle"
     },
     {
       "severity": "info",
       "code": "stage-mechanic-reading",
-      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: each summon action brings 2 of each of ichor-memosprite-pheasant-4062010 (at most 5 enemies on the field); summons leave when their summoner is defeated and are not needed to clear the wave (IN-GAME CHECK).",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: phase 2 (decoded from game data: Config/ConfigAbility/Monster/Monster_W4_Serpent_01_Ability.json: MMonster_W4_Serpent_01_ChangePhaseController OnLimboWaitHeal -> Monster_W4_Serpent_01_ChangePhase1 -> GlobalTaskListTemplate Monster_ChangePhase) starts after the action that takes phase 1's HP to 0: Max HP x1; full HP and a full, unbroken toughness bar; it acts at once; the debuffs on it removed; its summons killed; then skill05 skill02 first?skill06:skill05! (skill07 skill03 field<5?skill02:skill05 field<5?skill02:skill05 first?skill06:skill05!) repeating. Voracity Corrosion, if any, works in the last phase only. IN-GAME CHECK: phase 2's HP bar and the first action after the change.",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: its summons ichor-memosprite-pheasant-4062010 come with the skill that summons them (skill-summons, interactions); they leave when it is defeated and are not needed to clear the wave (IN-GAME CHECK).",
       "team": "phainon_dhpt_sunday_sparkle"
     },
     {
@@ -1598,6 +1604,12 @@
       "severity": "info",
       "code": "stage-mechanic-reading",
       "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: when ichor-memosprite-pheasant-4062010 is defeated it loses 180 Toughness (60 on the bar) unless it is Weakness Broken (decoded from game data; IN-GAME CHECK).",
+      "team": "phainon_dhpt_sunday_sparkle"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: each skill02 summons ichor-memosprite-pheasant-4062010 (first turn after 0.1 gauge), ichor-memosprite-pheasant-4062010 (first turn after 0.5 gauge) (decoded from game data; IN-GAME CHECK).",
       "team": "phainon_dhpt_sunday_sparkle"
     },
     {

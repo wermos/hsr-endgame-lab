@@ -4,7 +4,7 @@
   "game_version": "4.7",
   "generator": {
     "nousr": "0.0.0",
-    "nousr_commit": "99e7de67536cd80b3a8cb8b69255b704512b12e1",
+    "nousr_commit": "2fb35d9ecb520541b98f412ec4dd1662ab4191dd",
     "kernel": "fribbels/hsr-optimizer@07459b8"
   },
   "scenario": {
@@ -409,10 +409,10 @@
         "cycles": 20,
         "action_value": 2050
       },
-      "total": 1355538.597502497,
+      "total": 1515032.950402489,
       "per_cycle": [
-        1354115.823045134,
-        1422.7744573628972,
+        1406988.8739365537,
+        108044.0764659353,
         0,
         0,
         0,
@@ -435,8 +435,8 @@
       "by_member": [
         {
           "member": "the_herta",
-          "damage": 1081411.511333921,
-          "share": 0.7977725704943853,
+          "damage": 1082784.1160566267,
+          "share": 0.7146934433135401,
           "actions": {
             "basic": 0,
             "skill": 3,
@@ -444,14 +444,14 @@
             "follow_up": 0
           },
           "by_ability": {
-            "SKILL": 1042772.516278717,
+            "SKILL": 1044145.1210014226,
             "ULT": 38638.99505520411
           }
         },
         {
           "member": "anaxa",
-          "damage": 99217.42631995006,
-          "share": 0.0731940990118264,
+          "damage": 108956.83789176925,
+          "share": 0.07191714072147631,
           "actions": {
             "basic": 0,
             "skill": 4,
@@ -459,39 +459,39 @@
             "follow_up": 0
           },
           "by_ability": {
-            "SKILL": 90357.24411442818,
+            "SKILL": 100096.6556862474,
             "ULT": 8860.182205521865
           }
         },
         {
           "member": "tribbie",
-          "damage": 157574.97141287933,
-          "share": 0.1162452856032298,
+          "damage": 269265.15887243446,
+          "share": 0.17772891262919432,
           "actions": {
-            "basic": 1,
+            "basic": 2,
             "skill": 0,
-            "ultimate": 2,
+            "ultimate": 3,
             "follow_up": 3
           },
           "by_ability": {
-            "ULT": 56098.28998322325,
+            "ULT": 148457.11247376094,
             "FUA": 35733.7717602358,
-            "UNIQUE": 33186.59603553081,
-            "BASIC": 32556.31363388947
+            "UNIQUE": 36832.70702915066,
+            "BASIC": 48241.567609287114
           }
         },
         {
           "member": "hyacine",
-          "damage": 17334.688435746528,
-          "share": 0.012788044890558415,
+          "damage": 54026.83758165787,
+          "share": 0.035660503335788775,
           "actions": {
             "basic": 2,
-            "skill": 2,
+            "skill": 3,
             "ultimate": 1,
             "follow_up": 0
           },
           "by_ability": {
-            "MEMO_SKILL": 16940.44056990909,
+            "MEMO_SKILL": 53632.58971582043,
             "BASIC": 394.2478658374365
           }
         }
@@ -499,22 +499,22 @@
       "downed": [
         {
           "member": "anaxa",
-          "at": 149.33820968303726,
-          "cycle": 1
+          "at": 165.88933975761498,
+          "cycle": 2
         },
         {
           "member": "the_herta",
-          "at": 169.606512890095,
+          "at": 169.60651289009496,
           "cycle": 2
         },
         {
           "member": "hyacine",
-          "at": 169.606512890095,
+          "at": 169.60651289009496,
           "cycle": 2
         },
         {
           "member": "tribbie",
-          "at": 173.17206125258096,
+          "at": 226.14201718679328,
           "cycle": 2
         }
       ],
@@ -539,14 +539,14 @@
             "name": "the-long-suffering-conductor-501402404",
             "wave": 1,
             "max_hp": 19357998,
-            "hp": 19248150.163945038
+            "hp": 19234438.8669719
           },
           {
             "id": "enemy2",
             "name": "daybreak-squadron-blazeweaver-5013052",
             "wave": 1,
             "max_hp": 3145675,
-            "hp": 1380769.7614113847,
+            "hp": 1291997.2360208665,
             "summoner": "enemy1"
           },
           {
@@ -554,7 +554,7 @@
             "name": "daybreak-squadron-cinderborne-5013072",
             "wave": 1,
             "max_hp": 3145675,
-            "hp": 1772886.2423786854,
+            "hp": 1713576.5944611516,
             "summoner": "enemy1"
           }
         ],
@@ -579,7 +579,7 @@
           "parts": [
             {
               "label": "Boss HP",
-              "points": 5.158677521346715,
+              "points": 5.802587879748778,
               "max": 2000,
               "detail": "0.3% of 2 phase(s) removed"
             },
@@ -828,7 +828,7 @@
         },
         {
           "serial": 16,
-          "at": 101.010101010101,
+          "at": 102.75802662630186,
           "cycle": 1,
           "actor": "hyacine",
           "action": "basic",
@@ -842,12 +842,27 @@
         },
         {
           "serial": 17,
+          "at": 102.75802662630186,
+          "cycle": 1,
+          "actor": "hyacine.little_ica",
+          "owner": "hyacine",
+          "action": "memo_skill",
+          "kind": "skill",
+          "damage": 40437.58494253271,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 18,
           "at": 110.04074812126781,
           "cycle": 1,
           "actor": "anaxa",
           "action": "skill",
           "kind": "skill",
-          "damage": 35671.84830857438,
+          "damage": 45411.2598803936,
           "sp_before": 2,
           "sp_after": 1,
           "expected_enemies_hit": 3,
@@ -859,7 +874,7 @@
           "target": "enemy1"
         },
         {
-          "serial": 18,
+          "serial": 19,
           "at": 110.04074812126781,
           "cycle": 1,
           "actor": "anaxa",
@@ -877,30 +892,58 @@
           "target": "enemy1"
         },
         {
-          "serial": 19,
+          "serial": 20,
+          "at": 138.7233359455075,
+          "cycle": 1,
+          "actor": "hyacine",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1435.133848640557,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 21,
           "at": 142.24137931034483,
           "cycle": 1,
           "actor": "the_herta",
           "action": "skill",
           "kind": "skill",
-          "damage": 709355.942337376,
-          "sp_before": 1,
-          "sp_after": 0,
+          "damage": 710616.8628658026,
+          "sp_before": 2,
+          "sp_after": 1,
           "expected_enemies_hit": 3,
           "debuffed": {},
           "target": "enemy1"
         },
         {
-          "serial": 20,
-          "at": 152.38911432325193,
+          "serial": 22,
+          "at": 199.36204207376858,
           "cycle": 2,
-          "actor": "hyacine",
+          "actor": "tribbie",
           "action": "basic",
           "kind": "basic",
-          "damage": 1422.7744573628972,
-          "sp_before": 0,
-          "sp_after": 1,
-          "expected_enemies_hit": 1,
+          "damage": 15685.253975397642,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 23,
+          "at": 199.36204207376858,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 92358.82249053766,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
           "debuffed": {},
           "target": "enemy1"
         }
@@ -921,7 +964,7 @@
     {
       "severity": "info",
       "code": "stage-mechanic-reading",
-      "message": "Stage \"as-3023-4-node1\": the-long-suffering-conductor-501402404: phase 2 (decoded from game data: Config/ConfigAbility/Monster/Monster_W5_Pam_00_Ability_IF.json: Monster_W5_Pam_00_PhaseController_IF OnLimboWaitHeal -> Monster_W5_Pam_PassiveSkill_PhaseChange_Insert_IF -> GlobalTaskListTemplate Monster_ChangePhase) starts after the action that takes phase 1's HP to 0: Max HP x1.2; full HP and a full, unbroken toughness bar; it acts at once; the debuffs on it removed; then skill04 skill02 (skill02 skill05 skill06 skill01 skill04 skill02) repeating. Voracity Corrosion, if any, works in the last phase only. IN-GAME CHECK: phase 2's HP bar and the first action after the change.",
+      "message": "Stage \"as-3023-4-node1\": the-long-suffering-conductor-501402404: phase 2 (decoded from game data: Config/ConfigAbility/Monster/Monster_W5_Pam_00_Ability_IF.json: Monster_W5_Pam_00_PhaseController_IF OnLimboWaitHeal -> Monster_W5_Pam_PassiveSkill_PhaseChange_Insert_IF -> GlobalTaskListTemplate Monster_ChangePhase) starts after the action that takes phase 1's HP to 0: Max HP x1.2; full HP and a full, unbroken toughness bar; it acts at once; the debuffs on it removed; then skill04 first?skill01!:skill02 (skill02 first?skill02!:skill05 skill06 skill01 skill04 skill02) repeating. Voracity Corrosion, if any, works in the last phase only. IN-GAME CHECK: phase 2's HP bar and the first action after the change.",
       "team": "herta_anaxa"
     },
     {
