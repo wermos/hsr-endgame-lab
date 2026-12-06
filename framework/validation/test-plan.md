@@ -43,6 +43,30 @@ Optional A/B: one run on current relics first (the sim says the moves are what g
 **J3, Node 3: The Herta + Dan Heng PT.** The Herta / Anaxa / Tribbie / Dan Heng PT, current relics. **The Herta aims her
 Enhanced Skill at the boss** every time (the optimizer's pick for this node), even when an add has more Interpretation.
 
+## Session K: Apocalyptic Shadow "Navigator's Netherveil" (predictions P35–P37 in `ledger.md`)
+From the final AS run (`framework/optimizer/runs/starward-as-3023-4.log`, 2026-12-06; per-node error bars). **No relic
+changes** (AS loadout as it is). Record each node **from the start through the score screen**; besides the score I read
+the boss mechanics off the video, so these clips are the anchors that narrow each node's error bar. Order = value.
+
+**K1, Node 2 (Guide of Withering and Decay): the widest bar (±10%), so the most valuable clip.**
+1. The Herta / Anaxa / Tribbie / Hyacine, Finality's Axiom **"Unstoppable Momentum"**. The Herta aims her Enhanced Skill
+   at **the Guide** (not the Long Arms), even when an Arm has more Interpretation.
+2. A/B: replay with **"Innervation"** (the sim's edge for Momentum is about 10%, right at this node's bar).
+3. What I read from the video, so let it play out: the first hit on the Guide **before any Arm is broken** and a hit
+   **after both Arms are broken** (Tenacious Resolve, AS9); the Frenzy icon on the enemies about 400 AV into a phase
+   (AS8: the HUD's remaining-AV counter shows when).
+
+**K2, Node 3 (Silver Knight of Virtuous Gallantry): no anchor at all yet.**
+1. Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**.
+2. Let it play out; I read his first turns, which statues he summons and when, the Speartip blast when one dies, and which
+   statue gets marked Soulfreed (AS11).
+
+**K3, Node 1 (The Long-Suffering Conductor): already within 0.7%; a second clip confirms the Alloy Pommy.**
+1. Pearl / Yao Guang / Sparxie / Silver Wolf LV.999, Pearl's Technique on **Silver Wolf LV.999**. Finality's Axiom:
+   **"Magic Time"** or **"Demon City's Collapse"** (the sim has them 3 points apart: pick either; say which).
+2. I read the Pommy's first turn and how much of the Conductor's Toughness bar its Enhanced Basic ATK removes (AS10), and
+   whether Aha's Big Help is in the battle's buff list (AS7).
+
 ## Session H: kit checks from the FiniteHSR comparison and Herta's review
 Why each check matters and what each outcome means: `review-finitehsr-2026-12.md` section 5 (TH-*, PH-*) and
 `review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually;
