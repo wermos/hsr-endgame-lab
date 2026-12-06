@@ -197,6 +197,37 @@ Steps for each check: `tools/nousr/docs/in-game-checks.md`, the DHPT Technique s
 | DH-T3 | Order at battle entry: after every battle-start effect and before the first Ultimate window; Yao Guang's Technique Skill (inside her `onBattleStart`) comes first | Low: no current team has both; an Ultimate at the start before his Skill would lack the Bondmate's ATK buff |
 | DH-T4 | The leader is the member the scenario lists first (other than him), i.e. the team's main damage dealer; he can't lead (his own Bondmate buffs aren't modelled, DH-11) | Medium: a different leader moves the ATK buff, E1/E4/E6 and Sylvanity's energy to that member until his next Skill (the policies only re-Skill when the Bondmate is gone). A play choice: the optimizer can search it |
 
+### Inherited kits after their reviews, 2026-12-06 (ledger 69; `review-inherited-kits-a-2026-12.md`, `review-inherited-kits-b-2026-12.md`)
+Anaxa, Tribbie, Hyacine, Dan Heng PT, Sunday and Fu Xuan came from upstream NouSR; two independent reviews read them against the decoded
+ability configs (datamine 957e082). What the data settled is fixed in the kits (ledger 69); these rows are what is left to check or
+decide. Steps: `tools/nousr/docs/in-game-checks.md`, section "Inherited kits from their ability configs".
+
+| # | Assumption | Impact |
+|---|---|---|
+| AN1 | Anaxa's extra Skill reads Disclosure BEFORE the Basic ATK / Skill (data `OnBeforeSkillUse`; implemented 2026-12-06, was after) | Medium-high in stages (one extra Skill per enemy pushed to 5 Types); none under `'all'`. Check AN-C1 |
+| AN2 | Sublimation adds Weaknesses only, no RES change (data: `StackWeakness`, no RES task; implemented 2026-12-06, the kit used to remove Wind RES) | Medium (x1.25 on hits vs non-Wind-weak enemies while it holds). Check AN-C2 |
+| AN3 | Implants and Sublimation do not let anyone break an enemy weak only through him (one weakness list per enemy in the engine; NOT fixed: an engine design call, `Battle` weakness hook) | Medium in stages with poor weakness coverage (lost break windows) |
+| AN4 | Skill energy 6 per base hit (30), the Ode's 3 extra bounces 0 (`SPHitRatio`; the direction of one comparison opcode inferred) | High if wrong (Ult frequency); check AN-C4 (cheap) |
+| AN5 | A Sublimation-time implant takes a new Type with chance (7 - E[Types without Sublimation]) / 7; the data may give (7 - innate - live) / (7 - innate) (one step undecoded) | Low-medium (Disclosure after Sublimation ends). Check AN-C5 |
+| AN6 | Sublimation's turn skip checks Control RES only; the data also requires no Endurance flag (not exposed by the enemy mechanics; NOT fixed) | Low (a free turn for the team when an enemy in an Endurance state is skipped) |
+| TB1 | Glass Ball sums every character's Max HP, hers included (data `SKL03_PointB2`; implemented 2026-12-06) | Low-medium (~5% of her damage in the Zone). Check TB-C1 |
+| TB2 | Each ally Ultimate gives a talent follow-up at once; the data's insert check (`AbilityOwnerInsertUnusedCount 1`) suggests a second Ultimate while one is queued gives none (NOT changed: needs queued-insert state) | Low-medium (Ultimate chains). Check TB-C2 |
+| TB3 | Pebble energy scales with ERR (`ModifySPNew`, undecided) | Low (only with an ERR rope) |
+| HY1 | Take Sky in Hand: one 4% cost and one team heal per check, each hurt ally healed once (data `Retarget MaxNumber 1`; implemented 2026-12-06) | Low-medium (Rainclouds tally, Ica's lifetime). Check HY-C2 |
+| HY2 | Talent DMG stack per heal dealt (per target), so an AoE heal gives 3 (data `OnBeforeDealHeal`; implemented 2026-12-06) | Low-medium (Rainclouds damage). Check HY-C1 |
+| HY3 | The tally counts overheal (unnamed heal-data property) | Low-medium (tally size). docs check 10 |
+| DH-A2 | The Souldragon is the Bondmate's battle event (data `ChangeBattleEventOwner`, Sunday's Longling preshow): Sunday's Skill on the Bondmate should pull it. NouSR registers it under DHPT (NOT fixed: `Battle.ownerOf` also feeds Phainon's turn owner, equipment and ally-ability triggers; an engine design call) | Medium-high for the Phainon team (an extra Souldragon action per Sunday Skill). Check DH-IG2 |
+| DH-A3 | Ultimates add 2 (+2 at E2) to the enhanced-action count, Souldragon or not (data `Passive_Count + 2`; implemented 2026-12-06) | Low. Check DH-IG3 |
+| DH-A4 | Empyreanity follows his live ATK, re-read at turn starts, after actions and at the Skill (data `OnAbilityPropertyChange`; implemented 2026-12-06) | Low-medium with team ATK buffers. Check DH-IG4 |
+| DH-A5 | His shields ignore Shield Effect (Self-Enshrouded Recluse +10% / +12% not modelled) | Survival only. Check DH-IG6 |
+| DH-A6 | Sylvanity once per Bondmate action, after it (data: per attack, `OnBeforeAttack`) | Low |
+| SU-A1 | The Beatified scales on Sunday's CRIT DMG including teammates' in-combat buffs on him (data reads `CriticalDamageBase`) | Low-medium (+4.5% CRIT DMG on Phainon with SER on Sunday). Check SU-IG1 |
+| SU-A2 | A self-Ultimate spends the Technique on himself (data; implemented 2026-12-06, was: not spent) | Low. Check SU-IG2 |
+| SU-A3 | Skill DMG (2) and Talent (3) count on the target's turn ends, the cast turn not counted (default lifetime) | Medium; `sunday.integration.test.ts`, record once |
+| FX-A1 | The Matrix counts down at her turn ENDS, the cast turn not counted (data default `LifeStepMoment`; implemented 2026-12-06, was turn starts) | Medium for the Archer team (Taiyi +20 per recast, sooner Ultimates). Check FX-IG1 |
+| FX-A2 | HP Restore runs after the current action and re-checks (data `TurnInsertAbility`); NouSR runs it at the next ally action start / end or turn end (no "enemy action over" event); the Ultimate's count queues it at once | Low-medium (survival in AS / MoC boss turns). Checks FX-IG2, FX-IG4 |
+| FX-A3 | HP Restore without Outgoing Healing Boost (the data's `HealHP` normally carries it) | Low. Check FX-IG3 |
+
 ### Endgame modes (research 2026-12-04, `framework/endgame/README.md`) — NOT MODELLED yet, affects endgame sims
 | # | Gap | Impact |
 |---|---|---|
