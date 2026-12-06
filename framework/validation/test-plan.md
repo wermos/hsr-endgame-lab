@@ -130,4 +130,4 @@ Dan Heng PT), any PF node.
    and note her Energy before and after one Follow-Up (HE2: +5 per hit).
 
 ## Not urgent
-- Silver Wolf LV.999's loot-box odds **below full SP** (12 boxes so far: 7 Kaboom, 3 Bean, 2 Sword) and her Technique box.
+- ~~Silver Wolf LV.999's loot-box odds below full SP and her Technique box~~: settled by the config and the I1 video (ledger 73).
