@@ -120,3 +120,22 @@ instead.
    a long horizon (about 1/8 of cavern drops are feet), so pool this with item 1 over months.
 3. **Planar 5★ per run:** 20+ extraction runs at difficulty V, counting 5★ on the results screen. That gives FD1 for
    planar its first measured value of our own. A third piece in about 1 run in 10 would confirm 2.1.
+
+## Addendum 2026-12-06: the live Tencent sheet, read in a browser
+
+`docs.qq.com/sheet/DYkFxSVFNSGp5YlVv` (孤胆飞客), read tab by tab in the desktop app's browser:
+- **遗器主属性 (main stats)**, updated 2024-02-25, 21,157 relics. Feet: HP% 1,375 (27.78%), ATK% 1,502 (30.35%), DEF% 1,457
+  (29.44%), **SPD 615 (12.43%)** of 4,949. Body: HP% 20.03, ATK% 20.23, DEF% 19.45, CRIT Rate 9.99, CRIT DMG 10.11, Healing
+  9.99, EHR 10.21 (4,977). Sphere: HP% 12.86, ATK% 12.20, DEF% 11.39, element 63.55 (6,252). Rope: HP% 27.28, ATK% 27.67,
+  DEF% 24.51, BE 15.04, ERR 5.50 (6,382). Note on the sheet: counts include non-targeted synthesis, so slot totals are not
+  comparable (shares within a slot are).
+- **副词条 (substats)**, 2024-01-04, 28,883 relics: the sheet's weight table is exactly ours (100 x6, SPD 40, CRIT 60 x2,
+  EHR / RES / BE 80), and it states the weights are confirmed ("左侧权重表已可确认符合"); initial lines drawn by weight without
+  replacement, upgrades uniform over the 4 lines.
+- **遗器本 (caverns)**: Equilibrium 6 averages **2.100** gold relics per run over **2,209 runs** (221 runs with a third gold);
+  Equilibrium 5 = 2.000.
+- **词条升级 (upgrades)**: 1 CRIT line got 25.4% of 757 upgrades, 2 CRIT lines 46.2% of 429, SPD 27.3% of 355: consistent
+  with uniform upgrades.
+- Not found on the sheet: a summary of the initial 3- vs 4-line share (the raw rows hold it).
+
+Reddit (old and new) is refused by the built-in browser's safety list; Prydwen's relic-stats guide has values but no rates.
