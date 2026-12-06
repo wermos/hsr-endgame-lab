@@ -30,9 +30,11 @@ export const SOURCES = {
   MAIN_ODDS: `${FRIBBELS} probabilityOfCorrectStat (options match the datamine's RelicMainAffixConfig groups 51-56)`,
   SUB_WEIGHT: `${FRIBBELS} substatLineWeight (Fribbels cites docs.qq.com/sheet/DYkFxSVFNSGp5YlVv; keys match RelicSubAffixConfig group 5)`,
   FOUR_LINE_CHANCE: `${FRIBBELS} scoreTbp: "80% vs 20% to get a 3 liner vs a 4 liner" (pSubUpgrade = 0.8 * three + 0.2 * four). ` +
-    'Cross-check (Observed): 421 of 2,103 +0 5-star relics in the 2026-12-05 export are 4-liners = 20.0%',
+    'Community count (Bilibili 孤胆飞客 sheet, 2023 game 1.x, English copy): 221 of 1,152 drops = 19.2% (95% 17.0-21.6%); the ' +
+    "account's 20.0% (421 of 2,103 +0 relics) is not independent: kept relics are filtered (drop-rates-research-2026-12.md)",
   FIVE_STARS_PER_RUN: `${FRIBBELS} scoreTbp: tbpPerRelic = 40 / 2.1 (2.1 five-star relics per 40-TP run); Fribbels uses it for ` +
-    'caverns and planar alike (assumptions.md FD1)',
+    'caverns and planar alike (assumptions.md FD1). Community: 2 guaranteed + ~10% third (孤胆飞客 2023-08; BWiki 2.11); ' +
+    'planar after Divergent Universe unmeasured (low confidence)',
   SET_SHARE: `${FRIBBELS} probabilityOfCorrectSet = 1 / 2; the datamine lists a domain's two sets side by side with no weights ` +
     '(MappingInfo / RogueTournCocoonConfig DisplayItemList; assumptions.md FD2)',
   SLOT_SHARE: `${FRIBBELS} probabilityOfCorrectSlot: 1/4 each cavern slot, 1/2 each planar slot (assumptions.md FD3)`,
