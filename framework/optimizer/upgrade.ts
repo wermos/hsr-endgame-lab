@@ -123,7 +123,9 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   }
 
   // ---- (2) prefilter: proxy upper bound
-  const cands = ctx.exp.relics.filter(r => r.rarity === 5 && r.level < 15) as Array<ExportRelic & { preview_substats?: Array<{ key: string, count: number, step: number }> }>
+  // --relics may name a finished +15 piece too: its only composition is itself, so the row answers "worth equipping?".
+  const only = arg('relics')?.split(',').map(x => x.trim())
+  const cands = ctx.exp.relics.filter(r => r.rarity === 5 && (r.level < 15 || !!only?.includes(r._uid))) as Array<ExportRelic & { preview_substats?: Array<{ key: string, count: number, step: number }> }>
   const bounds: Array<{ r: ExportRelic, plan: UpgradePlan, bound: number, by: string[] }> = []
   let unreadable = 0
   for (const r of cands) {
@@ -147,9 +149,8 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   }
   bounds.sort((a, b) => b.bound - a.bound)
   // --relics uid,uid: value exactly these (probes; the prefilter rank is still reported).
-  const only = arg('relics')?.split(',').map(x => x.trim())
   const chosen = only
-    ? only.map(u => { const i = bounds.findIndex(b => b.r._uid === u); if (i < 0) throw new Error(`--relics: ${u} is not a readable 5-star relic below +15`); return { ...bounds[i], rank: i + 1, spot: false } })
+    ? only.map(u => { const i = bounds.findIndex(b => b.r._uid === u); if (i < 0) throw new Error(`--relics: ${u} is not a readable 5-star relic (below +15 unless named here)`); return { ...bounds[i], rank: i + 1, spot: false } })
     : bounds.slice(0, K).map((b, i) => ({ ...b, rank: i + 1, spot: false }))
   if (spot > 0 && !only) {
     const below = bounds.slice(K)
