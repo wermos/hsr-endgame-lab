@@ -1,8 +1,11 @@
 /**
  * Pure rules of the relic-value engine (value.ts) and the upgrade planner (upgrade.ts); tests: value-rules.test.ts.
  *
- * - `passes`: the benefit-check rule (robust.ts `gateMoves`) on a per-scale change: positive at EVERY enemy-HP scale and a mean
- *   relative gain >= minRel (1%) of the roster's value.
+ * - Noise rule [D, user 2026-12-06: a STATISTICAL TEST]: each enemy-HP scale is a paired sample (the same scale with and without
+ *   the change). A gain counts only when mean(delta) > k x SE(delta) over the scales (SE = sd / sqrt(n), k = 2 by default,
+ *   `--noise-k`), and, to matter, its mean is >= minRel (1%) of the roster's value: `passes`. It replaced "positive at every
+ *   scale", which a long step-like node (MoC 1036 n3, +-100-160 AV from any change) passed by chance (2026-12-06 runs).
+ *   Scales a placement did not run are NaN and left out. No per-node constants: noisy nodes get more scales instead (value.ts).
  * - `bestPerMode`: per mode the best placement by mean error-bar units, leaving out infeasible ones and, unless allowed,
  *   SPD-LOWERING ones (2026-12-06, CLAUDE.md OP2: the Starward optimizer lists SPD-lowering moves apart, "not recommended
  *   until settled"; `--allow-spd-lowering` opts in).
@@ -23,41 +26,63 @@ export interface ScoredPlacement {
   infeasible?: string
   /** Passes the benefit check on its own (`passes`): only then would the optimizer equip it. */
   worth?: boolean
+  /** The mean gain passes the statistical test (`significantGain`); an insignificant gain counts as 0 in `relicUnits`. */
+  significant?: boolean
 }
 
-/** Benefit-check rule: positive at every scale and mean(delta / base) >= minRel. */
-export function passes(deltas: number[], base: number[], minRel: number): boolean {
-  if (!deltas.length) return false
-  const rel = deltas.map((d, s) => d / Math.max(1e-9, Math.abs(base[s])))
-  return deltas.every(d => d > 0) && rel.reduce((t, x) => t + x, 0) / rel.length >= minRel
+export const DEFAULT_NOISE_K = 2
+
+/** n, mean, sample sd and SE of the scales that ran (NaN = not run; -Infinity = a failed run, kept). */
+export function sampleStats(xs: number[]): { n: number, mean: number, sd: number, se: number } {
+  const v = xs.filter(x => !Number.isNaN(x))
+  const n = v.length
+  if (!n) return { n, mean: NaN, sd: NaN, se: NaN }
+  const mean = v.reduce((t, x) => t + x, 0) / n
+  const sd = n > 1 && Number.isFinite(mean) ? Math.sqrt(v.reduce((t, x) => t + (x - mean) ** 2, 0) / (n - 1)) : 0
+  return { n, mean, sd, se: sd / Math.sqrt(n) }
 }
+
+/** The noise rule: mean(delta) > k x SE(delta) (with one scale SE = 0: mean > 0). */
+export function significantGain(deltas: number[], k = DEFAULT_NOISE_K): boolean {
+  const { mean, se } = sampleStats(deltas)
+  return mean > k * se // false when nothing ran (NaN); se >= 0, so a gain must be positive
+}
+
+/** Benefit check: a significant gain (`significantGain`) whose mean(delta / base) >= minRel, over the scales that ran. */
+export function passes(deltas: number[], base: number[], minRel: number, k = DEFAULT_NOISE_K): boolean {
+  const rel = deltas.map((d, s) => d / Math.max(1e-9, Math.abs(base[s])))
+  return significantGain(deltas, k) && sampleStats(rel).mean >= minRel
+}
+
+/** Units that count: an insignificant gain is 0 (a loss keeps its value). */
+export const countedUnits = (v: ScoredPlacement): number => (v.significant === false && v.units > 0 ? 0 : v.units)
 
 /** Per mode, the best feasible placement by units (SPD-lowering ones only when `allowSpdLowering`). */
 export function bestPerMode<T extends ScoredPlacement>(all: T[], nModes: number, allowSpdLowering: boolean): Array<T | undefined> {
   return Array.from({ length: nModes }, (_, mi) => all
     .filter(v => v.m === mi && !v.infeasible && (allowSpdLowering || !v.spdLowering))
-    .sort((a, b) => b.units - a.units)[0])
+    .sort((a, b) => countedUnits(b) - countedUnits(a))[0])
 }
 
-/** Value of a relic: sum over modes of max(0, best units). */
-export const relicUnits = (best: Array<ScoredPlacement | undefined>): number => best.reduce((t, v) => t + Math.max(0, v?.units ?? 0), 0)
+/** Value of a relic: sum over modes of max(0, best counted units). */
+export const relicUnits = (best: Array<ScoredPlacement | undefined>): number => best.reduce((t, v) => t + Math.max(0, v ? countedUnits(v) : 0), 0)
 
 /**
  * The per-scale change a mode's best placement brings if the optimizer would equip it: it passes the benefit check (`worth`;
  * when not given, a positive mean), else none.
  */
-const equipped = (v: ScoredPlacement | undefined, n: number): number[] => (v && (v.worth ?? v.units > 0) && v.deltas.every(Number.isFinite) ? v.deltas : Array(n).fill(0))
+const equipped = (v: ScoredPlacement | undefined, n: number): number[] => (v && (v.worth ?? v.units > 0) && !v.deltas.some(x => x === -Infinity) ? v.deltas : Array(n).fill(0))
 
 /**
  * Gain of levelling over equipping as is. `best15[m]` / `bestNow[m]`: the modes' best placements of the +15 relic and the relic
  * as it is now; `base[m]` = the mode's roster value per scale.
  */
-export function levellingGain(best15: Array<ScoredPlacement | undefined>, bestNow: Array<ScoredPlacement | undefined>, base: number[][], minRel: number): { units: number, worth: boolean, perMode: number[][] } {
+export function levellingGain(best15: Array<ScoredPlacement | undefined>, bestNow: Array<ScoredPlacement | undefined>, base: number[][], minRel: number, k = DEFAULT_NOISE_K): { units: number, worth: boolean, perMode: number[][] } {
   const perMode = base.map((b, m) => {
     const a = equipped(best15[m], b.length), z = equipped(bestNow[m], b.length)
     return a.map((x, s) => x - z[s])
   })
-  return { units: relicUnits(best15) - relicUnits(bestNow), worth: perMode.some((g, m) => passes(g, base[m], minRel)), perMode }
+  return { units: relicUnits(best15) - relicUnits(bestNow), worth: perMode.some((g, m) => passes(g, base[m], minRel, k)), perMode }
 }
 
 // ------------------------------------------------------------------------------------------- set bonuses (user 2026-12-06)
@@ -91,13 +116,35 @@ export function relabelSet<T extends { set_id: string, name?: string, _uid?: str
 
 /**
  * The set-bonus value the screen prices a break with, conservatively: an apparent LOSS from breaking (mean > 0) is always charged,
- * but a GAIN from breaking (mean < 0) is credited only when no HP scale says the bonus helps (every change <= 0). A long,
- * step-like node (MoC 1036 n3, ~1,300 AV) moves by +-100 AV from any change; Anaxa's Eagle 4-piece there measured -22 / -16 /
- * +163 / +137 / +102 AV (mean "-0.73 bars"), which priced every Body piece on her as a gain and filled the prefilter with Body
- * pieces (2026-12-06 run). The screen only orders: every placement is still simulated and benefit-checked.
+ * but a GAIN from breaking (mean < 0) is credited only when it passes the noise rule (`significantGain` on the negated deltas).
+ * A long, step-like node (MoC 1036 n3, ~1,300 AV) moves by +-100 AV from any change; Anaxa's Eagle 4-piece there measured -22 /
+ * -16 / +163 / +137 / +102 AV (mean "-0.73 bars"), which priced every Body piece on her as a gain and filled the prefilter with
+ * Body pieces (2026-12-06 run). The screen only orders: every placement is still simulated and benefit-checked.
  */
-export function pricedBonus(deltas: number[], units: number): number {
-  if (!deltas.length) return 0 // nothing measured
+export function pricedBonus(deltas: number[], units: number, k = DEFAULT_NOISE_K): number {
+  if (!sampleStats(deltas).n) return 0 // nothing measured
   if (units >= 0) return units
-  return deltas.every(d => d <= 0) ? units : 0
+  return significantGain(deltas.map(d => -d), k) ? units : 0
 }
+
+// ------------------------------------------------------------------------------------- adaptive HP scales (user 2026-12-06)
+
+/**
+ * A node's step noise: the residual sd of its value against the enemy-HP scale after a straight-line fit (a smooth node follows
+ * the line; kill-timing steps scatter around it). Needs >= 3 scales; NaN otherwise.
+ */
+export function nodeJitter(scales: number[], values: number[]): number {
+  const n = scales.length
+  if (n < 3) return NaN
+  const mx = scales.reduce((t, x) => t + x, 0) / n, my = values.reduce((t, x) => t + x, 0) / n
+  const sxx = scales.reduce((t, x) => t + (x - mx) ** 2, 0)
+  const b = sxx > 0 ? scales.reduce((t, x, i) => t + (x - mx) * (values[i] - my), 0) / sxx : 0
+  const res = values.map((y, i) => y - (my + b * (scales[i] - mx)))
+  return Math.sqrt(res.reduce((t, r) => t + r * r, 0) / (n - 2))
+}
+
+/** Smallest mean gain the noise rule detects at this jitter: a paired delta has sd ~ sqrt(2) x jitter, so k x sqrt(2) x jitter / sqrt(n). */
+export const minDetectable = (jitter: number, n: number, k = DEFAULT_NOISE_K): number => (k * Math.SQRT2 * jitter) / Math.sqrt(n)
+
+/** n enemy-HP scales evenly over [lo, hi] (the same range as the standard ones), rounded to 1e-6. */
+export const evenScales = (lo: number, hi: number, n: number): number[] => Array.from({ length: n }, (_, i) => Math.round((lo + ((hi - lo) * i) / (n - 1)) * 1e6) / 1e6)

@@ -87,7 +87,14 @@ proxy screen, set-keeping first), each team simulated at every enemy-HP scale (0
 the best placement's mean gain per mode in error-bar units, summed over modes. "Worth it" = the benefit check would keep it
 (gain > 0 at every scale, >= 1% of the roster's value on average). No SPD / ERR or main-stat refusal; only hard rules (one relic
 per slot, Archer slower than Sparkle). Placements that lower a member's character-screen SPD are left out of the value and
-listed apart (CLAUDE.md OP2; `--allow-spd-lowering` counts them). Pure rules: `value-rules.ts`. Set bonuses (user 2026-12-06):
+listed apart (CLAUDE.md OP2; `--allow-spd-lowering` counts them). Pure rules: `value-rules.ts`.
+**Noise rule (user 2026-12-06, a statistical test):** each enemy-HP scale is a paired sample (the same scale with and
+without the change); a gain counts only when mean(delta) > k x SE(delta) over the scales (`--noise-k`, default 2; SE = sd /
+sqrt(n)) and is >= 1% of the roster's value. It applies to P(worth levelling), Recon box values and set-bonus pricing (a loss
+from breaking a set is always charged; a gain from breaking only when significant). No per-node constants: each node's step
+jitter (residual sd of its value against the HP scale) gives its smallest detectable gain; a node whose detectable gain exceeds
+the 1% bar runs at `--scales-noisy` scales (default 9, evenly over the same +-4%). The run header and log print, per node, the
+scales, the jitter and the detectable gain. Set bonuses (user 2026-12-06):
 each fielded member's active bonus tiers are measured by sim once per run (one piece relabelled to an unworn set, stats
 unchanged; printed per member, e.g. "Sparkle MoC: Sacerdos' Relived Ordeal 2-piece worth X bars"), and a placement that breaks
 a tier is screened at its stat gain minus that value, then simulated like any other and marked "breaks X 4->2". Nodes with

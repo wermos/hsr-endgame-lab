@@ -1,16 +1,64 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { bestPerMode, levellingGain, passes, pricedBonus, relabelSet, relicUnits, setCounts, setTier, tierLabel, tiersLost, type ScoredPlacement } from './value-rules.ts'
+import { bestPerMode, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, setTier, significantGain, tierLabel, tiersLost, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
 
-test('benefit-check rule: positive at every scale and a mean of >= 1% of the roster', () => {
-  assert.equal(passes([30, 30, 30, 30, 30], BASE, 0.01), true) // 30 / ~1965 = 1.5%
-  assert.equal(passes([10, 10, 10, 10, 10], BASE, 0.01), false) // 0.5% < 1%
-  assert.equal(passes([90, 90, 90, 90, -1], BASE, 0.01), false) // one scale negative: a kill-timing step
+test('noise rule (user 2026-12-06): paired scales, mean > k x SE, and a mean of >= 1% of the roster', () => {
+  // [30 x 5]: sd 0, a deterministic change: significant; 30 / ~1965 = 1.5% >= 1%.
+  assert.equal(passes([30, 30, 30, 30, 30], BASE, 0.01), true)
+  assert.equal(passes([10, 10, 10, 10, 10], BASE, 0.01), false) // significant, but 0.5% < 1%
+  // One scale against: mean 71.8, sd 40.6, SE 18.2, 2 x SE = 36.3 < 71.8 -> passes (the old "every scale" rule failed it).
+  assert.equal(passes([90, 90, 90, 90, -1], BASE, 0.01), true)
+  // MoC 1036 n3 step noise (Anaxa's Eagle 4-piece, negated): mean 72.9, sd 87.6, SE 39.2, 2 x SE = 78.3 > 72.9 -> not a gain.
+  assert.equal(passes([-21.8, -16.2, 162.6, 137.5, 102.2], BASE, 0.01), false)
+  assert.equal(passes([-21.8, -16.2, 162.6, 137.5, 102.2], BASE, 0.01, 1), true) // with k = 1 (--noise-k 1) it would count
   assert.equal(passes([], BASE, 0.01), false)
+  // Scales a placement did not run are NaN and left out: [40, 40, 40] over 3 of 5 scales.
+  assert.equal(passes([40, NaN, 40, NaN, 40], BASE, 0.01), true)
+  assert.equal(passes([40, -Infinity, 40, 40, 40], BASE, 0.01), false) // a failed run is kept and fails it
+})
+
+test('sample statistics and the significance test', () => {
+  const st = sampleStats([1, 2, 3, 4, 5])
+  assert.equal(st.n, 5)
+  assert.equal(st.mean, 3)
+  assert.ok(Math.abs(st.sd - Math.sqrt(2.5)) < 1e-12)
+  assert.ok(Math.abs(st.se - Math.sqrt(2.5) / Math.sqrt(5)) < 1e-12)
+  assert.equal(sampleStats([7, NaN]).n, 1)
+  assert.equal(significantGain([3, 3]), true) // sd 0
+  assert.equal(significantGain([5]), true) // one scale: no test possible, mean > 0
+  assert.equal(significantGain([-1, -1]), false)
+  assert.equal(significantGain([0, 0, 0]), false)
+  // mean 3, SE 0.707: 2 x SE = 1.41 < 3 -> significant; with k = 5 (3.54) it is not.
+  assert.equal(significantGain([1, 2, 3, 4, 5]), true)
+  assert.equal(significantGain([1, 2, 3, 4, 5], 5), false)
+})
+
+test('counted units: an insignificant gain counts as 0 in the relic value; a loss keeps its value', () => {
+  const noisy: ScoredPlacement = { m: 0, deltas: [], units: 0.9, significant: false }
+  const real: ScoredPlacement = { m: 0, deltas: [], units: 0.4, significant: true }
+  assert.equal(countedUnits(noisy), 0)
+  assert.equal(countedUnits({ m: 0, deltas: [], units: -0.3, significant: false }), -0.3)
+  assert.equal(bestPerMode([noisy, real], 1, false)[0], real) // the significant 0.4 beats the noisy 0.9
+  assert.equal(relicUnits([noisy]), 0)
+  assert.ok(Math.abs(relicUnits([real, { m: 1, deltas: [], units: 0.2 }]) - 0.6) < 1e-12) // `significant` unset: counted
+})
+
+test('adaptive scales: node jitter from the residual of a straight-line fit, detectable gain, the 9 even scales', () => {
+  // A smooth node (exactly linear in the HP scale) has no jitter.
+  assert.ok(nodeJitter([0.96, 0.98, 1, 1.02, 1.04], [960, 980, 1000, 1020, 1040]) < 1e-9)
+  // MoC 1036 n3 baseline (2026-12-06 self-test): AV 1285.9 / 1274.0 / 1316.2 / 1416.9 / 1381.6 at scales 1 / 0.96 / 0.98 / 1.02 / 1.04.
+  const j = nodeJitter([1, 0.96, 0.98, 1.02, 1.04], [1285.9, 1274.0, 1316.2, 1416.9, 1381.6])
+  // Least-squares slope 1,579.5 AV per unit scale; residual sd with n - 2 = 3 degrees of freedom: 42.368 AV (checked by hand in Python).
+  assert.ok(Math.abs(j - 42.36786) < 1e-4, `jitter ${j}`)
+  assert.ok(Number.isNaN(nodeJitter([1, 0.96], [1, 2])))
+  assert.ok(Math.abs(minDetectable(10, 5) - 2 * Math.SQRT2 * 10 / Math.sqrt(5)) < 1e-12)
+  assert.ok(minDetectable(10, 9) < minDetectable(10, 5)) // more scales: smaller detectable gain
+  assert.deepEqual(evenScales(0.96, 1.04, 9), [0.96, 0.97, 0.98, 0.99, 1, 1.01, 1.02, 1.03, 1.04])
+  assert.deepEqual(evenScales(0.96, 1.04, 5), [0.96, 0.98, 1, 1.02, 1.04])
 })
 
 test('levelling gain: a relic that already gains the same at +0 is not worth levelling (Dan Heng PT ATK boots, 2026-12-06)', () => {
@@ -94,14 +142,16 @@ test('the measuring clone: relabelling one piece changes only its set (stats ide
   assert.equal(setTier(setCounts([clone.name, ...sets.slice(1)]).get(clone.name)!, false), 0) // one piece of the new set: no bonus
 })
 
-test('set-bonus pricing: a loss from breaking is always charged, a gain from breaking only when no scale disagrees', () => {
-  // Anaxa's Eagle 4-piece, MoC 1036 n3 (2026-12-06 self-test): worn minus relabelled AV per scale; the "gain" is step noise.
-  assert.equal(pricedBonus([-21.8, -16.2, 162.6, 137.5, 102.2], -0.729), 0)
+test('set-bonus pricing: a loss from breaking is always charged, a gain from breaking only when it passes the noise rule', () => {
+  // Anaxa's Eagle 4-piece, MoC 1036 n3 (2026-12-06 self-test): worn minus relabelled AV saved per scale, +21.8 / +16.2 / -162.6 /
+  // -137.5 / -102.2 (mean -72.9 = -0.729 bars): breaking it "gains" 72.9 but 2 x SE = 78.3, so it is step noise: priced 0.
+  assert.equal(pricedBonus([21.8, 16.2, -162.6, -137.5, -102.2], -0.729), 0)
+  assert.equal(pricedBonus([21.8, 16.2, -162.6, -137.5, -102.2], -0.729, 1), -0.729) // k = 1 would credit it
   // Robin's Sprightly Vonwacq 2-piece, MoC n1: 54 AV lost at every scale -> charged at its value.
   assert.equal(pricedBonus([54, 54, 54, 54, 54], 0.54), 0.54)
   // A noisy but positive bonus (The Herta's Scholar 4-piece kind) is still charged: never reward a break from noise.
   assert.equal(pricedBonus([-20, 160, 130, 110, 125], 1.01), 1.01)
-  assert.equal(pricedBonus([-3, 0, -2, -5, -4], -0.03), -0.03) // a bonus that never helps: breaking it is credited
+  assert.equal(pricedBonus([-3, 0, -2, -5, -4], -0.03), -0.03) // a bonus that consistently hurts (mean -2.8, 2 x SE 1.7): credited
   assert.equal(pricedBonus([0, 0, 0, 0, 0], 0), 0)
   assert.equal(pricedBonus([], 0.5), 0)
   assert.equal(pricedBonus([], -0.5), 0)

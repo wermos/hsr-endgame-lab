@@ -38,6 +38,7 @@ import {
 import { dot } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
+import { DEFAULT_NOISE_K } from './value-rules'
 import type { Build, Evaluation, SearchResult } from './search'
 import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
@@ -281,7 +282,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       }
       const judgeB = benefitJudge(idxs)
       try {
-        const g = await gateMoves(alt, cur, judgeB.valueFor(idxs), { scales: judgeB.scales, minRel: judgeB.minRel })
+        const g = await gateMoves(alt, cur, judgeB.valueFor(idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
         console.log('')
         console.log(`Check of the current build against --check-moves (${teams.map((t, n) => `n${n + 1} ${t} [${settingTag(idxOf(t, n))}]`).join(', ')}):`)
         printGate(g)
@@ -436,7 +437,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const judgeB = benefitJudge([...new Set(joint.flatMap(j => j.idxs))])
       try {
         for (const [ji, j] of joint.entries()) {
-          const g = await gateMoves(subBuild(ctx.original, j.keys), j.r.safe.best, judgeB.valueFor(j.idxs), { scales: judgeB.scales, minRel: judgeB.minRel })
+          const g = await gateMoves(subBuild(ctx.original, j.keys), j.r.safe.best, judgeB.valueFor(j.idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
           gates.set(ji, g)
           if (JSON.stringify(g.build) !== JSON.stringify(j.r.safe.best)) {
             j.r.safe.best = g.build
@@ -445,7 +446,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         }
       } finally { await judgeB.close() }
       console.log('')
-      console.log(`(5) Benefit check: enemy Max HP x ${judgeB.scales.join(' / ')}; a move stays only if it helps at every scale and by >= ${(100 * judgeB.minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
+      console.log(`(5) Benefit check: enemy Max HP x ${judgeB.scales.join(' / ')}; a move stays only if its mean gain > ${judgeB.noiseK} x SE over the paired scales (--noise-k, user 2026-12-06) and >= ${(100 * judgeB.minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
     }
 
     const reports: unknown[] = []
@@ -557,7 +558,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         return spec.objective === 'score' ? t.points! : -t.cost
       }))
     }
-    return { scales, minRel, valueFor, close: () => judge.close() }
+    return { scales, minRel, noiseK: num('noise-k', DEFAULT_NOISE_K), valueFor, close: () => judge.close() }
   }
   function printGate(g: GateResult): void {
     const desc = (c: { member: string, slot: string, from: string, to: string }) => `${rosterLabel(c.member)} ${c.slot} ${c.from || '-'}→${c.to || '-'}`

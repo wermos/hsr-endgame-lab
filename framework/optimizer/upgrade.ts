@@ -104,7 +104,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   // MoC value as plain AV to clear (objective.ts MocScore; 2026-12-06, the PF-cap principle): relics outlive this period's cycle boundary.
   setMocScore(mocScoreOf(arg('moc-score'), 'av'))
   const K = num('top', 40), S = num('samples', 24), P = num('placements', 2), pStop = num('stop-p', 0.05), spot = num('spot', 0)
-  console.log(`Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; inputs ${files.join(', ')}`)
+  console.log(`Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; noise rule mean > ${num('noise-k', 2)} x SE; inputs ${files.join(', ')}`)
   const eng = await loadEngine(entryUrl, files, { weights: !flag('self-test') })
   const { ctx, modes } = eng
   console.log(`  export: ${basename(ctx.exportPath)}`)
@@ -191,7 +191,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const now = valsAll.pop()!
     const vals = valsAll
     const base = modes.map(m => m.rosterBase)
-    const lg = vals.map(v => levellingGain(v.best, now.best, base, eng.minRel))
+    const lg = vals.map(v => levellingGain(v.best, now.best, base, eng.minRel, eng.noiseK))
     const units15 = fillNearest(comps, new Map(idx.map((i, n) => [i, vals[n].units])))
     const units = fillNearest(comps, new Map(idx.map((i, n) => [i, lg[n].units])))
     const worth = fillNearest(comps, new Map(idx.map((i, n) => [i, lg[n].worth ? 1 : 0])))
@@ -311,8 +311,9 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   md.push(`Made by \`node dist/optimize.js --upgrade ${files.join(',')}\` (framework/optimizer/upgrade.ts; method in its header). Export: \`${ctx.exportPath.split(/[\\/]/).at(-1)}\`.`, '')
   md.push('Rosters valued (value.ts; per mode the roster the Starward run recommends, else the current one on current builds):', '')
   for (const m of modes) md.push(`- **${m.mode.toUpperCase()} ${m.prefix}** (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} — ${m.build === 'recommended' ? 'recommended build (after the benefit check)' : 'current builds'}`)
-  md.push('', `Value = sum over modes of the best placement's mean gain over enemy Max HP x ${eng.scales.join(' / ')}, in error-bar units (MoC: AV/100 over the team's bar; PF/AS: relative points over the bar). PF points ${arg('pf-score') ?? 'uncapped'} (objective.ts \`pfPoints\`, user 2026-12-06); MoC counted ${eng.mocScore} (\`--moc-score\`; 'av' = plain AV to clear per node, no cycle-boundary penalties; 2026-12-06).`)
-  md.push(`**Value now** = the relic as it is (current level and lines) on the same placements; * = it already passes the benefit check (an optimizer move, no levelling needed). **E[gain]** = E[value at +15] - value now. **P(worth levelling)** = P(the +15 relic's per-scale gain over the relic as it is now passes the benefit check in at least one mode: > 0 at every HP scale and >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value on average; about 0.2 error bars). **P(>=½ bar)** = P(levelling gain >= 0.5 error bars). **Stop rule:** level on while P(worth levelling | rolls so far) >= ${Math.round(100 * pStop)}%; stop at once when nothing left can win.`)
+  md.push('', `**Noise rule** (user 2026-12-06): each enemy Max HP scale is a paired sample (the same scale with and without the change); a gain counts only when mean(delta) > ${eng.noiseK} x SE(delta) over the scales (\`--noise-k\`), and it must also be >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value. A node whose step jitter makes the smallest detectable gain exceed that 1% bar runs at ${eng.scales.length} scales instead of ${eng.std.length} (\`--scales-noisy\`). Per node:`, '', ...eng.noiseRows.map(r => `- ${r}`), '')
+  md.push(`Value = sum over modes of the best placement's mean gain over enemy Max HP x ${eng.std.join(' / ')} (noisy nodes: ${eng.scales.length} scales), in error-bar units (MoC: AV/100 over the team's bar; PF/AS: relative points over the bar). PF points ${arg('pf-score') ?? 'uncapped'} (objective.ts \`pfPoints\`, user 2026-12-06); MoC counted ${eng.mocScore} (\`--moc-score\`; 'av' = plain AV to clear per node, no cycle-boundary penalties; 2026-12-06).`)
+  md.push(`**Value now** = the relic as it is (current level and lines) on the same placements; * = it already passes the benefit check (an optimizer move, no levelling needed). **E[gain]** = E[value at +15] - value now. **P(worth levelling)** = P(the +15 relic's per-scale gain over the relic as it is now passes the benefit check in at least one mode: a significant gain by the noise rule and >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value on average; about 0.2 error bars). **P(>=½ bar)** = P(levelling gain >= 0.5 error bars). **Stop rule:** level on while P(worth levelling | rolls so far) >= ${Math.round(100 * pStop)}%; stop at once when nothing left can win.`)
   md.push(`**SPD-lowering placements** (a member's character-screen SPD drops) are left out of every value ${eng.allowSpd ? '— NOT here: this run has --allow-spd-lowering' : 'and listed apart (CLAUDE.md OP2: not recommended until settled; `--allow-spd-lowering` counts them)'}.`)
   md.push(`Future rolls at the mid tier; line choice exact (compositions). Relics shown as the game shows them (uid, slot, +level, set, main, substats with percent truncated and flat floored, wearer; framework/relics/display.ts, as show.mjs). A 3-liner's known 4th line is shown in [brackets] with the level it appears at. **P by the next roll** = P(worth levelling) after the next upgrade, by the line it goes into (the decision trees below give it at every milestone, so a stricter cut than ${Math.round(100 * pStop)}% can be read off).`, '')
   md.push(only ? `Relics valued: ${only.join(', ')} (--relics).` : `Prefilter: ${cands.length} five-star relics below +15; ${nPos} with a positive best-case proxy bound (all rolls high into the line the member values most; a set tier it breaks priced at its measured value${eng.allowSpd ? '' : '; SPD-lowering placements left out'}); the top ${K} by the bound are valued in full.`)
@@ -352,7 +353,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   }
   writeFileSync(`${out}.md`, md.join('\n'))
   writeFileSync(`${out}.json`, JSON.stringify({
-    date, files, export: basename(ctx.exportPath), pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, scales: eng.scales, minRel: eng.minRel, stopP: pStop, top: K, samples: S, placements: P,
+    date, files, export: basename(ctx.exportPath), pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, noiseK: eng.noiseK, standardScales: eng.std, noise: eng.noiseRows, scales: eng.scales, minRel: eng.minRel, stopP: pStop, top: K, samples: S, placements: P,
     modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build, rosterBase: m.rosterBase })),
     prefilter: { candidates: cands.length, positive: nPos, bounds: bounds.slice(0, 200).map((b, i) => ({ rank: i + 1, uid: b.r._uid, bound: b.bound })) },
     relics: main.map(({ root: _r, ...x }) => ({ ...x, tree: x.tree })), trees: Object.fromEntries(main.map(x => [x.uid, x.root])),

@@ -8,14 +8,19 @@
  *     change puts the account's relic back; if another member now wears that relic, that member's change joins the group);
  *   - its gain = roster value of the recommended build minus the same build with the group undone, measured at several enemy
  *     Max HP scales (sim.ts `hpScale`, default 0.96 / 0.98 / 1 / 1.02 / 1.04): small HP changes move kills a little in time,
- *     so a real effect keeps its sign while a timing step does not;
- *   - kept only if the gain is positive at EVERY scale and its mean is at least `minRel` of the account build's value;
+ *     so a timing step scatters across the scales while a real effect stands out of that scatter;
+ *   - kept only if the gain passes the noise rule [D, user 2026-12-06: a statistical test, the same as the relic-value engine,
+ *     value-rules.ts `significantGain`]: each scale is a paired sample, and mean(gain) > k x SE(gain) (k = 2 by default,
+ *     `--noise-k`), and its mean is at least `minRel` of the account build's value. (Until 2026-12-06 it had to be positive at
+ *     EVERY scale, which dropped a real +30% move for one tiny negative scale: The Herta's Head in MoC 1036 n3, +21,985 /
+ *     +12,875 / +13,067 / -5.6 / +10,085);
  *   - otherwise the weakest failing group is undone and every group is measured again (gains interact), until all pass.
  *
  * Leave-one-out keeps pieces that only work together (two pieces of a 2-piece set: undoing either loses the set).
  * Pure logic; the caller supplies `value` (starward.ts runs the sims).
  */
 import type { Build, Change } from './search'
+import { DEFAULT_NOISE_K, significantGain } from './value-rules.ts'
 
 export const DEFAULT_SCALES = [0.96, 0.98, 1, 1.02, 1.04] as const
 export const DEFAULT_MIN_REL = 0.01
@@ -78,9 +83,10 @@ export interface GateResult {
  */
 export async function gateMoves(
   orig: Build, rec: Build, value: (builds: Build[]) => Promise<number[][]>,
-  o: { scales?: readonly number[], minRel?: number } = {},
+  o: { scales?: readonly number[], minRel?: number, noiseK?: number } = {},
 ): Promise<GateResult> {
   const minRel = o.minRel ?? DEFAULT_MIN_REL
+  const k = o.noiseK ?? DEFAULT_NOISE_K
   const nScales = (o.scales ?? DEFAULT_SCALES).length
   const [base] = await value([orig])
   if (base.length !== nScales) throw new Error(`value() returned ${base.length} scales, expected ${nScales}`)
@@ -96,7 +102,7 @@ export async function gateMoves(
       const gains = vals[0].map((v, s) => v - vals[i + 1][s])
       const rel = gains.map((x, s) => x / Math.max(1e-12, Math.abs(base[s])))
       const mean = rel.reduce((t, x) => t + x, 0) / rel.length
-      return { changes: g, gains, rel, mean, pass: gains.every(x => x > 0) && mean >= minRel }
+      return { changes: g, gains, rel, mean, pass: significantGain(gains, k) && mean >= minRel }
     })
     const failing = checks.filter(c => !c.pass)
     if (!failing.length) return { build: cur, kept: checks, dropped, evaluated }

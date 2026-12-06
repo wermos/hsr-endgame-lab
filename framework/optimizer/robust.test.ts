@@ -52,3 +52,26 @@ test('gateMoves drops a gain positive everywhere but below minRel', async () => 
   const big = await gateMoves(orig, { ...orig, anaxa: { Rope: 'r9' } }, small, { scales, minRel: 0.004 })
   assert.deepEqual(big.build.anaxa, { Rope: 'r9' })
 })
+
+// Noise rule (user 2026-12-06): the same paired-scale test as the relic-value engine (value-rules.ts `significantGain`).
+const five = [0.96, 0.98, 1, 1.02, 1.04]
+const oneMove = (gains: number[], base = 38400) => async (bs: Build[]) => bs.map(b => five.map((_, s) => base + (b.anaxa.Rope === 'r9' ? gains[s] : 0)))
+
+test('gateMoves keeps a real gain with one tiny negative scale (The Herta Head 11649 -> 11000, MoC 1036 n3)', async () => {
+  // Starward 2026-12-06 dropped it under the old every-scale rule: +21,985 / +12,875 / +13,067 / -5.6 / +10,085 (mean 30.2%).
+  // mean 11,601, sd 7,884, SE 3,526: 2 x SE = 7,051 < 11,601 -> a significant gain, and 30% >= 1%.
+  const r = await gateMoves(orig, { ...orig, anaxa: { Rope: 'r9' } }, oneMove([21985, 12875, 13067, -5.6, 10085]), { scales: five, minRel: 0.01 })
+  assert.deepEqual(r.build.anaxa, { Rope: 'r9' })
+  assert.equal(r.kept.length, 1)
+  assert.equal(r.dropped.length, 0)
+})
+
+test('gateMoves drops pure jitter even when its mean is above minRel', async () => {
+  // Step noise around zero: mean +1,040 (2.7% of 38,400) but sd 4,585, SE 2,051: 2 x SE = 4,101 > 1,040 -> dropped.
+  const r = await gateMoves(orig, { ...orig, anaxa: { Rope: 'r9' } }, oneMove([5200, -4100, 3900, -3800, 4000]), { scales: five, minRel: 0.01 })
+  assert.deepEqual(r.build, orig)
+  assert.equal(r.dropped.length, 1)
+  // With --noise-k 0.4 (0.4 x 2,051 = 820 < 1,040) it would be kept: the test is what drops it.
+  const loose = await gateMoves(orig, { ...orig, anaxa: { Rope: 'r9' } }, oneMove([5200, -4100, 3900, -3800, 4000]), { scales: five, minRel: 0.01, noiseK: 0.4 })
+  assert.deepEqual(loose.build.anaxa, { Rope: 'r9' })
+})

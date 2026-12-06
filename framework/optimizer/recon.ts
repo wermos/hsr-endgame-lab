@@ -46,7 +46,7 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
   const S = num('samples', 12)
   const boxes = num('boxes', 120)
   const P = num('placements', 1)
-  console.log(`Relic Recon on the value engine — PF points ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; inputs ${files.join(', ')}`)
+  console.log(`Relic Recon on the value engine — PF points ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; noise rule mean > ${num('noise-k', 2)} x SE (a box's gain counts only when significant); inputs ${files.join(', ')}`)
   const eng = await loadEngine(entryUrl, files)
   const { ctx, modes } = eng
 
@@ -151,7 +151,7 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
   await eng.close()
   const wall = (performance.now() - t0) / 1000
   const out = {
-    boxes, samples: S, placements: P, checkpoints: CHECKPOINTS, pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, scales: eng.scales,
+    boxes, samples: S, placements: P, checkpoints: CHECKPOINTS, pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, noiseK: eng.noiseK, standardScales: eng.std, noise: eng.noiseRows, scales: eng.scales,
     modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build })),
     ranked: ranked.map(x => ({ character: targets.get(x.c)!.character, units: x.v, se: x.se, perSlot: Object.fromEntries(SLOTS.map(s => [s, valueAt(x.c, s, boxes)])), sets: targets.get(x.c) })),
     allocation: best,

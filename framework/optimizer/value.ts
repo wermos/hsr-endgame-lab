@@ -41,7 +41,7 @@ import { dot, parseRelic, statVec, type StatVec } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
 import { evaluateTeams, getMocScore, SimPool, splitKey, type Objective, type TeamEval, type TeamRef } from './sim'
-import { bestPerMode, passes, pricedBonus, relabelSet, relicUnits, setCounts, tierLabel, tiersLost } from './value-rules'
+import { bestPerMode, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, significantGain, tierLabel, tiersLost } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -65,13 +65,13 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
   const cache = new Map<string, TeamEval>()
   const keyOf = (b: Build, si: number, i: number) => `${teamP.get(`${si}:${i}`)}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
   const relicsOf = (b: Build, i: number) => Object.fromEntries(keysOf(ctx, i).map(k => [splitKey(k)[1], Object.values(b[k]).map(relicOf)]))
-  /** Simulates (build, entry) at every scale unless cached. */
-  const ensure = async (reqs: Array<{ build: Build, entry: number }>): Promise<void> => {
+  /** Simulates (build, entry) at the scale indexes `at` (default: every scale) unless cached. */
+  const ensure = async (reqs: Array<{ build: Build, entry: number, at?: number[] }>): Promise<void> => {
     const todo = new Map<string, { team: number, relics: Record<string, ScanRelic[]>, objective: Objective }>()
-    for (const { build, entry } of reqs) scales.forEach((_, si) => {
+    for (const { build, entry, at } of reqs) for (const si of at ?? scales.map((_, i) => i)) {
       const key = keyOf(build, si, entry)
       if (!cache.has(key) && !todo.has(key)) todo.set(key, { team: teamP.get(`${si}:${entry}`)!, relics: relicsOf(build, entry), objective: objectiveOf(entry) })
-    })
+    }
     const byObj = new Map<Objective, string[]>()
     for (const [k, t] of todo) byObj.set(t.objective, [...(byObj.get(t.objective) ?? []), k])
     await Promise.all([...byObj].map(async ([obj, ks]) => {
@@ -124,8 +124,10 @@ export interface PlacementValue extends Placement {
   units: number
   /** Share of scales with a positive change. */
   posShare: number
-  /** Passes the benefit check: positive at every scale and mean relative gain >= minRel. */
+  /** Passes the benefit check: a significant gain (mean > k x SE over the scales it ran) of >= minRel of the roster. */
   worth: boolean
+  /** The mean gain passes the noise rule; an insignificant gain counts as 0 in the relic value. */
+  significant?: boolean
   infeasible?: string
   /** Character-screen SPD of the members it touches, before -> after (the member, and a swap partner). */
   spd: Array<{ key: string, before: number, after: number }>
@@ -161,7 +163,17 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const log = o.log ?? console.log
   const scales0 = arg('scales') ? arg('scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
   // Scale 1 first: its pool block then has team index = entry index (memberWeights runs on it).
-  const scales = [1, ...scales0.filter(x => x !== 1)]
+  const std = [1, ...scales0.filter(x => x !== 1)]
+  // Noise rule (user 2026-12-06, value-rules.ts): a gain counts when mean > k x SE over the paired HP scales. A node whose step
+  // jitter makes the smallest detectable gain exceed the 1% bar runs at `--scales-noisy` scales spread evenly over the same range.
+  const noiseK = num('noise-k', DEFAULT_NOISE_K)
+  const nNoisy = num('scales-noisy', 9)
+  const extra = nNoisy > std.length ? evenScales(Math.min(...std), Math.max(...std), nNoisy).filter(x => !std.some(y => Math.abs(y - x) < 1e-9)) : []
+  const scales = [...std, ...extra]
+  const stdIdx = std.map((_, i) => i), allIdx = scales.map((_, i) => i)
+  /** Scale indexes each node (ctx entry) runs at: the standard ones, or all of them for a noisy node. */
+  const scaleIdxOf = new Map<number, number[]>()
+  const idxOf = (i: number) => scaleIdxOf.get(i) ?? stdIdx
   const minRel = num('min-rel', DEFAULT_MIN_REL)
   const allowSpd = flag('allow-spd-lowering')
   const refs: TeamRef[] = []
@@ -197,6 +209,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const all = ctx.entries.map(e => e.idx)
   const judge = scaledJudge(entryUrl, ctx, refs, all, scales, i => modes[modeOfEntry.get(i)!].objective, arg('workers') === undefined ? undefined : num('workers', 0))
   const t0 = performance.now()
+  // Baselines at every scale (extra scales too: roster values and the MoC roster cost need every node at each scale).
   await judge.ensure(all.map(i => ({ build, entry: i })))
   const teamBase = (i: number) => scales.map((_, si) => { const e = judge.teamEval(build, si, i)!; if (e.error) throw new Error(`${ctx.entries[i].team.id}: ${e.error}`); return e.sum })
   const mocCycles = getMocScore() === 'cycles'
@@ -210,6 +223,21 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0))))
     log(`${m.mode.toUpperCase()} ${m.prefix} (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} on ${m.build === 'recommended' ? 'the recommended build' : 'current builds'}; node values at scale 1: ${m.entries.map(i => (m.objective === 'av' ? `${(-teamBase(i)[0]).toFixed(1)} AV` : `${Math.round(teamBase(i)[0])} pts`)).join(', ')}`)
   }
+  // Per node: step jitter (value-rules.ts `nodeJitter` on the standard scales), the smallest gain the noise rule detects, and
+  // whether the node needs the extra scales (its detectable gain is above the 1% bar of its mode's roster).
+  const noiseRows: string[] = []
+  for (const m of modes) m.entries.forEach((i, n) => {
+    const v = stdIdx.map(si => teamBase(i)[si])
+    const jit = nodeJitter(std, v)
+    const bar = minRel * Math.abs(m.rosterBase[0])
+    const md5 = minDetectable(jit, std.length, noiseK)
+    const noisy = extra.length > 0 && md5 > bar
+    if (noisy) scaleIdxOf.set(i, allIdx)
+    const unit = m.objective === 'av' ? 'AV' : 'pts'
+    noiseRows.push(`${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id}: jitter ${jit.toFixed(1)} ${unit}; detectable gain ${md5.toFixed(1)} ${unit} at ${std.length} scales vs the 1% bar ${bar.toFixed(1)}${noisy ? ` -> NOISY: ${scales.length} scales, detectable ${minDetectable(jit, scales.length, noiseK).toFixed(1)} ${unit}` : ''}`)
+  })
+  log(`  noise rule: a gain counts when mean > ${noiseK} x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= ${(100 * minRel).toFixed(0)}% of the roster; noisy nodes run ${scales.length} scales (--scales-noisy):`)
+  for (const r of noiseRows) log(`    ${r}`)
   log(`  MoC counted as: ${getMocScore()} (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements ${allowSpd ? 'INCLUDED (--allow-spd-lowering)' : 'left out of the value (reported apart; --allow-spd-lowering to include)'}`)
   // F-09 (review-harsh-2026-12): a node with downed allies at scale 1 is not valued (its value would be survival, not the
   // relic's stats); it is flagged instead. Downed-count changes of valued placements are reported apart.
@@ -219,7 +247,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     if (e.downed > 0) downedNodes.set(i, `${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id} (${ctx.entries[i].team.members.map(x => ctx.charName(x.character)).join(', ')}): ${e.downed} allies downed at enemy HP x1 on this build`)
   })
   for (const d of downedNodes.values()) log(`  NOT VALUED (downed allies, F-09): ${d}`)
-  log(`  baselines: ${judge.pool.sims} sims in ${((performance.now() - t0) / 1000).toFixed(0)} s on ${judge.pool.size} workers; enemy HP scales ${scales.join(' / ')}`)
+  log(`  baselines: ${judge.pool.sims} sims in ${((performance.now() - t0) / 1000).toFixed(0)} s on ${judge.pool.size} workers; enemy HP scales ${std.join(' / ')}${extra.length ? ` (+ ${extra.join(' / ')} on noisy nodes)` : ''}`)
 
   // Proxy weights (placement screen only), per mode on its build, at scale 1.
   // Proxy weights (placement screen only), per mode on its build, measured at EVERY HP scale and averaged: a finite difference
@@ -230,20 +258,20 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const E = ctx.entries.length
     for (const m of modes) {
       const per: Array<Record<string, StatVec>> = []
-      for (let si = 0; si < scales.length; si++) {
+      for (let si = 0; si < std.length; si++) {
         // The pool's block for scale si: team index si x E + entry (scaledJudge's layout with every entry, in order).
         const view = { run: (tasks: Array<{ team: number }>) => judge.pool.run(tasks.map(t => ({ ...t, team: si * E + t.team })) as never) } as unknown as SimPool
         const base = new Map(m.entries.map(i => [i, judge.teamEval(build, si, i)!]))
         const w = await memberWeights(ctx, view, judge.countsP, m.objective, m.keys, build, base)
         per.push(w.weights)
-        if (si === scales.length - 1 && flag('show-weights')) {
+        if (si === std.length - 1 && flag('show-weights')) {
           const avg = { ...w, weights: Object.fromEntries(m.keys.map(k => [k, meanVec(per.map(x => x[k]))])) }
           for (const l of weightLines(avg, m.keys, () => m.rosterBase[0], k => `${m.mode}:${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`)) log(`    ${l}`)
         }
       }
       for (const k of m.keys) weights[k] = meanVec(per.map(x => x[k]))
     }
-    log(`  proxy weights (placement screen; mean over the ${scales.length} HP scales): ${judge.pool.sims - s0} probe sims in ${((performance.now() - tw) / 1000).toFixed(0)} s`)
+    log(`  proxy weights (placement screen; mean over the ${std.length} standard HP scales): ${judge.pool.sims - s0} probe sims in ${((performance.now() - tw) / 1000).toFixed(0)} s`)
   }
 
   // SPD with hypothetical relics (character screen, Fribbels' basic stats), cached.
@@ -285,7 +313,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const bonus = new Map<string, { units: number, priced: number, deltas: number[], label: string, base: number[], relabelled: number[], clone: string }>() // `${mode}|${key}|${set}`
   {
     const tb = performance.now(), s0 = judge.pool.sims
-    const reqs: Array<{ build: Build, entry: number }> = []
+    const reqs: Array<{ build: Build, entry: number, at?: number[] }> = []
     const todo: Array<{ mi: number, k: string, set: string, label: string, b: Build }> = []
     modes.forEach((m, mi) => m.keys.forEach(k => {
       for (const planar of [false, true]) {
@@ -300,21 +328,21 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
           judge.addRelic(clone)
           const b: Build = Object.fromEntries(m.keys.map(x => [x, { ...build[x] }]))
           b[k][slot] = clone._uid!
-          reqs.push({ build: b, entry: splitKey(k)[0] })
+          reqs.push({ build: b, entry: splitKey(k)[0], at: idxOf(splitKey(k)[0]) })
           todo.push({ mi, k, set, label: `${set} ${tierLabel(lost[0], planar)}`, b })
         }
       }
     }))
     await judge.ensure(reqs)
     for (const t of todo) {
-      const m = modes[t.mi], i = splitKey(t.k)[0]
-      const deltas = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, t.b, si) - mocRosterCost(m, build, si) : judge.teamEval(build, si, i)!.sum - judge.teamEval(t.b, si, i)!.sum))
-      const units = toUnits(m, t.k, deltas.reduce((s, x) => s + x, 0) / deltas.length)
-      bonus.set(`${t.mi}|${t.k}|${t.set}`, { units, priced: pricedBonus(deltas, units), deltas, label: t.label, base: scales.map((_, si) => judge.teamEval(build, si, i)!.sum), relabelled: scales.map((_, si) => judge.teamEval(t.b, si, i)!.sum), clone: `${t.b[t.k][Object.keys(t.b[t.k]).find(sl => t.b[t.k][sl].startsWith('setx:'))!]}` })
+      const m = modes[t.mi], i = splitKey(t.k)[0], at = idxOf(i)
+      const deltas = scales.map((_, si) => (!at.includes(si) ? NaN : m.mode === 'moc' && mocCycles ? mocRosterCost(m, t.b, si) - mocRosterCost(m, build, si) : judge.teamEval(build, si, i)!.sum - judge.teamEval(t.b, si, i)!.sum))
+      const units = toUnits(m, t.k, sampleStats(deltas).mean)
+      bonus.set(`${t.mi}|${t.k}|${t.set}`, { units, priced: pricedBonus(deltas, units, noiseK), deltas, label: t.label, base: scales.map((_, si) => (at.includes(si) ? judge.teamEval(build, si, i)!.sum : NaN)), relabelled: scales.map((_, si) => (at.includes(si) ? judge.teamEval(t.b, si, i)!.sum : NaN)), clone: `${t.b[t.k][Object.keys(t.b[t.k]).find(sl => t.b[t.k][sl].startsWith('setx:'))!]}` })
     }
-    log(`  set bonuses measured (one piece relabelled to an unworn set, ${scales.length} HP scales): ${judge.pool.sims - s0} sims in ${((performance.now() - tb) / 1000).toFixed(0)} s`)
+    log(`  set bonuses measured (one piece relabelled to an unworn set; ${std.length} HP scales, ${scales.length} on noisy nodes): ${judge.pool.sims - s0} sims in ${((performance.now() - tb) / 1000).toFixed(0)} s`)
     modes.forEach((m, mi) => m.keys.forEach(k => {
-      const xs = [...bonus].filter(([key]) => key.startsWith(`${mi}|${k}|`)).map(([, v]) => `${v.label.replace(/ (\d)->(\d)$/, ' $1-piece')} worth ${v.units.toFixed(2)} bars${v.priced !== v.units && Math.abs(v.units) >= 0.005 ? ` (a gain from breaking at only some HP scales: priced ${v.priced.toFixed(2)})` : ''}`)
+      const xs = [...bonus].filter(([key]) => key.startsWith(`${mi}|${k}|`)).map(([, v]) => `${v.label.replace(/ (\d)->(\d)$/, ' $1-piece')} worth ${v.units.toFixed(2)} bars${v.priced !== v.units && Math.abs(v.units) >= 0.005 ? ` (a gain from breaking that fails the noise rule: priced ${v.priced.toFixed(2)})` : ''}`)
       if (xs.length) log(`    ${ctx.charName(ctx.memberOf.get(k)!.m.character)} ${m.mode.toUpperCase()}: ${xs.join(', ')}`)
     }))
   }
@@ -356,35 +384,37 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
    * levelled copy of (for the swap rule).
    */
   const value = async (items: Array<{ relic: ScanRelic, origUid?: string, placements: Placement[] }>): Promise<RelicValue[]> => {
-    const reqs: Array<{ build: Build, entry: number }> = []
+    const reqs: Array<{ build: Build, entry: number, at?: number[] }> = []
     const plan = items.map(it => {
       judge.addRelic(it.relic)
       return it.placements.map(pl => {
         const m = modes[pl.m]
         const { b, touched } = placed(m, pl.key, it.relic, it.origUid)
         const bad = orderPairs[pl.m].find(([slow, fast]) => touched.includes(splitKey(slow)[0]) && spdOf(slow, b[slow]) >= spdOf(fast, b[fast]))
-        if (!bad && !touched.some(i => downedNodes.has(i))) for (const i of touched) reqs.push({ build: b, entry: i })
+        // The placement runs at the union of its touched nodes' scales (all of them when a touched node is noisy).
+        const at = [...new Set(touched.flatMap(idxOf))].sort((x, y) => x - y)
+        if (!bad && !touched.some(i => downedNodes.has(i))) for (const i of touched) reqs.push({ build: b, entry: i, at })
         const spd = m.keys.filter(k => SLOTS.some(sl => b[k][sl] !== build[k][sl])).map(k => ({ key: k, before: spdOf(k, build[k]), after: spdOf(k, b[k]) }))
-        return { pl, b, touched, bad, spd, relic: it.relic }
+        return { pl, b, touched, bad, spd, relic: it.relic, at }
       })
     })
     await judge.ensure(reqs)
     return plan.map(ps => {
-      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic }) => {
+      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic, at }) => {
         const m = modes[pl.m]
         const spdLowering = spd.some(x => x.after < x.before - 1e-9)
         const breaks = breakCost(pl.m, pl.key, relic).label
         const off = touched.find(i => downedNodes.has(i))
         if (off !== undefined) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `not valued: ${downedNodes.get(off)}` }
         if (bad) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `${ctx.charName(ctx.memberOf.get(bad[0])!.m.character)} would not stay slower than ${ctx.charName(ctx.memberOf.get(bad[1])!.m.character)}` }
-        const deltas = scales.map((_, si) => (m.mode === 'moc' && mocCycles
+        const deltas = scales.map((_, si) => (!at.includes(si) ? NaN : m.mode === 'moc' && mocCycles
           ? mocRosterCost(m, build, si) - mocRosterCost(m, b, si)
           : touched.reduce((t, i) => {
             const e = judge.teamEval(b, si, i)!, e0 = judge.teamEval(build, si, i)!
             return t + (e.error ? -Infinity : e.sum - e0.sum)
           }, 0)))
-        const mean = deltas.reduce((t, x) => t + x, 0) / deltas.length
-        return { ...pl, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / deltas.length, worth: passes(deltas, m.rosterBase, minRel), spd, spdLowering, breaks,
+        const { n, mean } = sampleStats(deltas)
+        return { ...pl, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / n, worth: passes(deltas, m.rosterBase, minRel, noiseK), significant: significantGain(deltas, noiseK), spd, spdLowering, breaks,
           downed: touched.reduce((t, i) => t + (judge.teamEval(b, 0, i)!.downed - judge.teamEval(build, 0, i)!.downed), 0) }
       })
       const best = bestPerMode(all, modes.length, allowSpd)
@@ -399,7 +429,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const selfTest = async (slot = 'Head'): Promise<number> => {
     const items = modes.flatMap((m, mi) => m.keys.map(k => ({ relic: { ...ctx.relicOf(build[k][slot]), _uid: `self:${k}:${slot}` } as ScanRelic, placements: [{ m: mi, key: k }] })))
     const v = await value(items)
-    return Math.max(...v.flatMap(x => x.all.flatMap(p => p.deltas.map(Math.abs))))
+    return Math.max(...v.flatMap(x => x.all.flatMap(p => p.deltas.filter(d => !Number.isNaN(d)).map(Math.abs))))
   }
   /**
    * Sequential valuation (F-10, review-harsh-2026-12): wear `relic` on `key` in mode `mi` as the new baseline (re-simulated at
@@ -422,6 +452,6 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const team = ctx.entries[splitKey(pl.key)[0]].team
     return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].mode.toUpperCase()} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
   }
-  return { ctx, modes, scales, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
+  return { ctx, modes, scales, std, noiseK, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
 }
 export type Engine = Awaited<ReturnType<typeof loadEngine>>
