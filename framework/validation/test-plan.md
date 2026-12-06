@@ -31,8 +31,9 @@ aims her Enhanced Skill at the enemy with the most Interpretation (her usual pla
 Optional A/B (it also tests the new Herta kit): the same with **Herta** instead of Anaxa, Herta on **The Birth of the Self**
 (the sim assumes level 80; yours is 70, so level it first or tell me you didn't).
 Optional second A/B (tests Dan Heng PT's Technique): The Herta / Herta / Tribbie / **Dan Heng PT** instead of Hyacine, with
-**The Herta as the overworld leader** when the fight starts and Dan Heng PT's Technique used (the leader becomes his Bondmate).
-All three line-ups are within 1% of each other in the sim, so pick whichever you like if you only do one.
+**Herta (4-star) as the overworld leader** when the fight starts and Dan Heng PT's Technique used (the leader becomes his
+Bondmate). The sim: Anaxa line-up 24,080, Herta + Hyacine 24,200, Herta + Dan Heng PT 24,600 (The Herta leading 24,360): all within
+2%, so pick whichever you like if you only do one.
 
 ## Session J: Memory of Chaos 1036 (predictions P32–P34 in `ledger.md`)
 From the final MoC run (`framework/optimizer/runs/starward-moc-1036-12.log`). Record each node through the results screen
@@ -56,18 +57,12 @@ Optional A/B: one run on current relics first (the sim says the moves are what g
 
 **J2, Node 2: Elation.** Sparxie / Yao Guang / Pearl / Silver Wolf LV.999, Pearl's Technique on **Yao Guang**. Current relics.
 
-**J3, Node 3: The Herta + Dan Heng PT, with a Head swap and an A/B on his Technique.** The Herta / Anaxa / Tribbie / Dan Heng
-PT. **The Herta aims her Enhanced Skill at the boss** every time (the optimizer's pick for this node), even when an add has more
-Interpretation. Use Dan Heng PT's Technique with **Anaxa as the overworld leader** when the fight starts (the leader becomes his
-Bondmate) unless a step says otherwise.
-1. Current relics.
-2. In the **MoC loadout**, give The Herta Head **11000**: Scholar Lost in Erudition, +15, main HP; subs SPD 4, CRIT Rate 2.9%,
-   CRIT DMG 12.3%, Break Effect 16.8% (unequipped). Replaces her Scholar Lost in Erudition Head 11649 (subs HP% 7.7%, ATK% 12.5%,
-   CRIT Rate 2.5%, CRIT DMG 11.6%), so her 4-piece stays. Screenshot her character screen, then replay. **This is the run that
-   gets the roster to full stars.**
-3. Optional: replay step 2 **without** his Technique (enter the fight without using it; anyone leads).
-This node is the noisiest one we have: in the sim the Technique helps by a cycle with the new Head but costs one with the old Head,
-so the three runs tell me how much the node really jitters.
+**J3, Node 3: The Herta + Dan Heng PT, with an A/B on his Technique.** The Herta / Anaxa / Tribbie / Dan Heng PT, **current
+relics** (no Head swap any more: after the kit fixes the sim no longer wants it). The Herta aims her Enhanced Skill as you usually do
+(most stacks and the boss are equal in the sim).
+1. Use Dan Heng PT's Technique with **The Herta as the overworld leader** when the fight starts (the leader becomes his Bondmate).
+   The sim: 10 cycles; with Anaxa leading 11–12.
+2. Optional: replay **without** his Technique (anyone leads). The sim: 12.
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (predictions P35–P37 in `ledger.md`)
 From the final AS run (`framework/optimizer/runs/starward-as-3023-4.log`, 2026-12-06; per-node error bars). **No relic
@@ -77,9 +72,8 @@ the boss mechanics off the video, so these clips are the anchors that narrow eac
 **K1, Node 2 (Guide of Withering and Decay): the widest bar (±10%), so the most valuable clip.**
 1. The Herta / Anaxa / Tribbie / Hyacine, Finality's Axiom **"Unstoppable Momentum"**. The Herta aims her Enhanced Skill
    at **the Guide** (the boss's main body in the middle; the two Long Arms of Sorrow flank it and share its HP), even when an
-   Arm has more Interpretation. The sim has the two aims 6 points apart (3,217 vs 3,211), so this is for a like-for-like
-   comparison with the sim, not because it scores more.
-2. A/B: replay with **"Innervation"** (the sim's edge for Momentum is about 10%, right at this node's bar).
+   Arm has more Interpretation. The sim scores both aims the same (3,030), so this is for a like-for-like comparison.
+2. A/B: replay with **"Innervation"** (the sim: 2,844, about 6% below Momentum, inside this node's ±10% bar).
 3. What I read from the video, so let it play out: the first hit on the Guide **before any Arm is broken** and a hit
    **after both Arms are broken** (Tenacious Resolve, AS9); the Frenzy icon on the enemies about 400 AV into a phase
    (AS8: the HUD's remaining-AV counter shows when).

@@ -27,52 +27,73 @@ Starward roster optimizer — MOC moc-1036-12, nodes moc-1036-12-node1, moc-1036
   not modelled: moc-1036-12-node3: ichor-memosprite-winged-serpent-4063010: mechanics not modelled: counter:skill05-while-whirl, charge-cancel:whirl-stacks-5, corrosion-hp-conversion
   not modelled: moc-1036-12-node3: aurumaton-spectral-envoy-2013020: mechanics not modelled: crowd-control:reverberation, conditional:skill04-on-strong-reverberation
   not modelled: moc-1036-12-node3: ichor-memosprite-judge-of-oblivion-4064010: mechanics not modelled: corrosion-hp-conversion
-  error bars: Elation MoC: sim ~1 cycle pessimistic; herta_anaxa MoC: no anchor, nominal +-1 cycle; herta_dhpt MoC: no anchor, nominal +-1 cycle; archer_fuxuan MoC: no anchor, nominal +-1 cycle; archer_hyacine MoC: no anchor, nominal +-1 cycle; archer_robin MoC: no anchor, nominal +-1 cycle; Phainon MoC: sim 1-2 cycles optimistic; herta_herta MoC: no anchor, nominal +-1 cycle; herta_herta_dhpt MoC: no anchor, nominal +-1 cycle
+  error bars: elation MoC: game = sim -2..+0 cycles (anchor node 2: sim 4, game 2; ledger 32, 42, 54), applied off its node (node 1); elation MoC: game = sim -2..+0 cycles (anchor node 2: sim 4, game 2; ledger 32, 42, 54); elation MoC: game = sim -2..+0 cycles (anchor node 2: sim 4, game 2; ledger 32, 42, 54), applied off its node (node 3); herta_anaxa MoC: no anchor, nominal +-1 cycle; herta_dhpt MoC: no anchor, nominal +-1 cycle; archer_fuxuan MoC: no anchor, nominal +-1 cycle; archer_hyacine MoC: no anchor, nominal +-1 cycle; archer_robin MoC: no anchor, nominal +-1 cycle; phainon_dhpt_sunday_sparkle MoC: game = sim +1..+3 cycles (anchor node 3: sim 8, game 11 / 10; ledger 36, 44), applied off its node (node 1); phainon_dhpt_sunday_sparkle MoC: game = sim +1..+3 cycles (anchor node 3: sim 8, game 11 / 10; ledger 36, 44), applied off its node (node 2); phainon_dhpt_sunday_sparkle MoC: game = sim +1..+3 cycles (anchor node 3: sim 8, game 11 / 10; ledger 36, 44); herta_herta MoC: no anchor, nominal +-1 cycle; herta_herta_dhpt MoC: no anchor, nominal +-1 cycle
 
-(0) Settings on current builds (75 sims, 9 s so far); best per team x node kept (ties keep the first = the scenario's own):
+(0) Settings on current builds (75 sims, 5 s so far); best per team x node kept (ties keep the first = the scenario's own):
   elation                      n1: pearl.technique_target=sw AV 230.7 (C2, game 1) | pearl.technique_target=sparxie AV 273.5 (C2, game 1) | pearl.technique_target=yaoguang AV 230.7 (C2, game 1) <-
   elation                      n2: pearl.technique_target=sw AV 416.9 (C4, game 3) | pearl.technique_target=sparxie AV 408.0 (C3, game 2) | pearl.technique_target=yaoguang AV 397.5 (C3, game 2) <-
   elation                      n3: pearl.technique_target=sw AV 242.1 (C2, game 1) | pearl.technique_target=sparxie AV 292.9 (C2, game 1) | pearl.technique_target=yaoguang AV 230.9 (C2, game 1) <-
-  herta_anaxa                  n1: the_herta.aim=most-stacks AV 1496.1 (C14, game 13) <- | the_herta.aim=boss AV 1496.1 (C14, game 13)
-  herta_anaxa                  n2: the_herta.aim=most-stacks AV 1743.6 (C17, game 16) <- | the_herta.aim=boss AV 1743.6 (C17, game 16)
-  herta_anaxa                  n3: the_herta.aim=most-stacks AV 1762.9 (C17, game 16) <- | the_herta.aim=boss AV 1762.9 (C17, game 16)
-  herta_dhpt                   n1: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1534.4 (C14, game 13) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa AV 1410.7 (C13, game 12) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1570.3 (C15, game 14) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1534.4 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa AV 1410.7 (C13, game 12) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1570.3 (C15, game 14)
-  herta_dhpt                   n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1724.9 (C17, game 16) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa AV 1789.8 (C17, game 16) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1740.5 (C17, game 16) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1724.9 (C17, game 16) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa AV 1789.8 (C17, game 16) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1740.5 (C17, game 16)
-  herta_dhpt                   n3: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1419.4 (C14, game 13) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa AV 1307.2 (C12, game 11) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1530.8 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1419.4 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa AV 1307.2 (C12, game 11) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1503.1 (C14, game 13)
+  herta_anaxa                  n1: the_herta.aim=most-stacks AV 1452.6 (C14, game 13) <- | the_herta.aim=boss AV 1452.6 (C14, game 13)
+  herta_anaxa                  n2: the_herta.aim=most-stacks AV 1857.6 (C18, game 17) <- | the_herta.aim=boss AV 1881.9 (C18, game 17)
+  herta_anaxa                  n3: the_herta.aim=most-stacks AV 1690.5 (C16, game 15) | the_herta.aim=boss AV 1658.3 (C16, game 15) <-
+  herta_dhpt                   n1: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1473.4 (C14, game 13) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa AV 1420.6 (C13, game 12) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1507.8 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1473.4 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa AV 1420.6 (C13, game 12) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1507.8 (C14, game 13)
+  herta_dhpt                   n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1695.4 (C16, game 15) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa AV 1866.6 (C18, game 17) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1752.6 (C17, game 16) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1695.4 (C16, game 15) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa AV 1866.6 (C18, game 17) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1760.0 (C17, game 16)
+  herta_dhpt                   n3: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1238.9 (C11, game 10) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa AV 1383.4 (C13, game 12) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1530.8 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1238.9 (C11, game 10) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa AV 1348.8 (C12, game 11) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1503.1 (C14, game 13)
   phainon_dhpt_sunday_sparkle  n1: dhpt.technique_bondmate=phainon AV 764.4 (C6, game 5) <- | dhpt.technique_bondmate=sunday AV 772.4 (C7, game 6) | dhpt.technique_bondmate=sparkle AV 772.4 (C7, game 6)
-  phainon_dhpt_sunday_sparkle  n2: dhpt.technique_bondmate=phainon AV 1697.0 (C16, game 15) <- | dhpt.technique_bondmate=sunday AV 2536.1 (C24, game 23) | dhpt.technique_bondmate=sparkle AV 2536.1 (C24, game 23)
-  phainon_dhpt_sunday_sparkle  n3: dhpt.technique_bondmate=phainon AV 896.6 (C8, game 7) <- | dhpt.technique_bondmate=sunday AV 1212.2 (C11, game 10) | dhpt.technique_bondmate=sparkle AV 1212.2 (C11, game 10)
-  herta_herta                  n1: the_herta.aim=most-stacks AV 2171.4 (C21, game 20) <- | the_herta.aim=boss AV 2171.4 (C21, game 20)
-  herta_herta                  n2: the_herta.aim=most-stacks AV 1997.2 (C19, game 18) <- | the_herta.aim=boss AV 2059.7 (C19, game 18)
-  herta_herta                  n3: the_herta.aim=most-stacks AV 1902.2 (C18, game 17) <- | the_herta.aim=boss AV 1902.2 (C18, game 17)
-  herta_herta_dhpt             n1: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 2153.6 (C20, game 19) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta AV 2191.1 (C21, game 20) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 2239.9 (C22, game 21) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 2153.6 (C20, game 19) | the_herta.aim=boss + dhpt.technique_bondmate=herta AV 2191.1 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 2239.9 (C22, game 21)
-  herta_herta_dhpt             n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1800.0 (C17, game 16) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta AV 1988.1 (C19, game 18) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1985.0 (C19, game 18) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1924.7 (C18, game 17) | the_herta.aim=boss + dhpt.technique_bondmate=herta AV 1962.9 (C19, game 18) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 2127.0 (C20, game 19)
-  herta_herta_dhpt             n3: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1611.0 (C15, game 14) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta AV 1669.9 (C16, game 15) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1681.4 (C16, game 15) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1611.0 (C15, game 14) | the_herta.aim=boss + dhpt.technique_bondmate=herta AV 1669.9 (C16, game 15) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1681.4 (C16, game 15)
+  phainon_dhpt_sunday_sparkle  n2: dhpt.technique_bondmate=phainon AV 1785.2 (C17, game 16) <- | dhpt.technique_bondmate=sunday AV 2536.1 (C24, game 23) | dhpt.technique_bondmate=sparkle AV 2499.9 (C24, game 23)
+  phainon_dhpt_sunday_sparkle  n3: dhpt.technique_bondmate=phainon AV 791.1 (C7, game 6) <- | dhpt.technique_bondmate=sunday AV 1212.2 (C11, game 10) | dhpt.technique_bondmate=sparkle AV 1212.2 (C11, game 10)
+  herta_herta                  n1: the_herta.aim=most-stacks AV 2147.3 (C21, game 20) <- | the_herta.aim=boss AV 2147.3 (C21, game 20)
+  herta_herta                  n2: the_herta.aim=most-stacks AV 1895.4 (C18, game 17) <- | the_herta.aim=boss AV 2106.7 (C20, game 19)
+  herta_herta                  n3: the_herta.aim=most-stacks AV 1801.4 (C17, game 16) <- | the_herta.aim=boss AV 1801.4 (C17, game 16)
+  herta_herta_dhpt             n1: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 2101.8 (C20, game 19) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta AV 2180.1 (C21, game 20) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 2151.8 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 2101.8 (C20, game 19) | the_herta.aim=boss + dhpt.technique_bondmate=herta AV 2180.1 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 2151.8 (C21, game 20)
+  herta_herta_dhpt             n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1853.2 (C17, game 16) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta AV 2009.7 (C19, game 18) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 2109.4 (C20, game 19) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1858.6 (C17, game 16) | the_herta.aim=boss + dhpt.technique_bondmate=herta AV 1924.0 (C18, game 17) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1992.7 (C19, game 18)
+  herta_herta_dhpt             n3: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta AV 1611.0 (C15, game 14) <- | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta AV 1748.1 (C17, game 16) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie AV 1650.9 (C16, game 15) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta AV 1611.0 (C15, game 14) | the_herta.aim=boss + dhpt.technique_bondmate=herta AV 1748.1 (C17, game 16) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie AV 1676.7 (C16, game 15)
+
+(0b) Setting check (review F-08): each chosen setting against the runner-up at enemy HP x 0.96 / 0.98 / 1 / 1.02 / 1.04 (current builds; a preference needs mean gain > 2 x SE and >= 1.0%; 12 s)
+  elation n1                       pearl.technique_target=yaoguang vs pearl.technique_target=sw: within steps (no preference), mean 1.84%, per scale 10.3 / 10.3 / 0.0 / -12.3 / 15.4
+  elation n2                       pearl.technique_target=yaoguang vs pearl.technique_target=sparxie: PREFERRED, mean 7.38%, per scale 73.5 / 28.5 / 10.5 / -9.1 / 55.0
+  elation n3                       pearl.technique_target=yaoguang vs pearl.technique_target=sw: PREFERRED, mean 8.73%, per scale 22.5 / 47.2 / 11.2 / 11.2 / 11.2
+  herta_anaxa n1                   the_herta.aim=most-stacks vs the_herta.aim=boss: within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0 / 0.0
+  herta_anaxa n2                   the_herta.aim=most-stacks vs the_herta.aim=boss: within steps (no preference), mean 1.13%, per scale 0.0 / -0.0 / 24.4 / 68.0 / 8.6
+  herta_anaxa n3                   the_herta.aim=boss vs the_herta.aim=most-stacks: PREFERRED, mean 2.31%, per scale 56.0 / -0.0 / 32.2 / 54.0 / 54.0
+  herta_dhpt n1                    the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa vs the_herta.aim=boss + dhpt.technique_bondmate=anaxa: within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0 / 0.0
+  herta_dhpt n2                    the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta vs the_herta.aim=boss + dhpt.technique_bondmate=the_herta: within steps (no preference), mean 0.71%, per scale 79.2 / 4.1 / 0.0 / -62.5 / 43.9
+  herta_dhpt n3                    the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta vs the_herta.aim=boss + dhpt.technique_bondmate=the_herta: within steps (no preference), mean 0.00%, per scale 0.0 / -0.0 / 0.0 / 0.0 / 0.0
+  phainon_dhpt_sunday_sparkle n1   dhpt.technique_bondmate=phainon vs dhpt.technique_bondmate=sparkle: within steps (no preference), mean 9.35%, per scale 25.0 / 3.0 / 7.9 / 147 / 192
+  phainon_dhpt_sunday_sparkle n2   dhpt.technique_bondmate=phainon vs dhpt.technique_bondmate=sparkle: PREFERRED, mean 26.22%, per scale 521 / 419 / 715 / 782 / 718
+  phainon_dhpt_sunday_sparkle n3   dhpt.technique_bondmate=phainon vs dhpt.technique_bondmate=sparkle: PREFERRED, mean 29.53%, per scale 453 / 390 / 421 / 206 / 261
+  herta_herta n1                   the_herta.aim=most-stacks vs the_herta.aim=boss: within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0 / 0.0
+  herta_herta n2                   the_herta.aim=most-stacks vs the_herta.aim=boss: within steps (no preference), mean 1.25%, per scale -46.5 / -31.3 / 211 / 81.4 / -73.9
+  herta_herta n3                   the_herta.aim=most-stacks vs the_herta.aim=boss: within steps (no preference), mean 0.78%, per scale -71.0 / 0.0 / 0.0 / 9.2 / 143
+  herta_herta_dhpt n1              the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta vs the_herta.aim=boss + dhpt.technique_bondmate=the_herta: within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0 / 0.0
+  herta_herta_dhpt n2              the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta vs the_herta.aim=boss + dhpt.technique_bondmate=the_herta: within steps (no preference), mean 2.84%, per scale -9.2 / -106 / 5.4 / 256 / 150
+  herta_herta_dhpt n3              the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta vs the_herta.aim=boss + dhpt.technique_bondmate=the_herta: within steps (no preference), mean -0.32%, per scale -0.0 / -23.5 / 0.0 / 0.0 / 0.0
+sim cache: 0 hits (0 re-checked), 180 simulated
 
 (1) Current builds, each team on each node (best setting):
   elation                      n1: AV 230.7 (C2, game 1) [pearl.technique_target=yaoguang] | n2: AV 397.5 (C3, game 2) [pearl.technique_target=yaoguang] | n3: AV 230.9 (C2, game 1) [pearl.technique_target=yaoguang]
-  herta_anaxa                  n1: AV 1496.1 (C14, game 13) [the_herta.aim=most-stacks] | n2: AV 1743.6 (C17, game 16) [the_herta.aim=most-stacks] | n3: AV 1762.9 (C17, game 16) [the_herta.aim=most-stacks]
-  herta_dhpt                   n1: AV 1410.7 (C13, game 12) [the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa] | n2: AV 1724.9 (C17, game 16) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1307.2 (C12, game 11) [the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa]
-  archer_fuxuan                n1: AV 569.7 (C5, game 4) | n2: AV 1082.8 (C10, game 9) | n3: AV 1025.1 (C9, game 8)
-  archer_hyacine               n1: AV 650.1 (C6, game 5) | n2: AV 1225.1 (C11, game 10) | n3: AV 1040.0 (C9, game 8)
+  herta_anaxa                  n1: AV 1452.6 (C14, game 13) [the_herta.aim=most-stacks] | n2: AV 1857.6 (C18, game 17) [the_herta.aim=most-stacks] | n3: AV 1658.3 (C16, game 15) [the_herta.aim=boss]
+  herta_dhpt                   n1: AV 1420.6 (C13, game 12) [the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa] | n2: AV 1695.4 (C16, game 15) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1238.9 (C11, game 10) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+  archer_fuxuan                n1: AV 569.7 (C5, game 4) | n2: AV 1040.5 (C10, game 9) | n3: AV 1025.1 (C9, game 8)
+  archer_hyacine               n1: AV 620.6 (C6, game 5) | n2: AV 1225.1 (C11, game 10) | n3: AV 1087.0 (C10, game 9)
   archer_robin                 n1: AV 318.3 (C3, game 2) | n2: NOT CLEARED (63% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (72% of reported HP dealt, waves 1/2) 4 DOWNED
-  phainon_dhpt_sunday_sparkle  n1: AV 764.4 (C6, game 5) [dhpt.technique_bondmate=phainon] | n2: AV 1697.0 (C16, game 15) [dhpt.technique_bondmate=phainon] | n3: AV 896.6 (C8, game 7) [dhpt.technique_bondmate=phainon]
-  herta_herta                  n1: AV 2171.4 (C21, game 20) [the_herta.aim=most-stacks] | n2: AV 1997.2 (C19, game 18) [the_herta.aim=most-stacks] | n3: AV 1902.2 (C18, game 17) [the_herta.aim=most-stacks]
-  herta_herta_dhpt             n1: AV 2153.6 (C20, game 19) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: AV 1800.0 (C17, game 16) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1611.0 (C15, game 14) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+  phainon_dhpt_sunday_sparkle  n1: AV 764.4 (C6, game 5) [dhpt.technique_bondmate=phainon] | n2: AV 1785.2 (C17, game 16) [dhpt.technique_bondmate=phainon] | n3: AV 791.1 (C7, game 6) [dhpt.technique_bondmate=phainon]
+  herta_herta                  n1: AV 2147.3 (C21, game 20) [the_herta.aim=most-stacks] | n2: AV 1895.4 (C18, game 17) [the_herta.aim=most-stacks] | n3: AV 1801.4 (C17, game 16) [the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: AV 2101.8 (C20, game 19) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: AV 1853.2 (C17, game 16) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1611.0 (C15, game 14) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
 
 Rosters on current builds (best assignment of each roster):
-  15 cycles (cleared, 3 cycle(s) over 12; 315.8 AV short of 12)  (2+2+11; game 12-17 cycles)   n1 archer_robin, n2 elation, n3 herta_dhpt
-  17 cycles (cleared, 5 cycle(s) over 12; 557.2 AV short of 12)  (4+2+11; game 14-19 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
-  18 cycles (cleared, 6 cycle(s) over 12; 629.3 AV short of 12)  (2+2+14; game 15-20 cycles)   n1 archer_robin, n2 elation, n3 herta_herta_dhpt
-  18 cycles (cleared, 6 cycle(s) over 12; 647.7 AV short of 12)  (5+2+11; game 15-20 cycles)   n1 archer_hyacine, n2 elation, n3 herta_dhpt
-  19 cycles (cleared, 7 cycle(s) over 12; 642.9 AV short of 12)  (2+16+1; game 16-21 cycles)   n1 archer_robin, n2 herta_anaxa, n3 elation
-  20 cycles (cleared, 8 cycle(s) over 12; 861.0 AV short of 12)  (4+2+14; game 17-22 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
-  21 cycles (cleared, 9 cycle(s) over 12; 896.4 AV short of 12)  (2+18+1; game 18-23 cycles)   n1 archer_robin, n2 herta_herta, n3 elation
-  21 cycles (cleared, 9 cycle(s) over 12; 874.6 AV short of 12)  (4+16+1; game 18-23 cycles)   n1 archer_fuxuan, n2 herta_anaxa, n3 elation   <- current roster
-  21 cycles (cleared, 9 cycle(s) over 12; 961.0 AV short of 12)  (5+2+14; game 18-23 cycles)   n1 archer_hyacine, n2 elation, n3 herta_herta_dhpt
-  22 cycles (cleared, 10 cycle(s) over 12; 974.6 AV short of 12) (5+16+1; game 21-25 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_anaxa, n3 elation
-  23 cycles (cleared, 11 cycle(s) over 12; 1128.1 AV short of 12) (4+18+1; game 20-25 cycles)   n1 archer_fuxuan, n2 herta_herta, n3 elation
-  24 cycles (cleared, 12 cycle(s) over 12; 1228.1 AV short of 12) (5+18+1; game 23-27 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_herta, n3 elation
+  14 cycles (cleared, 2 cycle(s) over 12; 48.4 AV short of 12)   (2+2+10; game 11-15 cycles)   n1 archer_robin, n2 elation, n3 herta_dhpt
+  16 cycles (cleared, 4 cycle(s) over 12; 197.4 AV short of 12)  (4+2+10; game 13-17 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
+  17 cycles (cleared, 5 cycle(s) over 12; 240.1 AV short of 12)  (5+2+10; game 14-18 cycles)   n1 archer_hyacine, n2 elation, n3 herta_dhpt
+  18 cycles (cleared, 6 cycle(s) over 12; 393.1 AV short of 12)  (2+2+14; game 15-19 cycles)   n1 archer_robin, n2 elation, n3 herta_herta_dhpt
+  19 cycles (cleared, 7 cycle(s) over 12; 440.3 AV short of 12)  (2+2+15; game 16-20 cycles)   n1 archer_robin, n2 elation, n3 herta_anaxa
+  20 cycles (cleared, 8 cycle(s) over 12; 499.2 AV short of 12)  (2+17+1; game 17-21 cycles)   n1 archer_robin, n2 herta_herta, n3 elation
+  20 cycles (cleared, 8 cycle(s) over 12; 561.4 AV short of 12)  (4+2+14; game 17-21 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
+  21 cycles (cleared, 9 cycle(s) over 12; 608.7 AV short of 12)  (4+2+15; game 18-22 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_anaxa   <- current roster
+  21 cycles (cleared, 9 cycle(s) over 12; 612.2 AV short of 12)  (5+2+14; game 18-22 cycles)   n1 archer_hyacine, n2 elation, n3 herta_herta_dhpt
+  21 cycles (cleared, 9 cycle(s) over 12; 624.3 AV short of 12)  (13+2+6; game 20-24 cycles)   n1 herta_anaxa, n2 elation, n3 phainon_dhpt_sunday_sparkle
+  22 cycles (cleared, 10 cycle(s) over 12; 667.5 AV short of 12) (4+17+1; game 19-23 cycles)   n1 archer_fuxuan, n2 herta_herta, n3 elation
+  23 cycles (cleared, 11 cycle(s) over 12; 862.2 AV short of 12) (5+17+1; game 22-26 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_herta, n3 elation
   not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
   not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
   not fieldable: elation + herta_anaxa + herta_herta: The Herta is in 2 teams of the roster (herta_anaxa, herta_herta): a character can be fielded once
@@ -80,173 +101,195 @@ Rosters on current builds (best assignment of each roster):
   not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
   not fieldable: elation + herta_dhpt + herta_herta: The Herta is in 2 teams of the roster (herta_dhpt, herta_herta): a character can be fielded once
 
-(2) Proxy weights: 1404 probe builds in 64 s
+(2) Proxy weights: 1404 probe builds in 35 s
   setting changed on the optimized build: elation@n1 pearl.technique_target=yaoguang -> pearl.technique_target=sw
-  setting changed on the optimized build: herta_dhpt@n3 the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa -> the_herta.aim=boss + dhpt.technique_bondmate=anaxa
-    searched 27 team x node entries in 234 s (3988 team builds simulated so far, SPD floor on)
+  setting changed on the optimized build: herta_dhpt@n2 the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta -> the_herta.aim=boss + dhpt.technique_bondmate=the_herta
+    searched 27 team x node entries in 121 s (4075 team builds simulated so far, SPD floor on)
 
 Each team x node optimized on its own (whole account available; current -> optimized [setting]):
   elation                      n1: AV 230.7 (C2, game 1) -> AV 218.5 (C2, game 1) [pearl.technique_target=sw] | n2: AV 397.5 (C3, game 2) -> AV 377.1 (C3, game 2) [pearl.technique_target=yaoguang] | n3: AV 230.9 (C2, game 1) -> AV 204.1 (C1, game 0) [pearl.technique_target=yaoguang]
-  herta_anaxa                  n1: AV 1496.1 (C14, game 13) -> AV 1410.1 (C13, game 12) [the_herta.aim=most-stacks] | n2: AV 1743.6 (C17, game 16) -> AV 1582.3 (C15, game 14) [the_herta.aim=most-stacks] | n3: AV 1762.9 (C17, game 16) -> AV 1539.2 (C14, game 13) [the_herta.aim=most-stacks]
-  herta_dhpt                   n1: AV 1410.7 (C13, game 12) -> AV 1410.7 (C13, game 12) [the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa] | n2: AV 1724.9 (C17, game 16) -> AV 1629.8 (C16, game 15) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1307.2 (C12, game 11) -> AV 1191.3 (C11, game 10) [the_herta.aim=boss + dhpt.technique_bondmate=anaxa]
-  archer_fuxuan                n1: AV 569.7 (C5, game 4) -> AV 537.2 (C4, game 3) | n2: AV 1082.8 (C10, game 9) -> AV 923.2 (C9, game 8) | n3: AV 1025.1 (C9, game 8) -> AV 916.2 (C8, game 7)
-  archer_hyacine               n1: AV 650.1 (C6, game 5) -> AV 580.7 (C4, game 3) | n2: AV 1225.1 (C11, game 10) -> AV 1058.8 (C10, game 9) | n3: AV 1040.0 (C9, game 8) -> AV 834.8 (C7, game 6)
+  herta_anaxa                  n1: AV 1452.6 (C14, game 13) -> AV 1411.7 (C13, game 12) [the_herta.aim=most-stacks] | n2: AV 1857.6 (C18, game 17) -> AV 1597.2 (C15, game 14) [the_herta.aim=most-stacks] | n3: AV 1658.3 (C16, game 15) -> AV 1493.4 (C14, game 13) [the_herta.aim=boss]
+  herta_dhpt                   n1: AV 1420.6 (C13, game 12) -> AV 1320.7 (C12, game 11) [the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa] | n2: AV 1695.4 (C16, game 15) -> AV 1556.3 (C15, game 14) [the_herta.aim=boss + dhpt.technique_bondmate=the_herta] | n3: AV 1238.9 (C11, game 10) -> AV 1229.0 (C12, game 11) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+  archer_fuxuan                n1: AV 569.7 (C5, game 4) -> AV 546.4 (C4, game 3) | n2: AV 1040.5 (C10, game 9) -> AV 1040.5 (C10, game 9) | n3: AV 1025.1 (C9, game 8) -> AV 818.6 (C7, game 6)
+  archer_hyacine               n1: AV 620.6 (C6, game 5) -> AV 512.1 (C4, game 3) | n2: AV 1225.1 (C11, game 10) -> AV 985.5 (C9, game 8) | n3: AV 1087.0 (C10, game 9) -> AV 798.5 (C7, game 6)
   archer_robin                 n1: AV 318.3 (C3, game 2) -> AV 233.5 (C1, game 0) | n2: NOT CLEARED (63% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (63% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (72% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (96% of reported HP dealt, waves 1/2) 4 DOWNED
-  phainon_dhpt_sunday_sparkle  n1: AV 764.4 (C6, game 5) -> AV 535.1 (C5, game 4) [dhpt.technique_bondmate=phainon] | n2: AV 1697.0 (C16, game 15) -> AV 1664.7 (C16, game 15) [dhpt.technique_bondmate=phainon] | n3: AV 896.6 (C8, game 7) -> AV 760.2 (C7, game 6) [dhpt.technique_bondmate=phainon]
-  herta_herta                  n1: AV 2171.4 (C21, game 20) -> AV 1834.9 (C17, game 16) [the_herta.aim=most-stacks] | n2: AV 1997.2 (C19, game 18) -> AV 1815.0 (C17, game 16) [the_herta.aim=most-stacks] | n3: AV 1902.2 (C18, game 17) -> AV 1709.6 (C16, game 15) [the_herta.aim=most-stacks]
-  herta_herta_dhpt             n1: AV 2153.6 (C20, game 19) -> AV 1998.9 (C19, game 18) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: AV 1800.0 (C17, game 16) -> AV 1728.3 (C16, game 15) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1611.0 (C15, game 14) -> AV 1428.1 (C13, game 12) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+  phainon_dhpt_sunday_sparkle  n1: AV 764.4 (C6, game 5) -> AV 622.0 (C5, game 4) [dhpt.technique_bondmate=phainon] | n2: AV 1785.2 (C17, game 16) -> AV 1652.3 (C16, game 15) [dhpt.technique_bondmate=phainon] | n3: AV 791.1 (C7, game 6) -> AV 706.6 (C6, game 5) [dhpt.technique_bondmate=phainon]
+  herta_herta                  n1: AV 2147.3 (C21, game 20) -> AV 2036.5 (C19, game 18) [the_herta.aim=most-stacks] | n2: AV 1895.4 (C18, game 17) -> AV 1862.4 (C18, game 17) [the_herta.aim=most-stacks] | n3: AV 1801.4 (C17, game 16) -> AV 1754.1 (C16, game 15) [the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: AV 2101.8 (C20, game 19) -> AV 2101.8 (C20, game 19) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: AV 1853.2 (C17, game 16) -> AV 1800.0 (C17, game 16) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: AV 1611.0 (C15, game 14) -> AV 1470.6 (C14, game 13) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
 
 Rosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):
-  12 cycles (full stars (<=12 cycles))                           (0+2+10; game 10-14 cycles)   n1 archer_robin, n2 elation, n3 herta_dhpt
-  14 cycles (cleared, 2 cycle(s) over 12; 227.1 AV short of 12)  (0+2+12; game 12-16 cycles)   n1 archer_robin, n2 elation, n3 herta_herta_dhpt
-  14 cycles (cleared, 2 cycle(s) over 12; 232.3 AV short of 12)  (0+14+0; game 13-16 cycles)   n1 archer_robin, n2 herta_anaxa, n3 elation
-  15 cycles (cleared, 3 cycle(s) over 12; 341.3 AV short of 12)  (3+2+10; game 12-17 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
-  15 cycles (cleared, 3 cycle(s) over 12; 341.3 AV short of 12)  (3+2+10; game 12-17 cycles)   n1 archer_hyacine, n2 elation, n3 herta_dhpt
-  16 cycles (cleared, 4 cycle(s) over 12; 465.0 AV short of 12)  (0+16+0; game 15-18 cycles)   n1 archer_robin, n2 herta_herta, n3 elation
-  17 cycles (cleared, 5 cycle(s) over 12; 578.1 AV short of 12)  (3+2+12; game 14-19 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
-  17 cycles (cleared, 5 cycle(s) over 12; 578.1 AV short of 12)  (3+2+12; game 14-19 cycles)   n1 archer_hyacine, n2 elation, n3 herta_herta_dhpt
-  17 cycles (cleared, 5 cycle(s) over 12; 532.3 AV short of 12)  (3+14+0; game 15-19 cycles)   n1 archer_fuxuan, n2 herta_anaxa, n3 elation   <- current roster
-  18 cycles (cleared, 6 cycle(s) over 12; 617.4 AV short of 12)  (4+14+0; game 18-21 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_anaxa, n3 elation
-  19 cycles (cleared, 7 cycle(s) over 12; 765.0 AV short of 12)  (3+16+0; game 17-21 cycles)   n1 archer_fuxuan, n2 herta_herta, n3 elation
-  20 cycles (cleared, 8 cycle(s) over 12; 850.1 AV short of 12)  (4+16+0; game 20-23 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_herta, n3 elation
+  13 cycles (cleared, 1 cycle(s) over 12; 11.7 AV short of 12)   (0+2+11; game 10-14 cycles)   n1 archer_robin, n2 elation, n3 herta_dhpt
+  14 cycles (cleared, 2 cycle(s) over 12; 97.2 AV short of 12)   (0+14+0; game 13-15 cycles)   n1 archer_robin, n2 herta_anaxa, n3 elation
+  15 cycles (cleared, 3 cycle(s) over 12; 129.3 AV short of 12)  (0+2+13; game 12-16 cycles)   n1 archer_robin, n2 elation, n3 herta_herta_dhpt
+  16 cycles (cleared, 4 cycle(s) over 12; 137.1 AV short of 12)  (3+2+11; game 13-17 cycles)   n1 archer_hyacine, n2 elation, n3 herta_dhpt
+  16 cycles (cleared, 4 cycle(s) over 12; 136.0 AV short of 12)  (3+2+11; game 13-17 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
+  17 cycles (cleared, 5 cycle(s) over 12; 343.6 AV short of 12)  (3+14+0; game 15-18 cycles)   n1 archer_fuxuan, n2 herta_anaxa, n3 elation   <- current roster
+  17 cycles (cleared, 5 cycle(s) over 12; 362.4 AV short of 12)  (0+17+0; game 16-18 cycles)   n1 archer_robin, n2 herta_herta, n3 elation
+  18 cycles (cleared, 6 cycle(s) over 12; 419.2 AV short of 12)  (4+14+0; game 18-21 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_anaxa, n3 elation
+  18 cycles (cleared, 6 cycle(s) over 12; 341.4 AV short of 12)  (3+2+13; game 15-19 cycles)   n1 archer_hyacine, n2 elation, n3 herta_herta_dhpt
+  18 cycles (cleared, 6 cycle(s) over 12; 375.7 AV short of 12)  (3+2+13; game 15-19 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_herta_dhpt
+  20 cycles (cleared, 8 cycle(s) over 12; 608.8 AV short of 12)  (3+17+0; game 18-21 cycles)   n1 archer_fuxuan, n2 herta_herta, n3 elation
+  21 cycles (cleared, 9 cycle(s) over 12; 684.4 AV short of 12)  (4+17+0; game 21-24 cycles)   n1 phainon_dhpt_sunday_sparkle, n2 herta_herta, n3 elation
 
 (3) Joint re-optimization of 4 rosters (relics exclusive inside each roster), SPD floor, then phase B without it
+  WARNING archer_fuxuan / herta_anaxa / elation: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
   WARNING archer_robin / elation / herta_dhpt: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
-  WARNING archer_robin / elation / herta_herta_dhpt: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
+  WARNING archer_robin / elation / herta_dhpt: herta_dhpt/dhpt starts the joint search below the account's SPD (153.53 -> 153.23); its floor is the start's
   WARNING archer_robin / herta_anaxa / elation: elation/sw starts the joint search below the account's SPD (196.03 -> 195.23); its floor is the start's
-    149 s
-sim cache: 0 hits (0 re-checked), 390 simulated
+  WARNING archer_robin / elation / herta_herta_dhpt: elation/sw starts the joint search below the account's SPD (196.03 -> 195.53); its floor is the start's
+    69 s
+sim cache: 25 hits (0 re-checked), 850 simulated
 
-(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (37 s)
+(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (42 s)
 
 ==============================================================================================================
 Roster node 1: archer_fuxuan, node 2: herta_anaxa [the_herta.aim=most-stacks], node 3: elation [pearl.technique_target=yaoguang]
 ==============================================================================================================
                                  node 1: archer_fuxuan    node 2: herta_anaxa      node 3: elation         
-  current builds                 AV 569.7 (C5, game 4)    AV 1743.6 (C17, game 16) AV 230.9 (C2, game 1)    total 21 cycles (cleared, 9 cycle(s) over 12; 874.6 AV short of 12)
-  merged team-by-team optima     AV 537.2 (C4, game 3)    AV 1582.3 (C15, game 14) AV 221.3 (C1, game 0)    total 17 cycles (cleared, 5 cycle(s) over 12; 532.3 AV short of 12)
-  joint, SPD floor (recommended) AV 537.2 (C4, game 3)    AV 1582.3 (C15, game 14) AV 227.7 (C1, game 0)    total 17 cycles (cleared, 5 cycle(s) over 12; 532.3 AV short of 12)
-  + SPD-lowering moves           AV 537.2 (C4, game 3)    AV 1582.3 (C15, game 14) AV 205.8 (C1, game 0)    total 17 cycles (cleared, 5 cycle(s) over 12; 532.3 AV short of 12)
-  error bars: current game 18-23 cycles; recommended game 15-19 cycles
-  build verdict: RECOMMEND: gain 4 cycle(s) vs bar 1 cycle(s) [unvalidated bar] (teams changed: archer_fuxuan, herta_anaxa, elation)
-  relic conflicts resolved at the joint start: elation/yaoguang Hands wanted 24113, got 18809; elation/yaoguang Head wanted 13235, got 25145
+  current builds                 AV 569.7 (C5, game 4)    AV 1857.6 (C18, game 17) AV 230.9 (C2, game 1)    total 22 cycles (cleared, 10 cycle(s) over 12; 629.7 AV short of 12)
+  merged team-by-team optima     AV 546.4 (C4, game 3)    AV 1597.2 (C15, game 14) AV 226.5 (C2, game 1)    total 18 cycles (cleared, 6 cycle(s) over 12; 343.6 AV short of 12)
+  joint, SPD floor (recommended) AV 569.7 (C5, game 4)    AV 1653.4 (C15, game 14) AV 224.2 (C1, game 0)    total 18 cycles (cleared, 6 cycle(s) over 12; 423.2 AV short of 12)
+  + SPD-lowering moves           AV 569.7 (C5, game 4)    AV 1474.1 (C13, game 12) AV 222.7 (C1, game 0)    total 16 cycles (cleared, 4 cycle(s) over 12; 243.8 AV short of 12)
+  error bars: current game 19-23 cycles; recommended game 16-19 cycles
+  build verdict: RECOMMEND: gain 4 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: herta_anaxa, elation); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
+  relic conflicts resolved at the joint start: elation/yaoguang Head wanted 13235, got 25145; elation/sw Planar Sphere wanted 23301, got 8321
   search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster minus cost lost per HP scale; 16 builds):
-  KEPT     herta_anaxa/anaxa Hands 14577→24113 + elation/yaoguang Hands 24113→18809: mean 19.18%, per scale 20,201 / 10,026 / 19,384 / 10,398 / 20,251
-  KEPT     archer_fuxuan/sparkle Link Rope 11483→25705: mean 8.37%, per scale -314 / 9,427 / 9,781 / 9,684 / 9,958
-  KEPT     elation/yaoguang Planar Sphere 25310→8321: mean 5.67%, per scale 1.0 / 1.0 / 9,055 / 8,959 / 8,701
-  DROPPED  elation/yaoguang Body 25381→19223: mean 0.01%, per scale 0.0 / -12.3 / 15.4 / 15.4 / 15.4
-  DROPPED  elation/yaoguang Head 25265→25145: mean 0.00%, per scale 0.9 / 0.9 / 6.5 / 6.5 / 6.5
+Benefit check (each move undone; roster minus cost lost per HP scale; 91 builds):
+  KEPT     herta_anaxa/anaxa Hands 14577→18577: mean 20.99%, per scale 10,093 / 30,203 / 20,136 / 20,127 / 10,101
+  KEPT     herta_anaxa/hyacine Body 16467→20026: mean 10.99%, per scale 15.8 / 10,139 / 20,097 / 20,115 / 11.5
+  KEPT     herta_anaxa/hyacine Feet 25752→12191: mean 12.73%, per scale 10,101 / 10,045 / 31.3 / 20,115 / 10,127
+  KEPT     herta_anaxa/hyacine Planar Sphere 19606→8321: mean 15.27%, per scale 19,558 / 10,139 / 10,034 / 20,124 / -9.1
+  KEPT     elation/yaoguang Head 25265→25145: mean 6.80%, per scale 0.9 / 0.9 / 10,007 / 10,007 / 10,007
+  DROPPED  archer_fuxuan/rin Planar Sphere 23413→23653: mean -3.01%, per scale -9,420 / -0.0 / -0.0 / -15.6 / 10.1
+  DROPPED  herta_anaxa/anaxa Body 22875→19223: mean -0.46%, per scale 10,088 / 10,010 / 20,140 / -10,063 / -30,250
+  DROPPED  herta_anaxa/hyacine Hands 16447→12162: mean -5.40%, per scale -10,058 / -10,089 / -26.4 / -0.0 / -0.0
+  DROPPED  elation/sw Hands 19296→18423: mean 0.00%, per scale 1.7 / 1.7 / 1.5 / 1.5 / 1.5
+  DROPPED  herta_anaxa/anaxa Head 6192→28203 + archer_fuxuan/rin Head 28203→6192: mean 0.84%, per scale 9,420 / -10,046 / -31.1 / 3.0 / 2.6
+  DROPPED  herta_anaxa/tribbie Feet 9170→14764: mean -4.07%, per scale -19,559 / 10,075 / 31.1 / 0.0 / -0.0
+  DROPPED  herta_anaxa/tribbie Planar Sphere 16614→23302: mean 5.46%, per scale 9,392 / 35.8 / 65.8 / -12.8 / 10,072
+  DROPPED  herta_anaxa/tribbie Hands 15558→8584: mean -1.95%, per scale 731 / -10,120 / 0.0 / 12.8 / 0.0
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
    +0.00%  archer_fuxuan/archer: Head: 28959 -> 11591 (Self-Enshrouded Recluse)   [below 0.5%]
            archer_fuxuan/archer Head 28959→11591
-   +0.00%  archer_fuxuan/rin: Feet: 28136 -> 28449 (Genius of Brilliant Stars)   [below 0.5%]
-           archer_fuxuan/rin Feet 28136→28449
+  +18.82%  archer_fuxuan/rin: Planar Sphere: 23413 -> 23653 (Sprightly Vonwacq)
+           archer_fuxuan/rin Planar Sphere 23413→23653; elation/yaoguang Planar Sphere 23653→23413   [archer_fuxuan/rin SPD 143.1→150.6, elation/yaoguang SPD 199.9→192.4]
    +0.00%  archer_fuxuan/sparkle: Head: 13450 -> 11740 (Sacerdos' Relived Ordeal)   [below 0.5%]
            archer_fuxuan/sparkle Head 13450→11740
-   +0.00%  archer_fuxuan/sparkle: Planar Sphere: 14266 -> 23302 (Punklorde Stage Zero)   [below 0.5%]
-           archer_fuxuan/sparkle Planar Sphere 14266→23302
+   +0.00%  archer_fuxuan/sparkle: Planar Sphere: 14266 -> 27318 (Lushaka, the Sunken Seas)   [below 0.5%]
+           archer_fuxuan/sparkle Planar Sphere 14266→27318
+  +21.16%  herta_anaxa/hyacine: Body: 16467 -> 20026 (Warrior Goddess of Sun and Thunder)
+           herta_anaxa/hyacine Body 16467→20026   [herta_anaxa/hyacine SPD 198.7→201.0]
    +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
            elation/sparxie Feet 18689→18578
-   +0.03%  elation/yaoguang: Body: 25381 -> 19223 (Diviner of Distant Reach)   [below 0.5%]
-           elation/yaoguang Body 25381→19223   [elation/yaoguang SPD 195.9→196.2]
+   +0.00%  elation/sparxie: Link Rope: 25608 -> 27744 (Tengoku@Livestream)   [below 0.5%]
+           elation/sparxie Link Rope 25608→27744; archer_fuxuan/archer Link Rope 27744→25608
    +0.00%  elation/yaoguang: Feet: 17911 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
            elation/yaoguang Feet 17911→18471
    +0.00%  elation/pearl: Link Rope: 14634 -> 15129 (Broken Keel)   [below 0.5%]
            elation/pearl Link Rope 14634→15129
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_fuxuan/archer Head 11591→28959; archer_fuxuan/rin Feet 28449→28136; archer_fuxuan/sparkle Head 11740→13450; archer_fuxuan/sparkle Planar Sphere 23302→14266; elation/sparxie Feet 18578→18689; elation/yaoguang Feet 18471→17911; elation/pearl Link Rope 15129→14634
+   +0.00%  elation/sw: Hands: 19296 -> 18423 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sw Hands 19296→18423   [elation/sw SPD 195.5→202.4]
+   +0.00%  archer_fuxuan/archer: Hands: 28979 -> 20422 (Ever-Glorious Magical Girl)   [below 0.5%]
+           archer_fuxuan/archer Hands 28979→20422
+   +0.03%  archer_fuxuan/rin: 4-pc Eagle of Twilight Line   [below 0.5%]
+           archer_fuxuan/rin Head 28203→6192; herta_anaxa/anaxa Head 6192→28203; archer_fuxuan/rin Hands 28181→14577; archer_fuxuan/rin Body 27592→6232; archer_fuxuan/rin Feet 28136→8139   [archer_fuxuan/rin SPD 150.6→159.8, herta_anaxa/anaxa SPD 151.9→152.2]
+   +0.00%  archer_fuxuan/sparkle: Planar Sphere: 27318 -> 19606 (Giant Tree of Rapt Brooding)   [below 0.5%]
+           archer_fuxuan/sparkle Planar Sphere 27318→19606
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_fuxuan/archer Head 11591→28959; archer_fuxuan/archer Link Rope 25608→27744; elation/sparxie Link Rope 27744→25608; archer_fuxuan/rin Hands 14577→28181; archer_fuxuan/rin Body 6232→27592; archer_fuxuan/rin Feet 8139→28136; archer_fuxuan/sparkle Head 11740→13450; archer_fuxuan/sparkle Planar Sphere 19606→14266; archer_fuxuan/sparkle Link Rope 17648→11483; elation/sparxie Feet 18578→18689; elation/yaoguang Feet 18471→17911; elation/yaoguang Planar Sphere 23413→25310; elation/pearl Link Rope 15129→14634; elation/sw Planar Sphere 8321→23301; herta_anaxa/hyacine Planar Sphere 23301→8321; archer_fuxuan/archer Hands 20422→28979
 
 Recommended relics (* = changed from the account now):
   archer_fuxuan/archer (Archer) — unchanged
   archer_fuxuan/rin (Rin Tohsaka) — unchanged
-  archer_fuxuan/sparkle (Sparkle)
-      Head           13450  Sacerdos' Relived Ordeal · HP 705.6 · +15 · ATK% 8.2, CR 5.8, CD 11.7, RES 8.2
-      Hands          11699  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · ATK% 8.6, CR 6.2, CD 19.4, EHR 3.9
-      Body           17456  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP 38.1, DEF 36.0, ATK% 8.6, BE 16.8
-      Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
-      Planar Sphere  14266  Lushaka, the Sunken Seas · HP% 43.2 · +15 · ATK% 6.9, CR 2.9, CD 17.5, EHR 7.3
-    * Link Rope      25705  Penacony, Land of the Dreams · Energy Regeneration Rate 19.4 · +15 · ATK% 4.3, SPD 6.9, CD 16.8, EHR 8.2   (unequipped)
+  archer_fuxuan/sparkle (Sparkle) — unchanged
   archer_fuxuan/fuxuan (Fu Xuan) — unchanged
   herta_anaxa/the_herta (The Herta) — unchanged
   herta_anaxa/anaxa (Anaxa)
       Head            6192  Eagle of Twilight Line · HP 705.6 · +15 · SPD 6.3, CR 5.8, RES 8.2, BE 5.8
-    * Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8   (from elation/yaoguang)
+    * Hands          18577  Ever-Glorious Magical Girl · ATK 352.8 · +15 · DEF 19.1, SPD 4.9, BE 6.5, CD 24.0   (unequipped)
       Body           22875  Eagle of Twilight Line · CRIT Rate 32.4 · +15 · CD 18.1, RES 8.2, BE 5.2, ATK 40.2
       Feet            8307  Eagle of Twilight Line · SPD 25.0 · +15 · HP 33.9, DEF% 4.9, CR 8.4, BE 16.8
       Planar Sphere   6008  Izumo Gensei and Takama Divine Realm · Wind DMG Boost 38.9 · +15 · ATK 21.2, SPD 4.6, CD 22.0, EHR 4.3
       Link Rope       5993  Izumo Gensei and Takama Divine Realm · Energy Regeneration Rate 19.4 · +15 · HP% 7.8, SPD 6.9, CR 5.8, CD 6.5
   herta_anaxa/tribbie (Tribbie) — unchanged
-  herta_anaxa/hyacine (Hyacine) — unchanged
+  herta_anaxa/hyacine (Hyacine)
+      Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1
+      Hands          16447  Warrior Goddess of Sun and Thunder · ATK 352.8 · +15 · HP 72.0, ATK% 4.3, SPD 2.3, CD 22.0
+    * Body           20026  Warrior Goddess of Sun and Thunder · CRIT Rate 5.2 · +0 · HP% 3.5, SPD 2.3, CD 5.2   (unequipped)
+    * Feet           12191  Warrior Goddess of Sun and Thunder · SPD 25.0 · +15 · ATK 16.9, DEF% 15.7, CR 5.5, CD 11.7   (unequipped)
+    * Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5   (unequipped)
+      Link Rope       7871  Giant Tree of Rapt Brooding · Energy Regeneration Rate 19.4 · +15 · SPD 9.8, RES 3.9, BE 11.7, ATK% 3.9
   elation/sparxie (Sparxie) — unchanged
   elation/yaoguang (Yao Guang)
-      Head           25265  Diviner of Distant Reach · HP 705.6 · +15 · DEF 21.2, CD 29.2, RES 3.9, BE 11.0
-    * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
+    * Head           25145  Diviner of Distant Reach · HP 705.6 · +15 · ATK% 8.2, SPD 7.5, BE 10.4, HP% 3.9   (unequipped)
+      Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8
       Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2
       Feet           17911  Diviner of Distant Reach · SPD 25.0 · +15 · HP 33.9, DEF 55.0, ATK% 3.5, CD 23.3
-    * Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5   (unequipped)
+      Planar Sphere  25310  Sprightly Vonwacq · HP% 43.2 · +15 · CR 2.9, CD 16.8, EHR 6.9, BE 17.5
       Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1
   elation/pearl (Pearl) — unchanged
   elation/sw (Silver Wolf LV.999) — unchanged
 Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
-  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 25705
-    HP                                     5781  →  4766
-    ATK                                    1606  →  1647
-    DEF                                    1108  →  937
-    SPD                     134  (exact 134.39)  →  138  (exact 138.99)
-    CRIT DMG            215.9%  (exact 215.912)  →  222.3%  (exact 222.392)
-    Break Effect          27.8%  (exact 27.864)  →  22.6%  (exact 22.680)
-    Effect Hit Rate       11.2%  (exact 11.232)  →  19.4%  (exact 19.440)
-    Energy Regen            5.0%  (exact 5.000)  →  19.4%  (exact 19.439)
-  Anaxa — re-run: node ../relics/dist/predict.js --char "1405" --equip 24113
-    HP                                     3004  →  3087
+  Anaxa — re-run: node ../relics/dist/predict.js --char "1405" --equip 18577
     ATK                                    2136  →  1992
-    DEF                                     970  →  948
-    SPD                     147  (exact 147.03)  →  151  (exact 151.33)
-    Effect RES            19.8%  (exact 19.872)  →  24.1%  (exact 24.192)
-  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 18809,8321
-    HP                                     4170  →  4139
-    ATK                                    1403  →  1420
-    DEF                                    1277  →  1409
-    SPD                     184  (exact 184.87)  →  188  (exact 188.37)
-    CRIT Rate             59.0%  (exact 59.016)  →  59.3%  (exact 59.340)
-    CRIT DMG            136.1%  (exact 136.184)  →  119.3%  (exact 119.336)
-    Break Effect          28.5%  (exact 28.512)  →  11.0%  (exact 11.016)
-    Effect Hit Rate         6.9%  (exact 6.912)  →  0.0%  (exact 0.000)
-    Effect RES            31.1%  (exact 31.104)  →  30.2%  (exact 30.240)
+    DEF                                     970  →  950
+    SPD                     147  (exact 147.03)  →  144  (exact 144.73)
+    CRIT DMG              96.6%  (exact 96.656)  →  120.6%  (exact 120.632)
+    Break Effect          27.8%  (exact 27.864)  →  34.3%  (exact 34.344)
+    Effect RES            19.8%  (exact 19.872)  →  16.4%  (exact 16.416)
+  Hyacine — re-run: node ../relics/dist/predict.js --char "1409" --equip 20026,12191,8321
+    HP                                     4517  →  4298
+    ATK                                    1345  →  1379
+    DEF                                    1146  →  1338
+    SPD                     176  (exact 176.03)  →  200  (exact 200.23)
+    CRIT Rate             14.0%  (exact 14.072)  →  24.7%  (exact 24.764)
+    CRIT DMG            112.8%  (exact 112.856)  →  88.8%  (exact 88.880)
+    Break Effect          23.3%  (exact 23.328)  →  11.6%  (exact 11.664)
+    Effect Hit Rate         7.3%  (exact 7.344)  →  0.0%  (exact 0.000)
+    Outgoing Healing      34.5%  (exact 34.561)  →  0.0%  (exact 0.000)
+  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 25145
+    HP                                     4170  →  4260
+    ATK                                    1403  →  1484
+    DEF                                    1277  →  1256
+    SPD                     184  (exact 184.87)  →  192  (exact 192.37)
+    CRIT DMG            136.1%  (exact 136.184)  →  107.0%  (exact 107.024)
+    Break Effect          28.5%  (exact 28.512)  →  27.8%  (exact 27.864)
+    Effect RES            31.1%  (exact 31.104)  →  27.2%  (exact 27.216)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  elation/yaoguang: Head 25265→25145; Body 25381→19223   [SPD 188.37 → 196.17]
+  archer_fuxuan/rin: Head 28203→6192; Planar Sphere 23413→23653   [SPD 143.13 → 150.33]
+  herta_anaxa/anaxa: Head 6192→28203; Body 22875→19223   [SPD 144.73 → 152.23]
+  herta_anaxa/tribbie: Hands 15558→8584; Feet 9170→14764; Planar Sphere 16614→23302   [SPD 88.32 → 88.32]
+  herta_anaxa/hyacine: Hands 16447→12162   [SPD 200.23 → 200.53]
+  elation/sw: Hands 19296→18423   [SPD 196.03 → 202.93]
 
 Flags:
-  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+  - herta_anaxa/hyacine Body: relic 20026 is +0 (priced as it is now; levelling it would add more)
+  - herta_anaxa/anaxa: SPD drops 147.03 → 144.73
 
 ==============================================================================================================
-Roster node 1: archer_robin, node 2: elation [pearl.technique_target=yaoguang], node 3: herta_dhpt [the_herta.aim=boss + dhpt.technique_bondmate=anaxa]
+Roster node 1: archer_robin, node 2: elation [pearl.technique_target=yaoguang], node 3: herta_dhpt [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
 ==============================================================================================================
                                  node 1: archer_robin     node 2: elation          node 3: herta_dhpt      
-  current builds                 AV 318.3 (C3, game 2)    AV 397.5 (C3, game 2)    AV 1307.2 (C12, game 11) total 15 cycles (cleared, 3 cycle(s) over 12; 315.8 AV short of 12)
-  merged team-by-team optima     AV 233.9 (C1, game 0)    AV 418.4 (C4, game 3)    AV 1191.3 (C11, game 10) total 13 cycles (cleared, 1 cycle(s) over 12; 68.4 AV short of 12)
-  joint, SPD floor (recommended) AV 243.9 (C1, game 0)    AV 397.5 (C3, game 2)    AV 1191.3 (C11, game 10) total 12 cycles (full stars (<=12 cycles))
-  + SPD-lowering moves           AV 239.5 (C1, game 0)    AV 331.6 (C3, game 2)    AV 1191.3 (C11, game 10) total 12 cycles (full stars (<=12 cycles))
-  error bars: current game 12-17 cycles; recommended game 10-14 cycles
-  build verdict: RECOMMEND: gain 3 cycle(s) vs bar 1 cycle(s) [unvalidated bar] (teams changed: archer_robin, elation, herta_dhpt)
-  relic conflicts resolved at the joint start: archer_robin/sparkle Link Rope wanted 9891, got 4537; elation/yaoguang Hands wanted 24113, got 18809; elation/yaoguang Head wanted 13235, got 25145; elation/sw Planar Sphere wanted 23301, got 8321
+  current builds                 AV 318.3 (C3, game 2)    AV 397.5 (C3, game 2)    AV 1238.9 (C11, game 10) total 14 cycles (cleared, 2 cycle(s) over 12; 48.4 AV short of 12)
+  merged team-by-team optima     AV 233.5 (C1, game 0)    AV 418.4 (C4, game 3)    AV 1359.4 (C13, game 12) total 15 cycles (cleared, 3 cycle(s) over 12; 59.4 AV short of 12)
+  joint, SPD floor (recommended) AV 243.9 (C1, game 0)    AV 397.5 (C3, game 2)    AV 1238.9 (C11, game 10) total 12 cycles (full stars (<=12 cycles))
+  + SPD-lowering moves           AV 239.5 (C1, game 0)    AV 377.1 (C3, game 2)    AV 1238.9 (C11, game 10) total 12 cycles (full stars (<=12 cycles))
+  error bars: current game 11-15 cycles; recommended game 9-13 cycles
+  build verdict: RECOMMEND: gain 2 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: archer_robin, elation, herta_dhpt); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
+  relic conflicts resolved at the joint start: elation/yaoguang Hands wanted 24113, got 18809; elation/yaoguang Head wanted 13235, got 25145; elation/sw Planar Sphere wanted 23301, got 8321; herta_dhpt/the_herta Feet wanted 28966, got 28712; herta_dhpt/dhpt Link Rope wanted 9891, got 4537
   search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster minus cost lost per HP scale; 71 builds):
-  KEPT     herta_dhpt/the_herta Head 11649→11000: mean 30.21%, per scale 21,985 / 12,875 / 13,067 / -5.6 / 10,085
-  KEPT     archer_robin/rin Link Rope 24358→27793: mean 29.17%, per scale 11,826 / 12,151 / 12,151 / 10,076 / 10,076
-  KEPT     archer_robin/sparkle Body 17456→19223: mean 28.59%, per scale 11,832 / 12,273 / 12,273 / 9,273 / 9,273
-  KEPT     archer_robin/sparkle Hands 11699→18809: mean 28.61%, per scale 11,832 / 12,283 / 12,283 / 9,283 / 9,283
-  KEPT     archer_robin/sparkle Link Rope 11483→4537: mean 28.21%, per scale 11,823 / 12,095 / 12,095 / 9,095 / 9,095
-  KEPT     archer_robin/sparkle Planar Sphere 14266→8321: mean 28.21%, per scale 11,823 / 12,095 / 12,095 / 9,095 / 9,095
-  DROPPED  elation/sparxie Link Rope 25608→7245: mean -0.23%, per scale -18.5 / -25.0 / 14.2 / 0.0 / -484
-  DROPPED  elation/sparxie Head 21401→13234: mean -0.01%, per scale 1.1 / -17.4 / -6.4 / 5.9 / 5.9
-  DROPPED  elation/pearl Link Rope 14634→7871: mean 0.01%, per scale 0.2 / 0.2 / 1.1 / 10.2 / 10.2
-  DROPPED  archer_robin/sparkle Head 13450→13235: mean 0.01%, per scale 4.4 / 4.4 / 4.4 / 4.4 / 4.4
-  DROPPED  elation/yaoguang Head 25265→22311: mean 0.46%, per scale 0.2 / 35.2 / 1.0 / 482 / 482
+Benefit check (each move undone; roster minus cost lost per HP scale; 41 builds):
+  KEPT     archer_robin/rin Planar Sphere 23413→16557: mean 45.71%, per scale 10,487 / 11,071 / 10,953 / 11,016 / 10,076
+  KEPT     archer_robin/sparkle Body 17456→19223: mean 42.73%, per scale 10,227 / 10,227 / 10,227 / 10,227 / 9,099
+  KEPT     archer_robin/sparkle Hands 11699→18809: mean 42.76%, per scale 10,233 / 10,233 / 10,233 / 10,233 / 9,105
+  KEPT     archer_robin/sparkle Link Rope 11483→4537: mean 42.26%, per scale 10,115 / 10,115 / 10,115 / 10,115 / 8,987
+  KEPT     archer_robin/sparkle Planar Sphere 14266→23653: mean 42.26%, per scale 10,115 / 10,115 / 10,115 / 10,115 / 8,987
+  DROPPED  elation/sw Feet 20427→18578: mean -0.08%, per scale -43.2 / -48.7 / 6.3 / 0.0 / 0.5
+  DROPPED  archer_robin/sparkle Head 13450→13235: mean 0.02%, per scale 4.4 / 4.4 / 4.4 / 4.4 / 4.4
+  DROPPED  elation/yaoguang Head 25265→22311: mean 0.07%, per scale 0.2 / 35.2 / 1.0 / 24.7 / 24.7
   DROPPED  elation/yaoguang Planar Sphere 25310→8888: mean 0.02%, per scale 0.2 / 10.2 / 13.1 / 1.2 / 1.2
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
@@ -258,33 +301,177 @@ Moves of the joint search from the merged start (gain = relative change in the r
            archer_robin/rin Body 27592→12800
    +0.00%  archer_robin/rin: Feet: 28136 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
            archer_robin/rin Feet 28136→18471
-   +0.00%  archer_robin/robin: Hands: 2193 -> 18080 (Ever-Glorious Magical Girl)   [below 0.5%]
-           archer_robin/robin Hands 2193→18080   [archer_robin/robin SPD 125.7→126.6]
-  +620.38%  elation/sparxie: Head: 21401 -> 13234 (Wavestrider Captain)
+   +0.00%  archer_robin/rin: Planar Sphere: 23413 -> 16557 (Bone Collection's Serene Demesne)   [below 0.5%]
+           archer_robin/rin Planar Sphere 23413→16557
+  +43.24%  elation/sparxie: Head: 21401 -> 13234 (Wavestrider Captain)
            elation/sparxie Head 21401→13234   [elation/sparxie SPD 146.1→146.7]
    +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
            elation/sparxie Feet 18689→18578
-   +0.39%  elation/sparxie: planar Izumo Gensei and Takama Divine Realm   [below 0.5%]
+   +0.03%  elation/sparxie: planar Izumo Gensei and Takama Divine Realm   [below 0.5%]
            elation/sparxie Planar Sphere 27111→4157; elation/sparxie Link Rope 25608→7245   [elation/sparxie SPD 146.7→149.3]
    +0.00%  elation/yaoguang: Head: 25145 -> 22311 (Diviner of Distant Reach)   [below 0.5%]
            elation/yaoguang Head 25145→22311   [elation/yaoguang SPD 188.4→185.5]
-   +0.08%  elation/yaoguang: Planar Sphere: 25310 -> 8888 (Sprightly Vonwacq)   [below 0.5%]
+   +0.01%  elation/yaoguang: Planar Sphere: 25310 -> 8888 (Sprightly Vonwacq)   [below 0.5%]
            elation/yaoguang Planar Sphere 25310→8888   [elation/yaoguang SPD 185.5→190.7]
-   +0.01%  elation/pearl: Planar Sphere: 23353 -> 24372 (Sprightly Vonwacq)   [below 0.5%]
-           elation/pearl Planar Sphere 23353→24372   [elation/pearl SPD 162.0→163.7]
-   +0.06%  elation/pearl: Link Rope: 14634 -> 7871 (Giant Tree of Rapt Brooding)   [below 0.5%]
-           elation/pearl Link Rope 14634→7871   [elation/pearl SPD 163.7→173.5]
-   +0.35%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)   [below 0.5%]
-           elation/sw Planar Sphere 8321→23301; archer_robin/sparkle Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, archer_robin/sparkle SPD 178.1→177.6]
+   +0.00%  elation/pearl: Planar Sphere: 23353 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           elation/pearl Planar Sphere 23353→23653   [elation/pearl SPD 162.0→164.3]
+   +0.00%  elation/pearl: Link Rope: 14634 -> 7871 (Giant Tree of Rapt Brooding)   [below 0.5%]
+           elation/pearl Link Rope 14634→7871   [elation/pearl SPD 164.3→174.1]
+   +0.03%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)   [below 0.5%]
+           elation/sw Planar Sphere 8321→23301; archer_robin/sparkle Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, archer_robin/sparkle SPD 178.4→177.9]
+   +0.93%  herta_dhpt/the_herta: Feet: 28712 -> 28966 (Genius of Brilliant Stars)
+           herta_dhpt/the_herta Feet 28712→28966; archer_robin/archer Feet 28966→28712
+   +0.00%  herta_dhpt/anaxa: Body: 22875 -> 8357 (Eagle of Twilight Line)   [below 0.5%]
+           herta_dhpt/anaxa Body 22875→8357
+  +80.29%  herta_dhpt/tribbie: Hands: 15558 -> 8584 (Poet of Mourning Collapse)
+           herta_dhpt/tribbie Hands 15558→8584
+   +0.14%  herta_dhpt/dhpt: Head: 11591 -> 11952 (Self-Enshrouded Recluse)   [below 0.5%]
+           herta_dhpt/dhpt Head 11591→11952   [herta_dhpt/dhpt SPD 153.2→155.5]
+   +0.24%  herta_dhpt/dhpt: Link Rope: 4537 -> 9891 (Lushaka, the Sunken Seas)   [below 0.5%]
+           herta_dhpt/dhpt Link Rope 4537→9891; archer_robin/sparkle Link Rope 9891→4537   [herta_dhpt/dhpt SPD 155.5→155.8, archer_robin/sparkle SPD 177.9→177.6]
+   +0.00%  archer_robin/archer: Feet: 28712 -> 28449 (Genius of Brilliant Stars)   [below 0.5%]
+           archer_robin/archer Feet 28712→28449
    +0.00%  archer_robin/rin: Hands: 28181 -> 18859 (Diviner of Distant Reach)   [below 0.5%]
            archer_robin/rin Hands 28181→18859   [archer_robin/rin SPD 143.1→146.7]
-   +0.60%  archer_robin/robin: Planar Sphere: 2054 -> 24372 (Sprightly Vonwacq)
-           archer_robin/robin Planar Sphere 2054→24372; elation/pearl Planar Sphere 24372→2054   [archer_robin/robin SPD 126.6→133.5, elation/pearl SPD 173.5→166.6]
-   +0.09%  elation/yaoguang: Hands: 18809 -> 24113 (Diviner of Distant Reach)   [below 0.5%]
+   +0.00%  archer_robin/rin: Link Rope: 27793 -> 2112 (Sprightly Vonwacq)   [below 0.5%]
+           archer_robin/rin Link Rope 27793→2112   [archer_robin/rin SPD 146.7→144.1]
+   +0.00%  archer_robin/sparkle: Planar Sphere: 8321 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           archer_robin/sparkle Planar Sphere 8321→23653; elation/pearl Planar Sphere 23653→8321
+   +0.00%  archer_robin/robin: Hands: 2193 -> 18080 (Ever-Glorious Magical Girl)   [below 0.5%]
+           archer_robin/robin Hands 2193→18080   [archer_robin/robin SPD 125.7→126.6]
+   +0.07%  elation/sparxie: Head: 13234 -> 19047 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Head 13234→19047   [elation/sparxie SPD 149.3→146.7]
+   +0.00%  elation/sparxie: Feet: 18578 -> 20427 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Feet 18578→20427; elation/sw Feet 20427→18578
+   +0.01%  elation/sparxie: Planar Sphere: 4157 -> 17150 (Lushaka, the Sunken Seas)   [below 0.5%]
+           elation/sparxie Planar Sphere 4157→17150   [elation/sparxie SPD 146.7→149.0]
+   +0.01%  elation/yaoguang: Hands: 18809 -> 24113 (Diviner of Distant Reach)   [below 0.5%]
            elation/yaoguang Hands 18809→24113; archer_robin/sparkle Hands 24113→18809   [elation/yaoguang SPD 190.7→194.7, archer_robin/sparkle SPD 177.6→173.6]
-   +0.01%  elation/pearl: Planar Sphere: 2054 -> 24372 (Sprightly Vonwacq)   [below 0.5%]
-           elation/pearl Planar Sphere 2054→24372; archer_robin/robin Planar Sphere 24372→2054   [elation/pearl SPD 166.6→173.5, archer_robin/robin SPD 133.5→126.6]
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Head 8787→28959; archer_robin/archer Planar Sphere 15171→29820; archer_robin/rin Hands 18859→28181; archer_robin/rin Body 12800→27592; archer_robin/rin Feet 18471→28136; archer_robin/robin Hands 18080→2193; elation/sparxie Planar Sphere 4157→27111; elation/pearl Planar Sphere 24372→23353; elation/sparxie Feet 18578→18689
+   +0.10%  herta_dhpt/tribbie: Feet: 9170 -> 14764 (Poet of Mourning Collapse)   [below 0.5%]
+           herta_dhpt/tribbie Feet 9170→14764
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Head 8787→28959; archer_robin/archer Planar Sphere 15171→29820; archer_robin/rin Body 12800→27592; archer_robin/rin Link Rope 2112→24358; archer_robin/robin Hands 18080→2193; elation/sparxie Head 19047→21401; elation/sparxie Feet 20427→18689; elation/sparxie Planar Sphere 17150→27111; elation/sparxie Link Rope 7245→25608; elation/pearl Planar Sphere 8321→23353; elation/pearl Link Rope 7871→14634; herta_dhpt/anaxa Body 8357→22875; herta_dhpt/dhpt Head 11952→11591; archer_robin/rin Hands 18859→28181; archer_robin/rin Feet 18471→28136; herta_dhpt/the_herta Feet 28966→16004; herta_dhpt/tribbie Hands 8584→15558; herta_dhpt/tribbie Feet 14764→9170; archer_robin/archer Feet 28449→28966
+
+Recommended relics (* = changed from the account now):
+  archer_robin/archer (Archer) — unchanged
+  archer_robin/rin (Rin Tohsaka)
+      Head           28203  Genius of Brilliant Stars · HP 705.6 · +15 · ATK% 7.8, SPD 6.6, CR 5.5, BE 11.7
+      Hands          28181  Genius of Brilliant Stars · ATK 352.8 · +15 · ATK% 12.5, DEF% 9.2, SPD 2.6, CD 12.3
+      Body           27592  Genius of Brilliant Stars · CRIT Rate 32.4 · +15 · EHR 3.9, RES 8.2, BE 11.0, ATK 59.3
+      Feet           28136  Genius of Brilliant Stars · SPD 25.0 · +15 · ATK 76.2, DEF 16.9, EHR 3.5, HP% 8.2
+    * Planar Sphere  16557  Bone Collection's Serene Demesne · Quantum DMG Boost 38.9 · +15 · HP 67.7, ATK 55.0, CR 5.5, CD 12.3   (unequipped)
+      Link Rope      24358  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 6.9, CD 5.2, RES 12.1, HP% 4.3
+  archer_robin/sparkle (Sparkle)
+      Head           13450  Sacerdos' Relived Ordeal · HP 705.6 · +15 · ATK% 8.2, CR 5.8, CD 11.7, RES 8.2
+    * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
+    * Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6   (unequipped)
+      Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
+    * Planar Sphere  23653  Sprightly Vonwacq · ATK% 43.2 · +15 · DEF% 4.9, EHR 3.5, BE 18.1, SPD 7.5   (unequipped)
+    * Link Rope       4537  Forge of the Kalpagni Lantern · Break Effect 64.8 · +15 · DEF 40.2, HP% 4.3, SPD 9.8, CD 5.8   (unequipped)
+  archer_robin/robin (Robin) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+  herta_dhpt/the_herta (The Herta) — unchanged
+  herta_dhpt/anaxa (Anaxa) — unchanged
+  herta_dhpt/tribbie (Tribbie) — unchanged
+  herta_dhpt/dhpt (Dan Heng • Permansor Terrae) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Rin Tohsaka — re-run: node ../relics/dist/predict.js --char "1508" --equip 16557
+    HP                                     3337  →  3143
+    ATK                                    2333  →  2388
+    DEF                                    1032  →  953
+    SPD                     143  (exact 143.13)  →  143  (exact 143.13)
+    CRIT Rate             42.9%  (exact 42.908)  →  48.4%  (exact 48.416)
+    Energy Regen          24.4%  (exact 24.439)  →  19.4%  (exact 19.439)
+  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 18809,19223,23653,4537
+    HP                                     5781  →  3997
+    ATK                                    1606  →  1787
+    DEF                                    1108  →  1117
+    SPD                     134  (exact 134.39)  →  170  (exact 170.15)
+    CRIT Rate             28.0%  (exact 28.004)  →  22.1%  (exact 22.172)
+    CRIT DMG            215.9%  (exact 215.912)  →  174.4%  (exact 174.440)
+    Break Effect          27.8%  (exact 27.864)  →  88.7%  (exact 88.776)
+    Effect Hit Rate       11.2%  (exact 11.232)  →  3.4%  (exact 3.456)
+    Effect RES            18.2%  (exact 18.208)  →  25.1%  (exact 25.120)
+    Energy Regen            5.0%  (exact 5.000)  →  0.0%  (exact 0.000)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  archer_robin/sparkle: Head 13450→13235   [SPD 170.15 → 173.59]
+  elation/yaoguang: Head 25265→22311; Planar Sphere 25310→8888   [SPD 184.87 → 194.67]
+  elation/sw: Feet 20427→18578   [SPD 196.03 → 196.03]
+
+Flags:
+  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+
+==============================================================================================================
+Roster node 1: archer_robin, node 2: herta_anaxa [the_herta.aim=most-stacks], node 3: elation [pearl.technique_target=yaoguang]
+==============================================================================================================
+                                 node 1: archer_robin     node 2: herta_anaxa      node 3: elation         
+  current builds                 AV 318.3 (C3, game 2)    AV 1857.6 (C18, game 17) AV 230.9 (C2, game 1)    total 20 cycles (cleared, 8 cycle(s) over 12; 461.4 AV short of 12)
+  merged team-by-team optima     AV 236.6 (C1, game 0)    AV 1597.2 (C15, game 14) AV 249.6 (C2, game 1)    total 15 cycles (cleared, 3 cycle(s) over 12; 119.7 AV short of 12)
+  joint, SPD floor (recommended) AV 238.0 (C1, game 0)    AV 1631.9 (C15, game 14) AV 227.7 (C1, game 0)    total 14 cycles (cleared, 2 cycle(s) over 12; 131.9 AV short of 12)
+  + SPD-lowering moves           AV 236.6 (C1, game 0)    AV 1561.4 (C14, game 13) AV 220.1 (C1, game 0)    total 13 cycles (cleared, 1 cycle(s) over 12; 71.7 AV short of 12)
+  error bars: current game 17-21 cycles; recommended game 13-15 cycles
+  build verdict: RECOMMEND: gain 6 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: archer_robin, herta_anaxa, elation); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
+  relic conflicts resolved at the joint start: archer_robin/sparkle Head wanted 13235, got 25145; archer_robin/sparkle Planar Sphere wanted 23301, got 8321; archer_robin/sparkle Body wanted 19223, got 4911; elation/yaoguang Hands wanted 24113, got 18809; elation/yaoguang Head wanted 13235, got 2543; elation/sw Planar Sphere wanted 23301, got 10697
+  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
+
+Benefit check (each move undone; roster minus cost lost per HP scale; 175 builds):
+  KEPT     herta_anaxa/anaxa Hands 14577→18577: mean 10.61%, per scale 9,601 / 8,285 / 19,598 / -290 / -34.7
+  KEPT     herta_anaxa/hyacine Feet 25752→12191: mean 19.85%, per scale 9,761 / 28,940 / 20,207 / 230 / 9,791
+  KEPT     archer_robin/rin Link Rope 24358→27793: mean 15.08%, per scale 9,582 / 9,099 / 10,013 / 10,078 / 10,078
+  KEPT     archer_robin/sparkle Hands 11699→24113 + elation/yaoguang Hands 24113→18809: mean 14.10%, per scale 8,836 / 8,353 / 9,328 / 9,814 / 9,328
+  KEPT     archer_robin/sparkle Head 13450→25145: mean 13.98%, per scale 8,758 / 8,275 / 9,253 / 9,739 / 9,253
+  KEPT     archer_robin/sparkle Link Rope 11483→9891: mean 13.81%, per scale 8,650 / 8,168 / 9,146 / 9,632 / 9,146
+  KEPT     archer_robin/sparkle Planar Sphere 14266→8321: mean 13.81%, per scale 8,645 / 8,163 / 9,140 / 9,627 / 9,140
+  KEPT     elation/yaoguang Planar Sphere 25310→23653: mean 8.31%, per scale 1.0 / 1.0 / 9,222 / 9,708 / 9,222
+  DROPPED  elation/yaoguang Head 25265→2543: mean 0.01%, per scale 6.2 / 6.2 / 6.2 / 1.0 / 1.0
+  DROPPED  archer_robin/sparkle Feet 17245→17911 + elation/yaoguang Feet 17911→17245: mean -6.27%, per scale -0.0 / -0.0 / -0.0 / -9,772 / -9,772
+  DROPPED  archer_robin/sparkle Body 17456→19223: mean 0.00%, per scale 1.4 / 1.4 / 1.4 / 1.4 / 1.4
+  DROPPED  elation/sw Hands 19296→18423: mean 0.00%, per scale 1.6 / 1.6 / 1.6 / 1.6 / 1.6
+  DROPPED  herta_anaxa/tribbie Planar Sphere 16614→23302: mean 2.30%, per scale -661 / 484 / 9,986 / 0.0 / -0.0
+  DROPPED  herta_anaxa/tribbie Feet 9170→14764: mean -2.67%, per scale 10,426 / -670 / -0.0 / -20,181 / -0.0
+  DROPPED  herta_anaxa/anaxa Body 22875→4911: mean 6.13%, per scale -339 / -414 / -206 / 10,147 / 9,875
+  DROPPED  herta_anaxa/hyacine Hands 16447→12162: mean -6.81%, per scale -9,594 / -319 / -0.0 / 168 / -9,672
+  DROPPED  herta_anaxa/tribbie Hands 15558→8584: mean 0.12%, per scale 277 / 65.9 / 0.0 / -0.0 / 0.0
+  DROPPED  herta_anaxa/hyacine Body 16467→20026: mean 8.56%, per scale -0.0 / -8,657 / 19,058 / 19,699 / 11.0
+  DROPPED  herta_anaxa/hyacine Planar Sphere 19606→23301 + elation/sw Planar Sphere 23301→10697: mean -4.92%, per scale -540 / -33.5 / -19,306 / -59.0 / 8.8
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.00%  archer_robin/archer: Head: 28959 -> 8787 (Poet of Mourning Collapse)   [below 0.5%]
+           archer_robin/archer Head 28959→8787
+   +0.00%  archer_robin/archer: Feet: 28966 -> 17245 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           archer_robin/archer Feet 28966→17245; archer_robin/sparkle Feet 17245→28966
+   +0.00%  archer_robin/rin: Body: 27592 -> 12800 (Wavestrider Captain)   [below 0.5%]
+           archer_robin/rin Body 27592→12800
+   +0.00%  archer_robin/rin: Feet: 28136 -> 28712 (Genius of Brilliant Stars)   [below 0.5%]
+           archer_robin/rin Feet 28136→28712
+   +0.00%  archer_robin/robin: Hands: 2193 -> 18080 (Ever-Glorious Magical Girl)   [below 0.5%]
+           archer_robin/robin Hands 2193→18080   [archer_robin/robin SPD 125.7→126.6]
+  +43.00%  herta_anaxa/hyacine: Body: 16467 -> 20026 (Warrior Goddess of Sun and Thunder)
+           herta_anaxa/hyacine Body 16467→20026   [herta_anaxa/hyacine SPD 198.7→201.0]
+   +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Feet 18689→18578
+  +62.60%  elation/yaoguang: Head: 2543 -> 25145 (Diviner of Distant Reach)
+           elation/yaoguang Head 2543→25145; archer_robin/sparkle Head 25145→2543   [elation/yaoguang SPD 195.6→195.9, archer_robin/sparkle SPD 175.9→169.5]
+   +0.00%  elation/yaoguang: Feet: 17911 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Feet 17911→18471
+   +0.00%  elation/pearl: Link Rope: 14634 -> 15129 (Broken Keel)   [below 0.5%]
+           elation/pearl Link Rope 14634→15129
+   +0.04%  elation/sw: Hands: 19296 -> 18423 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sw Hands 19296→18423   [elation/sw SPD 195.2→202.1]
+   +0.06%  archer_robin/sparkle: Head: 2543 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
+           archer_robin/sparkle Head 2543→25145; elation/yaoguang Head 25145→2543   [archer_robin/sparkle SPD 169.5→175.9, elation/yaoguang SPD 195.9→195.6]
+   +2.86%  archer_robin/sparkle: Body: 4911 -> 19223 (Diviner of Distant Reach)
+           archer_robin/sparkle Body 4911→19223; herta_anaxa/anaxa Body 19223→4911
+   +0.00%  archer_robin/sparkle: Feet: 28966 -> 17911 (Diviner of Distant Reach)   [below 0.5%]
+           archer_robin/sparkle Feet 28966→17911
+   +0.00%  elation/sparxie: Link Rope: 25608 -> 27744 (Tengoku@Livestream)   [below 0.5%]
+           elation/sparxie Link Rope 25608→27744; archer_robin/archer Link Rope 27744→25608
+   +0.00%  elation/yaoguang: Feet: 18471 -> 17245 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           elation/yaoguang Feet 18471→17245; archer_robin/archer Feet 17245→18471
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Head 8787→28959; archer_robin/archer Feet 18471→28966; archer_robin/archer Link Rope 25608→27744; elation/sparxie Link Rope 27744→25608; archer_robin/rin Body 12800→27592; archer_robin/rin Feet 28712→28136; archer_robin/robin Hands 18080→2193; elation/sparxie Feet 18578→18689; elation/pearl Link Rope 15129→14634
 
 Recommended relics (* = changed from the account now):
   archer_robin/archer (Archer) — unchanged
@@ -296,27 +483,39 @@ Recommended relics (* = changed from the account now):
       Planar Sphere  23413  Sprightly Vonwacq · Quantum DMG Boost 38.9 · +15 · HP% 10.8, DEF% 9.2, CD 12.3, HP 33.9
     * Link Rope      27793  Tengoku@Livestream · ATK% 43.2 · +15 · HP 38.1, DEF 57.2, SPD 6.9, CR 5.8   (worn by Silver Wolf now)
   archer_robin/sparkle (Sparkle)
-      Head           13450  Sacerdos' Relived Ordeal · HP 705.6 · +15 · ATK% 8.2, CR 5.8, CD 11.7, RES 8.2
-    * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
-    * Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6   (unequipped)
+    * Head           25145  Diviner of Distant Reach · HP 705.6 · +15 · ATK% 8.2, SPD 7.5, BE 10.4, HP% 3.9   (unequipped)
+    * Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8   (from elation/yaoguang)
+      Body           17456  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP 38.1, DEF 36.0, ATK% 8.6, BE 16.8
       Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
     * Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5   (unequipped)
-    * Link Rope       4537  Forge of the Kalpagni Lantern · Break Effect 64.8 · +15 · DEF 40.2, HP% 4.3, SPD 9.8, CD 5.8   (unequipped)
+    * Link Rope       9891  Lushaka, the Sunken Seas · ATK% 43.2 · +15 · HP 72.0, SPD 10.1, RES 7.3, BE 5.2   (worn by Dan Heng • Permansor Terrae now)
   archer_robin/robin (Robin) — unchanged
+  herta_anaxa/the_herta (The Herta) — unchanged
+  herta_anaxa/anaxa (Anaxa)
+      Head            6192  Eagle of Twilight Line · HP 705.6 · +15 · SPD 6.3, CR 5.8, RES 8.2, BE 5.8
+    * Hands          18577  Ever-Glorious Magical Girl · ATK 352.8 · +15 · DEF 19.1, SPD 4.9, BE 6.5, CD 24.0   (unequipped)
+      Body           22875  Eagle of Twilight Line · CRIT Rate 32.4 · +15 · CD 18.1, RES 8.2, BE 5.2, ATK 40.2
+      Feet            8307  Eagle of Twilight Line · SPD 25.0 · +15 · HP 33.9, DEF% 4.9, CR 8.4, BE 16.8
+      Planar Sphere   6008  Izumo Gensei and Takama Divine Realm · Wind DMG Boost 38.9 · +15 · ATK 21.2, SPD 4.6, CD 22.0, EHR 4.3
+      Link Rope       5993  Izumo Gensei and Takama Divine Realm · Energy Regeneration Rate 19.4 · +15 · HP% 7.8, SPD 6.9, CR 5.8, CD 6.5
+  herta_anaxa/tribbie (Tribbie) — unchanged
+  herta_anaxa/hyacine (Hyacine)
+      Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1
+      Hands          16447  Warrior Goddess of Sun and Thunder · ATK 352.8 · +15 · HP 72.0, ATK% 4.3, SPD 2.3, CD 22.0
+      Body           16467  Warrior Goddess of Sun and Thunder · Outgoing Healing Boost 34.6 · +15 · HP 114.3, CD 11.0, BE 11.7, HP% 3.5
+    * Feet           12191  Warrior Goddess of Sun and Thunder · SPD 25.0 · +15 · ATK 16.9, DEF% 15.7, CR 5.5, CD 11.7   (unequipped)
+      Planar Sphere  19606  Giant Tree of Rapt Brooding · HP% 43.2 · +15 · DEF 19.1, CD 24.0, EHR 7.3, HP 42.3
+      Link Rope       7871  Giant Tree of Rapt Brooding · Energy Regeneration Rate 19.4 · +15 · SPD 9.8, RES 3.9, BE 11.7, ATK% 3.9
   elation/sparxie (Sparxie) — unchanged
-  elation/yaoguang (Yao Guang) — unchanged
+  elation/yaoguang (Yao Guang)
+      Head           25265  Diviner of Distant Reach · HP 705.6 · +15 · DEF 21.2, CD 29.2, RES 3.9, BE 11.0
+    * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
+      Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2
+      Feet           17911  Diviner of Distant Reach · SPD 25.0 · +15 · HP 33.9, DEF 55.0, ATK% 3.5, CD 23.3
+    * Planar Sphere  23653  Sprightly Vonwacq · ATK% 43.2 · +15 · DEF% 4.9, EHR 3.5, BE 18.1, SPD 7.5   (unequipped)
+      Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1
   elation/pearl (Pearl) — unchanged
   elation/sw (Silver Wolf LV.999) — unchanged
-  herta_dhpt/the_herta (The Herta)
-    * Head           11000  Scholar Lost in Erudition · HP 705.6 · +15 · SPD 4.9, CR 2.9, CD 12.3, BE 16.8   (unequipped)
-      Hands           5364  Scholar Lost in Erudition · ATK 352.8 · +15 · HP 42.3, ATK% 3.9, CR 8.7, CD 18.1
-      Body           16089  Scholar Lost in Erudition · CRIT Rate 32.4 · +15 · HP% 7.3, ATK% 12.1, DEF% 5.4, CD 18.1
-      Feet           16004  Scholar Lost in Erudition · ATK% 43.2 · +15 · HP 42.3, ATK 38.1, CR 8.7, CD 11.7
-      Planar Sphere   7269  Izumo Gensei and Takama Divine Realm · Ice DMG Boost 38.9 · +15 · ATK 19.1, CR 5.8, CD 23.3, RES 3.9
-      Link Rope       8198  Izumo Gensei and Takama Divine Realm · ATK% 43.2 · +15 · CR 2.6, CD 16.8, EHR 7.8, RES 7.8
-  herta_dhpt/anaxa (Anaxa) — unchanged
-  herta_dhpt/tribbie (Tribbie) — unchanged
-  herta_dhpt/dhpt (Dan Heng • Permansor Terrae) — unchanged
 Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
   Rin Tohsaka — re-run: node ../relics/dist/predict.js --char "1508" --equip 27793
     HP                                     3337  →  3284
@@ -327,62 +526,79 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
     CRIT DMG            117.1%  (exact 117.108)  →  111.9%  (exact 111.924)
     Effect RES            20.3%  (exact 20.304)  →  8.2%  (exact 8.208)
     Energy Regen          24.4%  (exact 24.439)  →  0.0%  (exact 0.000)
-  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 18809,19223,8321,4537
-    HP                                     5781  →  5080
-    ATK                                    1606  →  1394
-    DEF                                    1108  →  1155
-    SPD                     134  (exact 134.39)  →  170  (exact 170.15)
-    CRIT Rate             28.0%  (exact 28.004)  →  22.1%  (exact 22.172)
-    CRIT DMG            215.9%  (exact 215.912)  →  174.4%  (exact 174.440)
-    Break Effect          27.8%  (exact 27.864)  →  70.6%  (exact 70.632)
+  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 25145,24113,8321,9891
+    HP                                     5781  →  5098
+    ATK                                    1606  →  1885
+    DEF                                    1108  →  1034
+    SPD                     134  (exact 134.39)  →  174  (exact 174.75)
+    CRIT Rate             28.0%  (exact 28.004)  →  13.1%  (exact 13.100)
+    CRIT DMG            215.9%  (exact 215.912)  →  156.9%  (exact 156.944)
+    Break Effect          27.8%  (exact 27.864)  →  38.2%  (exact 38.232)
     Effect Hit Rate       11.2%  (exact 11.232)  →  0.0%  (exact 0.000)
     Effect RES            18.2%  (exact 18.208)  →  25.1%  (exact 25.120)
     Energy Regen            5.0%  (exact 5.000)  →  0.0%  (exact 0.000)
-  The Herta — re-run: node ../relics/dist/predict.js --char "1401" --equip 11000
-    HP                                     3227  →  3062
-    ATK                                    3628  →  3463
-    SPD                     104  (exact 104.00)  →  108  (exact 108.90)
-    CRIT Rate             85.9%  (exact 85.912)  →  86.2%  (exact 86.236)
-    CRIT DMG            149.7%  (exact 149.792)  →  150.4%  (exact 150.440)
-    Break Effect            0.0%  (exact 0.000)  →  16.8%  (exact 16.848)
+  Anaxa — re-run: node ../relics/dist/predict.js --char "1405" --equip 18577
+    ATK                                    2136  →  1992
+    DEF                                     970  →  950
+    SPD                     147  (exact 147.03)  →  144  (exact 144.73)
+    CRIT DMG              96.6%  (exact 96.656)  →  120.6%  (exact 120.632)
+    Break Effect          27.8%  (exact 27.864)  →  34.3%  (exact 34.344)
+    Effect RES            19.8%  (exact 19.872)  →  16.4%  (exact 16.416)
+  Hyacine — re-run: node ../relics/dist/predict.js --char "1409" --equip 12191
+    HP                                     4517  →  4387
+    ATK                                    1345  →  1362
+    DEF                                    1146  →  1262
+    SPD                     176  (exact 176.03)  →  197  (exact 197.03)
+    CRIT Rate             14.0%  (exact 14.072)  →  19.5%  (exact 19.580)
+    CRIT DMG            112.8%  (exact 112.856)  →  118.6%  (exact 118.688)
+  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 18809,23653
+    HP                                     4170  →  3077
+    ATK                                    1403  →  1833
+    DEF                                    1277  →  1358
+    SPD                     184  (exact 184.87)  →  188  (exact 188.37)
+    CRIT Rate             59.0%  (exact 59.016)  →  59.3%  (exact 59.340)
+    CRIT DMG            136.1%  (exact 136.184)  →  119.3%  (exact 119.336)
+    Break Effect          28.5%  (exact 28.512)  →  29.1%  (exact 29.160)
+    Effect Hit Rate         6.9%  (exact 6.912)  →  3.4%  (exact 3.456)
+    Effect RES            31.1%  (exact 31.104)  →  30.2%  (exact 30.240)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  archer_robin/rin: Link Rope 27793→3612   [SPD 143.13 → 136.23]
-  archer_robin/sparkle: Head 13450→13235   [SPD 170.15 → 173.59]
-  elation/sparxie: Head 21401→19047; Hands 22500→18423; Link Rope 25608→27793   [SPD 146.13 → 150.73]
-  elation/yaoguang: Head 25265→22311; Planar Sphere 25310→8888   [SPD 184.87 → 194.67]
-  elation/pearl: Link Rope 14634→7871   [SPD 161.97 → 171.77]
+  archer_robin/sparkle: Body 17456→19223; Feet 17245→17911   [SPD 174.75 → 175.89]
+  herta_anaxa/anaxa: Body 22875→4911   [SPD 144.73 → 151.93]
+  herta_anaxa/tribbie: Hands 15558→8584; Feet 9170→14764; Planar Sphere 16614→23302   [SPD 88.32 → 88.32]
+  herta_anaxa/hyacine: Hands 16447→12162; Body 16467→20026; Planar Sphere 19606→23301   [SPD 197.03 → 201.03]
+  elation/yaoguang: Head 25265→2543; Feet 17911→17245   [SPD 188.37 → 195.57]
+  elation/sw: Hands 19296→18423; Planar Sphere 23301→10697   [SPD 196.03 → 202.13]
 
 Flags:
   - archer_robin/rin: uses relic(s) 27793 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
   - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+  - herta_anaxa/anaxa: SPD drops 147.03 → 144.73
 
 ==============================================================================================================
 Roster node 1: archer_robin, node 2: elation [pearl.technique_target=yaoguang], node 3: herta_herta_dhpt [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
 ==============================================================================================================
                                  node 1: archer_robin     node 2: elation          node 3: herta_herta_dhpt
-  current builds                 AV 318.3 (C3, game 2)    AV 397.5 (C3, game 2)    AV 1611.0 (C15, game 14) total 18 cycles (cleared, 6 cycle(s) over 12; 629.3 AV short of 12)
-  merged team-by-team optima     AV 233.9 (C1, game 0)    AV 418.4 (C4, game 3)    AV 1428.1 (C13, game 12) total 15 cycles (cleared, 3 cycle(s) over 12; 268.4 AV short of 12)
-  joint, SPD floor (recommended) AV 243.9 (C1, game 0)    AV 397.5 (C3, game 2)    AV 1611.0 (C15, game 14) total 16 cycles (cleared, 4 cycle(s) over 12; 461.0 AV short of 12)
-  + SPD-lowering moves           AV 239.5 (C1, game 0)    AV 362.3 (C3, game 2)    AV 1428.1 (C13, game 12) total 14 cycles (cleared, 2 cycle(s) over 12; 212.3 AV short of 12)
-  error bars: current game 15-20 cycles; recommended game 14-18 cycles
-  build verdict: RECOMMEND: gain 2 cycle(s) vs bar 1 cycle(s) [unvalidated bar] (teams changed: archer_robin, elation)
+  current builds                 AV 318.3 (C3, game 2)    AV 397.5 (C3, game 2)    AV 1611.0 (C15, game 14) total 18 cycles (cleared, 6 cycle(s) over 12; 393.1 AV short of 12)
+  merged team-by-team optima     AV 233.9 (C1, game 0)    AV 418.4 (C4, game 3)    AV 1470.6 (C14, game 13) total 16 cycles (cleared, 4 cycle(s) over 12; 170.6 AV short of 12)
+  joint, SPD floor (recommended) AV 243.9 (C1, game 0)    AV 397.5 (C3, game 2)    AV 1611.0 (C15, game 14) total 16 cycles (cleared, 4 cycle(s) over 12; 291.6 AV short of 12)
+  + SPD-lowering moves           AV 239.5 (C1, game 0)    AV 376.4 (C3, game 2)    AV 1470.6 (C14, game 13) total 15 cycles (cleared, 3 cycle(s) over 12; 128.8 AV short of 12)
+  error bars: current game 15-19 cycles; recommended game 13-17 cycles
+  build verdict: RECOMMEND: gain 2 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: archer_robin, elation); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
   relic conflicts resolved at the joint start: archer_robin/sparkle Link Rope wanted 9891, got 4537; elation/yaoguang Hands wanted 24113, got 18809; elation/yaoguang Head wanted 13235, got 25145; elation/sw Planar Sphere wanted 23301, got 8321
-  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
+  search: 300 builds (budget, 3 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster minus cost lost per HP scale; 77 builds):
-  KEPT     archer_robin/rin Link Rope 24358→27793: mean 16.66%, per scale 10,013 / 10,013 / 9,200 / 10,076 / 10,076
-  KEPT     archer_robin/sparkle Body 17456→19223: mean 16.26%, per scale 10,019 / 10,019 / 9,323 / 9,273 / 9,451
-  KEPT     archer_robin/sparkle Hands 11699→18809: mean 16.27%, per scale 10,019 / 10,019 / 9,332 / 9,283 / 9,461
-  KEPT     archer_robin/sparkle Link Rope 11483→4537: mean 16.09%, per scale 10,010 / 10,010 / 9,144 / 9,095 / 9,272
-  KEPT     archer_robin/sparkle Planar Sphere 14266→8321: mean 16.09%, per scale 10,010 / 10,010 / 9,144 / 9,095 / 9,272
-  DROPPED  elation/pearl Link Rope 14634→7871: mean -0.18%, per scale 1.1 / -112 / 14.7 / 10.2 / -485
-  DROPPED  elation/sparxie Feet 18689→24723: mean -0.01%, per scale -181 / 0.0 / 173 / 0.0 / 10.2
-  DROPPED  elation/sparxie Link Rope 25608→7245: mean -0.34%, per scale 0.0 / -907 / 0.0 / 0.0 / 0.0
+Benefit check (each move undone; roster minus cost lost per HP scale; 52 builds):
+  KEPT     archer_robin/rin Link Rope 24358→27793: mean 16.88%, per scale 10,013 / 10,013 / 10,013 / 10,076 / 10,076
+  KEPT     archer_robin/sparkle Body 17456→19223: mean 16.15%, per scale 9,753 / 9,628 / 9,417 / 9,417 / 9,803
+  KEPT     archer_robin/sparkle Hands 11699→18809: mean 16.17%, per scale 9,759 / 9,634 / 9,423 / 9,423 / 9,809
+  KEPT     archer_robin/sparkle Link Rope 11483→4537: mean 15.97%, per scale 9,640 / 9,516 / 9,305 / 9,305 / 9,690
+  KEPT     archer_robin/sparkle Planar Sphere 14266→23653: mean 15.97%, per scale 9,640 / 9,516 / 9,305 / 9,305 / 9,690
+  DROPPED  herta_herta_dhpt/tribbie Hands 15558→18697: mean -4.05%, per scale -10,090 / -9,789 / 10,348 / 679 / 91.6
+  DROPPED  elation/sw Feet 20427→18578: mean -0.15%, per scale -224 / -173 / 6.3 / 0.0 / 0.5
   DROPPED  archer_robin/sparkle Head 13450→13235: mean 0.01%, per scale 4.4 / 4.4 / 4.4 / 4.4 / 4.4
-  DROPPED  elation/yaoguang Head 25265→22311: mean 0.59%, per scale 4.3 / 739 / 21.4 / 482 / 482
-  DROPPED  elation/yaoguang Planar Sphere 25310→8888: mean 0.17%, per scale 4.9 / 214 / 275 / 1.2 / 1.2
-  DROPPED  herta_herta_dhpt/the_herta Hands 5364→13880: mean 2.77%, per scale -10,105 / 9,132 / 20,183 / -14.6 / -10,315
+  DROPPED  elation/yaoguang Head 25265→22311: mean 0.08%, per scale 0.2 / 160 / 1.0 / 24.7 / 24.7
+  DROPPED  elation/yaoguang Planar Sphere 25310→8888: mean 0.01%, per scale 0.2 / 10.2 / 13.1 / 1.2 / 1.2
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
    +0.00%  archer_robin/archer: Head: 28959 -> 8787 (Poet of Mourning Collapse)   [below 0.5%]
@@ -395,31 +611,39 @@ Moves of the joint search from the merged start (gain = relative change in the r
            archer_robin/rin Feet 28136→18471
    +0.00%  archer_robin/robin: Hands: 2193 -> 18080 (Ever-Glorious Magical Girl)   [below 0.5%]
            archer_robin/robin Hands 2193→18080   [archer_robin/robin SPD 125.7→126.6]
-  +33.42%  elation/sparxie: Head: 21401 -> 13234 (Wavestrider Captain)
+  +28.75%  elation/sparxie: Head: 21401 -> 13234 (Wavestrider Captain)
            elation/sparxie Head 21401→13234   [elation/sparxie SPD 146.1→146.7]
    +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
            elation/sparxie Feet 18689→18578
-   +0.03%  elation/sparxie: planar Izumo Gensei and Takama Divine Realm   [below 0.5%]
+   +0.02%  elation/sparxie: planar Izumo Gensei and Takama Divine Realm   [below 0.5%]
            elation/sparxie Planar Sphere 27111→4157; elation/sparxie Link Rope 25608→7245   [elation/sparxie SPD 146.7→149.3]
    +0.00%  elation/yaoguang: Head: 25145 -> 22311 (Diviner of Distant Reach)   [below 0.5%]
            elation/yaoguang Head 25145→22311   [elation/yaoguang SPD 188.4→185.5]
-   +0.01%  elation/yaoguang: Planar Sphere: 25310 -> 8888 (Sprightly Vonwacq)   [below 0.5%]
+   +0.00%  elation/yaoguang: Planar Sphere: 25310 -> 8888 (Sprightly Vonwacq)   [below 0.5%]
            elation/yaoguang Planar Sphere 25310→8888   [elation/yaoguang SPD 185.5→190.7]
-   +0.03%  elation/yaoguang: 4-pc Diviner of Distant Reach   [below 0.5%]
-           elation/yaoguang Hands 18809→24113; archer_robin/sparkle Hands 24113→18809; elation/yaoguang Feet 17911→18471; archer_robin/rin Feet 18471→17911   [elation/yaoguang SPD 190.7→194.7, archer_robin/sparkle SPD 178.1→174.1]
-   +0.02%  elation/pearl: Planar Sphere: 23353 -> 24372 (Sprightly Vonwacq)   [below 0.5%]
-           elation/pearl Planar Sphere 23353→24372   [elation/pearl SPD 162.0→163.7]
-   +0.09%  elation/pearl: Link Rope: 14634 -> 7871 (Giant Tree of Rapt Brooding)   [below 0.5%]
-           elation/pearl Link Rope 14634→7871   [elation/pearl SPD 163.7→173.5]
-   +0.80%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)
-           elation/sw Planar Sphere 8321→23301; archer_robin/sparkle Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, archer_robin/sparkle SPD 174.1→173.6]
+   +0.00%  elation/pearl: Planar Sphere: 23353 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           elation/pearl Planar Sphere 23353→23653   [elation/pearl SPD 162.0→164.3]
+   +0.00%  elation/pearl: Link Rope: 14634 -> 7871 (Giant Tree of Rapt Brooding)   [below 0.5%]
+           elation/pearl Link Rope 14634→7871   [elation/pearl SPD 164.3→174.1]
+   +0.02%  elation/sw: Planar Sphere: 8321 -> 23301 (Punklorde Stage Zero)   [below 0.5%]
+           elation/sw Planar Sphere 8321→23301; archer_robin/sparkle Planar Sphere 23301→8321   [elation/sw SPD 195.5→196.0, archer_robin/sparkle SPD 178.1→177.6]
+   +0.00%  herta_herta_dhpt/herta: Head: 5468 -> 2905 (The Ashblazing Grand Duke)   [below 0.5%]
+           herta_herta_dhpt/herta Head 5468→2905
    +0.00%  archer_robin/rin: Hands: 28181 -> 18859 (Diviner of Distant Reach)   [below 0.5%]
            archer_robin/rin Hands 28181→18859   [archer_robin/rin SPD 143.1→146.7]
-   +1.22%  archer_robin/rin: Feet: 17911 -> 18471 (Diviner of Distant Reach)
-           archer_robin/rin Feet 17911→18471; elation/yaoguang Feet 18471→17911
-   +0.00%  elation/sparxie: Feet: 18578 -> 24723 (Diviner of Distant Reach)   [below 0.5%]
-           elation/sparxie Feet 18578→24723
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Head 8787→28959; archer_robin/archer Planar Sphere 15171→29820; archer_robin/rin Hands 18859→28181; archer_robin/rin Body 12800→27592; archer_robin/rin Feet 18471→28136; archer_robin/robin Hands 18080→2193; elation/sparxie Head 13234→21401; elation/sparxie Planar Sphere 4157→27111; elation/pearl Planar Sphere 24372→23353
+   +0.00%  archer_robin/sparkle: Planar Sphere: 8321 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           archer_robin/sparkle Planar Sphere 8321→23653; elation/pearl Planar Sphere 23653→8321
+   +0.03%  elation/sparxie: Head: 13234 -> 19047 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Head 13234→19047   [elation/sparxie SPD 149.3→146.7]
+   +0.00%  elation/sparxie: Feet: 18578 -> 20427 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Feet 18578→20427; elation/sw Feet 20427→18578
+   +0.00%  elation/sparxie: Planar Sphere: 4157 -> 17150 (Lushaka, the Sunken Seas)   [below 0.5%]
+           elation/sparxie Planar Sphere 4157→17150   [elation/sparxie SPD 146.7→149.0]
+   +0.00%  elation/yaoguang: Hands: 18809 -> 24113 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Hands 18809→24113; archer_robin/sparkle Hands 24113→18809   [elation/yaoguang SPD 190.7→194.7, archer_robin/sparkle SPD 177.6→173.6]
+   +0.00%  archer_robin/sparkle: Feet: 17245 -> 20427 (Ever-Glorious Magical Girl)   [below 0.5%]
+           archer_robin/sparkle Feet 17245→20427; elation/sparxie Feet 20427→17245
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Head 8787→28959; archer_robin/archer Planar Sphere 15171→29820; archer_robin/rin Hands 18859→28181; archer_robin/rin Body 12800→27592; archer_robin/rin Feet 18471→28136; archer_robin/sparkle Feet 20427→17245; elation/sparxie Feet 17245→20427; archer_robin/robin Hands 18080→2193; elation/sparxie Head 19047→21401; elation/sparxie Feet 20427→18689; elation/sparxie Planar Sphere 17150→27111; elation/sparxie Link Rope 7245→25608; elation/pearl Planar Sphere 8321→23353; elation/pearl Link Rope 7871→14634; herta_herta_dhpt/herta Head 2905→5468
 
 Recommended relics (* = changed from the account now):
   archer_robin/archer (Archer) — unchanged
@@ -435,7 +659,7 @@ Recommended relics (* = changed from the account now):
     * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
     * Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6   (unequipped)
       Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
-    * Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5   (unequipped)
+    * Planar Sphere  23653  Sprightly Vonwacq · ATK% 43.2 · +15 · DEF% 4.9, EHR 3.5, BE 18.1, SPD 7.5   (unequipped)
     * Link Rope       4537  Forge of the Kalpagni Lantern · Break Effect 64.8 · +15 · DEF 40.2, HP% 4.3, SPD 9.8, CD 5.8   (unequipped)
   archer_robin/robin (Robin) — unchanged
   elation/sparxie (Sparxie) — unchanged
@@ -456,185 +680,44 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
     CRIT DMG            117.1%  (exact 117.108)  →  111.9%  (exact 111.924)
     Effect RES            20.3%  (exact 20.304)  →  8.2%  (exact 8.208)
     Energy Regen          24.4%  (exact 24.439)  →  0.0%  (exact 0.000)
-  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 18809,19223,8321,4537
-    HP                                     5781  →  5080
-    ATK                                    1606  →  1394
-    DEF                                    1108  →  1155
+  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 18809,19223,23653,4537
+    HP                                     5781  →  3997
+    ATK                                    1606  →  1787
+    DEF                                    1108  →  1117
     SPD                     134  (exact 134.39)  →  170  (exact 170.15)
     CRIT Rate             28.0%  (exact 28.004)  →  22.1%  (exact 22.172)
     CRIT DMG            215.9%  (exact 215.912)  →  174.4%  (exact 174.440)
-    Break Effect          27.8%  (exact 27.864)  →  70.6%  (exact 70.632)
-    Effect Hit Rate       11.2%  (exact 11.232)  →  0.0%  (exact 0.000)
+    Break Effect          27.8%  (exact 27.864)  →  88.7%  (exact 88.776)
+    Effect Hit Rate       11.2%  (exact 11.232)  →  3.4%  (exact 3.456)
     Effect RES            18.2%  (exact 18.208)  →  25.1%  (exact 25.120)
     Energy Regen            5.0%  (exact 5.000)  →  0.0%  (exact 0.000)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  archer_robin/rin: Link Rope 27793→3612   [SPD 143.13 → 136.23]
   archer_robin/sparkle: Head 13450→13235   [SPD 170.15 → 173.59]
-  elation/sparxie: Head 21401→13234; Feet 18689→24723; Planar Sphere 27111→27318; Link Rope 25608→27793   [SPD 146.13 → 153.63]
+  elation/sparxie: Head 21401→13234; Planar Sphere 27111→12802; Link Rope 25608→3612   [SPD 146.13 → 146.73]
   elation/yaoguang: Head 25265→22311; Planar Sphere 25310→8888   [SPD 184.87 → 194.67]
-  elation/pearl: Link Rope 14634→7871   [SPD 161.97 → 171.77]
-  herta_herta_dhpt/the_herta: Hands 5364→13880   [SPD 104.00 → 106.00]
+  elation/sw: Feet 20427→18578   [SPD 196.03 → 196.03]
+  herta_herta_dhpt/tribbie: Hands 15558→18697   [SPD 88.32 → 96.00]
 
 Flags:
   - archer_robin/rin: uses relic(s) 27793 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
   - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
 
 ==============================================================================================================
-Roster node 1: archer_robin, node 2: herta_anaxa [the_herta.aim=most-stacks], node 3: elation [pearl.technique_target=yaoguang]
-==============================================================================================================
-                                 node 1: archer_robin     node 2: herta_anaxa      node 3: elation         
-  current builds                 AV 318.3 (C3, game 2)    AV 1743.6 (C17, game 16) AV 230.9 (C2, game 1)    total 19 cycles (cleared, 7 cycle(s) over 12; 642.9 AV short of 12)
-  merged team-by-team optima     AV 241.0 (C1, game 0)    AV 1582.3 (C15, game 14) AV 249.6 (C2, game 1)    total 15 cycles (cleared, 3 cycle(s) over 12; 331.9 AV short of 12)
-  joint, SPD floor (recommended) AV 243.9 (C1, game 0)    AV 1582.3 (C15, game 14) AV 227.7 (C1, game 0)    total 14 cycles (cleared, 2 cycle(s) over 12; 232.3 AV short of 12)
-  + SPD-lowering moves           AV 242.0 (C1, game 0)    AV 1582.3 (C15, game 14) AV 220.0 (C1, game 0)    total 14 cycles (cleared, 2 cycle(s) over 12; 232.3 AV short of 12)
-  error bars: current game 16-21 cycles; recommended game 13-16 cycles
-  build verdict: RECOMMEND: gain 5 cycle(s) vs bar 1 cycle(s) [unvalidated bar] (teams changed: archer_robin, herta_anaxa, elation)
-  relic conflicts resolved at the joint start: archer_robin/sparkle Hands wanted 24113, got 18809; archer_robin/sparkle Head wanted 13235, got 25145; elation/yaoguang Hands wanted 24113, got 26104; elation/yaoguang Head wanted 13235, got 2543; elation/sw Planar Sphere wanted 23301, got 10697
-  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
-
-Benefit check (each move undone; roster minus cost lost per HP scale; 39 builds):
-  KEPT     herta_anaxa/anaxa Hands 14577→24113 + elation/yaoguang Hands 24113→18809: mean 24.23%, per scale 20,201 / 10,026 / 19,384 / 10,398 / 20,251
-  KEPT     archer_robin/rin Planar Sphere 23413→16557: mean 14.14%, per scale 9,151 / 9,151 / 9,504 / 9,408 / 10,076
-  KEPT     archer_robin/sparkle Body 17456→19223: mean 14.07%, per scale 9,273 / 9,273 / 9,627 / 9,530 / 9,273
-  KEPT     archer_robin/sparkle Head 13450→25145: mean 14.09%, per scale 9,283 / 9,283 / 9,636 / 9,540 / 9,283
-  KEPT     archer_robin/sparkle Link Rope 11483→9891: mean 13.82%, per scale 9,104 / 9,104 / 9,457 / 9,361 / 9,104
-  KEPT     archer_robin/sparkle Planar Sphere 14266→10697: mean 13.79%, per scale 9,086 / 9,086 / 9,439 / 9,343 / 9,086
-  KEPT     elation/yaoguang Planar Sphere 25310→8321: mean 7.24%, per scale 1.0 / 1.0 / 9,055 / 8,959 / 8,701
-  DROPPED  elation/yaoguang Head 25265→2543: mean -0.01%, per scale -27.2 / -27.2 / 6.2 / 6.2 / 6.2
-  DROPPED  elation/sw Hands 19296→18423: mean 0.00%, per scale 1.7 / 1.7 / 1.5 / 1.5 / 1.5
-  DROPPED  archer_robin/sparkle Hands 11699→26104: mean 0.00%, per scale 1.9 / 1.9 / 1.9 / 1.9 / 1.9
-
-Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +0.00%  archer_robin/archer: Head: 28959 -> 8787 (Poet of Mourning Collapse)   [below 0.5%]
-           archer_robin/archer Head 28959→8787
-   +0.00%  archer_robin/archer: Planar Sphere: 29820 -> 15171 (Broken Keel)   [below 0.5%]
-           archer_robin/archer Planar Sphere 29820→15171
-   +0.00%  archer_robin/rin: Body: 27592 -> 12800 (Wavestrider Captain)   [below 0.5%]
-           archer_robin/rin Body 27592→12800
-   +0.00%  archer_robin/rin: Feet: 28136 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
-           archer_robin/rin Feet 28136→18471
-   +0.00%  archer_robin/rin: Planar Sphere: 23413 -> 16557 (Bone Collection's Serene Demesne)   [below 0.5%]
-           archer_robin/rin Planar Sphere 23413→16557
-   +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sparxie Feet 18689→18578
-   +0.00%  elation/yaoguang: Head: 2543 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
-           elation/yaoguang Head 2543→25145; archer_robin/sparkle Head 25145→2543   [elation/yaoguang SPD 195.6→195.9, archer_robin/sparkle SPD 172.4→172.1]
-   +0.05%  elation/yaoguang: Hands: 26104 -> 18809 (Diviner of Distant Reach)   [below 0.5%]
-           elation/yaoguang Hands 26104→18809; archer_robin/sparkle Hands 18809→26104   [archer_robin/sparkle SPD 172.1→166.0]
-   +0.71%  elation/yaoguang: Feet: 17911 -> 17245 (Sacerdos' Relived Ordeal)
-           elation/yaoguang Feet 17911→17245; archer_robin/sparkle Feet 17245→17911   [archer_robin/sparkle SPD 166.0→172.1]
-  +36.90%  elation/yaoguang: 4-pc Diviner of Distant Reach (unworn pieces)
-           elation/yaoguang Feet 17245→24723
-   +0.00%  elation/pearl: Link Rope: 14634 -> 15129 (Broken Keel)   [below 0.5%]
-           elation/pearl Link Rope 14634→15129
-   +0.02%  elation/sw: Hands: 19296 -> 18423 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sw Hands 19296→18423   [elation/sw SPD 195.2→202.1]
-   +0.00%  archer_robin/archer: Head: 8787 -> 19047 (Ever-Glorious Magical Girl)   [below 0.5%]
-           archer_robin/archer Head 8787→19047
-   +0.00%  archer_robin/archer: Hands: 28979 -> 11699 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           archer_robin/archer Hands 28979→11699
-   +0.00%  archer_robin/rin: Hands: 28181 -> 18697 (Diviner of Distant Reach)   [below 0.5%]
-           archer_robin/rin Hands 28181→18697   [archer_robin/rin SPD 143.1→146.7]
-   +0.00%  archer_robin/rin: Link Rope: 27793 -> 2112 (Sprightly Vonwacq)   [below 0.5%]
-           archer_robin/rin Link Rope 27793→2112   [archer_robin/rin SPD 146.7→144.1]
-   +0.00%  archer_robin/sparkle: Head: 2543 -> 25145 (Diviner of Distant Reach)   [below 0.5%]
-           archer_robin/sparkle Head 2543→25145; elation/yaoguang Head 25145→2543   [archer_robin/sparkle SPD 172.1→172.4, elation/yaoguang SPD 195.9→195.6]
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_robin/archer Head 19047→28959; archer_robin/archer Hands 11699→28979; archer_robin/archer Planar Sphere 15171→29820; archer_robin/rin Body 12800→27592; archer_robin/rin Link Rope 2112→24358; archer_robin/sparkle Feet 17911→17245; elation/sparxie Feet 18578→18689; elation/sw Planar Sphere 10697→23301; archer_robin/sparkle Planar Sphere 23301→10697; archer_robin/rin Hands 18697→28181; archer_robin/rin Feet 18471→28136; elation/yaoguang Feet 24723→17911; elation/pearl Link Rope 15129→14634
-
-Recommended relics (* = changed from the account now):
-  archer_robin/archer (Archer) — unchanged
-  archer_robin/rin (Rin Tohsaka)
-      Head           28203  Genius of Brilliant Stars · HP 705.6 · +15 · ATK% 7.8, SPD 6.6, CR 5.5, BE 11.7
-      Hands          28181  Genius of Brilliant Stars · ATK 352.8 · +15 · ATK% 12.5, DEF% 9.2, SPD 2.6, CD 12.3
-      Body           27592  Genius of Brilliant Stars · CRIT Rate 32.4 · +15 · EHR 3.9, RES 8.2, BE 11.0, ATK 59.3
-      Feet           28136  Genius of Brilliant Stars · SPD 25.0 · +15 · ATK 76.2, DEF 16.9, EHR 3.5, HP% 8.2
-    * Planar Sphere  16557  Bone Collection's Serene Demesne · Quantum DMG Boost 38.9 · +15 · HP 67.7, ATK 55.0, CR 5.5, CD 12.3   (unequipped)
-      Link Rope      24358  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 6.9, CD 5.2, RES 12.1, HP% 4.3
-  archer_robin/sparkle (Sparkle)
-    * Head           25145  Diviner of Distant Reach · HP 705.6 · +15 · ATK% 8.2, SPD 7.5, BE 10.4, HP% 3.9   (unequipped)
-      Hands          11699  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · ATK% 8.6, CR 6.2, CD 19.4, EHR 3.9
-    * Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6   (unequipped)
-      Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
-    * Planar Sphere  10697  Lushaka, the Sunken Seas · ATK% 43.2 · +15 · HP% 3.9, SPD 7.2, CR 5.8, EHR 8.6   (worn by Dan Heng • Permansor Terrae now)
-    * Link Rope       9891  Lushaka, the Sunken Seas · ATK% 43.2 · +15 · HP 72.0, SPD 10.1, RES 7.3, BE 5.2   (worn by Dan Heng • Permansor Terrae now)
-  archer_robin/robin (Robin) — unchanged
-  herta_anaxa/the_herta (The Herta) — unchanged
-  herta_anaxa/anaxa (Anaxa)
-      Head            6192  Eagle of Twilight Line · HP 705.6 · +15 · SPD 6.3, CR 5.8, RES 8.2, BE 5.8
-    * Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8   (from elation/yaoguang)
-      Body           22875  Eagle of Twilight Line · CRIT Rate 32.4 · +15 · CD 18.1, RES 8.2, BE 5.2, ATK 40.2
-      Feet            8307  Eagle of Twilight Line · SPD 25.0 · +15 · HP 33.9, DEF% 4.9, CR 8.4, BE 16.8
-      Planar Sphere   6008  Izumo Gensei and Takama Divine Realm · Wind DMG Boost 38.9 · +15 · ATK 21.2, SPD 4.6, CD 22.0, EHR 4.3
-      Link Rope       5993  Izumo Gensei and Takama Divine Realm · Energy Regeneration Rate 19.4 · +15 · HP% 7.8, SPD 6.9, CR 5.8, CD 6.5
-  herta_anaxa/tribbie (Tribbie) — unchanged
-  herta_anaxa/hyacine (Hyacine) — unchanged
-  elation/sparxie (Sparxie) — unchanged
-  elation/yaoguang (Yao Guang)
-      Head           25265  Diviner of Distant Reach · HP 705.6 · +15 · DEF 21.2, CD 29.2, RES 3.9, BE 11.0
-    * Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9   (unequipped)
-      Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2
-      Feet           17911  Diviner of Distant Reach · SPD 25.0 · +15 · HP 33.9, DEF 55.0, ATK% 3.5, CD 23.3
-    * Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5   (unequipped)
-      Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1
-  elation/pearl (Pearl) — unchanged
-  elation/sw (Silver Wolf LV.999) — unchanged
-Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
-  Rin Tohsaka — re-run: node ../relics/dist/predict.js --char "1508" --equip 16557
-    HP                                     3337  →  3143
-    ATK                                    2333  →  2388
-    DEF                                    1032  →  953
-    SPD                     143  (exact 143.13)  →  143  (exact 143.13)
-    CRIT Rate             42.9%  (exact 42.908)  →  48.4%  (exact 48.416)
-    Energy Regen          24.4%  (exact 24.439)  →  19.4%  (exact 19.439)
-  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 25145,19223,10697,9891
-    HP                                     5781  →  4150
-    ATK                                    1606  →  2278
-    DEF                                    1108  →  994
-    SPD                     134  (exact 134.39)  →  170  (exact 170.15)
-    CRIT Rate             28.0%  (exact 28.004)  →  25.0%  (exact 25.088)
-    CRIT DMG            215.9%  (exact 215.912)  →  176.3%  (exact 176.384)
-    Break Effect          27.8%  (exact 27.864)  →  21.3%  (exact 21.384)
-    Effect Hit Rate       11.2%  (exact 11.232)  →  12.5%  (exact 12.528)
-    Effect RES            18.2%  (exact 18.208)  →  17.3%  (exact 17.344)
-  Anaxa — re-run: node ../relics/dist/predict.js --char "1405" --equip 24113
-    HP                                     3004  →  3087
-    ATK                                    2136  →  1992
-    DEF                                     970  →  948
-    SPD                     147  (exact 147.03)  →  151  (exact 151.33)
-    Effect RES            19.8%  (exact 19.872)  →  24.1%  (exact 24.192)
-  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 18809,8321
-    HP                                     4170  →  4139
-    ATK                                    1403  →  1420
-    DEF                                    1277  →  1409
-    SPD                     184  (exact 184.87)  →  188  (exact 188.37)
-    CRIT Rate             59.0%  (exact 59.016)  →  59.3%  (exact 59.340)
-    CRIT DMG            136.1%  (exact 136.184)  →  119.3%  (exact 119.336)
-    Break Effect          28.5%  (exact 28.512)  →  11.0%  (exact 11.016)
-    Effect Hit Rate         6.9%  (exact 6.912)  →  0.0%  (exact 0.000)
-    Effect RES            31.1%  (exact 31.104)  →  30.2%  (exact 30.240)
-
-SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  archer_robin/sparkle: Hands 11699→26104   [SPD 170.15 → 171.59]
-  elation/yaoguang: Head 25265→2543   [SPD 188.37 → 195.57]
-  elation/sw: Hands 19296→18423   [SPD 196.03 → 202.93]
-
-Flags:
-  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
-
-==============================================================================================================
 Summary (recommended = joint, SPD floor; per node and total; game cycles, full stars at <= 12)
-  archer_robin / elation / herta_dhpt                              now 2+2+11 = 15            recommended 0+2+10 = 12            +SPD-lowering 0+2+10 = 12
-  archer_robin / herta_anaxa / elation                             now 2+16+1 = 19            recommended 0+14+0 = 14            +SPD-lowering 0+14+0 = 14
-  archer_robin / elation / herta_herta_dhpt                        now 2+2+14 = 18            recommended 0+2+14 = 16            +SPD-lowering 0+2+12 = 14
-  archer_fuxuan / herta_anaxa / elation                            now 4+16+1 = 21            recommended 3+14+0 = 17            +SPD-lowering 3+14+0 = 17   <- current roster
+  archer_robin / elation / herta_dhpt                              now 2+2+10 = 14            recommended 0+2+10 = 12            +SPD-lowering 0+2+10 = 12
+  archer_robin / herta_anaxa / elation                             now 2+17+1 = 20            recommended 0+14+0 = 14            +SPD-lowering 0+13+0 = 13
+      recommended build lowers SPD vs the account for: herta_anaxa/anaxa 147.0->144.7
+  archer_robin / elation / herta_herta_dhpt                        now 2+2+14 = 18            recommended 0+2+14 = 16            +SPD-lowering 0+2+13 = 15
+  archer_fuxuan / herta_anaxa / elation                            now 4+17+1 = 22            recommended 4+14+0 = 18            +SPD-lowering 4+12+0 = 16   <- current roster
+      recommended build lowers SPD vs the account for: herta_anaxa/anaxa 147.0->144.7
 
-Against the current roster on current builds (21 cycles (cleared, 9 cycle(s) over 12; 874.6 AV short of 12)):
-  archer_robin / elation / herta_dhpt                              12 cycles (full stars (<=12 cycles)): RECOMMEND: gain 9 cycle(s) vs bar 1 cycle(s) [unvalidated bar]
-  archer_robin / herta_anaxa / elation                             14 cycles (cleared, 2 cycle(s) over 12; 232.3 AV short of 12): RECOMMEND: gain 7 cycle(s) vs bar 1 cycle(s) [unvalidated bar]
-  archer_robin / elation / herta_herta_dhpt                        16 cycles (cleared, 4 cycle(s) over 12; 461.0 AV short of 12): RECOMMEND: gain 5 cycle(s) vs bar 1 cycle(s) [unvalidated bar]
-  archer_fuxuan / herta_anaxa / elation                            17 cycles (cleared, 5 cycle(s) over 12; 532.3 AV short of 12): RECOMMEND: gain 4 cycle(s) vs bar 1 cycle(s) [unvalidated bar]
+Against the current roster on current builds (21 cycles (cleared, 9 cycle(s) over 12; 608.7 AV short of 12)):
+  archer_robin / elation / herta_dhpt                              12 cycles (full stars (<=12 cycles)): RECOMMEND: gain 9 cycle(s) vs bar 2 cycle(s) (2 node(s) swapped: n1 archer_fuxuan->archer_robin, n3 herta_anaxa->herta_dhpt, bars in quadrature) [unvalidated bar]
+  archer_robin / herta_anaxa / elation                             14 cycles (cleared, 2 cycle(s) over 12; 131.9 AV short of 12): RECOMMEND: gain 7 cycle(s) vs bar 3.46 cycle(s) (3 node(s) swapped: n1 archer_fuxuan->archer_robin, n2 elation->herta_anaxa, n3 herta_anaxa->elation, bars in quadrature) [unvalidated bar]
+  archer_robin / elation / herta_herta_dhpt                        16 cycles (cleared, 4 cycle(s) over 12; 291.6 AV short of 12): RECOMMEND: gain 5 cycle(s) vs bar 2 cycle(s) (2 node(s) swapped: n1 archer_fuxuan->archer_robin, n3 herta_anaxa->herta_herta_dhpt, bars in quadrature) [unvalidated bar]
+  archer_fuxuan / herta_anaxa / elation                            18 cycles (cleared, 6 cycle(s) over 12; 423.2 AV short of 12): within error bars (no recommendation): gain 3 cycle(s) vs bar 3.16 cycle(s) (2 node(s) swapped: n2 elation->herta_anaxa, n3 herta_anaxa->elation, bars in quadrature) [unvalidated bar]
 
-7201 sims, 493 s wall, 15.9 sims/s on 16 workers
-sim cache: 33 hits (1 re-checked), 7168 simulated
+7649 sims, 284 s wall, 33.4 sims/s on 14 workers
+sim cache: 32 hits (0 re-checked), 7617 simulated
 wrote runs/starward-moc-1036-12.json
