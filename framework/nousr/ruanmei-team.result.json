@@ -1,0 +1,6837 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "061b611b684268af76a159505da6c0590ea544fb",
+    "kernel": "fribbels/hsr-optimizer@07459b8"
+  },
+  "scenario": {
+    "path": "..\\..\\framework\\nousr\\ruanmei-team.scenario.json",
+    "sha256": "95c54edbb4b5310064fed5902bd17140885e36602b0bc25c96e19734e2c6ab47",
+    "account_sha256": "1786bd3e9d420f415d70214e5d24ff624e8f657022a5e394ab5c596060793d49",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "Archer / Rin Tohsaka / Sparkle with Ruan Mei in place of Robin, on the account's own builds",
+      "notes": "Ruan Mei kit (1303, E0, Past and Future S5, Thief of Shooting Meteor 4 + Lushaka) against the archer-team Robin baseline (same file, same conditions). Ruan Mei keeps Overtone up (Skill when it has run out) and casts her Ultimate when ready.",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 5,
+        "period": null,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        }
+      },
+      "enemies": {
+        "profile": "generic-moc",
+        "counts": [
+          1,
+          3,
+          5
+        ],
+        "weaknesses": "all"
+      },
+      "teams": [
+        {
+          "id": "archer_robin",
+          "members": [
+            {
+              "key": "archer",
+              "character": "1015",
+              "levels": "max"
+            },
+            {
+              "key": "rin",
+              "character": "1508",
+              "levels": "max"
+            },
+            {
+              "key": "sparkle",
+              "character": "1306",
+              "levels": "max"
+            },
+            {
+              "key": "robin",
+              "character": "1309",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "archer",
+              "use": "ultimate"
+            },
+            {
+              "unit": "rin",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sparkle",
+              "use": "ultimate"
+            },
+            {
+              "unit": "robin",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "archer.circuit",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "archer",
+              "use": "skill"
+            },
+            {
+              "unit": "archer",
+              "use": "basic"
+            },
+            {
+              "unit": "rin",
+              "use": "skill"
+            },
+            {
+              "unit": "rin",
+              "use": "basic"
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "archer",
+              "when": [
+                {
+                  "what": "sparkle.free_skill",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "archer",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "basic"
+            },
+            {
+              "unit": "robin",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "robin.skill_turns",
+                  "max": 0
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "robin",
+              "use": "basic"
+            }
+          ]
+        },
+        {
+          "id": "archer_ruanmei",
+          "members": [
+            {
+              "key": "archer",
+              "character": "1015",
+              "levels": "max"
+            },
+            {
+              "key": "rin",
+              "character": "1508",
+              "levels": "max"
+            },
+            {
+              "key": "sparkle",
+              "character": "1306",
+              "levels": "max"
+            },
+            {
+              "key": "ruanmei",
+              "character": "1303",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "archer",
+              "use": "ultimate"
+            },
+            {
+              "unit": "rin",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sparkle",
+              "use": "ultimate"
+            },
+            {
+              "unit": "ruanmei",
+              "use": "ultimate"
+            },
+            {
+              "unit": "archer",
+              "use": "skill"
+            },
+            {
+              "unit": "archer",
+              "use": "basic"
+            },
+            {
+              "unit": "rin",
+              "use": "skill"
+            },
+            {
+              "unit": "rin",
+              "use": "basic"
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "archer",
+              "when": [
+                {
+                  "what": "sparkle.free_skill",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "skill",
+              "target": "archer",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "sparkle",
+              "use": "basic"
+            },
+            {
+              "unit": "ruanmei",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "ruanmei.overtone_turns",
+                  "max": 0
+                }
+              ]
+            },
+            {
+              "unit": "ruanmei",
+              "use": "basic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "archer_robin",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23056",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 132.33200073242188,
+            "hp": 2826.6376953125,
+            "def": 1290.1744384765625,
+            "err": 0,
+            "effect_res": 0.08207999914884567
+          }
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24004",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 143.1320037841797,
+            "hp": 3337.024169921875,
+            "def": 1032.1619873046875,
+            "err": 0.24439400434494019,
+            "effect_res": 0.2030400037765503
+          }
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "ability_version": 1,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21018",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 134.39199829101562,
+            "hp": 5781.34912109375,
+            "def": 1108.4996337890625,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1820800006389618
+          }
+        },
+        {
+          "key": "robin",
+          "character": "1309",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23026",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 125.69999694824219,
+            "hp": 4048.749755859375,
+            "def": 1316.8868408203125,
+            "err": 0.24439400434494019,
+            "effect_res": 0.14688000082969666
+          }
+        }
+      ]
+    },
+    {
+      "id": "archer_ruanmei",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23056",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 132.33200073242188,
+            "hp": 2826.6376953125,
+            "def": 1290.1744384765625,
+            "err": 0,
+            "effect_res": 0.08207999914884567
+          }
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24004",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 143.1320037841797,
+            "hp": 3337.024169921875,
+            "def": 1032.1619873046875,
+            "err": 0.24439400434494019,
+            "effect_res": 0.2030400037765503
+          }
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "ability_version": 1,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21018",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 134.39199829101562,
+            "hp": 5781.34912109375,
+            "def": 1108.4996337890625,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1820800006389618
+          }
+        },
+        {
+          "key": "ruanmei",
+          "character": "1303",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21025",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 144.9320068359375,
+            "hp": 4556.4189453125,
+            "def": 1239.743408203125,
+            "err": 0.24439400434494019,
+            "effect_res": 0.5400000214576721
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "archer_robin",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 55691131.793078765,
+      "per_cycle": [
+        14989002.085281337,
+        10652693.603542058,
+        11789472.731970772,
+        8070755.387444476,
+        10189207.984840129
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 49145936.59569239,
+          "share": 0.8824732953586731,
+          "actions": {
+            "basic": 1,
+            "skill": 52,
+            "ultimate": 8,
+            "follow_up": 17
+          },
+          "by_ability": {
+            "FUA": 3472526.7852933556,
+            "SKILL": 33814051.21930789,
+            "UNIQUE": 3603272.8433791455,
+            "BREAK": 50115.7487000018,
+            "ULT": 8057049.132615064,
+            "BASIC": 148920.86639693048
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 4485537.895801759,
+          "share": 0.08054312691054372,
+          "actions": {
+            "basic": 1,
+            "skill": 11,
+            "ultimate": 4,
+            "follow_up": 11
+          },
+          "by_ability": {
+            "SKILL": 2891229.96657627,
+            "UNIQUE": 886898.0966709902,
+            "ULT": 661430.9675007056,
+            "BASIC": 33179.80191383803,
+            "BREAK": 12799.063139956103
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 12,
+            "ultimate": 4,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "robin",
+          "damage": 2059657.3015846102,
+          "share": 0.03698357773078302,
+          "actions": {
+            "basic": 3,
+            "skill": 2,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 21772.966692916856,
+            "UNIQUE": 2037884.3348916932
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 27.844073866136593,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 177448.41021096968,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 80564.45947848874,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 251883.97883153404,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 365714.25569258,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 479544.53255362605,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 260299.16606435715,
+          "sp_before": 5,
+          "sp_after": 9,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 139935.5437952967,
+          "sp_before": 9,
+          "sp_after": 10,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 490397.73523467284,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 12,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 777419.6877516482,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 532827.2583929177,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 83.16414943431204,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 218382.01827611908,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 83.16414943431204,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 155483.93755032963,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 83.16414943431204,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 126922.88241688973,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 17,
+          "at": 83.16414943431204,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 176215.12922370693,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 88.30549140403319,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 6771.715557903477,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 326751.02517719736,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 620111.4785085256,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 436463.71948657697,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 574421.2155494703,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 620111.4785085256,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 1527514.7604898254,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 117.69268968674332,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 178.84279956491392,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 67655.28878230654,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 178.84279956491392,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 268178.85610017926,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 503798.0281202526,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 695139.3384785615,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 886480.6488368703,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 547116.1090957808,
+          "sp_before": 4,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 306107.2772086383,
+          "sp_before": 8,
+          "sp_after": 9,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 886480.6488368703,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 1356641.7754951697,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 46,
+          "at": 184.56353609966564,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 984978.4987076336,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 225.31688307232358,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 602362.7290557672,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 225.31688307232358,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 340119.19689848705,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 228.8038007978544,
+          "cycle": 2,
+          "actor": "robin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8759.119790242712,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 228.8038007978544,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 195720.00579037215,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 326751.02517719736,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 335753.96218944265,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 474414.88150141126,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 622078.7378256252,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 622078.7378256252,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 57,
+          "at": 235.38537937348661,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 622078.7378256252,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 58,
+          "at": 254.06666702092292,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 114230.59417520076,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 59,
+          "at": 286.4669929504942,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 188480.48038908132,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 294075.92265947774,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 302178.5659704985,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 816877.5629429937,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 439273.6897231233,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 65,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 622078.7378256252,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 66,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "robin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 67,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 68,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 237384.90800354874,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 69,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 297976.50677797693,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 71,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 72,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 559775.5868002807,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 73,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 772377.0427539572,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 74,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 607906.7878842009,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 340119.19689848705,
+          "sp_before": 7,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 984978.4987076336,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 77,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 984978.4987076336,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 78,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 1486832.458408743,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 79,
+          "at": 302.256225786409,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 984978.4987076336,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 80,
+          "at": 348.73030929381866,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 403283.91757273895,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 81,
+          "at": 348.73030929381866,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 340119.19689848705,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 82,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 83,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516979.09399452334,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 84,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 558100.330657673,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 85,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 313430.09158323315,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 86,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 713694.283070814,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 87,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 910409.4721471048,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 88,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 910409.4721471048,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 89,
+          "at": 353.07806906023,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 910409.4721471048,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 90,
+          "at": 409.88041917198933,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 260137.9117176563,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 91,
+          "at": 409.88041917198933,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 259504.77594610746,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 92,
+          "at": 413.36733689752015,
+          "cycle": 4,
+          "actor": "robin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 6242.131344770668,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 93,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 94,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 252919.09701509046,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 95,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 258889.63574281085,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 96,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 702553.0472641401,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 97,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 400582.9533393043,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 98,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 548246.8096635182,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 99,
+          "at": 419.94891547315234,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 548246.8096635182,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 100,
+          "at": 471.03052905015994,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 129934.0482216358,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 101,
+          "at": 471.03052905015994,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 104223.16905611743,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 102,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 103,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 104,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 221408.8525561971,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 105,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 350675.82123755635,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 106,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 227818.7265373762,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 107,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 123004.91808677618,
+          "sp_before": 7,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 108,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 479942.78991891554,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 109,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 479942.78991891554,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 110,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 627324.8868057339,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 111,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 533269.7665765727,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 112,
+          "at": 486.81976188607473,
+          "cycle": 5,
+          "actor": "robin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 113,
+          "at": 517.5046125575697,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 209422.7559878681,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 114,
+          "at": 517.5046125575697,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 176569.3437635041,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 115,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 116,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 326751.02517719736,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 117,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 335753.96218944265,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 118,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 181528.3473206652,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 119,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "robin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 120,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 121,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 122,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 123,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 124,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 270564.7099173868,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 125,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 126,
+          "at": 537.6416051598958,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 187226.96291745105,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 127,
+          "at": 539.4060612477439,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 938240.9795339418,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 128,
+          "at": 539.4060612477439,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 233554.29835149672,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 129,
+          "at": 539.4060612477439,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 224357.94241856594,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "archer_robin",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 25644390.5564897,
+      "per_cycle": [
+        12578054.894305196,
+        5352621.824492022,
+        7713713.837692479,
+        0,
+        0
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 21495163.68831798,
+          "share": 0.8382013852490757,
+          "actions": {
+            "basic": 2,
+            "skill": 20,
+            "ultimate": 3,
+            "follow_up": 7
+          },
+          "by_ability": {
+            "FUA": 1381374.0543658868,
+            "SKILL": 13147189.594565546,
+            "UNIQUE": 3565253.2283003908,
+            "ULT": 3092651.8756112615,
+            "BREAK": 10853.20268104682,
+            "BASIC": 297841.73279386095
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 3309188.229775127,
+          "share": 0.1290414066376667,
+          "actions": {
+            "basic": 0,
+            "skill": 6,
+            "ultimate": 2,
+            "follow_up": 4
+          },
+          "by_ability": {
+            "SKILL": 1831866.4385272446,
+            "UNIQUE": 862162.501135964,
+            "ULT": 583391.8312393654,
+            "BREAK": 31767.458872552907
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 6,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "robin",
+          "damage": 840038.6383965735,
+          "share": 0.03275720811325692,
+          "actions": {
+            "basic": 2,
+            "skill": 1,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "UNIQUE": 825383.7150274516,
+            "BASIC": 14654.923369121918
+          }
+        }
+      ],
+      "downed": [
+        {
+          "member": "archer",
+          "at": 253.003030413329,
+          "cycle": 3
+        },
+        {
+          "member": "rin",
+          "at": 253.003030413329,
+          "cycle": 3
+        },
+        {
+          "member": "robin",
+          "at": 283.79797973115035,
+          "cycle": 3
+        },
+        {
+          "member": "sparkle",
+          "at": 316.13434354464215,
+          "cycle": 3
+        }
+      ],
+      "objectives": {
+        "no_downed": false
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 27.844073866136593,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 201108.198239099,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 80564.45947848874,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 251883.97883153404,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 365714.25569258,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 479544.53255362605,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 786483.1439657537,
+          "sp_before": 5,
+          "sp_after": 9,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 139935.5437952967,
+          "sp_before": 9,
+          "sp_after": 10,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 479544.53255362605,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 710530.9216575302,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 13,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 867422.9874233858,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 455388.070151068,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 299592.37160688674,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 402344.4835559669,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 18,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 339538.0211544717,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 574421.2155494703,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1676719.5650588057,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 122.47211740014961,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 452399.7617733408,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 187226.96291745105,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 158.59899007611804,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 938240.9795339418,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 177.98195752403345,
+          "cycle": 2,
+          "actor": "robin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 7883.207811218441,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 177.98195752403345,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 149251.78286844853,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 178.07338838737687,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 35535.25796103491,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 178.07338838737687,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 134647.90811850328,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 294075.92265947774,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 426973.39335127024,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 559870.8640430628,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1019990.9130783472,
+          "sp_before": 5,
+          "sp_after": 9,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 40,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 622078.7378256252,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 200.61253923876703,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 622078.7378256252,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 222.37558560646374,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 315868.95965364366,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 222.37558560646374,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 219353.44420391918,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 44,
+          "at": 238.44337506193006,
+          "cycle": 2,
+          "actor": "robin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 6771.715557903477,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 326751.02517719736,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1014295.6627265206,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "robin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 1527514.7604898254,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 481977.88071997074,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 348255.6573147035,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 57,
+          "at": 251.434382512588,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 187226.96291745105,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "archer_robin",
+      "enemy_count": 5,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 29010405.16776115,
+      "per_cycle": [
+        22966176.401448093,
+        6044228.766313058,
+        0,
+        0,
+        0
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 23918375.147767022,
+          "share": 0.8244757358420892,
+          "actions": {
+            "basic": 0,
+            "skill": 19,
+            "ultimate": 3,
+            "follow_up": 8
+          },
+          "by_ability": {
+            "FUA": 1760562.6117001264,
+            "SKILL": 12524521.598131474,
+            "UNIQUE": 6624605.194086205,
+            "ULT": 2983448.429881557,
+            "BREAK": 25237.31396766087
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 4297745.183614577,
+          "share": 0.1481449555344577,
+          "actions": {
+            "basic": 0,
+            "skill": 5,
+            "ultimate": 2,
+            "follow_up": 4
+          },
+          "by_ability": {
+            "SKILL": 1681544.0898544434,
+            "UNIQUE": 1741339.7608539811,
+            "ULT": 832504.7210760838,
+            "BREAK": 42356.61183007054
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 4,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "robin",
+          "damage": 794284.8363795521,
+          "share": 0.02737930862345313,
+          "actions": {
+            "basic": 1,
+            "skill": 1,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "UNIQUE": 786401.6285683337,
+            "BASIC": 7883.207811218441
+          }
+        }
+      ],
+      "downed": [
+        {
+          "member": "archer",
+          "at": 220.66666659983719,
+          "cycle": 2
+        },
+        {
+          "member": "rin",
+          "at": 220.66666659983719,
+          "cycle": 2
+        },
+        {
+          "member": "robin",
+          "at": 220.66666659983719,
+          "cycle": 2
+        },
+        {
+          "member": "sparkle",
+          "at": 220.66666659983719,
+          "cycle": 2
+        }
+      ],
+      "objectives": {
+        "no_downed": false
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 27.844073866136593,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 224767.98626722826,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 36.69006592690237,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 80564.45947848874,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 251883.97883153404,
+          "sp_before": 9,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 365714.25569258,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 479544.53255362605,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1320114.6495640604,
+          "sp_before": 5,
+          "sp_after": 9,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 139935.5437952967,
+          "sp_before": 9,
+          "sp_after": 10,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 699677.7189764834,
+          "sp_before": 10,
+          "sp_after": 10,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "robin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 10,
+          "sp_after": 10,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 796997.6559698423,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 14,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 867422.9874233858,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 517867.5569731234,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 299592.37160688674,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 552774.5661317068,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 18,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 339538.0211544717,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 574421.2155494703,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 2745359.8788586347,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 66.87084641292235,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 1527514.7604898254,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 122.47211740014961,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 522374.1565637731,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 122.47211740014961,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 348255.6573147035,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 574421.2155494703,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 2745359.8788586347,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 348255.6573147035,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 792993.6478564601,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 133.7416928258447,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1011566.0801634499,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 177.98195752403345,
+          "cycle": 2,
+          "actor": "robin",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 7883.207811218441,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 178.07338838737687,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 244763.9690123732,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 38,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 286042.33689687675,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 415309.3055782359,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 544576.2742595952,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1631722.740699897,
+          "sp_before": 4,
+          "sp_after": 8,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 794562.0469357688,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 556876.5706314483,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 46,
+          "at": 200.612539238767,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 605084.7491773278,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 220.33035433766958,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 286232.6263184078,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 220.33035433766958,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 176569.3437635041,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 220.33035433766958,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 318036.25146489753,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 50,
+          "at": 220.33035433766958,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 176569.3437635041,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "archer_ruanmei",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 30777281.651770998,
+      "unattributed": 63176.75959393523,
+      "per_cycle": [
+        7496419.002236959,
+        3746962.1382571612,
+        8204590.560890408,
+        3373680.4090965334,
+        7955629.541289938
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 28083745.94159236,
+          "share": 0.9124829885675221,
+          "actions": {
+            "basic": 1,
+            "skill": 39,
+            "ultimate": 6,
+            "follow_up": 13
+          },
+          "by_ability": {
+            "FUA": 1868749.4117962797,
+            "SKILL": 19282570.424948506,
+            "UNIQUE": 1869496.012767095,
+            "BREAK": 54705.439556882266,
+            "ULT": 4919776.225634849,
+            "BASIC": 88448.42688876143
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 2468286.572708069,
+          "share": 0.08019832942478329,
+          "actions": {
+            "basic": 0,
+            "skill": 10,
+            "ultimate": 3,
+            "follow_up": 8
+          },
+          "by_ability": {
+            "SKILL": 1696290.7763099899,
+            "UNIQUE": 427167.31618975796,
+            "ULT": 344828.48020832083
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 4472.7952180578595,
+          "share": 0.00014532781902785376,
+          "actions": {
+            "basic": 1,
+            "skill": 8,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 4472.7952180578595
+          }
+        },
+        {
+          "member": "ruanmei",
+          "damage": 220776.34225249616,
+          "share": 0.007173354188666372,
+          "actions": {
+            "basic": 6,
+            "skill": 3,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "TALENT_BREAK": 138589.12819863536,
+            "BASIC": 19010.45445992561,
+            "THANATOPLUM_BREAK": 63176.75959393523
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 34.53595117370292,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 192904.80152235177,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 34.53595117370292,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 72599.78781621129,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 184479.0592607575,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 188812.71146368704,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 141026.288392253,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 8,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 305811.2609387525,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 406645.78936555225,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 10,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500346.7006329156,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 700578.5331072927,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500346.7006329156,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2887.6639685962955,
+          "sp_before": 6,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 140115.70662145852,
+          "sp_before": 7,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 78.28148932705996,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 267341.79489446484,
+          "sp_before": 8,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 78.28148932705996,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 168138.8479457502,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 78.28148932705996,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 134661.05224313785,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 20,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 353793.7075550457,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 362158.6157507737,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 527836.006036908,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 110.24667811985475,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 131.63802963370966,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3681.771559960277,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 135.84140794989816,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 218150.90463388336,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 88448.42688876143,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 193.40132657273634,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 32081.015387335785,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 200.63590124477457,
+          "cycle": 2,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4472.7952180578595,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 277921.28215986997,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 36,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 722617.8667382471,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 388114.71032125596,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 265585.8463910986,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 144523.5733476494,
+          "sp_before": 7,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 235.5269941651442,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 237.14686472609336,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 175681.75093064836,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 237.14686472609336,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 99253.90502400779,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 253.0742836691839,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2887.6639685962955,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 252208.27191862528,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 258974.0463018123,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 110614.43577114894,
+          "sp_before": 6,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 50,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 426447.8177792066,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 567059.5940506378,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 793989.004188265,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 567059.5940506378,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 567059.5940506378,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 294.70678334893154,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 182513.81902239576,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 294.70678334893154,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 158797.800837653,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 57,
+          "at": 302.14848527402586,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 58,
+          "at": 322.0721552802488,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3681.771559960277,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 59,
+          "at": 322.0721552802488,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 171501.62490466522,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 318414.3367995412,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 325942.75417569635,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 475052.40543321735,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 631690.4740668935,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 65,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 693021.8539012215,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 66,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 67,
+          "at": 345.7736722849989,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 982760.298764016,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 68,
+          "at": 352.2667019717697,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 141394.10485529478,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 69,
+          "at": 352.2667019717697,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 162306.09656563553,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 391.0700268913137,
+          "cycle": 4,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 71,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 72,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 0,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 73,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 286435.51138253737,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 74,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 427342.1858181989,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 294003.4773710222,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 159130.83965696523,
+          "sp_before": 6,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 77,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 568248.8602538604,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 78,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 568248.8602538604,
+          "sp_before": 7,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 79,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 568248.8602538604,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 80,
+          "at": 408.41383030764365,
+          "cycle": 4,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 182513.81902239576,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 81,
+          "at": 443.50840931572304,
+          "cycle": 4,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2598.8975717366657,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 82,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 83,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 234128.18882319206,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 84,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 239027.2617519888,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 85,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 99552.99219403406,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 86,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 395877.0045276812,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 87,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 786702.3965212472,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 88,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 584898.5870989754,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 89,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 584898.5870989754,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 90,
+          "at": 456.0203504048536,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 584898.5870989754,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 91,
+          "at": 465.9737489304818,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 182513.81902239576,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 92,
+          "at": 465.9737489304818,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 163793.38312733598,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 93,
+          "at": 512.506280926788,
+          "cycle": 5,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3272.6858310758016,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 94,
+          "at": 512.506280926788,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 163793.38312733598,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 95,
+          "at": 512.506280926788,
+          "cycle": 5,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 96,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 97,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 353793.7075550457,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 98,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 362158.6157507737,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 99,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 527836.006036908,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 100,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 101,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 102,
+          "at": 518.6605084274984,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 982760.298764016,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 103,
+          "at": 523.53366755332,
+          "cycle": 5,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 121194.9470188241,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 104,
+          "at": 523.53366755332,
+          "cycle": 5,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 162306.09656563553,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "archer_ruanmei",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 13699206.557667645,
+      "unattributed": 68608.04910510573,
+      "per_cycle": [
+        8868014.52245167,
+        4271018.626798725,
+        560173.4084172489,
+        0,
+        0
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 11289096.721072128,
+          "share": 0.8240693848618157,
+          "actions": {
+            "basic": 1,
+            "skill": 15,
+            "ultimate": 2,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "FUA": 739409.1651042451,
+            "SKILL": 6843447.056294192,
+            "UNIQUE": 2004709.4115047895,
+            "BREAK": 28019.859285232378,
+            "ULT": 1585062.8019949072,
+            "BASIC": 88448.42688876143
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 2163065.4062723545,
+          "share": 0.15789713055035698,
+          "actions": {
+            "basic": 0,
+            "skill": 6,
+            "ultimate": 2,
+            "follow_up": 3
+          },
+          "by_ability": {
+            "SKILL": 1278761.2256595283,
+            "UNIQUE": 458849.2669090945,
+            "ULT": 395469.45159163675,
+            "BREAK": 29985.46211209457
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 7697.086621861086,
+          "share": 0.0005618636808971184,
+          "actions": {
+            "basic": 2,
+            "skill": 4,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 7697.086621861086
+          }
+        },
+        {
+          "member": "ruanmei",
+          "damage": 239347.34370129733,
+          "share": 0.01747162090692991,
+          "actions": {
+            "basic": 3,
+            "skill": 2,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "TALENT_BREAK": 160488.0875076748,
+            "BASIC": 10251.20708851685,
+            "THANATOPLUM_BREAK": 68608.04910510573
+          }
+        }
+      ],
+      "downed": [
+        {
+          "member": "archer",
+          "at": 302.1484852740259,
+          "cycle": 3
+        },
+        {
+          "member": "rin",
+          "at": 302.1484852740259,
+          "cycle": 3
+        },
+        {
+          "member": "ruanmei",
+          "at": 307.8388888577018,
+          "cycle": 3
+        },
+        {
+          "member": "sparkle",
+          "at": 365.2797984053391,
+          "cycle": 4
+        }
+      ],
+      "objectives": {
+        "no_downed": false
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 34.53595117370292,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 217017.90171264572,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 34.53595117370292,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 72599.78781621129,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 184479.0592607575,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 570721.9221410854,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 102488.36625597638,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 313768.0569811538,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 9,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 406645.78936555225,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 10,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500346.7006329156,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 700578.5331072927,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500346.7006329156,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2887.6639685962955,
+          "sp_before": 6,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 140115.70662145852,
+          "sp_before": 7,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 74.5250060043505,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 293235.8607009867,
+          "sp_before": 8,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 74.5250060043505,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 168138.8479457502,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 74.5250060043505,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 223417.79862932317,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 20,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 353793.7075550457,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1198598.949622669,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 23,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 527836.006036908,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 127.14218341309729,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 263214.09401017136,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 131.63802963370966,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3681.771559960277,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 88448.42688876143,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 884484.2688876145,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 179.7593608218441,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 37701.753518698286,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 179.7593608218441,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 202260.0411261333,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy2": 1
+          }
+        },
+        {
+          "serial": 34,
+          "at": 200.6359012447746,
+          "cycle": 2,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4969.772464508733,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 115137.79517304349,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 222530.21784548784,
+          "sp_before": 9,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 260142.4320257689,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 812861.9135845264,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 388114.71032125596,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 244.70757572638868,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 172051.65296231362,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 45,
+          "at": 253.07428366918396,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 253.07428366918396,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3681.771559960277,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 283.1335142623542,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 308702.9248283974,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 288.144171573891,
+          "cycle": 3,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 245061.39787153882,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 348.335770672036,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2727.314157352353,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 348.335770672036,
+          "cycle": 3,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 7,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "archer_ruanmei",
+      "enemy_count": 5,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 15220966.619763847,
+      "unattributed": 92331.92168989846,
+      "per_cycle": [
+        10276186.25522343,
+        4944780.364540418,
+        0,
+        0,
+        0
+      ],
+      "by_member": [
+        {
+          "member": "archer",
+          "damage": 12262080.572354145,
+          "share": 0.8056045899497801,
+          "actions": {
+            "basic": 1,
+            "skill": 14,
+            "ultimate": 2,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "FUA": 739409.1651042451,
+            "SKILL": 6494079.552529239,
+            "UNIQUE": 3344072.8239749353,
+            "BREAK": 11007.801862055576,
+            "ULT": 1585062.8019949072,
+            "BASIC": 88448.42688876143
+          }
+        },
+        {
+          "member": "rin",
+          "damage": 2614429.4179478404,
+          "share": 0.1717650056832201,
+          "actions": {
+            "basic": 0,
+            "skill": 5,
+            "ultimate": 2,
+            "follow_up": 3
+          },
+          "by_ability": {
+            "SKILL": 1186470.5676006353,
+            "UNIQUE": 788510.2048343541,
+            "ULT": 579477.721288661,
+            "BREAK": 59970.92422418914
+          }
+        },
+        {
+          "member": "sparkle",
+          "damage": 13217.742050355435,
+          "share": 0.0008683904498675333,
+          "actions": {
+            "basic": 1,
+            "skill": 3,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 4472.7952180578595,
+            "BREAK": 8744.946832297575
+          }
+        },
+        {
+          "member": "ruanmei",
+          "damage": 331238.88741150213,
+          "share": 0.021762013917131978,
+          "actions": {
+            "basic": 2,
+            "skill": 2,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "TALENT_BREAK": 232337.53019304707,
+            "BASIC": 6569.4355285565725,
+            "THANATOPLUM_BREAK": 92331.92168989846
+          }
+        }
+      ],
+      "downed": [
+        {
+          "member": "archer",
+          "at": 244.70757572638868,
+          "cycle": 2
+        },
+        {
+          "member": "rin",
+          "at": 244.70757572638868,
+          "cycle": 2
+        },
+        {
+          "member": "ruanmei",
+          "at": 244.70757572638868,
+          "cycle": 2
+        },
+        {
+          "member": "sparkle",
+          "at": 244.70757572638868,
+          "cycle": 2
+        }
+      ],
+      "objectives": {
+        "no_downed": false
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 6,
+          "sp_after": 6,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 34.53595117370292,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 241131.00190293972,
+          "sp_before": 6,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 34.53595117370292,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 72599.78781621129,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 184479.0592607575,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 958342.8498185158,
+          "sp_before": 1,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 102488.36625597638,
+          "sp_before": 5,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 275230.13484487723,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 404519.13256527355,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 10,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 10,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500346.7006329156,
+          "sp_before": 10,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 700578.5331072927,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500346.7006329156,
+          "sp_before": 8,
+          "sp_after": 6,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2887.6639685962955,
+          "sp_before": 6,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 140115.70662145852,
+          "sp_before": 7,
+          "sp_after": 8,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 62.64015802264474,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 8,
+          "sp_after": 8,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 74.5250060043505,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 334562.2553171464,
+          "sp_before": 8,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 74.5250060043505,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 168138.8479457502,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 74.5250060043505,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 318144.6312957355,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 20,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 353793.7075550457,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 2043994.4129149048,
+          "sp_before": 2,
+          "sp_after": 6,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 23,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 527836.006036908,
+          "sp_before": 6,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 110.24667811985474,
+          "cycle": 1,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 701878.3045187705,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 127.14218341309729,
+          "cycle": 1,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 318867.6872759531,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 131.63802963370966,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3681.771559960277,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 88448.42688876143,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 172.88683614249948,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 884484.2688876145,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 179.7593608218441,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 39045.02293174935,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 179.7593608218441,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 140928.66129180524,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 200.6359012447746,
+          "cycle": 2,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 40747.86232457645,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 36,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 115137.79517304349,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 252864.60017284652,
+          "sp_before": 9,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 260142.4320257689,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 1367493.9799446627,
+          "sp_before": 0,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 388114.71032125596,
+          "sp_before": 4,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 235.52699416514423,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 516086.988616743,
+          "sp_before": 2,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 244.70757572638868,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 261333.08999292558,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 45,
+          "at": 244.70757572638868,
+          "cycle": 2,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "archer_robin",
+    "ratios": [
+      {
+        "team": "archer_ruanmei",
+        "enemy_count": 1,
+        "ratio": 0.5526424165004304
+      },
+      {
+        "team": "archer_ruanmei",
+        "enemy_count": 3,
+        "ratio": 0.5341989519107856
+      },
+      {
+        "team": "archer_ruanmei",
+        "enemy_count": 5,
+        "ratio": 0.5246726659536176
+      }
+    ]
+  },
+  "warnings": []
+}

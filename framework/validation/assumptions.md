@@ -299,4 +299,16 @@ kit is registered.
 | DP5 | **Ugly Close-Up rates the killing attack's DMG on the Journalist / its Max HP** (B < 0.3 <= A < 1 <= S: 3 / 5 / 10 Punchline, killer Elation +10/20/50% for 2 turns, stacking); the sim sums one action, the game showed S where the sim gets A: an Aha Instant may count as one "together attack" (DamageTag 40) | Data + recording I1 (S rating, 10 Punchline) | High for Elation: Punchline drives Aha Instants (game 11-12M vs sim 1-4M) | Which kills get S in a recording: inside an Aha Instant vs a single hit |
 | DP6 | **The photo goes to the killer** (memosprite / battle event: its creator; no ally killer: a random ally, split evenly in the sim) | Data | Low | Who is named in "Snapped a photo of ..." |
 | OP1 | **Archer must stay slower than Sparkle's turn cadence** (sim, 2026-12-05): Sparkle's Skill advances him 50% each time, so below her cadence his SPD changes nothing (107–147: identical logs); above it (~149+ with Sparkle at 134) he acts before her and skills unbuffed (node 2: 302 → 451 AV). Mechanism from game text; the cutoff is a sim result — IN-GAME CHECK if he is ever built faster | High for Archer builds |
+| RM1 | **Ruan Mei, Thanatoplum Rebloom's held turn** (kit `tools/nousr/src/kits/ruanMei.ts`, engine `Enemies.addRecoveryHold`): the enemy's turn runs without an action (durations on it tick, as at a frozen turn) and its next turn comes after 20% x her BE + 10% of a gauge counted from 0 (the config's `ModifyActionDelay`). IN-GAME CHECK: NouSR docs/in-game-checks.md "Ruan Mei, Bronya" 1 | Medium for break teams |
+| RM2 | Candle Lights and the Rebloom delay follow her live Break Effect (read after her actions and at turn starts), not a snapshot | Low |
+| RM3 | Rebloom from a random-target attack goes on an enemy hit with a chance of 50% or more (expected-value threshold) | Low (bounce attackers only) |
+| RM4 | Days Wane's 5 energy (`ModifySPNew AddValue`) is ERR-scaled | Low |
+| RM5 | Her Talent SPD +10% goes to the other characters, not memosprites | Low |
+| BR1 | **Bronya's Ultimate CRIT DMG** reads her in-battle CRIT DMG at the cast (`combatStats`, team buffs included); her config reads `CriticalDamageBase`, which may exclude in-battle buffs (kit `tools/nousr/src/kits/bronya.ts`) | Medium for Bronya teams |
+| BR2 | Her Ultimate's 2 turns with `LifeStepImmediately`: a holder whose turn is in progress counts it (an Ultimate cast after the DPS's action loses one of its turns) | Medium (Ultimate timing) |
+| BR3 | E2's SPD +30% comes after the Skill target's next action of any kind; on herself right after the Skill | Low |
+| BR4 | Battlefield's DEF +20% reaches the kernel only, not the party's DEF against enemy hits (NOT MODELLED) | Low (2 turns at the start) |
+| EQ1 | **But the Battle Isn't Over**: the Skill Point on the 1st, 3rd, 5th... Ultimate on an ally (not the 2nd, 4th...) | Low–medium (SP economy) |
+| EQ2 | An all-ally Ultimate (Bronya's) counts as "on an ally" for that Skill Point | Low–medium |
+| EQ3 | Thief of Shooting Meteor 4-piece: 3 energy per enemy the wearer breaks, ERR-scaled | Low |
 | OP2 | Fixed-window damage (5 cycles) is a step function of SPD; SPD values measured on it are noise (σ≈1–1.5%). Rank by AV-to-clear on real stages (scratchpad spd/ study, 2026-12-05) | Methodology |

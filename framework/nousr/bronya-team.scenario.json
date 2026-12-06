@@ -1,0 +1,239 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Archer / Rin Tohsaka / Sparkle with Bronya in place of Robin, on the account's own builds",
+  "notes": "Bronya kit (1101, E3, But the Battle Isn't Over S1, Sacerdos 4 + Broken Keel; no Link Rope equipped) against the archer-team Robin baseline (same file, same conditions). Bronya Skills Archer at 3+ Skill Points, else Basic ATK; Ultimate when ready.",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 5,
+    "period": null,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "profile": "generic-moc",
+    "counts": [
+      1,
+      3,
+      5
+    ],
+    "weaknesses": "all"
+  },
+  "teams": [
+    {
+      "id": "archer_robin",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max"
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max"
+        },
+        {
+          "key": "robin",
+          "character": "1309",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate"
+        },
+        {
+          "unit": "robin",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "skill"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "robin",
+          "use": "skill",
+          "when": [
+            {
+              "what": "robin.skill_turns",
+              "max": 0
+            },
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "robin",
+          "use": "basic"
+        }
+      ]
+    },
+    {
+      "id": "archer_bronya",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max"
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max"
+        },
+        {
+          "key": "bronya",
+          "character": "1101",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate"
+        },
+        {
+          "unit": "bronya",
+          "use": "ultimate"
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "skill"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "bronya",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "bronya",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}
