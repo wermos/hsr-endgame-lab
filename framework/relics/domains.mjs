@@ -135,7 +135,8 @@ const out = {
 }
 const json = `${JSON.stringify(out, null, 2)}\n`
 if (process.argv.includes('--check')) {
-  const old = existsSync(OUT) ? readFileSync(OUT, 'utf8') : ''
+  // A checkout with core.autocrlf may hold the file with CRLF line ends: compare the content, not the line ends.
+  const old = existsSync(OUT) ? readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : ''
   if (old !== json) { console.error('domains.json is out of date: rerun framework/relics/domains.mjs'); process.exit(1) }
   console.log(`domains.json up to date (${domains.length} domains)`)
 } else {
