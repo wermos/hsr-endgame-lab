@@ -15,13 +15,14 @@ Code at `1274f66` (farm: `84e255e`; policy variants: `0e226ba`):
   (30/30) and `node --test drops.test.ts` (12/12). No run file with policy variants exists yet (the stored `starward-moc-1036-12.json`
   was made at `8784702`, before `0e226ba`), so nothing below is checked against a variant run.
 
-Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
+Counts: **0 blocker, 6 major, 10 minor, 5 nit.** Status: every finding fixed or answered (notes under each) except PV-10 and PV-12 (nits, left as they are: see their notes).
 
 ---
 
 ## Part 1: the farm check
 
 ### FA-1 (major): the stratified standard error ignores the common random numbers inside a domain, and the verdict is not "conservative"
+- **Fixed in 9b9f9b0:** farm-plan.ts `pairedStratum`: per (slot, main stat) the domain's sets are combined per draw (w_i = sum share x v), strata = (slot, main stat), SE over w; test: two sets on the same draws give the one-stratum SE (0.250, not 0.177). Header and `farmOutcome` comment corrected: the best cavern and the best planar share no draw, so `hypot` is exact, not conservative.
 - Location: `farm-plan.ts:64` (`var2 += s.p ** 2 * st.variance / st.n`), `farm.ts:100` (`seedOf(\`${u.slot}|${u.main}\`)`), the claim at
   `farm.ts:30-31` ("the two estimates are positively correlated by the common draws, so this is conservative").
 - Evidence: drop *i* of every set is drawn from the same seed (slot, main stat) and the same stream (the set id uses no random number in
@@ -40,6 +41,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   with the same draws must give the SE of one stratum of their joint mass. Correct the header comment.
 
 ### FA-2 (major): 8 draws per stratum on zero-inflated values: a rare, valuable stratum can show mean 0 and variance 0
+- **Fixed in 9b9f9b0:** variance floor for all-zero strata (Bernoulli hit at Laplace q = 1/(n+2), size = the largest value a drop of that slot reached in the run), the rule-of-three bound on what they may hide, both reported per domain (strata all 0, their mass, '<= x per drop'); optional Neyman reallocation `--extra-samples N` (p x floored sd, per (slot, main stat) so draws stay paired). Tests in farm-plan.test.ts.
 - Location: `farm.ts:60` (`--samples 8`), `farm-plan.ts` `stratumStats` / `domainEstimate`.
 - Evidence: a drop's value is a sum of floored-at-0, noise-ruled gains: mostly 0, occasionally large. The decision-relevant strata are
   small and skewed: Feet SPD is p = 0.5 x 0.25 x 0.124 = 1.55% of a cavern domain per set; Body CRIT Rate / CRIT DMG 1.25% each. If the
@@ -53,6 +55,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   Report how many strata were 0 of n and their probability mass beside each domain.
 
 ### FA-3 (major): one placement per mode, chosen by the proxy whose SPD weight the author found broken
+- **Fixed in 9b9f9b0:** `--placements 2` is the farm default (header explains why).
 - Location: `farm.ts:60` (`--placements 1`), `farm.ts:113` (`eng.screen(it.relic, P)`), `value.ts:422-437` (`proxyGain`, `screen`).
 - Evidence: the farm header (method 3) records that a proxy screen of strata was dropped because "one member's SPD weight, a breakpoint
   step read as a slope, passed every stratum at ~25 bars". The same proxy weights still choose **where** each drop is simulated: `screen`
@@ -64,6 +67,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   to its value between breakpoints; at minimum, run the two winners and one Feet SPD stratum at P = 1 and P = 2 and print the difference.
 
 ### FA-4 (minor): the noise rule admits ~6% of no-effect placements per mode; summed over many drops this is a positive floor
+- **Fixed in 9b9f9b0:** `falsePositiveRate` (Student t tail: 5.8% at 5 scales, 4.0% at 9, tested) averaged over the simulated placements, plus the observed shares of significant gains and significant LOSSES (an upper bound only: real losses count too; 42% in the smoke run against 4.9% expected), in the console, md and JSON (`noiseRule`).
 - Location: `value-rules.ts:46` (`significantGain`: mean > 2 x SE over 5 scales), used through `countedUnits` / `relicUnits`.
 - Evidence: over 5 paired HP scales the rule is a one-sided t-test with 4 degrees of freedom: P(t > 2) = 0.058 (0.040 at the 9 scales of
   a noisy node). A drop whose real effect is nil still changes stats, so it moves kill steps; ~6% per mode pass with a gain of about 2.5
@@ -75,6 +79,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   no effect it estimates the false-positive rate); or estimate the floor with a placebo stratum and subtract it.
 
 ### FA-5 (minor): FD1 / FD5 sensitivity is not reported, although it is free
+- **Fixed in 9b9f9b0:** `dropStrata(domain, mainOdds)` + `withFeetSpd(q)` (drops.ts); the verdict is recomputed at planar 2.0 / 2.2 five-stars per run and Feet SPD 10% / 14% from the stored units and the verdict line says 'robust to FD1 / FD5' or 'DEPENDS ...' (`robustnessText`, tested).
 - Location: `farm.ts` verdict / outputs; `assumptions.md` FD1 ("keep 2.1, check rankings at 2.0-2.2; planar since Divergent Universe
   unmeasured (low)") and FD5 ("run them at 10% and 14%").
 - Evidence: the unit values per (class, slot, main stat) do not depend on `MAIN_ODDS` or `FIVE_STARS_PER_RUN`; both enter only as weights.
@@ -86,18 +91,21 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   or "depends on FD1" in the verdict line.
 
 ### FA-6 (minor): winner's curse in the verdict
+- **Fixed in 9b9f9b0:** noted, not corrected: `farmVerdict` doc, md line 'Winner's curse'; `--seed-salt s` draws fresh lines so the two winners can be re-valued (`--domains a,b --seed-salt 1`).
 - Location: `farm-plan.ts` `farmVerdict` (best of 17 caverns vs best of 15 planar, chosen on the same samples).
 - Evidence: the maximum of noisy estimates is biased upward and its SE understates the uncertainty of "the best". Common random numbers
   reduce this within a kind (domains differ only by their worn sets), so the effect is moderate.
 - Fix: re-value the two winners with a different seed salt (fresh draws) before the verdict, or bootstrap the max.
 
 ### FA-7 (minor): a failed `--check-unworn` still writes a verdict; a check on zero-value drops passes trivially
+- **Fixed in 9b9f9b0:** a failed check makes the verdict 'INVALID: ...' (md, JSON `invalid: true`, no ranking table) with exit code 1; an all-zero check prints that it is trivial (JSON `unwornCheckTrivial`).
 - Location: `farm.ts:125-137`.
 - Evidence: on failure the run sets `process.exitCode = 1` but still ranks, prints the verdict and writes `<out>.md` / `.json` as if the
   class reduction held. The check picks the highest-value unworn drops, but if all of them are worth 0 the comparison is 0 = 0.
 - Fix: on failure, write "INVALID: unworn-class check failed" as the verdict (and in the JSON); print when the checked drops are all 0.
 
 ### FA-8 (minor): the unworn-class collapse is exact for the engine's model, but the model's blind spot belongs in "Limits"
+- **Fixed in 9b9f9b0:** Limits line (header, md, README): bonuses made with owned but unworn pieces or by rebuilding a member are not seen.
 - Location: `farm-plan.ts` `valuationClass`, `value.ts` `placed` (one slot replaced, swap only with the same relic's holder).
 - What was checked: a placement replaces one piece of one member; set effects enter only through set names in `breakCost` / `tiersLost`
   (no unworn name is in any member's sets), the proxy (set-blind), `lowersSpd` / `spdOf` (one piece gives no SPD bonus) and the sim (one
@@ -109,6 +117,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   are not seen").
 
 ### FA-9 (minor): nodes with downed allies are valued 0 for every drop, and the verdict does not say so
+- **Fixed in 9b9f9b0:** the verdict text ends '(N node(s) not valued: downed allies on the current build)' when any node is skipped.
 - Location: `value.ts:306-311` (F-09 `downedNodes`), `farm.ts` md (lists them above the table only).
 - Why it matters: a node where allies die is exactly where HP / DEF / Outgoing Healing drops have value; zeroing it biases the farm
   against survival sets. The md lists "NOT VALUED" lines, but the bold verdict and the JSON verdict do not mention them.
@@ -132,6 +141,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
 ## Part 2: per-node policy variants
 
 ### PV-1 (major): a setting (now including a policy) can still be picked on noise: 0b only labels, and step 2 re-picks at x1 unchecked
+- **Fixed in ea160ab:** step 0: the x1 pick replaces the DEFAULT (scenario's kit options + base policy at the pick's stage buff, `Setting.isDefault`) only when `settingPreference(pick, default)` passes on `checkScales` (gate scales without x1); else the default is played. Step 2: the same rule on the optimized build (one extra scaled judge for the non-default picks). Pure rule `adoptSetting` / `checkScales` (value-rules.ts, tested). `--no-setting-check` keeps the x1 picks and says so.
 - Location: `starward.ts:268-273` (step 0: argmax at enemy HP x1), `starward.ts:283-299` (0b: "the run still plays the x1 pick"),
   `starward.ts:381-395` (step 2: settings re-checked on the optimized build by `better` at x1 only, no 0b), step 5 (`gateMoves` tests
   relic moves only, at the chosen setting).
@@ -148,6 +158,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   from the selection).
 
 ### PV-2 (major): the roster verdict's "setting changed" clause can never fire; a step-2 setting switch is credited with no bar and no check
+- **Fixed in ea160ab:** the step-1 settings are snapshotted (`baseChosen`) and the roster verdict builds its nodes with `nodeChanges` (objective.ts), which compares them with the roster's final settings: a step-2 switch is a swap and carries the bar (test with a same-team setting switch).
 - Location: `starward.ts:589`: `swapped: was !== t || settingTag(idxOf(was, n)) !== settingTag(j.idxs[n])`.
 - Evidence: `idxOf` reads the live `chosen` table, and `j.idxs` was built from the same table after step 2 (nothing changes `chosen`
   later). When the team is the same (`was === t`) both sides are the same entry, so the setting clause is always false. Meanwhile
@@ -161,6 +172,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   late) and compare those with `settingTag(j.idxs[n])`; add a unit test with a team whose setting changes in step 2.
 
 ### PV-3 (major): sp_reserve and the toughness carry-over were both fitted to J3; the ledger does not say which policy the carry-over fit used
+- **Fixed in 4a43160 + ea160ab:** (misreading) the carry-over fit used the DEFAULT policy (probe files: default 11 with carry-over / 12 without; j3_sp 12 / 13). Recorded in policy-variants.json `source`, fixtures/policy-probes.json and the anchor's comment. J3 pinned as framework/nousr/herta-dhpt-moc12-node3 (default policy, Bondmate The Herta, aim most-stacks, export 2026-12-07T04-11-37; 2026-12-06T18-01-55 gives the same): sim 11, game 11, `MOC_ANCHORS` herta_dhpt node 3 bar [-1, +1] (objective.test.ts reads the stored result).
 - Location: `policy-variants.json` `sp_reserve` (source "ledger 82 / 84"); ledger 82 / 84; `TOUGHNESS_LAYER_CARRY_OVER` (NouSR).
 - Evidence: ledger 82 (4 layers, no carry-over): default policy cycle 13, SP-reserve policy cycle 12. Ledger 84 chose carry-over because
   "J3 cycle 11 (no carry 12; game 11)". The "no carry 12" equals ledger 82's SP-reserve number, not its default (13), which suggests the
@@ -174,6 +186,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   it the team's default policy (or at least its n3 default) rather than a searched alternative.
 
 ### PV-4 (minor): "reproduce the ledger probes exactly" cannot be checked: the probes are not in the repo, and their numbers are on older engines
+- **Fixed in ea160ab:** the probe policies (J1 P2, J3 j3_sp) are committed as `optimizer/fixtures/policy-probes.json` and the variants must reproduce them exactly (policy-variants.test.ts). The two `j1` conditions ARE in probe P2 (ledger 80's text summarised three rules; P3 tried archer.circuit_skills >= 2); documented in the fixture and the variant's source. Re-run on NouSR 4e7b75d: J1 n1 wave 1 at 71.7 AV vs 95.0 (unchanged; both wipe in wave 2), J3 j3_sp cycle 12 vs 11 on the default.
 - Location: `policy-variants.test.ts:83-112`; ledger 80 ("policy probes in a throwaway worktree"), ledger 82 ("1,440 pool probe").
 - Evidence: the test compares the edited policy with a hand-written expected list ("scratchpad j1p P2"). The ledger 80 text describes
   three rules but not two of the conditions the variant has: `archer.circuit is false` on Rin's Basic and `archer.circuit_skills >= 1` on
@@ -183,6 +196,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   (a scenario under `framework/nousr` with `run.cjs --check`) and write the new numbers into the ledger.
 
 ### PV-5 (minor): a chosen variant reaches the user only as `[policy=j1]`
+- **Fixed in ea160ab:** roster headers print 'node n plays policy <name>: <note>' and the joint report carries `policies` (and the setting's `policyNote`).
 - Location: `starward.ts` roster headers / `reports[].settings`; the note is printed once in the run header ("policy variants searched").
 - Why it matters: if a recommendation, test plan or prediction (cycles, P-numbers) depends on a variant, the user must play those rules;
   a bare name in a roster line is easy to miss, and an in-game check under another policy would test something else.
@@ -190,6 +204,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   that quote a run's cycles should state the policy.
 
 ### PV-6 (minor): run-file round trip: the value engine drops the run's other options (eidolons, targeting, stage cycles)
+- **Fixed in ea160ab:** value.ts reads `provenance.options` through `runOverrides` (value-rules.ts, tested): `stage-cycles`, `targeting`, `eidolon` go into every ref (logged as 're-applying the run's options'); runs made with `--hp-scale` or `--candidates` are refused. Smoke: the robinE2 MoC run logs eidolons robin = 2.
 - Location: `value.ts:229`, `value.ts:240` (refs built with `cycles: CYCLES[mode]`, stage, buff, kit options, policy only).
 - Evidence: `starward.ts` builds entries with `baseOv` (`--stage-cycles`, `--targeting`, `--hp-scale`, `--eidolon`). `--farm` / `--recon` /
   `--upgrade` on `runs/starward-moc-1036-12-robinE2.json` would value relics with the account's Robin E0 and no error. Pre-existing, but
@@ -198,12 +213,14 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
   does not honour.
 
 ### PV-7 (minor): 0b's comparison partner (runner-up) is often the same setting with the other policy, never necessarily the default
+- **Fixed in ea160ab:** folded into PV-1 (the check is against the default; the runner-up comparison stays as an informational line).
 - Location: `starward.ts:276-279`.
 - Evidence: with policies as the innermost factor, the x1 runner-up of a pick is often its own twin under the other policy, or another
   variant; "PREFERRED" over a runner-up says nothing about the default setting the user plays now. (Folded into PV-1's fix; listed
   separately because it also affects kit options and stage buffs.)
 
 ### PV-8 (nit): README's cache claim is narrower than written
+- **Fixed in ea160ab:** README reworded (editing the variants file keeps base entries valid; a rebuilt bundle starts a new cache file).
 - Location: `framework/README.md:78` ("base adds no override (old cache entries stay valid)").
 - Evidence: the cache version hashes the bundle bytes (`simcache.ts codeVersion`), and this commit rebuilt the bundle, so entries from
   before it live under another version file. What does hold (checked): `policy-variants.json` is read at run time, so editing a variant
@@ -212,21 +229,25 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.**
 - Fix: reword to "editing the variants file keeps base entries valid".
 
 ### PV-9 (nit): `findRule` compares fields with `JSON.stringify`, so object key order matters
+- **Fixed in ea160ab:** `findRule` compares with object keys sorted (test).
 - Location: `policy-variants.ts` `findRule`.
 - Evidence: a match on `when: [{ "min": 2, "what": "team.skill_points" }]` misses a rule written `{ "what": …, "min": 2 }`. It fails loudly
   (0 matches), so it is safe, only surprising.
 - Fix: compare with sorted keys, or document it.
 
 ### PV-10 (nit): every label of a team with variants gains `policy=base`
+- **Not changed:** left as is: dropping `policy=base` from labels would change every stored label and the cache keys of base runs for no decision change.
 - Evidence: MoC labels of `archer_robin` were `''`; now `policy=base`, printed `[policy=base]` everywhere. Harmless for `value.ts` (labels
   are compared within one run), but old and new runs' labels differ.
 - Fix (optional): leave the base part out of the label (`parseSettingLabel` already treats a missing policy as base).
 
 ### PV-11 (nit): `--entry-builds` reuses builds by team@node, not by setting
+- **Fixed in ea160ab:** noted in starward.ts's usage header.
 - Location: `starward.ts` step 2 (`reuse?.entries[tag(i)]`). With variants, a reused build may have been optimized under another
   setting. Pre-existing; worth a line in the option's help.
 
 ### PV-12 (nit): the value engine picks each build's best setting on the same scales it then tests
+- **Not changed:** left as is (pre-existing, bounded by --settings-top 3; ledger 66).
 - Location: `value.ts:77-88` (`choose` / `bestSettingIndex`), then `significantGain` on the same scales.
 - Evidence: max over settings of noisy means, then a test on those means: a small upward bias, bounded by `--settings-top 3` (variants do
   not raise that count; they only enter the top 3 more often). Pre-existing (ledger 66).
