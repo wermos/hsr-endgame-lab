@@ -16,6 +16,8 @@
  *   setShares(domain), slotShares(domain) the per-set / per-slot split of a domain's drops (each sums to 1)
  *   drawDomainDrop(r, domain, uid)        one 5-star drop: { set, setIndex, slot, initialLines, relic }
  *   drawSetDrop(r, domain, setIndex, uid) the same, conditioned on the set (value = sum over sets of share x part)
+ *   dropStrata(domain)                    every (set, slot, main stat) a drop can be, with its probability (sums to 1)
+ *   drawStratumDrop(r, domain, setIndex, slot, main, uid)  a drop conditioned on its stratum (lines and rolls random)
  *   FIVE_STARS_PER_RUN[kind]              expected 5-star relics per run at max Equilibrium
  */
 import { readFileSync, existsSync } from 'node:fs'
@@ -91,8 +93,10 @@ export function pick<T>(r: () => number, items: Array<[T, number]>): T {
  * is drawn the same way (weighted, without replacement) and one fewer upgrade is left. With 4 the random-number sequence
  * is exactly the one Relic Recon used before this module existed (drops.test.ts "recon draws unchanged").
  */
-export function randomRelic(r: () => number, slot: string, setId: string, setName: string, uid: string, initialLines: 3 | 4 = 4): ScannedRelic {
-  const main = pick(r, MAIN_ODDS[slot])
+export function randomRelic(r: () => number, slot: string, setId: string, setName: string, uid: string, initialLines: 3 | 4 = 4, mainStat?: string): ScannedRelic {
+  // `mainStat` given: the draw is conditioned on it (no random number spent on the main stat); it must be one of the slot's options.
+  if (mainStat !== undefined && !MAIN_ODDS[slot]?.some(([k]) => k === mainStat)) throw new Error(`${slot}: no main stat ${mainStat}`)
+  const main = mainStat ?? pick(r, MAIN_ODDS[slot])
   const blocked = blockedSub(slot, main)
   const pool = Object.entries(SUB_WEIGHT).filter(([k]) => k !== blocked)
   const lines: Array<{ key: string, count: number, step: number }> = []
@@ -168,4 +172,25 @@ export function drawDomainDrop(r: () => number, domain: Domain, uid: string): Dr
   const shares = setShares(domain)
   const setIndex = pick(r, shares.map((s, i) => [i, s.share] as [number, number]))
   return drawSetDrop(r, domain, setIndex, uid)
+}
+
+/** One stratum of a domain's drops: set x slot x main stat, with its probability (setShares x slotShares x MAIN_ODDS). */
+export interface DropStratum { setIndex: number, set: DomainSet, slot: string, main: string, p: number }
+
+/** Every (set, slot, main stat) a drop of the domain can be, with its probability; they sum to 1. Lines and rolls stay random. */
+export function dropStrata(domain: Domain): DropStratum[] {
+  const slots = slotShares(domain)
+  return setShares(domain).flatMap((s, setIndex) => slots.flatMap(({ slot, share }) => {
+    if (!MAIN_ODDS[slot]) throw new Error(`${domain.id}: no main-stat odds for slot ${slot}`)
+    return MAIN_ODDS[slot].map(([main, pm]) => ({ setIndex, set: { id: s.id, name: s.name }, slot, main, p: s.share * share * pm }))
+  }))
+}
+
+/** One 5-star drop conditioned on its stratum: 4 lines with FOUR_LINE_CHANCE, then randomRelic with the main stat fixed. */
+export function drawStratumDrop(r: () => number, domain: Domain, setIndex: number, slot: string, main: string, uid: string): Drop {
+  const set = domain.sets[setIndex]
+  if (!set) throw new Error(`${domain.id}: no set index ${setIndex}`)
+  if (!domain.slots.includes(slot)) throw new Error(`${domain.id}: does not drop ${slot}`)
+  const initialLines: 3 | 4 = r() < FOUR_LINE_CHANCE ? 4 : 3
+  return { set, setIndex, slot, initialLines, relic: randomRelic(r, slot, set.id, set.name, uid, initialLines, main) }
 }
