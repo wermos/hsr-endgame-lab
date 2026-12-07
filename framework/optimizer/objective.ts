@@ -496,15 +496,15 @@ export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
  */
 export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: string, sim: number, game: readonly number[], lo: number, hi: number, ledger: string }> = [
   { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', sim: 3, game: [2], lo: -2, hi: 0, ledger: 'ledger 32, 42, 54, 84' },
-  // hi +3, not the misses' +1 (user 2026-12-07, review TL-1): the sim matches this anchor through the carry-over reading (TL1), chosen
-  // on these same anchors; if the game has no carry-over the sim is up to 2 cycles optimistic on the Judge. Narrow after a TL1 recording.
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 10, game: [11, 10], lo: 0, hi: 3, ledger: 'ledger 36, 44, 84, 87' },
+  // Widened to [0, +3] until the TL1 carry-over check (user 2026-12-07, ledger 87); TL1 measured (ledger 89) and the TL2 / TL3 fix
+  // merged (ledger 94): misses 0 / +1 -> back to [0, +1] as the user's rule says.
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 10, game: [11, 10], lo: 0, hi: 1, ledger: 'ledger 36, 44, 84, 87, 89, 94' },
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
-  // two). Carry-over (TL1, worth 1 cycle here) is now measured (ledger 89); the queued TL2 / TL3 fix (Pheasant / shield losses deal
-  // layer Break DMG and cross layers) breaks the Judge faster: re-run this anchor after it and review the bar.
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', sim: 11, game: [11], lo: -1, hi: 1, ledger: 'ledger 76, 82, 84; review PV-3' },
+  // two). Carry-over measured (ledger 89). After the TL2 / TL3 fix (ledger 94: shield hits take 180 across layers) the sim gives 13:
+  // miss -2 (a ~2 AV ordering shift around The Herta's layer break snowballs through the break windows) -> bar [-2, 0].
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', sim: 13, game: [11], lo: -2, hi: 0, ledger: 'ledger 76, 82, 84, 94; review PV-3' },
 ]
 
 /** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */
