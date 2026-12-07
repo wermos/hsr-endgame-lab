@@ -314,4 +314,7 @@ kit is registered.
 | DR1 | **Enemy bounce targets**: some bounces aim at `TauntOrRandomEnemy` (uniform unless taunted) where single hits use `TauntOrAggroEnemy`; the engine and the death-risk default spread bounces by aggro (`--bounce uniform` is the other reading). Irrelevant for MoC 1036 n1 (no bounce before the clear) | Low |
 | DR2 | **Settled (user, 2026-12-07):** a sweep's left / right are the enemy's: Rocking Rebel's "leftmost" opener hits team slots 2-4; downed allies skipped. Sweep the Right (slots 1-3 expected) not seen yet | Low |
 | DR3 | **Decaying Shadow's opener** adds `OneMore` (an extra action) the stage generator doesn't decode; if real, MoC 1036 n1's no-down chance falls from 90.5% to 61.4% (Rin-first line-up 97.1% -> 73.2%). Also Hoolay's `OneMorePerTurn` / Moon Rage, not modelled (a crude stand-in: -3.5 points) | **High** for MoC 1036 n1 (star condition) |
+| PH-C | Phainon E1's speed-up per kill during the transformation capped at 84% of base SPD (the text's cap; the config's formula has none) | Low |
+| PH-D | With Sunday or Sparkle as Dan Heng PT's Bondmate, the Souldragon departs with them during Phainon's transformation (gauge kept) | Low |
+| PH-E | An enemy leaving with its summoner (forced defeat, no killer) does not count as a kill for Phainon's E1 | Low |
 | OP2 | Fixed-window damage (5 cycles) is a step function of SPD; SPD values measured on it are noise (σ≈1–1.5%). Rank by AV-to-clear on real stages (scratchpad spd/ study, 2026-12-05) | Methodology |
