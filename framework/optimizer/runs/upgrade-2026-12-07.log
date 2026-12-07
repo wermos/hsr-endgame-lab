@@ -1,0 +1,119 @@
+Upgrade planner — PROVISIONAL (engine still changing); PF points counted uncapped; MoC counted av; noise rule mean > 2 x SE; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json
+MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_fuxuan, n2 herta_anaxa [the_herta.aim=most-stacks + policy=base], n3 elation [pearl.technique_target=sparxie] on current builds; node values at scale 1: 483.9 AV, 1558.8 AV, 309.2 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_herta [Delirium + the_herta.aim=most-stacks], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on the recommended build; node values at scale 1: 26880 pts, 36920 pts, 40000 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 elation [Magic Time + pearl.technique_target=sw], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3747 pts, 3216 pts, 3395 pts
+  settings MOC n2 herta_anaxa: the_herta.aim=most-stacks + policy=base | the_herta.aim=most-stacks + policy=sp_reserve <- baseline | the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n3 elation: pearl.technique_target=sparxie <- baseline | pearl.technique_target=yaoguang | pearl.technique_target=sw (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 herta_herta: Delirium + the_herta.aim=most-stacks <- baseline | Delirium + the_herta.aim=boss | Riddle Fanatic + the_herta.aim=most-stacks (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n2 archer_robin: Delirium + policy=base <- baseline | Riddle Fanatic + policy=base | Euphoria + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n3 elation: Euphoria + pearl.technique_target=sw <- baseline | Euphoria + pearl.technique_target=sparxie | Euphoria + pearl.technique_target=yaoguang (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n1 elation: Magic Time + pearl.technique_target=sw | Magic Time + pearl.technique_target=yaoguang | Magic Time + pearl.technique_target=sparxie <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve <- baseline | Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve | Unstoppable Momentum + the_herta.aim=most-stacks + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n3 phainon_dhpt_sunday_sparkle: Land of Fertility + dhpt.technique_bondmate=phainon <- baseline | Literary Brilliance + dhpt.technique_bondmate=phainon | Beaming Bliss + dhpt.technique_bondmate=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_fuxuan: jitter 11.9 AV; detectable gain 15.0 AV at 5 scales vs the 1% bar 23.5
+    MOC n2 herta_anaxa: jitter 56.7 AV; detectable gain 71.8 AV at 5 scales vs the 1% bar 23.5 -> NOISY: 9 scales, detectable 53.5 AV
+    MOC n3 elation: jitter 0.0 AV; detectable gain 0.0 AV at 5 scales vs the 1% bar 23.5
+    PF n1 herta_herta: jitter 168.3 pts; detectable gain 212.9 pts at 5 scales vs the 1% bar 1038.0
+    PF n2 archer_robin: jitter 756.6 pts; detectable gain 957.0 pts at 5 scales vs the 1% bar 1038.0
+    PF n3 elation: jitter 419.7 pts; detectable gain 530.9 pts at 5 scales vs the 1% bar 1038.0
+    AS n1 elation: jitter 7.4 pts; detectable gain 9.4 pts at 5 scales vs the 1% bar 103.6
+    AS n2 herta_anaxa: jitter 22.6 pts; detectable gain 28.6 pts at 5 scales vs the 1% bar 103.6
+    AS n3 phainon_dhpt_sunday_sparkle: jitter 40.7 pts; detectable gain 51.5 pts at 5 scales vs the 1% bar 103.6
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 225 sims in 10 s on 16 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2340 probe sims in 55 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1046 sims in 35 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.33 bars, Tengoku@Livestream 2-piece worth 0.39 bars
+    Rin Tohsaka MOC: Genius of Brilliant Stars 4-piece worth 0.13 bars
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.12 bars, Diviner of Distant Reach 2-piece worth 0.12 bars
+    Fu Xuan MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.25 bars, Broken Keel 2-piece worth 0.13 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth 1.14 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 5.16 bars
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth 0.23 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.16 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth 0.95 bars, Bone Collection's Serene Demesne 2-piece worth 0.15 bars
+    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.68 bars, Giant Tree of Rapt Brooding 2-piece worth -0.21 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Tengoku@Livestream 2-piece worth 0.00 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.00 bars, Sprightly Vonwacq 2-piece worth 0.01 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.00 bars
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Punklorde Stage Zero 2-piece worth 0.00 bars
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.09 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.08 bars
+    Herta PF: The Ashblazing Grand Duke 4-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00), Sigonia, the Unclaimed Desolation 2-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.11 bars, Bone Collection's Serene Demesne 2-piece worth 0.07 bars
+    Hyacine PF: Warrior Goddess of Sun and Thunder 4-piece worth 0.09 bars, Giant Tree of Rapt Brooding 2-piece worth 0.05 bars
+    Archer PF: Genius of Brilliant Stars 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.07 bars
+    Rin Tohsaka PF: Genius of Brilliant Stars 4-piece worth -0.12 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00), Diviner of Distant Reach 2-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Robin PF: The Wind-Soaring Valorous 2-piece worth -0.15 bars (a gain from breaking that fails the noise rule: priced 0.00), Musketeer of Wild Wheat 2-piece worth -0.15 bars (a gain from breaking that fails the noise rule: priced 0.00), Sprightly Vonwacq 2-piece worth 0.33 bars
+    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth 0.05 bars, Tengoku@Livestream 2-piece worth 0.05 bars
+    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.03 bars, Sprightly Vonwacq 2-piece worth 0.18 bars
+    Pearl PF: Dreamlit Actor 4-piece worth 0.18 bars
+    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.23 bars, Punklorde Stage Zero 2-piece worth 0.20 bars
+    Sparxie AS: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Pearl AS: Dreamlit Actor 4-piece worth 0.03 bars
+    Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.03 bars, Punklorde Stage Zero 2-piece worth 0.03 bars
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.07 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.13 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.04 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.00 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.06 bars, Inert Salsotto 2-piece worth 0.01 bars
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.19 bars, Giant Tree of Rapt Brooding 2-piece worth 0.13 bars
+    Phainon AS: Wavestrider Captain 4-piece worth 0.08 bars, Arcadia of Woven Dreams 2-piece worth 0.09 bars
+    Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.01 bars, Lushaka, the Sunken Seas 2-piece worth 0.03 bars
+    Sunday AS: Sacerdos' Relived Ordeal 4-piece worth 0.05 bars, Lushaka, the Sunken Seas 2-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle AS: Sacerdos' Relived Ordeal 2-piece worth 0.00 bars, Diviner of Distant Reach 2-piece worth 0.00 bars
+  export: archive_output-2026-12-07T04-11-37.json
+
+Prefilter: 2185 five-star relics below +15 (0 unreadable); 2015 have a positive best-case proxy bound; top 40 kept (bound 30.344 .. 24.610 error bars)
+    bound 30.344 7857 Link Rope Giant Tree of Rapt Brooding HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 29.598; Rin Tohsaka in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 0.601; Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.145
+    bound 30.247 23492 Link Rope Sprightly Vonwacq HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 29.567; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 0.544; Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.137
+    bound 30.072 28012 Link Rope Amphoreus, The Eternal Land HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 29.398; Rin Tohsaka in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 0.540; Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.134
+    bound 29.701 3527 Link Rope Space Sealing Station HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 29.701
+    bound 29.124 10437 Link Rope The Wondrous BananAmusement Park HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 29.124
+    bound 29.124 29785 Link Rope Amphoreus, The Eternal Land HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 29.124
+    bound 28.451 23938 Link Rope Talia: Kingdom of Banditry HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 27.916; Rin Tohsaka in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 0.429; Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.107
+    bound 28.448 11446 Link Rope The Wondrous BananAmusement Park HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 27.916; Rin Tohsaka in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 0.446; Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.087
+    bound 28.427 9948 Link Rope Lushaka, the Sunken Seas HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 28.427
+    bound 28.355 30286 Link Rope Broken Keel HP: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 28.355
+  planned: 960 simulated compositions x up to 6 placements x 9 HP scales = at most 51840 sims (fewer: shared builds are cached)
+  [1/40] 7857 Link Rope +0 Giant Tree of Rapt Brooding, main HP% | SPD 2, CRIT Rate 3.2%, CRIT DMG 6.4%, Effect RES 3.8% | unequipped  bound 30.344  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.028  24/56 comps, 2607 sims, 67 s  -> do not level: no outcome wins
+  [2/40] 23492 Link Rope +0 Sprightly Vonwacq, main HP% | ATK% 3.4%, SPD 2, CRIT DMG 6.4%, Effect Hit Rate 3.8% | unequipped  bound 30.247  now 0.12  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.012  24/56 comps, 2607 sims, 66 s  -> do not level: no outcome wins
+  [3/40] 28012 Link Rope +0 Amphoreus, The Eternal Land, main HP% | ATK 19, DEF 16, SPD 2, CRIT DMG 5.8% | unequipped  bound 30.072  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.012  24/56 comps, 2607 sims, 70 s  -> do not level: no outcome wins
+  [4/40] 3527 Link Rope +0 Space Sealing Station, main HP% | HP 33, ATK% 4.3%, CRIT DMG 5.1%, Effect Hit Rate 3.4% | unequipped  bound 29.701  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 2607 sims, 74 s  -> do not level: no outcome wins
+  [5/40] 10437 Link Rope +0 The Wondrous BananAmusement Park, main HP% | ATK 21, CRIT Rate 3.2%, CRIT DMG 5.1%, Break Effect 6.4% | unequipped  bound 29.124  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 2607 sims, 74 s  -> do not level: no outcome wins
+  [6/40] 29785 Link Rope +0 Amphoreus, The Eternal Land, main HP% | ATK% 4.3%, CRIT Rate 2.5%, CRIT DMG 5.1%, Effect RES 3.4% | unequipped  bound 29.124  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 2607 sims, 74 s  -> do not level: no outcome wins
+  [7/40] 23938 Link Rope +0 Talia: Kingdom of Banditry, main HP% | ATK% 3.4%, SPD 2, CRIT DMG 6.4% [+ DEF 16 at +3] | unequipped  bound 28.451  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.010  24/35 comps, 2607 sims, 68 s  -> do not level: no outcome wins
+  [8/40] 11446 Link Rope +0 The Wondrous BananAmusement Park, main HP% | SPD 2, CRIT DMG 6.4%, Effect Hit Rate 4.3% [+ Break Effect 6.4% at +3] | unequipped  bound 28.448  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.003  24/35 comps, 2607 sims, 62 s  -> do not level: no outcome wins
+  [9/40] 9948 Link Rope +0 Lushaka, the Sunken Seas, main HP% | HP 38, ATK% 3.4%, CRIT Rate 2.5% [+ CRIT DMG 6.4% at +3] | unequipped  bound 28.427  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 74 s  -> do not level: no outcome wins
+  [10/40] 30286 Link Rope +0 Broken Keel, main HP% | HP 33, ATK% 3.8%, CRIT DMG 6.4% [+ Break Effect 6.4% at +3] | unequipped  bound 28.355  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 73 s  -> do not level: no outcome wins
+  [11/40] 7765 Link Rope +0 Duran, Dynasty of Running Wolves, main HP% | HP 42, CRIT Rate 2.5%, CRIT DMG 5.8% [+ Effect Hit Rate 3.4% at +3] | unequipped  bound 28.330  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 74 s  -> do not level: no outcome wins
+  [12/40] 19964 Link Rope +0 Giant Tree of Rapt Brooding, main HP% | HP 38, CRIT DMG 5.8%, Effect RES 3.8% [+ CRIT Rate 2.5% at +3] | unequipped  bound 28.258  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 71 s  -> do not level: no outcome wins
+  [13/40] 11228 Link Rope +0 Lushaka, the Sunken Seas, main HP% | HP 33, CRIT DMG 5.8%, Effect RES 4.3% [+ ATK 16 at +3] | unequipped  bound 28.186  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 71 s  -> do not level: no outcome wins
+  [14/40] 1840 Link Rope +0 Celestial Differentiator, main HP% | HP 33, ATK% 3.4%, CRIT DMG 5.8% [+ DEF 16 at +3] | unequipped  bound 28.186  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 76 s  -> do not level: no outcome wins
+  [15/40] 14046 Link Rope +0 The Wondrous BananAmusement Park, main HP% | CRIT Rate 2.5%, CRIT DMG 5.1%, Effect Hit Rate 3.8% [+ SPD 2 at +3] | unequipped  bound 28.161  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.056  24/35 comps, 2607 sims, 63 s  -> do not level: no outcome wins
+  [16/40] 28034 Link Rope +0 Tengoku@Livestream, main HP% | DEF% 4.3%, SPD 2, CRIT DMG 5.1% [+ Effect RES 3.8% at +3] | unequipped  bound 28.097  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.003  24/35 comps, 2607 sims, 62 s  -> do not level: no outcome wins
+  [17/40] 8060 Link Rope +0 Izumo Gensei and Takama Divine Realm, main HP% | HP 38, ATK% 4.3%, CRIT DMG 5.1% [+ Effect Hit Rate 3.8% at +3] | unequipped  bound 28.090  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 52 s  -> do not level: no outcome wins
+  [18/40] 31109 Link Rope +0 Tengoku@Livestream, main HP% | ATK 16, ATK% 3.8%, CRIT DMG 6.4% [+ Effect RES 3.8% at +3] | unequipped  bound 27.778  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 70 s  -> do not level: no outcome wins
+  [19/40] 6718 Link Rope +0 Duran, Dynasty of Running Wolves, main HP% | ATK 21, CRIT Rate 2.9%, CRIT DMG 6.4% [+ DEF 19 at +3] | unequipped  bound 27.778  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 76 s  -> do not level: no outcome wins
+  [20/40] 23422 Link Rope +0 Talia: Kingdom of Banditry, main HP% | ATK% 3.8%, CRIT DMG 6.4%, Effect RES 3.4% [+ DEF 19 at +3] | unequipped  bound 27.778  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 77 s  -> do not level: no outcome wins
+  [21/40] 20295 Link Rope +0 Giant Tree of Rapt Brooding, main HP% | ATK% 3.4%, DEF% 4.8%, Effect RES 3.4% [+ CRIT DMG 6.4% at +3] | unequipped  bound 27.778  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 77 s  -> do not level: no outcome wins
+  [22/40] 31067 Link Rope +0 Amphoreus, The Eternal Land, main HP% | ATK% 4.3%, CRIT Rate 2.9%, Break Effect 5.1% [+ CRIT DMG 5.8% at +3] | unequipped  bound 27.610  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 71 s  -> do not level: no outcome wins
+  [23/40] 24371 Link Rope +0 Talia: Kingdom of Banditry, main HP% | ATK% 3.8%, CRIT Rate 2.5%, Effect RES 4.3% [+ CRIT DMG 5.8% at +3] | unequipped  bound 27.610  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 71 s  -> do not level: no outcome wins
+  [24/40] 9718 Link Rope +0 Talia: Kingdom of Banditry, main HP% | DEF 19, ATK% 3.4%, CRIT DMG 5.8% [+ Effect RES 3.4% at +3] | unequipped  bound 27.610  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 76 s  -> do not level: no outcome wins
+  [25/40] 23673 Link Rope +0 Talia: Kingdom of Banditry, main HP% | DEF 21, ATK% 3.4%, CRIT DMG 5.8% [+ Effect Hit Rate 3.8% at +3] | unequipped  bound 27.610  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 75 s  -> do not level: no outcome wins
+  [26/40] 23354 Link Rope +0 Sprightly Vonwacq, main HP% | CRIT Rate 2.9%, CRIT DMG 5.1%, Break Effect 6.4% [+ ATK% 4.3% at +3] | unequipped  bound 27.442  now 0.07  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 76 s  -> do not level: no outcome wins
+  [27/40] 5829 Link Rope +0 Sigonia, the Unclaimed Desolation, main HP% | CRIT Rate 2.9%, CRIT DMG 5.1%, Break Effect 5.8% [+ ATK 16 at +3] | unequipped  bound 27.442  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 71 s  -> do not level: no outcome wins
+  [28/40] 6644 Link Rope +0 Giant Tree of Rapt Brooding, main HP% | DEF 21, ATK% 4.3%, Effect RES 3.8% [+ CRIT DMG 5.1% at +3] | unequipped  bound 27.442  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 77 s  -> do not level: no outcome wins
+  [29/40] 17157 Link Rope +0 The Wondrous BananAmusement Park, main HP% | DEF% 4.3%, CRIT Rate 2.5%, CRIT DMG 5.1% [+ DEF 19 at +3] | unequipped  bound 27.442  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 80 s  -> do not level: no outcome wins
+  [30/40] 27155 Link Rope +0 Punklorde Stage Zero, main HP% | DEF% 4.8%, CRIT DMG 5.1%, Effect RES 4.3% [+ DEF 16 at +3] | unequipped  bound 27.442  now 0.03  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 2607 sims, 81 s  -> do not level: no outcome wins
+  [31/40] 28027 Link Rope +0 Amphoreus, The Eternal Land, main DEF% | DEF 19, ATK% 3.8%, SPD 2 [+ HP% 4.3% at +3] | unequipped  bound 25.843  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] -0.004  24/35 comps, 2607 sims, 64 s  -> do not level: no outcome wins
+  [32/40] 11358 Link Rope +0 Lushaka, the Sunken Seas, main DEF% | HP% 3.4%, ATK% 3.4%, SPD 2 [+ DEF 21 at +3] | unequipped  bound 25.570  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] -0.003  24/35 comps, 2607 sims, 64 s  -> do not level: no outcome wins
+  [33/40] 15213 Link Rope +0 Rutilant Arena, main DEF% | HP% 4.3%, SPD 2, CRIT Rate 3.2% [+ Effect RES 3.8% at +3] | unequipped  bound 25.451  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.002  24/35 comps, 2607 sims, 60 s  -> do not level: no outcome wins
+  [34/40] 23543 Link Rope +0 Talia: Kingdom of Banditry, main HP% | DEF 16, ATK% 4.3%, SPD 2 [+ DEF% 4.3% at +3] | unequipped  bound 25.424  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] -0.006  24/35 comps, 2607 sims, 68 s  -> do not level: no outcome wins
+  [35/40] 27162 Link Rope +0 City of Converging Stars, main DEF% | HP% 4.3%, ATK% 3.8%, SPD 2 [+ Break Effect 5.8% at +3] | unequipped  bound 25.392  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] -0.006  24/35 comps, 2607 sims, 61 s  -> do not level: no outcome wins
+  [36/40] 9869 Link Rope +0 Lushaka, the Sunken Seas, main DEF% | SPD 2, CRIT DMG 6.4%, Effect Hit Rate 3.8% [+ ATK% 3.4% at +3] | unequipped  bound 25.182  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.024  24/35 comps, 2607 sims, 63 s  -> do not level: no outcome wins
+  [37/40] 29821 Link Rope +0 Amphoreus, The Eternal Land, main DEF% | HP% 3.8%, ATK% 3.8%, SPD 2 [+ Effect RES 4.3% at +3] | unequipped  bound 25.090  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] -0.006  24/35 comps, 2607 sims, 64 s  -> do not level: no outcome wins
+  [38/40] 6207 Link Rope +0 Talia: Kingdom of Banditry, main DEF% | SPD 2, CRIT Rate 3.2%, Effect Hit Rate 3.4% [+ CRIT DMG 5.1% at +3] | unequipped  bound 24.903  now 0.08  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.011  24/35 comps, 2607 sims, 63 s  -> do not level: no outcome wins
+  [39/40] 11461 Link Rope +0 The Wondrous BananAmusement Park, main DEF% | ATK 19, ATK% 3.8%, SPD 2 [+ CRIT DMG 5.1% at +3] | unequipped  bound 24.703  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.014  24/35 comps, 2607 sims, 64 s  -> do not level: no outcome wins
+  [40/40] 19536 Link Rope +0 Bone Collection's Serene Demesne, main DEF% | HP 42, HP% 3.8%, SPD 2, Break Effect 5.8% | unequipped  bound 24.610  now 0.09  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.003  24/56 comps, 2607 sims, 60 s  -> do not level: no outcome wins
+sim cache: 61 hits (2 re-checked), 107830 simulated
+
+107891 sims, 48.0 min; wrote runs/upgrade-2026-12-07.md and runs/upgrade-2026-12-07.json

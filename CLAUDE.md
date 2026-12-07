@@ -76,13 +76,15 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
 - Stages: decisions in `framework/endgame/stage-sim-spec.md` ([D] items). Targeting default (highest-hp) kept:
   sensitivity ≤ 1 cycle, so no playbook.
 
-## Current state (2026-12-06)
-- **2026-12-06 latest:** the final Starward runs are `framework/optimizer/runs/starward-{moc-1036-12,pf-2028-4,as-3023-4}.*`,
-  with predictions P29–P37 and test plan Sessions I/J/K (MoC: Archer+Robin n1 / Elation n2 / Herta+DHPT n3 = 14 game cycles, 12
-  with Rin/Sparkle relic moves; PF 98,920; AS roster change to 10,414). None of these is checked in game yet. The upgrade plan
-  and Recon are being redone (value-now baseline, smooth MoC AV, 5% stop rule, set breaks priced by sim). The independent
-  review `framework/validation/review-harsh-2026-12.md` (49 findings) is being worked through. `recommendations-2026-12.md`
-  is SUPERSEDED: its Recon (The Herta) and AS (keep roster) advice is out of date.
+## Current state (2026-12-07)
+- **2026-12-07 final runs** (final engine: NouSR da64313, export 2026-12-07T04-11-37; ledger 95, predictions P40–P42, test
+  plan Sessions J / I / K): `framework/optimizer/runs/starward-{moc-1036-12,pf-2028-4,as-3023-4}.*`, `upgrade-2026-12-07.*`,
+  `recon-2026-12-07.*`, `farm-2026-12-07.*`. MoC: no recommendation; the game has Node 2 = 1 and Node 3 = 10 Cycles Used, so
+  full stars hinge on Node 1 in 1 cycle (sim: Archer + Fu Xuan 3, Archer + Robin wipes; P42). PF: The Herta + Herta / Archer
+  + Robin / Elation 103,300 (P40). AS: Elation / The Herta + Anaxa / Phainon 10,352 (P41). No relic changes anywhere; upgrade
+  plan: level nothing; Recon: all 120 boxes on Sparkle; farm: planar (Smelted Heart) over any cavern; Robin E2 not worth
+  it this period. `recommendations-2026-12.md` is SUPERSEDED. The harsh review
+  `framework/validation/review-harsh-2026-12.md` is being worked through.
 - Kits registered and independently reviewed: Sparkle (buffed), Archer, Rin Tohsaka, Robin (1309), Phainon, Sparxie,
   Pearl, Yao Guang, Silver Wolf LV.999, Herta (1013; review `framework/validation/review-herta-1013.md`, fixes ledger 58),
   + their light cones / relic sets. Elation path modelled (`src/battle/elation.ts`,

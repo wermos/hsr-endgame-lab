@@ -1,0 +1,137 @@
+Farm check on the value engine (valued as Relic Recon boxes) — PF points uncapped; MoC counted av; noise rule mean > 2 x SE; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json
+  domains: 32 of 32; 8 drops per (class, slot, main stat); 2 placement(s) per mode; five-star drops per run {"cavern":2.1,"planar":2.1} (drops.ts, FD1)
+MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_fuxuan, n2 herta_anaxa [the_herta.aim=most-stacks + policy=base], n3 elation [pearl.technique_target=sparxie] on current builds; node values at scale 1: 483.9 AV, 1558.8 AV, 309.2 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_herta [Delirium + the_herta.aim=most-stacks], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on the recommended build; node values at scale 1: 26880 pts, 36920 pts, 40000 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 elation [Magic Time + pearl.technique_target=sw], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3747 pts, 3216 pts, 3395 pts
+  settings MOC n2 herta_anaxa: the_herta.aim=most-stacks + policy=base | the_herta.aim=most-stacks + policy=sp_reserve <- baseline | the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n3 elation: pearl.technique_target=sparxie <- baseline | pearl.technique_target=yaoguang | pearl.technique_target=sw (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 herta_herta: Delirium + the_herta.aim=most-stacks <- baseline | Delirium + the_herta.aim=boss | Riddle Fanatic + the_herta.aim=most-stacks (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n2 archer_robin: Delirium + policy=base <- baseline | Riddle Fanatic + policy=base | Euphoria + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n3 elation: Euphoria + pearl.technique_target=sw <- baseline | Euphoria + pearl.technique_target=sparxie | Euphoria + pearl.technique_target=yaoguang (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n1 elation: Magic Time + pearl.technique_target=sw | Magic Time + pearl.technique_target=yaoguang | Magic Time + pearl.technique_target=sparxie <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve <- baseline | Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve | Unstoppable Momentum + the_herta.aim=most-stacks + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n3 phainon_dhpt_sunday_sparkle: Land of Fertility + dhpt.technique_bondmate=phainon <- baseline | Literary Brilliance + dhpt.technique_bondmate=phainon | Beaming Bliss + dhpt.technique_bondmate=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_fuxuan: jitter 11.9 AV; detectable gain 15.0 AV at 5 scales vs the 1% bar 23.5
+    MOC n2 herta_anaxa: jitter 56.7 AV; detectable gain 71.8 AV at 5 scales vs the 1% bar 23.5 -> NOISY: 9 scales, detectable 53.5 AV
+    MOC n3 elation: jitter 0.0 AV; detectable gain 0.0 AV at 5 scales vs the 1% bar 23.5
+    PF n1 herta_herta: jitter 168.3 pts; detectable gain 212.9 pts at 5 scales vs the 1% bar 1038.0
+    PF n2 archer_robin: jitter 756.6 pts; detectable gain 957.0 pts at 5 scales vs the 1% bar 1038.0
+    PF n3 elation: jitter 419.7 pts; detectable gain 530.9 pts at 5 scales vs the 1% bar 1038.0
+    AS n1 elation: jitter 7.4 pts; detectable gain 9.4 pts at 5 scales vs the 1% bar 103.6
+    AS n2 herta_anaxa: jitter 22.6 pts; detectable gain 28.6 pts at 5 scales vs the 1% bar 103.6
+    AS n3 phainon_dhpt_sunday_sparkle: jitter 40.7 pts; detectable gain 51.5 pts at 5 scales vs the 1% bar 103.6
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 225 sims in 1 s on 16 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2340 probe sims in 6 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1046 sims in 1 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.33 bars, Tengoku@Livestream 2-piece worth 0.39 bars
+    Rin Tohsaka MOC: Genius of Brilliant Stars 4-piece worth 0.13 bars
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.12 bars, Diviner of Distant Reach 2-piece worth 0.12 bars
+    Fu Xuan MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.25 bars, Broken Keel 2-piece worth 0.13 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth 1.14 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 5.16 bars
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth 0.23 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.16 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth 0.95 bars, Bone Collection's Serene Demesne 2-piece worth 0.15 bars
+    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.68 bars, Giant Tree of Rapt Brooding 2-piece worth -0.21 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Tengoku@Livestream 2-piece worth 0.00 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.00 bars, Sprightly Vonwacq 2-piece worth 0.01 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.00 bars
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Punklorde Stage Zero 2-piece worth 0.00 bars
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.09 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.08 bars
+    Herta PF: The Ashblazing Grand Duke 4-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00), Sigonia, the Unclaimed Desolation 2-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.11 bars, Bone Collection's Serene Demesne 2-piece worth 0.07 bars
+    Hyacine PF: Warrior Goddess of Sun and Thunder 4-piece worth 0.09 bars, Giant Tree of Rapt Brooding 2-piece worth 0.05 bars
+    Archer PF: Genius of Brilliant Stars 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.07 bars
+    Rin Tohsaka PF: Genius of Brilliant Stars 4-piece worth -0.12 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00), Diviner of Distant Reach 2-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Robin PF: The Wind-Soaring Valorous 2-piece worth -0.15 bars (a gain from breaking that fails the noise rule: priced 0.00), Musketeer of Wild Wheat 2-piece worth -0.15 bars (a gain from breaking that fails the noise rule: priced 0.00), Sprightly Vonwacq 2-piece worth 0.33 bars
+    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth 0.05 bars, Tengoku@Livestream 2-piece worth 0.05 bars
+    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.03 bars, Sprightly Vonwacq 2-piece worth 0.18 bars
+    Pearl PF: Dreamlit Actor 4-piece worth 0.18 bars
+    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.23 bars, Punklorde Stage Zero 2-piece worth 0.20 bars
+    Sparxie AS: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Pearl AS: Dreamlit Actor 4-piece worth 0.03 bars
+    Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.03 bars, Punklorde Stage Zero 2-piece worth 0.03 bars
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.07 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.13 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.04 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.00 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.06 bars, Inert Salsotto 2-piece worth 0.01 bars
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.19 bars, Giant Tree of Rapt Brooding 2-piece worth 0.13 bars
+    Phainon AS: Wavestrider Captain 4-piece worth 0.08 bars, Arcadia of Woven Dreams 2-piece worth 0.09 bars
+    Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.01 bars, Lushaka, the Sunken Seas 2-piece worth 0.03 bars
+    Sunday AS: Sacerdos' Relived Ordeal 4-piece worth 0.05 bars, Lushaka, the Sunken Seas 2-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle AS: Sacerdos' Relived Ordeal 2-piece worth 0.00 bars, Diviner of Distant Reach 2-piece worth 0.00 bars
+  export: archive_output-2026-12-07T04-11-37.json
+
+Valuation classes: worn cavern sets (14): Eagle of Twilight Line, Musketeer of Wild Wheat, Genius of Brilliant Stars, The Ashblazing Grand Duke, The Wind-Soaring Valorous, Sacerdos' Relived Ordeal, Scholar Lost in Erudition, Poet of Mourning Collapse, Warrior Goddess of Sun and Thunder, Wavestrider Captain, Self-Enshrouded Recluse, Ever-Glorious Magical Girl, Diviner of Distant Reach, Dreamlit Actor; worn planar sets (12): Sprightly Vonwacq, Inert Salsotto, Broken Keel, Sigonia, the Unclaimed Desolation, Izumo Gensei and Takama Divine Realm, Forge of the Kalpagni Lantern, Lushaka, the Sunken Seas, Bone Collection's Serene Demesne, Giant Tree of Rapt Brooding, Arcadia of Woven Dreams, Tengoku@Livestream, Punklorde Stage Zero; every other set of a kind is valued as one unworn class (simulated as Passerby of Wandering Cloud / Space Sealing Station)
+  full run (every domain): 390 (class, slot, main stat) units x 8 drops = 3120 drops x ~91 sims (modes x placements x node settings x HP scales, mean over nodes) = ~284960 sims (cached sims are not repeated) instead of 892 strata
+  this run: 390 units x 8 drops = 3120 drops, ~284960 sims
+  unworn-cavern (as Passerby of Wandering Cloud): 104 drops, 10224 sims, 213 s; 2 drops with value > 0
+  Eagle of Twilight Line: 104 drops, 10224 sims, 206 s; 2 drops with value > 0
+  Musketeer of Wild Wheat: 104 drops, 10224 sims, 204 s; 2 drops with value > 0
+  Genius of Brilliant Stars: 104 drops, 10054 sims, 191 s; 3 drops with value > 0
+  The Ashblazing Grand Duke: 104 drops, 10224 sims, 198 s; 4 drops with value > 0
+  The Wind-Soaring Valorous: 104 drops, 10224 sims, 195 s; 2 drops with value > 0
+  Sacerdos' Relived Ordeal: 104 drops, 10134 sims, 189 s; 4 drops with value > 0
+  Scholar Lost in Erudition: 104 drops, 10224 sims, 206 s; 2 drops with value > 0
+  Poet of Mourning Collapse: 104 drops, 10246 sims, 190 s; 2 drops with value > 0
+  Warrior Goddess of Sun and Thunder: 104 drops, 10156 sims, 191 s; 2 drops with value > 0
+  Wavestrider Captain: 104 drops, 10224 sims, 186 s; 2 drops with value > 0
+  Self-Enshrouded Recluse: 104 drops, 10224 sims, 196 s; 2 drops with value > 0
+  Ever-Glorious Magical Girl: 104 drops, 10224 sims, 208 s; 2 drops with value > 0
+  Diviner of Distant Reach: 104 drops, 10224 sims, 203 s; 3 drops with value > 0
+  Dreamlit Actor: 104 drops, 10224 sims, 196 s; 7 drops with value > 0
+  unworn-planar (as Space Sealing Station): 120 drops, 10656 sims, 212 s; 50 drops with value > 0
+  Sprightly Vonwacq: 120 drops, 10656 sims, 218 s; 50 drops with value > 0
+  Inert Salsotto: 120 drops, 10656 sims, 212 s; 50 drops with value > 0
+  Broken Keel: 120 drops, 10604 sims, 209 s; 49 drops with value > 0
+  Sigonia, the Unclaimed Desolation: 120 drops, 10656 sims, 210 s; 50 drops with value > 0
+  Izumo Gensei and Takama Divine Realm: 120 drops, 10704 sims, 198 s; 48 drops with value > 0
+  Forge of the Kalpagni Lantern: 120 drops, 10656 sims, 210 s; 49 drops with value > 0
+  Lushaka, the Sunken Seas: 120 drops, 10656 sims, 209 s; 50 drops with value > 0
+  Bone Collection's Serene Demesne: 120 drops, 10656 sims, 194 s; 50 drops with value > 0
+  Giant Tree of Rapt Brooding: 120 drops, 10656 sims, 224 s; 50 drops with value > 0
+  Arcadia of Woven Dreams: 120 drops, 10656 sims, 195 s; 50 drops with value > 0
+  Tengoku@Livestream: 120 drops, 10646 sims, 220 s; 51 drops with value > 0
+  Punklorde Stage Zero: 120 drops, 10656 sims, 218 s; 50 drops with value > 0
+  unworn-class check: 4/4 drops identical with a second unworn set (Head HP: Passerby of Wandering Cloud 0.057 vs Knight of Purity Palace 0.057; Hands ATK: Passerby of Wandering Cloud 0.001 vs Knight of Purity Palace 0.001; Link Rope DEF: Space Sealing Station 0.093 vs Fleet of the Ageless 0.093; Link Rope ATK: Space Sealing Station 0.090 vs Fleet of the Ageless 0.090)
+
+Ranked by expected value per 40 TP (error-bar units, +- standard error of the sampling, zero strata floored):
+   1 planar Smelted Heart                            0.074 +- 0.007 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 70%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 22%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 6%
+   2 planar Within the West Wind                     0.056 +- 0.007 per 40 TP; P(drop helps) 57.9%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 53%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 15%; Sparxie (MOC) Link Rope 14%
+   3 planar Permafrost                               0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+   4 planar Untoppled Walls                          0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+   5 planar Gentle Words                             0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+   6 planar Pouring Blades                           0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+   7 planar Famished Worker                          0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+   8 planar Unceasing Strife                         0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+   9 planar Gilded Recollection                      0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+  10 planar Bugs Incoming                            0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+  11 planar Dramatis Personae                        0.054 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+  12 planar Fruit of Evil                            0.054 +- 0.006 per 40 TP; P(drop helps) 57.8%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 59%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 30%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 8%
+  13 planar Eternal Comedy                           0.053 +- 0.006 per 40 TP; P(drop helps) 57.7%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 60%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 31%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 9%
+  14 planar To Sweet Dreams                          0.052 +- 0.006 per 40 TP; P(drop helps) 57.8%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 58%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 31%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 9%
+  15 planar Moonlit Blood                            0.052 +- 0.006 per 40 TP; P(drop helps) 58.1%; 2 strata all 0 (9% of drops; may hide <= 0.009 per drop); from Pearl (AS) Link Rope 57%; Sparxie (MOC) Link Rope [breaks Tengoku@Livestream 2->0] 31%; Sparxie (MOC) Planar Sphere [breaks Tengoku@Livestream 2->0] 9%
+  16 cavern Path of Darkness                         0.009 +- 0.010 per 40 TP; P(drop helps) 7.2%; 9 strata all 0 (35% of drops; may hide <= 0.034 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 41%; Herta (PF) Head 38%; Herta (PF) Feet 20%
+  17 cavern Path of Possession                       0.005 +- 0.009 per 40 TP; P(drop helps) 7.8%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head 62%; Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 37%; Silver Wolf LV.999 (MOC) Hands 1%
+  18 cavern Path of Providence                       0.005 +- 0.008 per 40 TP; P(drop helps) 6.4%; 10 strata all 0 (48% of drops; may hide <= 0.037 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 77%; Rin Tohsaka (PF) Body 22%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  19 cavern Path of the Secret Actor                 0.004 +- 0.008 per 40 TP; P(drop helps) 7.2%; 9 strata all 0 (44% of drops; may hide <= 0.035 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%; Pearl (MOC) Body 0%
+  20 cavern Path of Gelid Wind                       0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  21 cavern Path of Jabbing Punch                    0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  22 cavern Path of Drifting                         0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  23 cavern Path of Holy Hymn                        0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  24 cavern Path of Conflagration                    0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  25 cavern Path of Elixir Seekers                   0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  26 cavern Path of Dreamdive                        0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  27 cavern Path of Cavalier                         0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  28 cavern Path of Aria                             0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  29 cavern Path of Thundersurge                     0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  30 cavern Path of Hidden Salvation                 0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  31 cavern Path of Insight                          0.004 +- 0.009 per 40 TP; P(drop helps) 6.3%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 99%; Silver Wolf LV.999 (MOC) Hands [breaks Ever-Glorious Magical Girl 4->2] 1%
+  32 cavern Path of Uncertainty                      0.003 +- 0.008 per 40 TP; P(drop helps) 9.4%; 11 strata all 0 (50% of drops; may hide <= 0.039 per drop); from Sparxie (MOC) Head [breaks Ever-Glorious Magical Girl 4->2] 65%; Yao Guang (MOC) Head [breaks Diviner of Distant Reach 4->2] 18%; Sparkle (PF) Head 14%
+
+Planar today: Smelted Heart (0.074 +- 0.007 bars per 40 TP) beats the best cavern, Path of Darkness (0.009 +- 0.010 bars per 40 TP) (difference 0.065 +- 0.012, more than 2 standard errors). Drop model: robust to FD1 / FD5 (same outcome at planar 2.0 five-stars/run, planar 2.2 five-stars/run, Feet SPD 10%, Feet SPD 14%).
+  noise rule over 18716 simulated placements: 4.4% significant gains, 48.1% significant losses (real losses of a random piece over a good one included, so the loss share bounds the no-effect rate only from above); expected false-positive rate 5.6% per placement (t-test, 2 x SE)
+sim cache: 3611 hits (38 re-checked), 291964 simulated
+
+295575 sims, 95.4 min; wrote runs/farm-2026-12-07.md and runs/farm-2026-12-07.json

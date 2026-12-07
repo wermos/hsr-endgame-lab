@@ -78,6 +78,32 @@ Recording `21.56.14.24` (MoC 12 Starward, lineup Sparxie, Yao Guang, Pearl, Silv
 - **SW3** ❌→fixed in part: no Kaboom at full SP.
 - Aha Instant order = Participant ID from the game data (`ElationSkill.json`), not lineup: fixed.
 
+## Session I1: Pure Fiction 2028 Node 1, Elation — ✅ done 2026-12-06
+Recording `2026.12.06 - 18.33.17.40`. **P29, ledger 67.** Asked: Elation with Euphoria and Pearl's Technique on SW LV.999.
+Scored 40,000 (the cap; 40,640 before capping), as predicted; Yao Guang's screen on the new Planar Sphere matched exactly.
+The clip also settled SW LV.999's loot-box draw (ledger 73, SW3).
+
+## Session J2 / J3: Memory of Chaos 1036 Nodes 2 and 3 — ✅ done 2026-12-07
+Recording `2026.12.07 - 01.44.18.52` (J3, with the results screen). **P33, P34; ledger 76, 79, 81, 84, 94.** Node 2 Elation:
+1 Cycle Used (sim 2: Elation's MoC bar [-2, 0] holds). Node 3 The Herta / Anaxa / Tribbie / Dan Heng PT with The Herta
+leading: 10 Cycles Used (P34: 10). The clip found Anaxa's Sublimation costs no enemy turn (ledger 79), the Torque Counter,
+the Judge's AI steps and the enemy-action counts (ledger 81), and anchors The Herta + DHPT's MoC bar (sim 13 vs game 11
+NouSR cycles; ledger 94). TH-C read as built (17 then 20 after Hear Me Out). The Node 1 practice runs (J1, ledger 68 / 74 /
+80) stay open in `test-plan.md`.
+
+## Session K3: Apocalyptic Shadow Node 1, Elation — ✅ done 2026-12-07
+Recording `2026.12.07 - 01.17.24.50`. **P37; ledger 75, 92.** Magic Time, 3,747 (P37 3,805: -1.5%). It found the Pearl
+proc's pricing (attacker's Certified Banger, every enemy hit; ledger 75) and the Conductor's phase-2 Toughness ratio (the
+Pommy's "4 turns" was a miscount; ledger 92).
+
+## Session H3: Khaslana's first turn and the team's gauges — ✅ settled 2026-12-07 from earlier recordings
+No new recording needed (the user's point: the Phainon clips already show it). **Ledger 90.** PH-A: the first extra turn is
+immediate (4 of 4 transformations); PH-B: teammates' gauges are frozen through the transformation, order kept.
+
+## TL1: Toughness carry-over between the Judge's layers — ✅ settled 2026-12-07
+The user's observation, then checked on the Judge in MoC: toughness damage carries over across bars. **Ledger 89, 94**
+(the Judge's own reductions cross layers too, TL2 / TL3).
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).
