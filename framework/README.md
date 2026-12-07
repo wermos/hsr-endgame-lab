@@ -173,10 +173,10 @@ exact pieces and only the set ids change (every relic set NouSR can run as a 4-p
 probes, every planar set as Sphere + Rope), simulated on the value engine (every HP scale, noise rule, error-bar units; SPD-lowering
 and turn-order-breaking builds do not count); the current sets relabelled to themselves must change nothing (self-test); "no
 bonus" (every piece a different filler set) is the reference. (2) Owned lens and cost for the `--top 3` options per kind: the
-account's own pieces of the set (any main stat, best by the sim-derived proxy, free in that mode's roster) simulated as a real
-build; and the expected TP until every slot that needs it has a drop of the set that is at least as good by the proxy (q over the
-slot's main stats from `--draws 2000` random drops each, exact coupon-collector over a domain's slots, `FIVE_STARS_PER_RUN`; also
-with an SPD floor). Verdict per kind (`setceiling-plan.ts`): farm Y (beats the current build, "no bonus" and the best owned
+account's own pieces of the set (any main stat, no less flat SPD, best by the sim-derived proxy, free in that mode's roster)
+simulated as a real build; and the expected TP until every slot that needs it has a drop of the set that is at least as good by
+the proxy with no less flat SPD (OP2; q over the slot's main stats from `--draws 2000` random drops each, exact coupon-collector over
+a domain's slots, `FIVE_STARS_PER_RUN`; the proxy-only TP beside it). Verdict per kind (`setceiling-plan.ts`): farm Y (beats the current build, "no bonus" and the best owned
 alternative, paired; TP within `--max-tp`, a year of regenerated TP), re-equip owned X, or keep; plus the best relic + planar
 ceilings simulated together. Sets without a NouSR module are listed as unmodelled and never suggested.
 

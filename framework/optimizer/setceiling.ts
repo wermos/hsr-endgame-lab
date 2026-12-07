@@ -26,13 +26,15 @@
  * 3. Cost to acquire (the same `--top` options): the reference build = the mode where the option counts most. A slot needs farming
  *    unless the worn piece already is the target set or an owned piece of it is AT LEAST AS GOOD: proxy value >= the worn piece's
  *    (the engine's sim-measured stat weights of that member on that node: a linear proxy calibrated by finite differences of the
- *    sim; it weighs main stats too, so any main stat may qualify). A drop of the target set in that slot is at least as good with
+ *    sim; it weighs main stats too, so any main stat may qualify) AND carries no less flat SPD (the SPD floor, CLAUDE.md OP2: the
+ *    engine does not count SPD-lowering builds, and the proxy alone reads a node where stats barely matter, e.g. MoC n3 for the
+ *    Elation team, as "any piece will do"). A drop of the target set in that slot is at least as good with
  *    probability q = sum over main stats of MAIN_ODDS x q(main), each q(main) from `--draws` random +15 drops (drops.ts
  *    `drawStratumDrop`: 4 lines with 20%, line weights and roll tiers from Fribbels' kernel); a slot with no qualifying drop uses
  *    the rule-of-three bound 3/draws (flagged ">="). Per drop p = 1/2 (set) x 1/slots x q; expected drops until every needed slot
  *    of a domain is hit = exact inclusion-exclusion; TP = drops x TP cost / five-stars per run (drops.ts FIVE_STARS_PER_RUN,
- *    assumption FD1), domains added. Levelling materials are not counted. A stricter variant also asks for flat SPD >= the worn
- *    piece's (the SPD floor, CLAUDE.md OP2), owned pieces included, reported beside it.
+ *    assumption FD1), domains added. Levelling materials are not counted. The looser proxy-only TP (no SPD floor) is reported
+ *    beside it. The owned lens also takes only owned pieces with no less flat SPD than the worn ones.
  * 4. Verdict per character and kind (setceiling-plan.ts `setVerdict`): farm Y when Y's ceiling passes (paired) against the current
  *    build, against "no bonus" (else the gain comes from dropping the current set: step noise, named but not counted) and against
  *    the best owned alternative, and its expected TP is within `--max-tp` (default a year of regenerated TP, 240 x 365 = 87,600; a
@@ -66,7 +68,7 @@ export const DEFAULT_STARWARD_RUNS = ['runs/starward-moc-1036-12.json', 'runs/st
 /** One option of one character: per mode its result (undefined = not fielded there). */
 interface Row { option: SetOption, ceiling: Array<ModeScore | undefined>, raw: Array<PlacementValue | undefined>, owned?: OwnedRow, cost?: CostRow }
 interface OwnedRow { complete: boolean, missing: string[], perMode?: Array<ModeScore | undefined>, pieces: Array<Record<string, string> | undefined>, option?: SetOption }
-interface CostRow { tp: number, tpSpd: number, bound: boolean, domains: string[], refMode: number, farm: Array<{ slot: string, set: string, main: string, q: number, qSpd: number, domain: string, byMain: Array<{ main: string, p: number, q: number, qSpd: number }>, ownedCovers: boolean }>, unfarmable?: string, option: SetOption }
+interface CostRow { tp: number, tpLoose: number, bound: boolean, domains: string[], refMode: number, farm: Array<{ slot: string, set: string, main: string, q: number, qSpd: number, domain: string, byMain: Array<{ main: string, p: number, q: number, qSpd: number }>, ownedCovers: boolean }>, unfarmable?: string, option: SetOption }
 
 export async function setCeiling(entryUrl: URL, who: string, files: string[]): Promise<void> {
   const t0 = performance.now()
@@ -200,11 +202,11 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   const proxyOf = (k: string, r: ScanRelic) => dot(eng.weights[k] ?? {}, statVec(parseRelic(ctx.source, r)))
   const spdOf = (r: ScanRelic) => statVec(parseRelic(ctx.source, r)).SPD ?? 0
   const owned5 = ctx.exp.relics.filter(r => r.rarity === 5)
-  const ownedFor = (k: string): OwnedPiece[] => owned5.map(r => ({ uid: r._uid!, set_id: r.set_id, slot: r.slot, mainstat: r.mainstat, level: r.level, proxy: proxyOf(k, ctx.relicOf(r._uid!)) }))
+  const ownedFor = (k: string): OwnedPiece[] => owned5.map(r => ({ uid: r._uid!, set_id: r.set_id, slot: r.slot, mainstat: r.mainstat, level: r.level, proxy: proxyOf(k, ctx.relicOf(r._uid!)), spd: spdOf(ctx.relicOf(r._uid!)) }))
   const ownedCache = new Map<string, OwnedPiece[]>()
   const ownedOf = (k: string) => { let v = ownedCache.get(k); if (!v) { v = ownedFor(k); ownedCache.set(k, v) } return v }
   const unavailableIn = (mi: number, k: string) => new Set(modes[mi].keys.filter(x => x !== k).flatMap(x => Object.values(build[x])))
-  const wornInfo = (k: string) => Object.fromEntries(SLOTS.map(s => { const r = judge.relicOf(build[k][s]); return [s, { uid: build[k][s], set_id: r.set_id, mainstat: r.mainstat }] }))
+  const wornInfo = (k: string) => Object.fromEntries(SLOTS.map(s => { const r = judge.relicOf(build[k][s]); return [s, { uid: build[k][s], set_id: r.set_id, mainstat: r.mainstat, spd: spdOf(r) }] }))
   /** The layout of an option to use for its owned lens / cost (a 2+2 has six). */
   const layouts = (o: SetOption) => (o.bonus.length === 2 ? assignments22(o.bonus[0], o.bonus[1]) : [o])
   /**
@@ -240,26 +242,27 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     const wi = wornInfo(ref.key), own = ownedOf(ref.key), unav = unavailableIn(ref.mi, ref.key)
     let best: CostRow | undefined
     for (const o of layouts(row.option)) {
-      const farm: CostRow['farm'] = [], needs: Need[] = [], needsSpd: Need[] = []
+      const farm: CostRow['farm'] = [], needs: Need[] = [], needsLoose: Need[] = []
       let unfarmable: string | undefined, bound = false
       for (const [slot, s] of Object.entries(o.slots)) {
         if (wi[slot].set_id === s.id) continue
         const cur = judge.relicOf(build[ref.key][slot]), curProxy = proxyOf(ref.key, cur), curSpd = spdOf(cur)
         // An owned piece of the set (any main stat, free in the reference mode) at least as good covers the slot (per variant).
         const good = own.filter(p => p.slot === slot && p.set_id === s.id && !unav.has(p.uid) && p.proxy >= curProxy - 1e-12)
-        const goodSpd = good.some(p => spdOf(ctx.relicOf(p.uid)) >= curSpd - 1e-9)
-        if (good.length && goodSpd) continue
+        const goodSpd = good.some(p => (p.spd ?? 0) >= curSpd - 1e-9)
+        if (goodSpd) continue
         let d: Domain
         try { d = domainOfSet(domains, s.id) } catch { unfarmable = `no domain drops ${s.name}`; continue }
         const q = qFor(ref.key, slot, d, s.id)
         bound ||= q.bound
         const top = [...q.byMain].sort((a, b) => b.p * b.q - a.p * a.q)[0]
-        farm.push({ slot, set: s.name, main: top.q > 0 ? top.main : '-', q: q.q, qSpd: q.qSpd, domain: d.name.replace(/^Cavern of Corrosion: /, ''), byMain: q.byMain, ownedCovers: good.length > 0 })
-        if (!good.length) needs.push({ domain: d, setId: s.id, slot, q: q.q })
-        needsSpd.push({ domain: d, setId: s.id, slot, q: q.qSpd })
+        const top2 = [...q.byMain].sort((a, b) => b.p * b.qSpd - a.p * a.qSpd)[0]
+        farm.push({ slot, set: s.name, main: top2.qSpd > 0 ? top2.main : top.q > 0 ? top.main : '-', q: q.q, qSpd: q.qSpd, domain: d.name.replace(/^Cavern of Corrosion: /, ''), byMain: q.byMain, ownedCovers: good.length > 0 })
+        needs.push({ domain: d, setId: s.id, slot, q: q.qSpd })
+        if (!good.length) needsLoose.push({ domain: d, setId: s.id, slot, q: q.q })
       }
-      const e = expectedTp(needs, MAIN_ODDS, FIVE_STARS_PER_RUN), es = expectedTp(needsSpd, MAIN_ODDS, FIVE_STARS_PER_RUN)
-      const cr: CostRow = { tp: unfarmable ? Infinity : e.tp, tpSpd: unfarmable ? Infinity : es.tp, bound, domains: [...new Set(farm.map(f => f.domain))], refMode: ref.mi, farm, ...(unfarmable && { unfarmable }), option: o }
+      const e = expectedTp(needs, MAIN_ODDS, FIVE_STARS_PER_RUN), el = expectedTp(needsLoose, MAIN_ODDS, FIVE_STARS_PER_RUN)
+      const cr: CostRow = { tp: unfarmable ? Infinity : e.tp, tpLoose: unfarmable ? Infinity : el.tp, bound, domains: [...new Set(farm.map(f => f.domain))], refMode: ref.mi, farm, ...(unfarmable && { unfarmable }), option: o }
       if (!best || cr.tp < best.tp) best = cr
     }
     return best!
@@ -331,7 +334,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     if (!Number.isFinite(x.units)) return 'fails'
     return `${fmt(x.units)} +- ${x.se.toFixed(2)}${x.worth ? '*' : x.significant ? '~' : ''}${x.spdLowering ? ' SPD-' : ''}`
   }
-  const tpCell = (r: Row) => (!r.cost ? '' : r.cost.unfarmable ? r.cost.unfarmable : !r.cost.farm.length ? 'owned (0 TP)' : `${Number.isFinite(r.cost.tp) ? `${r.cost.bound ? '>=' : ''}${Math.round(r.cost.tp).toLocaleString('en-US')}` : 'never'} (SPD floor ${Number.isFinite(r.cost.tpSpd) ? Math.round(r.cost.tpSpd).toLocaleString('en-US') : 'never'}) at ${r.cost.domains.join(' + ')}`)
+  const tpCell = (r: Row) => (!r.cost ? '' : r.cost.unfarmable ? r.cost.unfarmable : !r.cost.farm.length ? 'owned (0 TP)' : `${Number.isFinite(r.cost.tp) ? `${r.cost.bound ? '>=' : ''}${Math.round(r.cost.tp).toLocaleString('en-US')}` : 'never'} (proxy only ${Number.isFinite(r.cost.tpLoose) ? Math.round(r.cost.tpLoose).toLocaleString('en-US') : 'never'}) at ${r.cost.domains.join(' + ')}`)
   const ownedCell = (r: Row) => (!r.owned ? '' : r.owned.complete ? `yes: ${totalUnits(r.owned.perMode ?? [], allowSpd) > 0 ? fmt(totalUnits(r.owned.perMode ?? [], allowSpd)) : '+0.00'} (${r.owned.perMode?.map(cell).filter(x => x !== '-').join(' / ')})` : r.owned.missing.length ? `no (missing ${r.owned.missing.join(', ')})` : 'already worn')
   const describe = (uid: string) => { const r = relicByUid.get(uid)!; return relicLine(r as unknown as DisplayRelic, r.location ? ctx.charName(r.location) : 'unequipped', { sep: ' · ' }) }
   const md: string[] = []
@@ -339,7 +342,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   md.push(`# Set ceiling ${date} (PROVISIONAL: the engine is still changing)`, '')
   md.push(`Made by \`node dist/optimize.js ${prov.args.join(' ')}\` (framework/optimizer/setceiling.ts; method in its header). Export: \`${prov.export}\`.`, '')
   if (invalid) md.push(`**INVALID: the self-test failed (a relabel to the current sets moved the result by ${selfDev}).**`, '')
-  md.push('**How to read:** each character keeps its exact pieces; only the set ids change (relabel), so a gain is purely the set bonus, simulated on the node(s) where the Starward runs field the character. Gains in error-bar units (bars: MoC AV/100 over the team\'s bar, PF/AS relative points over the bar) +- the standard error over the paired enemy-HP scales; `*` = passes the benefit check (mean > 2 SE and >= 1% of the roster), `~` = significant but under 1%, `SPD-` = lowers the character-screen SPD (not counted, OP2). **total** = sum over modes of the counted gains (floored at 0: loadouts let a mode keep its old set). **owned** = the account\'s own pieces of that set (worn main stat, best by the sim-derived proxy, not worn by another member of the mode\'s roster), simulated as a real build. **TP** = expected Trailblaze Power until every slot that needs it has a drop of the set with the worn main stat whose lines are at least as good by the proxy (in brackets: also with flat SPD >= the worn piece\'s); levelling not counted; `>=` = a slot had no qualifying drop in the sample (rule-of-three bound).', '')
+  md.push('**How to read:** each character keeps its exact pieces; only the set ids change (relabel), so a gain is purely the set bonus, simulated on the node(s) where the Starward runs field the character. Gains in error-bar units (bars: MoC AV/100 over the team\'s bar, PF/AS relative points over the bar) +- the standard error over the paired enemy-HP scales; `*` = passes the benefit check (mean > 2 SE and >= 1% of the roster), `~` = significant but under 1%, `SPD-` = lowers the character-screen SPD (not counted, OP2). **total** = sum over modes of the counted gains (floored at 0: loadouts let a mode keep its old set). **owned** = the account\'s own pieces of that set (any main stat, no less flat SPD, best by the sim-derived proxy, not worn by another member of the mode\'s roster), simulated as a real build. **TP** = expected Trailblaze Power until every slot that needs it has a drop of the set (any main stat) at least as good by the sim-derived proxy and with no less flat SPD (in brackets: the proxy alone, without the SPD floor); levelling not counted; `>=` = a slot had no qualifying drop in the sample (rule-of-three bound).', '')
   md.push(`Rosters: ${modes.map(m => `**${m.mode.toUpperCase()} ${m.prefix}** ${m.teams.map((t, n) => `n${n + 1} ${t}`).join(', ')} (${m.build} builds)`).join('; ')}.`, '')
   md.push(`Sets simulated: ${sets.relic.length} relic, ${sets.planar.length} planar (those with a NouSR module). Not modelled, so never suggested: ${sets.unmodelled.map(s => s.name).join(', ') || '(none)'}.`, '')
   md.push(`**Limits:** a relabel keeps the worn stats, so a set whose bonus wants other stats is undervalued until a rebuild; the best of many options is biased up (winner's curse; ~5% of no-effect options pass by chance), so a farm verdict near the bar deserves a re-check; costs use the proxy only to judge "at least as good" (every gain is a sim); other members' pieces are not rearranged; nodes with downed allies are not valued (value.ts F-09).`, '')
@@ -384,7 +387,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       const f = vv.farm
       if (!f) continue
       const row = rows.get(c)!.find(r => r.option === f.option)!
-      md.push(`Farm plan for ${f.option.label} (reference build: ${modes[row.cost!.refMode].mode.toUpperCase()}; q = chance a drop of that set and slot is at least as good, over its main stats): ${row.cost!.farm.map(x => `${x.slot} ${x.set} at ${x.domain}${x.ownedCovers ? ' (for the SPD floor only: an owned piece covers it otherwise)' : ''}: q ${x.q.toFixed(3)} (SPD floor ${x.qSpd.toFixed(3)}), mostly main ${x.main}`).join('; ') || 'nothing to farm'}`, '')
+      md.push(`Farm plan for ${f.option.label} (reference build: ${modes[row.cost!.refMode].mode.toUpperCase()}; q = chance a drop of that set and slot is at least as good by the proxy with no less flat SPD, over its main stats): ${row.cost!.farm.map(x => `${x.slot} ${x.set} at ${x.domain}${x.ownedCovers ? ' (an owned piece is as good by the proxy but carries less SPD)' : ''}: q ${x.qSpd.toFixed(3)} (proxy only ${x.q.toFixed(3)}), mostly main ${x.main}`).join('; ') || 'nothing to farm'}`, '')
     }
     for (const kind of ['relic', 'planar'] as OptionKind[]) {
       const rs = rows.get(c)!.filter(r => r.option.kind === kind).sort((a, b) => totalUnits(b.ceiling, allowSpd) - totalUnits(a.ceiling, allowSpd) || meanUnits(b) - meanUnits(a))
@@ -406,7 +409,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       options: rows.get(c)!.map(r => ({
         kind: r.option.kind, label: r.option.label, probe: !!r.option.probe, slots: Object.fromEntries(Object.entries(r.option.slots).map(([s, x]) => [s, x.id])), total: totalUnits(r.ceiling, allowSpd), perMode: scoreJson(r.ceiling),
         ...(r.owned && { owned: { complete: r.owned.complete, missing: r.owned.missing, pieces: r.owned.pieces, ...(r.owned.perMode && { total: totalUnits(r.owned.perMode, allowSpd), perMode: scoreJson(r.owned.perMode) }) } }),
-        ...(r.cost && { cost: { tp: r.cost.tp, tpSpdFloor: r.cost.tpSpd, bound: r.cost.bound, domains: r.cost.domains, refMode: modes[r.cost.refMode].mode, farm: r.cost.farm, unfarmable: r.cost.unfarmable ?? null, perKiloTp: perKiloTp(totalUnits(r.ceiling, allowSpd), r.cost.tp) } }),
+        ...(r.cost && { cost: { tp: r.cost.tp, tpProxyOnly: r.cost.tpLoose, bound: r.cost.bound, domains: r.cost.domains, refMode: modes[r.cost.refMode].mode, farm: r.cost.farm, unfarmable: r.cost.unfarmable ?? null, perKiloTp: perKiloTp(totalUnits(r.ceiling, allowSpd), r.cost.tp) } }),
       })),
     })
   }

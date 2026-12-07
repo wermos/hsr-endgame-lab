@@ -103,20 +103,23 @@ export function currentOption(kind: OptionKind, worn: Record<string, { set_id: s
 
 // ------------------------------------------------------------------------------------------------------------- owned lens
 
-export interface OwnedPiece { uid: string, set_id: string, slot: string, mainstat: string, level: number, proxy: number }
-export interface WornPiece { uid: string, set_id: string, mainstat: string }
+/** `spd`: the piece's flat SPD (main stat + lines); when both sides give it, an owned piece may not carry less than the worn one. */
+export interface OwnedPiece { uid: string, set_id: string, slot: string, mainstat: string, level: number, proxy: number, spd?: number }
+export interface WornPiece { uid: string, set_id: string, mainstat: string, spd?: number }
 
 /**
  * The account's own pieces for an option: per option slot, the worn piece when it already is the target set, else the owned piece
  * of the target set (any main stat: the proxy weighs main stats too, and the real build is simulated), not in `unavailable` (worn
- * by another member of the mode), with the highest proxy (ties: higher level, then lower uid). `missing` = slots with no such piece. `changed` = the slots whose piece changes.
+ * by another member of the mode) and not carrying less flat SPD than the worn piece (the SPD floor, CLAUDE.md OP2: the engine does
+ * not count SPD-lowering builds), with the highest proxy (ties: higher level, then lower uid). `missing` = slots with no such
+ * piece. `changed` = the slots whose piece changes.
  */
 export function ownedChoice(o: SetOption, worn: Record<string, WornPiece>, owned: OwnedPiece[], unavailable: ReadonlySet<string>): { pieces: Record<string, string>, changed: string[], missing: string[] } {
   const pieces: Record<string, string> = {}, changed: string[] = [], missing: string[] = []
   for (const [slot, s] of Object.entries(o.slots)) {
     const w = worn[slot]
     if (w.set_id === s.id) { pieces[slot] = w.uid; continue }
-    const c = owned.filter(p => p.slot === slot && p.set_id === s.id && !unavailable.has(p.uid))
+    const c = owned.filter(p => p.slot === slot && p.set_id === s.id && !unavailable.has(p.uid) && (p.spd === undefined || w.spd === undefined || p.spd >= w.spd - 1e-9))
       .sort((a, b) => b.proxy - a.proxy || b.level - a.level || Number(a.uid) - Number(b.uid))[0]
     if (c) { pieces[slot] = c.uid; changed.push(slot) } else missing.push(slot)
   }

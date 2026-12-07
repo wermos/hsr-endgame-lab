@@ -106,6 +106,11 @@ test('ownedChoice: worn piece kept when already the set; else the best available
   assert.equal(ownedChoice(planarPair({ id: '313', name: 'S' }), worn, own.filter(p => p.uid !== '3'), new Set(['2'])).pieces['Link Rope'], '1') // '4' ties on proxy, lower level
   const b = ownedChoice(planarPair({ id: '307', name: 'Broken Keel' }), worn, own, new Set())
   assert.deepEqual(b, { pieces: { 'Planar Sphere': '5', 'Link Rope': 'r0' }, changed: ['Planar Sphere'], missing: [] })
+  // The SPD floor: an owned piece with less flat SPD than the worn one is not taken (the engine does not count SPD-lowering builds).
+  const wornS = { ...worn, 'Link Rope': { ...worn['Link Rope'], spd: 6 } }
+  const ownS: OwnedPiece[] = [{ ...own[2], spd: 2 }, { ...own[0], spd: 6 }]
+  assert.equal(ownedChoice(planarPair({ id: '313', name: 'S' }), wornS, ownS, new Set()).pieces['Link Rope'], '1')
+  assert.deepEqual(ownedChoice(planarPair({ id: '313', name: 'S' }), wornS, [{ ...own[2], spd: 5.9 }], new Set()).missing, ['Link Rope'])
   const c = ownedChoice(planarPair({ id: '399', name: 'None owned' }), worn, own, new Set())
   assert.deepEqual(c.missing, ['Planar Sphere', 'Link Rope'])
 })
