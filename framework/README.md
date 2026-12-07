@@ -76,7 +76,11 @@ differently per node. A variant is a named list of edits to the team's scenario 
 team searches; `base` (the scenario as is) always comes first. They multiply the node's settings like kit options (label part
 `policy=<name>`), go through the setting check, the relic search and the joint step, and the run JSON keeps their edits
 (`policyVariants`) so `--upgrade` / `--recon` / `--farm` re-read them. The edits are part of the sim-cache key; base adds no
-override (old cache entries stay valid). Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
+override, so editing the variants file keeps base entries valid (a rebuilt bundle starts a new cache file anyway). A variant replaces
+the default (the scenario's own kit options, base policy) only when it beats the default under the setting check on the gate scales
+without x1, in step 0 and again on the optimized build (review PV-1); a setting switch carries the node's bar in the roster verdict
+(PV-2); roster headers and the JSON report print a chosen variant's rules in words (PV-5). The probes' exact policies:
+`optimizer/fixtures/policy-probes.json`. Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
 Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_dhpt` / `herta_anaxa` `sp_reserve` (Anaxa's Skill
 at SP >= 2, Tribbie's at SP >= 3). `--policy-variants <file>|none` swaps or turns them off.
 Every run JSON starts with `provenance` (framework / NouSR / kernel commits with a dirty flag, datamine commit, export file
@@ -104,8 +108,9 @@ with e uniform over the PF error bar. Defaults: `expected` for `--starward` (thi
 (default for `--starward`); `av` = plain AV to clear per node, summed (objective.ts `plainAvCost`: no cycle, over-limit or downed
 penalties; a node not cleared keeps its not-cleared penalty), the default for `--upgrade` / `--recon`.
 
-**Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade` and `--recon`: per mode the roster the Starward run
-recommends (else the current one), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
+**Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade`, `--recon` and `--farm`: per mode the roster the Starward run
+recommends (else the current one; the run's `--eidolon` / `--targeting` / `--stage-cycles` re-applied from its provenance, runs made
+with `--hp-scale` / `--candidates` refused: review PV-6), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
 proxy screen, set-keeping first), each team simulated at every enemy-HP scale (0.96..1.04, as the benefit check), value =
 the best placement's mean gain per mode in error-bar units, summed over modes. "Worth it" = the benefit check would keep it
 (gain > 0 at every scale, >= 1% of the roster's value on average). No SPD / ERR or main-stat refusal; only hard rules (one relic
@@ -146,14 +151,20 @@ zero point (a copy of each worn Head put back must change nothing). Recon on the
 value per Trailblaze Power, and "cavern or planar today?". A drop is valued exactly as a Relic Recon box (the value engine: the
 drop at +15, best placement across the three modes' rosters, every HP scale, noise rule, error-bar units summed over modes).
 Value per run = `FIVE_STARS_PER_RUN` x E[value of one drop]; per 40 TP from the domain's TP cost (`relics/domains.json`). The
-expectation is stratified over (set, slot, main stat) (`relics/drops.ts` `dropStrata` / `drawStratumDrop`; drop model and its
-guesses FD1-FD5 there), `--samples 8` drops per stratum, with the stratified standard error. No screen: sets no fielded member
-wears are one "unworn" class per kind (one piece of such a set cannot make a bonus, so they are interchangeable; `--check-unworn 2`
-re-values drops with a second unworn set and requires identical results), and every set is valued on the same drawn lines per slot
-and main stat (common random numbers). Output: ranked table per 40 TP and per run, P(a drop helps), where the value comes from
-(character, mode, slot), the top strata, and the verdict (a winner only beyond 2 standard errors; pure maths in `farm-plan.ts`).
+expectation is stratified over (slot, main stat) (`relics/drops.ts` `dropStrata` / `drawStratumDrop`; drop model and its
+guesses FD1-FD5 there), `--samples 8` draws per stratum, the domain's two sets combined per draw (they are valued on the same lines,
+review FA-1), with the stratified standard error; a stratum whose draws are all 0 gets a variance floor (Laplace, the largest value
+seen in its slot) and the table shows how much such strata may hide (FA-2); `--extra-samples N` adds N draw indexes by Neyman
+allocation. `--placements 2` per mode (FA-3). No screen: sets no fielded member wears are one "unworn" class per kind (one piece of
+such a set cannot make a bonus, so they are interchangeable; `--check-unworn 2` re-values drops with a second unworn set and requires
+identical results, else the verdict is INVALID), and every set is valued on the same drawn lines per slot and main stat (common
+random numbers; `--seed-salt` draws fresh ones, e.g. for the two winners against the winner's curse). Output: ranked table per 40 TP
+and per run, P(a drop helps), where the value comes from (character, mode, slot), the top strata, and the verdict (a winner only
+beyond 2 standard errors; pure maths in `farm-plan.ts`), recomputed at planar 2.0 / 2.2 five-stars per run and Feet SPD 10% / 14%
+("robust to FD1 / FD5" or "DEPENDS"), with the noise rule's expected false-positive rate and observed significant-loss share.
 `--domains cavern-1211,planar-1012` (or `--kind`) runs a part; every run prints the full run's size, `--plan-only` stops there.
-The value is the first drop's against the current builds; levelling cost and multi-drop set bonuses are not counted.
+The value is the first drop's against the current builds; levelling cost, multi-drop set bonuses and bonuses made with owned but
+unworn pieces are not counted; nodes with downed allies are not valued (named in the verdict).
 
 **Sim cache across runs (`optimizer/simcache.ts`):** every sim's result is kept in `optimizer/.simcache/<version>.jsonl` (git-ignored;
 the version changes with the bundle and NouSR's data, so a rebuild starts a new file) and a later run takes the sims it repeats

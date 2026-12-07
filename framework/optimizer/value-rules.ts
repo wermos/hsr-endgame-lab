@@ -66,6 +66,29 @@ export function settingPreference(best: number[], runner: number[], minRel: numb
   return { preferred: passes(deltas, runner, minRel, k), deltas, meanRel }
 }
 
+/**
+ * Review PV-1: the scales a setting check may use: the gate scales without the ones the pick was made on (enemy HP x1), so the test
+ * does not reuse the selection data. Throws when fewer than 2 are left (no standard error).
+ */
+export function checkScales(scales: number[], selectedOn: number[] = [1]): number[] {
+  const out = scales.filter(x => !selectedOn.some(y => Math.abs(x - y) < 1e-9))
+  if (out.length < 2) throw new Error(`setting check: ${out.length} scale(s) left after leaving out ${selectedOn.join(', ')} (needs >= 2; --gate-scales)`)
+  return out
+}
+
+/**
+ * Review PV-1 / PV-7: a node setting other than the default (the scenario's own kit options and base policy, at the pick's stage buff)
+ * replaces the default only when it beats THE DEFAULT under the setting check (`settingPreference` on `checkScales`): the question is
+ * "change how I play?", not "is the pick better than the runner-up?". `preferred` undefined = the check was not run (--no-setting-check:
+ * the pick is kept, unchecked). A default that fails to run (a sim error) while the pick runs is replaced.
+ */
+export function adoptSetting(o: { pick: number, def: number, preferred?: boolean, pickFails?: boolean, defFails?: boolean }): { chosen: number, why: 'default' | 'passed' | 'default fails' | 'not checked' | 'kept default' } {
+  if (o.pick === o.def) return { chosen: o.def, why: 'default' }
+  if (o.defFails && !o.pickFails) return { chosen: o.pick, why: 'default fails' }
+  if (o.preferred === undefined) return { chosen: o.pick, why: 'not checked' }
+  return o.preferred ? { chosen: o.pick, why: 'passed' } : { chosen: o.def, why: 'kept default' }
+}
+
 /** Units that count: an insignificant gain is 0 (a loss keeps its value). */
 export const countedUnits = (v: ScoredPlacement): number => (v.significant === false && v.units > 0 ? 0 : v.units)
 
@@ -184,6 +207,30 @@ export function parseSettingLabel(label: string): { stageBuff?: string, kitOptio
     else out.stageBuff = part
   }
   return out
+}
+
+/**
+ * Review PV-6: the scenario options of a Starward run that the value engine must re-apply when it re-reads the run (its
+ * `provenance.options`): `stage-cycles` (default the mode's), `targeting`, `eidolon` ("robin=2,key=n", priced eidolons). Options the
+ * engine cannot honour are refused rather than silently dropped: `hp-scale` (the engine sets enemy HP per scale itself) and
+ * `candidates` (the engine finds teams among the default candidates).
+ */
+export function runOverrides(options: Record<string, unknown> | undefined, defaultCycles: number, file = 'run'): { cycles: number, targeting?: string, eidolons?: Record<string, number> } {
+  const o = options ?? {}
+  const given = (k: string) => o[k] !== undefined && o[k] !== null && o[k] !== false
+  if (given('hp-scale') && Number(o['hp-scale']) !== 1) throw new Error(`${file}: made with --hp-scale ${String(o['hp-scale'])}; the value engine sets the enemy HP per scale itself and cannot re-read it`)
+  if (given('candidates')) throw new Error(`${file}: made with --candidates; the value engine finds teams among the default candidates and cannot re-read it`)
+  const cycles = given('stage-cycles') ? Number(o['stage-cycles']) : defaultCycles
+  if (!Number.isInteger(cycles) || cycles < 1) throw new Error(`${file}: stage-cycles ${String(o['stage-cycles'])}`)
+  let eidolons: Record<string, number> | undefined
+  if (given('eidolon')) {
+    eidolons = Object.fromEntries(String(o.eidolon).split(',').map(kv => kv.split('=')).map(([k, v]) => {
+      const e = Number(v)
+      if (!k?.trim() || !Number.isInteger(e) || e < 0 || e > 6) throw new Error(`${file}: eidolon "${String(o.eidolon)}" is not key=0..6[,key=n]`)
+      return [k.trim(), e]
+    }))
+  }
+  return { cycles, ...(given('targeting') && { targeting: String(o.targeting) }), ...(eidolons && { eidolons }) }
 }
 
 /** The labels to simulate for a node: the run's own setting first, then the best others by `score` (higher = better), `k` in all. */

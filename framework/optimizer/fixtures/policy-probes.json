@@ -1,0 +1,209 @@
+{
+  "_doc": "Exact policies of the ledger probes the seeded policy variants (policy-variants.json) claim to reproduce (review PV-4); policy-variants.test.ts checks that the variants' edits on today's scenarios give exactly these rules. Copied from the probe scenarios of 2026-12-07 (a throwaway worktree / scratchpad, not kept).",
+  "j1_P2": {
+    "source": "ledger 80, J1 policy probe P2 (the best rule set found; MoC 1036 node 1, archer_robin). Ledger 80's text names three rules; the probe's exact rules also carry archer.circuit is false on Rin's Basic and archer.circuit_skills >= 1 on Archer's re-target (P3 tried >= 2).",
+    "base": "framework/nousr/archer-team.scenario.json archer_robin (probe P0 = that policy)",
+    "policy": [
+      {
+        "unit": "archer",
+        "use": "ultimate"
+      },
+      {
+        "unit": "rin",
+        "use": "ultimate"
+      },
+      {
+        "unit": "sparkle",
+        "use": "ultimate"
+      },
+      {
+        "unit": "robin",
+        "use": "ultimate",
+        "when": [
+          {
+            "what": "archer.circuit",
+            "is": false
+          },
+          {
+            "what": "team.skill_points",
+            "min": 8
+          }
+        ]
+      },
+      {
+        "unit": "archer",
+        "use": "skill",
+        "enemy_target": "highest-hp",
+        "when": [
+          {
+            "what": "robin.concerto",
+            "is": true
+          },
+          {
+            "what": "archer.circuit_skills",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "unit": "archer",
+        "use": "skill"
+      },
+      {
+        "unit": "archer",
+        "use": "basic"
+      },
+      {
+        "unit": "rin",
+        "use": "basic",
+        "when": [
+          {
+            "what": "robin.ultimate_ready",
+            "is": true
+          },
+          {
+            "what": "archer.circuit",
+            "is": false
+          }
+        ]
+      },
+      {
+        "unit": "rin",
+        "use": "skill"
+      },
+      {
+        "unit": "rin",
+        "use": "basic"
+      },
+      {
+        "unit": "sparkle",
+        "use": "skill",
+        "target": "archer",
+        "when": [
+          {
+            "what": "sparkle.free_skill",
+            "is": true
+          }
+        ]
+      },
+      {
+        "unit": "sparkle",
+        "use": "skill",
+        "target": "archer",
+        "when": [
+          {
+            "what": "team.skill_points",
+            "min": 3
+          }
+        ]
+      },
+      {
+        "unit": "sparkle",
+        "use": "basic"
+      },
+      {
+        "unit": "robin",
+        "use": "skill",
+        "when": [
+          {
+            "what": "robin.skill_turns",
+            "max": 0
+          },
+          {
+            "what": "team.skill_points",
+            "min": 3
+          }
+        ]
+      },
+      {
+        "unit": "robin",
+        "use": "basic"
+      }
+    ],
+    "today": "Re-run 2026-12-07 on NouSR 4e7b75d (the probe scenarios, J1 relic moves, export 2026-12-06T18-01-55): MoC 1036 n1 wave 1 at 71.7 AV vs 95.0 on the base policy; both still wipe in wave 2 (4 downed). MoC n3: the base policy clears wave 1 at 89.2 AV, P2 does not."
+  },
+  "j3_sp": {
+    "source": "ledger 82, J3 SP-reserve probe j3_sp (MoC 1036 node 3, herta_dhpt): Anaxa's Skill at SP >= 2, Tribbie's at SP >= 3.",
+    "base": "framework/optimizer/teams/herta-dhpt.scenario.json herta_dhpt (probe j3 = that policy; the J3 anchor framework/nousr/herta-dhpt-moc12-node3)",
+    "policy": [
+      {
+        "unit": "tribbie",
+        "use": "ultimate"
+      },
+      {
+        "unit": "dhpt",
+        "use": "ultimate"
+      },
+      {
+        "unit": "anaxa",
+        "use": "ultimate"
+      },
+      {
+        "unit": "the_herta",
+        "use": "ultimate"
+      },
+      {
+        "unit": "the_herta",
+        "use": "skill",
+        "when": [
+          {
+            "what": "team.skill_points",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "unit": "the_herta",
+        "use": "basic"
+      },
+      {
+        "unit": "anaxa",
+        "use": "skill",
+        "when": [
+          {
+            "what": "team.skill_points",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "unit": "anaxa",
+        "use": "basic"
+      },
+      {
+        "unit": "tribbie",
+        "use": "skill",
+        "when": [
+          {
+            "what": "team.skill_points",
+            "min": 3
+          }
+        ]
+      },
+      {
+        "unit": "tribbie",
+        "use": "basic"
+      },
+      {
+        "unit": "dhpt",
+        "use": "skill",
+        "target": "the_herta",
+        "when": [
+          {
+            "what": "dhpt.has_bondmate",
+            "is": false
+          },
+          {
+            "what": "team.skill_points",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "unit": "dhpt",
+        "use": "basic"
+      }
+    ],
+    "today": "Re-run 2026-12-07 on NouSR 4e7b75d (the J3 anchor framework/nousr/herta-dhpt-moc12-node3 with this policy): cycle 12 (1,287.2 AV) vs 11 on the default policy (the anchor; game 11). Ledger 84's carry-over fit used the DEFAULT policy (11 with carry-over, 12 without; sp_reserve 12 / 13), so sp_reserve is a searched alternative, not the calibration (review PV-3)."
+  }
+}

@@ -24,6 +24,8 @@ test('findRule: exactly one match by every given field, or the nth', () => {
   assert.equal(findRule(P, { unit: 'b', use: 'skill', nth: 1 }), 4)
   assert.equal(findRule(P, { unit: 'b', use: 'skill', when: [{ what: 'b.free', is: true }] }), 3)
   assert.throws(() => findRule(P, { unit: 'c', use: 'skill' }), /addresses 0 rules/)
+  // Key order inside a condition does not matter (review PV-9).
+  assert.equal(findRule(P, { unit: 'b', use: 'skill', when: [{ is: true, what: 'b.free' }] }), 3)
   assert.throws(() => findRule(P, { unit: 'b', use: 'skill', nth: 2 }), /nth 2/)
   assert.throws(() => findRule(P, { unit: 'a' } as never), /unit and use/)
 })
@@ -80,11 +82,22 @@ test('parsePolicyVariants: base first, listed order, names checked', () => {
   assert.equal(loadPolicyVariants(undefined).size, 0)
 })
 
+// Review PV-4: the probes' exact policies are committed (fixtures/policy-probes.json, copied from the probe scenarios); the variants'
+// edits on today's scenarios must give exactly those rules.
+test('seeded variants give the committed probe policies exactly (fixtures/policy-probes.json: J1 P2, J3 j3_sp)', () => {
+  const v = loadPolicyVariants(resolve(HERE, 'policy-variants.json'))
+  const fx = read('fixtures/policy-probes.json')
+  assert.deepEqual(applyPolicyEdits(policyOf('../nousr/archer-team.scenario.json', 'archer_robin'), v.get('archer_robin')!.find(x => x.name === 'j1')!.edits), fx.j1_P2.policy)
+  assert.deepEqual(applyPolicyEdits(policyOf('teams/herta-dhpt.scenario.json', 'herta_dhpt'), v.get('herta_dhpt')!.find(x => x.name === 'sp_reserve')!.edits), fx.j3_sp.policy)
+  // The J3 anchor scenario plays the DEFAULT policy (review PV-3: the carry-over fit used it).
+  assert.deepEqual(policyOf('../nousr/herta-dhpt-moc12-node3.scenario.json', 'herta_dhpt'), policyOf('teams/herta-dhpt.scenario.json', 'herta_dhpt'))
+})
+
 test('seeded variants reproduce the ledger probes exactly (ledger 80 J1 rule set; ledger 82 J3 SP reserve)', () => {
   const v = loadPolicyVariants(resolve(HERE, 'policy-variants.json'))
   const j1 = v.get('archer_robin')!.find(x => x.name === 'j1')!
-  // The probe's best rule set (ledger 80, scratchpad j1p P2): Robin's Ultimate outside the circuit at SP >= 8, Archer re-targets
-  // in Concerto, Rin's Basic when Robin's Ultimate is ready.
+  // The probe's best rule set (ledger 80, probe P2 = fixtures/policy-probes.json j1_P2): Robin's Ultimate outside the circuit at
+  // SP >= 8, Archer re-targets in Concerto once he has used a circuit Skill, Rin's Basic when Robin's Ultimate is ready outside the circuit.
   const expectJ1: Rule[] = [
     { unit: 'archer', use: 'ultimate' }, { unit: 'rin', use: 'ultimate' }, { unit: 'sparkle', use: 'ultimate' },
     { unit: 'robin', use: 'ultimate', when: [{ what: 'archer.circuit', is: false }, { what: 'team.skill_points', min: 8 }] },

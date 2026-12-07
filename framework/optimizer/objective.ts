@@ -502,7 +502,8 @@ export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: 
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
-  // two) and the carry-over reading TL1, fitted on this anchor, moves it by 1 (no carry-over: sim 12). Narrow after a TL1 recording.
+  // two). Carry-over (TL1, worth 1 cycle here) is now measured (ledger 89); the queued TL2 / TL3 fix (Pheasant / shield losses deal
+  // layer Break DMG and cross layers) breaks the Judge faster: re-run this anchor after it and review the bar.
   { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', sim: 11, game: [11], lo: -1, hi: 1, ledger: 'ledger 76, 82, 84; review PV-3' },
 ]
 
@@ -532,6 +533,18 @@ export const barWidth = (b: ErrorBar): number => Math.max(Math.abs(b.lo), Math.a
  * setting) changes; `relics` = the team's relics change.
  */
 export interface NodeChange { node: number, fromTeam: string, toTeam: string, from: number, to: number, swapped: boolean, relics: boolean }
+
+/**
+ * Review PV-2: a roster's node changes against the baseline roster. `fromSettings[n]` = the setting the BASELINE's team played on node
+ * n when the baseline was ranked (step 1), not the live chosen table: a setting switched later (step 2's re-check on the optimized
+ * build) is then a change and carries the node's bar, as a team change does.
+ */
+export function nodeChanges(o: { fromTeams: string[], toTeams: string[], fromSettings: string[], toSettings: string[], from: number[], to: number[], relics: boolean[] }): NodeChange[] {
+  return o.toTeams.map((t, n) => ({
+    node: n + 1, fromTeam: o.fromTeams[n], toTeam: t, from: o.from[n], to: o.to[n],
+    swapped: o.fromTeams[n] !== t || o.fromSettings[n] !== o.toSettings[n], relics: o.relics[n],
+  }))
+}
 
 /** Quadrature [user, F-06]: the combined half-width of independent per-node bars = sqrt(sum of the widths squared). */
 export const quadrature = (widths: number[]): number => Math.sqrt(widths.reduce((t, w) => t + w * w, 0))

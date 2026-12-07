@@ -10,7 +10,7 @@
  *     "teams":    { "<team id>": ["<name>", ...] } }            (base is always searched first, never listed)
  *
  * Edits address rules by `match` = fields that must all be equal (`unit` and `use` required; also `target`, `enemy_target`, `when`
- * compared as JSON), exactly one rule matching unless `nth` (0-based among the matches) picks one. A missing or ambiguous match
+ * compared as JSON with object keys sorted), exactly one rule matching unless `nth` (0-based among the matches) picks one. A missing or ambiguous match
  * is an error: a scenario that changed under a variant must not be run silently with a half-applied variant.
  *   { "op": "insert", "before" | "after": <match>, "rule": <rule> }   (neither: appended at the end)
  *   { "op": "remove", "match": <match> }
@@ -41,12 +41,14 @@ const NAME = /^[A-Za-z0-9_-]+$/
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T
 const describe = (m: Match) => JSON.stringify(m)
+/** JSON with object keys sorted, so a match's `when: [{ min: 2, what: ... }]` equals a rule written `{ what: ..., min: 2 }` (review PV-9). */
+const canon = (x: unknown): string => JSON.stringify(x, (_k, v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : v))
 
 /** Index of the rule `m` addresses (exactly one match, or the nth). */
 export function findRule(policy: Rule[], m: Match): number {
   if (!m || typeof m.unit !== 'string' || typeof m.use !== 'string') throw new Error(`policy edit: a match needs unit and use (${JSON.stringify(m)})`)
   const { nth, ...fields } = m
-  const hits = policy.flatMap((r, i) => (Object.entries(fields).every(([k, v]) => JSON.stringify(r[k]) === JSON.stringify(v)) ? [i] : []))
+  const hits = policy.flatMap((r, i) => (Object.entries(fields).every(([k, v]) => canon(r[k]) === canon(v)) ? [i] : []))
   if (nth !== undefined) {
     if (!Number.isInteger(nth) || nth < 0 || nth >= hits.length) throw new Error(`policy edit: match ${describe(m)}: nth ${nth} but ${hits.length} rule(s) match`)
     return hits[nth]

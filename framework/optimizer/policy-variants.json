@@ -2,7 +2,7 @@
   "_doc": "Per-node policy variants searched by the Starward optimizer (policy-variants.ts has the edit language). base = the scenario's own policy, always searched first.",
   "variants": {
     "j1": {
-      "source": "ledger 80 (J1 wave 1, MoC 1036 node 1): wave 1 at 72 AV vs 95 AV on the default rules; hurts MoC n3 / PF / AS n1",
+      "source": "ledger 80 (J1 wave 1, MoC 1036 node 1): probe P2, exact rules in fixtures/policy-probes.json (incl. archer.circuit false on Rin's Basic and archer.circuit_skills >= 1 on the re-target); wave 1 at 72 AV vs 95 AV on the default rules (same on NouSR 4e7b75d); hurts MoC n3 / PF / AS n1",
       "note": "Robin's Ultimate when not in Archer's circuit and SP >= 8; Rin's Basic when Robin's Ultimate is ready (outside the circuit); Archer's Skills re-target highest HP in Concerto",
       "edits": [
         { "op": "when", "match": { "unit": "robin", "use": "ultimate" },
@@ -16,7 +16,7 @@
       ]
     },
     "sp_reserve": {
-      "source": "ledger 82 / 84 (J3, MoC 1036 node 3): Skill Points kept for The Herta's Enhanced Skills in the Judge's break windows; cycle 12 vs 13 on the default rules (1,440 pool probe)",
+      "source": "ledger 82 / 84 (J3, MoC 1036 node 3): Skill Points kept for The Herta's Enhanced Skills in the Judge's break windows; probe j3_sp (fixtures/policy-probes.json): cycle 12 vs 13 before toughness carry-over (1,440 pool probe); with carry-over (NouSR 4e7b75d) 12 vs 11 on the default rules. The carry-over fit (ledger 84) and the J3 anchor use the DEFAULT policy (game 11), so this variant is a searched alternative, not the calibration (review PV-3)",
       "note": "Anaxa's Skill only at SP >= 2, Tribbie's only at SP >= 3",
       "edits": [
         { "op": "condition", "match": { "unit": "anaxa", "use": "skill" }, "set": { "what": "team.skill_points", "min": 2 } },

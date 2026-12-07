@@ -9,6 +9,8 @@
  *        [--policy-variants file|none]   (policy-variants.ts: named rule edits of a team's policy, searched per node; default
  *        policy-variants.json next to this file)
  *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f] [--eidolon key=n,...]
+ *        (--entry-builds reuses builds by team@node, not by setting: a reused build may have been optimized under another setting)
+ *        [--no-setting-check]   (keeps the x1 setting picks unchecked; not for recommendations)
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
@@ -17,9 +19,11 @@
  * Mode (from the period id): moc = least cycles (objective.ts `rosterTotals`, game "Cycles Used" count, <= 12 over the 3
  * nodes for full stars); pf / as = most points summed over the 3 nodes against the Starward lines (`scoreTotals`).
  *
- * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant x policy variant) with current builds, and the
- * best setting per team x node kept; (1) the matrix of those; (2) each team x node optimized on its own (whole account,
- * SPD floor), then its settings re-checked on the optimized build; (3) every conflict-free roster x assignment ranked on
+ * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant x policy variant) with current builds;
+ * per team x node the best setting at enemy HP x1, which replaces the DEFAULT (the scenario's own kit options and base policy at the
+ * pick's stage buff) only when it beats the default under the setting check (0b) on the gate scales without x1 (review PV-1 / PV-7);
+ * (1) the matrix of those; (2) each team x node optimized on its own (whole account, SPD floor), then its settings re-checked on the
+ * optimized build under the same rule (the x1 pick, checked against the default on the optimized build); (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
  * roster), SPD floor first, then a phase B without it reported apart. Every result carries its margin to the Starward lines
  * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
@@ -35,13 +39,13 @@ import {
   setPlansOf, subBuild, type Prediction,
 } from './core'
 import {
-  bestPerRoster, errorBar, gameCycles, mocScoreOf, pfScoreOf, keepScore, keepWithin, mergeBuilds, pruneRuns, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
+  bestPerRoster, errorBar, gameCycles, mocScoreOf, pfScoreOf, keepScore, keepWithin, mergeBuilds, nodeChanges, pruneRuns, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
-import { DEFAULT_NOISE_K, settingPreference } from './value-rules'
+import { adoptSetting, checkScales, DEFAULT_NOISE_K, settingPreference } from './value-rules'
 import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
 import type { Build, Evaluation, SearchResult } from './search'
 import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
@@ -84,7 +88,13 @@ const DEFAULT_POLICY_VARIANTS = resolve(HERE, 'policy-variants.json')
 export const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
 
 /** One run setting of a team on a node. */
-interface Setting { label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride }
+interface Setting {
+  label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride
+  /** The scenario's own play at this stage buff: every kit option at its first (the scenario's) value, base policy (review PV-1). */
+  isDefault: boolean
+  /** The policy variant's rules in words (policy-variants.json `note`), when the setting plays one (review PV-5). */
+  policyNote?: string
+}
 
 /** Per-mode maths: the node result, roster totals, prune rule and how to print them. */
 interface ModeSpec {
@@ -175,12 +185,12 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
 
   // Settings per candidate x node: stage buff (PF / AS) x kit variants.
   const settingsOf = (teamId: string, node: number): Setting[] => {
-    const buffs: Setting[] = mode === 'moc' ? [{ label: '' }] : stageBuffChoices(stages[node]).map(b => ({ label: b.name, stageBuff: b.id, stageBuffName: b.name, buffModelled: b.known }))
+    const buffs: Setting[] = mode === 'moc' ? [{ label: '', isDefault: true }] : stageBuffChoices(stages[node]).map(b => ({ label: b.name, stageBuff: b.id, stageBuffName: b.name, buffModelled: b.known, isDefault: true }))
     if (!buffs.length) throw new Error(`${nodes[node]} offers no stage buff`)
     let out = buffs
     for (const v of kitVariants.get(teamId) ?? []) {
-      out = out.flatMap(s => v.values.map(val => ({
-        ...s, label: [s.label, `${v.member}.${v.option}=${val}`].filter(Boolean).join(' + '),
+      out = out.flatMap(s => v.values.map((val, vi) => ({
+        ...s, label: [s.label, `${v.member}.${v.option}=${val}`].filter(Boolean).join(' + '), isDefault: s.isDefault && vi === 0,
         kitOptions: { ...s.kitOptions, [v.member]: { ...s.kitOptions?.[v.member], [v.option]: val } },
       })))
     }
@@ -188,7 +198,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (pv) {
       out = out.flatMap(s => pv.map((v) => {
         const p = policyOverride(teamId, v)
-        return { ...s, label: [s.label, `policy=${v.name}`].filter(Boolean).join(' + '), ...(p && { policy: p }) }
+        return { ...s, label: [s.label, `policy=${v.name}`].filter(Boolean).join(' + '), isDefault: s.isDefault && !p, ...(p && { policy: p }), ...(p && v.note && { policyNote: v.note }) }
       }))
     }
     return out
@@ -215,6 +225,13 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const idxOf = (team: string, node: number) => chosen[teamIds.indexOf(team)][node]
   const nodeOfEntry = (idx: number) => entryOf.flatMap(p => p.map((s, n) => (s.includes(idx) ? n : -1))).find(n => n >= 0)!
   const settingTag = (idx: number) => settingOfEntry[idx].label
+  /** The default setting of a node entry's team x node at the same stage buff (review PV-1): the scenario's own kit options, base policy. */
+  const defaultOf = (idx: number): number => {
+    const ss = entryOf.flatMap(p => p).find(x => x.includes(idx))!
+    return ss.find(j => settingOfEntry[j].isDefault && settingOfEntry[j].stageBuff === settingOfEntry[idx].stageBuff) ?? ss[0]
+  }
+  /** The policy notes of a setting, for roster headers and reports (review PV-5). */
+  const policyText = (idx: number) => (settingOfEntry[idx].policy ? `${settingOfEntry[idx].policy!.variant}: ${settingOfEntry[idx].policyNote ?? '(no note)'}` : '')
   const tag = (idx: number) => `${ctx.entries[idx].team.id}@n${nodeOfEntry(idx) + 1}`
   const rosterLabel = (k: string) => `${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`
   const current = (arg('current') ?? 'elation,herta_anaxa,archer_fuxuan').split(',').map(s => s.trim())
@@ -266,42 +283,61 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const settingRows: unknown[] = []
     const multi = entryOf.some(p => p.some(s => s.length > 1))
     if (multi) console.log(`\n(0) Settings on current builds (${all.length} sims, ${((performance.now() - t0) / 1000).toFixed(0)} s so far); best per team x node kept (ties keep the first = the scenario's own):`)
-    const pairs: Array<{ row: Record<string, unknown>, label: string, best: number, runner: number }> = []
+    const pairs: Array<{ row: Record<string, unknown>, label: string, c: number, n: number, ss: number[], best: number, def: number, runner: number }> = []
     entryOf.forEach((perNode, c) => perNode.forEach((ss, n) => {
       let best = ss[0]
       for (const i of ss) if (better(base.get(i), base.get(best))) best = i
-      chosen[c][n] = best
+      chosen[c][n] = best // provisional: the x1 pick; 0b keeps it only when it passes against the default (PV-1)
       if (ss.length > 1) {
-        console.log(`  ${teamIds[c].padEnd(28)} n${n + 1}: ${ss.map(i => `${settingTag(i)} ${fmtEval(spec.objective, base.get(i))}${i === best ? ' <-' : ''}`).join(' | ')}`)
-        const row: Record<string, unknown> = { team: teamIds[c], node: n + 1, settings: ss.map(i => ({ setting: settingTag(i), result: base.get(i)?.stages?.[0], chosen: i === best })) }
+        console.log(`  ${teamIds[c].padEnd(28)} n${n + 1}: ${ss.map(i => `${settingTag(i)} ${fmtEval(spec.objective, base.get(i))}${i === best ? ' <- x1' : ''}`).join(' | ')}`)
+        const row: Record<string, unknown> = { team: teamIds[c], node: n + 1, settings: ss.map(i => ({ setting: settingTag(i), result: base.get(i)?.stages?.[0], chosen: i === best, default: settingOfEntry[i].isDefault })) }
         settingRows.push(row)
         let runner = ss.find(i => i !== best)!
         for (const i of ss) if (i !== best && better(base.get(i), base.get(runner))) runner = i
-        if (!base.get(best)?.error && !base.get(runner)?.error) pairs.push({ row, label: `${teamIds[c]} n${n + 1}`, best, runner })
+        pairs.push({ row, label: `${teamIds[c]} n${n + 1}`, c, n, ss, best, def: defaultOf(best), runner })
       }
     }))
     out.settingsBase = settingRows
-    // Review F-08: the chosen setting against the runner-up at the benefit check's HP scales (a pick at x1 alone can be a lucky
-    // kill step). Not a preference unless it passes; the run still plays the x1 pick, but the report says "no preference".
+    // Review F-08 / PV-1 / PV-7: the x1 pick is a lucky kill step as often as not. A pick that is not the default replaces the default
+    // only when it beats THE DEFAULT under the setting check (mean gain > k x SE and >= gate-min) on the gate scales WITHOUT x1 (the scale
+    // that made the pick); else the default is played. The pick against the runner-up stays as an informational line (stage buffs).
+    if (pairs.length && flag('no-setting-check')) console.log('\n(0b) Setting check OFF (--no-setting-check): the x1 picks are kept unchecked; not for recommendations')
     if (pairs.length && !flag('no-setting-check')) {
       const tC = performance.now()
-      const scales = arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES]
+      const scales = checkScales(arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES])
       const minRel = num('gate-min', DEFAULT_MIN_REL), noiseK = num('noise-k', DEFAULT_NOISE_K)
-      const entries = [...new Set(pairs.flatMap(p => [p.best, p.runner]))]
+      const entries = [...new Set(pairs.flatMap(p => [p.best, p.def, p.runner]))]
       const sj = scaledJudge(entryUrl, ctx, refs, entries, scales, () => spec.objective, arg('workers') === undefined ? undefined : num('workers', 0))
       try {
         const own = (i: number) => subBuild(ctx.original, keysOf(ctx, i))
         await sj.ensure(entries.map(i => ({ build: own(i), entry: i })))
         const vals = (i: number) => scales.map((_, si) => { const e = sj.teamEval(own(i), si, i); return e && !e.error ? e.sum : NaN })
+        const fails = (i: number) => !!base.get(i)?.error || vals(i).some(Number.isNaN)
+        const show = (x: number[]) => x.map(v => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1))).join(' / ')
         console.log(`
-(0b) Setting check (review F-08): each chosen setting against the runner-up at enemy HP x ${scales.join(' / ')} (current builds; a preference needs mean gain > ${noiseK} x SE and >= ${(100 * minRel).toFixed(1)}%; ${((performance.now() - tC) / 1000).toFixed(0)} s)`)
+(0b) Setting check (review F-08 / PV-1): a pick other than the default replaces it only when it beats the default at enemy HP x ${scales.join(' / ')} (x1, where it was picked, left out; current builds; mean gain > ${noiseK} x SE and >= ${(100 * minRel).toFixed(1)}%; ${((performance.now() - tC) / 1000).toFixed(0)} s)`)
         for (const p of pairs) {
-          const r = settingPreference(vals(p.best), vals(p.runner), minRel, noiseK)
-          p.row.preference = { chosen: settingTag(p.best), runnerUp: settingTag(p.runner), preferred: r.preferred, deltas: r.deltas, meanRel: r.meanRel }
-          console.log(`  ${p.label.padEnd(32)} ${settingTag(p.best) || '(default)'} vs ${settingTag(p.runner) || '(default)'}: ${r.preferred ? 'PREFERRED' : 'within steps (no preference)'}, mean ${(100 * r.meanRel).toFixed(2)}%, per scale ${r.deltas.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`)
+          const r = p.best !== p.def ? settingPreference(vals(p.best), vals(p.def), minRel, noiseK) : undefined
+          const d = adoptSetting({ pick: p.best, def: p.def, ...(r && { preferred: r.preferred }), pickFails: fails(p.best), defFails: fails(p.def) })
+          chosen[p.c][p.n] = d.chosen
+          ;(p.row.settings as Array<{ chosen: boolean }>).forEach((x, k) => { x.chosen = p.ss[k] === d.chosen })
+          p.row.adoption = { x1Pick: settingTag(p.best), default: settingTag(p.def), chosen: settingTag(d.chosen), why: d.why, ...(r && { deltas: r.deltas, meanRel: r.meanRel }) }
+          const head = `  ${p.label.padEnd(32)} `
+          if (r) console.log(`${head}${settingTag(p.best)} vs the default ${settingTag(p.def) || '(default)'}: ${d.why === 'passed' ? 'PASSES -> played' : d.why === 'default fails' ? 'the default fails to run -> pick played' : 'does not pass -> the DEFAULT is played'}, mean ${(100 * r.meanRel).toFixed(2)}%, per scale ${show(r.deltas)}`)
+          else console.log(`${head}x1 pick = the default ${settingTag(p.def) || '(default)'}`)
+          // Informational (stage buffs, kit options): the played setting against its best x1 rival.
+          let rival = p.ss.find(i => i !== d.chosen)!
+          for (const i of p.ss) if (i !== d.chosen && better(base.get(i), base.get(rival))) rival = i
+          if (!fails(d.chosen) && !fails(rival)) {
+            const q = settingPreference(vals(d.chosen), vals(rival), minRel, noiseK)
+            p.row.preference = { chosen: settingTag(d.chosen), runnerUp: settingTag(rival), preferred: q.preferred, deltas: q.deltas, meanRel: q.meanRel }
+            console.log(`${''.padEnd(head.length)}played vs the best other (${settingTag(rival) || '(default)'}): ${q.preferred ? 'PREFERRED' : 'within steps (no preference)'}, mean ${(100 * q.meanRel).toFixed(2)}%, per scale ${show(q.deltas)}`)
+          }
         }
       } finally { await sj.close() }
     }
+    // Review PV-2: the settings the step-1 baseline is ranked under (the roster verdicts compare a later setting change with these).
+    const baseChosen = chosen.map(p => [...p])
 
     console.log(`\n(1) Current builds, each team on each node (best setting):`)
     printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
@@ -382,17 +418,44 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     })
     if (others.length) {
       await judge.evaluate(others.map(o => o.b))
-      for (const [i] of searched) {
+      // The x1 pick per entry on its optimized build; a pick that is not the default must then beat the default on that build at the
+      // check scales (review PV-1), as in 0b.
+      const buildFor = (i: number, j: number): Build => (j === i ? indep.get(i)!.best : moved(indep.get(i)!.best, i, j))
+      const picks = searched.map(([i]) => {
         const c = chosen.findIndex(p => p.includes(i)), n = nodeOfEntry(i)
         let best = i
-        for (const o of others.filter(o => o.i === i)) if (better(judge.teamEval(o.b, o.j), judge.teamEval(indep.get(best === i ? i : best)!.best, best))) { indep.set(o.j, { best: o.b }); best = o.j }
-        const row = entryOf[c][n].map(j => ({ setting: settingTag(j), result: judge.teamEval(j === i ? indep.get(i)!.best : moved(indep.get(i)!.best, i, j), j)?.stages?.[0] }))
-        recheck.push({ team: teamIds[c], node: n + 1, kept: settingTag(best), was: settingTag(i), settings: row })
-        if (best !== i) {
+        for (const o of others.filter(o => o.i === i)) if (better(judge.teamEval(o.b, o.j), judge.teamEval(buildFor(i, best), best))) best = o.j
+        return { i, c, n, best, def: defaultOf(best) }
+      })
+      const checked = new Map<number, { preferred: boolean, deltas: number[], meanRel: number, fails: [boolean, boolean] }>()
+      const toCheck = picks.filter(p => p.best !== p.def)
+      if (toCheck.length && !flag('no-setting-check')) {
+        const scales = checkScales(arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES])
+        const minRel = num('gate-min', DEFAULT_MIN_REL), noiseK = num('noise-k', DEFAULT_NOISE_K)
+        const sj = scaledJudge(entryUrl, ctx, refs, [...new Set(toCheck.flatMap(p => [p.best, p.def]))], scales, () => spec.objective, arg('workers') === undefined ? undefined : num('workers', 0))
+        try {
+          await sj.ensure(toCheck.flatMap(p => [p.best, p.def].map(j => ({ build: buildFor(p.i, j), entry: j }))))
+          const vals = (p: typeof toCheck[number], j: number) => scales.map((_, si) => { const e = sj.teamEval(buildFor(p.i, j), si, j); return e && !e.error ? e.sum : NaN })
+          for (const p of toCheck) {
+            const a = vals(p, p.best), b = vals(p, p.def)
+            checked.set(p.i, { ...settingPreference(a, b, minRel, noiseK), fails: [a.some(Number.isNaN), b.some(Number.isNaN)] })
+          }
+        } finally { await sj.close() }
+      }
+      for (const p of picks) {
+        const r = checked.get(p.i)
+        const d = adoptSetting({ pick: p.best, def: p.def, ...(r && { preferred: r.preferred, pickFails: r.fails[0], defFails: r.fails[1] }) })
+        const fin = d.chosen
+        const row = entryOf[p.c][p.n].map(j => ({ setting: settingTag(j), result: judge.teamEval(buildFor(p.i, j), j)?.stages?.[0] }))
+        recheck.push({ team: teamIds[p.c], node: p.n + 1, kept: settingTag(fin), was: settingTag(p.i), x1Pick: settingTag(p.best), default: settingTag(p.def), why: d.why, ...(r && { deltas: r.deltas, meanRel: r.meanRel }), settings: row })
+        if (p.best !== p.def) console.log(`  setting check on the optimized build: ${teamIds[p.c]}@n${p.n + 1} x1 pick ${settingTag(p.best)} vs the default ${settingTag(p.def) || '(default)'}: ${d.why}${r ? ` (mean ${(100 * r.meanRel).toFixed(2)}%)` : ''}`)
+        if (fin !== p.i) {
+          indep.set(fin, { best: buildFor(p.i, fin) })
           // Same members under another setting: they keep the proxy weights and set plans measured for the old entry.
-          for (const k of keysOf(ctx, i)) { const nk = rosterKey(best, splitKey(k)[1]); w.weights[nk] = w.weights[k]; setPlans[nk] = setPlans[k] }
+          for (const k of keysOf(ctx, p.i)) { const nk = rosterKey(fin, splitKey(k)[1]); w.weights[nk] = w.weights[k]; setPlans[nk] = setPlans[k] }
+          chosen[p.c][p.n] = fin
+          console.log(`  setting changed on the optimized build: ${teamIds[p.c]}@n${p.n + 1} ${settingTag(p.i)} -> ${settingTag(fin)}`)
         }
-        if (best !== i) { chosen[c][n] = best; console.log(`  setting changed on the optimized build: ${teamIds[c]}@n${n + 1} ${settingTag(i)} -> ${settingTag(best)}`) }
       }
       out.settingsOptimized = recheck
     }
@@ -501,6 +564,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const orig = subBuild(ctx.original, keys)
       const tb = totalsOf(orig), tm = totalsOf(j.merged.build), ts = totalsOf(r.safe.best), tf = r.free ? totalsOf(r.free.best) : undefined
       console.log(`\n${'='.repeat(110)}\nRoster ${a.teams.map((t, n) => `node ${n + 1}: ${t}${settingTag(idxs[n]) ? ` [${settingTag(idxs[n])}]` : ''}`).join(', ')}\n${'='.repeat(110)}`)
+      // Review PV-5: a policy variant is an instruction to the player: its rules in words, per node that plays one.
+      for (let n = 0; n < NODES; n++) if (policyText(idxs[n])) console.log(`  node ${n + 1} plays policy ${policyText(idxs[n])}`)
       const row = (name: string, b: Build, t: ReturnType<typeof totalsOf>) =>
         console.log(`  ${name.padEnd(30)} ${idxs.map(i => fmtEval(spec.objective, jj.teamEval(b, i)).padEnd(24)).join(' ')} total ${spec.describe(t)}`)
       console.log(`  ${''.padEnd(30)} ${idxs.map((i, n) => `node ${n + 1}: ${ctx.entries[i].team.id}`.padEnd(24)).join(' ')}`)
@@ -537,7 +602,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       console.log('\nFlags:')
       for (const f of flags.length ? flags : ['(none)']) console.log(`  - ${f}`)
       reports.push({
-        teams: a.teams, nodes: idxs.map(i => tag(i)), settings: idxs.map(i => settingOfEntry[i]),
+        teams: a.teams, nodes: idxs.map(i => tag(i)), settings: idxs.map(i => settingOfEntry[i]), policies: idxs.map(i => policyText(i) || null),
         totals: { current: tb, merged: tm, recommended: ts, withSpdLowering: tf },
         // Review F-11: a search that stopped on its budget has not converged; the build is the best found, not the optimum.
         search: { stoppedBy: r.safe.stoppedBy, evaluations: r.safe.evaluations, passes: r.safe.passes, converged: r.safe.stoppedBy === 'converged', ...(r.free && { phaseB: { stoppedBy: r.free.stoppedBy, evaluations: r.free.evaluations } }) },
@@ -583,10 +648,12 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         // Per node (F-06 / F-07): a node whose team (or setting) changes from the current roster's carries its bar (quadrature
         // over such nodes); a node with the same team and setting but other relics is judged by the noise rule (benefit check).
         const bestNodes = j.idxs.map(i => spec.node(j.jj.teamEval(j.r.safe.best, i)))
-        const v = verdict(mode, j.a.teams.map((t, n) => {
-          const was = curBase.teams[n]
-          const relics = keysOf(ctx, j.idxs[n]).some(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k]))
-          return { node: n + 1, fromTeam: was, toTeam: t, from: spec.perNode(curBase.nodes[n]), to: spec.perNode(bestNodes[n]), swapped: was !== t || settingTag(idxOf(was, n)) !== settingTag(j.idxs[n]), relics }
+        // PV-2: the baseline's settings as step 1 ranked it (baseChosen), not the live table a step-2 switch has changed.
+        const v = verdict(mode, nodeChanges({
+          fromTeams: curBase.teams, toTeams: j.a.teams,
+          fromSettings: curBase.teams.map((t, n) => settingTag(baseChosen[teamIds.indexOf(t)][n])), toSettings: j.idxs.map(settingTag),
+          from: curBase.nodes.map(spec.perNode), to: bestNodes.map(spec.perNode),
+          relics: j.idxs.map(i => keysOf(ctx, i).some(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k]))),
         }))
         console.log(`  ${j.a.teams.join(' / ').padEnd(64)} ${spec.describe(ts)}: ${v.text}`)
         verdicts.push({ teams: j.a.teams, totals: ts, verdict: v, teamsChanged })

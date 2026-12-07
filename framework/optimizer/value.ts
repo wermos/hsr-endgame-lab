@@ -42,7 +42,7 @@ import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
 import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef } from './sim'
 import { BASE_VARIANT, type PolicyEdit, type PolicyOverride } from './policy-variants'
-import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, sampleStats, setCounts, significantGain, tierLabel, tiersLost, topSettings } from './value-rules'
+import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, topSettings } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -118,6 +118,8 @@ export type ScaledJudge = ReturnType<typeof scaledJudge>
 // ------------------------------------------------------------------------------------------------------------- engine
 
 interface RunJson {
+  /** provenance.ts: `options` holds the run's scenario options (stage-cycles, targeting, eidolon), re-applied here (review PV-6). */
+  provenance?: { options?: Record<string, unknown> }
   prefix: string
   mode: Mode
   current: string[]
@@ -218,6 +220,9 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   for (const file of files) {
     const run = JSON.parse(readFileSync(file, 'utf8')) as RunJson
     const mode = run.mode ?? modeOf(run.prefix)
+    // Review PV-6: the run's scenario options (e.g. --eidolon robin=2), so a relic is valued on the account the run optimized.
+    const runOv = runOverrides(run.provenance?.options, CYCLES[mode], file)
+    if (runOv.eidolons || runOv.targeting || runOv.cycles !== CYCLES[mode]) log(`  ${file.split(/[\\/]/).at(-1)}: re-applying the run's options: ${[runOv.eidolons && `eidolons ${JSON.stringify(runOv.eidolons)}`, runOv.targeting && `targeting ${runOv.targeting}`, runOv.cycles !== CYCLES[mode] && `stage cycles ${runOv.cycles}`].filter(Boolean).join(', ')}`)
     const rec = run.vsCurrent?.verdicts.find(v => v.verdict.recommend)
     const j = rec ? run.joint.find(x => x.teams.join('|') === rec.teams.join('|')) : run.joint.find(x => [...x.teams].sort().join('|') === [...run.current].sort().join('|'))
     if (!j) throw new Error(`${file}: no joint result for ${rec ? 'the recommended' : 'the current'} roster`)
@@ -226,7 +231,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (!path) throw new Error(`no candidate scenario for team ${team}`)
       const s = j.settings[n]
       const stage = `${run.prefix}-node${n + 1}`
-      refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }) }))
+      refs.push(parseRef(path, { ...runOv, stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }) }))
       const primary = refs.length - 1
       settingLabel.set(primary, s.label)
       const scoreOf = (r: NonNullable<NonNullable<RunJson['settingsBase']>[number]['settings'][number]['result']>): number =>
@@ -237,7 +242,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
         // A policy variant by name: its edits as the run recorded them (base = the scenario's own policy, no override).
         const edits = p.policy && p.policy !== BASE_VARIANT ? run.policyVariants?.[team]?.[p.policy] : undefined
         if (p.policy && p.policy !== BASE_VARIANT && !edits?.length) throw new Error(`${file}: setting "${label}" of ${team}: no policy variant "${p.policy}" in the run's policyVariants`)
-        refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits && { policy: { team, variant: p.policy!, edits } }) }))
+        refs.push(parseRef(path, { ...runOv, stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits && { policy: { team, variant: p.policy!, edits } }) }))
         alts.set(primary, [...(alts.get(primary) ?? []), refs.length - 1])
         settingLabel.set(refs.length - 1, label)
       }

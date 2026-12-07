@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleSegments, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, MOC_ANCHORS, pruneRuns, waveClearsOf, OVER_TARGET, PENALTY, rankAssignments,
+  barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleSegments, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, MOC_ANCHORS, nodeChanges, pruneRuns, waveClearsOf, OVER_TARGET, PENALTY, rankAssignments,
   rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeChange, type NodeResult, type StageOutcome,
 } from './objective.ts'
 
@@ -425,4 +425,24 @@ test('MoC error bars contain every anchor miss; the stored anchor results still 
   // Exact team ids, not a pattern: a future Elation variant does not inherit the anchored bar.
   assert.equal(errorBar('moc', 'elation_gepard', 2).validated, false)
   assert.deepEqual([errorBar('moc', 'elation_gepard', 2).lo, errorBar('moc', 'elation_gepard', 2).hi], [-1, 1])
+})
+
+// Review PV-2: a setting switched after the baseline was ranked (step 2) is a change that carries the bar, not a relic-only move.
+test('nodeChanges: settings compared with the step-1 settings of the baseline; a same-team setting switch is a swap', () => {
+  const ch = nodeChanges({
+    fromTeams: ['archer_robin', 'elation', 'herta_dhpt'], toTeams: ['archer_robin', 'elation', 'herta_dhpt'],
+    fromSettings: ['policy=base', 'pearl.technique_target=sw', 'policy=base'], toSettings: ['policy=j1', 'pearl.technique_target=sw', 'policy=base'],
+    from: [4, 2, 11], to: [3, 2, 11], relics: [false, true, false],
+  })
+  assert.deepEqual(ch.map(c => c.swapped), [true, false, false])
+  assert.deepEqual(ch.map(c => c.node), [1, 2, 3])
+  // The setting switch is judged by the bar (rule 'bar'), the relic-only node by the noise rule.
+  const v = verdict('moc', ch)
+  assert.equal(v.rule, 'bar')
+  assert.ok(v.bar > 0)
+  // Without the switch only relics moved: the noise rule, no bar.
+  const same = nodeChanges({ fromTeams: ['a', 'b', 'c'], toTeams: ['a', 'b', 'c'], fromSettings: ['', '', ''], toSettings: ['', '', ''], from: [4, 2, 11], to: [3, 2, 11], relics: [true, false, false] })
+  assert.equal(verdict('moc', same).rule, 'noise')
+  // A team change is a swap whatever the settings.
+  assert.equal(nodeChanges({ fromTeams: ['a'], toTeams: ['b'], fromSettings: ['x'], toSettings: ['x'], from: [1], to: [1], relics: [false] })[0].swapped, true)
 })

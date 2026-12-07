@@ -1,7 +1,7 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { bestPerMode, bestSettingIndex, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, topSettings, type ScoredPlacement } from './value-rules.ts'
+import { adoptSetting, bestPerMode, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -193,4 +193,35 @@ test('settingPreference: a one-scale edge is no preference; a steady edge is', (
   // MoC values are minus the cost: a lower cost is the gain.
   assert.equal(settingPreference([-300, -301, -299, -300, -300], [-340, -342, -339, -341, -340], 0.01).preferred, true)
   assert.deepEqual(settingPreference([2, 4], [1, 1], 0.01).deltas, [1, 3])
+})
+
+// Review PV-1 / PV-7: a non-default setting replaces the default only when it passes the setting check against the default, on scales
+// that leave out the one the pick was made on.
+test('checkScales / adoptSetting: the x1 scale left out; the default kept unless the pick passes against it', () => {
+  assert.deepEqual(checkScales([0.96, 0.98, 1, 1.02, 1.04]), [0.96, 0.98, 1.02, 1.04])
+  assert.throws(() => checkScales([1, 1.02, 1.04], [1, 1.02]), /1 scale/)
+  assert.throws(() => checkScales([1, 1.02]), /needs >= 2/)
+  assert.deepEqual(adoptSetting({ pick: 3, def: 3 }), { chosen: 3, why: 'default' })
+  assert.deepEqual(adoptSetting({ pick: 4, def: 3, preferred: true }), { chosen: 4, why: 'passed' })
+  assert.deepEqual(adoptSetting({ pick: 4, def: 3, preferred: false }), { chosen: 3, why: 'kept default' })
+  assert.deepEqual(adoptSetting({ pick: 4, def: 3 }), { chosen: 4, why: 'not checked' })
+  assert.deepEqual(adoptSetting({ pick: 4, def: 3, preferred: false, defFails: true }), { chosen: 4, why: 'default fails' })
+  assert.deepEqual(adoptSetting({ pick: 4, def: 3, preferred: false, defFails: true, pickFails: true }), { chosen: 3, why: 'kept default' })
+  // A lucky x1 edge: the pick wins at x1 only; at the other scales it ties or loses -> the default stays.
+  const pick = [3700, 3760, 3808, 3850, 3890], def = [3710, 3765, 3770, 3852, 3895]
+  const at = [0, 1, 3, 4] // checkScales of the default gate scales
+  const r = settingPreference(at.map(i => pick[i]), at.map(i => def[i]), 0.01)
+  assert.equal(adoptSetting({ pick: 1, def: 0, preferred: r.preferred }).chosen, 0)
+})
+
+// Review PV-6: --upgrade / --recon / --farm re-read a run's scenario options (Robin at E2 in a robinE2 run).
+test('runOverrides: stage cycles, targeting and eidolons from provenance.options; unhonoured options refused', () => {
+  assert.deepEqual(runOverrides({ 'stage-cycles': 30, eidolon: 'robin=2', targeting: null, 'hp-scale': null, candidates: null }, 30), { cycles: 30, eidolons: { robin: 2 } })
+  assert.deepEqual(runOverrides({ 'stage-cycles': 12, targeting: 'lowest-hp', eidolon: 'robin=2, sparkle=1' }, 30), { cycles: 12, targeting: 'lowest-hp', eidolons: { robin: 2, sparkle: 1 } })
+  assert.deepEqual(runOverrides(undefined, 5), { cycles: 5 }) // an old run without provenance: the mode's default
+  assert.deepEqual(runOverrides({ 'hp-scale': 1 }, 21), { cycles: 21 })
+  assert.throws(() => runOverrides({ 'hp-scale': 1.02 }, 30), /hp-scale/)
+  assert.throws(() => runOverrides({ candidates: 'a.json:t' }, 30), /candidates/)
+  assert.throws(() => runOverrides({ eidolon: 'robin=7' }, 30), /eidolon/)
+  assert.throws(() => runOverrides({ eidolon: 'robin' }, 30), /eidolon/)
 })
