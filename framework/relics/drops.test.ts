@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
-  FOUR_LINE_CHANCE, MAIN_ODDS, SLOTS, SUB_WEIGHT, domainOfSet, drawDomainDrop, drawSetDrop, loadDomains,
+  FOUR_LINE_CHANCE, MAIN_ODDS, SLOTS, SUB_WEIGHT, domainOfSet, drawDomainDrop, drawSetDrop, drawStratumDrop, dropStrata, loadDomains,
   randomRelic, rng, setShares,
 } from './drops.ts'
 
@@ -172,4 +172,46 @@ test('drawSetDrop keeps the requested set and the domain\'s slots; an unknown se
     assert.ok(d.slots.includes(x.slot))
   }
   assert.throws(() => drawSetDrop(r, d, 2, 'bad'))
+})
+
+// ---- strata (the farm check conditions on set x slot x main stat) ----
+test("dropStrata: every domain's strata sum to 1 and equal set share x slot share x main odds", () => {
+  for (const d of domains) {
+    const st = dropStrata(d)
+    assert.ok(Math.abs(st.reduce((a, x) => a + x.p, 0) - 1) < 1e-12, d.id)
+    // one stratum per set x slot x main option, no duplicates
+    assert.equal(st.length, 2 * d.slots.reduce((a, slot) => a + MAIN_ODDS[slot].length, 0), d.id)
+    assert.equal(new Set(st.map(x => `${x.setIndex}|${x.slot}|${x.main}`)).size, st.length, d.id)
+  }
+  const body = dropStrata(byId('cavern-1204')).find(x => x.set.id === '108' && x.slot === 'Body' && x.main === 'CRIT DMG')!
+  assert.ok(Math.abs(body.p - 0.5 * 0.25 * 0.1) < 1e-15)
+  const err = dropStrata(byId('planar-1012')).find(x => x.slot === 'Link Rope' && x.main === 'Energy Regeneration Rate' && x.setIndex === 0)!
+  assert.ok(Math.abs(err.p - 0.5 * 0.5 * 0.05) < 1e-15)
+})
+
+test('dropStrata agree with drawDomainDrop: stratum frequencies over seeded drops match their p', () => {
+  const d = byId('cavern-1204'), r = rng(31), n = 60000
+  const c = new Map<string, number>()
+  for (let i = 0; i < n; i++) { const x = drawDomainDrop(r, d, `f${i}`); const k = `${x.setIndex}|${x.slot}|${x.relic.mainstat}`; c.set(k, (c.get(k) ?? 0) + 1) }
+  for (const x of dropStrata(d)) {
+    const got = (c.get(`${x.setIndex}|${x.slot}|${x.main}`) ?? 0) / n
+    assert.ok(Math.abs(got - x.p) < 5 * Math.sqrt(x.p * (1 - x.p) / n), `${x.slot} ${x.main}: ${got} vs ${x.p}`)
+  }
+})
+
+test('drawStratumDrop keeps set, slot and main stat; lines, roll counts and 4-line odds as an unconditioned drop', () => {
+  const d = byId('cavern-1204'), r = rng(77), n = 20000
+  let four = 0
+  for (let i = 0; i < n; i++) {
+    const x = drawStratumDrop(r, d, 1, 'Feet', 'SPD', `z${i}`)
+    assert.equal(x.set.id, '108'); assert.equal(x.relic.set_id, '108'); assert.equal(x.slot, 'Feet'); assert.equal(x.relic.mainstat, 'SPD')
+    assert.equal(x.relic.substats.length, 4)
+    assert.ok(!x.relic.substats.some(s => s.key === 'SPD'), 'SPD main stat cannot be a line')
+    assert.equal(x.relic.substats.reduce((a, s) => a + s.count, 0), x.initialLines === 4 ? 9 : 8)
+    if (x.initialLines === 4) four++
+  }
+  assert.ok(Math.abs(four / n - FOUR_LINE_CHANCE) < 5 * Math.sqrt(0.16 / n))
+  assert.throws(() => drawStratumDrop(r, d, 0, 'Feet', 'CRIT DMG', 'bad'), /no main stat/)
+  assert.throws(() => drawStratumDrop(r, d, 0, 'Planar Sphere', 'HP', 'bad'), /does not drop/)
+  assert.throws(() => drawStratumDrop(r, d, 2, 'Feet', 'SPD', 'bad'), /no set index/)
 })

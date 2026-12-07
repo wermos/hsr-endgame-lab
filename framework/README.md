@@ -79,7 +79,8 @@ node dist/optimize.js --starward moc-1036-12 --json runs/starward-moc-1036-12.js
 node dist/optimize.js --starward pf-2028-4 --no-optimize                                # current builds only (seconds)
 node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
 node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
-node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts
+node dist/optimize.js --farm runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-<date>.md/.json
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts
 ```
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.
@@ -129,6 +130,19 @@ taken as levelled and the others are re-valued against that build. Rows whose +1
 "decided at +0: equip at +0 and check". `--relics uid,uid` values just those relics (probes). `--spot N` values N relics below the cut to check the prefilter. Cost: up to samples x placements x modes x 5
 scales sims per relic (printed first; 25,185 sims / 45 min for the defaults on 14 workers). `--self-test` checks the engine's
 zero point (a copy of each worn Head put back must change nothing). Recon on the engine: 13,025 sims / 29 min (12 samples x 60 box kinds).
+
+**Farm check (`--farm`, `optimizer/farm.ts`):** which Cavern of Corrosion and which Planar Ornament Extraction gives the most
+value per Trailblaze Power, and "cavern or planar today?". A drop is valued exactly as a Relic Recon box (the value engine: the
+drop at +15, best placement across the three modes' rosters, every HP scale, noise rule, error-bar units summed over modes).
+Value per run = `FIVE_STARS_PER_RUN` x E[value of one drop]; per 40 TP from the domain's TP cost (`relics/domains.json`). The
+expectation is stratified over (set, slot, main stat) (`relics/drops.ts` `dropStrata` / `drawStratumDrop`; drop model and its
+guesses FD1-FD5 there), `--samples 8` drops per stratum, with the stratified standard error. No screen: sets no fielded member
+wears are one "unworn" class per kind (one piece of such a set cannot make a bonus, so they are interchangeable; `--check-unworn 2`
+re-values drops with a second unworn set and requires identical results), and every set is valued on the same drawn lines per slot
+and main stat (common random numbers). Output: ranked table per 40 TP and per run, P(a drop helps), where the value comes from
+(character, mode, slot), the top strata, and the verdict (a winner only beyond 2 standard errors; pure maths in `farm-plan.ts`).
+`--domains cavern-1211,planar-1012` (or `--kind`) runs a part; every run prints the full run's size, `--plan-only` stops there.
+The value is the first drop's against the current builds; levelling cost and multi-drop set bonuses are not counted.
 
 **Sim cache across runs (`optimizer/simcache.ts`):** every sim's result is kept in `optimizer/.simcache/<version>.jsonl` (git-ignored;
 the version changes with the bundle and NouSR's data, so a rebuild starts a new file) and a later run takes the sims it repeats
