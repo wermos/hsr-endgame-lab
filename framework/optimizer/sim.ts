@@ -65,7 +65,11 @@ const readText = (p: string) => {
   return t
 }
 
-export function loadScenario(path: string, ov: ScenarioOverrides): Scenario {
+/**
+ * `teamId` (the team the caller runs; empty or none = the first, as `findTeam`): kit options apply to that team's members only. A scenario file may hold several teams with
+ * the same member key (elation / elation_emc both have `pearl`) whose option values name teammates the other team lacks.
+ */
+export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: string): Scenario {
   let sc: Scenario
   if (ov.stage) {
     const file = resolve(path)
@@ -75,7 +79,7 @@ export function loadScenario(path: string, ov: ScenarioOverrides): Scenario {
       ...(ov.stageBuff !== undefined && { stage_buff: ov.stageBuff }),
     }
     for (const [key, opts] of Object.entries(ov.kitOptions ?? {})) {
-      const ms = raw.teams.flatMap(t => t.members.filter(m => m.key === key))
+      const ms = raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0)).flatMap(t => t.members.filter(m => m.key === key))
       if (!ms.length) throw new Error(`kitOptions: no member "${key}" in ${path}`)
       for (const m of ms) m.kit_options = { ...m.kit_options, ...opts }
     }
@@ -247,7 +251,7 @@ export interface WorkerConfig { role: 'sim-worker', teams: TeamRef[] }
 function lazyTeams(refs: TeamRef[]): (i: number) => { sc: Scenario, team: Team } {
   const loaded: Array<{ sc: Scenario, team: Team }> = []
   return (i) => {
-    if (!loaded[i]) { const sc = loadScenario(refs[i].scenarioPath, refs[i].overrides); loaded[i] = { sc, team: findTeam(sc, refs[i].teamId) } }
+    if (!loaded[i]) { const sc = loadScenario(refs[i].scenarioPath, refs[i].overrides, refs[i].teamId); loaded[i] = { sc, team: findTeam(sc, refs[i].teamId) } }
     return loaded[i]
   }
 }
