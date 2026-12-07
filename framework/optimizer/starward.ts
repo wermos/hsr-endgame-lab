@@ -6,6 +6,8 @@
  *   node dist/optimize.js --starward moc-1036-12 | pf-2028-4 | as-3023-4
  *        [--candidates file:team,...] [--current elation,herta_anaxa,archer_fuxuan] [--top 3] [--budget-entry 200]
  *        [--budget-joint 300] [--free-budget 150] [--stage-cycles N] [--targeting ...] [--kit-variants "team:member.option=a|b;..."]
+ *        [--policy-variants file|none]   (policy-variants.ts: named rule edits of a team's policy, searched per node; default
+ *        policy-variants.json next to this file)
  *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f] [--eidolon key=n,...]
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
@@ -15,7 +17,7 @@
  * Mode (from the period id): moc = least cycles (objective.ts `rosterTotals`, game "Cycles Used" count, <= 12 over the 3
  * nodes for full stars); pf / as = most points summed over the 3 nodes against the Starward lines (`scoreTotals`).
  *
- * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant) with current builds, and the
+ * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant x policy variant) with current builds, and the
  * best setting per team x node kept; (1) the matrix of those; (2) each team x node optimized on its own (whole account,
  * SPD floor), then its settings re-checked on the optimized build; (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
@@ -24,7 +26,7 @@
  * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { basename, resolve } from 'node:path'
 import { loadStage } from '../../tools/nousr/src/stage/stage'
 import { stageBuffChoices } from '../../tools/nousr/src/modes/stageBuffs'
 import { arg, flag, num, parseRef } from './cli'
@@ -40,6 +42,7 @@ import { dot } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
 import { DEFAULT_NOISE_K, settingPreference } from './value-rules'
+import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
 import type { Build, Evaluation, SearchResult } from './search'
 import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
@@ -75,11 +78,13 @@ const DEFAULT_KIT_VARIANTS = [
   'herta_herta_dhpt:dhpt.technique_bondmate=the_herta|herta|tribbie',
   'phainon_dhpt_sunday_sparkle:dhpt.technique_bondmate=phainon|sunday|sparkle',
 ].join(';')
+/** Policy variants searched per team x node by default (policy-variants.ts; ledger 80: Archer + Robin on MoC n1, 82 / 84: an SP reserve for The Herta). */
+const DEFAULT_POLICY_VARIANTS = resolve(HERE, 'policy-variants.json')
 /** Simulated cycles per node: MoC runs to the cap; PF (4-cycle limit) and AS (2,000 AV timer) end themselves. */
 export const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
 
 /** One run setting of a team on a node. */
-interface Setting { label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>> }
+interface Setting { label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride }
 
 /** Per-mode maths: the node result, roster totals, prune rule and how to print them. */
 interface ModeSpec {
@@ -165,6 +170,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const baseOv = { cycles, ...(arg('targeting') && { targeting: arg('targeting') }), ...(arg('hp-scale') && { hpScale: num('hp-scale', 1) }), ...(eidolons && { eidolons }) }
   // Pearl's Technique target (the Archetype at battle start): every other member of her team, the scenario's choice first.
   const kitVariants = parseKitVariants(arg('kit-variants') ?? DEFAULT_KIT_VARIANTS)
+  // Policy variants (policy-variants.ts): per team, base (the scenario's own policy) first, then the declared rule-edit sets.
+  const policyVariants = loadPolicyVariants(arg('policy-variants') ?? DEFAULT_POLICY_VARIANTS)
 
   // Settings per candidate x node: stage buff (PF / AS) x kit variants.
   const settingsOf = (teamId: string, node: number): Setting[] => {
@@ -177,6 +184,13 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         kitOptions: { ...s.kitOptions, [v.member]: { ...s.kitOptions?.[v.member], [v.option]: val } },
       })))
     }
+    const pv = policyVariants.get(teamId)
+    if (pv) {
+      out = out.flatMap(s => pv.map((v) => {
+        const p = policyOverride(teamId, v)
+        return { ...s, label: [s.label, `policy=${v.name}`].filter(Boolean).join(' + '), ...(p && { policy: p }) }
+      }))
+    }
     return out
   }
   const refs: TeamRef[] = []
@@ -188,7 +202,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     for (let n = 0; n < NODES; n++) {
       perNode.push(settingsOf(teamId, n).map(s => {
         settingOfEntry.push(s)
-        refs.push(parseRef(c, { ...baseOv, stage: nodes[n], ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }) }))
+        refs.push(parseRef(c, { ...baseOv, stage: nodes[n], ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }) }))
         return refs.length - 1
       }))
     }
@@ -219,6 +233,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   console.log(`  candidates: ${teamIds.map((t, c) => `${t} (${ctx.entries[entryOf[c][0][0]].team.members.map(m => ctx.charName(m.character)).join(', ')})`).join('; ')}`)
   console.log(`  current roster: ${current.join(' + ')}; simulated up to ${cycles} cycles per node`)
   for (const [t, vs] of kitVariants) console.log(`  kit variants searched for ${t}: ${vs.map(v => `${v.member}.${v.option} in {${v.values.join(', ')}}`).join('; ')}`)
+  const searchedPolicies = [...policyVariants].filter(([t]) => teamIds.includes(t))
+  for (const [t, vs] of searchedPolicies) console.log(`  policy variants searched for ${t}: ${vs.map(v => `${v.name}${v.note ? ` (${v.note}; ${v.source ?? ''})` : ''}`).join('; ')}`)
   for (const n of ctx.notes) console.log(`  note: ${n}`)
   const warnings = new Set<string>()
   for (const e of ctx.entries) for (const u of e.sc.enemies.stage!.stage.unmodelled) warnings.add(`${e.sc.enemies.stage!.stage.id}: ${u}`)
@@ -230,7 +246,11 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const pool = new SimPool(entryUrl, cfg, arg('workers') === undefined ? undefined : num('workers', 0))
   const conflicts = (teams: string[]) => conflictsOf(ctx, teams.map(t => idxOf(t, 0)))
   const better = (a: TeamEval | undefined, b: TeamEval | undefined) => (a && !a.error ? a.sum : -Infinity) > (b && !b.error ? b.sum : -Infinity) + 1e-9
-  const out: Record<string, unknown> = { prefix, mode, nodes, candidates: teamIds, current, ...(mode === 'moc' ? { target: STARWARD.target } : {}) }
+  const out: Record<string, unknown> = {
+    prefix, mode, nodes, candidates: teamIds, current, ...(mode === 'moc' ? { target: STARWARD.target } : {}),
+    // The searched variants' edits by team and name: value.ts resolves a label's policy=<name> here (upgrade / Recon re-read runs).
+    ...(searchedPolicies.length && { policyVariants: Object.fromEntries(searchedPolicies.map(([t, vs]) => [t, Object.fromEntries(vs.map(v => [v.name, v.edits]))])) }),
+  }
   const rank = (result: (t: string, n: number) => NodeResult & ScoreNode) => rankBy(teamIds, NODES, result, conflicts, spec.totals)
   type A = Assignment<NodeResult & ScoreNode, ReturnType<ModeSpec['totals']>>
   const rangeText = (a: { teams: string[], nodes: Array<NodeResult & ScoreNode> }) => {
@@ -580,7 +600,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   } finally {
     await pool.close()
     const file = arg('json')
-    if (file) { writeFileSync(file, JSON.stringify({ provenance: runProvenance(ctx.exportPath, [prefix], { pfScore: getPfScore(), mocScore: getMocScore() }), ...out })); console.log(`wrote ${file}`) }
+    if (file) { writeFileSync(file, JSON.stringify({ provenance: runProvenance(ctx.exportPath, [prefix], { pfScore: getPfScore(), mocScore: getMocScore(), policyVariants: basename(arg('policy-variants') ?? DEFAULT_POLICY_VARIANTS) }), ...out })); console.log(`wrote ${file}`) }
   }
 
   /** Sims for the benefit check: the given entries at every enemy Max HP scale, in their own pool (robust.ts; value.ts `scaledJudge`). */

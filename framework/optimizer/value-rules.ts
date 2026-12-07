@@ -167,12 +167,19 @@ export const evenScales = (lo: number, hi: number, n: number): number[] => Array
 // the first setting wins) inflates or hides gains. The engine re-ranks the node's settings under its own scoring, simulates the top
 // few, and values every build (baseline and with the relic) at its best one.
 
-/** "Euphoria + pearl.technique_target=sw" -> { stageBuff: 'Euphoria', kitOptions: { pearl: { technique_target: 'sw' } } }. */
-export function parseSettingLabel(label: string): { stageBuff?: string, kitOptions?: Record<string, Record<string, string>> } {
-  const out: { stageBuff?: string, kitOptions?: Record<string, Record<string, string>> } = {}
+/**
+ * "Euphoria + pearl.technique_target=sw + policy=j1" -> { stageBuff: 'Euphoria', kitOptions: { pearl: { technique_target: 'sw' } },
+ * policy: 'j1' } (the policy variant's name: policy-variants.ts; the run JSON's `policyVariants` holds its edits).
+ */
+export function parseSettingLabel(label: string): { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string } {
+  const out: { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string } = {}
   for (const part of label.split(' + ').map(s => s.trim()).filter(Boolean)) {
     const m = /^([^.=\s]+)\.([^=\s]+)=(.+)$/.exec(part)
-    if (m) out.kitOptions = { ...out.kitOptions, [m[1]]: { ...out.kitOptions?.[m[1]], [m[2]]: m[3] } }
+    const p = /^policy=([A-Za-z0-9_-]+)$/.exec(part)
+    if (p) {
+      if (out.policy !== undefined) throw new Error(`setting "${label}": two policy variants`)
+      out.policy = p[1]
+    } else if (m) out.kitOptions = { ...out.kitOptions, [m[1]]: { ...out.kitOptions?.[m[1]], [m[2]]: m[3] } }
     else if (out.stageBuff !== undefined) throw new Error(`setting "${label}": two stage buffs`)
     else out.stageBuff = part
   }

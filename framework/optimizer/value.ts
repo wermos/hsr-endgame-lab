@@ -41,6 +41,7 @@ import { dot, parseRelic, statVec, type StatVec } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
 import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef } from './sim'
+import { BASE_VARIANT, type PolicyEdit, type PolicyOverride } from './policy-variants'
 import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, sampleStats, setCounts, significantGain, tierLabel, tiersLost, topSettings } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
@@ -120,7 +121,9 @@ interface RunJson {
   prefix: string
   mode: Mode
   current: string[]
-  joint: Array<{ teams: string[], settings: Array<{ label: string, stageBuff?: number, kitOptions?: Record<string, Record<string, unknown>> }>, best: Record<string, Record<string, string>> }>
+  joint: Array<{ teams: string[], settings: Array<{ label: string, stageBuff?: number, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride }>, best: Record<string, Record<string, string>> }>
+  /** The policy variants the run searched (policy-variants.ts): team -> variant name -> rule edits (base = none). */
+  policyVariants?: Record<string, Record<string, PolicyEdit[]>>
   vsCurrent?: { verdicts: Array<{ teams: string[], verdict: { recommend: boolean } }> }
   /** Step (0) of the run: every setting of every team x node on current builds (label + node result at enemy HP x1). */
   settingsBase?: Array<{ team: string, node: number, settings: Array<{ setting: string, result?: Record<string, unknown> & { mode?: string, cost?: number, avCost?: number } }> }>
@@ -223,7 +226,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (!path) throw new Error(`no candidate scenario for team ${team}`)
       const s = j.settings[n]
       const stage = `${run.prefix}-node${n + 1}`
-      refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }) }))
+      refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }) }))
       const primary = refs.length - 1
       settingLabel.set(primary, s.label)
       const scoreOf = (r: NonNullable<NonNullable<RunJson['settingsBase']>[number]['settings'][number]['result']>): number =>
@@ -231,7 +234,10 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       const rows = (run.settingsBase?.find(x => x.team === team && x.node === n + 1)?.settings ?? []).map(x => ({ label: x.setting, score: x.result ? scoreOf(x.result) : NaN }))
       for (const label of topSettings(rows, s.label, settingsTop).slice(1)) {
         const p = parseSettingLabel(label)
-        refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }) }))
+        // A policy variant by name: its edits as the run recorded them (base = the scenario's own policy, no override).
+        const edits = p.policy && p.policy !== BASE_VARIANT ? run.policyVariants?.[team]?.[p.policy] : undefined
+        if (p.policy && p.policy !== BASE_VARIANT && !edits?.length) throw new Error(`${file}: setting "${label}" of ${team}: no policy variant "${p.policy}" in the run's policyVariants`)
+        refs.push(parseRef(path, { cycles: CYCLES[mode], stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits && { policy: { team, variant: p.policy!, edits } }) }))
         alts.set(primary, [...(alts.get(primary) ?? []), refs.length - 1])
         settingLabel.set(refs.length - 1, label)
       }

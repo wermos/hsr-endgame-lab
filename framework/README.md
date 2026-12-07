@@ -54,8 +54,8 @@ Fribbels' defaults; damage = Fribbels' default combo for the character. For gear
 
 ## Starward optimizer (MoC / PF / AS) and Relic Recon
 
-`optimizer/` searches rosters, node assignment, per-node settings (Cacophony / Finality's Axiom, Pearl's
-`technique_target`) and relics, scored by NouSR on the period's real stages. MoC = fewest game "Cycles Used" (NouSR
+`optimizer/` searches rosters, node assignment, per-node settings (Cacophony / Finality's Axiom, kit options such as Pearl's
+`technique_target`, policy variants) and relics, scored by NouSR on the period's real stages. MoC = fewest game "Cycles Used" (NouSR
 cycle - 1; full stars at <= 12 over 3 nodes); PF / AS = most points over 3 nodes vs the Starward lines. Every result
 carries its error-bar range (`objective.ts` `errorBar`; MoC bars of anchored teams come from `MOC_ANCHORS`, checked against the
 stored anchor results). **Recommendation rule (`verdict`, user 2026-12-06, review F-06 / F-07, ledger 69):** a node whose team or
@@ -68,7 +68,18 @@ bars the same way (centred, half-widths in quadrature). Cycles are always NouSR'
 of 12" gap is measured per wave from NouSR's wave clears (`cycleSegments`), never from the elapsed AV on one grid (review F-03).
 Each node setting picked at enemy HP x1 is checked against the runner-up at the benefit check's HP scales and reported as
 "PREFERRED" or "within steps (no preference)" (step (0b), `value-rules.ts` `settingPreference`, review F-08; `--no-setting-check`
-skips it). Every run JSON starts with `provenance` (framework / NouSR / kernel commits with a dirty flag, datamine commit, export file
+skips it).
+**Policy variants (`optimizer/policy-variants.json`, `policy-variants.ts`; ledger 80, 82 / 84):** the same team may play
+differently per node. A variant is a named list of edits to the team's scenario `policy` array (`insert` before / after a rule,
+`remove`, `replace`, `when` = replace a rule's conditions, `condition` = set or drop one condition by `what`), rules addressed by
+`match` (unit + use, plus any other field or `nth`; a missing or ambiguous match is an error). `teams` lists which variants each
+team searches; `base` (the scenario as is) always comes first. They multiply the node's settings like kit options (label part
+`policy=<name>`), go through the setting check, the relic search and the joint step, and the run JSON keeps their edits
+(`policyVariants`) so `--upgrade` / `--recon` / `--farm` re-read them. The edits are part of the sim-cache key; base adds no
+override (old cache entries stay valid). Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
+Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_dhpt` / `herta_anaxa` `sp_reserve` (Anaxa's Skill
+at SP >= 2, Tribbie's at SP >= 3). `--policy-variants <file>|none` swaps or turns them off.
+Every run JSON starts with `provenance` (framework / NouSR / kernel commits with a dirty flag, datamine commit, export file
 name, arguments, every option the run read with its default; `provenance.ts`).
 
 ```powershell
@@ -80,7 +91,7 @@ node dist/optimize.js --starward pf-2028-4 --no-optimize                        
 node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
 node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
 node dist/optimize.js --farm runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-<date>.md/.json
-node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts policy-variants.test.ts
 ```
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.

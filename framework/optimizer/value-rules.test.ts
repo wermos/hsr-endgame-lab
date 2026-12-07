@@ -163,6 +163,11 @@ test('node settings (ledger 66): labels parse, the run\'s setting is kept first,
   assert.deepEqual(parseSettingLabel('the_herta.aim=boss + dhpt.technique_bondmate=anaxa'), { kitOptions: { the_herta: { aim: 'boss' }, dhpt: { technique_bondmate: 'anaxa' } } })
   assert.deepEqual(parseSettingLabel(''), {})
   assert.throws(() => parseSettingLabel('Euphoria + Delirium'))
+  // Policy variants (policy-variants.ts): the label part policy=<name>, in any position; base is a name like any other.
+  assert.deepEqual(parseSettingLabel('policy=j1'), { policy: 'j1' })
+  assert.deepEqual(parseSettingLabel('Euphoria + the_herta.aim=boss + policy=sp_reserve'), { stageBuff: 'Euphoria', kitOptions: { the_herta: { aim: 'boss' } }, policy: 'sp_reserve' })
+  assert.deepEqual(parseSettingLabel('policy=base + dhpt.technique_bondmate=anaxa'), { kitOptions: { dhpt: { technique_bondmate: 'anaxa' } }, policy: 'base' })
+  assert.throws(() => parseSettingLabel('policy=j1 + policy=base'), /two policy/)
   // PF 2028 node 1, current builds, uncapped points at enemy HP x1 (ledger 66): Euphoria + YG is the best, not the run's Euphoria + SW.
   const rows = [{ label: 'E+sw', score: 44902 }, { label: 'E+yg', score: 47469 }, { label: 'D+sw', score: 46379 }, { label: 'R+sp', score: 40287 }, { label: 'x', score: NaN }]
   assert.deepEqual(topSettings(rows, 'E+sw', 3), ['E+sw', 'E+yg', 'D+sw'])
