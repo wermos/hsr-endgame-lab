@@ -494,7 +494,9 @@ export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
  */
 export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: string, sim: number, game: readonly number[], lo: number, hi: number, ledger: string }> = [
   { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', sim: 3, game: [2], lo: -2, hi: 0, ledger: 'ledger 32, 42, 54, 84' },
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 10, game: [11, 10], lo: 0, hi: 1, ledger: 'ledger 36, 44, 84' },
+  // hi +3, not the misses' +1 (user 2026-12-07, review TL-1): the sim matches this anchor through the carry-over reading (TL1), chosen
+  // on these same anchors; if the game has no carry-over the sim is up to 2 cycles optimistic on the Judge. Narrow after a TL1 recording.
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 10, game: [11, 10], lo: 0, hi: 3, ledger: 'ledger 36, 44, 84, 87' },
 ]
 
 /** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */

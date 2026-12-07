@@ -268,7 +268,7 @@ test('keepScore: per-node tolerance, and the roster may not lose a Starward step
 })
 
 test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendation rule', () => {
-  assert.deepEqual([errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3).lo, errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3).hi], [0, 1])
+  assert.deepEqual([errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3).lo, errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3).hi], [0, 3])
   assert.deepEqual([errorBar('moc', 'elation', 2).lo, errorBar('moc', 'elation', 2).hi], [-2, 0])
   assert.equal(errorBar('moc', 'archer_fuxuan').validated, false)
   assert.equal(barWidth(errorBar('as', 'elation', 1)), 0.05, 'AS node 1: +-5%')
@@ -288,11 +288,11 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
   assert.equal(verdict('as', [nc(1, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).recommend, true)
   assert.ok(Math.abs(verdict('as', [nc(1, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).bar - Math.hypot(162, 150) / 3000) < 1e-12)
   assert.equal(verdict('as', [nc(2, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).recommend, false)
-  // MoC: the outgoing (nominal, 1) and incoming bars in quadrature: Phainon [0, +1] (ledger 84) sqrt(1 + 1) = 1.41, Elation on its
+  // MoC: the outgoing (nominal, 1) and incoming bars in quadrature: Phainon [0, +3] (ledger 87) sqrt(1 + 9) = 3.16, Elation on its
   // node sqrt(1 + 4) = 2.24.
-  assert.ok(Math.abs(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(2)) < 1e-12)
-  assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, false)
-  assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 7)]).recommend, true)
+  assert.ok(Math.abs(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 6)]).bar - Math.sqrt(10)) < 1e-12)
+  assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 6)]).recommend, false)
+  assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 5)]).recommend, true)
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 2)]).recommend, false)
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 1)]).recommend, true)
   assert.match(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).text, /unvalidated/)
@@ -310,10 +310,10 @@ test('verdict: two and three swapped nodes combine their bars in quadrature (F-0
   assert.ok(Math.abs(three.bar - Math.sqrt(6)) < 1e-12)
   assert.deepEqual([three.gain, three.recommend], [3, true])
   assert.equal(verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 4)]).recommend, false)
-  // MoC, two nodes: nominal -> Elation n2 (1, 2) and nominal -> Phainon n3 (1, 1): sqrt(7) = 2.65; 3 saved pass, 2 do not.
-  assert.ok(Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(7)) < 1e-12)
-  assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, true)
-  assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 3), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, false)
+  // MoC, two nodes: nominal -> Elation n2 (1, 2) and nominal -> Phainon n3 (1, 3): sqrt(15) = 3.87; 4 saved pass, 3 do not.
+  assert.ok(Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 7)]).bar - Math.sqrt(15)) < 1e-12)
+  assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 7)]).recommend, true)
+  assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, false)
   // AS, two swapped nodes (5% and 10%), each 3,000 -> 3,300: gain 10% of the changed nodes; bar
   // sqrt(165^2 + 150^2 + 330^2 + 300^2) / 6,000 = 8.31%: passes. At 3,210 each (+7%, bar 8.19%) it does not (the widest single
   // term, 5.35%, would pass it).
@@ -346,8 +346,8 @@ test('verdict: node-relative gains; relic moves inside unchanged teams are judge
 test('rosterRange: node bars centred and combined in quadrature (F-06), MoC rounded outwards and never below 0', () => {
   // Three nominal MoC nodes at 5 game cycles: 15 +- sqrt(3) -> 13..17 (summed bars: 12..18).
   assert.deepEqual(rosterRange('moc', ['a', 'b', 'c'], [5, 5, 5]), [13, 17])
-  // Phainon n1 [0, +1] at 5 and Elation n2 [-2, 0] at 1: centre 5.5 +- sqrt(1.25) -> 4.38..6.62, floored at 5 + 0 -> 5..7.
-  assert.deepEqual(rosterRange('moc', ['phainon_dhpt_sunday_sparkle', 'elation'], [5, 1]), [5, 7])
+  // Phainon n1 [0, +3] at 5 and Elation n2 [-2, 0] at 1: centre 6.5 +- sqrt(3.25) -> 4.70..8.30, floored at 5 + 0 -> 5..9.
+  assert.deepEqual(rosterRange('moc', ['phainon_dhpt_sunday_sparkle', 'elation'], [5, 1]), [5, 9])
   assert.deepEqual(rosterRange('moc', ['elation', 'elation'], [0, 0]), [0, 0], 'no negative cycles')
   // AS node 1 +-5% of 3,000 (150), node 2 +-10% of 4,000 (400): 7,000 +- 427.2 (summed: 6,450..7,550).
   const [lo, hi] = rosterRange('as', ['a', 'b'], [3000, 4000])
