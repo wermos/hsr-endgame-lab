@@ -95,7 +95,8 @@ node dist/optimize.js --starward pf-2028-4 --no-optimize                        
 node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
 node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
 node dist/optimize.js --farm runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-<date>.md/.json
-node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts policy-variants.test.ts
+node dist/optimize.js --set-ceiling all   # (or Pearl,Archer) the three Starward runs by default -> runs/set-ceiling-<date>.md/.json/.log
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts policy-variants.test.ts setceiling-plan.test.ts
 ```
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.
@@ -164,7 +165,20 @@ beyond 2 standard errors; pure maths in `farm-plan.ts`), recomputed at planar 2.
 ("robust to FD1 / FD5" or "DEPENDS"), with the noise rule's expected false-positive rate and observed significant-loss share.
 `--domains cavern-1211,planar-1012` (or `--kind`) runs a part; every run prints the full run's size, `--plan-only` stops there.
 The value is the first drop's against the current builds; levelling cost, multi-drop set bonuses and bonuses made with owned but
-unworn pieces are not counted; nodes with downed allies are not valued (named in the verdict).
+unworn pieces are not counted (the set ceiling below covers them); nodes with downed allies are not valued (named in the verdict).
+
+**Set ceiling (`--set-ceiling <character|all>`, `optimizer/setceiling.ts`):** is a character's best relic or planar set one the
+account never farmed? Two lenses per character x mode node where the Starward runs field it. (1) Relabel: the character keeps its
+exact pieces and only the set ids change (every relic set NouSR can run as a 4-piece and as a 2-piece probe, 2+2 pairs of the best
+probes, every planar set as Sphere + Rope), simulated on the value engine (every HP scale, noise rule, error-bar units; SPD-lowering
+and turn-order-breaking builds do not count); the current sets relabelled to themselves must change nothing (self-test); "no
+bonus" (every piece a different filler set) is the reference. (2) Owned lens and cost for the `--top 3` options per kind: the
+account's own pieces of the set (any main stat, best by the sim-derived proxy, free in that mode's roster) simulated as a real
+build; and the expected TP until every slot that needs it has a drop of the set that is at least as good by the proxy (q over the
+slot's main stats from `--draws 2000` random drops each, exact coupon-collector over a domain's slots, `FIVE_STARS_PER_RUN`; also
+with an SPD floor). Verdict per kind (`setceiling-plan.ts`): farm Y (beats the current build, "no bonus" and the best owned
+alternative, paired; TP within `--max-tp`, a year of regenerated TP), re-equip owned X, or keep; plus the best relic + planar
+ceilings simulated together. Sets without a NouSR module are listed as unmodelled and never suggested.
 
 **Sim cache across runs (`optimizer/simcache.ts`):** every sim's result is kept in `optimizer/.simcache/<version>.jsonl` (git-ignored;
 the version changes with the bundle and NouSR's data, so a rebuild starts a new file) and a later run takes the sims it repeats

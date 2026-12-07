@@ -45,7 +45,8 @@
  *    the loss share is an upper bound, 42% in a smoke run where most screened placements replace a good piece).
  * Limits: the value is the FIRST drop's, against the current builds (a second good Body of the same kind is worth less); levelling
  * materials are not costed; a set bonus that needs several new drops (a new 4-piece), or one made with owned but unworn pieces or by
- * rebuilding a member, is not seen (review FA-8); nodes with downed allies are not valued (value.ts F-09, named in the verdict).
+ * rebuilding a member, is not seen (review FA-8; `--set-ceiling`, setceiling.ts, shows those); nodes with downed allies are not valued
+ * (value.ts F-09, named in the verdict).
  * Cost: classes x (slot, main stat) pairs x samples x placements per mode x modes x HP scales sims, printed first for the run and
  * for the full run (`--plan-only` stops there).
  */
@@ -284,7 +285,7 @@ export async function farm(entryUrl: URL, files: string[]): Promise<void> {
   md.push(`**Noise floor (FA-4):** ${fpText}; losses are floored at 0, so no-effect placements add a small positive floor to every domain (rankings within a kind move little).`)
   md.push(`**Winner's curse (FA-6):** each winner is the best of many noisy estimates (biased up, its SE too small); check a close call with fresh draws: \`--domains <cavern>,<planar> --seed-salt 1\`.`)
   md.push(`**Sets:** worn by a fielded member (valued as themselves): cavern ${wornIn('cavern').join(', ')}; planar ${wornIn('planar').join(', ')}. Every other set is "unworn": one piece cannot make a bonus, so all unworn sets of a kind are one class (simulated as ${unworn.cavern.name} / ${unworn.planar.name})${check.length ? `; check: ${check.filter(c => c.same).length} of ${check.length} drops gave identical results with a second unworn set${checkTrivial ? ' (trivially: every checked drop is worth 0)' : ''}` : ''}.`)
-  md.push(`**Limits:** the value is the FIRST drop's, against the current builds (diminishing returns after a good piece lands); levelling materials are not costed; a set bonus that needs several new drops (a new 4-piece) is not seen, nor bonuses made with owned but unworn pieces or by rebuilding a member; nodes with downed allies are not valued.`, '')
+  md.push(`**Limits:** the value is the FIRST drop's, against the current builds (diminishing returns after a good piece lands); levelling materials are not costed; a set bonus that needs several new drops (a new 4-piece) is not seen, nor bonuses made with owned but unworn pieces or by rebuilding a member (see \`--set-ceiling\`); nodes with downed allies are not valued.`, '')
   if (eng.downedNodes.size) md.push(...[...eng.downedNodes.values()].map(d => `- NOT VALUED (downed allies on this build): ${d}`), '')
   if (!checkFailed) {
     md.push('| # | kind | domain | sets | TP | E[value] per run | per 40 TP | P(a drop helps) | strata all 0 (mass; may hide) | value from (character, mode, slot) | by set |', '|---|---|---|---|---|---|---|---|---|---|---|')

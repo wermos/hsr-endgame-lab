@@ -136,7 +136,11 @@ export function setCounts(sets: string[]): Map<string, number> {
 }
 /** Bonus tiers lost when piece `index` of `sets` (one kind) becomes set `to`: e.g. [{ set, from: 2, to: 1 }] = 4-piece -> 2-piece. */
 export function tiersLost(sets: string[], index: number, to: string, planar: boolean): Array<{ set: string, from: number, to: number }> {
-  const before = setCounts(sets), after = setCounts(sets.map((s, i) => (i === index ? to : s)))
+  return tiersLostMany(sets, new Map([[index, to]]), planar)
+}
+/** `tiersLost` for several pieces changed at once (index -> new set), e.g. a set relabel of a whole kind (setceiling.ts). */
+export function tiersLostMany(sets: string[], changes: Map<number, string>, planar: boolean): Array<{ set: string, from: number, to: number }> {
+  const before = setCounts(sets), after = setCounts(sets.map((s, i) => changes.get(i) ?? s))
   return [...before].map(([set, n]) => ({ set, from: setTier(n, planar), to: setTier(after.get(set) ?? 0, planar) })).filter(x => x.to < x.from)
 }
 /** "4->2" / "2->0" for a lost tier, in pieces as the game counts bonuses. */
