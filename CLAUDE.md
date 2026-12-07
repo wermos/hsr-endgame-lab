@@ -16,11 +16,16 @@ observation. Record checks in `framework/validation/ledger.md` and open guesses 
   maintainer's sessions, not ours; its engineering rules (game text first, IN-GAME CHECK notes, mutation-checked tests)
   do apply. DESIGN.md "Stages" / "Period modules" and `docs/` describe what we added.
   - Datamine (DimbreathBot/TurnBasedGameData @ 957e082, game 4.7.0), all fetched by ONE helper,
-    `node tools/gamedata/fetch.mjs [commit] [--stages | --needs | --extra <paths>]` (plain HTTPS; `--stages`/`--needs` also fetch
+    `node tools/gamedata/fetch.mjs [commit] [--stages | --needs | --extra <paths> | --full]` (plain HTTPS; `--stages`/`--needs` also fetch
     every config / AI / ability file the stage enemies reference, `stages/needs.mjs`; the generator fails on a missing one): `.gamedata/` base
     tables (+ `ld/` collab tables); `.gamedata-merged/` = base + `*LD` rows (Archer 1015, Rin 1508): the data dir for
     `kit-text.mjs` / `lc-text.mjs`; `.gamedata-stages/` extra files for the stage generator, paths mirroring the datamine.
-    We hold ~26 of 2,317 ExcelOutput tables: when a rule "should be in the data", fetch the table with `--extra`.
+    **The WHOLE datamine is local** (`--full`, 2026-12-07): `.gamedata-full/` = Config/ (131,677 files), ExcelOutput/ (all 2,317
+    tables), Stages/, Story/, TextMapEN + TextMapMainEN (2.2 GB; a shallow sparse git checkout of the same commit). Every reader
+    falls back to it for a file the dirs above lack (lib.mjs `datamineFile`, used by `readTable` / `open` / stages `readConfig`);
+    those dirs keep priority, and the fallback refuses a different commit. When a rule "should be in the data", grep
+    `.gamedata-full/` directly. The stage generator still needs its files in `.gamedata-stages/` (`--needs`; its ability indexes list
+    that dir only).
   - Stage data: `tools/gamedata/stages/` (`periods.mjs`, `build-stages.mjs --check`, `dump.mjs`) -> `data/stages/`;
     stage buffs: `tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/`.
   - Tests: the suite must be fully green (no "known failures"; the level tables now come from our datamine commit,

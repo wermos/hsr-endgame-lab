@@ -18,6 +18,9 @@ only touched where a step says so. PowerShell, from `tools/nousr` unless noted; 
      missing. `build-stages.mjs` FAILS on any missing referenced file (it never decodes a missing file as "nothing").
    - Add a datamine file: `node tools/gamedata/fetch.mjs <commit> --extra ExcelOutput/X.json Config/ConfigAI/Y.json`.
    - `--verify` compares with the local files instead of writing.
+   - Then move the whole datamine too: `node tools/gamedata/fetch.mjs <commit> --full` (`.gamedata-full/`, a sparse git checkout,
+     2.2 GB; drops the old commit's objects; checks the copies above are byte-identical to it). Every reader falls back to it for a
+     file the folders above lack, and refuses to while it is at another commit than `.gamedata/SOURCE.txt`.
 3. A new version can rename the **obfuscated** fields the generator reads (`ChallengeMazeTierce.GNOOAGPBNLD` cycle pool,
    `OGEOMCGNNMP` targets, `LOJCIDLKPKG` weaknesses, `GNGENMHNLAH`, `IDBJENCBJHM`; grep `build-stages.mjs`). If the next step
    crashes or prints `undefined`, find the new names by matching values with the old commit's row, and update them.

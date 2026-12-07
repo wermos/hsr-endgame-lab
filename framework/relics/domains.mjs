@@ -6,6 +6,8 @@
 //     ExcelOutput/ItemConfig.json ExcelOutput/RelicConfig.json ExcelOutput/RogueTournCocoonConfig.json \
 //     ExcelOutput/RogueTournMiscDisplay.json ExcelOutput/WorldLevelConfig.json ExcelOutput/ActivityFarmMultipleDrop.json
 //   node ../../framework/relics/domains.mjs [--check]        (--check: fail if domains.json would change)
+// (With the whole datamine checked out, `fetch.mjs --full`, the --extra step is not needed: lib.mjs `readTable` falls back to
+// .gamedata-full/ for a table the other folders lack.)
 //
 // Reading (tables at the pinned commit, .gamedata/SOURCE.txt):
 //  - Max Equilibrium = the highest `Level` in WorldLevelConfig (6). Every domain field is read at that world level.
@@ -35,8 +37,12 @@ const OUT = resolve(import.meta.dirname, 'domains.json')
 const FETCH = 'cd tools/nousr && node tools/gamedata/fetch.mjs 957e082 --extra'
 
 function table(dir, name) {
-  if (!existsSync(`${dir}/${name}.json`)) throw new Error(`missing table ${name}.json in ${dir}: ${FETCH} ExcelOutput/${name}.json`)
-  return readTable(dir, name)
+  try {
+    return readTable(dir, name)
+  } catch (e) {
+    if (e.code === 'ENOENT') throw new Error(`missing table ${name}.json in ${dir} and .gamedata-full/: ${FETCH} ExcelOutput/${name}.json (or fetch.mjs --full)`)
+    throw e
+  }
 }
 if (!existsSync(`${BASE}/SOURCE.txt`)) throw new Error(`missing .gamedata/SOURCE.txt: ${FETCH.replace(' --extra', '')}`)
 const commit = readFileSync(`${BASE}/SOURCE.txt`, 'utf8').split(' ')[0].trim()
