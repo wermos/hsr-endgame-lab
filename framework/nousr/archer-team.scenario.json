@@ -322,6 +322,108 @@
           "use": "basic"
         }
       ]
+    },
+    {
+      "id": "archer_rmc",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max"
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max"
+        },
+        {
+          "key": "rmc",
+          "character": "8008",
+          "levels": "max",
+          "kit_options": {
+            "support_target": "archer"
+          }
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rmc",
+          "use": "ultimate"
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "skill"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "rmc",
+          "use": "skill",
+          "when": [
+            {
+              "what": "rmc.mem",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "basic"
+        }
+      ]
     }
   ]
 }

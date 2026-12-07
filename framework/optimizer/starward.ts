@@ -63,6 +63,7 @@ const DEFAULT_CANDIDATES = [
   '../nousr/archer-team.scenario.json:archer_fuxuan',
   '../nousr/archer-team.scenario.json:archer_hyacine',
   '../nousr/archer-team.scenario.json:archer_robin',
+  '../nousr/archer-team.scenario.json:archer_rmc',
   '../nousr/phainon-team.scenario.json:phainon_dhpt_sunday_sparkle',
   '../nousr/herta-herta.scenario.json:herta_herta',
   '../nousr/herta-herta.scenario.json:herta_herta_dhpt',
