@@ -177,6 +177,135 @@
           "use": "basic"
         }
       ]
+    },
+    {
+      "id": "elation_emc",
+      "members": [
+        {
+          "key": "emc",
+          "character": "8010",
+          "levels": "max"
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "levels": "max"
+        },
+        {
+          "key": "pearl",
+          "character": "1503",
+          "levels": "max",
+          "kit_options": {
+            "technique_target": "sw",
+            "notes": "Recording 21.56.14.24: SW LV.999 was the active character at combat entry (her technique), so she held the Aesthetic Archetype (ledger row 41)."
+          }
+        },
+        {
+          "key": "sw",
+          "character": "1506",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "yaoguang",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sw",
+          "use": "ultimate"
+        },
+        {
+          "unit": "emc",
+          "use": "ultimate",
+          "target": "sw"
+        },
+        {
+          "unit": "pearl",
+          "use": "ultimate",
+          "target": "sw"
+        },
+        {
+          "unit": "sw",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sw.godmode",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "basic"
+        },
+        {
+          "unit": "yaoguang",
+          "use": "skill",
+          "when": [
+            {
+              "what": "yaoguang.zone_active",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "yaoguang",
+          "use": "basic"
+        },
+        {
+          "unit": "pearl",
+          "use": "basic",
+          "when": [
+            {
+              "what": "pearl.deep_learning",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "skill",
+          "when": [
+            {
+              "what": "pearl.certified_banger",
+              "max": 20
+            },
+            {
+              "what": "team.skill_points",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "basic"
+        },
+        {
+          "unit": "emc",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "emc",
+          "use": "basic"
+        }
+      ]
     }
   ]
 }

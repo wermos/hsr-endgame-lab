@@ -58,6 +58,7 @@ const HERE = resolve(import.meta.dirname, '..')
  */
 const DEFAULT_CANDIDATES = [
   '../nousr/elation-team.scenario.json:elation',
+  '../nousr/elation-team.scenario.json:elation_emc',
   '../nousr/herta-anaxa.scenario.json:herta_anaxa',
   'teams/herta-dhpt.scenario.json:herta_dhpt',
   '../nousr/archer-team.scenario.json:archer_fuxuan',
