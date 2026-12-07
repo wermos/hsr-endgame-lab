@@ -1,0 +1,3880 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "4e7b75ddf262902b72c220539a1c6669d0e8a3a0",
+    "kernel": "fribbels/hsr-optimizer@07459b8"
+  },
+  "scenario": {
+    "path": "..\\..\\framework\\nousr\\herta-dhpt-moc12-node3.scenario.json",
+    "sha256": "4d04e0169166506865a88eff78ce781835cebeb8dfde11cf6032cba9add28ad8",
+    "account_sha256": "845197d878f9d56a42002ca27485cc29eeb6db331a77b9a2dc4d01cf3996a671",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "The Herta / Anaxa / Tribbie / Dan Heng PT on the account's own builds - MoC 12 \"Survival of the Fittest\" Node 3 (J3 anchor)",
+      "notes": "Pinned anchor of the J3 recording (ledger 76: 10 Cycles Used = NouSR cycle 11, nobody downed). Team and DEFAULT policy = framework/optimizer/teams/herta-dhpt.scenario.json (no SP reserve: ledger 84's carry-over fit used this policy, cycle 11 with carry-over, 12 without; the sp_reserve variant gave 12 / 13). Setting as played and as the Starward run picks it: Dan Heng PT's Technique with The Herta leading (technique_bondmate the_herta), The Herta's Enhanced Skill aimed at most stacks. Account pinned to the export of the MoC Starward run (ledger 83).",
+      "account": "../../archive_output-2026-12-07T04-11-37.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 30,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        },
+        "notes": "Real stage moc-1036-12-node3 (data/stages, generated from the datamine). 30 cycles is the simulation cap; the result reports the cycle the stage was cleared in (game Cycles Used = NouSR cycle - 1, ledger 42)."
+      },
+      "enemies": {
+        "stage": "moc-1036-12-node3",
+        "targeting": "highest-hp",
+        "notes": "Primary target: highest rank, then highest current HP, kept until defeated. Policy rules may set enemy_target per action."
+      },
+      "teams": [
+        {
+          "id": "herta_dhpt",
+          "members": [
+            {
+              "key": "the_herta",
+              "character": "1401",
+              "levels": "max",
+              "kit_options": {
+                "aim": "most-stacks"
+              }
+            },
+            {
+              "key": "anaxa",
+              "character": "1405",
+              "levels": "max"
+            },
+            {
+              "key": "tribbie",
+              "character": "1403",
+              "levels": "max"
+            },
+            {
+              "key": "dhpt",
+              "character": "1414",
+              "levels": "max",
+              "kit_options": {
+                "technique_bondmate": "the_herta"
+              }
+            }
+          ],
+          "policy": [
+            {
+              "unit": "tribbie",
+              "use": "ultimate"
+            },
+            {
+              "unit": "dhpt",
+              "use": "ultimate"
+            },
+            {
+              "unit": "anaxa",
+              "use": "ultimate"
+            },
+            {
+              "unit": "the_herta",
+              "use": "ultimate"
+            },
+            {
+              "unit": "the_herta",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "the_herta",
+              "use": "basic"
+            },
+            {
+              "unit": "anaxa",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "anaxa",
+              "use": "basic"
+            },
+            {
+              "unit": "tribbie",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "tribbie",
+              "use": "basic"
+            },
+            {
+              "unit": "dhpt",
+              "use": "skill",
+              "target": "the_herta",
+              "when": [
+                {
+                  "what": "dhpt.has_bondmate",
+                  "is": false
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "basic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "herta_dhpt",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "ability_version": 0,
+          "eidolon": 2,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23037",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 104,
+            "hp": 3227.13525390625,
+            "def": 999.35009765625,
+            "err": 0,
+            "effect_res": 0.11664000153541565
+          }
+        },
+        {
+          "key": "anaxa",
+          "character": "1405",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "22004",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 147.03199768066406,
+            "hp": 3004.019775390625,
+            "def": 970.1898803710938,
+            "err": 0.19439400732517242,
+            "effect_res": 0.19872000813484192
+          }
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23038",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 88.31999969482422,
+            "hp": 6086.82763671875,
+            "def": 1350.0064697265625,
+            "err": 0.19439400732517242,
+            "effect_res": 0.03455999866127968
+          }
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23004",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 153.53199768066406,
+            "hp": 3056.66796875,
+            "def": 1684.713623046875,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1857599914073944
+          }
+        }
+      ],
+      "kit_options": [
+        {
+          "member": "the_herta",
+          "options": {
+            "aim": "most-stacks"
+          },
+          "defaulted": []
+        },
+        {
+          "member": "dhpt",
+          "options": {
+            "technique_bondmate": "the_herta"
+          },
+          "defaulted": []
+        }
+      ],
+      "levels": [
+        {
+          "member": "the_herta",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "anaxa",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "tribbie",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "dhpt",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "herta_dhpt",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 30,
+        "action_value": 3050
+      },
+      "total": 46118715.14990625,
+      "per_cycle": [
+        3971594.425450232,
+        3399264.452400152,
+        1927122.619067322,
+        6048968.817429849,
+        5085046.529213328,
+        3630229.695317102,
+        7975580.695118127,
+        767727.7101575718,
+        2932809.608315212,
+        4699725.046352769,
+        5680645.551084587,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_member": [
+        {
+          "member": "the_herta",
+          "damage": 35447997.3282512,
+          "share": 0.7686249977483004,
+          "actions": {
+            "basic": 2,
+            "skill": 25,
+            "ultimate": 13,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 29397873.306269936,
+            "ULT": 4827261.707375316,
+            "EXTRA": 1065088.3939475892,
+            "BREAK": 52459.58738423721,
+            "BASIC": 105314.33327416363
+          }
+        },
+        {
+          "member": "anaxa",
+          "damage": 3196364.851976225,
+          "share": 0.06930732657201363,
+          "actions": {
+            "basic": 6,
+            "skill": 36,
+            "ultimate": 12,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "SKILL": 2289236.151899346,
+            "ULT": 745852.557017898,
+            "BASIC": 93556.35108410518,
+            "BREAK": 67719.79197486633
+          }
+        },
+        {
+          "member": "tribbie",
+          "damage": 6790973.90949373,
+          "share": 0.14724985046569614,
+          "actions": {
+            "basic": 5,
+            "skill": 6,
+            "ultimate": 15,
+            "follow_up": 32
+          },
+          "by_ability": {
+            "ULT": 1370084.969888969,
+            "UNIQUE": 3112966.7374502425,
+            "FUA": 2107215.103844589,
+            "BASIC": 200707.09830991988
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 683379.060185066,
+          "share": 0.014817825213989189,
+          "actions": {
+            "basic": 20,
+            "skill": 1,
+            "ultimate": 7,
+            "follow_up": 24
+          },
+          "by_ability": {
+            "BASIC": 125047.62713181852,
+            "ULT": 297982.0690096582,
+            "FUA": 171806.83369018158,
+            "BREAK": 88542.53035340745
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true,
+        "cleared": true,
+        "within_limit": true
+      },
+      "stage": {
+        "id": "moc-1036-12-node3",
+        "targeting": "highest-hp",
+        "cleared": true,
+        "cleared_at": 1223.0404967562688,
+        "clear_cycle": 11,
+        "cycle_limit": 45,
+        "within_limit": true,
+        "waves": [
+          {
+            "wave": 1,
+            "cleared_at": 377.2825649872039,
+            "cycle": 4
+          },
+          {
+            "wave": 2,
+            "cleared_at": 1223.0404967562688,
+            "cycle": 11
+          }
+        ],
+        "enemies": [
+          {
+            "id": "enemy1",
+            "name": "ichor-memosprite-winged-serpent-4063010",
+            "wave": 1,
+            "max_hp": 860324.7999999998,
+            "hp": 0,
+            "defeated_at": 377.2825649872039,
+            "revived_at": 267.24181686593613,
+            "relocks": 1
+          },
+          {
+            "id": "enemy2",
+            "name": "aurumaton-spectral-envoy-2013020",
+            "wave": 1,
+            "max_hp": 3226218,
+            "hp": 0,
+            "defeated_at": 267.24181686593613
+          },
+          {
+            "id": "enemy3",
+            "name": "ichor-memosprite-judge-of-oblivion-4064010",
+            "wave": 2,
+            "max_hp": 2613236.759999995,
+            "hp": 0,
+            "defeated_at": 1223.0404967562688,
+            "revived_at": 1037.5270537148108,
+            "relocks": 1,
+            "phase": 2
+          },
+          {
+            "id": "enemy4",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.80000000005,
+            "hp": 0,
+            "defeated_at": 545.4382598670367,
+            "revived_at": 489.403777108416,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy5",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 489.403777108416,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy6",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.79999999993,
+            "hp": 0,
+            "defeated_at": 550.203740606339,
+            "revived_at": 489.403777108416,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy7",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 489.403777108416,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy8",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.80000000005,
+            "hp": 0,
+            "defeated_at": 660.2444887276068,
+            "revived_at": 597.3640612297395,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy9",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 616.6765043811433,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy10",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.80000000005,
+            "hp": 0,
+            "defeated_at": 826.3197196074952,
+            "revived_at": 770.2852368488747,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy11",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 770.2852368488747,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy12",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.80000000005,
+            "hp": 0,
+            "defeated_at": 927.4863055935429,
+            "revived_at": 826.3197196074952,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy13",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 826.3197196074952,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy14",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.80000000005,
+            "hp": 0,
+            "defeated_at": 968.56109891784,
+            "revived_at": 826.3197196074952,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy15",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 1037.5270537148108,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy16",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.79999999993,
+            "hp": 0,
+            "defeated_at": 1147.5678018360788,
+            "revived_at": 1037.5270537148108,
+            "relocks": 1,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy17",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 672129,
+            "hp": 0,
+            "defeated_at": 1093.5615364734317,
+            "summoner": "enemy3"
+          },
+          {
+            "id": "enemy18",
+            "name": "ichor-memosprite-pheasant-4062010",
+            "wave": 2,
+            "max_hp": 134425.80000000005,
+            "hp": 0,
+            "defeated_at": 1147.5678018360788,
+            "revived_at": 1093.5615364734317,
+            "relocks": 1,
+            "summoner": "enemy3"
+          }
+        ],
+        "overkill": 5322509.452320509,
+        "big_help": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 2,
+          "at": 0,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 31604.45452629732,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 3,
+          "at": 36.24676850438848,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 10617.350594235497,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 4,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 5,
+          "at": 62.88042749786732,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 64012.90631789388,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 6,
+          "at": 62.88042749786732,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 60015.874112917554,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 7,
+          "at": 62.88042749786732,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 22574.610375926655,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 8,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 800429.509245054,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 9,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 49707.845128554094,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 10,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 32733.185035632734,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 11,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 270608.96225287684,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 12,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 42891.75969533883,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 13,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 74270.46809706287,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 14,
+          "at": 86.20689655172414,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1058399.831962345,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 15,
+          "at": 93.93939393939394,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 95021.92847630418,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 16,
+          "at": 96.65804934503593,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 16712.49539005915,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 17,
+          "at": 99.6810210368843,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 18,
+          "at": 110.0407481212678,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 83429.56046697081,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 19,
+          "at": 110.0407481212678,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 84228.11545902045,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 20,
+          "at": 142.24137931034483,
+          "cycle": 1,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 853491.3546912316,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 21,
+          "at": 142.24137931034483,
+          "cycle": 1,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 72346.48500874081,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 22,
+          "at": 142.24137931034483,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 53178.74966507088,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 23,
+          "at": 142.24137931034483,
+          "cycle": 1,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 74907.70114112135,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 24,
+          "at": 145.45454545454544,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 120411.27780757952,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 25,
+          "at": 157.06933018568338,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18569.43932228794,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 26,
+          "at": 157.2010687446683,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 93606.00057087513,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 27,
+          "at": 157.2010687446683,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 93606.00057087513,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 28,
+          "at": 157.2010687446683,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 311824.924889861,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 29,
+          "at": 157.2010687446683,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 58944.8159500499,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 30,
+          "at": 157.2010687446683,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1262040.5510696971,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 31,
+          "at": 187.8787878787879,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 32,
+          "at": 199.36204207376863,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 67786.53834255738,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 33,
+          "at": 213.235551503289,
+          "cycle": 2,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 884426.6373971861,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 34,
+          "at": 217.48061102633085,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18569.43932228794,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 35,
+          "at": 217.48061102633085,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 59868.84769600234,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 36,
+          "at": 217.48061102633085,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 54818.67883354641,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 37,
+          "at": 220.08149624253562,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 87569.44588003386,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 38,
+          "at": 220.08149624253562,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 87744.2991879684,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 39,
+          "at": 220.08149624253562,
+          "cycle": 2,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 75038.72092470634,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 40,
+          "at": 220.08149624253562,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 54818.67883354641,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 41,
+          "at": 220.08149624253562,
+          "cycle": 2,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 77217.70889456537,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 42,
+          "at": 239.3939393939394,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 92813.72471410397,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 43,
+          "at": 267.24181686593613,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 26441.550958075917,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 44,
+          "at": 267.24181686593613,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 84235.91101281875,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 45,
+          "at": 267.24181686593613,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 280642.4324008749,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 46,
+          "at": 267.24181686593613,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 42440.267484035925,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 47,
+          "at": 267.24181686593613,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 774870.3036952377,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 48,
+          "at": 277.8918918669783,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 16712.49539005915,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 49,
+          "at": 281.8181818181818,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 56564.599663172936,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 50,
+          "at": 299.0430631106529,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 51,
+          "at": 299.0430631106529,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 37135.234048531434,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 52,
+          "at": 323.27629962455677,
+          "cycle": 3,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 437181.1222964509,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 53,
+          "at": 330.1222443638034,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 26225.795588793495,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 54,
+          "at": 330.1222443638034,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 67417.65142787948,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 55,
+          "at": 330.1222443638034,
+          "cycle": 3,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 34811.10664758763,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 56,
+          "at": 330.1222443638034,
+          "cycle": 3,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 25731.653063743976,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 57,
+          "at": 333.3333333333333,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 58,
+          "at": 338.3031727076257,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 16712.49539005915,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 59,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 67417.65142787948,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 60,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 67417.65142787948,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 61,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 160256.65275016468,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          },
+          "target": "enemy1"
+        },
+        {
+          "serial": 62,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 28590.7256263822,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 63,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 31719.35326756192,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 64,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 29472.40797502495,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 65,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 41261.37116503493,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 66,
+          "at": 377.2825649872039,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 860967.0041058197,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 67,
+          "at": 437.69384582785136,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8356.247695029575,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 68,
+          "at": 437.8886255932645,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 94586.89058683997,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 69,
+          "at": 440.16299248507124,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 57981.990366472215,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 70,
+          "at": 440.16299248507124,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 93008.65302260894,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 71,
+          "at": 440.16299248507124,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 59239.54002980015,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 72,
+          "at": 463.489461538928,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1575736.7104816088,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 73,
+          "at": 476.9635860240882,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 38608.85444728268,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 74,
+          "at": 487.3233131084717,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 84044.59371310296,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1,
+            "enemy6": 1,
+            "enemy7": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 75,
+          "at": 487.3233131084717,
+          "cycle": 4,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 86362.0507496427,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1,
+            "enemy6": 1,
+            "enemy7": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 76,
+          "at": 489.403777108416,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 163985.62155788485,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 77,
+          "at": 489.403777108416,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 583549.8493855748,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 78,
+          "at": 489.403777108416,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 99911.46303533459,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 79,
+          "at": 489.403777108416,
+          "cycle": 4,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 148835.660273876,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 80,
+          "at": 489.403777108416,
+          "cycle": 4,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1649942.2652140374,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 81,
+          "at": 498.1051266684988,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 17715.60912500385,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 82,
+          "at": 531.8280195326585,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 83,
+          "at": 545.4382598670367,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 908806.1676628866,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 84,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 12494.928975340506,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 85,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 69968.60208677535,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy6": 1,
+            "enemy8": 1,
+            "enemy9": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 86,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 187098.59347407435,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy6": 1,
+            "enemy8": 1,
+            "enemy9": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 87,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 139291.13430657948,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 88,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 650500.255722005,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 89,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 105284.50972001223,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 90,
+          "at": 550.203740606339,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1885653.5738594192,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 91,
+          "at": 558.5164075091462,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 92,
+          "at": 558.5164075091462,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 128605.29447619373,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 93,
+          "at": 558.5164075091462,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 108821.19867701521,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 94,
+          "at": 558.5164075091462,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 148722.30485858745,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 95,
+          "at": 565.1613528659917,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 181551.62493919788,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 96,
+          "at": 576.6446070609725,
+          "cycle": 5,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 97,
+          "at": 597.3640612297395,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 128363.40591280864,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy8": 1,
+            "enemy9": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 98,
+          "at": 597.3640612297395,
+          "cycle": 5,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 131024.04064174942,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy8": 1,
+            "enemy9": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 99,
+          "at": 606.2382233649597,
+          "cycle": 5,
+          "actor": "the_herta",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 68980.3464386341,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 100,
+          "at": 616.6765043811433,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 178457.48472340652,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 101,
+          "at": 618.9276883497938,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 102,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 112376.29476069298,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy8": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 103,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 112634.74476966346,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy8": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 104,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 97359.397632491,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy8": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 105,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 73046.22961194646,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 106,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 368039.830743705,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 107,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 73046.22961194646,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 108,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 99979.47628450773,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 109,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1537930.0683160736,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 110,
+          "at": 660.2444887276068,
+          "cycle": 6,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 111,
+          "at": 676.3256280978569,
+          "cycle": 6,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 37135.234048531434,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 112,
+          "at": 679.3389691904413,
+          "cycle": 6,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8356.247695029575,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 113,
+          "at": 707.4048093510074,
+          "cycle": 6,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 59073.74699196984,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy11": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 114,
+          "at": 707.4048093510074,
+          "cycle": 6,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 63498.56271129033,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy11": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 115,
+          "at": 716.2789714862276,
+          "cycle": 6,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 987753.6321392551,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 116,
+          "at": 716.2789714862276,
+          "cycle": 6,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 117,
+          "at": 739.7502500310887,
+          "cycle": 7,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8356.247695029575,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 118,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 82426.72155620875,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy11": 1,
+            "enemy12": 1,
+            "enemy13": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 119,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 85163.57787742614,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy11": 1,
+            "enemy12": 1,
+            "enemy13": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 120,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 149661.17420888745,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy11": 1,
+            "enemy12": 1,
+            "enemy13": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 121,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 98143.11855683308,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 122,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 145888.4194763735,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 123,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 570401.7406816172,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 124,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 98143.11855683308,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 125,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 138620.21069255454,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 126,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 105216.49647083908,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 127,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1744609.198086319,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 128,
+          "at": 770.2852368488747,
+          "cycle": 7,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 137021.60661184083,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 129,
+          "at": 776.0066491347411,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 38608.85444728268,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 130,
+          "at": 800.1615308717361,
+          "cycle": 7,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8356.247695029575,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 131,
+          "at": 817.4455574722751,
+          "cycle": 7,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 93436.0239608135,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy12": 1,
+            "enemy13": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 132,
+          "at": 817.4455574722751,
+          "cycle": 7,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 94256.02493851975,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy10": 1,
+            "enemy12": 1,
+            "enemy13": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 133,
+          "at": 817.4455574722751,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 154730.14186888098,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 134,
+          "at": 826.3197196074952,
+          "cycle": 7,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1571287.6681219018,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 135,
+          "at": 826.3197196074952,
+          "cycle": 7,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 473059.9463184091,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 136,
+          "at": 826.3197196074952,
+          "cycle": 7,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 75154.64033631362,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 137,
+          "at": 826.3197196074952,
+          "cycle": 7,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 178457.48472340652,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 138,
+          "at": 826.3197196074952,
+          "cycle": 7,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1924582.0322368061,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 139,
+          "at": 860.5728117123834,
+          "cycle": 8,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 140,
+          "at": 875.6876701716253,
+          "cycle": 8,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 141,
+          "at": 877.8348711226467,
+          "cycle": 8,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 142,
+          "at": 880.3259849701424,
+          "cycle": 8,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 122376.40225648072,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy12": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 143,
+          "at": 880.3259849701424,
+          "cycle": 8,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 126263.88041744212,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy12": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 144,
+          "at": 880.3259849701424,
+          "cycle": 8,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 145856.10004677266,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy12": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 145,
+          "at": 880.3259849701424,
+          "cycle": 8,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 107052.85419851371,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 146,
+          "at": 880.3259849701424,
+          "cycle": 8,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 145775.06406108497,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 147,
+          "at": 882.3542023661159,
+          "cycle": 8,
+          "actor": "the_herta",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 68980.3464386341,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 148,
+          "at": 920.9840925530309,
+          "cycle": 8,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 149,
+          "at": 927.4863055935429,
+          "cycle": 9,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 130056.85767914575,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy12": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 150,
+          "at": 927.4863055935429,
+          "cycle": 9,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 127484.04718162691,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy14": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 151,
+          "at": 929.3500226377982,
+          "cycle": 9,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 152,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 729372.8310529984,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 153,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 212635.8140722046,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 154,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 30946.028373776197,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 155,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 23818.03764405402,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 156,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 13262.583588761227,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 157,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 387435.15184761886,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 158,
+          "at": 968.56109891784,
+          "cycle": 9,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 28282.299831586468,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 159,
+          "at": 975.3686912085096,
+          "cycle": 9,
+          "actor": "tribbie",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18567.617024265717,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 160,
+          "at": 975.3686912085096,
+          "cycle": 9,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 18567.617024265717,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 161,
+          "at": 981.3953733936784,
+          "cycle": 9,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8356.247695029575,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 162,
+          "at": 990.3667330914102,
+          "cycle": 9,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 35002.842696330816,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 163,
+          "at": 990.3667330914102,
+          "cycle": 9,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 35002.842696330816,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 164,
+          "at": 990.3667330914102,
+          "cycle": 9,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 18051.540926141213,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 165,
+          "at": 990.3667330914102,
+          "cycle": 9,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 13262.583588761227,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 166,
+          "at": 1024.5955816764608,
+          "cycle": 9,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 992202.674498962,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 167,
+          "at": 1024.5955816764608,
+          "cycle": 9,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 110501.99089335345,
+          "sp_before": 0,
+          "sp_after": 0,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 168,
+          "at": 1037.5270537148108,
+          "cycle": 10,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 13271.600617152442,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 169,
+          "at": 1037.5270537148108,
+          "cycle": 10,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 103937.45586029408,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy15": 1,
+            "enemy16": 1,
+            "enemy17": 1,
+            "enemy18": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 170,
+          "at": 1037.5270537148108,
+          "cycle": 10,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 596926.9078591396,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 171,
+          "at": 1037.5270537148108,
+          "cycle": 10,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 124668.28573435554,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 172,
+          "at": 1037.5270537148108,
+          "cycle": 10,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1641988.01637388,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 5,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 173,
+          "at": 1041.806654234326,
+          "cycle": 10,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 8356.247695029575,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 174,
+          "at": 1067.0198241007035,
+          "cycle": 10,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 175,
+          "at": 1075.0497122453944,
+          "cycle": 10,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 176,
+          "at": 1075.0497122453944,
+          "cycle": 10,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 114058.21886334656,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 4,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 177,
+          "at": 1093.5615364734317,
+          "cycle": 10,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1662665.2910188867,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 4,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 178,
+          "at": 1100.4074812126782,
+          "cycle": 10,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 38445.93530874003,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 179,
+          "at": 1100.4074812126782,
+          "cycle": 10,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 116786.60140733555,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy16": 1,
+            "enemy18": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 180,
+          "at": 1100.4074812126782,
+          "cycle": 10,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 145856.10004677266,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy16": 1,
+            "enemy18": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 181,
+          "at": 1100.4074812126782,
+          "cycle": 10,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 107052.85419851371,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 182,
+          "at": 1102.2179350749736,
+          "cycle": 10,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 183,
+          "at": 1118.534975615855,
+          "cycle": 10,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 184,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "anaxa",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 123845.51782907828,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy16": 1,
+            "enemy18": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 185,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 126766.01653721448,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy3": 1,
+            "enemy16": 1,
+            "enemy18": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 186,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 502695.98888087616,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 187,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 73046.22961194646,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 188,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 86546.76449052723,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 189,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 74814.57409044796,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 190,
+          "at": 1147.5678018360788,
+          "cycle": 11,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1597715.923106555,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 2,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 191,
+          "at": 1160.9592180400975,
+          "cycle": 11,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 87022.46102026606,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 192,
+          "at": 1162.6292159156212,
+          "cycle": 11,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 193,
+          "at": 1162.6292159156212,
+          "cycle": 11,
+          "actor": "tribbie",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 57131.12930543299,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 194,
+          "at": 1174.7307332822788,
+          "cycle": 11,
+          "actor": "tribbie",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 1,
+          "expected_enemies_hit": 0,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 195,
+          "at": 1203.6022845946998,
+          "cycle": 11,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1111856.4380079142,
+          "sp_before": 1,
+          "sp_after": 0,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 196,
+          "at": 1210.4482293339463,
+          "cycle": 11,
+          "actor": "anaxa",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 40835.694206622895,
+          "sp_before": 0,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 197,
+          "at": 1210.4482293339463,
+          "cycle": 11,
+          "actor": "anaxa",
+          "action": "skill_extra",
+          "kind": "skill",
+          "damage": 107701.05445024864,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 198,
+          "at": 1210.4482293339463,
+          "cycle": 11,
+          "actor": "anaxa",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 55543.20284966527,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy3": 1
+          },
+          "target": "enemy3"
+        },
+        {
+          "serial": 199,
+          "at": 1210.4482293339463,
+          "cycle": 11,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 40807.94950388071,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 200,
+          "at": 1212.4743695552493,
+          "cycle": 11,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 87022.46102026606,
+          "sp_before": 1,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 201,
+          "at": 1223.0404967562688,
+          "cycle": 11,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 25711.53136932177,
+          "sp_before": 1,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 202,
+          "at": 1223.0404967562688,
+          "cycle": 11,
+          "actor": "the_herta",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 233383.67260653374,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 203,
+          "at": 1223.0404967562688,
+          "cycle": 11,
+          "actor": "tribbie",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 40807.94950388071,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        },
+        {
+          "serial": 204,
+          "at": 1223.0404967562688,
+          "cycle": 11,
+          "actor": "the_herta",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 1181679.4613245877,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy3"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "herta_dhpt",
+    "ratios": []
+  },
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-winged-serpent-4063010: mechanics not modelled: corrosion-hp-conversion.",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"moc-1036-12-node3\": aurumaton-spectral-envoy-2013020: mechanics not modelled: crowd-control:reverberation, conditional:skill04-on-strong-reverberation.",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "warning",
+      "code": "stage-not-modelled",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: mechanics not modelled: corrosion-hp-conversion.",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-winged-serpent-4063010: skill03 gives it 5 stacks; while it holds any (not Weakness Broken or Frozen), the first attack of each ally that hits it in a turn makes it use skill05 at once (one stack); at 0 stacks or a break the state ends and skill04 is skipped, and its extra action every turn comes back (decoded from game data; IN-GAME CHECK).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: 4 Toughness layers of 360 each; emptying one before the last deals the attacker's Break DMG and is no break (decoded from game data); Toughness reduction past a layer's rest carries into the next layer, each emptied layer its Break DMG (chosen on the two Judge anchors; IN-GAME CHECK TL1).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: phase 2 (decoded from game data: Config/ConfigAbility/Monster/Monster_W4_Serpent_01_Ability.json: MMonster_W4_Serpent_01_ChangePhaseController OnLimboWaitHeal -> Monster_W4_Serpent_01_ChangePhase1 -> GlobalTaskListTemplate Monster_ChangePhase) starts after the action that takes phase 1's HP to 0: Max HP x1; full HP and a full, unbroken toughness bar; it acts at once; the debuffs on it removed; its summons killed; then skill05 skill02 first?skill06:skill05! (skill07 skill03 field<5?skill02:skill05 field<5?skill02:skill05 first?skill06:skill05!) repeating. Voracity Corrosion, if any, works in the last phase only. IN-GAME CHECK: phase 2's HP bar and the first action after the change.",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: its summons ichor-memosprite-pheasant-4062010 come with the skill that summons them (skill-summons, interactions); they leave when it is defeated and are not needed to clear the wave (IN-GAME CHECK).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: DMG taken -50% while not Weakness Broken; on a break +200% action delay, -20% of its Max HP, and +50% DMG taken while broken (decoded from game data; IN-GAME CHECK).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: when ichor-memosprite-pheasant-4062010 is defeated it loses 180 Toughness (60 on the bar) unless it is Weakness Broken (decoded from game data; IN-GAME CHECK).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": ichor-memosprite-judge-of-oblivion-4064010: each skill02 summons ichor-memosprite-pheasant-4062010 (first turn after 0.1 gauge), ichor-memosprite-pheasant-4062010 (first turn after 0.5 gauge) (decoded from game data; IN-GAME CHECK).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\": a character whose hit defeats an enemy regenerates 10 Energy (x Energy Regeneration Rate); a memosprite's kill gives none (game data: Config/ConfigAbility/Avatar/Avatar_Common_Ability.json: Avatar_Common_PassiveSkill AddModifier Local_SPAdd MDF_AddValue 10; Local_SPAdd OnTriggerDeath ModifySPNew AddValue (Energy Regeneration Rate applies) on the character that landed the killing blow (memosprites: none)).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Voracity Corrosion level 3 on ichor-memosprite-winged-serpent-4063010, ichor-memosprite-judge-of-oblivion-4064010, ichor-memosprite-pheasant-4062010 (pattern 10): revive x0.8 (multi-phase x1.44), extra loss 1 / Elation 3, dies once 60% suppressed (decoded from game data, framework/endgame/data-report.md). IN-GAME CHECK: the re-lock heal is capped at the suppressed Max HP; which hits count as Elation DMG (the kernel’s Elation-tagged hits).",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Aha's Big Help is on for every ally (ATK +300, DEF +240, Max HP +600, SPD +12, CRIT DMG +30%; memosprites and summons do not get it here). Set enemies.big_help false to turn it off.",
+      "team": "herta_dhpt"
+    },
+    {
+      "severity": "info",
+      "code": "stage-mechanic-reading",
+      "message": "Stage \"moc-1036-12-node3\" cycle limit 45: Starward: 45 cycles shared by nodes 1, 2 and 3 (ChallengeMazeTierce 5513 field GNOOAGPBNLD; obfuscated name, read as the cycle pool: matches the recording's 45).",
+      "team": "herta_dhpt"
+    }
+  ]
+}

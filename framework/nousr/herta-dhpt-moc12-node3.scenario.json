@@ -1,0 +1,136 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "The Herta / Anaxa / Tribbie / Dan Heng PT on the account's own builds - MoC 12 \"Survival of the Fittest\" Node 3 (J3 anchor)",
+  "notes": "Pinned anchor of the J3 recording (ledger 76: 10 Cycles Used = NouSR cycle 11, nobody downed). Team and DEFAULT policy = framework/optimizer/teams/herta-dhpt.scenario.json (no SP reserve: ledger 84's carry-over fit used this policy, cycle 11 with carry-over, 12 without; the sp_reserve variant gave 12 / 13). Setting as played and as the Starward run picks it: Dan Heng PT's Technique with The Herta leading (technique_bondmate the_herta), The Herta's Enhanced Skill aimed at most stacks. Account pinned to the export of the MoC Starward run (ledger 83).",
+  "account": "../../archive_output-2026-12-07T04-11-37.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 30,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    },
+    "notes": "Real stage moc-1036-12-node3 (data/stages, generated from the datamine). 30 cycles is the simulation cap; the result reports the cycle the stage was cleared in (game Cycles Used = NouSR cycle - 1, ledger 42)."
+  },
+  "enemies": {
+    "stage": "moc-1036-12-node3",
+    "targeting": "highest-hp",
+    "notes": "Primary target: highest rank, then highest current HP, kept until defeated. Policy rules may set enemy_target per action."
+  },
+  "teams": [
+    {
+      "id": "herta_dhpt",
+      "members": [
+        {
+          "key": "the_herta",
+          "character": "1401",
+          "levels": "max",
+          "kit_options": {
+            "aim": "most-stacks"
+          }
+        },
+        {
+          "key": "anaxa",
+          "character": "1405",
+          "levels": "max"
+        },
+        {
+          "key": "tribbie",
+          "character": "1403",
+          "levels": "max"
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "levels": "max",
+          "kit_options": {
+            "technique_bondmate": "the_herta"
+          }
+        }
+      ],
+      "policy": [
+        {
+          "unit": "tribbie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "dhpt",
+          "use": "ultimate"
+        },
+        {
+          "unit": "anaxa",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "ultimate"
+        },
+        {
+          "unit": "the_herta",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "the_herta",
+          "use": "basic"
+        },
+        {
+          "unit": "anaxa",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "anaxa",
+          "use": "basic"
+        },
+        {
+          "unit": "tribbie",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "tribbie",
+          "use": "basic"
+        },
+        {
+          "unit": "dhpt",
+          "use": "skill",
+          "target": "the_herta",
+          "when": [
+            {
+              "what": "dhpt.has_bondmate",
+              "is": false
+            },
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

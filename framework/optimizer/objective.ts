@@ -484,19 +484,26 @@ export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
 
 /**
  * MoC anchors [review F-04 / F-33]: a recorded clear against the sim on the pinned scenario (framework/nousr/<scenario>.result.json,
- * export 2026-12-04T20-38-19, ledger 50). `sim` = its `clear_cycle`; `game` = the game's clears in NouSR's count (results
+ * each pinned to the export of its recording: 2026-12-04T20-38-19 (ledger 50) or, for J3, 2026-12-07T04-11-37). `sim` = its `clear_cycle`; `game` = the game's clears in NouSR's count (results
  * screen "Cycles Used" + 1, ledger 42); miss = game - sim. The bar must contain every miss (objective.test.ts reads the stored
  * results, so a rerun that moves `sim` fails the test until the bar is reviewed). Keyed by exact team id, not a pattern.
  * - elation, node 2: sim 4, game 2 (results "Cycle 1", ledger 32 / 42; the sim moved 3 -> 4 in ledger 54): miss -2 -> [-2, 0]
  *   (was [-1, 0], which excluded its own anchor).
  * - phainon_dhpt_sunday_sparkle, node 3: sim 8, game 11 and 10 (results "10" and "9", ledger 36 / 44; the user's run-to-run spread
  *   is ~1 cycle): misses +3, +2 -> [+1, +3] (was [+1, +2]).
+ * - herta_dhpt, node 3 (J3, export 2026-12-07T04-11-37): sim 11, game 11 (results "10", ledger 76): miss 0 -> [-1, +1].
+ * (Entries below carry their current numbers; the notes above are the history.)
  */
 export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: string, sim: number, game: readonly number[], lo: number, hi: number, ledger: string }> = [
   { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', sim: 3, game: [2], lo: -2, hi: 0, ledger: 'ledger 32, 42, 54, 84' },
   // hi +3, not the misses' +1 (user 2026-12-07, review TL-1): the sim matches this anchor through the carry-over reading (TL1), chosen
   // on these same anchors; if the game has no carry-over the sim is up to 2 cycles optimistic on the Judge. Narrow after a TL1 recording.
   { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 10, game: [11, 10], lo: 0, hi: 3, ledger: 'ledger 36, 44, 84, 87' },
+  // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
+  // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
+  // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
+  // two) and the carry-over reading TL1, fitted on this anchor, moves it by 1 (no carry-over: sim 12). Narrow after a TL1 recording.
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', sim: 11, game: [11], lo: -1, hi: 1, ledger: 'ledger 76, 82, 84; review PV-3' },
 ]
 
 /** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */
