@@ -100,6 +100,11 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 2. From the same video: count Herta's Follow-Up hits when several enemies drop under 50% at once (HE1: one hit per enemy)
    and note her Energy before and after one Follow-Up (HE2: +5 per hit).
 
+**H5, Silver Wolf LV.999's Enhanced Basic: is there a Talent 40% Elation hit? (KC3, review-sw-kill-turn.md SWK-R1). High
+value: it decides whether the sim's Elation anchors (PF n1, AS n1, MoC n2) match.** The config has no such hit in the Enhanced Basic; Fribbels
+adds one. One fight, one recording; steps in the chat of 2026-12-07 (control: her normal Basic ATK with Certified Banger shows a
+separate ~40% Elation number; test: the same enemy hit by her Enhanced Basic; look for the same extra number at the end).
+
 ## Not urgent
 - **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it, does that
   ally lose a whole turn or only get pushed back 70%, and does the Envoy's Heaven's Fall land before that ally's turn?

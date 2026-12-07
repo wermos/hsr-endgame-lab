@@ -4,12 +4,12 @@
   "game_version": "4.7",
   "generator": {
     "nousr": "0.0.0",
-    "nousr_commit": "da643134a752e4bc051b5e59e43cc8ff19f4733e",
+    "nousr_commit": "ff31fd20222078822d069b02580db367a1c957b0",
     "kernel": "fribbels/hsr-optimizer@07459b8"
   },
   "scenario": {
     "path": "..\\..\\framework\\nousr\\elation-team.scenario.json",
-    "sha256": "27aaffc9d309e09e02381d513663e59040c0801ea4c1b5809f3171b3bace84a0",
+    "sha256": "0d242fbac798474f9ef06f00ae1496d89747dcf29f3f5b478d5b016800c55390",
     "account_sha256": "845197d878f9d56a42002ca27485cc29eeb6db331a77b9a2dc4d01cf3996a671",
     "content": {
       "$schema": "../../tools/nousr/schema/scenario.schema.json",
@@ -190,6 +190,135 @@
               "use": "basic"
             }
           ]
+        },
+        {
+          "id": "elation_emc",
+          "members": [
+            {
+              "key": "emc",
+              "character": "8010",
+              "levels": "max"
+            },
+            {
+              "key": "yaoguang",
+              "character": "1502",
+              "levels": "max"
+            },
+            {
+              "key": "pearl",
+              "character": "1503",
+              "levels": "max",
+              "kit_options": {
+                "technique_target": "sw",
+                "notes": "Recording 21.56.14.24: SW LV.999 was the active character at combat entry (her technique), so she held the Aesthetic Archetype (ledger row 41)."
+              }
+            },
+            {
+              "key": "sw",
+              "character": "1506",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "yaoguang",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sw",
+              "use": "ultimate"
+            },
+            {
+              "unit": "emc",
+              "use": "ultimate",
+              "target": "sw"
+            },
+            {
+              "unit": "pearl",
+              "use": "ultimate",
+              "target": "sw"
+            },
+            {
+              "unit": "sw",
+              "use": "basic",
+              "when": [
+                {
+                  "what": "sw.godmode",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "sw",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "sw",
+              "use": "basic"
+            },
+            {
+              "unit": "yaoguang",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "yaoguang.zone_active",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "yaoguang",
+              "use": "basic"
+            },
+            {
+              "unit": "pearl",
+              "use": "basic",
+              "when": [
+                {
+                  "what": "pearl.deep_learning",
+                  "is": true
+                }
+              ]
+            },
+            {
+              "unit": "pearl",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "pearl.certified_banger",
+                  "max": 20
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 4
+                }
+              ]
+            },
+            {
+              "unit": "pearl",
+              "use": "basic"
+            },
+            {
+              "unit": "emc",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 2
+                }
+              ]
+            },
+            {
+              "unit": "emc",
+              "use": "basic"
+            }
+          ]
         }
       ]
     }
@@ -287,6 +416,173 @@
             "notes": "Recording 21.56.14.24: SW LV.999 was the active character at combat entry (her technique), so she held the Aesthetic Archetype (ledger row 41)."
           },
           "defaulted": []
+        },
+        {
+          "member": "sw",
+          "options": {
+            "enhanced_basic_talent_hit": false
+          },
+          "defaulted": [
+            "enhanced_basic_talent_hit"
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "member": "pearl",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            },
+            "elation": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elation_emc",
+      "members": [
+        {
+          "key": "emc",
+          "character": "8010",
+          "ability_version": 0,
+          "eidolon": 6,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "24006",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 146.89199829101562,
+            "hp": 2853.362060546875,
+            "def": 1366.684326171875,
+            "err": 0,
+            "effect_res": 0.23759999871253967
+          }
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23054",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 192.3719940185547,
+            "hp": 3177.200927734375,
+            "def": 1334.774169921875,
+            "err": 0.24439400434494019,
+            "effect_res": 0.3110400140285492
+          }
+        },
+        {
+          "key": "pearl",
+          "character": "1503",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23055",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 161.9720001220703,
+            "hp": 3262.427001953125,
+            "def": 4246.30224609375,
+            "err": 0.19439400732517242,
+            "effect_res": 0.3980799913406372
+          }
+        },
+        {
+          "key": "sw",
+          "character": "1506",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23057",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 196.03199768066406,
+            "hp": 4026.161376953125,
+            "def": 1897.5816650390625,
+            "err": 0,
+            "effect_res": 0.0777600035071373
+          }
+        }
+      ],
+      "kit_options": [
+        {
+          "member": "emc",
+          "options": {
+            "technique_roll": "expected"
+          },
+          "defaulted": [
+            "technique_roll"
+          ]
+        },
+        {
+          "member": "pearl",
+          "options": {
+            "technique_target": "sw",
+            "notes": "Recording 21.56.14.24: SW LV.999 was the active character at combat entry (her technique), so she held the Aesthetic Archetype (ledger row 41)."
+          },
+          "defaulted": []
+        },
+        {
+          "member": "sw",
+          "options": {
+            "enhanced_basic_talent_hit": false
+          },
+          "defaulted": [
+            "enhanced_basic_talent_hit"
+          ]
         }
       ],
       "levels": [
@@ -344,20 +640,20 @@
         "cycles": 5,
         "action_value": 550
       },
-      "total": 48842675.37252766,
+      "total": 47750929.876419894,
       "unattributed": 1723272.446044308,
       "per_cycle": [
-        13575845.734188223,
-        10224801.14154611,
-        7597096.453523494,
-        6775493.648276825,
-        10669438.394993003
+        13289258.040316636,
+        9972192.308417805,
+        7450196.812874908,
+        6661805.3683330575,
+        10377477.346477496
       ],
       "by_member": [
         {
           "member": "sparxie",
           "damage": 9621612.055603487,
-          "share": 0.19699191295764515,
+          "share": 0.20149580501373188,
           "actions": {
             "basic": 8,
             "skill": 0,
@@ -376,7 +672,7 @@
         {
           "member": "yaoguang",
           "damage": 3123939.843915701,
-          "share": 0.06395922868862361,
+          "share": 0.06542154994678644,
           "actions": {
             "basic": 7,
             "skill": 3,
@@ -393,7 +689,7 @@
         {
           "member": "pearl",
           "damage": 286077.41765023983,
-          "share": 0.005857120140702788,
+          "share": 0.005991033439361545,
           "actions": {
             "basic": 8,
             "skill": 0,
@@ -408,8 +704,8 @@
         },
         {
           "member": "sw",
-          "damage": 35811046.05535823,
-          "share": 0.7331917382130284,
+          "damage": 34719300.55925047,
+          "share": 0.7270916116001201,
           "actions": {
             "basic": 16,
             "skill": 4,
@@ -418,9 +714,9 @@
             "elation_skill": 11
           },
           "by_ability": {
-            "BASIC": 16181758.818581853,
-            "UNIQUE": 10908662.772654567,
-            "BIG_FLIPPING_SWORD": 992853.4079785144,
+            "BASIC": 15126835.323320331,
+            "UNIQUE": 10875495.97722857,
+            "BIG_FLIPPING_SWORD": 989198.2025582695,
             "EXTRA": 1520966.5602352265,
             "BREAK": 25369.821733149096,
             "ELATION_SKILL": 5543053.860575362,
@@ -550,7 +846,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2038090.7306969846,
+          "damage": 1976789.8209248907,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -563,7 +859,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1863465.2242523462,
+          "damage": 1810877.0045858657,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -662,7 +958,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2047170.6616701707,
+          "damage": 1946715.2365229446,
           "sp_before": 2.8910154551143132,
           "sp_after": 4.9810245514066285,
           "expected_enemies_hit": 1,
@@ -837,7 +1133,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1423412.875937955,
+          "damage": 1349679.4263990917,
           "sp_before": 2.9607816097437585,
           "sp_after": 4.432654296166035,
           "expected_enemies_hit": 1,
@@ -850,7 +1146,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 743715.5510158805,
+          "damage": 745205.8612689568,
           "sp_before": 4.432654296166035,
           "sp_after": 4.932166594360708,
           "expected_enemies_hit": 1,
@@ -889,7 +1185,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 586449.086306355,
+          "damage": 600297.5685011669,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -986,7 +1282,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1082048.2588019895,
+          "damage": 1048599.83129363,
           "sp_before": 2.824613861292482,
           "sp_after": 4.210219903440046,
           "expected_enemies_hit": 1,
@@ -1109,7 +1405,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2998312.4091634126,
+          "damage": 2853766.7631176966,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -1122,7 +1418,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1867666.7405305074,
+          "damage": 1779203.4987614632,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -1219,7 +1515,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1653039.7182254994,
+          "damage": 1566759.9966572346,
           "sp_before": 2.9522665751639634,
           "sp_after": 4.3182014976881264,
           "expected_enemies_hit": 1,
@@ -1258,7 +1554,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1195537.8984654509,
+          "damage": 1134917.9793851282,
           "sp_before": 4.349728053645872,
           "sp_after": 4.817544030107921,
           "expected_enemies_hit": 1,
@@ -1381,7 +1677,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2064637.7363573269,
+          "damage": 1965371.8754186707,
           "sp_before": 4.6359422025500425,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -1504,7 +1800,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 941923.1997344722,
+          "damage": 927500.7807293613,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -1629,7 +1925,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2076178.9097399972,
+          "damage": 1973386.2753486491,
           "sp_before": 3.413500268427205,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -1713,7 +2009,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 3275487.903009731,
+          "damage": 3117756.0201906785,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 1,
@@ -1862,7 +2158,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 824581.3370997366,
+          "damage": 793144.8057946223,
           "sp_before": 3.7070142100801338,
           "sp_after": 4.359177099651708,
           "expected_enemies_hit": 1,
@@ -1892,20 +2188,20 @@
         "cycles": 5,
         "action_value": 550
       },
-      "total": 64569495.2954934,
+      "total": 60647695.72724934,
       "unattributed": 2073173.1138799777,
       "per_cycle": [
-        16692855.271338653,
-        12053454.827281166,
-        11872087.368616031,
-        13597241.536704427,
-        10353856.291553123
+        15669027.05734848,
+        11311090.321976248,
+        11047430.377981996,
+        12883712.818196835,
+        9736435.151745785
       ],
       "by_member": [
         {
           "member": "sparxie",
           "damage": 12987632.736914186,
-          "share": 0.2011419274299431,
+          "share": 0.21414882430691876,
           "actions": {
             "basic": 8,
             "skill": 0,
@@ -1923,7 +2219,7 @@
         {
           "member": "yaoguang",
           "damage": 6694754.765536835,
-          "share": 0.10368293471861925,
+          "share": 0.1103876195996816,
           "actions": {
             "basic": 7,
             "skill": 3,
@@ -1941,7 +2237,7 @@
         {
           "member": "pearl",
           "damage": 766927.9600531913,
-          "share": 0.011877558536634848,
+          "share": 0.012645624056391089,
           "actions": {
             "basic": 8,
             "skill": 0,
@@ -1957,8 +2253,8 @@
         },
         {
           "member": "sw",
-          "damage": 44120179.832989104,
-          "share": 0.6832975793148015,
+          "damage": 40198380.26474507,
+          "share": 0.6628179320370077,
           "actions": {
             "basic": 18,
             "skill": 3,
@@ -1967,9 +2263,9 @@
             "elation_skill": 11
           },
           "by_ability": {
-            "BASIC": 20116171.023202512,
-            "UNIQUE": 11833481.04194538,
-            "BIG_FLIPPING_SWORD": 1068803.5967468743,
+            "BASIC": 16238974.306932308,
+            "UNIQUE": 11790762.70887259,
+            "BIG_FLIPPING_SWORD": 1066919.0778458493,
             "EXTRA": 4602693.508616325,
             "ELATION_SKILL": 5410238.064051872,
             "SKILL": 1030804.4344646782,
@@ -2105,7 +2401,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2456057.267190415,
+          "damage": 2186497.610211556,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -2118,7 +2414,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1954950.72996996,
+          "damage": 1692513.479887318,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -2225,7 +2521,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2250755.971328925,
+          "damage": 1946715.236522945,
           "sp_before": 2.8910154551143132,
           "sp_after": 4.9810245514066285,
           "expected_enemies_hit": 3,
@@ -2406,7 +2702,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1426241.437630436,
+          "damage": 1222495.950899707,
           "sp_before": 2.9607816097437585,
           "sp_after": 4.432654296166035,
           "expected_enemies_hit": 3,
@@ -2421,7 +2717,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 729563.2385611188,
+          "damage": 745518.1531691749,
           "sp_before": 4.432654296166035,
           "sp_after": 4.932166594360708,
           "expected_enemies_hit": 3,
@@ -2463,7 +2759,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 651610.0958959495,
+          "damage": 666997.2983346297,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -2566,7 +2862,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1321728.2294524265,
+          "damage": 1169186.8095357758,
           "sp_before": 2.824613861292482,
           "sp_after": 4.210219903440046,
           "expected_enemies_hit": 3,
@@ -2695,7 +2991,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2967379.2229659576,
+          "damage": 2568390.086805926,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -2708,7 +3004,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1930630.9235894692,
+          "damage": 1724409.771922558,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -2815,7 +3111,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2015622.9524966471,
+          "damage": 1748930.7968605545,
           "sp_before": 2.9522665751639634,
           "sp_after": 4.3182014976881264,
           "expected_enemies_hit": 3,
@@ -2854,7 +3150,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1468513.1059492454,
+          "damage": 1261019.9770945865,
           "sp_before": 4.349728053645872,
           "sp_after": 4.817544030107921,
           "expected_enemies_hit": 3,
@@ -2880,7 +3176,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1300109.4466973387,
+          "damage": 1128431.3768359981,
           "sp_before": 4.817544030107921,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -2996,7 +3292,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1579446.4391777657,
+          "damage": 1400652.8028958146,
           "sp_before": 2.9969556236664285,
           "sp_after": 4.56508536171746,
           "expected_enemies_hit": 3,
@@ -3039,7 +3335,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1490126.4556616675,
+          "damage": 1280458.5856743346,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -3245,7 +3541,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 3711814.6908969893,
+          "damage": 3207953.8423767257,
           "sp_before": 3.9512105477941146,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -3387,7 +3683,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 911506.3563413353,
+          "damage": 773129.0993621936,
           "sp_before": 1.5821190150302296,
           "sp_after": 3.0698475491742565,
           "expected_enemies_hit": 3,
@@ -3503,7 +3799,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2116315.0809312277,
+          "damage": 1835340.8112237968,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -3516,7 +3812,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1690773.4598289146,
+          "damage": 1492703.8467081469,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 3,
@@ -3557,20 +3853,20 @@
         "cycles": 5,
         "action_value": 550
       },
-      "total": 88455788.61546619,
+      "total": 80543885.64736438,
       "unattributed": 2582126.776614862,
       "per_cycle": [
-        20341285.724081025,
-        15843386.28517177,
-        23380324.081317376,
-        13413115.94612616,
-        15477676.578769868
+        18551765.82573435,
+        14394950.770595813,
+        21068837.376721997,
+        12351139.26985974,
+        14177192.40445248
       ],
       "by_member": [
         {
           "member": "sparxie",
           "damage": 17570793.570824258,
-          "share": 0.19863927331209238,
+          "share": 0.21815179922846475,
           "actions": {
             "basic": 8,
             "skill": 0,
@@ -3589,7 +3885,7 @@
         {
           "member": "yaoguang",
           "damage": 11450393.586388752,
-          "share": 0.12944764571785966,
+          "share": 0.14216341183886552,
           "actions": {
             "basic": 7,
             "skill": 3,
@@ -3607,7 +3903,7 @@
         {
           "member": "pearl",
           "damage": 1213533.163227746,
-          "share": 0.013719092692771086,
+          "share": 0.0150667322972325,
           "actions": {
             "basic": 8,
             "skill": 0,
@@ -3623,8 +3919,8 @@
         },
         {
           "member": "sw",
-          "damage": 58221068.295025356,
-          "share": 0.6581939882772759,
+          "damage": 50309165.32692354,
+          "share": 0.6246180566354362,
           "actions": {
             "basic": 21,
             "skill": 2,
@@ -3633,9 +3929,9 @@
             "elation_skill": 12
           },
           "by_ability": {
-            "BASIC": 28103603.79051428,
-            "UNIQUE": 14617993.944631567,
-            "BIG_FLIPPING_SWORD": 1315316.2070593634,
+            "BASIC": 20208957.93622926,
+            "UNIQUE": 14602135.790357973,
+            "BIG_FLIPPING_SWORD": 1313917.2475161662,
             "EXTRA": 8510796.957180036,
             "ELATION_SKILL": 4783134.248964835,
             "SKILL": 852772.4574502575,
@@ -3777,7 +4073,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2874023.8036838453,
+          "damage": 2396205.39949822,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -3790,7 +4086,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2132395.7824432924,
+          "damage": 1692513.4798873176,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -3901,7 +4197,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2454341.280987682,
+          "damage": 1946715.2365229442,
           "sp_before": 2.8910154551143132,
           "sp_after": 4.9810245514066285,
           "expected_enemies_hit": 5,
@@ -4088,7 +4384,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1692934.8838923585,
+          "damage": 1322685.8378711103,
           "sp_before": 2.9607816097437585,
           "sp_after": 4.432654296166035,
           "expected_enemies_hit": 5,
@@ -4101,7 +4397,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 741886.0307778469,
+          "damage": 747941.9296587617,
           "sp_before": 4.432654296166035,
           "sp_after": 4.932166594360708,
           "expected_enemies_hit": 5,
@@ -4225,7 +4521,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2020772.0774449813,
+          "damage": 1605366.9900727377,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4334,7 +4630,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2735890.7035031053,
+          "damage": 2288040.4404953844,
           "sp_before": 2.7890242192997965,
           "sp_after": 4.491160618928771,
           "expected_enemies_hit": 5,
@@ -4360,7 +4656,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2841285.034763345,
+          "damage": 2254447.377159543,
           "sp_before": 4.491160618928771,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4386,7 +4682,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 740501.6775665984,
+          "damage": 742159.1709744007,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4521,7 +4817,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2512807.1191422064,
+          "damage": 2074530.5546574898,
           "sp_before": 2.998433682806572,
           "sp_after": 4.566786605633133,
           "expected_enemies_hit": 5,
@@ -4538,7 +4834,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1825531.4671799575,
+          "damage": 1430663.7704164688,
           "sp_before": 4.566786605633133,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4673,7 +4969,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2234352.2504556067,
+          "damage": 1781849.9986724746,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4795,7 +5091,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 3539104.8075996577,
+          "damage": 2988288.390185268,
           "sp_before": 2.7617678475304466,
           "sp_after": 4.617608758550114,
           "expected_enemies_hit": 5,
@@ -4808,7 +5104,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2318466.427842797,
+          "damage": 1843442.6536931496,
           "sp_before": 4.617608758550114,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4852,7 +5148,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 817411.4850154861,
+          "damage": 819030.1031302616,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -4961,7 +5257,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1690102.601626034,
+          "damage": 1376137.7328161816,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -5013,7 +5309,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2197169.3983969074,
+          "damage": 1781547.7830522764,
           "sp_before": 3.9865884451852542,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -5026,7 +5322,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 824773.7011726609,
+          "damage": 826575.5195627513,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -5148,7 +5444,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 1803758.1475042882,
+          "damage": 1467947.5188874868,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -5270,7 +5566,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 2914992.7393799997,
+          "damage": 2314408.536953338,
           "sp_before": 3.4688539296134313,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -5311,7 +5607,7 @@
           "actor": "sw",
           "action": "alpha_wolf_instant",
           "kind": "basic",
-          "damage": 3407077.0941058085,
+          "damage": 2707177.122215083,
           "sp_before": 5,
           "sp_after": 5,
           "expected_enemies_hit": 5,
@@ -5414,11 +5710,5184 @@
           "debuffed": {}
         }
       ]
+    },
+    {
+      "team": "elation_emc",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 41551174.03985868,
+      "per_cycle": [
+        11878191.403600788,
+        7355566.906058107,
+        6241708.811242615,
+        7484810.499274632,
+        8590896.419682538
+      ],
+      "by_member": [
+        {
+          "member": "emc",
+          "damage": 3398884.205660694,
+          "share": 0.08179995593867591,
+          "actions": {
+            "basic": 0,
+            "skill": 8,
+            "ultimate": 3,
+            "follow_up": 0,
+            "elation_skill": 11
+          },
+          "by_ability": {
+            "ELATION_SKILL": 2372688.2703277473,
+            "EXTRA": 493477.45025868143,
+            "SKILL": 518713.7009004969,
+            "BREAK": 14004.784173767444
+          }
+        },
+        {
+          "member": "yaoguang",
+          "damage": 2562626.641995663,
+          "share": 0.06167398879120525,
+          "actions": {
+            "basic": 7,
+            "skill": 3,
+            "ultimate": 3,
+            "follow_up": 0,
+            "elation_skill": 11
+          },
+          "by_ability": {
+            "BASIC": 184813.93515967694,
+            "ELATION_SKILL": 1916795.4241369078,
+            "EXTRA": 424840.1245312623,
+            "BREAK": 36177.15816781679
+          }
+        },
+        {
+          "member": "pearl",
+          "damage": 284650.8878193741,
+          "share": 0.006850609986286256,
+          "actions": {
+            "basic": 8,
+            "skill": 0,
+            "ultimate": 5,
+            "follow_up": 0,
+            "elation_skill": 11
+          },
+          "by_ability": {
+            "BASIC": 151779.4351746733,
+            "ELATION_SKILL": 112786.35103894833,
+            "BREAK": 20085.101605752432
+          }
+        },
+        {
+          "member": "sw",
+          "damage": 35305012.30438295,
+          "share": 0.8496754452838327,
+          "actions": {
+            "basic": 18,
+            "skill": 1,
+            "ultimate": 6,
+            "follow_up": 0,
+            "elation_skill": 14
+          },
+          "by_ability": {
+            "BASIC": 15720463.826470088,
+            "UNIQUE": 10766975.476357292,
+            "BIG_FLIPPING_SWORD": 1046288.5809834942,
+            "EXTRA": 1273443.0673856216,
+            "BREAK": 14251.921939809086,
+            "ELATION_SKILL": 6312616.5168845365,
+            "SKILL": 170972.91436210618
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 9025.10030021673,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 4,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 189572.76760562026,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 5,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 234814.55360176507,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 6,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1894809.0198171942,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1593531.91077738,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 11,
+          "at": 61.739065964879686,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 164966.18923707405,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 13,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 275089.9663540402,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 14,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 315377.17964213894,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 15,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1298856.7790208552,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 68.07722759811915,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 287035.7403667912,
+          "sp_before": 5,
+          "sp_after": 4.640052920188927,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 82.20165144151224,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1878644.0166789936,
+          "sp_before": 4.640052920188927,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 83.17218980667614,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 32789.22692813057,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 123.47813192975937,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 75076.1508589986,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 21,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 204905.19309476612,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 22,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 233755.90894092692,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 23,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1901679.437800491,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1175767.2388171616,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 30,
+          "at": 135.15480843584874,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 136.1544551962383,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 112495.0237582433,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 184.1550201684467,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 761454.7648591802,
+          "sp_before": 3,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 185.21719789463904,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 99366.70477543297,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 187.1374270650213,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 29523.305030456457,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 36,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 155652.45120171984,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 37,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 267309.6500372411,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 38,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 723221.3923764187,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 204.23168279435743,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 146786.38279622566,
+          "sp_before": 5,
+          "sp_after": 4.075671536707019,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 239.1200456941939,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 15685.221132714913,
+          "sp_before": 4.075671536707019,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 239.1200456941939,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 239.1200456941939,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 45,
+          "at": 239.1200456941939,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 194941.8385413933,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 46,
+          "at": 239.1200456941939,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 234798.58702281374,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 47,
+          "at": 239.1200456941939,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 777759.142780154,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 246.9562638595187,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 153828.41422389355,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 49,
+          "at": 246.9562638595187,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 246.9562638595187,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2302009.9322053674,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 246.9562638595187,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1493229.1190750937,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 53,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 264400.6788241647,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 54,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 302519.39504213934,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 55,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 57,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1208691.4856921926,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 58,
+          "at": 272.30891039247655,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 182033.72756709618,
+          "sp_before": 5,
+          "sp_after": 4.081028422506229,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 59,
+          "at": 272.30891039247655,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.081028422506229,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 272.30891039247655,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 716893.148645234,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 291.10266432336647,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 187537.01867476996,
+          "sp_before": 5,
+          "sp_after": 4.166535194685544,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 308.69532982439836,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 134027.94259912055,
+          "sp_before": 4.166535194685544,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 317.2979600728847,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1476999.1150490015,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 332.857349761095,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 65,
+          "at": 332.857349761095,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 224282.10440670705,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 66,
+          "at": 332.857349761095,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 264726.92363089893,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 67,
+          "at": 332.857349761095,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 964725.1227193822,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 68,
+          "at": 340.38613799059567,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 242961.3114417421,
+          "sp_before": 5,
+          "sp_after": 4.5128318867757145,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 69,
+          "at": 343.08528295253905,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 71910.83695016526,
+          "sp_before": 4.5128318867757145,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 368.31004033689334,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1678516.1723332445,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 71,
+          "at": 370.434395789278,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 87683.20149197818,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 72,
+          "at": 370.434395789278,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 73,
+          "at": 370.434395789278,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 74,
+          "at": 370.434395789278,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1234047.187945172,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 370.434395789278,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 496477.48376060766,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 395.0679015817116,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 32810.40507491098,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 77,
+          "at": 399.428819713314,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 78,
+          "at": 399.428819713314,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 166888.5401853556,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 79,
+          "at": 399.428819713314,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 251602.18530617093,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 80,
+          "at": 399.428819713314,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 691241.6483481078,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 81,
+          "at": 408.4633655887148,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 159236.28847320893,
+          "sp_before": 5,
+          "sp_after": 4.175061827137981,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 82,
+          "at": 421.4464760532867,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 862574.4590277362,
+          "sp_before": 4.175061827137981,
+          "sp_after": 4.67022049274411,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 83,
+          "at": 432.1734617541577,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 55187.72366149557,
+          "sp_before": 4.67022049274411,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 84,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 85,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 86,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 87,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 202093.4611965734,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 88,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 255415.36359897873,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 89,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 90,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 91,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1311036.3788710937,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 92,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 93,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 257707.5367583122,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 94,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 294780.7454571671,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 95,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 950142.9381383801,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 96,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 97,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2305028.4602126935,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 98,
+          "at": 476.540593186834,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 266281.61253762624,
+          "sp_before": 5,
+          "sp_after": 4.622484848512906,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 99,
+          "at": 476.540593186834,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.622484848512906,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 100,
+          "at": 476.540593186834,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1160822.4502992711,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 101,
+          "at": 482.7589763956903,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2462726.7246947717,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 102,
+          "at": 493.91252771903737,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 94351.86565025838,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 103,
+          "at": 499.0331388400568,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 29246.99791089881,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 104,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 105,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 206101.0104995171,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 106,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 225070.0124799558,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 107,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 108,
+          "at": 533.771056659699,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 231005.09544603873,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 109,
+          "at": 544.6178207849531,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 107630.96959765037,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "elation_emc",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 47482616.963944346,
+      "per_cycle": [
+        13917032.6549231,
+        8277298.5733902175,
+        9171381.174444754,
+        8776374.22317077,
+        7340530.338015503
+      ],
+      "by_member": [
+        {
+          "member": "emc",
+          "damage": 5289384.125973917,
+          "share": 0.11139622169499167,
+          "actions": {
+            "basic": 0,
+            "skill": 8,
+            "ultimate": 3,
+            "follow_up": 0,
+            "elation_skill": 11
+          },
+          "by_ability": {
+            "ELATION_SKILL": 2416690.1894023395,
+            "EXTRA": 1478029.2594067873,
+            "SKILL": 1352650.3246434894,
+            "BREAK": 42014.35252130233
+          }
+        },
+        {
+          "member": "yaoguang",
+          "damage": 5327404.004461075,
+          "share": 0.11219693321676875,
+          "actions": {
+            "basic": 7,
+            "skill": 3,
+            "ultimate": 3,
+            "follow_up": 0,
+            "elation_skill": 11
+          },
+          "by_ability": {
+            "BASIC": 203028.40759990938,
+            "ELATION_SKILL": 3778414.171305098,
+            "EXTRA": 1345961.4255560683
+          }
+        },
+        {
+          "member": "pearl",
+          "damage": 710701.2097302849,
+          "share": 0.014967608256932254,
+          "actions": {
+            "basic": 8,
+            "skill": 0,
+            "ultimate": 6,
+            "follow_up": 0,
+            "elation_skill": 11
+          },
+          "by_ability": {
+            "BASIC": 305115.70309612586,
+            "BREAK": 60255.304817257296,
+            "ELATION_SKILL": 345330.2018169016
+          }
+        },
+        {
+          "member": "sw",
+          "damage": 36155127.623779014,
+          "share": 0.7614392368313061,
+          "actions": {
+            "basic": 19,
+            "skill": 1,
+            "ultimate": 7,
+            "follow_up": 0,
+            "elation_skill": 14
+          },
+          "by_ability": {
+            "BASIC": 15551623.86107068,
+            "UNIQUE": 10461413.604100833,
+            "BIG_FLIPPING_SWORD": 1016743.5886617842,
+            "EXTRA": 4055701.83704882,
+            "ELATION_SKILL": 4547133.932085327,
+            "BREAK": 63485.8340955132,
+            "SKILL": 459024.9667161144
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 10296.020506814872,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 4,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 391470.69966857205,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 5,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 286752.0314057195,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 6,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2086583.4526806057,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1550746.427836975,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 61.739065964879686,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 534606.7987247547,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 12,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 13,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 572170.0453900427,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 14,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 401721.56165871193,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 15,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1384782.4336913512,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 2.7366255144032916,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 68.07722759811915,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 390570.78076359327,
+          "sp_before": 5,
+          "sp_after": 4.640052920188927,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 82.20165144151224,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1878644.0166789936,
+          "sp_before": 4.640052920188927,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 83.17218980667614,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 35388.86271076712,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 123.47813192975937,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 190637.22510830258,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 21,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 406364.48062381137,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 22,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 343478.39528506954,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 23,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2105993.8941694596,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1121237.2723400758,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 30,
+          "at": 135.15480843584874,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 136.1544551962383,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 225588.2556794791,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 184.1550201684467,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 761454.7648591802,
+          "sp_before": 3,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 185.21719789463904,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 275815.4851461556,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 187.1374270650213,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 32122.940813093002,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 36,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 320577.31192050537,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 37,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 345189.1351847287,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 38,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 199.714409856657,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 807263.4720242157,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 204.23168279435743,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 238693.8258791571,
+          "sp_before": 5,
+          "sp_after": 4.075671536707019,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 239.12004569419392,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 17332.663001516936,
+          "sp_before": 4.075671536707019,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 239.12004569419392,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 239.12004569419392,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 45,
+          "at": 239.12004569419392,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 406012.2591469869,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 46,
+          "at": 239.12004569419392,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 316891.0930607596,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 47,
+          "at": 239.12004569419392,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 884329.0982829682,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 2.7366255144032916,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 246.95626385951874,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 347081.8540070122,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 246.95626385951874,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 246.95626385951874,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2071808.9389848302,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 246.95626385951874,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1452725.7310791134,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy1": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 52,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 53,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 552260.8942383754,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 54,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 408042.22749045864,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 55,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 57,
+          "at": 266.285879808876,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1347362.8269929853,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 58,
+          "at": 272.30891039247655,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 292558.9292839051,
+          "sp_before": 5,
+          "sp_after": 4.081028422506229,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 59,
+          "at": 272.30891039247655,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.081028422506229,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 272.30891039247655,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 716893.148645234,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 2.7366255144032916,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 291.10266432336647,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 187537.0186747699,
+          "sp_before": 5,
+          "sp_after": 4.166535194685544,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 308.69532982439836,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 379259.84063207835,
+          "sp_before": 4.166535194685544,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 317.2979600728847,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1476999.1150490013,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 326.9447510434542,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 65,
+          "at": 326.9447510434542,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1436452.6075976205,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 66,
+          "at": 332.85734976109495,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 67,
+          "at": 332.85734976109495,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 517349.1469513096,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 68,
+          "at": 332.85734976109495,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 368139.43755184824,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 69,
+          "at": 332.85734976109495,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 70,
+          "at": 332.85734976109495,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 71,
+          "at": 332.85734976109495,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1138224.2599435213,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 72,
+          "at": 340.3861379905956,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 311578.4614612605,
+          "sp_before": 5,
+          "sp_after": 4.0762838862979205,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 73,
+          "at": 343.085282952539,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 38723.259932380504,
+          "sp_before": 4.0762838862979205,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 74,
+          "at": 370.43439578927797,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 304532.11906391423,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 383.8694300251036,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 963837.55579501,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 395.06790158171157,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 35717.301963951075,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 77,
+          "at": 395.06790158171157,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 78,
+          "at": 395.06790158171157,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 79,
+          "at": 395.06790158171157,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 470666.93220036296,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 80,
+          "at": 395.06790158171157,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 354464.05302293826,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 81,
+          "at": 395.06790158171157,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 907429.1655311197,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 2.7366255144032916,
+          "debuffed": {}
+        },
+        {
+          "serial": 82,
+          "at": 399.42881971331394,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 83,
+          "at": 399.42881971331394,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 554686.0356162009,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 84,
+          "at": 399.42881971331394,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 409955.4580002439,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 85,
+          "at": 399.42881971331394,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1246498.5578738267,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 2.7366255144032916,
+          "debuffed": {}
+        },
+        {
+          "serial": 86,
+          "at": 405.8588924575955,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 87,
+          "at": 405.8588924575955,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2530153.282343319,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 88,
+          "at": 408.46336558871474,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 207011.57405436874,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 89,
+          "at": 408.46336558871474,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 90,
+          "at": 408.46336558871474,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 91,
+          "at": 419.5778862099097,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 459024.9667161144,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 92,
+          "at": 432.1734617541577,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 332397.2209894025,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 93,
+          "at": 447.0505202108842,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 94,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 95,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 411335.8146192791,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 96,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 319043.1759581579,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 97,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 98,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 99,
+          "at": 466.000289665533,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1614565.01231567,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 100,
+          "at": 476.5405931868339,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 287501.5762902348,
+          "sp_before": 5,
+          "sp_after": 4.18001798680829,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 101,
+          "at": 493.91252771903737,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 320936.302919399,
+          "sp_before": 4.18001798680829,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 102,
+          "at": 493.91252771903737,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 103,
+          "at": 493.91252771903737,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1518030.0214701605,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 104,
+          "at": 499.0331388400568,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 33447.35867138593,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 105,
+          "at": 501.708745850339,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 718314.3028732317,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 106,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 107,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 521481.9764857188,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 108,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 341042.88019048894,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 109,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 110,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 111,
+          "at": 532.5717596177519,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 990511.0501858837,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 112,
+          "at": 544.617820784953,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 264320.8660358876,
+          "sp_before": 5,
+          "sp_after": 4.077635808000447,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "elation_emc",
+      "enemy_count": 5,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 66775551.995696664,
+      "per_cycle": [
+        16865598.534294765,
+        13112060.324604364,
+        15896140.195667332,
+        7272060.369796681,
+        13629692.571333516
+      ],
+      "by_member": [
+        {
+          "member": "emc",
+          "damage": 7849742.184237176,
+          "share": 0.11755413395523935,
+          "actions": {
+            "basic": 0,
+            "skill": 8,
+            "ultimate": 4,
+            "follow_up": 0,
+            "elation_skill": 12
+          },
+          "by_ability": {
+            "ELATION_SKILL": 2688183.6327083013,
+            "EXTRA": 2757076.4904866503,
+            "SKILL": 2278439.0034783348,
+            "BREAK": 126043.057563907
+          }
+        },
+        {
+          "member": "yaoguang",
+          "damage": 9269437.844336167,
+          "share": 0.13881484416532466,
+          "actions": {
+            "basic": 7,
+            "skill": 3,
+            "ultimate": 4,
+            "follow_up": 0,
+            "elation_skill": 12
+          },
+          "by_ability": {
+            "BASIC": 214291.7940400573,
+            "ELATION_SKILL": 6204885.182779331,
+            "EXTRA": 2597020.760342064,
+            "BREAK": 253240.10717471753
+          }
+        },
+        {
+          "member": "pearl",
+          "damage": 1095208.4285934083,
+          "share": 0.016401338451893125,
+          "actions": {
+            "basic": 8,
+            "skill": 0,
+            "ultimate": 6,
+            "follow_up": 0,
+            "elation_skill": 12
+          },
+          "by_ability": {
+            "BASIC": 449374.8843527542,
+            "BREAK": 80340.40642300973,
+            "ELATION_SKILL": 565493.137817644
+          }
+        },
+        {
+          "member": "sw",
+          "damage": 48561163.53852996,
+          "share": 0.7272296834275436,
+          "actions": {
+            "basic": 18,
+            "skill": 2,
+            "ultimate": 6,
+            "follow_up": 0,
+            "elation_skill": 16
+          },
+          "by_ability": {
+            "BASIC": 18349401.35435389,
+            "UNIQUE": 11891049.194513606,
+            "BIG_FLIPPING_SWORD": 1184571.912902137,
+            "EXTRA": 6452617.70017583,
+            "ELATION_SKILL": 9781648.770221101,
+            "BREAK": 57007.68775923634,
+            "SKILL": 844866.9186041218
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 10296.020506814872,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 4,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 593368.6317315237,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 5,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 338689.50920967397,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 6,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2278357.885544018,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 31.189571177503556,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1550746.4278369748,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 61.739065964879686,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 815492.5662960085,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1
+          }
+        },
+        {
+          "serial": 12,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 13,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 916510.0853647005,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 14,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 488065.9436752849,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 15,
+          "at": 66.571469952219,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1431918.3646510013,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 68.07722759811915,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 494105.82116039546,
+          "sp_before": 5,
+          "sp_after": 4.640052920188927,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 82.20165144151224,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1878644.0166789931,
+          "sp_before": 4.640052920188927,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 83.17218980667614,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 35388.86271076712,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 110.47979797979797,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 110.47979797979797,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 123.47813192975937,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 455050.6249753614,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 23,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 696423.5235901215,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 24,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 484507.40907910356,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 25,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2695023.37615705,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 133.142939904438,
+          "cycle": 1,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1335181.8025741766,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 135.15480843584874,
+          "cycle": 1,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 136.1544551962383,
+          "cycle": 1,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 367827.66255278856,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 184.1550201684467,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 758244.6787088399,
+          "sp_before": 3,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 185.21719789463907,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 420868.0947031208,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 187.13742706502134,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 32589.925382878508,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 37,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 607989.0123884014,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 38,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 418046.1566757528,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 39,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 189.39393939393938,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1073699.624559037,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 199.71440985665703,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 43,
+          "at": 199.71440985665703,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 879813.5941519947,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 44,
+          "at": 199.71440985665703,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 543627.525179825,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 45,
+          "at": 199.71440985665703,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1184896.0582151185,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 204.23168279435745,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 537386.5013257394,
+          "sp_before": 5,
+          "sp_after": 4.17589598593525,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 220.95959595959596,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.17589598593525,
+          "sp_after": 4.17589598593525,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 220.95959595959596,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2408618.9484166163,
+          "sp_before": 4.17589598593525,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 220.95959595959596,
+          "cycle": 2,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 220.95959595959596,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1089756.6720202349,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 225.10239557874547,
+          "cycle": 2,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2648558.105060302,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy4": 1
+          }
+        },
+        {
+          "serial": 52,
+          "at": 239.12004569419395,
+          "cycle": 2,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 34979.91044685253,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 246.95626385951877,
+          "cycle": 2,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 472985.5173696472,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 266.2858798088761,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 55,
+          "at": 266.2858798088761,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 690975.5450018067,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 56,
+          "at": 266.2858798088761,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 482053.819119734,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 57,
+          "at": 266.2858798088761,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 58,
+          "at": 272.30891039247666,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 317841.3119707828,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 59,
+          "at": 276.1144758427542,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 748574.8988156009,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 60,
+          "at": 291.1026643233666,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 61,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 62,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 63,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 64,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 2,
+          "sp_after": 2,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 65,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 799897.5671198813,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 66,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 401564.544630858,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 67,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1154168.2564751878,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 68,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2127413.077652364,
+          "sp_before": 3,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 69,
+          "at": 296.470665375277,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1393161.6565668047,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 70,
+          "at": 308.69532982439847,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 756874.7242528241,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy4": 1
+          }
+        },
+        {
+          "serial": 71,
+          "at": 332.85734976109507,
+          "cycle": 3,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 72,
+          "at": 332.85734976109507,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 890343.9266680491,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 73,
+          "at": 332.85734976109507,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 482792.5295410911,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 74,
+          "at": 332.85734976109507,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1369021.2427269288,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 75,
+          "at": 340.3861379905958,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 489083.38792426273,
+          "sp_before": 5,
+          "sp_after": 4.681522025217798,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 76,
+          "at": 340.3861379905958,
+          "cycle": 3,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.681522025217798,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 77,
+          "at": 340.3861379905958,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1213538.2274909983,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 78,
+          "at": 343.08528295253916,
+          "cycle": 3,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 38723.259932380504,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 79,
+          "at": 347.48274563928567,
+          "cycle": 3,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2540112.2197778067,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 80,
+          "at": 370.43439578927814,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 437354.39111281675,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 81,
+          "at": 395.06790158171174,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 30660.14414256811,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 82,
+          "at": 398.4948259032944,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 405045.50375192007,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 83,
+          "at": 399.4288197133141,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 84,
+          "at": 399.4288197133141,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 668793.6881043031,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 85,
+          "at": 399.4288197133141,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 437830.241441114,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 86,
+          "at": 399.4288197133141,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 87,
+          "at": 408.46336558871496,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 289304.77132772096,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 88,
+          "at": 432.1734617541578,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 354885.0421295117,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 89,
+          "at": 432.1734617541578,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 90,
+          "at": 432.1734617541578,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 91,
+          "at": 432.1734617541578,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1547615.1571370931,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 92,
+          "at": 432.1734617541578,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 891005.7045433361,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy2": 1,
+            "enemy3": 1
+          }
+        },
+        {
+          "serial": 93,
+          "at": 447.0505202108843,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 94,
+          "at": 447.0505202108843,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 95,
+          "at": 447.0505202108843,
+          "cycle": 4,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 96,
+          "at": 447.0505202108843,
+          "cycle": 4,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 649318.8987529624,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 97,
+          "at": 447.0505202108843,
+          "cycle": 4,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 437836.47000272875,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 98,
+          "at": 447.0505202108843,
+          "cycle": 4,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1122410.3573506125,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 99,
+          "at": 466.0002896655331,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 100,
+          "at": 466.0002896655331,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 786029.3364016654,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 101,
+          "at": 466.0002896655331,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 482592.29926257057,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 102,
+          "at": 466.0002896655331,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1493309.069287491,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {}
+        },
+        {
+          "serial": 103,
+          "at": 476.5405931868341,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 541141.742736963,
+          "sp_before": 5,
+          "sp_after": 4.649664659368344,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 104,
+          "at": 483.1855420181665,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2130558.650632791,
+          "sp_before": 4.649664659368344,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 105,
+          "at": 484.5423212046894,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 106,
+          "at": 484.5423212046894,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "pro_gamer_move",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 107,
+          "at": 493.9125277190375,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "imagenate",
+          "kind": "basic",
+          "damage": 489807.90952193807,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 108,
+          "at": 493.9125277190375,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 109,
+          "at": 493.9125277190375,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 110,
+          "at": 493.9125277190375,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 2227710.3552019247,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 111,
+          "at": 493.9125277190375,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1052134.0106483805,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 112,
+          "at": 499.0331388400569,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 104007.98725342924,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 113,
+          "at": 532.5717596177522,
+          "cycle": 5,
+          "actor": "pearl",
+          "action": "dissolve_reason",
+          "kind": "elation_skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 114,
+          "at": 532.5717596177522,
+          "cycle": 5,
+          "actor": "yaoguang",
+          "action": "let_thy_fortune_burst",
+          "kind": "elation_skill",
+          "damage": 803327.9246850671,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 115,
+          "at": 532.5717596177522,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "did_i_stutter",
+          "kind": "elation_skill",
+          "damage": 503672.8120722815,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {
+            "enemy1": 1,
+            "enemy2": 1,
+            "enemy3": 1,
+            "enemy4": 1,
+            "enemy5": 1
+          }
+        },
+        {
+          "serial": 116,
+          "at": 532.5717596177522,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "honkai_dmg_demo",
+          "kind": "elation_skill",
+          "damage": 1126225.941298035,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3.6892799999999992,
+          "debuffed": {
+            "enemy1": 1
+          }
+        },
+        {
+          "serial": 117,
+          "at": 544.6178207849533,
+          "cycle": 5,
+          "actor": "emc",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 447397.88743359124,
+          "sp_before": 5,
+          "sp_after": 4.620283795832684,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 118,
+          "at": 544.9246079830463,
+          "cycle": 5,
+          "actor": "sw",
+          "action": "alpha_wolf_instant",
+          "kind": "basic",
+          "damage": 1441776.6448973655,
+          "sp_before": 4.620283795832684,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        }
+      ]
     }
   ],
   "comparison": {
     "baseline": "elation",
-    "ratios": []
+    "ratios": [
+      {
+        "team": "elation_emc",
+        "enemy_count": 1,
+        "ratio": 0.8701647098264625
+      },
+      {
+        "team": "elation_emc",
+        "enemy_count": 3,
+        "ratio": 0.782925326256215
+      },
+      {
+        "team": "elation_emc",
+        "enemy_count": 5,
+        "ratio": 0.8290579906717196
+      }
+    ]
   },
   "warnings": []
 }
