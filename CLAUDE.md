@@ -85,7 +85,7 @@ it garbled a U+FEFF in load.ts once). The Bash tool turns a doubled backslash in
 - Engine: real stages (HP / death / waves / Voracity / boss phases / enemy mechanics as data primitives), PF / AS rules and
   scoring (`src/modes/`), Cacophony / Finality's Axiom as data (`data/stage-buffs/`). Suite fully green.
 - Anchors (ledger; error bars in `optimizer/objective.ts` `errorBar`, MoC from the table `MOC_ANCHORS`): AS n1 +0.7%, n2 −9.8% (after ledger 56:
-  Tenacious Resolve; open, AS9); MoC Phainon [+1, +3] cycles, Elation [−2, 0]; PF n1 Elation: sim ~1 cycle slow (ledger P29 / 67: the I1
+  Tenacious Resolve; open, AS9); MoC Phainon [0, +1] cycles (re-derived after the Judge's 4 toughness layers, ledger 84), Elation [−2, 0]; J3 (The Herta + DHPT) sim = game (cycle 11, ledger 84); PF n1 Elation: after the Pearl proc fix (ledger 75) sim ~7% slow (was ~1 cycle; ledger P29 / 67: the I1
   recording; enemy death passives now modelled, gap still open: photo rating, Aha Instant size); other teams unanchored (nominal bars).
 - J1 character screens matched exactly (P32); a practice run lost Rin to single-target hits the sim spreads by aggro (ledger 68).
 - All in-game test sessions A–F are done; `framework/validation/test-plan.md` lists what is left.
