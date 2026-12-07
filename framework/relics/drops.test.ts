@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
-  FOUR_LINE_CHANCE, MAIN_ODDS, SLOTS, SUB_WEIGHT, domainOfSet, drawDomainDrop, drawSetDrop, drawStratumDrop, dropStrata, loadDomains,
+  FOUR_LINE_CHANCE, MAIN_ODDS, SLOTS, SUB_WEIGHT, domainOfSet, drawDomainDrop, drawSetDrop, drawStratumDrop, dropStrata, loadDomains, withFeetSpd,
   randomRelic, rng, setShares,
 } from './drops.ts'
 
@@ -187,6 +187,19 @@ test("dropStrata: every domain's strata sum to 1 and equal set share x slot shar
   assert.ok(Math.abs(body.p - 0.5 * 0.25 * 0.1) < 1e-15)
   const err = dropStrata(byId('planar-1012')).find(x => x.slot === 'Link Rope' && x.main === 'Energy Regeneration Rate' && x.setIndex === 0)!
   assert.ok(Math.abs(err.p - 0.5 * 0.5 * 0.05) < 1e-15)
+})
+
+test('withFeetSpd: Feet SPD at q, the rest equal; dropStrata with other odds still sums to 1 (FD5 sensitivity)', () => {
+  const o = withFeetSpd(0.10)
+  assert.deepEqual(o.Feet.map(([k]) => k), MAIN_ODDS.Feet.map(([k]) => k))
+  assert.ok(Math.abs(o.Feet.find(([k]) => k === 'SPD')![1] - 0.10) < 1e-15)
+  assert.ok(Math.abs(o.Feet.find(([k]) => k === 'HP')![1] - 0.30) < 1e-15)
+  assert.equal(o.Body, MAIN_ODDS.Body) // other slots untouched
+  assert.ok(Math.abs(MAIN_ODDS.Feet.find(([k]) => k === 'SPD')![1] - 0.124) < 1e-15) // MAIN_ODDS itself unchanged
+  const st = dropStrata(byId('cavern-1204'), withFeetSpd(0.14))
+  assert.ok(Math.abs(st.reduce((a, x) => a + x.p, 0) - 1) < 1e-12)
+  assert.ok(Math.abs(st.find(x => x.slot === 'Feet' && x.main === 'SPD' && x.setIndex === 0)!.p - 0.5 * 0.25 * 0.14) < 1e-15)
+  assert.throws(() => withFeetSpd(1), /must be in/)
 })
 
 test('dropStrata agree with drawDomainDrop: stratum frequencies over seeded drops match their p', () => {

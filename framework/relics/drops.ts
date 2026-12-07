@@ -16,7 +16,8 @@
  *   setShares(domain), slotShares(domain) the per-set / per-slot split of a domain's drops (each sums to 1)
  *   drawDomainDrop(r, domain, uid)        one 5-star drop: { set, setIndex, slot, initialLines, relic }
  *   drawSetDrop(r, domain, setIndex, uid) the same, conditioned on the set (value = sum over sets of share x part)
- *   dropStrata(domain)                    every (set, slot, main stat) a drop can be, with its probability (sums to 1)
+ *   dropStrata(domain[, mainOdds])        every (set, slot, main stat) a drop can be, with its probability (sums to 1)
+ *   withFeetSpd(q)                        MAIN_ODDS with another Feet SPD chance (sensitivity, FD5)
  *   drawStratumDrop(r, domain, setIndex, slot, main, uid)  a drop conditioned on its stratum (lines and rolls random)
  *   FIVE_STARS_PER_RUN[kind]              expected 5-star relics per run at max Equilibrium
  */
@@ -177,13 +178,22 @@ export function drawDomainDrop(r: () => number, domain: Domain, uid: string): Dr
 /** One stratum of a domain's drops: set x slot x main stat, with its probability (setShares x slotShares x MAIN_ODDS). */
 export interface DropStratum { setIndex: number, set: DomainSet, slot: string, main: string, p: number }
 
-/** Every (set, slot, main stat) a drop of the domain can be, with its probability; they sum to 1. Lines and rolls stay random. */
-export function dropStrata(domain: Domain): DropStratum[] {
+/**
+ * Every (set, slot, main stat) a drop of the domain can be, with its probability; they sum to 1. Lines and rolls stay random.
+ * `mainOdds` (default MAIN_ODDS): other main-stat odds for a sensitivity check (e.g. `withFeetSpd(0.10)`, assumption FD5).
+ */
+export function dropStrata(domain: Domain, mainOdds: Record<string, Array<[string, number]>> = MAIN_ODDS): DropStratum[] {
   const slots = slotShares(domain)
   return setShares(domain).flatMap((s, setIndex) => slots.flatMap(({ slot, share }) => {
-    if (!MAIN_ODDS[slot]) throw new Error(`${domain.id}: no main-stat odds for slot ${slot}`)
-    return MAIN_ODDS[slot].map(([main, pm]) => ({ setIndex, set: { id: s.id, name: s.name }, slot, main, p: s.share * share * pm }))
+    if (!mainOdds[slot]) throw new Error(`${domain.id}: no main-stat odds for slot ${slot}`)
+    return mainOdds[slot].map(([main, pm]) => ({ setIndex, set: { id: s.id, name: s.name }, slot, main, p: s.share * share * pm }))
   }))
+}
+
+/** MAIN_ODDS with Feet SPD at `q` and HP% / ATK% / DEF% sharing the rest equally (assumption FD5's sensitivity: 10% and 14%). */
+export function withFeetSpd(q: number): Record<string, Array<[string, number]>> {
+  if (!(q > 0 && q < 1)) throw new Error(`Feet SPD odds ${q}: must be in (0, 1)`)
+  return { ...MAIN_ODDS, Feet: MAIN_ODDS.Feet.map(([k]) => [k, k === 'SPD' ? q : (1 - q) / 3] as [string, number]) }
 }
 
 /** One 5-star drop conditioned on its stratum: 4 lines with FOUR_LINE_CHANCE, then randomRelic with the main stat fixed. */
