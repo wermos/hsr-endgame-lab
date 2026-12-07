@@ -74,13 +74,19 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
   const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(keysOf(ctx, from).map(k => [`${to}/${splitKey(k)[1]}`, b[k]]))
   const candidatesOf = (b: Build, i: number): Array<{ entry: number, b: Build }> => [{ entry: i, b }, ...(alts.get(i) ?? []).map(j => ({ entry: j, b: moved(b, i, j) }))]
   const choice = new Map<string, number>()
+  /**
+   * The scales a node's setting is chosen on (`setChoiceScales`; default every scale). Every build of a node must be compared on
+   * the SAME scales: the baselines run at every scale, a placement only at its node's own, so choosing each on whatever it ran
+   * let a no-change build pick another setting than its baseline (setceiling.ts self-test, 2026-12-07: PF n1, 40 points).
+   */
+  let choiceAt: ((i: number) => number[]) | undefined
   const choose = (b: Build, i: number): { entry: number, b: Build } => {
     const cands = candidatesOf(b, i)
     if (cands.length === 1) return cands[0]
     const ck = keyOf(b, -1, i)
     let c = choice.get(ck)
     if (c === undefined) {
-      const at = scales.map((_, si) => si).filter(si => cands.every(x => cache.has(keyOf(x.b, si, x.entry))))
+      const at = (choiceAt?.(i) ?? scales.map((_, si) => si)).filter(si => cands.every(x => cache.has(keyOf(x.b, si, x.entry))))
       c = bestSettingIndex(cands.map(x => at.map(si => cache.get(keyOf(x.b, si, x.entry))!).map(e => (e.error ? -Infinity : e.sum))))
       if (at.length) choice.set(ck, c)
     }
@@ -110,6 +116,8 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
     /** The ctx entry (setting) `teamEval` uses for this build on node entry `i`. */
     settingEntry: (b: Build, i: number) => choose(b, i).entry,
     addRelic: (r: ScanRelic) => { extra.set(r._uid!, r) },
+    /** Choose every build's node setting on `f(entry)` scale indexes only (the node's own scales); forgets earlier choices. */
+    setChoiceScales: (f: (i: number) => number[]) => { choiceAt = f; choice.clear() },
     close: () => pool.close(),
   }
 }
@@ -305,6 +313,10 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const unit = m.objective === 'av' ? 'AV' : 'pts'
     noiseRows.push(`${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id}: jitter ${jit.toFixed(1)} ${unit}; detectable gain ${md5.toFixed(1)} ${unit} at ${std.length} scales vs the 1% bar ${bar.toFixed(1)}${noisy ? ` -> NOISY: ${scales.length} scales, detectable ${minDetectable(jit, scales.length, noiseK).toFixed(1)} ${unit}` : ''}`)
   })
+  // From here every build of a node (baseline, placements, set-bonus probes) picks its setting on the node's own scales, so a
+  // placement and its baseline are compared like with like; the roster values are recomputed under that rule.
+  judge.setChoiceScales(idxOf)
+  for (const m of modes) m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0))))
   log(`  noise rule: a gain counts when mean > ${noiseK} x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= ${(100 * minRel).toFixed(0)}% of the roster; noisy nodes run ${scales.length} scales (--scales-noisy):`)
   for (const r of noiseRows) log(`    ${r}`)
   log(`  MoC counted as: ${getMocScore()} (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements ${allowSpd ? 'INCLUDED (--allow-spd-lowering)' : 'left out of the value (reported apart; --allow-spd-lowering to include)'}`)
