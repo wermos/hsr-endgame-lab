@@ -1,11 +1,11 @@
 // node --test objective.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleSegments, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, MOC_ANCHORS, nodeChanges, pruneRuns, waveClearsOf, OVER_TARGET, PENALTY, rankAssignments,
-  rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeChange, type NodeResult, type StageOutcome,
+  rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, SCORE_STARWARD, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeChange, type NodeResult, type StageOutcome,
 } from './objective.ts'
 
 const cleared = (at: number, extra: Partial<StageOutcome> = {}): StageOutcome => ({
@@ -451,4 +451,18 @@ test('nodeChanges: settings compared with the step-1 settings of the baseline; a
   assert.equal(verdict('moc', same).rule, 'noise')
   // A team change is a swap whatever the settings.
   assert.equal(nodeChanges({ fromTeams: ['a'], toTeams: ['b'], fromSettings: ['x'], toSettings: ['x'], from: [1], to: [1], relics: [false] })[0].swapped, true)
+})
+
+// Review-harsh F-30: the Starward lines are copied here, in NouSR's mode.ts STARWARD and in the node-3 stage files; NouSR's
+// starward.test.ts pins STARWARD to the files, this pins SCORE_STARWARD to them, so a new period's lines cannot drift in silence.
+test('SCORE_STARWARD equals the node-3 stage files of NouSR (score_targets, score_targets_special)', () => {
+  const dir = join(import.meta.dirname, '../../tools/nousr/data/stages')
+  const files = readdirSync(dir).filter(f => /^(pf|as)-.*-node3\.json$/.test(f))
+  assert.ok(files.some(f => f.startsWith('pf-')) && files.some(f => f.startsWith('as-')), 'node-3 files of both modes')
+  for (const f of files) {
+    const mode = f.slice(0, 2) as 'pf' | 'as'
+    const block = JSON.parse(readFileSync(join(dir, f), 'utf8').replace(/^﻿/, ''))[mode] as { score_targets: { value: number }[], score_targets_special: { value: number }[] }
+    assert.deepEqual(block.score_targets.map(t => t.value), [...SCORE_STARWARD[mode].lines], `${f}: lines`)
+    assert.deepEqual(block.score_targets_special.map(t => t.value), [SCORE_STARWARD[mode].prismatic], `${f}: Prismatic`)
+  }
 })
