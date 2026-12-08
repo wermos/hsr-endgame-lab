@@ -98,6 +98,7 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 4. **TH-D:** a freshly respawned enemy's Interpretation before The Herta acts. **Expected:** 1.
 
 ## Not urgent
+- **IG-AHA1 Aha Instant vs a boss phase change (ledger 114):** in any Elation run where an Aha Instant empties a boss's HP bar BEFORE its last Elation Skill: after the bar refills, do the remaining Elation Skills fire before the boss's Phase II entrance (banner, buffs, actions)? K3 showed the case where the last Skill emptied it (the boss waited for the Instant).
 - **TG1 Tengoku@Livestream timing (ledger 106):** in an Archer turn that starts with Tengoku off, Skills 1-3 on one broken target: NouSR gives the +32% to the Skill whose Skill Point use takes the turn to 3; the AS node 2 recording suggests it comes one Skill later (240,521 -> 338,922 = x1.409 vs the kernel's x1.332 stack step). Predicted ratios if the recording is right: Skill 2 / Skill 1 = x1.497, Skill 3 / Skill 2 = x1.406. Any Archer + Tengoku clip with damage numbers answers it.
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
   edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
