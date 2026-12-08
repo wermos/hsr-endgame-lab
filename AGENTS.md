@@ -126,7 +126,8 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
 - **K5. Independent review for every new kit** (and for a substantial rewrite): a fresh agent gets only the game text,
   data and code, not the author's notes, and writes `framework/validation/review-<kit>.md` (model:
   `review-herta-1013.md`: sources, a findings table with game text / code / verdict / severity / IN-GAME CHECK). Each
-  finding is fixed with a test or recorded as an assumption; the result gets a ledger row. *Why: the author's reading
+  finding is fixed with a test or recorded as an assumption; the result gets a ledger row. The procedure is the `kit-review`
+  skill (`.claude/skills/kit-review/SKILL.md`, standards S10). *Why: the author's reading
   anchors the author's tests.*
 - **K6. Account settings are inputs, not code:** buffed versions via `ability_version`, eidolons and light cones from the
   export, and every scenario member `"levels": "max"` (max traces rule, user 2026-12-04). *Why: one account, one truth.*
