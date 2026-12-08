@@ -57,6 +57,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   but wants the maths to pick teams and flex sustains.
 - Targeting default (highest-hp) is an assumption to measure: report the sensitivity (team x stage x targeting) before trusting
   it; if it matters, search it and output a per-step playbook (stages: sensitivity <= 1 cycle so far, AS n2 is the exception).
+- Fail fast (2026-12-08): an invalid number (NaN, infinite, negative multiple or price) stops the engine with an error rather
+  than dealing 0 silently (NouSR DESIGN.md "Fail fast on invalid numbers", ledger 112).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Git (2026-12-05): commit at logical checkpoints, never push (the user publishes); history rewrites are allowed on the user's
   repos but never change author / committer dates. Details: AGENTS.md §9.
