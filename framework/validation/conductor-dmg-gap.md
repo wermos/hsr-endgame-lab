@@ -8,6 +8,10 @@ Silver Wolf LV.999 Final Hit, the Conductor takes 0.857x the damage NouSR gives 
 does not offset it. With Yao Guang's Ultimate RES PEN 20% up, the RES reading gives 1 - (0.5 - 0.2) = 0.70 where the game gives
 0.5 x 1.2 = 0.60. 0.60 / 0.70 = **0.857**.
 
+**Round 2 (section 8)** adds the review's fixes: Steadfast is lost for the rest of the phase after a break (CD-R2), and the other
+reductions are now multiplied (CD-R3). It also gives the final numbers against the parent's stored results. Sections 3 and 4 are the
+first round.
+
 ## 1. Config evidence (datamine 957e082, `.gamedata-full/`)
 
 1. `Config/ConfigCharacter/Monster/Monster_W5_Pam_00_Config_IF.json`: the dynamic value `-892481826` is `SkillParam SkillEX01 Index 0`.
@@ -53,8 +57,9 @@ against a member it is 142,562. Their ratio is **2.333 = 0.70 / 0.30**:
 - The control Basic ATK, which was 0.87 in absolute terms, now matches within the 310's floor rounding.
 - **What is left over is common to all targets, not the Conductor's.** After the fix, the Godmode Final Hit is game / sim 1.095 on the
   Conductor (11,023 / (11,741 x 0.857)) and 1.095 on the members (45,929 / 41,930). The same holds in #2 (1.090 / 1.090). This is an
-  attacker-side factor in the reader's assumed Godmode state. It belongs with SW4 (the Hidden MMR factor, being fixed on
-  `sw4-mmr-factor`), not with this gap.
+  attacker-side factor (or a factor on every target) in the reader's assumed Godmode state, and it also shows on the Great Boon (1.42 =
+  1.09 x 1.3). **It stays open as its own item** (correction, review CD-R4): SW4 scales the boxes and the Great Boon, but the Final Hit
+  already had the Hidden MMR factor, so SW4 does not explain it.
 - **Second effect: the RES cap.** Fribbels clamps RES at 90% (`damageCalculator.ts`: `min(0.90, ...)`). Under the old reading, a hit
   of a resisted element (e.g. Ice: RES 0.6 + 0.5 = 1.1) was capped to x0.10. The game gives x0.40 x 0.5 = 0.20. Off-element teams were
   underrated 2x on the bosses. This is why The Herta / Anaxa and Archer go up on node 3.
@@ -121,7 +126,7 @@ same amounts (9402ffd itself left AS unchanged).
   RES PEN gets slower (elation-team +19 AV).
   - `as-user-run-node1` stays at 233.7 AV (game ~253). Its kill is gated by the break and the Pommy timing, not the damage price.
   - The K3 figure (~259 AV vs ~253) was not re-run here: its scenario file is gone from the scratchpad.
-  - What remains of the n1 gap is outside this item: SW4 / the 1.095 common factor, and the Pommy timing.
+  - What remains of the n1 gap is outside this item: the open 1.095 common factor (not SW4, CD-R4), and the Pommy timing.
 - **The node 2 anchor gets much worse: 2,990 → 1,265 (game 3,293).** The trace (scratchpad `conductor/n2-base.txt` / `n2-after.txt`):
   - The Archer team has about 24% RES PEN inside the kernel, so its damage on the Guide drops to 0.84x. Up to the first break this is
     the only change.
@@ -140,19 +145,31 @@ same amounts (9402ffd itself left AS unchanged).
    re-anchor node 2.
 2. **Steadfast's broken state.** +100% as AllDamageTypeTakenRatio (DMG taken, added to the other Vulnerabilities) is the config reading.
    No recording has a hit on the same boss before and after a break with the same buffs.
-3. **The common 1.095** on SW's Godmode Final Hit (both targets). Goes with SW4 on `sw4-mmr-factor`.
-4. **Lead, not a recorded miss: the other enemy reductions.** Three enemy reductions are still injected as kernel `FINAL_DMG`, which
-   the kernel adds to the kits' own FINAL_DMG: the members' Forcefield 75% (`tally-state`), `super-armor`, and `charge-state`. The game
-   multiplies AllDamageReduce. The two readings agree while no kit adds FINAL_DMG inside the kernel (true for the KC3 team: its members'
-   prices fit). PF Surging Grit's FINAL_DMG is the one in-tree case where they could interact (not on these stages).
+3. **The common 1.095** on SW's Godmode Final Hit (both targets, and the Great Boon). Open, its own item: SW4 does not explain it
+   (CD-R4).
+4. **The other enemy reductions** (the lead raised here): done in round 2 (CD-R3, section 8).
 
 ## 6. For the ledger / assumptions (not edited here: the main checkout's ledger has other uncommitted work)
 
-- Ledger row: "Steadfast Safeguard = AllDamageReduce (x0.5 outside RES), not RES +50%. Config chain as in section 1. Recording
-  23.48.25: Conductor / member 0.2400 / 1.1200 exactly. NouSR conductor-dmg 4fce89a, merged 347dcb3. 7/7 mutations. AS n1 elation
-  3,712 → 3,693, node 3 off-element teams up, user node 2 anchor 2,990 → 1,265 (open)." Status: ✅ fixed (config + recording); ❌ node 2
-  anchor.
-- assumptions.md AS2: "RES vs a plain DMG reduction" is settled (DMG reduction). The broken +100% and the 150% delay are still open.
+Updated after round 2 (section 8); the numbers are the final branch tip fac7ba6 against the parent's stored results.
+
+- **Ledger row (draft):** "Steadfast Safeguard = AllDamageReduce, not RES +50%.
+  - Config chain: `MMonster_W2_Cocolia_00_IF_SuperArmorController` → `MCommon_SuperArmor_IF` StackProperty AllDamageReduce. All three
+    3023 bosses use it.
+  - Recording 23.48.25: Conductor / member 0.2400 / 1.1200 exactly. The control Basic now fits within 1%.
+  - Lost at the break for the rest of the phase (OnBeingBreak removes it, OnEndBreak does not re-add it, back at full HP: CD-R2).
+  - Side effect, config only: the 90% RES cap no longer applies to it. Off-element hits on the bosses double (x0.10 → x0.20; CD-R5,
+    IN-GAME CHECK).
+  - The tally-state / super-armor / charge-state reductions moved to FINAL_DMG_MULTIPLY (CD-R3): no number moved.
+  - NouSR conductor-dmg 4fce89a + 8e98189 + fac7ba6 (merged with 2937c16). Mutations 7/7 + 7/7.
+  - AS against the parent's stored results (dc9d4b3, = NouSR 2937c16): 14 AS scenarios move, nothing else.
+    - User node 1 anchor unchanged: 3,766 / 233.7 AV (game 3,747 / ~253). elation-team-as-node1 unchanged at 3,741 / 258.6 AV.
+    - archer n3 2,105 → 2,301; herta-anaxa n3 2,177 → 2,364; phainon n1 1,756 → 1,214 (cascade, section 8).
+    - User node 2 anchor 2,990 → 1,265 (4 downed; game 3,293): open, CD-R1 (the ledger 47 hit -15.1%)."
+  - Status: ✅ fixed (config + recording); ❌ node 2 (CD-R1); IN-GAME CHECKs CD-R2 / CD-R5.
+- **assumptions.md AS2:** "RES vs a plain DMG reduction" is settled (DMG reduction). New, from config: lost until the next phase after
+  a break. Still open: the broken +100% and the 150% delay.
+- **Separate item:** the common 1.09 on SW's Godmode Final Hit and the Great Boon stays open; SW4 does not explain it (CD-R4).
 
 ## 7. Housekeeping warning
 
@@ -161,3 +178,70 @@ While this ran, another session's `git worktree remove --force .../HSR-wt/nousr-
 (permission denied), so I reported it to the main conversation. My worktree has the same junctions: `node_modules`, the four `.gamedata*`
 dirs, and `vendor/hsr-optimizer/node_modules`. **Remove them first** (`cmd /c rmdir <junction>` removes only the link), then
 `git worktree remove`.
+
+## 8. Round 2: the review's fixes (review-sw4-conductor.md CD-R2..R5; 2026-12-08)
+
+`conductor-dmg` now merges `hsr-framework` **2937c16** (DP1 + SW4; ddd7fc3, no conflicts). On top of it:
+- **8e98189: CD-R2 and CD-R5.**
+  - **The change.** Steadfast Safeguard is lost at the Boss's break for the rest of the phase.
+  - **Config.** In `MMonster_W2_Cocolia_00_IF_SuperArmorController`:
+    - OnBeingBreak removes `MCommon_SuperArmor_IF` and adds `MCommon_SuperArmorBreak_IF`;
+    - OnEndBreak removes only the Break modifier;
+    - `MCommon_SuperArmor_IF` comes back only at OnCreate and OnHPChange with `ByCompareHPRatio Equal 1`.
+  - **Code.** `ApocalypticShadowRun.steadfastLost` is set at the Boss's break. It is cleared when its HP is refilled (`enemyPhaseChanged`;
+    also `enemyRevived`, which covers the `phaseRefill` fallback and a Voracity revive, both of which restore full HP).
+  - **States.** Unbroken without the flag: x0.5. Broken: +100%. Recovered in the same phase: neither.
+  - **Test.** `modes.test.ts`: a SPD-100 Boss breaks and recovers inside phase 1; every hit is checked against the rule, the recovered
+    window is x1, and phase 2 starts at x0.5.
+  - **Docs.** `docs/in-game-checks.md` has the CD-R2 check and the RES-cap side effect (CD-R5).
+- **fac7ba6: CD-R3.** The three other enemy reductions now use `FINAL_DMG_MULTIPLY` instead of being terms of the kernel's FINAL_DMG sum.
+  All three are AllDamageReduce in the configs:
+  - the Daybreak members' Forcefield (`tally-state`);
+  - the Arms' super armor (`super-armor`);
+  - the Guide's charge state (`charge-state`).
+  - **Tests.** One per primitive, each against a kernel that carries a kit's own +100% final DMG (multiplied 1,000 / 500 / 200 vs summed
+    1,500 / 1,250 / 1,100).
+- **Mutations: 7/7 caught** (scratchpad `conductor/mutate2.py`):
+  - CD-R2: flag never set; flag ignored; flag never reset; reset only on a phase change;
+  - CD-R3: each of the three primitives back to FINAL_DMG.
+- **Checks:** typecheck clean, suite **197 files / 3,233 tests** green, build OK.
+
+**`run.cjs --check` against the parent's stored results.** The parent moved on: dc9d4b3 now holds the stored results for NouSR 2937c16;
+11dcc98 has 836ca51.
+- 2937c16 alone matches dc9d4b3 exactly (41 / 41).
+- **The branch tip moves exactly the 14 AS scenarios against dc9d4b3; the other 27 are the same.**
+- Against 11dcc98, 21 differ: the same 14, plus 7 Elation MoC / PF / damage scenarios that SW4 moved (not this branch).
+- **CD-R3 alone** (8e98189 → fac7ba6) moves no number. Three node 2 results differ only in floating-point dust (about 1e-16 relative:
+  0.1 computed as 1 - 0.9 inside the kernel vs as a factor after it).
+
+| Scenario | Team | Stored (dc9d4b3 = 2937c16) | conductor-dmg fac7ba6 |
+|---|---|---|---|
+| as-user-run-node1 (anchor; game 3,747, ~253 AV) | elation | 3,766 (233.7 AV) | 3,766 (233.7 AV) |
+| elation-team-as-node1 | elation | 3,741 (258.6 AV) | 3,741 (258.6 AV) |
+| phainon-team-as-node1 | phainon_dhpt_sunday_sparkle | 1,756 (87.8%) | **1,214 (60.7%)** |
+| archer-team-as-node1 | archer_fuxuan | 86 (4 downed) | 72 (4 downed) |
+| herta-anaxa-as-node1 | herta_anaxa | 8 (4 downed) | 10 (4 downed) |
+| as-user-run-node2 (anchor; game 3,293, ~707 AV) | archer_hyacine | 2,990 (1,009.3 AV) | **1,265 (63.3%, 4 downed)** |
+| herta-anaxa-as-node2 | herta_anaxa | 2,647 (1,352.4 AV) | **2,129 (1,870.3 AV, 1 downed)** |
+| phainon-team-as-node2 | phainon_dhpt_sunday_sparkle | 2,010 (1,989.5 AV) | 2,056 (1,943.5 AV) |
+| archer-team-as-node2 | archer_fuxuan | 311 | 290 |
+| elation-team-as-node2 | elation | 3,400 (599.2 AV) | 3,400 (599.2 AV) |
+| archer-team-as-node3 | archer_fuxuan | 2,105 (1,894.6 AV) | **2,301 (1,698.2 AV)** |
+| herta-anaxa-as-node3 | herta_anaxa | 2,177 (1,822.7 AV) | **2,364 (1,635.4 AV)** |
+| elation / phainon as-node3 | | 3,733 / 3,297 | the same |
+
+- **AS anchors.**
+  - Node 1: the user's run is unchanged (sim 233.7 AV vs game ~253; the open 1.09 and the Pommy timing remain).
+  - Node 2: void until CD-R1 (the ledger 47 Ultimate prices -15.1% under this branch). The coordinator's separate node 2 investigation
+    owns it.
+  - Node 3: no recorded anchor.
+- **Phainon node 1 (1,756 → 1,214) is a cascade, not CD-R2 pricing.** Traced:
+  - with CD-R2 the recovered window (886 → 995 AV) is priced x1, so phase 2 comes earlier (995.6 vs 1,061.7 AV);
+  - phase-2 pricing is identical in both builds (x0.5 until a break);
+  - but entering phase 2 at a different point of Phainon's transformation cycle, the team never breaks the phase-2 bar (1.75x) before
+    the timer: 2.0M damage on the Boss in phase 2 instead of 13.2M.
+  - This is a team x stage sensitivity worth knowing before trusting a single Phainon AS run.
+- **Off-element gains** (archer / herta-anaxa node 3) are the RES-cap side effect (CD-R5): config-backed, not yet seen in game.
+- **Left to the separate node 2 investigation:** CD-R1.
+- **Housekeeping.** The datamine dirs are back (restored after section 7). Following the instruction, no worktree was removed. The
+  worktree's scratch files (dist copies, a trace test) were deleted. It holds only the branch and its junctions.
