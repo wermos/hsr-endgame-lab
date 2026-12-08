@@ -49,7 +49,17 @@ Record each attempt through the results screen ("Cycles Used"), or up to where y
    - **Check at the wave change:** Sparkle's and RMC's Ultimates both full. If either is not, wave 2 can't open with the burst
      and the enemies move first: reset.
    - Wave 2, before anything moves: **Sparkle's Ultimate, then RMC's** (Mem at 60%+ Charge) -> Mem's Support + an Archer chain
-     kill phase 1 before Hoolay's first turn (~57 AV).
+     kill phase 1 before Hoolay's first turn (~57 AV). Why, in order (sim trace of P46):
+     - Sparkle's Ultimate first: Skill Points 5 -> 11 (enough for 5 Skills), Cipher (+40% ATK) and Dance! Dance! Dance! (everyone
+       24% forward).
+     - RMC's Ultimate next: Mem +40% Charge -> 100% -> Mem acts at once (Lemme! Help You! on Archer) -> Archer acts at AV 0 with
+       11 SP: 5 Skills under Mem's Support, his Ultimate inside the chain. Hoolay ~45%, before the wolftrooper or Hoolay move.
+     - Rin's Ultimate: not at AV 0 (she is at ~150/160 then; the AV-0 chain fills her). Use it at ~43 AV, after Sparkle's Skill,
+       right after Archer's first Skill of that chain: +1 SP and enemies take 20% more DMG, so that whole chain kills phase 1 before
+       Hoolay's first turn (~57). If she is already full at the wave start, use it inside the AV-0 chain instead.
+     - Sparkle's next Ultimate: ~100 AV, inside Archer's chain (SP again), with Archer's Ultimate; that chain kills phase 2.
+     Every enemy attack counts toward Moon Rage (6 starts it); the sim wins with 5, which is why phase 1 must die before
+     Hoolay's first turn.
 4. **The sim: 0 Cycles Used** (wave 1 ~134 AV, wave 2 ~100 AV); nobody downed in **46%** of runs. RMC is the one most often
    downed (Hoolay's Decimation of Roaring Storms ~81 AV into wave 2): a down costs the "no downed" star, not the clear, so reset
    as you like. On your current gear the sim wipes; the two moves matter.
