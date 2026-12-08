@@ -17,7 +17,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-08)
-- Engine: NouSR 8d16338 (as-n2 + review triage merged; Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,256 green.
+- Engine: NouSR 5304c2e (as-n2, review triage, fail-fast, Phainon re-review fixes merged (ledger 116); Sunday's summon pull
+  1f47b19 held for the DH-IG2 clip). Suite 3,331 green. Merging today's after-reset branches: `.work/STATUS.md`.
 - Kits: 28 character kits registered (6 reviewed on their current code, 15 reviewed but changed since, 7 upstream-only) and
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
@@ -27,7 +28,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   values are flagged (a node 2 targeting search is a follow-up).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). With Node 2 = 1 and Node 3 = 10 in game: 11, full stars. Test plan Session J.
-- Runs 2026-12-08 on NouSR 8d16338 (`framework/optimizer/runs/*-2026-12-08.*`, ledger 111): MoC no Starward change (P46 is
+- Runs 2026-12-08 on NouSR 8d16338, before the Phainon fixes (AS advice that fields Phainon is provisional until rerun; `framework/optimizer/runs/*-2026-12-08.*`, ledger 111): MoC no Starward change (P46 is
   the plan); PF swap nodes 1-2, The Herta / Anaxa / Tribbie / DHPT on Node 1 (P48, 101,604); AS EMC team / The Herta + Anaxa /
   Phainon (P45, 10,412); no relic changes; level nothing; Recon: no target worth it yet; farm planar Smelted Heart (tiny);
   set ceiling: keep every set, Pearl re-equips her owned Vonwacq rope (P43).
@@ -60,6 +61,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   it; if it matters, search it and output a per-step playbook (stages: sensitivity <= 1 cycle so far, AS n2 is the exception).
 - Fail fast (2026-12-08): an invalid number (NaN, infinite, negative multiple or price) stops the engine with an error rather
   than dealing 0 silently (NouSR DESIGN.md "Fail fast on invalid numbers", ledger 112).
+- Phainon's countdown (2026-12-08, review PH-H; supersedes "60% (E1 66%) of base SPD 94, ~161 AV at E1"): one countdown at 60%
+  (E1 66%) of Phainon's `BaseSpeed` property, base SPD 94 plus any light cone `AbilityProperty BaseSpeed` (Thus Burns the Dawn +12):
+  0.66 x 106 = 69.96 SPD, ~143 AV at E1 (157 at E0; 161 only without the cone). Built in NouSR 5304c2e; IN-GAME CHECK PH-H open.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

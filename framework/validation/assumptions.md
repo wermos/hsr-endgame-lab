@@ -249,7 +249,7 @@ Read from the decoded ability configs; these rows are what is left to check. Ste
 | EMC3 | The Ultimate's / E2's / light cone's buffs count the target's own turns | Low. Check item 4 |
 | EMC4 | A teammate's Ultimate chained right after EMC's resolves after her inserted Elation Skill (review EMC-R7) | Low. Item 6 |
 
-### Kit re-reviews 2026-12-08 (ledger #?; `review-<kit>-2026-12-08.md`, NouSR 44664b2)
+### Kit re-reviews 2026-12-08 (ledger 113; `review-<kit>-2026-12-08.md`, NouSR 44664b2)
 Seven independent re-reviews (The Herta, Phainon, Dan Heng PT, Fu Xuan, Silver Wolf LV.999, Trailblazer (Remembrance), Bronya). The code
 changed since each kit's last review matched the data in every kit; the rows below are what they found elsewhere. **Defect** = the data is
 explicit and the kit differs (fix pending, not made in the re-review); **check** = a reading the data does not settle. Lows not listed here

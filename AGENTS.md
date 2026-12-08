@@ -266,7 +266,11 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
 - **M3.** The Bash tool turns a doubled backslash into one inside heredocs: build backslashes with `chr(92)` in Python.
 - **M4.** The project path has spaces: quote paths in shells; in code use `path.join` / `path.relative`, never string
   concatenation with `\`.
-- **M5.** `core.autocrlf` is true: do not mix line endings in a file; `git diff --check` before committing.
+- **M5.** Line endings are LF everywhere, and `core.autocrlf` is false (the user, 2026-12-08), so Git no longer converts:
+  what is on disk is committed. Python on Windows writes CRLF in text mode: open files with `newline='\n'` (read with
+  `newline=''` to keep what is there). Before committing, `git diff --stat` must show only the lines you meant (a whole file
+  changed means CRLF) and `git diff --check` must be clean. *Why: CRLF written by an edit script turned 3-line changes into
+  whole-file diffs.*
 - **M6.** Long runs (the optimizer: tens of minutes on all cores) print their cost first and run in the background.
 
 ## 12. A new endgame period
