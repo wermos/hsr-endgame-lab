@@ -5,7 +5,7 @@
 //   node run.cjs [filter] --check            run into a temp folder (deleted afterwards) and compare with the stored X.result.json
 //                                            instead of overwriting it (exit 1 if any run differs: use it to prove a refactor changes
 //                                            nothing). Read-only: it writes nothing in the repo (review F-20).
-//   node run.cjs [filter] --scores file      also write the per-run summary rows as JSON (e.g. "-(pf|as)-node" --scores pf-as-scores.json);
+//   node run.cjs [filter] --scores file      also write the per-run summary rows as JSON (e.g. "-(pf|as)-node" --scores out.json; not kept in the repo);
 //                                            with --check the rows are compared with that file instead of written
 const { execFileSync } = require('child_process')
 const fs = require('fs')
