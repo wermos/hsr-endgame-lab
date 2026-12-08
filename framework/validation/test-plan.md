@@ -41,7 +41,12 @@ Record each attempt through the results screen ("Cycles Used"), or up to where y
    - Rin: **Basic ATK only** (her joint follow-up refunds 4 SP). Rin's Ultimate: wave 2, inside an Archer chain.
    - Sparkle: Skill on Archer every turn. **One** Ultimate in wave 1, inside Archer's first chain; save the next.
    - Archer: press **End** the moment Mem reaches 100% Charge (Mem's Support then starts a fresh chain).
-   - Don't race wave 1 (it only has to end inside its 150 AV; the cycle restarts at the wave change).
+   - **Wave 1: no Ultimate from RMC or Rin.** Both are for wave 2's opening.
+   - Don't race wave 1 (it only has to end inside its 150 AV; the cycle restarts at the wave change). **Why:** Sparkle needs
+     her Skill at ~134 AV (her 3rd turn) to reach 110 Energy exactly as wave 1 ends; if wave 1 dies before that turn, she
+     starts wave 2 without her Ultimate (the 2026-12-08 attempt: RMC's Ultimate in wave 1 ended it early, Sparkle at ~2/3).
+   - **Check at the wave change:** Sparkle's and RMC's Ultimates both full. If either is not, wave 2 can't open with the burst
+     and the enemies move first: reset.
    - Wave 2, before anything moves: **Sparkle's Ultimate, then RMC's** (Mem at 60%+ Charge) -> Mem's Support + an Archer chain
      kill phase 1 before Hoolay's first turn (~57 AV).
 4. **The sim: 0 Cycles Used** (wave 1 ~134 AV, wave 2 ~100 AV); nobody downed in **46%** of runs. RMC is the one most often
