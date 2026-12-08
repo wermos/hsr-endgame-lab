@@ -4,7 +4,7 @@
   "game_version": "4.7",
   "generator": {
     "nousr": "0.0.0",
-    "nousr_commit": "2bf378e351738042a34162f3d0991d3c3e60bb33",
+    "nousr_commit": "f71d7584d7ff0a2bdc08f0b7607a94628cbe1063",
     "kernel": "fribbels/hsr-optimizer@07459b8"
   },
   "scenario": {
@@ -273,10 +273,10 @@
         "cycles": 20,
         "action_value": 2050
       },
-      "total": 2299964.2680152548,
+      "total": 2352889.2057788107,
       "per_cycle": [
         1299090.5837471064,
-        717461.8830543994,
+        770386.8208179553,
         283411.8012137491,
         0,
         0,
@@ -299,16 +299,16 @@
       "by_member": [
         {
           "member": "archer",
-          "damage": 1715523.5216492724,
-          "share": 0.7458913799255137,
+          "damage": 1746276.1564435395,
+          "share": 0.7421837595049525,
           "actions": {
             "basic": 0,
-            "skill": 28,
+            "skill": 29,
             "ultimate": 4,
             "follow_up": 10
           },
           "by_ability": {
-            "SKILL": 818205.7546722199,
+            "SKILL": 848958.389466487,
             "ULT": 152370.99529747205,
             "UNIQUE": 668772.2027436302,
             "FUA": 76174.56893595088
@@ -316,8 +316,8 @@
         },
         {
           "member": "rin",
-          "damage": 577217.2162901153,
-          "share": 0.2509679060310892,
+          "damage": 599389.5192594039,
+          "share": 0.2547461724025398,
           "actions": {
             "basic": 0,
             "skill": 5,
@@ -326,7 +326,7 @@
           },
           "by_ability": {
             "UNIQUE": 207997.99948954262,
-            "SKILL": 310798.39173841244,
+            "SKILL": 332970.6947077011,
             "ULT": 58420.82506216002
           }
         },
@@ -345,7 +345,7 @@
         {
           "member": "fuxuan",
           "damage": 7223.5300758672765,
-          "share": 0.003140714043397202,
+          "share": 0.0030700680925076856,
           "actions": {
             "basic": 2,
             "skill": 1,
@@ -401,14 +401,14 @@
             "name": "the-long-suffering-conductor-501402404",
             "wave": 1,
             "max_hp": 19357998,
-            "hp": 18159855.726036165
+            "hp": 18088066.926099185
           },
           {
             "id": "enemy2",
             "name": "daybreak-squadron-blazeweaver-5013052",
             "wave": 1,
             "max_hp": 3145675,
-            "hp": 2590165.7682118826,
+            "hp": 2541276.9124342175,
             "summoner": "enemy1"
           },
           {
@@ -416,7 +416,7 @@
             "name": "daybreak-squadron-cinderborne-5013072",
             "wave": 1,
             "max_hp": 3145675,
-            "hp": 2590165.7682118826,
+            "hp": 2541276.9124342175,
             "summoner": "enemy1"
           }
         ],
@@ -424,7 +424,7 @@
         "big_help": true,
         "score": {
           "mode": "as",
-          "points": 56,
+          "points": 59,
           "max": 4000,
           "stars": 0,
           "pace_thresholds": [
@@ -441,9 +441,9 @@
           "parts": [
             {
               "label": "Boss HP",
-              "points": 56.26719504041854,
+              "points": 59.63854291416326,
               "max": 2000,
-              "detail": "2.8% of 2 phase(s) removed"
+              "detail": "3% of 2 phase(s) removed"
             },
             {
               "label": "action value left",
@@ -1229,13 +1229,13 @@
           "serial": 55,
           "at": 229.0904382618694,
           "cycle": 2,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 30752.63479426714,
+          "actor": "sparkle",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
           "sp_before": 3,
-          "sp_after": 1,
-          "expected_enemies_hit": 1,
+          "sp_after": 9,
+          "expected_enemies_hit": 0,
           "debuffed": {},
           "target": "enemy1"
         },
@@ -1244,53 +1244,81 @@
           "at": 229.0904382618694,
           "cycle": 2,
           "actor": "archer",
-          "action": "ultimate",
-          "kind": "ultimate",
-          "damage": 33778.35921229977,
-          "sp_before": 1,
-          "sp_after": 1,
+          "action": "skill",
+          "kind": "skill",
+          "damage": 30752.63479426714,
+          "sp_before": 9,
+          "sp_after": 7,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
         },
         {
           "serial": 57,
-          "at": 246.66812605873292,
+          "at": 229.0904382618694,
           "cycle": 2,
-          "actor": "rin",
-          "action": "enhanced_skill",
-          "kind": "skill",
-          "damage": 29563.07062571835,
-          "sp_before": 1,
-          "sp_after": 1,
-          "expected_enemies_hit": 3,
+          "actor": "archer",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 33778.35921229977,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
         },
         {
           "serial": 58,
-          "at": 246.66812605873292,
+          "at": 229.0904382618694,
           "cycle": 2,
           "actor": "archer",
-          "action": "talent_follow_up",
-          "kind": "follow_up",
-          "damage": 6755.671842459953,
-          "sp_before": 1,
-          "sp_after": 2,
+          "action": "skill",
+          "kind": "skill",
+          "damage": 30752.63479426714,
+          "sp_before": 7,
+          "sp_after": 5,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
         },
         {
           "serial": 59,
-          "at": 246.66812605873292,
+          "at": 234.1584834557824,
+          "cycle": 2,
+          "actor": "rin",
+          "action": "enhanced_skill",
+          "kind": "skill",
+          "damage": 51735.37359500711,
+          "sp_before": 5,
+          "sp_after": 2,
+          "expected_enemies_hit": 3,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 60,
+          "at": 234.1584834557824,
+          "cycle": 2,
+          "actor": "archer",
+          "action": "talent_follow_up",
+          "kind": "follow_up",
+          "damage": 6755.671842459953,
+          "sp_before": 2,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 61,
+          "at": 234.1584834557824,
           "cycle": 2,
           "actor": "rin",
           "action": "ultimate",
           "kind": "ultimate",
           "damage": 26369.529045779636,
-          "sp_before": 2,
-          "sp_after": 3,
+          "sp_before": 3,
+          "sp_after": 4,
           "expected_enemies_hit": 3,
           "debuffed": {
             "enemy1": 1,
@@ -1300,44 +1328,16 @@
           "target": "enemy1"
         },
         {
-          "serial": 60,
-          "at": 246.66812605873292,
+          "serial": 62,
+          "at": 234.1584834557824,
           "cycle": 2,
           "actor": "archer",
           "action": "talent_follow_up",
           "kind": "follow_up",
           "damage": 7656.428088121283,
-          "sp_before": 3,
-          "sp_after": 4,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy1"
-        },
-        {
-          "serial": 61,
-          "at": 265.1515151515152,
-          "cycle": 3,
-          "actor": "sparkle",
-          "action": "ultimate",
-          "kind": "ultimate",
-          "damage": 0,
           "sp_before": 4,
-          "sp_after": 10,
-          "expected_enemies_hit": 0,
-          "debuffed": {},
-          "target": "enemy1"
-        },
-        {
-          "serial": 62,
-          "at": 267.6100694740421,
-          "cycle": 3,
-          "actor": "sparkle",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 0,
-          "sp_before": 10,
-          "sp_after": 10,
-          "expected_enemies_hit": 0,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
         },
@@ -1345,13 +1345,13 @@
           "serial": 63,
           "at": 267.6100694740421,
           "cycle": 3,
-          "actor": "archer",
+          "actor": "sparkle",
           "action": "skill",
           "kind": "skill",
-          "damage": 15808.272111356298,
-          "sp_before": 10,
-          "sp_after": 8,
-          "expected_enemies_hit": 1,
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
           "debuffed": {},
           "target": "enemy1"
         },
@@ -1362,9 +1362,9 @@
           "actor": "archer",
           "action": "skill",
           "kind": "skill",
-          "damage": 25037.746869626983,
-          "sp_before": 8,
-          "sp_after": 6,
+          "damage": 15808.272111356298,
+          "sp_before": 5,
+          "sp_after": 3,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
@@ -1373,13 +1373,13 @@
           "serial": 65,
           "at": 267.6100694740421,
           "cycle": 3,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 34267.22162789768,
-          "sp_before": 6,
-          "sp_after": 6,
-          "expected_enemies_hit": 1,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 139764.1173490728,
+          "sp_before": 3,
+          "sp_after": 7,
+          "expected_enemies_hit": 3,
           "debuffed": {},
           "target": "enemy1"
         },
@@ -1390,9 +1390,9 @@
           "actor": "archer",
           "action": "skill",
           "kind": "skill",
-          "damage": 34267.22162789768,
-          "sp_before": 6,
-          "sp_after": 4,
+          "damage": 25037.746869626983,
+          "sp_before": 7,
+          "sp_after": 5,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
@@ -1405,8 +1405,8 @@
           "action": "skill",
           "kind": "skill",
           "damage": 34267.22162789768,
-          "sp_before": 4,
-          "sp_after": 2,
+          "sp_before": 5,
+          "sp_after": 5,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
@@ -1415,13 +1415,27 @@
           "serial": 68,
           "at": 267.6100694740421,
           "cycle": 3,
-          "actor": "rin",
-          "action": "joint_follow_up",
-          "kind": "follow_up",
-          "damage": 139764.1173490728,
-          "sp_before": 2,
-          "sp_after": 6,
-          "expected_enemies_hit": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 34267.22162789768,
+          "sp_before": 5,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {},
+          "target": "enemy1"
+        },
+        {
+          "serial": 69,
+          "at": 267.6100694740421,
+          "cycle": 3,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 34267.22162789768,
+          "sp_before": 3,
+          "sp_after": 1,
+          "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy1"
         }
@@ -1576,13 +1590,6 @@
       "code": "stage-mechanic-reading",
       "message": "Stage \"as-3023-4-node1\" cycle limit undefined: Apocalyptic Shadow uses an action-value timer (ScoringGroup 902 \"Remaining Action Value\", display Countdown): ConstValueChallengeCommon Strong_Challenge_Battle_MaxDelaySlice 200 (the HUD shows 2,000 AV; read as slices of 10 AV), used by StrongChallenge_Scoring_Ability_0002 (src/modes/apocalypticShadow.ts)..",
       "team": "archer_fuxuan"
-    },
-    {
-      "severity": "warning",
-      "code": "elation-not-modelled",
-      "message": "Aha took a turn with no character able to use an Elation Skill, so in game it would use \"Let There Be Laughter\" (10 random Quantum Elation DMG hits on both sides). That is not modelled: the turn dealt nothing.",
-      "team": "archer_fuxuan",
-      "enemy_count": 1
     }
   ]
 }

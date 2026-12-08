@@ -504,8 +504,10 @@ function asBarFor(node: number, team: string): ErrorBar {
  * - elation, node 2: sim 4, game 2 (results "Cycle 1", ledger 32 / 42; the sim moved 3 -> 4 in ledger 54): miss -2 -> [-2, 0]
  *   (was [-1, 0], which excluded its own anchor).
  * - phainon_dhpt_sunday_sparkle, node 3: sim 8, game 11 and 10 (results "10" and "9", ledger 36 / 44; the user's run-to-run spread
- *   is ~1 cycle): misses +3, +2 -> [+1, +3] (was [+1, +2]); later sim 9, bar [+1, +2]; sim 11 (2026-12-09): misses 0, -1 -> [-1, 0].
- * - herta_dhpt, node 3 (J3, export 2026-12-07T04-11-37): sim 11, game 11 (results "10", ledger 76): miss 0 -> [-1, +1].
+ *   is ~1 cycle): misses +3, +2 -> [+1, +3] (was [+1, +2]); later sim 9, bar [+1, +2]; sim 11 (2026-12-09): misses 0, -1 -> [-1, 0];
+ *   sim 10 (NouSR f71d758, ledger 137): misses +1, 0 -> [0, +1].
+ * - herta_dhpt, node 3 (J3, export 2026-12-07T04-11-37): sim 11, game 11 (results "10", ledger 76): miss 0 -> [-1, +1]; sim 13 (ledger 94)
+ *   -> [-2, 0]; sim 11 again (NouSR f71d758, ledger 137) -> [-1, +1].
  * (Entries below carry their current numbers; the notes above are the history.)
  */
 export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: string, sim: number, game: readonly number[], lo: number, hi: number, ledger: string }> = [
@@ -514,13 +516,15 @@ export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: 
   // merged (ledger 94): misses 0 / +1 -> back to [0, +1] as the user's rule says.
   // Sim 9 -> 11 on NouSR 1354a05 (Souldragon Coreflame fix, ledgers 116, 119, 123): misses 0 / -1 -> [-1, 0]. The anchor itself is
   // kept a gap by the user (2026-12-09: the recorded play order gives 12 vs the game's 10; anchors/moc1036-n3-phainon-clear.json).
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 11, game: [11, 10], lo: -1, hi: 0, ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123' },
+  // Sim 11 -> 10 on NouSR f71d758 (MoC period for every team, Moon Rage pack timer; ledger 137): misses +1 / 0 -> [0, +1].
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 10, game: [11, 10], lo: 0, hi: 1, ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137' },
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
   // two). Carry-over measured (ledger 89). After the TL2 / TL3 fix (ledger 94: shield hits take 180 across layers) the sim gives 13:
   // miss -2 (a ~2 AV ordering shift around The Herta's layer break snowballs through the break windows) -> bar [-2, 0].
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', sim: 13, game: [11], lo: -2, hi: 0, ledger: 'ledger 76, 82, 84, 94; review PV-3' },
+  // On NouSR f71d758 (MoC period's Laughter / +5 Punchline for every team, ledger 137) the sim gives 11 again: miss 0 -> [-1, +1].
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', sim: 11, game: [11], lo: -1, hi: 1, ledger: 'ledger 76, 82, 84, 94, 137; review PV-3' },
 ]
 
 /** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */

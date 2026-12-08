@@ -16,23 +16,25 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
    CLAUDE.md "Maintainer: Smitty" rules are for that maintainer's sessions, not ours; its engineering rules do apply.
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
-## Current state (2026-12-08)
-- Engine: NouSR 2bf378e (memosprite kill energy (ledger 125), light cones 23046 / 23061 (ledger 120), as-n2, review triage, fail-fast, re-review fixes for Phainon, SW
-  LV.999, Fu Xuan, Bronya, RMC, The Herta, DHPT (ledgers 116, 119, 124), Concordant Truce order (117), Pheasant AI (122) merged;
-  Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,392 green. Phainon MoC n3 anchor: sim 11, kept a gap (user,
-  2026-12-09: the recorded play gives 12 vs 10). Merging today's after-reset branches: `.work/STATUS.md`.
+## Current state (2026-12-09)
+- Engine: NouSR f71d758 (hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
+  its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light
+  cones 23046 / 23061 (120), as-n2, review triage, fail-fast, re-review fixes (116, 119, 124), Concordant Truce order (117),
+  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,408 green. On f71d758 the default play
+  gives Phainon MoC n3 10 and The Herta + DHPT n3 11 (= game); both anchors left as gaps for the user (Phainon kept a gap by the
+  user 2026-12-09; The Herta's wave 1 ends a cycle early: wave-1 anchor KNOWN-FAIL). In-flight: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on
   2026-12-08 through the re-review fixes) and
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
-  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-1, 0] cycles (sim 11 since 2026-12-09), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-2, 0]; PF n1 Elation ~7% slow (open); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [0, +1] cycles (sim 10, ledger 137), Elation n2 [-2, 0], The Herta + DHPT
+  n3 [-1, +1] (sim 11); PF n1 Elation ~7% slow (open); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). With Node 2 = 1 and Node 3 = 10 in game: 11, full stars. Test plan Session J.
-- Runs 2026-12-09 on NouSR 2bf378e (all fixes through the memosprite kill energy; farm not rerun; `framework/optimizer/runs/*-2026-12-09.*`
+- Runs 2026-12-09 on NouSR 2bf378e (superseded for MoC by f71d758: herta_anaxa n1 now wipes; rerun in progress; all fixes through the memosprite kill energy; farm not rerun; `framework/optimizer/runs/*-2026-12-09.*`
   and `starward-*`, ledger 131): MoC no Starward change (P46 is the plan); PF The Herta / Anaxa / Tribbie / DHPT on Node 1, Archer +
   Robin, Elation (102,540); AS EMC team / The Herta + Anaxa / Phainon (10,424); no relic moves; level 10712 (Scholar SPD Feet, Pela)
   for Hyacine flagged, value all from MoC n3 (already cleared; noisy node); Recon best 1.05 +- 0.43 bars (The Herta 60 / Pearl 40 /
