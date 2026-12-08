@@ -1,0 +1,21 @@
+# Agent ledger (standards S9)
+
+One row per subagent job, from 2026-12-07 (earlier jobs: the review files and ledger rows they cite). **Found later** = errors in
+the agent's own work found by the independent review or the lead afterwards ("clean" = none). **Mutations** = for writers, the
+deliberate breakages their tests caught; for reviewers, how many they ran.
+
+| Date | Job | Output | Found later | Mutations | Notes |
+|---|---|---|---|---|---|
+| 2026-12-07 | Trailblazer (Remembrance) 8008 + Mem kit | NouSR rmc-kit, ledger 96 | review-rmc-8008.md (fixed before merge) | see ledger 96 | Node 1 wipe later traced to policy + gear + stage (ledger 100) |
+| 2026-12-07 | Trailblazer (Elation) 8010 kit | NouSR emc-kit, ledger 97 | review-emc-8010.md (fixed before merge) | see ledger 97 | |
+| 2026-12-07 | SW LV.999 kill continuation | NouSR sw-kill-turn, ledger 104 | review-sw-kill-turn.md: 1 H / 2 M / 6 L | 28/29 | all fixed or documented before merge |
+| 2026-12-07 | MoC 1036 n1 policy study | policy-study-moc1036-n1.md | engine causes split into E1-E4 (ledger 100) | - | found the creators' play order + two relic moves (P46) |
+| 2026-12-08 | n1 engine fixes E1-E4 | NouSR n1-engine-fixes, ledger 100 | review-n1-engine-fixes.md: 0 H / 0 M / 5 L / 3 Info | 19/20 + 11/11 | |
+| 2026-12-08 | DP1 death blast | NouSR dp1-death-blast, dp1-death-blast.md, ledger 101 | clean | - | its worktree removal by the lead wiped shared data (failure class F16: the lead's error, not the agent's) |
+| 2026-12-08 | SW4 Hidden MMR factor | NouSR sw4-mmr-factor, ledger 102 | review-sw4-conductor.md: 0 H / 0 M / 2 L / 2 Info | 7/7 | |
+| 2026-12-08 | Conductor DMG differential | NouSR conductor-dmg, conductor-dmg-gap.md, ledger 105 | review-sw4-conductor.md: 1 H / 1 M / 3 L | 7/7 + 7/7 | broke the AS n2 anchor (a coincidental match, F10) |
+| 2026-12-08 | Set ceiling | parent set-ceiling, ledger 103 | lead: kit-option leak across teams (F13); empty relic slots (F12) | - | |
+| 2026-12-08 | AS node 2 gap | NouSR as-n2, as-n2-gap.md, ledger 106 | lead diff review: clean | - | found ledger 47's misidentified hit |
+| 2026-12-08 | Review triage (224 findings) | both review-triage branches, review-triage-2026-12-08.md, ledger 107 | lead: Sunday fix held (unobserved ordering); a stray file outside the repo (agent could not delete it) | - | doc lines resent on request (513,579 tokens, 77 s) |
+| 2026-12-08 | Apply the triage doc lines | ledger / assumptions / test plan | (pending review) | - | brief 2026-12-08-triage-doc-lines.md |
+| 2026-12-08 | S3 anchors as executable checks | framework/validation/anchors/ | (pending review) | (pending) | brief 2026-12-08-s3-anchors.md |

@@ -266,6 +266,7 @@ as verified.
 
 - [ ] The expected behaviour was written from game text / data before the code was read or changed (T1, K1).
 - [ ] For a bug: a test failed before the fix and passes after (X4).
+- [ ] The failure classes in `framework/validation/failure-classes.md` that touch this area were re-checked (S7).
 - [ ] New tests are mutation-checked; "x/y caught" is in the commit (X5).
 - [ ] `node framework/check.mjs` passes (NouSR typecheck / tests / build, the framework bundles and `node --test` files, the
       generator `--check`s, `run.cjs --check`), or each failing step is explained; failing sets
@@ -288,6 +289,8 @@ as verified.
 | Engine readings the text does not settle | `tools/nousr/docs/in-game-checks.md` |
 | What the user still has to play / record | `framework/validation/test-plan.md` (done: `completed-tests.md`) |
 | Independent kit reviews | `framework/validation/review-<kit>.md` |
+| Kinds of mistakes to re-check | `framework/validation/failure-classes.md` (ids F1, ...) |
+| Subagent briefs and the agent ledger | `framework/validation/briefs/` (`agent-ledger.md`) |
 | Engine design, primitives, approximations | `tools/nousr/DESIGN.md` ("local fork" sections) |
 | Stage / optimizer decisions | `framework/endgame/stage-sim-spec.md` (`[D]` items) |
 | Datamine audits | `framework/endgame/datamine-audit-<yyyy-mm>.md` (ids A1, B2, ...) |

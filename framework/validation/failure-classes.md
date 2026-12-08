@@ -1,0 +1,24 @@
+# Failure classes to re-check (standards S7)
+
+Bugs of these kinds already happened here, some more than once. On any change that touches the area in the right column,
+re-check the class explicitly and say in the report or commit that you did (AGENTS.md §13). Add a class when a new kind of
+mistake is found (one line of what happened, where, and how to check), not every individual bug.
+
+| # | Class | What happened (where) | How to re-check | Touches |
+|---|---|---|---|---|
+| F1 | Fribbels' code overrides state we model | Its Ashblazing finalizers replaced our stack count and gave NaN at 2 / 4 enemies (NouSR ec33a75, fe8b6c0; ledger 58) | For a kit / set priced through the kernel: run 1, 2, 3, 4, 5 enemies and compare the per-hit request with our state | kits, sets, kernel calls |
+| F2 | Stats rounded by hand | Shown values rounded instead of the game's truncation (% truncated, flat floored) (ledger 8; again 2026-12-05) | Stats to the user only via `framework/relics/show.mjs` / `predict.ts` / `display.ts` | outputs, predictions |
+| F3 | A period picked by its name, not its dates | AS 3022 vs 3023 (CLAUDE.md "AS period id") | Check `periods.mjs` dates against the live period's start / end | new reset, stage data |
+| F4 | A missing datamine file read as "nothing" | An absent config decoded as no mechanic (datamine audit B1, ledger 51) | The generator must fail on a missing file (`needs.mjs`); never default a missing table to empty | generators, datamine |
+| F5 | A rule applied after an action that the data applies before it | MoC 1036's +5 Punchline per Ultimate (OnListenBeforeSkillUse; ledger 55) | Read the listener's phase (`OnListenBefore*` / `After*`, `OnBeforeSkillUse`) and assert the order in a test | period rules, kits |
+| F6 | Numbers from a stale engine or bundle | Advice made on an old build (`framework/archive/` stale-engine runs, 2026-12-05) | Rebuild (`node framework/check.mjs`) before a run; run files record the NouSR commit (S12): compare it with `git -C tools/nousr rev-parse HEAD` | runs, advice |
+| F7 | A prediction that leaves out the period's own effect | P14: SW's Ultimate MMR written without the period's +5 Punchline (ledger 26) | List the active period / stage buffs in the prediction text before writing the number | predictions |
+| F8 | Ties in action order after advances | Allies made ready by one ability keep their previous order (ledger 20, 23) | A test with two units reaching 0 AV in one action; check the engine's tie rule against the recording | turn order, advances |
+| F9 | Absolute path or personal data in a committed file | `upgrade.ts` wrote the export's full path (standards C6) | `git grep -n -E "[A-Za-z]:[/\\]Users"` (and your account names) before committing; run files store the file name only | outputs, docs |
+| F10 | A match for the wrong reason | Ledger 47 matched a sim Ultimate on the Guide against a game Skill on an Arm; the match broke when an unrelated fix landed (ledger 105, 106) | Identify each measured hit exactly (who, which ability, which target, stacks, buffs) from the frames before comparing; record it in the row | anchors, recordings |
+| F11 | Scaled vs unscaled values | BattleEventConfig `Speed` is not level-scaled (E1, ledger 100); PF death passives read the unscaled Max HP (DP1, ledger 101) | For every stat read from a config, find which table scales it (`*Base*` vs plain fields, modifiers kept on death) and test both readings against a recording | stage data, enemies |
+| F12 | An absent optional input treated as present | Characters with no Planar Sphere (RMC) or Link Rope (EMC) crashed the value engine ("no relic undefined", 2026-12-08, cd2e504 / 1bbb62b) | Run the optimizer's modes on a roster with an empty slot, a missing light cone and a single-member team | optimizer, account data |
+| F13 | Settings leaking between teams | Set-ceiling's kit options of one team applied to the next (ledger 103) | Build each team's options from scratch; a test that runs two teams in both orders and gets the same results | optimizer, scenarios |
+| F14 | The default targeting prices the wrong enemy | AS node 2: highest-hp aims at the Guide (DMG x0.1) where players hit an Arm (ledger 106) | Before trusting a stage's numbers, check who the default targets against a recording; report targeting sensitivity (CLAUDE.md) | stages, scenarios |
+| F15 | Float dust at a threshold | HP left at 1e-9 kept SW's kill continuation from triggering (ledger 104) | Comparisons with 0 / a cap use a tolerance; a test at exactly the threshold | engine |
+| F16 | Destructive tools following junctions | `git worktree remove --force` on a worktree with junctions emptied the shared `node_modules` and `.gamedata*` (2026-12-08) | Remove junctions first (`cmd /c rmdir <junction>`), then the worktree; never `--force` a worktree with links | worktrees, cleanup |
