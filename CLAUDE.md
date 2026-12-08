@@ -5,6 +5,7 @@ advice, reporting, git, parallel work, this machine (Node via fnm, editing pitfa
 project's state, the user's decisions and the account. Layout and how to run everything: [`framework/README.md`](framework/README.md)
 (incl. the datamine folders). Engine rulings from the user's recordings: `tools/nousr/DESIGN.md` "Engine rulings". Before a commit:
 `node framework/check.mjs`. New MoC / PF / AS period: `framework/endgame/new-reset.md`.
+**In-flight work (read after every compaction / new session): `.work/STATUS.md`** (local, git-ignored; AGENTS.md W7).
 
 ## Goal
 Optimal Honkai: Star Rail team and build decisions for the user's own account, with **trustworthy** answers: every number traces
@@ -60,6 +61,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Fail fast (2026-12-08): an invalid number (NaN, infinite, negative multiple or price) stops the engine with an error rather
   than dealing 0 silently (NouSR DESIGN.md "Fail fast on invalid numbers", ledger 112).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
+- Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
+  (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
 - Git (2026-12-05): commit at logical checkpoints, never push (the user publishes); history rewrites are allowed on the user's
   repos but never change author / committer dates. Details: AGENTS.md §9.
 

@@ -251,6 +251,13 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
   `vendor` by a junction instead, remove the junction itself (`cmd /c rmdir <link>`) before removing the worktree.
   *Why: a recursive delete through a junction deletes the original.*
 
+- **W7. State lives on disk, not in the chat.** The lead's in-flight plan, running jobs (PIDs, agent ids, worktrees),
+  merge order, open questions and run scripts / outputs go to `.work/` (git-ignored, local: `STATUS.md` first, then
+  `brief-common.md`, `scripts/`, `runs-out/`), updated at every step; agents keep `STATUS-<job>.md` in their worktree and
+  send run outputs to `.work/runs-out/<job>/`. Never only the conversation or the OS temp scratchpad. Findings and
+  decisions still go to the committed records (§14). *Why: the user's rule (2026-12-08): context is compacted and the temp
+  scratchpad can be wiped by a reboot; whatever is only in the chat is lost.*
+
 ## 11. This machine (Windows)
 
 - **M1.** Node 26 from fnm: in tool shells first `$env:Path += ";$env:APPDATA\fnm\aliases\default"`.
@@ -305,5 +312,6 @@ as verified.
 | Stage / optimizer decisions | `framework/endgame/stage-sim-spec.md` (`[D]` items) |
 | Datamine audits | `framework/endgame/datamine-audit-<yyyy-mm>.md` (ids A1, B2, ...) |
 | Advice given | run files in `framework/optimizer/runs/` (`starward-*`, `upgrade-*`, `recon-*`, `farm-*`), summarised in CLAUDE.md "Current state" with predictions in the ledger (runbook step 5; `recommendations-2026-12.md` is superseded) |
+| In-flight work: plan, running jobs, agent ids, merge order, run scripts and outputs (local, git-ignored) | `.work/STATUS.md` (W7) |
 | Project state, the user's decisions, account | `CLAUDE.md` |
 | Superseded tools and outputs | `framework/archive/` (with a README row) |
