@@ -21,7 +21,7 @@ brief `briefs/2026-12-08-kit-rereviews.md`). Every cell was checked against the 
 | unknown | (Equipment only.) Written upstream with a kit; the records do not say whether the module itself was reviewed. |
 
 **Counts.** Character kits (28): reviewed-current 13, reviewed-stale 8, upstream-only 7, triaged only 0, none 0. Light cone / relic
-set modules (67): reviewed-current 26, reviewed-stale 5, upstream-only 14, none 9, unknown 13.
+set modules (67): reviewed-current 27, reviewed-stale 6, upstream-only 14, none 7, unknown 13.
 
 ## How the columns were filled
 
@@ -111,8 +111,8 @@ Module files are in `tools/nousr/src/equipment/`. Three registered sets have no 
 | Item (game id) | Module | Written | Review | Not covered since | Open checks | Status |
 |---|---|---|---|---|---|---|
 | The Finale of a Lie (light cone 23056) | `theFinaleOfALie.ts` | 3898aca (fork, 2026-12-04 work) | 12-04 Archer / Rin review (assumptions.md section names it) | none | AR3, AR8 | reviewed-current |
-| The Hell Where Ideals Burn (light cone 23046) | `theHellWhereIdealsBurn.ts` | 8d2981d (957e082) | pending (`review-lc-23046.md`) | - | HW1, HW2 | none |
-| Flickering Stars (light cone 23061) | `flickeringStars.ts` | 8d2981d (957e082) | pending (`review-lc-23061.md`) | - | FS1, FS2, FS3 | none |
+| The Hell Where Ideals Burn (light cone 23046) | `theHellWhereIdealsBurn.ts` | 8d2981d (957e082) | 12-08 `review-lc-23046.md` (at 8d2981d) | 30527ef (that review's finding 1 fix: the limit read on first need instead of at `battleStart`) | HW1, HW2 | reviewed-stale |
+| Flickering Stars (light cone 23061) | `flickeringStars.ts` | 8d2981d (957e082) | 12-08 `review-lc-23061.md` (at 8d2981d) | none (30527ef: tests only) | FS1-FS4 | reviewed-current |
 | Tengoku@Livestream (set 324) | `tengokuLivestream.ts` | 3898aca | 12-04 Archer / Rin review | 412bbf3 (comment only) | AR7; TG1 (test-plan, `as-n2-gap.md`) | reviewed-current |
 | Flowing Nightglow (light cone 23026) | `flowingNightglow.ts` | 3898aca | 12-04 Robin review: "Robin and four modules match"; the section names five, which four is not recorded; its defect was fixed in Robin's kit | none | RB10 | reviewed-current |
 | Sprightly Vonwacq (set 308) | `sprightlyVonwacq.ts` | 3898aca | 12-04 Robin review (as above) | none | RB8 | reviewed-current |

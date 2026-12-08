@@ -275,16 +275,17 @@ stay in the review files. Check text: each review's "Proposed IN-GAME CHECK" sec
 | RMC-SE | Trailblazer (Remembrance) | Energy set through `party.setEnergy` (Cyrene's Ultimate refill, AS boss-break refill) emits no `energyGained`, so the Talent's tally misses it | Low | defect (clear-cut) | Fix: emit `energyGained` on an upward `setEnergy` |
 | BR-CD | Bronya | Ultimate CRIT DMG: snapshot at the cast from `CriticalDamageBase`, into which in-battle CRIT DMG buffs stack (Broken Keel's +10%); the kit reads the sheet only (no effect on the account's current gear) | Low | check | BR-CD; BR-E2 (follow-up and E2's SPD) in the review |
 
-### The Hell Where Ideals Burn (23046) + Flickering Stars (23061), 2026-12-08 (ledger #?; NouSR 8d2981d; `review-lc-23046.md`, `review-lc-23061.md`)
+### The Hell Where Ideals Burn (23046) + Flickering Stars (23061), 2026-12-08 (ledger #?; NouSR 8d2981d, review fixes in the next NouSR commit; `review-lc-23046.md`, `review-lc-23061.md`: no High / Medium)
 Modules `theHellWhereIdealsBurn.ts`, `flickeringStars.ts` from the game text (`framework/kit-text-23046.txt`, `-23061.txt`) and the
 ability configs (Equip34 `Ability23046`, Equip44 `Ability23061`). Fribbels parity: `archerRinCones.integration.test.ts`.
 
 | # | Assumption | Impact | How to check |
 |---|---|---|---|
-| HW1 | Hell's "Skill Points limit is 6 or higher" is read with every team member's cap raise already in (Archer's own +2 gives 7); config `OnEnterBattle` priority -80, wave 1 only | High if wrong for a team without another cap raiser (Archer + Rin: 9 either way unless both raises come later) | Archer alone with Hell, ATK on the character screen in battle vs out (+40%); any Archer clip with an ATK readout |
+| HW1 | Hell's "Skill Points limit is 6 or higher" is read with every team member's cap raise already in (Archer's own +2 gives 7; review: all raises are `ModifyTeamBoostPointMax` at load, before `OnEnterBattle`); the 40% is already on for Archer's battle-entry follow-up (review finding 1, fixed) | High if wrong for a team without another cap raiser | Archer with Hell and the Trailblazer (Remembrance)'s Technique: his battle-entry follow-up vs a later one on the same enemy at equal buffs (HW-R1); or ATK in battle vs out |
 | HW2 | A Hell stack from the Skill that sets off Rin's Joint ATK already counts for Archer's half of that Joint ATK | Low (one hit per turn) | Joint ATK damage after Skill 1 vs after a later Skill at equal other buffs |
-| FS1 | Radiant Crown applies at the Skill Point change, so the rest of that action's hits (Archer's 2nd Skill) already have it; same mechanism as Tengoku TG1, which one recording contradicts | Medium (DEF ignore on one Skill per turn) | With TG1: an Archer + Rin (Flickering Stars) clip, Skill 2 / Skill 1 damage ratio |
+| FS1 | Radiant Crown applies at the Skill Point change, so the rest of that action's hits (Archer's 2nd Skill, Rin's own Enhanced Skill: she spends the points before its first hit) already have it; same mechanism as Tengoku TG1, which one recording contradicts | Medium (most of the cone's value on Rin's Enhanced Skill) | Rin's Enhanced Skill spending 4 vs 3 SP at equal buffs: first AoE hit x~1.46 x the 20% DEF factor; or with TG1, an Archer + Rin clip, Skill 2 / Skill 1 |
 | FS2 | "3 turns" = 3 of the wearer's turns counted at the turn's end (gained in Archer's turn: Rin's next 3 turns) | Low-medium | Buff icon turn count on Rin after Archer's turn, then after each of her turns |
+| FS4 | Rin's Joint ATK inside Archer's Circuit Connection turn does not end the turn, so the per-turn tally runs on (review-lc-23061 item 12: `OnListenTurnEnd` not settled for an inserted follow-up) | Low-medium (crown one Skill later if wrong) | Archer from 5 SP, Rin without the crown: Skill 1, Joint ATK, Skill 2: does the crown appear at Skill 2 or Skill 3? |
 | FS3 | An offset Skill Point consumption (Sparxie's Thrill) counts toward the 4 | Low (no account team pairs them) | - |
 
 ### Endgame modes (research 2026-12-04, `framework/endgame/README.md`) — NOT MODELLED yet, affects endgame sims
