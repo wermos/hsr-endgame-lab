@@ -1,0 +1,372 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Archer's light cone on the MoC 1036 Node 1 plan (P46): The Finale of a Lie (owned) vs The Hell Where Ideals Burn S1",
+  "notes": "The P46 team and play order (framework/validation/policy-study-moc1036-n1.md section 4: Sparkle Link Rope 3279, Trailblazer Planar Sphere 24372, the rest as worn) on the account's newest export. archer_rmc_p46: Archer on his own light cone (The Finale of a Lie S1, from the export). archer_rmc_p46_hell: the same with The Hell Where Ideals Burn S1 (not owned; a what-if). Report: framework/validation/lc-archer-rin-2026-12.md.",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 30,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "stage": "moc-1036-12-node1",
+    "targeting": "highest-hp"
+  },
+  "teams": [
+    {
+      "id": "archer_rmc_p46",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max"
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max",
+          "relics": [
+            "3279",
+            "8321",
+            "13450",
+            "17245",
+            "18809",
+            "19223"
+          ]
+        },
+        {
+          "key": "rmc",
+          "character": "8008",
+          "levels": "max",
+          "kit_options": {
+            "support_target": "archer"
+          },
+          "relics": [
+            "6284",
+            "24372",
+            "8634",
+            "8815",
+            "9171",
+            "15682"
+          ]
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            },
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.cycle",
+              "max": 1
+            },
+            {
+              "what": "battle.wave",
+              "max": 1
+            },
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            },
+            {
+              "what": "rmc.charge",
+              "min": 60
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "end",
+          "when": [
+            {
+              "what": "archer.circuit",
+              "is": true
+            },
+            {
+              "what": "rmc.mem_ready",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "rmc",
+          "use": "skill",
+          "when": [
+            {
+              "what": "rmc.mem",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "basic"
+        }
+      ]
+    },
+    {
+      "id": "archer_rmc_p46_hell",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max",
+          "light_cone": {
+            "id": "23046",
+            "superimposition": 1
+          }
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max",
+          "relics": [
+            "3279",
+            "8321",
+            "13450",
+            "17245",
+            "18809",
+            "19223"
+          ]
+        },
+        {
+          "key": "rmc",
+          "character": "8008",
+          "levels": "max",
+          "kit_options": {
+            "support_target": "archer"
+          },
+          "relics": [
+            "6284",
+            "24372",
+            "8634",
+            "8815",
+            "9171",
+            "15682"
+          ]
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            },
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.cycle",
+              "max": 1
+            },
+            {
+              "what": "battle.wave",
+              "max": 1
+            },
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            },
+            {
+              "what": "rmc.charge",
+              "min": 60
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "end",
+          "when": [
+            {
+              "what": "archer.circuit",
+              "is": true
+            },
+            {
+              "what": "rmc.mem_ready",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "rmc",
+          "use": "skill",
+          "when": [
+            {
+              "what": "rmc.mem",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

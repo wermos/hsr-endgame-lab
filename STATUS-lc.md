@@ -19,7 +19,7 @@ Ledger rows `#?`. Never push, never merge into main.
 4. [x] register in EQUIPMENT; assumptions rows (HW1-2, FS1-3); kit-status rows; NouSR 8d2981d + parent commit (cone readings are kit-level: assumptions only, not docs/in-game-checks.md)
 5. [x] reviews done (no High/Medium); fixes NouSR 30527ef, parent commit 'validation: independent reviews ...'
 6. [x] showcase scenarios refit with 23046 / 23061 S1 (exact stats); anchors: 19 run, 0 FAIL; both showcase clears still GAP (wipe in wave 2), 6-cost wave-1 AV PASS 133.3. Exports copied into the worktree root (git-ignored) so account scenarios resolve.
-7. [~] Finale vs Hell sim: scenario `framework/nousr/archer-lc-moc12-node1.scenario.json` written (teams archer_rmc_p46 / _hell; uncommitted). Left: `node framework/nousr/run.cjs archer-lc` + `--death-risk 20000` via `node tools/nousr/dist/cli.js run ../../framework/nousr/archer-lc-moc12-node1.scenario.json --death-risk 20000` (cwd tools/nousr); stored Archer scenarios with archer light_cone 23046 S1 (scratch copies) (MoC 1036 n1 P46 plan team JSON; stored Archer scenarios) -> report; commit
+7. [x] Finale vs Hell: P46 Finale 0 Cycles Used, Hell wipes; per hit 0.899x; stored scenarios 0.88-0.91 generic, Finale ahead on stages except PF n2 (+2.2% Hell). Report `framework/validation/lc-archer-rin-2026-12.md`.
 8. [ ] `node framework/check.mjs` green; final commit
 
 ## Mutation results
