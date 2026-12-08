@@ -12,9 +12,10 @@ the frames. Every new recording is also scanned for the open checks listed under
 The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P45, P46,
 P48, rows 100-110): engine NouSR 8d16338, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
 Node 1 needs two relic moves (J1). Since then (2026-12-08 / 09) the engine took the Phainon, The Herta / Dan Heng PT, Fu Xuan
-(Skill at Matrix turns left <= 1), Pheasant and memosprite kill-energy fixes (ledger 116-125). A rerun on NouSR 2bf378e is going
+(Skill at Matrix turns left <= 1), Pheasant and memosprite kill-energy fixes (ledger 116-125). A rerun on NouSR 2bf378e
 (2026-12-09, everything except farming) landed: same rosters, PF 102,540 (was 101,604), AS 10,424 (was 10,412); numbers below
-updated. P46 (Session J) does not move.
+updated. A second rerun on NouSR f71d758 (Moon Rage pack timer, the MoC period's Laughter for every team, Phainon Lows;
+ledger 139) changed no PF or AS number and no roster. P46 (Session J) does not move.
 
 ---
 
@@ -80,7 +81,7 @@ What I read from any Node 1 video:
 - **RMC-EB:** RMC's Energy across one Enhanced Basic ATK: expected **+30** once (not +60). **RMC-E4M** only matters at E4.
 
 ## Session I: Pure Fiction 2028 (prediction P48; don't look it up first)
-PF nodes can be replayed; your best score per node counts. Recommended roster: **102,540** in all (Prismatic 99,000; rerun 2026-12-09 on NouSR 2bf378e).
+PF nodes can be replayed; your best score per node counts. Recommended roster: **102,540** in all (Prismatic 99,000; rerun 2026-12-09 on NouSR 2bf378e, unchanged on f71d758).
 
 **I2, Node 2: Archer / Rin Tohsaka / Sparkle / Robin, Cacophony "Delirium", current relics. The cheapest check of
 the whole PF model: do this one first.** Record through the score screen.
