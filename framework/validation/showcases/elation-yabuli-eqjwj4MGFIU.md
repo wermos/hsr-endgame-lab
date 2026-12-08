@@ -251,3 +251,22 @@ Notes:
 - Phase 2's opening AoE name: no banner was captured.
 - The exact damage of each Trailblazer Elation Skill: the Instant UI hides the running counter.
 - Whether the creator's wave-1 slowness was deliberate (resource banking) or simply lower AoE damage than Sparxie's.
+
+## Build cards (HoYoLAB, 5:20-5:39), read 2026-12-08 at 4K (corrects the earlier "not on screen")
+Stats and pieces are printed on the cards; set names are not (icons only). Set guesses from the icons are marked "icon".
+| | Silver Wolf LV.999 (5:20) | Pearl (5:25) | Trailblazer, Elation (5:30) | Yao Guang (5:35) |
+|---|---|---|---|---|
+| Light cone | Welcome to the Cosmic City S1, Lv 80 | Mushy Shroomy's Adventures S5, Lv 80 | Elation Brimming With Blessings S1, **Lv 70** | When She Decided to See S1, Lv 80 |
+| HP / ATK / DEF | 4284 / 1361 / 1914 | 3392 / 1594 / 3076 | 3204 / 1623 / 1772 | 4155 / 1982 / 1235 |
+| SPD / CR / CD | 191 / 85.2% / 156.7% | 157 / 11.1% / 50.0% | 174 / 14.6% / 96.6% | 201 / 37.9% / 90.1% |
+| BE / Elation / OHB | 11.6% / 18.0% / 0 | 12.3% / 30.0% / 0 | 6.4% / 0 / 34.5% | 16.8% / 10.0% / 0 |
+| ERR / EHR / RES | 100% / 0 / 0 | 124.4% / 7.3% / 25.5% | 124.4% / 11.6% / 11.6% | 124.4% / 0 / 19.0% |
+| Head (HP 705) | HP% 7.7, DEF 4.3%?, SPD 6, CD 16.8 | DEF 19, DEF% 9.7, RES 7.7, SPD 7 | ATK 19, DEF% 8.6, CD 11.6, SPD 7 | HP% 3.4, SPD 12, CR 3.2, ATK% 3.8 |
+| Hands (ATK 352) | DEF 21, SPD 5, CD 18.1, CR 5.8 | HP% 7.7, DEF% 5.4, SPD 6, CR 6.1 | SPD 6, CD 17.4, EHR 7.7, RES 3.8 | ATK% 3.8, SPD 9, BE 5.8, CR 5.5 |
+| Body | CR 32.4: ATK 35, DEF 19, SPD 6, CD 18.7 | DEF% 54.0: HP% 12.0, ATK% 8.6, SPD 5, RES 7.7 | OHB 34.5: HP 105, SPD 6, RES 3.4, CR 2.9 | HP% 43.2: SPD 9, CR 5.5, RES 3.8, DEF% 4.3 |
+| Feet (SPD 25) | HP% 10.8, CR 5.5, CD 18.1, BE 5.1 | ATK 38, HP% 11.2, ATK% 4.3, DEF% 9.7 | HP% 12.9, DEF% 9.7, CD 5.1, HP 76 | ATK 35, CD 23.3, RES 3.8, BE 11.0 |
+| Sphere | DEF% 54.0: ATK% 4.3, CR 5.8, CD 6.4, SPD 9 | DEF% 54.0: DEF 40, SPD 5, BE 6.4, ATK% 10.3 | DEF% 54.0: HP 84, SPD 9, EHR 3.8, RES 4.3 | ATK% 43.2: HP 76, ATK 19, RES 7.7, SPD 7 |
+| Rope | HP% 43.2: ATK% 8.2, CR 11.9, CD 12.3, BE 6.4 | ERR 19.4: ATK 42, DEF% 12.9, BE 5.8, EHR 7.3 | ERR 19.4: SPD 6, CD 12.3, BE 6.4, HP 80 | ERR 19.4: ATK% 7.3, SPD 4, CD 16.8, RES 3.4 |
+| Sets (icon) | pink magical-girl pieces (Ever-Glorious Magical Girl?); planar unknown | silver armour pieces (unknown); planar = same teal orb + white rope as TB / YG | harlequin pieces (mask, fan; unknown); planar teal orb + white rope | white-teal robe pieces (unknown); planar teal orb + white rope |
+Pearl / TB / YG: ERR 124.4% = rope 19.4% + 5%, so their shared planar is most likely Sprightly Vonwacq (2-piece ERR +5%; also the 40%
+opening advance seen). SW's Head DEF line reads "4.3%" on the card. Set names: to confirm with the user (they offered to read them).
