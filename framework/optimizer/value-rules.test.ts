@@ -1,7 +1,7 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { adoptSetting, bestPerMode, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, topSettings, type ScoredPlacement } from './value-rules.ts'
+import { adoptSetting, bestPerMode, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -122,6 +122,12 @@ test('set tiers: 4-piece -> 2-piece and 2-piece -> none when one piece leaves; p
   assert.deepEqual(tiersLost(['A', 'A', 'B', 'B'], 0, 'A', false), []) // same set: nothing lost
   assert.deepEqual(tiersLost(['Lushaka', 'Lushaka'], 1, 'Giant Tree', true), [{ set: 'Lushaka', from: 1, to: 0 }])
   assert.equal(tierLabel({ from: 1, to: 0 }, true), '2->0')
+  // Several pieces at once (a set relabel, setceiling.ts): the whole 4-piece moved to another set loses it; 4 -> 2+2 keeps a 2-piece.
+  assert.deepEqual(tiersLostMany([sac, sac, sac, sac], new Map([[0, 'X'], [1, 'X'], [2, 'X'], [3, 'X']]), false), [{ set: sac, from: 2, to: 0 }])
+  assert.deepEqual(tiersLostMany([sac, sac, sac, sac], new Map([[2, 'X'], [3, 'X']]), false), [{ set: sac, from: 2, to: 1 }])
+  assert.deepEqual(tiersLostMany(['A', 'A', 'B', 'B'], new Map([[0, 'B'], [1, 'B']]), false), [{ set: 'A', from: 1, to: 0 }])
+  assert.deepEqual(tiersLostMany(['P', 'Q'], new Map([[0, 'R'], [1, 'R']]), true), [])
+  assert.deepEqual(tiersLostMany(['P', 'P'], new Map([[0, 'R']]), true), tiersLost(['P', 'P'], 0, 'R', true))
   assert.equal(setTier(4, false), 2)
   assert.equal(setTier(2, true), 1)
   assert.equal(setTier(1, true), 0)

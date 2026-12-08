@@ -80,7 +80,7 @@ export function objectiveFor(ctx: Ctx, asked: string | undefined): Objective {
 export function loadCtx(refs: TeamRef[], o: { minLevel?: number, unequippedOnly?: boolean, startFrom?: Record<string, Record<string, string>>, labelOf?: (k: string) => string } = {}): Ctx {
   const kernel = new FribbelsKernel()
   const entries: Entry[] = refs.map((ref, idx) => {
-    const sc = loadScenario(ref.scenarioPath, ref.overrides)
+    const sc = loadScenario(ref.scenarioPath, ref.overrides, ref.teamId)
     const team = findTeam(sc, ref.teamId)
     ref.teamId = team.id
     const raw = JSON.parse(readFileSync(ref.scenarioPath, 'utf8').replace(/^﻿/, '')) as { account?: string }

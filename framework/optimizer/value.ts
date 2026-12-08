@@ -42,7 +42,7 @@ import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
 import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef } from './sim'
 import { BASE_VARIANT, type PolicyEdit, type PolicyOverride } from './policy-variants'
-import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, topSettings } from './value-rules'
+import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -74,13 +74,19 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
   const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(keysOf(ctx, from).map(k => [`${to}/${splitKey(k)[1]}`, b[k]]))
   const candidatesOf = (b: Build, i: number): Array<{ entry: number, b: Build }> => [{ entry: i, b }, ...(alts.get(i) ?? []).map(j => ({ entry: j, b: moved(b, i, j) }))]
   const choice = new Map<string, number>()
+  /**
+   * The scales a node's setting is chosen on (`setChoiceScales`; default every scale). Every build of a node must be compared on
+   * the SAME scales: the baselines run at every scale, a placement only at its node's own, so choosing each on whatever it ran
+   * let a no-change build pick another setting than its baseline (setceiling.ts self-test, 2026-12-07: PF n1, 40 points).
+   */
+  let choiceAt: ((i: number) => number[]) | undefined
   const choose = (b: Build, i: number): { entry: number, b: Build } => {
     const cands = candidatesOf(b, i)
     if (cands.length === 1) return cands[0]
     const ck = keyOf(b, -1, i)
     let c = choice.get(ck)
     if (c === undefined) {
-      const at = scales.map((_, si) => si).filter(si => cands.every(x => cache.has(keyOf(x.b, si, x.entry))))
+      const at = (choiceAt?.(i) ?? scales.map((_, si) => si)).filter(si => cands.every(x => cache.has(keyOf(x.b, si, x.entry))))
       c = bestSettingIndex(cands.map(x => at.map(si => cache.get(keyOf(x.b, si, x.entry))!).map(e => (e.error ? -Infinity : e.sum))))
       if (at.length) choice.set(ck, c)
     }
@@ -110,6 +116,8 @@ export function scaledJudge(entryUrl: URL, ctx: Ctx, refs: TeamRef[], entries: n
     /** The ctx entry (setting) `teamEval` uses for this build on node entry `i`. */
     settingEntry: (b: Build, i: number) => choose(b, i).entry,
     addRelic: (r: ScanRelic) => { extra.set(r._uid!, r) },
+    /** Choose every build's node setting on `f(entry)` scale indexes only (the node's own scales); forgets earlier choices. */
+    setChoiceScales: (f: (i: number) => number[]) => { choiceAt = f; choice.clear() },
     close: () => pool.close(),
   }
 }
@@ -172,6 +180,8 @@ export interface PlacementValue extends Placement {
   downed: number
   /** Node settings this build plays instead of the baseline's ("plays Euphoria + ...=sw, not ...=yaoguang"), '' when none. */
   setting?: string
+  /** The sim refused this build (e.g. a set module that cannot model the wearer): the first error, at enemy HP x1. */
+  error?: string
 }
 
 export interface RelicValue {
@@ -303,6 +313,10 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const unit = m.objective === 'av' ? 'AV' : 'pts'
     noiseRows.push(`${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id}: jitter ${jit.toFixed(1)} ${unit}; detectable gain ${md5.toFixed(1)} ${unit} at ${std.length} scales vs the 1% bar ${bar.toFixed(1)}${noisy ? ` -> NOISY: ${scales.length} scales, detectable ${minDetectable(jit, scales.length, noiseK).toFixed(1)} ${unit}` : ''}`)
   })
+  // From here every build of a node (baseline, placements, set-bonus probes) picks its setting on the node's own scales, so a
+  // placement and its baseline are compared like with like; the roster values are recomputed under that rule.
+  judge.setChoiceScales(idxOf)
+  for (const m of modes) m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0))))
   log(`  noise rule: a gain counts when mean > ${noiseK} x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= ${(100 * minRel).toFixed(0)}% of the roster; noisy nodes run ${scales.length} scales (--scales-noisy):`)
   for (const r of noiseRows) log(`    ${r}`)
   log(`  MoC counted as: ${getMocScore()} (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements ${allowSpd ? 'INCLUDED (--allow-spd-lowering)' : 'left out of the value (reported apart; --allow-spd-lowering to include)'}`)
@@ -360,14 +374,20 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   /** Objective-unit change -> error-bar units (scale-1 roster value for PF / AS). */
   const toUnits = (m: ModeCtx, k: string, d: number) => (m.mode === 'moc' ? d / 100 : d / Math.max(1, m.rosterBase[0])) / barOf(m, k)
 
-  /** The mode's build with `relic` on member `key` (swap if the relic's original is worn by another member), and the entries it touches. */
-  const placed = (m: ModeCtx, key: string, relic: ScanRelic, origUid?: string): { b: Build, touched: number[] } => {
+  /**
+   * The mode's build with `relic` on member `key` (swap if the relic's original is worn by another member), and the entries it touches.
+   * `also`: more pieces the same member wears at once, each in its own slot (a set relabel, setceiling.ts); no swap for them.
+   */
+  const placed = (m: ModeCtx, key: string, relic: ScanRelic, origUid?: string, also: ScanRelic[] = []): { b: Build, touched: number[] } => {
     const slot = relic.slot
     const b: Build = Object.fromEntries(m.keys.map(k => [k, { ...build[k] }]))
     const touched = new Set([splitKey(key)[0]])
     const holder = origUid ? m.keys.find(k => build[k][slot] === origUid) : undefined
     if (holder && holder !== key) { b[holder][slot] = build[key][slot]; touched.add(splitKey(holder)[0]) }
     b[key][slot] = relic._uid!
+    const slotsUsed = [slot, ...also.map(r => r.slot)]
+    if (new Set(slotsUsed).size !== slotsUsed.length) throw new Error(`placed: two pieces for one slot on ${key} (${slotsUsed.join(', ')})`)
+    for (const r of also) b[key][r.slot] = r._uid!
     return { b, touched: [...touched] }
   }
   // ---- Set bonuses, measured by sim (user 2026-12-06: breaking a set is judged, not excluded). Per mode, fielded member and active
@@ -413,14 +433,21 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (xs.length) log(`    ${ctx.charName(ctx.memberOf.get(k)!.m.character)} ${m.mode.toUpperCase()}: ${xs.join(', ')}`)
     }))
   }
-  /** Set tiers `relic` would break on `key` in mode `mi`, and their measured value (error-bar units; may be negative). */
-  const breakCost = (mi: number, key: string, relic: ScanRelic): { cost: number, label: string } => {
-    const planar = SLOT_SET(relic.slot) === 'planar'
-    const slots = kindSlots(planar), sets = slots.map(s => setOfUid(build[key][s]))
-    const lost = tiersLost(sets, slots.indexOf(relic.slot as never), relic.name ?? relic.set_id, planar)
+  /**
+   * Set tiers `relic` (with `also`: more pieces on the same member at once) would break on `key` in mode `mi`, and their measured
+   * value (error-bar units; may be negative).
+   */
+  const breakCost = (mi: number, key: string, relic: ScanRelic, also: ScanRelic[] = []): { cost: number, label: string } => {
+    const lost = [false, true].flatMap(planar => {
+      const rs = [relic, ...also].filter(r => (SLOT_SET(r.slot) === 'planar') === planar)
+      if (!rs.length) return []
+      const slots = kindSlots(planar), sets = slots.map(s => setOfUid(build[key][s]))
+      return (rs.length === 1 ? tiersLost(sets, slots.indexOf(rs[0].slot as never), rs[0].name ?? rs[0].set_id, planar)
+        : tiersLostMany(sets, new Map(rs.map(r => [slots.indexOf(r.slot as never), r.name ?? r.set_id])), planar)).map(l => ({ ...l, planar }))
+    })
     return {
       cost: lost.reduce((t, l) => t + (bonus.get(`${mi}|${key}|${l.set}`)?.priced ?? 0), 0),
-      label: lost.map(l => `breaks ${l.set} ${tierLabel(l, planar)}`).join(', '),
+      label: lost.map(l => `breaks ${l.set} ${tierLabel(l, l.planar)}`).join(', '),
     }
   }
   /** Proxy gain of `relic` on `key` in error-bar units (stats only; set bonuses priced by `breakCost`). */
@@ -448,29 +475,30 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
 
   /**
    * Values of relics on given placements (all simulated in one batch). `origUid` = the export relic a hypothetical relic is a
-   * levelled copy of (for the swap rule).
+   * levelled copy of (for the swap rule). `also` = more pieces the same member wears with it (a set relabel, setceiling.ts).
    */
-  const value = async (items: Array<{ relic: ScanRelic, origUid?: string, placements: Placement[] }>): Promise<RelicValue[]> => {
+  const value = async (items: Array<{ relic: ScanRelic, origUid?: string, placements: Placement[], also?: ScanRelic[] }>): Promise<RelicValue[]> => {
     const reqs: Array<{ build: Build, entry: number, at?: number[] }> = []
     const plan = items.map(it => {
       judge.addRelic(it.relic)
+      for (const r of it.also ?? []) judge.addRelic(r)
       return it.placements.map(pl => {
         const m = modes[pl.m]
-        const { b, touched } = placed(m, pl.key, it.relic, it.origUid)
+        const { b, touched } = placed(m, pl.key, it.relic, it.origUid, it.also)
         const bad = orderPairs[pl.m].find(([slow, fast]) => touched.includes(splitKey(slow)[0]) && spdOf(slow, b[slow]) >= spdOf(fast, b[fast]))
         // The placement runs at the union of its touched nodes' scales (all of them when a touched node is noisy).
         const at = [...new Set(touched.flatMap(idxOf))].sort((x, y) => x - y)
         if (!bad && !touched.some(i => downedNodes.has(i))) for (const i of touched) reqs.push({ build: b, entry: i, at })
         const spd = m.keys.filter(k => SLOTS.some(sl => b[k][sl] !== build[k][sl])).map(k => ({ key: k, before: spdOf(k, build[k]), after: spdOf(k, b[k]) }))
-        return { pl, b, touched, bad, spd, relic: it.relic, at }
+        return { pl, b, touched, bad, spd, relic: it.relic, also: it.also ?? [], at }
       })
     })
     await judge.ensure(reqs)
     return plan.map(ps => {
-      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic, at }) => {
+      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic, also, at }) => {
         const m = modes[pl.m]
         const spdLowering = spd.some(x => x.after < x.before - 1e-9)
-        const breaks = breakCost(pl.m, pl.key, relic).label
+        const breaks = breakCost(pl.m, pl.key, relic, also).label
         const off = touched.find(i => downedNodes.has(i))
         if (off !== undefined) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `not valued: ${downedNodes.get(off)}` }
         if (bad) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `${ctx.charName(ctx.memberOf.get(bad[0])!.m.character)} would not stay slower than ${ctx.charName(ctx.memberOf.get(bad[1])!.m.character)}` }
@@ -483,7 +511,8 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
         const { n, mean } = sampleStats(deltas)
         const setting = touched.map(i => [judge.settingEntry(build, i), judge.settingEntry(b, i)]).filter(([x, y]) => x !== y)
           .map(([x, y]) => `plays ${settingLabel.get(y) || '(default)'}, not ${settingLabel.get(x) || '(default)'}`).join('; ')
-        return { ...pl, setting, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / n, worth: passes(deltas, m.rosterBase, minRel, noiseK), significant: significantGain(deltas, noiseK), spd, spdLowering, breaks,
+        const error = touched.map(i => judge.teamEval(b, 0, i)?.error).find(Boolean)
+        return { ...pl, ...(error && { error }), setting, deltas, units: Number.isFinite(mean) ? toUnits(m, pl.key, mean) : -Infinity, posShare: deltas.filter(d => d > 0).length / n, worth: passes(deltas, m.rosterBase, minRel, noiseK), significant: significantGain(deltas, noiseK), spd, spdLowering, breaks,
           downed: touched.reduce((t, i) => t + (judge.teamEval(b, 0, i)!.downed - judge.teamEval(build, 0, i)!.downed), 0) }
       })
       const best = bestPerMode(all, modes.length, allowSpd)
