@@ -3,8 +3,8 @@
   "format": "nousr-scenario",
   "version": 1,
   "game_version": "4.7",
-  "name": "Anchor (showcase, YouTube eqjwj4MGFIU): Silver Wolf LV.999 / Trailblazer (Elation) / Yao Guang / Pearl, 0 Cycles Used on MoC 1036 Node 2 (Yabuli). Builds from the HoYoLAB cards (framework/validation/showcases/elation-yabuli-eqjwj4MGFIU.md section 2).",
-  "notes": "Inline account (fit-showcase-builds.mjs) as for the Archer showcases: screen HP / ATK / DEF / SPD / CRIT / Effect RES matched where the cards show them (Elation 18 / 30 / 10% and ERR 124.4% come out as on the cards with no fitting). APPROXIMATIONS: 4-piece sets of the Trailblazer, Yao Guang and Pearl and Silver Wolf LV.999's planar set are not on the cards: the user's own sets on those characters (Diviner of Distant Reach, Dreamlit Actor, Punklorde Stage Zero), Sprightly Vonwacq inferred from ERR 124.4% and the 40% opening advance; Pearl's CRIT and Yao Guang's DEF not shown (not fitted); the Trailblazer's traces were incomplete and her light cone Lv 70: run at max and Lv 80, so her ATK is 1825 vs card 1623 and CRIT Rate 17.0% vs 14.6%. Play: the user's elation_emc policy (framework/nousr/elation-team.scenario.json; EMC's Ultimate on SW LV.999), Pearl's Technique on SW LV.999 as in the video; line-up order as read.",
+  "name": "Anchor (showcase, YouTube eqjwj4MGFIU): Silver Wolf LV.999 / Trailblazer (Elation) / Yao Guang / Pearl, 0 Cycles Used on MoC 1036 Node 2 (Yabuli). Builds: the creator's exact pieces from the HoYoLAB cards (framework/validation/showcases/elation-yabuli-eqjwj4MGFIU.md, \"Build cards\").",
+  "notes": "Inline account (fit-showcase-builds.mjs, exact pieces, 2026-12-08): every relic's set, main stat and four substats as on the build cards (sets as read out by the user: SW LV.999 Ever-Glorious Magical Girl 4 + Punklorde Stage Zero; Pearl Eagle of Twilight Line 4 + Sprightly Vonwacq; Trailblazer (Elation) Dreamlit Actor 4 + Sprightly Vonwacq; Yao Guang Diviner of Distant Reach 4 + Sprightly Vonwacq), each substat as the five-star roll that shows the card's value, the steps the display leaves open chosen so the screen stats land mid-step. SW LV.999, Yao Guang and Pearl match every card stat (HP / ATK / DEF / SPD / CRIT / BE / EHR / Effect RES; Elation 18 / 10 / 30% and ERR 124.4% need no fitting). APPROXIMATION: the Trailblazer's traces were incomplete and her light cone Lv 70, which NouSR cannot model (levels \"max\", light cones at Lv 80): she runs with HP 3356 / ATK 1844 / DEF 1885 / CRIT 19.9% / 109.9% vs the card's 3204 / 1623 / 1772 / 14.6% / 96.6% (SPD 174, BE, EHR, Effect RES as on the card). Before 2026-12-08 the account used solved substats and the user's sets where the creator's were not known (Pearl Dreamlit Actor 4, the Trailblazer Diviner of Distant Reach 4). Play: the user's elation_emc policy (framework/nousr/elation-team.scenario.json; EMC's Ultimate on SW LV.999), Pearl's Technique on SW LV.999 as in the video; line-up order as read.",
   "account": {
     "source": "reliquary_archiver",
     "build": "showcase (fit-showcase-builds.mjs)",
@@ -88,15 +88,27 @@
         "substats": [
           {
             "key": "HP_",
-            "value": 6.1969
+            "count": 2,
+            "step": 2,
+            "value": 7.776
           },
           {
             "key": "DEF_",
-            "value": 2.562
+            "count": 1,
+            "step": 0,
+            "value": 4.32
           },
           {
             "key": "SPD",
-            "value": 9.2227
+            "count": 3,
+            "step": 0,
+            "value": 6
+          },
+          {
+            "key": "CRIT DMG_",
+            "count": 3,
+            "step": 2,
+            "value": 16.848
           }
         ],
         "location": "1506",
@@ -111,16 +123,28 @@
         "mainstat": "ATK",
         "substats": [
           {
-            "key": "HP_",
-            "value": 6.1969
+            "key": "DEF",
+            "count": 1,
+            "step": 2,
+            "value": 21.16877
           },
           {
-            "key": "DEF_",
-            "value": 2.562
+            "key": "SPD",
+            "count": 2,
+            "step": 4,
+            "value": 5.2
+          },
+          {
+            "key": "CRIT DMG_",
+            "count": 3,
+            "step": 4,
+            "value": 18.144
           },
           {
             "key": "CRIT Rate_",
-            "value": 9.7167
+            "count": 2,
+            "step": 2,
+            "value": 5.832
           }
         ],
         "location": "1506",
@@ -135,16 +159,28 @@
         "mainstat": "CRIT Rate",
         "substats": [
           {
-            "key": "HP_",
-            "value": 6.1969
+            "key": "ATK",
+            "count": 2,
+            "step": 1,
+            "value": 35.98692
           },
           {
-            "key": "DEF_",
-            "value": 2.562
+            "key": "DEF",
+            "count": 1,
+            "step": 1,
+            "value": 19.0519
+          },
+          {
+            "key": "SPD",
+            "count": 3,
+            "step": 2,
+            "value": 6.6
           },
           {
             "key": "CRIT DMG_",
-            "value": 30.2498
+            "count": 3,
+            "step": 5,
+            "value": 18.792
           }
         ],
         "location": "1506",
@@ -159,16 +195,28 @@
         "mainstat": "SPD",
         "substats": [
           {
-            "key": "ATK_",
-            "value": 5.5664
+            "key": "HP_",
+            "count": 3,
+            "step": 1,
+            "value": 10.8
           },
           {
             "key": "CRIT Rate_",
-            "value": 9.7167
+            "count": 2,
+            "step": 1,
+            "value": 5.508
           },
           {
             "key": "CRIT DMG_",
-            "value": 30.2498
+            "count": 3,
+            "step": 4,
+            "value": 18.144
+          },
+          {
+            "key": "Break Effect_",
+            "count": 1,
+            "step": 0,
+            "value": 5.184
           }
         ],
         "location": "1506",
@@ -184,15 +232,27 @@
         "substats": [
           {
             "key": "ATK_",
-            "value": 5.5664
-          },
-          {
-            "key": "SPD",
-            "value": 9.2227
+            "count": 1,
+            "step": 2,
+            "value": 4.32
           },
           {
             "key": "CRIT Rate_",
-            "value": 9.7167
+            "count": 2,
+            "step": 2,
+            "value": 5.832
+          },
+          {
+            "key": "CRIT DMG_",
+            "count": 1,
+            "step": 2,
+            "value": 6.48
+          },
+          {
+            "key": "SPD",
+            "count": 4,
+            "step": 6,
+            "value": 9.8
           }
         ],
         "location": "1506",
@@ -208,95 +268,171 @@
         "substats": [
           {
             "key": "ATK_",
-            "value": 5.5664
+            "count": 2,
+            "step": 3,
+            "value": 8.208
           },
           {
-            "key": "SPD",
-            "value": 9.2227
+            "key": "CRIT Rate_",
+            "count": 4,
+            "step": 5,
+            "value": 11.988
           },
           {
             "key": "CRIT DMG_",
-            "value": 30.2498
+            "count": 2,
+            "step": 3,
+            "value": 12.312
+          },
+          {
+            "key": "Break Effect_",
+            "count": 1,
+            "step": 2,
+            "value": 6.48
           }
         ],
         "location": "1506",
         "_uid": "1005"
       },
       {
-        "set_id": "130",
-        "name": "Diviner of Distant Reach",
+        "set_id": "133",
+        "name": "Dreamlit Actor",
         "slot": "Head",
         "rarity": 5,
         "level": 15,
         "mainstat": "HP",
         "substats": [
           {
-            "key": "HP_",
-            "value": 7.5147
+            "key": "ATK",
+            "count": 1,
+            "step": 1,
+            "value": 19.0519
           },
           {
             "key": "DEF_",
-            "value": 2.6892
+            "count": 2,
+            "step": 0,
+            "value": 8.64
+          },
+          {
+            "key": "CRIT DMG_",
+            "count": 2,
+            "step": 2,
+            "value": 11.664
+          },
+          {
+            "key": "SPD",
+            "count": 3,
+            "step": 4,
+            "value": 7.2
           }
         ],
         "location": "8010",
         "_uid": "2000"
       },
       {
-        "set_id": "130",
-        "name": "Diviner of Distant Reach",
+        "set_id": "133",
+        "name": "Dreamlit Actor",
         "slot": "Hands",
         "rarity": 5,
         "level": 15,
         "mainstat": "ATK",
         "substats": [
           {
-            "key": "HP_",
-            "value": 7.5147
+            "key": "SPD",
+            "count": 3,
+            "step": 1,
+            "value": 6.3
           },
           {
-            "key": "SPD",
-            "value": 12.3693
+            "key": "CRIT DMG_",
+            "count": 3,
+            "step": 3,
+            "value": 17.496
+          },
+          {
+            "key": "Effect Hit Rate_",
+            "count": 2,
+            "step": 2,
+            "value": 7.776
+          },
+          {
+            "key": "Effect RES_",
+            "count": 1,
+            "step": 1,
+            "value": 3.888
           }
         ],
         "location": "8010",
         "_uid": "2001"
       },
       {
-        "set_id": "130",
-        "name": "Diviner of Distant Reach",
+        "set_id": "133",
+        "name": "Dreamlit Actor",
         "slot": "Body",
         "rarity": 5,
         "level": 15,
         "mainstat": "Outgoing Healing Boost",
         "substats": [
           {
-            "key": "HP_",
-            "value": 7.5147
+            "key": "HP",
+            "count": 3,
+            "step": 1,
+            "value": 105.84388
           },
           {
             "key": "SPD",
-            "value": 12.3693
+            "count": 3,
+            "step": 3,
+            "value": 6.9
+          },
+          {
+            "key": "Effect RES_",
+            "count": 1,
+            "step": 0,
+            "value": 3.456
+          },
+          {
+            "key": "CRIT Rate_",
+            "count": 1,
+            "step": 1,
+            "value": 2.916
           }
         ],
         "location": "8010",
         "_uid": "2002"
       },
       {
-        "set_id": "130",
-        "name": "Diviner of Distant Reach",
+        "set_id": "133",
+        "name": "Dreamlit Actor",
         "slot": "Feet",
         "rarity": 5,
         "level": 15,
         "mainstat": "SPD",
         "substats": [
           {
+            "key": "HP_",
+            "count": 3,
+            "step": 6,
+            "value": 12.96
+          },
+          {
             "key": "DEF_",
-            "value": 2.6892
+            "count": 2,
+            "step": 2,
+            "value": 9.72
           },
           {
             "key": "CRIT DMG_",
-            "value": 11.1167
+            "count": 1,
+            "step": 0,
+            "value": 5.184
+          },
+          {
+            "key": "HP",
+            "count": 2,
+            "step": 2,
+            "value": 76.20759
           }
         ],
         "location": "8010",
@@ -311,12 +447,28 @@
         "mainstat": "DEF",
         "substats": [
           {
-            "key": "SPD",
-            "value": 12.3693
+            "key": "HP",
+            "count": 2,
+            "step": 4,
+            "value": 84.6751
           },
           {
-            "key": "CRIT DMG_",
-            "value": 11.1167
+            "key": "SPD",
+            "count": 4,
+            "step": 6,
+            "value": 9.8
+          },
+          {
+            "key": "Effect Hit Rate_",
+            "count": 1,
+            "step": 1,
+            "value": 3.888
+          },
+          {
+            "key": "Effect RES_",
+            "count": 1,
+            "step": 2,
+            "value": 4.32
           }
         ],
         "location": "8010",
@@ -331,12 +483,28 @@
         "mainstat": "Energy Regeneration Rate",
         "substats": [
           {
-            "key": "DEF_",
-            "value": 2.6892
+            "key": "SPD",
+            "count": 3,
+            "step": 3,
+            "value": 6.9
           },
           {
             "key": "CRIT DMG_",
-            "value": 11.1167
+            "count": 2,
+            "step": 3,
+            "value": 12.312
+          },
+          {
+            "key": "Break Effect_",
+            "count": 1,
+            "step": 2,
+            "value": 6.48
+          },
+          {
+            "key": "HP",
+            "count": 2,
+            "step": 3,
+            "value": 80.44135
           }
         ],
         "location": "8010",
@@ -352,15 +520,27 @@
         "substats": [
           {
             "key": "HP_",
-            "value": 2.2597
+            "count": 1,
+            "step": 0,
+            "value": 3.456
+          },
+          {
+            "key": "SPD",
+            "count": 6,
+            "step": 0,
+            "value": 12
+          },
+          {
+            "key": "CRIT Rate_",
+            "count": 1,
+            "step": 2,
+            "value": 3.24
           },
           {
             "key": "ATK_",
-            "value": 6.8687
-          },
-          {
-            "key": "CRIT DMG_",
-            "value": 13.3833
+            "count": 1,
+            "step": 1,
+            "value": 3.888
           }
         ],
         "location": "1502",
@@ -375,16 +555,28 @@
         "mainstat": "ATK",
         "substats": [
           {
-            "key": "HP_",
-            "value": 2.2597
+            "key": "ATK_",
+            "count": 1,
+            "step": 1,
+            "value": 3.888
           },
           {
             "key": "SPD",
-            "value": 14.076
+            "count": 4,
+            "step": 4,
+            "value": 9.2
           },
           {
-            "key": "CRIT DMG_",
-            "value": 13.3833
+            "key": "Break Effect_",
+            "count": 1,
+            "step": 1,
+            "value": 5.832
+          },
+          {
+            "key": "CRIT Rate_",
+            "count": 2,
+            "step": 1,
+            "value": 5.508
           }
         ],
         "location": "1502",
@@ -399,16 +591,28 @@
         "mainstat": "HP",
         "substats": [
           {
-            "key": "ATK_",
-            "value": 6.8687
-          },
-          {
             "key": "SPD",
-            "value": 14.076
+            "count": 4,
+            "step": 4,
+            "value": 9.2
           },
           {
-            "key": "CRIT DMG_",
-            "value": 13.3833
+            "key": "CRIT Rate_",
+            "count": 2,
+            "step": 1,
+            "value": 5.508
+          },
+          {
+            "key": "Effect RES_",
+            "count": 1,
+            "step": 1,
+            "value": 3.888
+          },
+          {
+            "key": "DEF_",
+            "count": 1,
+            "step": 0,
+            "value": 4.32
           }
         ],
         "location": "1502",
@@ -423,12 +627,28 @@
         "mainstat": "SPD",
         "substats": [
           {
-            "key": "HP_",
-            "value": 2.2597
+            "key": "ATK",
+            "count": 2,
+            "step": 1,
+            "value": 35.98692
           },
           {
-            "key": "CRIT Rate_",
-            "value": 4.75
+            "key": "CRIT DMG_",
+            "count": 4,
+            "step": 4,
+            "value": 23.328
+          },
+          {
+            "key": "Effect RES_",
+            "count": 1,
+            "step": 1,
+            "value": 3.888
+          },
+          {
+            "key": "Break Effect_",
+            "count": 2,
+            "step": 1,
+            "value": 11.016
           }
         ],
         "location": "1502",
@@ -443,12 +663,28 @@
         "mainstat": "ATK",
         "substats": [
           {
-            "key": "SPD",
-            "value": 14.076
+            "key": "HP",
+            "count": 2,
+            "step": 2,
+            "value": 76.20759
           },
           {
-            "key": "CRIT Rate_",
-            "value": 4.75
+            "key": "ATK",
+            "count": 1,
+            "step": 1,
+            "value": 19.0519
+          },
+          {
+            "key": "Effect RES_",
+            "count": 2,
+            "step": 2,
+            "value": 7.776
+          },
+          {
+            "key": "SPD",
+            "count": 3,
+            "step": 4,
+            "value": 7.2
           }
         ],
         "location": "1502",
@@ -464,43 +700,71 @@
         "substats": [
           {
             "key": "ATK_",
-            "value": 6.8687
+            "count": 2,
+            "step": 1,
+            "value": 7.344
           },
           {
-            "key": "CRIT Rate_",
-            "value": 4.75
+            "key": "SPD",
+            "count": 2,
+            "step": 2,
+            "value": 4.6
+          },
+          {
+            "key": "CRIT DMG_",
+            "count": 3,
+            "step": 2,
+            "value": 16.848
+          },
+          {
+            "key": "Effect RES_",
+            "count": 1,
+            "step": 0,
+            "value": 3.456
           }
         ],
         "location": "1502",
         "_uid": "3005"
       },
       {
-        "set_id": "133",
-        "name": "Dreamlit Actor",
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
         "slot": "Head",
         "rarity": 5,
         "level": 15,
         "mainstat": "HP",
         "substats": [
           {
-            "key": "HP_",
-            "value": 10.361
+            "key": "DEF",
+            "count": 1,
+            "step": 1,
+            "value": 19.0519
           },
           {
             "key": "DEF_",
-            "value": 14.3589
+            "count": 2,
+            "step": 2,
+            "value": 9.72
           },
           {
             "key": "Effect RES_",
-            "value": 5.1833
+            "count": 2,
+            "step": 2,
+            "value": 7.776
+          },
+          {
+            "key": "SPD",
+            "count": 3,
+            "step": 4,
+            "value": 7.2
           }
         ],
         "location": "1503",
         "_uid": "4000"
       },
       {
-        "set_id": "133",
-        "name": "Dreamlit Actor",
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
         "slot": "Hands",
         "rarity": 5,
         "level": 15,
@@ -508,23 +772,35 @@
         "substats": [
           {
             "key": "HP_",
-            "value": 10.361
+            "count": 2,
+            "step": 2,
+            "value": 7.776
           },
           {
             "key": "DEF_",
-            "value": 14.3589
+            "count": 1,
+            "step": 2,
+            "value": 5.4
           },
           {
-            "key": "Effect RES_",
-            "value": 5.1833
+            "key": "SPD",
+            "count": 3,
+            "step": 3,
+            "value": 6.9
+          },
+          {
+            "key": "CRIT Rate_",
+            "count": 2,
+            "step": 3,
+            "value": 6.156
           }
         ],
         "location": "1503",
         "_uid": "4001"
       },
       {
-        "set_id": "133",
-        "name": "Dreamlit Actor",
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
         "slot": "Body",
         "rarity": 5,
         "level": 15,
@@ -532,35 +808,63 @@
         "substats": [
           {
             "key": "HP_",
-            "value": 10.361
+            "count": 3,
+            "step": 4,
+            "value": 12.096
+          },
+          {
+            "key": "ATK_",
+            "count": 2,
+            "step": 4,
+            "value": 8.64
           },
           {
             "key": "SPD",
-            "value": 6.176
+            "count": 2,
+            "step": 4,
+            "value": 5.2
           },
           {
             "key": "Effect RES_",
-            "value": 5.1833
+            "count": 2,
+            "step": 2,
+            "value": 7.776
           }
         ],
         "location": "1503",
         "_uid": "4002"
       },
       {
-        "set_id": "133",
-        "name": "Dreamlit Actor",
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
         "slot": "Feet",
         "rarity": 5,
         "level": 15,
         "mainstat": "SPD",
         "substats": [
           {
+            "key": "ATK",
+            "count": 2,
+            "step": 2,
+            "value": 38.10379
+          },
+          {
+            "key": "HP_",
+            "count": 3,
+            "step": 2,
+            "value": 11.232
+          },
+          {
             "key": "ATK_",
-            "value": 10.6062
+            "count": 1,
+            "step": 2,
+            "value": 4.32
           },
           {
             "key": "DEF_",
-            "value": 14.3589
+            "count": 2,
+            "step": 2,
+            "value": 9.72
           }
         ],
         "location": "1503",
@@ -575,12 +879,28 @@
         "mainstat": "DEF",
         "substats": [
           {
-            "key": "ATK_",
-            "value": 10.6062
+            "key": "DEF",
+            "count": 2,
+            "step": 3,
+            "value": 40.22067
           },
           {
             "key": "SPD",
-            "value": 6.176
+            "count": 2,
+            "step": 4,
+            "value": 5.2
+          },
+          {
+            "key": "Break Effect_",
+            "count": 1,
+            "step": 2,
+            "value": 6.48
+          },
+          {
+            "key": "ATK_",
+            "count": 3,
+            "step": 0,
+            "value": 10.368
           }
         ],
         "location": "1503",
@@ -595,12 +915,28 @@
         "mainstat": "Energy Regeneration Rate",
         "substats": [
           {
-            "key": "ATK_",
-            "value": 10.6062
+            "key": "ATK",
+            "count": 2,
+            "step": 4,
+            "value": 42.33754
           },
           {
-            "key": "SPD",
-            "value": 6.176
+            "key": "DEF_",
+            "count": 3,
+            "step": 0,
+            "value": 12.96
+          },
+          {
+            "key": "Break Effect_",
+            "count": 1,
+            "step": 1,
+            "value": 5.832
+          },
+          {
+            "key": "Effect Hit Rate_",
+            "count": 2,
+            "step": 1,
+            "value": 7.344
           }
         ],
         "location": "1503",
