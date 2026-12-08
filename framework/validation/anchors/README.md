@@ -21,6 +21,8 @@ runs locally only.
 | GAP | declared `gap`, outside the tolerance but every miss inside `gap_bound` (a documented divergence) | 0 |
 | PROMOTE | declared `gap`, now within the tolerance: set `status` to `pass`, drop the gap fields, add a ledger row | 0 |
 | FAIL | a pass left its tolerance, a gap left its bound (it widened), or the sim has no value (did not clear) | **1** |
+| KNOWN-FAIL | a FAIL the user decided to keep as a failure instead of widening the bar (`known_failure`, below); still printed and counted | 0 |
+| FIXED | an anchor with `known_failure` no longer fails: remove the field (and settle `status`) with a ledger row | **1** |
 | SKIP | the scenario's export is not on this machine | 0 |
 
 A scenario whose account is a wildcard (`archive_output-*.json`, the newest export) is refused: an anchor must be pinned
@@ -46,6 +48,7 @@ A scenario whose account is a wildcard (`archive_output-*.json`, the newest expo
 | `gap_reason` | (gap) why the sim differs, with the open ledger / assumption ids |
 | `gap_bound` | (gap) `[lo, hi]`: the largest miss accepted while the gap is open (every recording's miss must be inside); `null` when the sim has no value today (it does not clear), so the gap cannot widen |
 | `gap_bound_source` | (gap) where the bound comes from: an `objective.ts` error bar (converted to this sign convention), or today's miss rounded outward |
+| `known_failure` | optional `{ since, decided, reason }`: the user decided to keep this anchor failing rather than widen its bar (2026-12-08); a FAIL then prints KNOWN-FAIL and does not stop the gate, and the runner stops the gate with FIXED once it no longer fails |
 
 ## Adding an anchor
 

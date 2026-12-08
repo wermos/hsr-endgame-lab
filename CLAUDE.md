@@ -17,9 +17,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-08)
-- Engine: NouSR ad1f476 (as-n2, review triage, fail-fast, re-review fixes for Phainon, SW LV.999, Fu Xuan, Bronya, RMC
+- Engine: NouSR f919d11 (light cones 23046 / 23061 (ledger 120), as-n2, review triage, fail-fast, re-review fixes for Phainon, SW LV.999, Fu Xuan, Bronya, RMC
   (ledgers 116, 119), Concordant Truce order (117) merged; Sunday's summon pull
-  1f47b19 held for the DH-IG2 clip). Suite 3,345 green. Merging today's after-reset branches: `.work/STATUS.md`.
+  1f47b19 held for the DH-IG2 clip). Suite 3,368 green. Merging today's after-reset branches: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on
   2026-12-08 through the re-review fixes) and
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:

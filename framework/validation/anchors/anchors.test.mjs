@@ -65,6 +65,15 @@ test('classify a gap: inside its bound = GAP, outside = FAIL, back within the to
   assert.equal(classify(asN2, 3280).status, 'PROMOTE') // -0.39%
 })
 
+test('known_failure: a FAIL is KNOWN-FAIL, anything else is FIXED (the user, 2026-12-08)', () => {
+  const k = { ...asN2, known_failure: { since: '2026-12-08', decided: 'user', reason: 'test' } }
+  assert.equal(classify(asN2, 2000).status, 'FAIL')
+  assert.equal(classify(k, 2000).status, 'KNOWN-FAIL')
+  assert.equal(classify(k, 3042).status, 'FIXED') // back inside its bound (GAP)
+  assert.equal(classify(k, 3280).status, 'FIXED') // within the tolerance (PROMOTE)
+  assert.equal(classify({ ...k, status: 'pass', gap_bound: undefined }, null).status, 'KNOWN-FAIL')
+})
+
 test('classify with several recordings: PROMOTE on a match with either, GAP only if every miss is in the bound', () => {
   assert.equal(classify(phainon, 9).status, 'GAP') // misses -2, -1: both in [-2, -1]
   assert.equal(classify(phainon, 10).status, 'PROMOTE') // equals the second run

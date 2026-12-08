@@ -7,11 +7,13 @@
 //   GAP      declared gap, outside the tolerance but inside its gap bound (documented, fine)
 //   PROMOTE  declared gap, now within the tolerance: move it into the gate (status "pass")
 //   FAIL     declared pass now outside the tolerance, or a gap outside its bound, or no value (the sim did not clear)
+//   KNOWN-FAIL  a FAIL the user decided to keep as a failure (`known_failure`): printed, counted, does not stop the gate
+//   FIXED    an anchor with `known_failure` no longer fails: remove the field (with a ledger row); stops the gate until then
 //   SKIP     the scenario's export is not on this machine (anchors run locally only)
 //
 //   node framework/validation/anchors/run.mjs [id-regex]
 //
-// Exit code 1 only on a FAIL (or a broken anchor file). Each scenario runs once, one at a time, however many anchors read it.
+// Exit code 1 only on a FAIL or a FIXED (or a broken anchor file). Each scenario runs once, one at a time, however many anchors read it.
 // Writes nothing in the repository.
 
 import { execFileSync } from 'node:child_process'
@@ -52,7 +54,7 @@ function accountProblem(scenarioFile, scenario) {
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'anchors-'))
 const results = new Map() // scenario path -> { result } | { skip } | { error }
-const counts = { PASS: 0, GAP: 0, PROMOTE: 0, FAIL: 0, SKIP: 0 }
+const counts = { PASS: 0, GAP: 0, PROMOTE: 0, FAIL: 0, 'KNOWN-FAIL': 0, FIXED: 0, SKIP: 0 }
 try {
   for (const a of anchors) {
     const file = path.join(root, a.scenario)
@@ -102,6 +104,7 @@ try {
   fs.rmSync(tmp, { recursive: true, force: true })
 }
 
-console.log(`${anchors.length} anchors: ${counts.PASS} pass, ${counts.GAP} gap, ${counts.PROMOTE} promote, ${counts.FAIL} fail, ${counts.SKIP} skip`)
+console.log(`${anchors.length} anchors: ${counts.PASS} pass, ${counts.GAP} gap, ${counts.PROMOTE} promote, ${counts.FAIL} fail, ${counts['KNOWN-FAIL']} known fail, ${counts.FIXED} fixed, ${counts.SKIP} skip`)
 if (counts.PROMOTE) console.log('PROMOTE: a declared gap now matches the game; set its status to "pass" (and drop gap_reason / gap_bound) with a ledger row.')
-process.exitCode = counts.FAIL ? 1 : 0
+if (counts.FIXED) console.log('FIXED: an anchor marked known_failure no longer fails; remove known_failure (and settle its status) with a ledger row.')
+process.exitCode = counts.FAIL || counts.FIXED ? 1 : 0

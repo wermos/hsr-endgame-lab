@@ -46,6 +46,13 @@ export function anchorProblems(a, file) {
     // The bound need not contain the tolerance (Phainon's bar [-2, -1] excludes 0): a match is a PROMOTE whatever the bound.
     need('gap_bound_source', str, 'where the bound comes from (an objective.ts bar, or today\'s miss)')
   } else if (a.gap_bound !== undefined) p.push('gap_bound: only for a gap')
+  // A known failure (the user, 2026-12-08): a FAIL the user decided to keep as a failure rather than widen the bar. It is still
+  // printed and counted as a failure (KNOWN-FAIL), but does not stop the gate; when the anchor no longer fails, the runner says
+  // FIXED and exits 1 until the field is removed (with a ledger row), so the record cannot go stale.
+  if (a.known_failure !== undefined) {
+    const k = a.known_failure
+    if (!(k && str(k.since) && str(k.decided) && str(k.reason))) p.push('known_failure: { since, decided, reason } (all strings), or leave it out')
+  }
   return p
 }
 
@@ -115,8 +122,15 @@ export function missInterval(value, observed, unit) {
  * A declared pass outside the tolerance: FAIL. A declared gap: inside the tolerance -> PROMOTE (move it into the gate as a
  * pass); otherwise every observation's miss inside gap_bound -> GAP (documented, fine); outside -> FAIL (the gap widened).
  * No value (the sim did not clear) is outside every tolerance and bound: FAIL, except a gap whose gap_bound is null (GAP).
+ * With `known_failure`: a FAIL is KNOWN-FAIL (does not stop the gate); any other verdict is FIXED (stops it: remove the field).
  */
 export function classify(anchor, value) {
+  const v = classifyBare(anchor, value)
+  if (anchor.known_failure === undefined) return v
+  return { ...v, status: v.status === 'FAIL' ? 'KNOWN-FAIL' : 'FIXED' }
+}
+
+function classifyBare(anchor, value) {
   if (value === null || !isNum(value)) return { status: anchor.status === 'gap' && anchor.gap_bound === null ? 'GAP' : 'FAIL', miss: null }
   const [lo, hi] = missInterval(value, anchor.observed, anchor.unit)
   const [tlo, thi] = anchor.tolerance
