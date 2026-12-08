@@ -60,7 +60,12 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
 - **MoC period rule** (Memory Turbulence): a module `src/periods/<id>.ts` registered in `src/periods/index.ts`, id = the stage
   list's `period` (DESIGN.md "Period modules"); text from `buffText` / the MazeBuff in step 2. Without one the run warns.
 - **PF / AS rules** live in `src/modes/pureFiction.ts` / `apocalypticShadow.ts`: check the period's scoring ability configs
-  still match (module headers name them).
+  still match (module headers name them). A new period's Grit buffs (PF, MazeBuff ids) or period buff / Steadfast params (AS) that
+  the stage file lacks stop the run with an error naming the stage (review-harsh F-22 / F-23): decode them, never patch a default.
+- **Ally debuffs and crowd control** (reviews SU-5, FX-7, BR-3): if a new stage's enemies debuff or control allies (DEF down,
+  Imprison, Freeze, Entanglement), the engine ignores them and so also the dispels and resists that answer them (Sunday's Haven in
+  Palm, Fu Xuan's Liuren, Dan Heng PT's and Bronya's dispels, Mem's dispel, Herta's Puppet). Note the stage in `data-report.md` and
+  widen that node's bar.
 - Tests: `npm test` (fully green, no exceptions: AGENTS.md X1), `npm run typecheck`, `npm run build`.
 
 ## 5. Scenarios and the optimizer
