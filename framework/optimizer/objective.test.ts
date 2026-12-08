@@ -275,6 +275,13 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -9.8%)')
   assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 unanchored')
   assert.equal(barWidth(errorBar('as', 'elation')), 0.10, 'AS without a node: the widest node bar')
+  // Review-harsh F-05: the width is the boss's, "validated" only for the team the anchor recorded.
+  assert.equal(errorBar('as', 'elation', 1).validated, true, 'AS node 1: Elation is the anchor team')
+  assert.equal(errorBar('as', 'archer_hyacine', 2).validated, true, 'AS node 2: Archer + Hyacine is the anchor team')
+  assert.equal(errorBar('as', 'herta_anaxa', 2).validated, false, 'AS node 2 on another team: borrowed, not validated')
+  assert.equal(barWidth(errorBar('as', 'herta_anaxa', 2)), 0.10, 'AS node 2 on another team: same width')
+  assert.match(errorBar('as', 'herta_anaxa', 2).note, /applied to herta_anaxa \(anchor team archer_hyacine\)/)
+  assert.equal(errorBar('as', 'elation').validated, false, 'AS without a node: node 2 is not validated for Elation')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF is unvalidated')
 })
 
