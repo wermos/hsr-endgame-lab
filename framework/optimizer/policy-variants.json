@@ -22,11 +22,29 @@
         { "op": "condition", "match": { "unit": "anaxa", "use": "skill" }, "set": { "what": "team.skill_points", "min": 2 } },
         { "op": "condition", "match": { "unit": "tribbie", "use": "skill" }, "set": { "what": "team.skill_points", "min": 3 } }
       ]
+    },
+    "n1_video": {
+      "source": "policy study framework/validation/policy-study-moc1036-n1.md (3 creator 0-cycle clears of MoC 1036 n1, ledger 96 / 100): with Vonwacq 24372 on RMC + 3279 on Sparkle, 0 Cycles Used, 45.7% nobody downed (20,000 replays)",
+      "note": "Rin Basic only; one Sparkle Ultimate in wave 1 inside Archer's circuit, the other Ultimates held for wave 2 (RMC's at Mem's Charge >= 60); Archer ends his chain when Mem is ready",
+      "edits": [
+        { "op": "when", "match": { "unit": "rin", "use": "ultimate" },
+          "when": [{ "what": "battle.wave", "min": 2 }, { "what": "archer.circuit", "is": true }] },
+        { "op": "when", "match": { "unit": "sparkle", "use": "ultimate" }, "when": [{ "what": "battle.wave", "min": 2 }] },
+        { "op": "insert", "before": { "unit": "rmc", "use": "ultimate" },
+          "rule": { "unit": "sparkle", "use": "ultimate",
+                    "when": [{ "what": "battle.cycle", "max": 1 }, { "what": "battle.wave", "max": 1 }, { "what": "archer.circuit", "is": true }] } },
+        { "op": "when", "match": { "unit": "rmc", "use": "ultimate" },
+          "when": [{ "what": "battle.wave", "min": 2 }, { "what": "rmc.charge", "min": 60 }] },
+        { "op": "insert", "before": { "unit": "archer", "use": "skill" },
+          "rule": { "unit": "archer", "use": "end", "when": [{ "what": "archer.circuit", "is": true }, { "what": "rmc.mem_ready", "is": true }] } },
+        { "op": "remove", "match": { "unit": "rin", "use": "skill" } }
+      ]
     }
   },
   "teams": {
     "archer_robin": ["j1"],
     "herta_dhpt": ["sp_reserve"],
-    "herta_anaxa": ["sp_reserve"]
+    "herta_anaxa": ["sp_reserve"],
+    "archer_rmc": ["n1_video"]
   }
 }
