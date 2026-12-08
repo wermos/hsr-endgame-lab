@@ -104,6 +104,12 @@ immediate (4 of 4 transformations); PH-B: teammates' gauges are frozen through t
 The user's observation, then checked on the Judge in MoC: toughness damage carries over across bars. **Ledger 89, 94**
 (the Judge's own reductions cross layers too, TL2 / TL3).
 
+## H5 / KC3: Silver Wolf LV.999's Enhanced Basic Talent hit — ✅ settled 2026-12-08
+Recording `2026.12.07 - 23.48.25.01` (AS 3023 n1). **Ledger 98.** Absent: the damage counter accounts for every number of a whole use. Also found the Hidden MMR factor on boxes / Great Boon (SW4 wrong).
+
+## H1 / H2: The Herta's Message gate and Hear Me Out on a crowd — ✅ 2026-12-08
+Recording `2026.12.07 - 23.58.06.02` (PF 2028 n2). **Ledger 99.** TH-B (gate holds, +1) and TH-C settled; TH-A supported (far enemies' multiplier inferred: a clean check stays in test-plan "Not urgent"). Found DP1 (PF death blasts use scaled HP).
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).

@@ -36,6 +36,11 @@ What I read from either video:
 - **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come, and does Hoolay act
   at once? The data says yes to both.
 - **FV2:** does the Decaying Shadow's attack Imprison anyone (20% chance, 50% delay)? Not modelled.
+- **ST3 (Summon the Pack's speed; any Node 1 run that reaches wave 2, any team):** at Hoolay's **first wave-2 turn** (~57 AV
+  into wave 2), pause or just keep it on screen: the **Summon the Pack** entry in the action order should show **~39** AV
+  (it acts every ~95 AV, SPD 105 unscaled). **~16** would mean the old level-scaled speed (SPD 138.6) is right. The
+  engine now uses 105 (branch n1-engine-fixes; three creator videos show ~96-99 AV between its turns). Also note the Moon
+  Rage countdown, if one appears (same speed, MR3).
 
 ## Session I: Pure Fiction 2028 (prediction P40; don't look it up first)
 PF nodes can be replayed; your best score per node counts. Recommended roster: **103,300** in all (Prismatic 99,000).
@@ -80,32 +85,16 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 `review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually;
 **pause on the frames named below** (or just record and I will step through the video).
 
-**H1, The Herta's Enhanced Skill on a crowd (TH-A). Highest value: it confirms the fix that changed PF results.**
-1. Pick a fight with **5 enemies** standing (a Calyx, a Cavern wave or a PF node). Team: The Herta + Anaxa (2 Erudition)
-   + any two.
-2. Build up Interpretation for a turn or two, then have The Herta use her Ultimate (it gives Inspiration).
-3. On her next turn she uses **Hear Me Out**: aim at the **leftmost** enemy (an edge), so two enemies are 3+ places away.
-4. Record the whole Skill. I need the damage numbers on every enemy: the bounce hits (small, equal) and the final hit
-   (big). **Expected:** the final hit on the far right enemies is also big (the bonus reaches every enemy).
-   I3 (The Herta on a PF node) may already show this: aim at an edge enemy once there.
-
-**H2, Message needs two Erudition (TH-B). Cheap: one action.**
-1. Team: The Herta with **no other Erudition** (e.g. The Herta, Tribbie, Hyacine, Robin). Any fight, one enemy is fine.
-2. Before her first action, screenshot the target's Interpretation count. Use one **Basic ATK** on it, then screenshot the
-   count again. **Expected:** +1 (the gate holds). +4 would mean Message works with one Erudition.
-
 **H4, Herta (4-star) in Pure Fiction (HE9, HE1, HE2).** Comes free with I3 if you record the whole node.
 1. I am looking for one moment: an ally **kills an enemy that was above 50% HP** while a **reinforcement spawns** at the
    same time. **Expected:** Herta still makes her Follow-Up (HE9; if she doesn't, reinforcements cancel her triggers).
 2. From the same video: count Herta's Follow-Up hits when several enemies drop under 50% at once (HE1: one hit per enemy)
    and note her Energy before and after one Follow-Up (HE2: +5 per hit).
 
-**H5, Silver Wolf LV.999's Enhanced Basic: is there a Talent 40% Elation hit? (KC3, review-sw-kill-turn.md SWK-R1). High
-value: it decides whether the sim's Elation anchors (PF n1, AS n1, MoC n2) match.** The config has no such hit in the Enhanced Basic; Fribbels
-adds one. One fight, one recording; steps in the chat of 2026-12-07 (control: her normal Basic ATK with Certified Banger shows a
-separate ~40% Elation number; test: the same enemy hit by her Enhanced Basic; look for the same extra number at the end).
-
 ## Not urgent
+- **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
+  edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
+  compared with their own bounce. Any recording of The Herta in PF / MoC may contain one; just mention it.
 - **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it, does that
   ally lose a whole turn or only get pushed back 70%, and does the Envoy's Heaven's Fall land before that ally's turn?
   Ally crowd control is not modelled.
