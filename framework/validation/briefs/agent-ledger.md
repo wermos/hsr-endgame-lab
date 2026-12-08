@@ -17,5 +17,5 @@ deliberate breakages their tests caught; for reviewers, how many they ran.
 | 2026-12-08 | Set ceiling | parent set-ceiling, ledger 103 | lead: kit-option leak across teams (F13); empty relic slots (F12) | - | |
 | 2026-12-08 | AS node 2 gap | NouSR as-n2, as-n2-gap.md, ledger 106 | lead diff review: clean | - | found ledger 47's misidentified hit |
 | 2026-12-08 | Review triage (224 findings) | both review-triage branches, review-triage-2026-12-08.md, ledger 107 | lead: Sunday fix held (unobserved ordering); a stray file outside the repo (agent could not delete it) | - | doc lines resent on request (513,579 tokens, 77 s) |
-| 2026-12-08 | Apply the triage doc lines | ledger / assumptions / test plan | (pending review) | - | brief 2026-12-08-triage-doc-lines.md |
+| 2026-12-08 | Apply the triage doc lines | ledger / assumptions / test plan, commit 785d08e | lead: clean (it fixed 8 wrong or stale claims in the drafts and flagged the lead's own short rows) | - | brief 2026-12-08-triage-doc-lines.md; 229,110 tokens, 67 tools, 10 min |
 | 2026-12-08 | S3 anchors as executable checks | framework/validation/anchors/ | (pending review) | (pending) | brief 2026-12-08-s3-anchors.md |

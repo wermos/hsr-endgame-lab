@@ -15,4 +15,4 @@ Sent by the lead to one general-purpose subagent, background, main checkout.
 > framework/optimizer or tools/ (a detached run reads them); no builds or tests; do not commit.
 > Report per file what was added or changed (by id) and what was skipped and why.
 
-Outcome: (filled in by the lead at merge)
+Outcome: applied and committed in 785d08e (lead added the AS2 / AS12 / ledger 106-107 fixes it flagged).
