@@ -54,14 +54,15 @@ const four = (s4, planar) => [s4, s4, s4, s4, planar, planar]
 
 /**
  * Per scenario file: each member's eidolon, light cone [id, superimposition], set per slot, main stat per slot and the screen
- * stats (only the ones the md records). Light cones the creator showed that NouSR does not register are replaced (see the
- * scenario notes): The Hell Where Ideals Burn 23046 / Flickering Stars 23061 -> The Finale of a Lie 23056 S1 / 24004 S5.
+ * stats (only the ones the md records). Archer's and Rin's signatures, The Hell Where Ideals Burn 23046 and Flickering Stars
+ * 23061, are registered since NouSR 8d2981d (2026-12-08; before that they were replaced by 23056 S1 / 24004 S5): 6-cost per the
+ * user (2026-12-08, the thumbnails were not opened), 5-cost as read (S1).
  */
 const SPECS = {
   'showcase-archer-6cost-Kmh-lVAP9SA.scenario.json': [
-    { ...CH.archer, eidolon: 1, lc: ['23056', 1], sets: four('genius', 'tengoku'), mains: ['HP', 'ATK', 'CRIT Rate', 'ATK', 'Quantum DMG Boost', 'ATK'],
+    { ...CH.archer, eidolon: 1, lc: ['23046', 1], sets: four('genius', 'tengoku'), mains: ['HP', 'ATK', 'CRIT Rate', 'ATK', 'Quantum DMG Boost', 'ATK'],
       target: { HP: 3252, ATK: 2905, DEF: 1154, SPD: 111, CR: 103.1, CD: 143.7, BE: 18.1, EHR: 8.2 } },
-    { ...CH.rin, eidolon: 1, lc: ['24004', 5], sets: four('scholar', 'lushaka'), mains: ['HP', 'ATK', 'CRIT Rate', 'ATK', 'HP', 'Energy Regeneration Rate'],
+    { ...CH.rin, eidolon: 1, lc: ['23061', 1], sets: four('scholar', 'lushaka'), mains: ['HP', 'ATK', 'CRIT Rate', 'ATK', 'HP', 'Energy Regeneration Rate'],
       target: { HP: 3752, ATK: 2778, DEF: 1011, SPD: 111, CR: 92.8, CD: 163.7, BE: 10.3, EHR: 7.3, RES: 14.6 } },
     { ...CH.sparkle, eidolon: 0, lc: ['21018', 5], sets: four('eagle', 'vonwacq'), mains: ['HP', 'ATK', 'CRIT DMG', 'SPD', 'HP', 'Energy Regeneration Rate'],
       target: { HP: 5037, ATK: 1593, DEF: 960, SPD: 161, CR: 20.2, CD: 162.7, BE: 6.4, EHR: 11.2 } },
@@ -69,13 +70,13 @@ const SPECS = {
       target: { HP: 3829, ATK: 1778, DEF: 1331, SPD: 154, CR: 19.1, CD: 224.0, BE: 27.8, EHR: 19.4 } },
   ],
   'showcase-archer-5cost-YqYgvuCGa_Y.scenario.json': [
-    { ...CH.archer, eidolon: 0, lc: ['23056', 1], sets: four('genius', 'rutilant'), mains: ['HP', 'ATK', 'CRIT Rate', 'ATK', 'Quantum DMG Boost', 'ATK'],
+    { ...CH.archer, eidolon: 0, lc: ['23046', 1], sets: four('genius', 'rutilant'), mains: ['HP', 'ATK', 'CRIT Rate', 'ATK', 'Quantum DMG Boost', 'ATK'],
       target: { HP: 3296, ATK: 2970, DEF: 1216, SPD: 105, CR: 92.0, CD: 156.9 } },
     { ...CH.sparkle, eidolon: 0, lc: ['21018', 5], sets: four('eagle', 'vonwacq'), mains: ['HP', 'ATK', 'CRIT DMG', 'SPD', 'DEF', 'Energy Regeneration Rate'],
       target: { HP: 4149, ATK: 1398, DEF: 1411, SPD: 169, CR: 5.0, CD: 162.1 } },
     { ...CH.rmc, eidolon: 6, lc: ['22006', 5], sets: four('wrd', 'amphoreus'), mains: ['HP', 'ATK', 'CRIT DMG', 'SPD', 'HP', 'Energy Regeneration Rate'],
       target: { HP: 3925, ATK: 1400, DEF: 1202, SPD: 158, CR: 26.8, CD: 192.3 } },
-    { ...CH.rin, eidolon: 0, lc: ['24004', 5], sets: ['diviner', 'diviner', 'messenger', 'messenger', 'lushaka', 'lushaka'], mains: ['HP', 'ATK', 'CRIT Rate', 'SPD', 'ATK', 'Energy Regeneration Rate'],
+    { ...CH.rin, eidolon: 0, lc: ['23061', 1], sets: ['diviner', 'diviner', 'messenger', 'messenger', 'lushaka', 'lushaka'], mains: ['HP', 'ATK', 'CRIT Rate', 'SPD', 'ATK', 'Energy Regeneration Rate'],
       target: { HP: 3196, ATK: 2756, DEF: 1159, SPD: 170, CR: 78.0, CD: 123.5 } },
   ],
   // Exact pieces from the HoYoLAB build cards (showcase md, "Build cards", 5:20-5:39; sets read out by the user 2026-12-08).
