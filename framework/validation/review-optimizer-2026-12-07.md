@@ -173,6 +173,7 @@ Counts: **0 blocker, 6 major, 10 minor, 5 nit.** Status: every finding fixed or 
 
 ### PV-3 (major): sp_reserve and the toughness carry-over were both fitted to J3; the ledger does not say which policy the carry-over fit used
 - **Fixed in 4a43160 + ea160ab:** (misreading) the carry-over fit used the DEFAULT policy (probe files: default 11 with carry-over / 12 without; j3_sp 12 / 13). Recorded in policy-variants.json `source`, fixtures/policy-probes.json and the anchor's comment. J3 pinned as framework/nousr/herta-dhpt-moc12-node3 (default policy, Bondmate The Herta, aim most-stacks, export 2026-12-07T04-11-37; 2026-12-06T18-01-55 gives the same): sim 11, game 11, `MOC_ANCHORS` herta_dhpt node 3 bar [-1, +1] (objective.test.ts reads the stored result).
+- **Superseded 2026-12-07 by ledger 94 (TL2 / TL3):** the pinned J3 now gives sim 13 vs game 11, bar [-2, 0] (`objective.ts` `MOC_ANCHORS`). `sp_reserve` is not re-measured on this engine (review-triage PV-4r).
 - Location: `policy-variants.json` `sp_reserve` (source "ledger 82 / 84"); ledger 82 / 84; `TOUGHNESS_LAYER_CARRY_OVER` (NouSR).
 - Evidence: ledger 82 (4 layers, no carry-over): default policy cycle 13, SP-reserve policy cycle 12. Ledger 84 chose carry-over because
   "J3 cycle 11 (no carry 12; game 11)". The "no carry 12" equals ledger 82's SP-reserve number, not its default (13), which suggests the

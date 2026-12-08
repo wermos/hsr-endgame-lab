@@ -81,8 +81,9 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
   node dist/optimize.js --starward <mode>-<group>-<floor> --json runs/starward-<id>.json                      # full search, long
   node dist/optimize.js --recon runs/a.json,runs/b.json,runs/c.json --json runs/recon-<month>.json               # Relic Recon
   ```
-  Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. Write the advice to
-  `optimizer/recommendations-<yyyy-mm>.md`; a change is only a recommendation when its gain exceeds the error bar (`objective.ts`).
+  Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. Write the advice into
+  CLAUDE.md "Current state" and the ledger's open predictions (with the command), and mark the previous period's advice SUPERSEDED
+  in the same commit (review F-02); a change is only a recommendation when its gain exceeds the error bar (`objective.ts`).
 
 ## 6. In-game anchors (before trusting a period's numbers)
 Per mode, one **full-fight recording** of a node with a team we simulate, plus its **results screen**. Write the prediction into

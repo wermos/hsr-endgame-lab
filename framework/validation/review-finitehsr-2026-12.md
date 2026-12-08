@@ -1,5 +1,7 @@
 # FiniteHSR (6809346) vs our kits: The Herta (1401) and Phainon (1408), 2026-12-06
 
+**Status (2026-12-08):** items 1-6 of section 4 fixed in NouSR 0be75d8 (ledger 60 / 61); TH-B, TH-C, PH-A, PH-B seen in game as built (ledger 90 / 99); TH-A supported (ledger 99); open: Khaslana's final-hit toughness (PH-F), Lightning-Lord's +2 (check 39, data leans +1).
+
 What this checks: our 2026-12-04 verdict "FiniteHSR's Phainon and The Herta Enhanced Skill are wrong" was made at FiniteHSR
 ea48225. FiniteHSR has since changed The Herta (`git -C tools/FiniteHSR diff ea48225 6809346 -- src/core/kits/erudition.ts`).
 Its Phainon changed in one line only: Soulscorch's forced enemy turns now use `immediateAction` instead of `advance`.

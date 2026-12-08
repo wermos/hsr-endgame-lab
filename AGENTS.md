@@ -300,6 +300,6 @@ as verified.
 | Engine design, primitives, approximations | `tools/nousr/DESIGN.md` ("local fork" sections) |
 | Stage / optimizer decisions | `framework/endgame/stage-sim-spec.md` (`[D]` items) |
 | Datamine audits | `framework/endgame/datamine-audit-<yyyy-mm>.md` (ids A1, B2, ...) |
-| Advice given | `framework/optimizer/recommendations-<yyyy-mm>.md`, runs in `framework/optimizer/runs/` |
+| Advice given | run files in `framework/optimizer/runs/` (`starward-*`, `upgrade-*`, `recon-*`, `farm-*`), summarised in CLAUDE.md "Current state" with predictions in the ledger (runbook step 5; `recommendations-2026-12.md` is superseded) |
 | Project state, the user's decisions, account | `CLAUDE.md` |
 | Superseded tools and outputs | `framework/archive/` (with a README row) |

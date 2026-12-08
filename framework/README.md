@@ -158,7 +158,8 @@ downed allies at enemy HP x1 are not valued (review F-09); downed-ally changes a
 3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest), and gives per relic
 the value of the relic AS IT IS NOW (* = already worth equipping: an optimizer move, "equip as is"), E[value at +15],
 E[levelling gain] = the difference, P(worth levelling) (the +15 relic's per-scale gain over the as-is relic passes the benefit
-check), the placement it wins and a stop rule by milestone (`--stop-p 0.05`, user 2026-12-06: a large stock of
+check; review F-13: the share of +15 roll outcomes whose gain passes the noise rule over enemy-HP scales x0.96-1.04 only, with no
+SPD / start-offset / rotation perturbation, so it is not a probability that the relic helps in game), the placement it wins and a stop rule by milestone (`--stop-p 0.05`, user 2026-12-06: a large stock of
 materials, so long shots are taken; the .md shows P(worth levelling) at every milestone for a stricter cut). Every relic is
 printed as in game (`relics/display.ts` `relicLine`, shared with `show.mjs`), and a character whose top candidates are mostly
 off-set gets a one-line "farm instead?" flag. Substitutes (review F-10): candidates that win the same member slot are grouped; the top one is
@@ -204,7 +205,8 @@ the version changes with the bundle and NouSR's data, so a rebuild starts a new 
 from there; 1 in 100 hits is re-simulated and must match exactly. `--no-cache` turns it off; `--self-test` never uses it. Delete
 the folder to reclaim the space. Speed notes: `optimizer/perf-2026-12.md`.
 
-Results and the advice: `optimizer/runs/`, `optimizer/recommendations-2026-12.md`.
+Results: `optimizer/runs/` (current: the files with a `provenance` key). Advice of record: CLAUDE.md "Current state" + the
+ledger's open predictions; `optimizer/recommendations-2026-12.md` is superseded (review F-02).
 
 ## Validation status
 

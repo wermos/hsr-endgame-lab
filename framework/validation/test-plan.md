@@ -44,7 +44,7 @@ Record each attempt through the results screen ("Cycles Used"), or up to where y
 What I read from any Node 1 video:
 - **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in
   the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). Also the Moon Rage
-  countdown if one appears (MR3).
+  countdown if one appears (MR3): its entry should first read ~95 AV after the banner (SPD 105 unscaled; ~72 if scaled).
 - **RMC-12 / N1F-R2:** her Technique hit on Hoolay at the wave-2 start: the sim says **1,622** (non-crit) / 7,904 (crit); a
   slowed clip settles it (competing readings 1,533 and ~3,874).
 - **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? **FV2:** does the
@@ -61,7 +61,8 @@ with **The Herta as the overworld leader** (his Bondmate); The Herta aims at the
 of Dan Heng PT the sim is ~700 lower.) The sim assumes Herta (4-star) at level 80 on The Birth of the Self.
 
 **I4, Node 3: Elation** (Sparxie / Yao Guang / Pearl / Silver Wolf LV.999), Cacophony **"Euphoria"**, Pearl's Technique on
-**Silver Wolf LV.999**. Also note the cycle counter when the node starts and whether it ends after cycle 4 (F-19 / PF5).
+**Silver Wolf LV.999**. Also note the cycle counter when the node starts ("Cycle 1/4"?) and whether the fight ends after cycle 4: this settles PF5 (node 3's
+cycle limit is a guess; it sets the battle length of every PF node 3 score; F-19).
 Alternative: keep I1's 40,000 on Node 1 and play The Herta's team on Node 3 (also Prismatic, a little lower).
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45)
@@ -79,17 +80,21 @@ Steadfast fix (ledger 105: ~18% of damage missing; investigation `as-n2-gap.md`)
 **K2, Node 3 (Silver Knight): no anchor yet.** Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**, Dan Heng
 PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11), PH-C / PH-E, and (DH-IG2) who acts
 first after: Dan Heng PT's Skill on Phainon, Sunday's Skill on Phainon, then Phainon's Ultimate (the Souldragon or Khaslana?).
+Also: does the Souldragon jump to right after Phainon at Sunday's Skill? This decides whether the held Sunday fix (NouSR 1f47b19) is merged.
 
 ## Session H: kit checks from the FiniteHSR comparison and Herta's review
 Why each check matters and what each outcome means: `review-finitehsr-2026-12.md` section 5 (TH-*) and
 `review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually;
 **pause on the frames named below** (or just record and I will step through the video).
 
-**H4, Herta (4-star) in Pure Fiction (HE9, HE1, HE2).** Comes free with I3 if you record the whole node.
+**H4, Herta (4-star) in Pure Fiction (HE9, HE1, HE2, HE3; The Herta's TH-D).** Comes free with I3 if you record the whole node.
 1. I am looking for one moment: an ally **kills an enemy that was above 50% HP** while a **reinforcement spawns** at the
    same time. **Expected:** Herta still makes her Follow-Up (HE9; if she doesn't, reinforcements cancel her triggers).
 2. From the same video: count Herta's Follow-Up hits when several enemies drop under 50% at once (HE1: one hit per enemy)
    and note her Energy before and after one Follow-Up (HE2: +5 per hit).
+3. **HE3 (E6):** Herta's own Skill fills her Energy and she casts her Ultimate at once (before the next unit's turn): is the ATK
+   buff icon still there on her next turn? **Expected:** gone (NouSR).
+4. **TH-D:** a freshly respawned enemy's Interpretation before The Herta acts. **Expected:** 1.
 
 ## Not urgent
 - **TG1 Tengoku@Livestream timing (ledger 106):** in an Archer turn that starts with Tengoku off, Skills 1-3 on one broken target: NouSR gives the +32% to the Skill whose Skill Point use takes the turn to 3; the AS node 2 recording suggests it comes one Skill later (240,521 -> 338,922 = x1.409 vs the kernel's x1.332 stack step). Predicted ratios if the recording is right: Skill 2 / Skill 1 = x1.497, Skill 3 / Skill 2 = x1.406. Any Archer + Tengoku clip with damage numbers answers it.
@@ -99,4 +104,9 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 - **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it, does that
   ally lose a whole turn or only get pushed back 70%, and does the Envoy's Heaven's Fall land before that ally's turn?
   Ally crowd control is not modelled.
+- **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (Matrix
+  still up at the start of Fu Xuan's 4th turn after Skill, Basic, Basic; +50 energy on the recast); K1 AN-C1 (no extra Skill right
+  after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
+  stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (two Ultimates back to back: Tribbie follows up once or twice); K2
+  DH-IG2, SU-IG1.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
