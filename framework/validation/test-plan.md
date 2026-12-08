@@ -25,8 +25,8 @@ RMC's down in Hoolay's phase II; ledger 127) settled P47 (her Technique hit 1,87
 the Moon Rage half of ST3, but it was played in a different order (Sparkle's Ultimate before Archer's first Skill, RMC's Skill
 and Ultimate in wave 1), so **P46 is still untested**: a full attempt in the order below is still open. Two sim gaps it showed
 (ledger 128): at the rage start the game pushed Summon the Pack far back (no second wolftrooper), and the period's Aha turn
-also comes for a team without an Elation character (~56k on Hoolay). The sim clears P46 only for enemy HP x0.935-1.005 of
-the stage file (ledger 126): it really is knife-edge.
+also comes for a team without an Elation character (~56k on Hoolay). Both are modelled now (2026-12-09, job hoolay-gaps) and
+P46 did not move: the sim still clears it only for enemy HP x0.935-1.005 of the stage file (ledger 126): it really is knife-edge.
 The sim now clears it in **0** with the creators' team, two relic moves and their play order (policy study, ledger 100).
 Record each attempt through the results screen ("Cycles Used"), or up to where you give up.
 
@@ -133,6 +133,10 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
    minion dies next to an elite shows it.
 
 ## Not urgent
+- **EL-W1 / EL-L1 / EL-L2, Aha (job hoolay-gaps):** in any MoC run with a wave change while Aha is on the bar: Aha's place in the
+  Action Order just before and just after the change (kept, or back to a full turn?). In a team with no Elation character, a
+  "Let There Be Laughter" turn: one ally's Energy before and after (count the hits on them), and the Trailblazer (Remembrance)'s
+  Energy when Mem is hit and she is not.
 - **IG-AHA1 Aha Instant vs a boss phase change (ledger 114):** in any Elation run where an Aha Instant empties a boss's HP bar BEFORE its last Elation Skill: after the bar refills, do the remaining Elation Skills fire before the boss's Phase II entrance (banner, buffs, actions)? K3 showed the case where the last Skill emptied it (the boss waited for the Instant).
 - **TG1 Tengoku@Livestream timing (ledger 106):** in an Archer turn that starts with Tengoku off, Skills 1-3 on one broken target: NouSR gives the +32% to the Skill whose Skill Point use takes the turn to 3; the AS node 2 recording suggests it comes one Skill later (240,521 -> 338,922 = x1.409 vs the kernel's x1.332 stack step). Predicted ratios if the recording is right: Skill 2 / Skill 1 = x1.497, Skill 3 / Skill 2 = x1.406. Any Archer + Tengoku clip with damage numbers answers it.
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
