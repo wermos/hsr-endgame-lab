@@ -504,7 +504,7 @@ function asBarFor(node: number, team: string): ErrorBar {
  * - elation, node 2: sim 4, game 2 (results "Cycle 1", ledger 32 / 42; the sim moved 3 -> 4 in ledger 54): miss -2 -> [-2, 0]
  *   (was [-1, 0], which excluded its own anchor).
  * - phainon_dhpt_sunday_sparkle, node 3: sim 8, game 11 and 10 (results "10" and "9", ledger 36 / 44; the user's run-to-run spread
- *   is ~1 cycle): misses +3, +2 -> [+1, +3] (was [+1, +2]).
+ *   is ~1 cycle): misses +3, +2 -> [+1, +3] (was [+1, +2]); later sim 9, bar [+1, +2]; sim 11 (2026-12-09): misses 0, -1 -> [-1, 0].
  * - herta_dhpt, node 3 (J3, export 2026-12-07T04-11-37): sim 11, game 11 (results "10", ledger 76): miss 0 -> [-1, +1].
  * (Entries below carry their current numbers; the notes above are the history.)
  */
@@ -512,7 +512,9 @@ export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: 
   { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', sim: 3, game: [2], lo: -2, hi: 0, ledger: 'ledger 32, 42, 54, 84' },
   // Widened to [0, +3] until the TL1 carry-over check (user 2026-12-07, ledger 87); TL1 measured (ledger 89) and the TL2 / TL3 fix
   // merged (ledger 94): misses 0 / +1 -> back to [0, +1] as the user's rule says.
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 9, game: [11, 10], lo: 1, hi: 2, ledger: 'ledger 36, 44, 84, 87, 89, 94, 104 (HP float-dust snap: sim 10 -> 9)' },
+  // Sim 9 -> 11 on NouSR 1354a05 (Souldragon Coreflame fix, ledgers 116, 119, 123): misses 0 / -1 -> [-1, 0]. The anchor itself is
+  // kept a gap by the user (2026-12-09: the recorded play order gives 12 vs the game's 10; anchors/moc1036-n3-phainon-clear.json).
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', sim: 11, game: [11, 10], lo: -1, hi: 0, ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123' },
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's

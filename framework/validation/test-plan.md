@@ -11,12 +11,16 @@ the frames. Every new recording is also scanned for the open checks listed under
 
 The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P45, P46,
 P48, rows 100-110): engine NouSR 8d16338, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
-Node 1 needs two relic moves (J1).
+Node 1 needs two relic moves (J1). Since then (2026-12-08 / 09) the engine took the Phainon, The Herta / Dan Heng PT, Fu Xuan
+(Skill at Matrix turns left <= 1), Pheasant and memosprite kill-energy fixes (ledger 116-125). A rerun on NouSR 2bf378e is going
+(2026-12-09, everything except farming); the PF / AS numbers below are updated when it lands. P46 (Session J) does not move.
 
 ---
 
 ## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
 **Budget:** Node 2 took 1 cycle and Node 3 took 10, so Node 1 must use **1 cycle** for full stars (12 or fewer in all).
+**Status (2026-12-08):** you made both relic moves and the screen stats matched; a partial attempt is recorded
+(2026-12-08 20:04, until the first ally went down; being read, ledger row to follow). A full attempt is still open.
 The sim now clears it in **0** with the creators' team, two relic moves and their play order (policy study, ledger 100).
 Record each attempt through the results screen ("Cycles Used"), or up to where you give up.
 
@@ -49,6 +53,10 @@ What I read from any Node 1 video:
   slowed clip settles it (competing readings 1,533 and ~3,874).
 - **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? **FV2:** does the
   Decaying Shadow Imprison anyone?
+- **KE2 (memosprite kill energy, ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half of the Enhanced Basic) that defeats an
+  enemy RMC's own hits had not: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill (without the
+  kill credit, only the skill energy). A paused frame of her Energy before / after is enough.
+- **RMC-EB:** RMC's Energy across one Enhanced Basic ATK: expected **+30** once (not +60). **RMC-E4M** only matters at E4.
 
 ## Session I: Pure Fiction 2028 (prediction P48; don't look it up first)
 PF nodes can be replayed; your best score per node counts. Recommended roster: **101,604** in all (Prismatic 99,000).
@@ -82,6 +90,9 @@ Steadfast fix (ledger 105: ~18% of damage missing; investigation `as-n2-gap.md`)
 PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11), PH-C / PH-E, and (DH-IG2) who acts
 first after: Dan Heng PT's Skill on Phainon, Sunday's Skill on Phainon, then Phainon's Ultimate (the Souldragon or Khaslana?).
 Also: does the Souldragon jump to right after Phainon at Sunday's Skill? This decides whether the held Sunday fix (NouSR 1f47b19) is merged.
+**P49 / PH-H (Phainon's countdown, ledger P49):** right after his Ultimate (E1, Thus Burns the Dawn, no kill during the
+transformation) the final-hit entry in the action order should read **142.9 AV** (0.66 x 106 SPD; 161.2 would mean base SPD 94).
+**PH-SD:** an enhanced Souldragon turn (its Follow-Up plus the all-ally Shields) should give Phainon **no** Coreflame.
 
 ## Session H: kit checks from the FiniteHSR comparison and Herta's review
 Why each check matters and what each outcome means: `review-finitehsr-2026-12.md` section 5 (TH-*) and
@@ -96,6 +107,9 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 3. **HE3 (E6):** Herta's own Skill fills her Energy and she casts her Ultimate at once (before the next unit's turn): is the ATK
    buff icon still there on her next turn? **Expected:** gone (NouSR).
 4. **TH-D:** a freshly respawned enemy's Interpretation before The Herta acts. **Expected:** 1.
+5. **TH-T / TH-R (fixed 2026-12-08, ledger 124):** when an enemy carrying Interpretation dies, its stacks move one at a time to
+   the highest-rank enemy below 42, ties by current HP (an elite already at 42 does not take them). Any I3 frame where a stacked
+   minion dies next to an elite shows it.
 
 ## Not urgent
 - **IG-AHA1 Aha Instant vs a boss phase change (ledger 114):** in any Elation run where an Aha Instant empties a boss's HP bar BEFORE its last Elation Skill: after the bar refills, do the remaining Elation Skills fire before the boss's Phase II entrance (banner, buffs, actions)? K3 showed the case where the last Skill emptied it (the boss waited for the Instant).
@@ -112,3 +126,12 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
   stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (two Ultimates back to back: Tribbie follows up once or twice); K2
   DH-IG2, SU-IG1.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
+- **PS1, Pheasant Graze assists (ledger 122):** in any MoC 1036 Node 3 recording with two Pheasants in Hemotort Resonance, one
+  Graze on an ally should land as a 280% hit, then a 120% hit from the other Pheasant about 0.4 s later.
+- **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
+  Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip, e.g. I4).
+- **FX-R1 (Fu Xuan, ledger 119):** her Talent's HP Restore lands between a multi-action enemy's actions, not after its whole turn.
+  Any Fu Xuan clip against Hoolay (J1-alt) or a two-action boss shows it.
+- **BR-CD (Bronya):** only if you field Bronya: her Ultimate's CRIT DMG buff counts in-battle CRIT DMG buffs (Broken Keel).
+- **RMC-SE (AS boss-break Energy refill):** whether RMC's Talent counts Energy that the AS boss break refills. Any AS clip with
+  RMC on the team and a boss break shows it.
