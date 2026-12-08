@@ -1,4 +1,4 @@
-/** Order statistics over an empirical distribution of non-negative gains (used by recon2.ts). */
+/** Order statistics over an empirical distribution of non-negative gains (used by optimizer/recon.ts; first written for the archived recon2.ts). */
 
 /**
  * E[max(0, best of k draws)] for samples sorted ascending: integral over x >= 0 of (1 - F(x)^k) dx. With `pHit` < 1 the

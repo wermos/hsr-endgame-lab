@@ -41,7 +41,7 @@ observation. Record checks in `framework/validation/ledger.md` and open guesses 
   - `nousr/`: scenarios + results; `run.cjs [regex] [--check]` runs them (`--check` compares with the stored results).
   - `optimizer/`: Starward roster/relic optimizer + Relic Recon (team-sim scored); `runs/`, `recommendations-2026-12.md`.
   - `relics/`: relic tools on Fribbels' kernel (`outcomes.ts`, `oracle.ts`, `evaluate.ts`, `predict.ts`, `show.mjs`,
-    `recon.ts` / `recon2.ts` / `orderstats.ts`).
+    `drops.ts`, `orderstats.ts`; the first Recon tools are in `archive/relics-tools/`).
   - `endgame/`: research, `stage-sim-spec.md`, `data-report.md`, **`new-reset.md` (runbook for each new MoC / PF / AS)**.
   - `validation/`: ledger, assumptions, test plans. `archive/`: superseded tools/outputs (see its README).
   - `teams.json` (the account's teams), `phainon-design.md`, `kit-text-*.txt` (game-text dumps).

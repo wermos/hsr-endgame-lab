@@ -19,7 +19,7 @@ export default ({
     emptyOutDir: false,
     target: 'node24',
     rollupOptions: {
-      input: Object.fromEntries(['probe', 'evaluate', 'recon', 'recon2', 'predict']
+      input: Object.fromEntries(['evaluate', 'predict']
         .filter(n => existsSync(resolve(import.meta.dirname, `${n}.ts`)))
         .map(n => [n, resolve(import.meta.dirname, `${n}.ts`)])),
       output: { entryFileNames: '[name].js', format: 'es' },
