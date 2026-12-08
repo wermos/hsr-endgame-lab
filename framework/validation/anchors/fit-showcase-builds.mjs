@@ -5,6 +5,12 @@
 // and the main stats read or inferred (SPECS below, from the showcase md section 2); the substats are solved so each screen
 // stat lands in the middle of its displayed step (flat floored, percentages truncated). A stat the main stats, sets, traces and
 // light cone already exceed cannot be lowered: it is printed as MISSED and named in the scenario's notes.
+// EXACT PIECES (2026-12-08): a member with `subs` (the build card's substats per slot, as the card shows them) is not solved. Each
+// substat line becomes the five-star roll (count, step) whose displayed value is the card's (value = base x count + step size x
+// step, the export's v4 `count` / `step`; bases and step sizes as in the account exports, `ROLL`). Where the display leaves the
+// steps open (SPD 6 = 6.0 / 6.3 / 6.6 / 6.9), the lines of one screen stat take the steps that put the screen value in the middle of
+// its displayed step; a stat with no screen value takes each line's middle candidate. A relic whose counts do not add up to 8 or
+// 9 (a +15 piece: 3 or 4 lines plus 5 upgrades) is printed as a WARNING.
 //
 //   node framework/validation/anchors/fit-showcase-builds.mjs           rewrite the accounts
 //   node framework/validation/anchors/fit-showcase-builds.mjs --check   compare only (exit 1 if a scenario would change)
@@ -72,19 +78,113 @@ const SPECS = {
     { ...CH.rin, eidolon: 0, lc: ['24004', 5], sets: ['diviner', 'diviner', 'messenger', 'messenger', 'lushaka', 'lushaka'], mains: ['HP', 'ATK', 'CRIT Rate', 'SPD', 'ATK', 'Energy Regeneration Rate'],
       target: { HP: 3196, ATK: 2756, DEF: 1159, SPD: 170, CR: 78.0, CD: 123.5 } },
   ],
+  // Exact pieces from the HoYoLAB build cards (showcase md, "Build cards", 5:20-5:39; sets read out by the user 2026-12-08).
   'showcase-elation-yabuli-eqjwj4MGFIU.scenario.json': [
     { ...CH.sw, eidolon: 0, lc: ['23057', 1], sets: four('egmg', 'punklorde'), mains: ['HP', 'ATK', 'CRIT Rate', 'SPD', 'DEF', 'HP'],
-      target: { HP: 4284, ATK: 1361, DEF: 1914, SPD: 191, CR: 85.2, CD: 156.7 } },
-    { ...CH.emc, eidolon: 6, lc: ['24006', 1], sets: four('diviner', 'vonwacq'), mains: ['HP', 'ATK', 'Outgoing Healing Boost', 'SPD', 'DEF', 'Energy Regeneration Rate'],
-      target: { HP: 3204, ATK: 1623, DEF: 1772, SPD: 174, CR: 14.6, CD: 96.6 } },
+      subs: [
+        { HP_: 7.7, DEF_: 4.3, SPD: 6, 'CRIT DMG_': 16.8 },
+        { DEF: 21, SPD: 5, 'CRIT DMG_': 18.1, 'CRIT Rate_': 5.8 },
+        { ATK: 35, DEF: 19, SPD: 6, 'CRIT DMG_': 18.7 },
+        { HP_: 10.8, 'CRIT Rate_': 5.5, 'CRIT DMG_': 18.1, 'Break Effect_': 5.1 },
+        { ATK_: 4.3, 'CRIT Rate_': 5.8, 'CRIT DMG_': 6.4, SPD: 9 },
+        { ATK_: 8.2, 'CRIT Rate_': 11.9, 'CRIT DMG_': 12.3, 'Break Effect_': 6.4 },
+      ],
+      target: { HP: 4284, ATK: 1361, DEF: 1914, SPD: 191, CR: 85.2, CD: 156.7, BE: 11.6, EHR: 0, RES: 0 } },
+    { ...CH.emc, eidolon: 6, lc: ['24006', 1], sets: four('dreamlit', 'vonwacq'), mains: ['HP', 'ATK', 'Outgoing Healing Boost', 'SPD', 'DEF', 'Energy Regeneration Rate'],
+      subs: [
+        { ATK: 19, DEF_: 8.6, 'CRIT DMG_': 11.6, SPD: 7 },
+        { SPD: 6, 'CRIT DMG_': 17.4, 'Effect Hit Rate_': 7.7, 'Effect RES_': 3.8 },
+        { HP: 105, SPD: 6, 'Effect RES_': 3.4, 'CRIT Rate_': 2.9 },
+        { HP_: 12.9, DEF_: 9.7, 'CRIT DMG_': 5.1, HP: 76 },
+        { HP: 84, SPD: 9, 'Effect Hit Rate_': 3.8, 'Effect RES_': 4.3 },
+        { SPD: 6, 'CRIT DMG_': 12.3, 'Break Effect_': 6.4, HP: 80 },
+      ],
+      target: { HP: 3204, ATK: 1623, DEF: 1772, SPD: 174, CR: 14.6, CD: 96.6, BE: 6.4, EHR: 11.6, RES: 11.6 } },
     { ...CH.yaoguang, eidolon: 1, lc: ['23054', 1], sets: four('diviner', 'vonwacq'), mains: ['HP', 'ATK', 'HP', 'SPD', 'ATK', 'Energy Regeneration Rate'],
-      target: { HP: 4155, ATK: 1982, SPD: 201, CR: 37.9, CD: 90.1 } },
-    { ...CH.pearl, eidolon: 0, lc: ['21064', 5], sets: four('dreamlit', 'vonwacq'), mains: ['HP', 'ATK', 'DEF', 'SPD', 'DEF', 'Energy Regeneration Rate'],
-      target: { HP: 3392, ATK: 1594, DEF: 3076, SPD: 157, RES: 25.5 } },
+      subs: [
+        { HP_: 3.4, SPD: 12, 'CRIT Rate_': 3.2, ATK_: 3.8 },
+        { ATK_: 3.8, SPD: 9, 'Break Effect_': 5.8, 'CRIT Rate_': 5.5 },
+        { SPD: 9, 'CRIT Rate_': 5.5, 'Effect RES_': 3.8, DEF_: 4.3 },
+        { ATK: 35, 'CRIT DMG_': 23.3, 'Effect RES_': 3.8, 'Break Effect_': 11.0 },
+        { HP: 76, ATK: 19, 'Effect RES_': 7.7, SPD: 7 },
+        { ATK_: 7.3, SPD: 4, 'CRIT DMG_': 16.8, 'Effect RES_': 3.4 },
+      ],
+      target: { HP: 4155, ATK: 1982, DEF: 1235, SPD: 201, CR: 37.9, CD: 90.1, BE: 16.8, EHR: 0, RES: 19.0 } },
+    { ...CH.pearl, eidolon: 0, lc: ['21064', 5], sets: four('eagle', 'vonwacq'), mains: ['HP', 'ATK', 'DEF', 'SPD', 'DEF', 'Energy Regeneration Rate'],
+      subs: [
+        { DEF: 19, DEF_: 9.7, 'Effect RES_': 7.7, SPD: 7 },
+        { HP_: 7.7, DEF_: 5.4, SPD: 6, 'CRIT Rate_': 6.1 },
+        { HP_: 12.0, ATK_: 8.6, SPD: 5, 'Effect RES_': 7.7 },
+        { ATK: 38, HP_: 11.2, ATK_: 4.3, DEF_: 9.7 },
+        { DEF: 40, SPD: 5, 'Break Effect_': 6.4, ATK_: 10.3 },
+        { ATK: 42, DEF_: 12.9, 'Break Effect_': 5.8, 'Effect Hit Rate_': 7.3 },
+      ],
+      target: { HP: 3392, ATK: 1594, DEF: 3076, SPD: 157, CR: 11.1, CD: 50.0, BE: 12.3, EHR: 7.3, RES: 25.5 } },
   ],
 }
 
 const showStat = (k, v) => (FLAT.has(k) ? String(Math.floor(v + 1e-6)) : (Math.floor(1000 * v + 1e-3) / 10).toFixed(1))
+
+/** Five-star substat rolls by export key: [value per count, value per step] (the account exports' count / step / value). */
+const ROLL = {
+  HP: [33.87004, 4.233755], ATK: [16.93502, 2.116875], DEF: [16.93502, 2.116875], HP_: [3.456, 0.432], ATK_: [3.456, 0.432],
+  DEF_: [4.32, 0.54], SPD: [2, 0.3], 'CRIT Rate_': [2.592, 0.324], 'CRIT DMG_': [5.184, 0.648], 'Effect Hit Rate_': [3.456, 0.432],
+  'Effect RES_': [3.456, 0.432], 'Break Effect_': [5.184, 0.648],
+}
+/** A substat as a relic shows it (framework/relics/display.ts): percentages truncated to one decimal, flat values floored. */
+const showLine = (key, v) => (key.endsWith('_') ? Math.floor(v * 10 + 1e-6) / 10 : Math.floor(v + 1e-6))
+/** The rolls (count, step) whose value shows as `shown`. */
+function rollsShowing(key, shown) {
+  const [base, step] = ROLL[key] ?? (() => { throw new Error(`no roll table for substat ${key}`) })()
+  const out = []
+  for (let count = 1; count <= 6; count++) {
+    for (let k = 0; k <= 2 * count; k++) {
+      const value = base * count + step * k
+      if (Math.abs(showLine(key, value) - shown) < 1e-9) out.push({ key, count, step: k, value: Number(value.toFixed(5)) })
+    }
+  }
+  if (!out.length) throw new Error(`no five-star roll of ${key} shows as ${shown}`)
+  return out
+}
+/** Screen stat -> the substat keys that move it. */
+const MOVES = { HP: ['HP_', 'HP'], ATK: ['ATK_', 'ATK'], DEF: ['DEF_', 'DEF'], SPD: ['SPD'], CR: ['CRIT Rate_'], CD: ['CRIT DMG_'], BE: ['Break Effect_'], EHR: ['Effect Hit Rate_'], RES: ['Effect RES_'] }
+
+/** A member with the card's substats: each line's roll chosen as the header says. */
+function exact(c, relics, o) {
+  const lines = []
+  relics.forEach((r, i) => {
+    for (const [key, shown] of Object.entries(c.subs[i])) {
+      if (clash(r.mainstat, r.slot, key)) throw new Error(`${c.name} ${r.slot}: ${key} cannot sit on a ${r.mainstat} main stat`)
+      lines.push({ relic: i, key, options: rollsShowing(key, shown) })
+    }
+  })
+  const pick = new Map(lines.map(l => [l, l.options[Math.floor((l.options.length - 1) / 2)]]))
+  const build = () => relics.map((r, i) => ({ ...r, substats: lines.filter(l => l.relic === i).map(l => ({ ...pick.get(l) })) }))
+  const missed = []
+  for (const [k, keys] of Object.entries(MOVES)) {
+    const own = lines.filter(l => keys.includes(l.key))
+    if (!own.length || c.target[k] === undefined) continue
+    // Every combination of the stat's lines (a handful each): the one whose panel value is nearest the middle of the screen step.
+    const aim = FLAT.has(k) ? c.target[k] + 0.5 : (c.target[k] + 0.05) / 100
+    let best
+    const walk = (j) => {
+      if (j === own.length) {
+        const v = o.panel(build())[k]
+        const d = Math.abs(v - aim)
+        if (!best || d < best.d - 1e-12) best = { d, v, choice: own.map(l => pick.get(l)) }
+        return
+      }
+      for (const opt of own[j].options) { pick.set(own[j], opt); walk(j + 1) }
+    }
+    walk(0)
+    own.forEach((l, j) => pick.set(l, best.choice[j]))
+    if (showStat(k, best.v) !== showStat(k, aim)) missed.push(`${k} ${showStat(k, best.v)} vs screen ${c.target[k]}`)
+  }
+  const out = build()
+  const warnings = out.map((r, i) => [SLOTS[i], r.substats.reduce((n, x) => n + x.count, 0)]).filter(([, n]) => n !== 8 && n !== 9)
+    .map(([slot, n]) => `${slot}: ${n} rolls (a +15 piece has 8 or 9)`)
+  return { relics: out, missed, warnings }
+}
 
 /** One member: its character, light cone and six relics, with the substats solved. */
 function fit(c, uidBase) {
@@ -94,6 +194,12 @@ function fit(c, uidBase) {
   const character = { id: c.id, name: c.name, level: 80, ascension: 6, eidolon: c.eidolon, ability_version: c.av ?? 0 }
   const lightCone = { id: c.lc[0], level: 80, ascension: 6, superimposition: c.lc[1], location: c.id, _uid: String(uidBase + 9) }
   const o = makeOracle({ source: 'reliquary_archiver', characters: [character], light_cones: [lightCone], relics }, c.id, [])
+  if (c.subs) {
+    const e = exact(c, relics, o)
+    const p = o.panel(e.relics)
+    const report = Object.entries(c.target).map(([k, shown]) => `${k} ${showStat(k, p[k])}${showStat(k, p[k]) === showStat(k, FLAT.has(k) ? shown + 0.5 : (shown + 0.05) / 100) ? '' : ` (screen ${shown})`}`).join(', ')
+    return { character, lightCone, relics: e.relics, report, missed: [...e.missed, ...e.warnings.map(w => `WARNING ${w}`)] }
+  }
   const copy = () => relics.map(r => ({ ...r, substats: [...r.substats] }))
   const p0 = o.panel(copy())
   const needs = []
