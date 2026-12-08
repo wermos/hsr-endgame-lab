@@ -17,9 +17,9 @@ Ledger rows `#?`. Never push, never merge into main.
 2. [x] modules `src/equipment/theHellWhereIdealsBurn.ts`, `flickeringStars.ts` + unit tests + mutation check
 3. [x] real-kernel parity test `src/kernel/fribbels/archerRinCones.integration.test.ts`
 4. [x] register in EQUIPMENT; assumptions rows (HW1-2, FS1-3); kit-status rows; NouSR 8d2981d + parent commit (cone readings are kit-level: assumptions only, not docs/in-game-checks.md)
-5. [ ] kit-review per cone (fresh subagent), fix High/Medium, ledger row `#?`, commit
-6. [ ] showcase scenarios via `framework/validation/anchors/fit-showcase-builds.mjs`; `node framework/validation/anchors/run.mjs`; commit
-7. [ ] Finale vs Hell sim (MoC 1036 n1 P46 plan team JSON; stored Archer scenarios) -> report; commit
+5. [x] reviews done (no High/Medium); fixes NouSR 30527ef, parent commit 'validation: independent reviews ...'
+6. [x] showcase scenarios refit with 23046 / 23061 S1 (exact stats); anchors: 19 run, 0 FAIL; both showcase clears still GAP (wipe in wave 2), 6-cost wave-1 AV PASS 133.3. Exports copied into the worktree root (git-ignored) so account scenarios resolve.
+7. [~] Finale vs Hell sim: scenario `framework/nousr/archer-lc-moc12-node1.scenario.json` written (teams archer_rmc_p46 / _hell; uncommitted). Left: `node framework/nousr/run.cjs archer-lc` + `--death-risk 20000` via `node tools/nousr/dist/cli.js run ../../framework/nousr/archer-lc-moc12-node1.scenario.json --death-risk 20000` (cwd tools/nousr); stored Archer scenarios with archer light_cone 23046 S1 (scratch copies) (MoC 1036 n1 P46 plan team JSON; stored Archer scenarios) -> report; commit
 8. [ ] `node framework/check.mjs` green; final commit
 
 ## Mutation results
