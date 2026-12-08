@@ -298,6 +298,7 @@ as verified.
 | Engine readings the text does not settle | `tools/nousr/docs/in-game-checks.md` |
 | What the user still has to play / record | `framework/validation/test-plan.md` (done: `completed-tests.md`) |
 | Independent kit reviews | `framework/validation/review-<kit>.md` |
+| Kit status: review covered, changes since, open checks, anchors (standards S5) | `framework/validation/kit-status.md` |
 | Kinds of mistakes to re-check | `framework/validation/failure-classes.md` (ids F1, ...) |
 | Subagent briefs and the agent ledger | `framework/validation/briefs/` (`agent-ledger.md`) |
 | Engine design, primitives, approximations | `tools/nousr/DESIGN.md` ("local fork" sections) |

@@ -17,10 +17,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 
 ## Current state (2026-12-08)
 - Engine: NouSR 8d16338 (as-n2 + review triage merged; Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,256 green.
-- Kits registered and independently reviewed: Sparkle (buffed), Archer, Rin Tohsaka, Robin (1309), Phainon, Sparxie, Pearl,
-  Yao Guang, Silver Wolf LV.999 (kill continuation, SW4), Herta (1013), Trailblazer Remembrance 8008 + Mem, Trailblazer Elation
-  8010, + their light cones / relic sets; The Herta, Anaxa, Tribbie, Hyacine, Dan Heng PT, Sunday, Fu Xuan inherited and triaged
-  (`review-triage-2026-12-08.md`). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `framework/validation/elation-checklist.md`.
+- Kits: 28 character kits registered (6 reviewed on their current code, 15 reviewed but changed since, 7 upstream-only) and
+  65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
+  `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
   +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [+1, +2] cycles, Elation n2 [-2, 0], The Herta + DHPT
   n3 [-2, 0]; PF n1 Elation ~7% slow (open); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
