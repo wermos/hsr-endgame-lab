@@ -249,6 +249,32 @@ Read from the decoded ability configs; these rows are what is left to check. Ste
 | EMC3 | The Ultimate's / E2's / light cone's buffs count the target's own turns | Low. Check item 4 |
 | EMC4 | A teammate's Ultimate chained right after EMC's resolves after her inserted Elation Skill (review EMC-R7) | Low. Item 6 |
 
+### Kit re-reviews 2026-12-08 (ledger #?; `review-<kit>-2026-12-08.md`, NouSR 44664b2)
+Seven independent re-reviews (The Herta, Phainon, Dan Heng PT, Fu Xuan, Silver Wolf LV.999, Trailblazer (Remembrance), Bronya). The code
+changed since each kit's last review matched the data in every kit; the rows below are what they found elsewhere. **Defect** = the data is
+explicit and the kit differs (fix pending, not made in the re-review); **check** = a reading the data does not settle. Lows not listed here
+stay in the review files. Check text: each review's "Proposed IN-GAME CHECK" section.
+
+| # | Kit | Finding (data vs kit) | Sev. | Kind | How to check / fix |
+|---|---|---|---|---|---|
+| PH-H | Phainon | **Countdown base SPD.** The countdown runs at ratio x Phainon's `BaseSpeed` property (`Phainon_BaseSpeed`, re-written on `OnAbilityPropertyChange BaseSpeed`), and Thus Burns the Dawn adds `AbilityProperty BaseSpeed 12` (`EquipmentSkillConfig` 23044; lead re-read both). Data: 0.66 x 106, 142.9 AV at E1; kit: fixed 94, 161.2 AV (`phainon.ts` `PHAINON_BASE_SPD`). Ledger 3 only shows one cycle boundary crossed, which fits both. Conflicts with the recorded decision "countdown at 66% of base SPD 94" (CLAUDE.md), so the user decides | High (18 AV per transformation) | check | PH-H: Phainon E1 with the light cone, Ultimate, then read the final-hit entry's action value on the action bar (161 kit, 143 data), or re-read the 2026-12-04 recording |
+| PH-R8 | Phainon | Advances on Phainon while transformed: the data's `RedirectActionDelayChange` sends them to the next countdown event (right after the Ultimate that is event 0, so the advance is lost); the engine applies them to his frozen gauge, so Eagle of Twilight Line gives a free 25% per transformation | Medium | defect (engine hook needed) | Fix: redirect or drop advances on a transformed Phainon |
+| PH-F | Phainon | (existing PH-F, sharpened) Split toughness: final hit and Stardeath's split part are 60 with `HitSplitRatio` 1/n (60/n each; kit 60 each); Counter bounces 30 each (kit 7.5) | Medium (breaks) | check | PH-F: 3 Physical-weak enemies, toughness lost per enemy from the final hit (kit 60, data 20) |
+| PH-R11 | Phainon | Bide in Flames' DMG +45%: Fribbels applies it only with Hyacine or an Abundance / Preservation teammate, so with Castorice or Pearl healing him the kit's `sustainDmgBuff` switch prices it at x1.000 (probe) | Medium | defect (clear-cut) | Fix: inject the +0.45 directly, integration test |
+| PH-R10 | Phainon | Technique: teammates get a fixed 25 energy (`FixedAddValue`); the kit scales it by ERR | Low | defect (clear-cut) | Fix: `{ fixed: true }` |
+| TH-T | The Herta | A defeated enemy's stacks (`OnBeforeDying` loop): one stack at a time to the highest rank, then highest current HP, among enemies below 42; the kit gives all to one enemy capped at 42 (excess lost). Pure Fiction: an elite at 42 loses a dying minion's stacks | Medium (PF) | defect (data clear; transfer ratio key unresolved, read as 1) | TH-T: elite at 42, defeat a minion holding N: do N appear on another minion? |
+| TH-R / TH-W | The Herta | Ties among equal ranks go by current HP in the data (Ultimate Rearrangement; the 25 stacks at a wave start); the kit uses stacks / standing order / `battle.primary` | Low (Medium with `aim: boss` and non-default targeting) | defect (clear-cut) | TH-R, TH-W in the review |
+| DH-R1 | Dan Heng PT | Unenhanced Souldragon turns (`BE_InsertShield`: dispel + shields, no attack) are wrapped as his Follow-Up ATK: they spend Ashblazing stacks and trigger Wind-Soaring Valorous, If Time Were a Flower, The Finale of a Lie and follow-up stage effects | Medium (gear choice) | defect (clear-cut on the data) | Fix: shields outside a `followUp` action |
+| DH-R2 | Dan Heng PT | The enhanced Follow-Up is 4 AoE hits (`HitSplitRatio` 0.25); priced as 1 part, so Ashblazing counts 1 hit per enemy (-2.9% / -6.7% / -6.5% at 1 / 3 / 5 enemies, probe) | Medium (gear choice) | defect (clear-cut) | Fix: 4 parts of `followUp / 4`, toughness 15 each |
+| DH-IG2 | Dan Heng PT / Sunday | (existing) Sunday's Skill on the Bondmate pulls the Souldragon (`GetServantAndDummyCharacter`); the kit reads `summonsOf` | Medium (Sunday teams) | check | DH-IG2, sharpened in the review |
+| FX-R1 | Fu Xuan | HP Restore waits until the end of an enemy's whole turn; it should run between a multi-action enemy's actions (`enemyAttackDone` now exists) | Low (survival) | check | FX-R1; FX-R2 / FX-R3 (Max HP raise, DoT share) in the review |
+| SW999-G1 | Silver Wolf LV.999 | Skill02 `UsableConditions`: not usable in Godmode; the kit allows it (no account policy uses it) | Medium (latent) | defect (clear-cut) | Fix: `canUse` also `!godmode`, test flipped |
+| SW999-R2 | Silver Wolf LV.999 | Funky Munch Bean's +3 Punchline and Kaboom's +2 SP come before the box's damage in the data; the kit applies them after | Low | defect (clear-cut) | Fix: apply them before the box hit; SW999-A1 / T1 / B1 checks in the review |
+| RMC-E4M | Trailblazer (Remembrance) | E4's +3% Charge for allies with `MaxSP <= 0`: the kit counts Mem's own actions (Mem has no max energy in the engine); Mem's config syncs her stats except SPD, so Mem may have 160 | Medium | check | RMC-E4M: Mem's Charge across one Baddies! Trouble! (+9 kit, +6 if not) |
+| RMC-EB | Trailblazer (Remembrance) | Enhanced Basic energy: both her hit and Mem's carry `SPHitRatio 1`; the kit gives +30 once (+60 if Mem's half goes to her) | Medium | check | RMC-EB: energy before / after one Enhanced Basic |
+| RMC-SE | Trailblazer (Remembrance) | Energy set through `party.setEnergy` (Cyrene's Ultimate refill, AS boss-break refill) emits no `energyGained`, so the Talent's tally misses it | Low | defect (clear-cut) | Fix: emit `energyGained` on an upward `setEnergy` |
+| BR-CD | Bronya | Ultimate CRIT DMG: snapshot at the cast from `CriticalDamageBase`, into which in-battle CRIT DMG buffs stack (Broken Keel's +10%); the kit reads the sheet only (no effect on the account's current gear) | Low | check | BR-CD; BR-E2 (follow-up and E2's SPD) in the review |
+
 ### Endgame modes (research 2026-12-04, `framework/endgame/README.md`) — NOT MODELLED yet, affects endgame sims
 | # | Gap | Impact |
 |---|---|---|
@@ -341,5 +367,5 @@ kit is registered.
 | PH-C | Phainon E1's speed-up per kill during the transformation capped at 84% of base SPD (the text's cap; the config's formula has none) | Low |
 | PH-D | With Sunday or Sparkle as Dan Heng PT's Bondmate, the Souldragon departs with them during Phainon's transformation (gauge kept) | Low |
 | PH-E | An enemy leaving with its summoner (forced defeat, no killer) does not count as a kill for Phainon's E1 | Low |
-| PH-F | Khaslana's final hit deals 60 toughness to each enemy (kit text "0/60/0"); the config's `StanceValue`s are undecoded hashes (FiniteHSR uses 90 in our units; review FH-PH-5) | Low (break timing at the end of a transformation) |
+| PH-F | Khaslana's final hit deals 60 toughness to each enemy (kit text "0/60/0"); the config's `StanceValue`s are undecoded hashes (FiniteHSR uses 90 in our units; review FH-PH-5). Re-review 2026-12-08: `Stance_All` 60 with `HitSplitRatio` 1/n, i.e. 60/n per enemy; see "Kit re-reviews 2026-12-08" | Low (break timing at the end of a transformation) |
 | OP2 | Fixed-window damage (5 cycles) is a step function of SPD; SPD values measured on it are noise (σ≈1–1.5%). Rank by AV-to-clear on real stages (scratchpad spd/ study, 2026-12-05) | Methodology |
