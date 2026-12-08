@@ -59,7 +59,7 @@ const STEPS = [
   { id: 'nousr-typecheck', group: 'fast', title: 'NouSR typecheck', cwd: nousr, cmd: [node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', 'tsconfig.json'], then: [[node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', 'tsconfig.fribbels.json']] },
   { id: 'nousr-test', group: 'fast', title: 'NouSR tests', cwd: nousr, cmd: [node, path.join(nousr, 'node_modules', 'vitest', 'vitest.mjs'), 'run', `--maxWorkers=${workers}`], summary: /Tests\s+(\d+ passed[^\n]*)/ },
   { id: 'framework-test', group: 'fast', title: 'framework node --test', multi: () => frameworkTests().map(({ dir, files }) => ({ cwd: dir, cmd: [node, '--test', ...files], label: path.relative(here, dir) })), summary: /ℹ pass (\d+)/ },
-  { id: 'nousr-build', group: 'build', title: 'NouSR build', cwd: nousr, cmd: [node, vite, 'build'] },
+  { id: 'nousr-build', group: 'build', title: 'NouSR build', cwd: nousr, cmd: [node, vite, 'build', '--config', 'vite.config.cli.ts'] },
   { id: 'bundles', group: 'build', title: 'framework bundles', cwd: nousr, multi: () => ['relics', 'optimizer'].map(b => ({ cwd: nousr, cmd: [node, vite, 'build', '--config', `../../framework/${b}/vite.config.ts`], label: b })) },
   { id: 'stages-check', group: 'check', title: 'build-stages --check', cwd: nousr, cmd: [node, 'tools/gamedata/stages/build-stages.mjs', '--check'] },
   { id: 'stage-buffs-check', group: 'check', title: 'stage-buffs --check', cwd: nousr, cmd: [node, 'tools/gamedata/stage-buffs.mjs', '--check'] },
