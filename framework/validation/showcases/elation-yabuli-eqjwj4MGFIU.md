@@ -267,6 +267,6 @@ Stats and pieces are printed on the cards; set names are not (icons only). Set g
 | Feet (SPD 25) | HP% 10.8, CR 5.5, CD 18.1, BE 5.1 | ATK 38, HP% 11.2, ATK% 4.3, DEF% 9.7 | HP% 12.9, DEF% 9.7, CD 5.1, HP 76 | ATK 35, CD 23.3, RES 3.8, BE 11.0 |
 | Sphere | DEF% 54.0: ATK% 4.3, CR 5.8, CD 6.4, SPD 9 | DEF% 54.0: DEF 40, SPD 5, BE 6.4, ATK% 10.3 | DEF% 54.0: HP 84, SPD 9, EHR 3.8, RES 4.3 | ATK% 43.2: HP 76, ATK 19, RES 7.7, SPD 7 |
 | Rope | HP% 43.2: ATK% 8.2, CR 11.9, CD 12.3, BE 6.4 | ERR 19.4: ATK 42, DEF% 12.9, BE 5.8, EHR 7.3 | ERR 19.4: SPD 6, CD 12.3, BE 6.4, HP 80 | ERR 19.4: ATK% 7.3, SPD 4, CD 16.8, RES 3.4 |
-| Sets (icon) | pink magical-girl pieces (Ever-Glorious Magical Girl?); planar unknown | silver armour pieces (unknown); planar = same teal orb + white rope as TB / YG | harlequin pieces (mask, fan; unknown); planar teal orb + white rope | white-teal robe pieces (unknown); planar teal orb + white rope |
-Pearl / TB / YG: ERR 124.4% = rope 19.4% + 5%, so their shared planar is most likely Sprightly Vonwacq (2-piece ERR +5%; also the 40%
-opening advance seen). SW's Head DEF line reads "4.3%" on the card. Set names: to confirm with the user (they offered to read them).
+| Sets (read out by the user, 2026-12-08) | Ever-Glorious Magical Girl 4 + Punklorde Stage Zero | Eagle of Twilight Line 4 + Sprightly Vonwacq | Dreamlit Actor 4 + Sprightly Vonwacq | Diviner of Distant Reach 4 + Sprightly Vonwacq |
+Pearl / TB / YG: ERR 124.4% = rope 19.4% + 5% (Sprightly Vonwacq, confirmed by the user's reading) (2-piece ERR +5%; also the 40%
+opening advance seen). SW's Head DEF line reads "4.3%" on the card.
