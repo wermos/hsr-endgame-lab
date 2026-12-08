@@ -87,5 +87,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 
 ## Deadlines and open items
 - Relic Recon ends 2026-12-23 03:59 UTC+8: ~120 boxes unopened, 6 stored slots; decide around 2026-12-20 (`optimizer --recon`).
+- Deferred decision (user, 2026-12-09): score Archer + Hyacine on AS n2 with the recorded left-Arm play (3,227, clears under
+  every buff, anchored) instead of the default Guide play (3,361, clears only with Unstoppable Momentum, unrecorded)? Recommended:
+  Arm play; needs a per-team targeting setting in Starward. No effect on today's roster (ledger 132).
 - Open: DH-IG2 clip (Sunday fix); the AS n2 targeting search; F-11 convergence run; PV-4r; retaliation per game attack
   (Herta-1013 #26); a personal name in history (F-01, commit c042ff0) to scrub before the first push.
