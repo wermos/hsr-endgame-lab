@@ -6,8 +6,11 @@
  * levels that are not multiples of 3). A 3-line relic's first upgrade adds its already-decided 4th line (`preview_substats`,
  * export format v4), with no randomness. Every other upgrade picks one of the 4 lines with probability 1/4 (and a roll tier
  * low / mid / high with 1/3 each). Here the line choice is enumerated exactly (line-count compositions with multinomial
- * probabilities) and every future roll is priced at the MID tier (step 1): tier noise is smaller than line noise and the
- * decision ("which line did the roll go into") is what the player sees.
+ * probabilities) and every future roll is priced at the MID tier (step 1). Tier noise is about 1/10 of line noise per roll
+ * (review-harsh F-48): the tiers are low + {0, 1, 2} x step with step = low / 8 (SPD 0.15 x low; outcomes.ts SUB_VALUES), so a roll
+ * in a line has SD 0.0907 x mid from its tier, met with chance 1/4 (SD 0.045 x mid), against SD 0.433 x mid from the line choice
+ * (variance ratio about 1%). Pricing at mid can only move P(worth it) for a relic within about 0.1 roll of the cut; the decision
+ * ("which line did the roll go into") is what the player sees.
  */
 import { remainingUpgrades, subValue, type Substat } from '../relics/outcomes.ts'
 

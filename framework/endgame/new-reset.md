@@ -35,12 +35,14 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
 ## 3. Generate stages and stage buffs
 1. Add the period to the stage list in `tools/gamedata/stages/stage-list.mjs` (`MOC_*` / `PF` / `AS` objects and
    their 3 rows, ids from step 2). Keep the previous period's rows while its results matter.
-2. `node tools/gamedata/fetch.mjs --needs`, then `node tools/gamedata/stages/build-stages.mjs --check` ->
-   `data/stages/<mode>-<group>-<floor>-node<n>.json` (the build stops and names any file still missing).
+2. `node tools/gamedata/fetch.mjs --needs`, then `node tools/gamedata/stages/build-stages.mjs` ->
+   `data/stages/<mode>-<group>-<floor>-node<n>.json` (the build stops and names any file still missing). Then
+   `build-stages.mjs --check`: read-only since 2026-12-08 (review-harsh F-20): it writes nothing, prints the cross-checks and exits 1
+   when a stage file is out of date, missing or no longer generated.
    `Select-String data/stages/*.json -Pattern 'unresolved_abilities|modelled.: false'` lists what is fetched but not decoded. `--check`'s cross-checks are for the 2026-11 periods; add one per new period
    once you have an in-game number (step 6).
-3. `node tools/gamedata/stage-buffs.mjs --check` -> `data/stage-buffs/options.json`; it lists the current Cacophony / Finality's
-   Axiom options whose bound ability has no entry in `data/stage-buffs/effects.json`.
+3. `node tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/options.json` (`--check` compares without writing); it lists the
+   current Cacophony / Finality's Axiom options whose bound ability has no entry in `data/stage-buffs/effects.json`.
 
 ## 4. Hand review (what is not automatic)
 - **Turn patterns.** Each enemy's `rotation.confidence`: `decoded` (hand-read in rotations.mjs from the AI file), `inferred` /
@@ -58,7 +60,12 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
 - **MoC period rule** (Memory Turbulence): a module `src/periods/<id>.ts` registered in `src/periods/index.ts`, id = the stage
   list's `period` (DESIGN.md "Period modules"); text from `buffText` / the MazeBuff in step 2. Without one the run warns.
 - **PF / AS rules** live in `src/modes/pureFiction.ts` / `apocalypticShadow.ts`: check the period's scoring ability configs
-  still match (module headers name them).
+  still match (module headers name them). A new period's Grit buffs (PF, MazeBuff ids) or period buff / Steadfast params (AS) that
+  the stage file lacks stop the run with an error naming the stage (review-harsh F-22 / F-23): decode them, never patch a default.
+- **Ally debuffs and crowd control** (reviews SU-5, FX-7, BR-3): if a new stage's enemies debuff or control allies (DEF down,
+  Imprison, Freeze, Entanglement), the engine ignores them and so also the dispels and resists that answer them (Sunday's Haven in
+  Palm, Fu Xuan's Liuren, Dan Heng PT's and Bronya's dispels, Mem's dispel, Herta's Puppet). Note the stage in `data-report.md` and
+  widen that node's bar.
 - Tests: `npm test` (fully green, no exceptions: AGENTS.md X1), `npm run typecheck`, `npm run build`.
 
 ## 5. Scenarios and the optimizer

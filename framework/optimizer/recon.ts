@@ -6,7 +6,7 @@
  *        [--samples 12] [--boxes 120] [--placements 1] [--workers N] [--scales ...] [--pf-score uncapped] [--json runs/recon-2026-12.json]
  *
  * Targets: every character of the fielded rosters (value.ts: per mode the recommended roster, else the current one). A box
- * for a target = a random +15 relic (framework/relics/recon.ts `randomRelic`: slot uniform, the target's current 4-piece cavern
+ * for a target = a random +15 relic (framework/relics/drops.ts `randomRelic`: slot uniform, the target's current 4-piece cavern
  * / planar set (as worn in its first mode's build), MAIN STAT BY FRIBBELS' DROP ODDS, lines by Fribbels' weights, assumptions
  * A1-A3). Boxes depend only on (set, slot), so targets sharing a set share samples.
  * Each sampled box is valued by value.ts on the whole account: placed on the member(s) where it fits best (proxy screen, top
@@ -26,7 +26,7 @@ import { mocScoreOf, pfScoreOf } from './objective'
 import { SLOTS } from './search'
 import { runProvenance, setMocScore, setPfScore } from './sim'
 import { loadEngine, SLOT_SET } from './value'
-import { randomRelic } from '../relics/recon'
+import { randomRelic } from '../relics/drops'
 import { expectedSlotGain } from '../relics/orderstats'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 

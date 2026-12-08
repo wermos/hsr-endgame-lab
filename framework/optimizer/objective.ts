@@ -481,6 +481,19 @@ export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: false, note: 'AS node 2 UNSUPPORTED: the -9.8% anchor broke with the Steadfast fix (ledger 105; recorded run 3,293 vs sim 1,265, open: framework/validation/as-n2-gap.md); nominal +-10%' },
   3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'AS node 3 unanchored: nominal +-5%' },
 }
+/**
+ * The team each AS anchor recorded (framework/nousr/as-user-run-node<n>.scenario.json). The bar's width is the boss's (user decision);
+ * "validated" holds for the anchored team only (review-harsh F-05: another team on the node borrows the width, unvalidated).
+ */
+export const AS_ANCHOR_TEAMS: Readonly<Record<number, string>> = { 1: 'elation', 2: 'archer_hyacine' }
+
+/** An AS node bar for `team`: validated only on the anchor's own team. */
+function asBarFor(node: number, team: string): ErrorBar {
+  const bar = AS_NODE_BARS[node]
+  const anchor = AS_ANCHOR_TEAMS[node]
+  if (!bar.validated || anchor === undefined || anchor === team) return bar
+  return { ...bar, validated: false, note: `${bar.note}, applied to ${team} (anchor team ${anchor})` }
+}
 
 /**
  * MoC anchors [review F-04 / F-33]: a recorded clear against the sim on the pinned scenario (framework/nousr/<scenario>.result.json,
@@ -510,8 +523,8 @@ export const MOC_ANCHORS: ReadonlyArray<{ team: string, node: number, scenario: 
 /** The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar. */
 export function errorBar(mode: Mode, team: string, node?: number): ErrorBar {
   if (mode === 'as') {
-    if (node !== undefined && AS_NODE_BARS[node]) return AS_NODE_BARS[node]
-    const bars = Object.values(AS_NODE_BARS)
+    if (node !== undefined && AS_NODE_BARS[node]) return asBarFor(node, team)
+    const bars = Object.keys(AS_NODE_BARS).map(n => asBarFor(Number(n), team))
     const widest = bars.reduce((a, b) => (barWidth(b) > barWidth(a) ? b : a))
     return { ...widest, validated: bars.every(b => b.validated), note: `AS, node unknown: the widest node bar (${widest.note})` }
   }
