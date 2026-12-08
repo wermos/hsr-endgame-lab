@@ -232,5 +232,5 @@ The sim was run on two policies. P46 is the plan. "User play" is a scratch polic
   - Countdown "96": its first AV, if that is what new entries show.
   - Hoolay "3" (3:40.0) and "10" (3:41.5) are unexplained.
 - Whether the Eclipse Wolftrooper was still alive at 3:40. Its entry is not in the 3:40.0 order.
-- A Vulnerability marker on Hoolay and the wolftroopers at entry; source not identified.
+- A Vulnerability marker on Hoolay and the wolftroopers at entry. **Identified 2026-12-09** (the user's Enemy Details screenshot, ledger 130): Sparkle's Figment (3 x 4% = 12%, Unremovable); the same screen shows Umbra Devourer (Archer's The Finale of a Lie, 20%) and Rin's Ultimate (20%, 3 turns). All modelled.
 - Why there was no Sparkle Ultimate at the wave-2 start (energy?), and whether RMC's wave-1 Ultimate was deliberate: questions for the user.
