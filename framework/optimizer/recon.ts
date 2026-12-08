@@ -57,8 +57,8 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
     if (targets.has(cid)) continue
     const most = (planar: boolean) => {
       const c = new Map<string, number>()
-      for (const s of SLOTS.filter(x => (SLOT_SET(x) === 'planar') === planar)) { const n = ctx.relicByUid.get(eng.build[k][s])!.name!; c.set(n, (c.get(n) ?? 0) + 1) }
-      return [...c].sort((a, b) => b[1] - a[1])[0][0]
+      for (const s of SLOTS.filter(x => (SLOT_SET(x) === 'planar') === planar)) { const u = eng.build[k][s]; if (!u) continue; const n = ctx.relicByUid.get(u)!.name!; c.set(n, (c.get(n) ?? 0) + 1) }
+      return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '(none: empty slots)'
     }
     targets.set(cid, { character: ctx.charName(cid), cavern: most(false), planar: most(true) })
   }

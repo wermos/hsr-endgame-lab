@@ -394,6 +394,8 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   // bonus tier: one piece of the set relabelled to a set of the same kind the member does not wear (value-rules.ts `relabelSet`:
   // stats identical, only the tier drops 4->2, 2->0, planar 2->0), simulated at every HP scale; value = build - relabelled build.
   const setOfUid = (uid: string) => { const r = judge.relicOf(uid); return r.name ?? r.set_id }
+  // An empty slot (e.g. a character wearing no Planar Sphere) is its own one-piece pseudo-set: it never forms or breaks a tier.
+  const setOfSlot = (uid: string | undefined, slot: string) => (uid ? setOfUid(uid) : ` empty:${slot}`)
   const kindSlots = (planar: boolean) => SLOTS.filter(s => (SLOT_SET(s) === 'planar') === planar)
   const setIds = { cavern: new Map<string, string>(), planar: new Map<string, string>() }
   for (const r of ctx.exp.relics) if (r.name) setIds[SLOT_SET(r.slot) as 'cavern' | 'planar'].set(r.name, r.set_id)
@@ -404,8 +406,9 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const todo: Array<{ mi: number, k: string, set: string, label: string, b: Build }> = []
     modes.forEach((m, mi) => m.keys.forEach(k => {
       for (const planar of [false, true]) {
-        const slots = kindSlots(planar), sets = slots.map(s => setOfUid(build[k][s]))
+        const slots = kindSlots(planar), sets = slots.map(s => setOfSlot(build[k][s], s))
         for (const set of setCounts(sets).keys()) {
+          if (set.startsWith(' empty:')) continue
           const lost = tiersLost(sets, sets.indexOf(set), '\u0000none', planar)
           if (!lost.length) continue
           const free = [...setIds[planar ? 'planar' : 'cavern']].filter(([name]) => !sets.includes(name)).sort((a, b) => Number(a[1]) - Number(b[1]))[0]
@@ -441,7 +444,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const lost = [false, true].flatMap(planar => {
       const rs = [relic, ...also].filter(r => (SLOT_SET(r.slot) === 'planar') === planar)
       if (!rs.length) return []
-      const slots = kindSlots(planar), sets = slots.map(s => setOfUid(build[key][s]))
+      const slots = kindSlots(planar), sets = slots.map(s => setOfSlot(build[key][s], s))
       return (rs.length === 1 ? tiersLost(sets, slots.indexOf(rs[0].slot as never), rs[0].name ?? rs[0].set_id, planar)
         : tiersLostMany(sets, new Map(rs.map(r => [slots.indexOf(r.slot as never), r.name ?? r.set_id])), planar)).map(l => ({ ...l, planar }))
     })

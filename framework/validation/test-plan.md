@@ -9,76 +9,76 @@ anything built on it is trusted.
 General: record with Win + Alt + R, auto-battle off, techniques used unless stated. You don't need to narrate; I read
 the frames. Every new recording is also scanned for the open checks listed under each session and in "Not urgent".
 
-The predictions below come from the final runs of 2026-12-07 (`framework/optimizer/runs/starward-*.log`; ledger P40–P42,
-row 95): final engine, export 2026-12-07T04-11-37. **No relic changes are recommended in any mode**, so play on the
-loadouts as they are.
+The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P44-P46,
+rows 100-105): engine NouSR 6497565, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
+Node 1 needs two relic moves (J1).
 
 ---
 
-## Session J: Memory of Chaos 1036, Node 1 (prediction P42)
-**Budget:** Node 2 took 1 cycle and Node 3 took 10, so Node 1 must use **1 cycle** for full stars (≤12 in all). The sim
-doesn't get there with any line-up, so this session is part attempt, part measurement. Record each attempt through the
-results screen ("Cycles Used"), or up to where you give up.
+## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
+**Budget:** Node 2 took 1 cycle and Node 3 took 10, so Node 1 must use **1 cycle** for full stars (12 or fewer in all).
+The sim now clears it in **0** with the creators' team, two relic moves and their play order (policy study, ledger 100).
+Record each attempt through the results screen ("Cycles Used"), or up to where you give up.
 
-**J1a, Archer / Rin Tohsaka / Sparkle / Fu Xuan (current MoC relics). Do this first: it anchors the Archer team.**
-The sim: cleared, nobody downed, **3 Cycles Used** (483.9 AV); with Hyacine instead of Fu Xuan also 3 (550.5 AV). The
-range is 2–4, because the Archer team has no anchor yet. The sim was 1 cycle slow on both Elation (Node 2) and The Herta (Node 3), and in
-your J1 runs the game cleared wave 1 at ~58 AV vs the sim's 95. If the Archer team is slow in the sim the same way,
-1 cycle is possible but not likely.
+**J1, Archer / Rin Tohsaka / Sparkle / Trailblazer (Remembrance), line-up in that order (slot 1 = leftmost).**
+1. In the **MoC loadout**, equip:
+   - RMC: Planar Sphere **24372**: Sprightly Vonwacq, +15, main ATK%; subs HP% 8.2%, CRIT Rate 6.4%, Effect RES 4.3%, SPD 6
+     (unequipped). Screenshot her screen: the sim says SPD **134**, ATK 2356, CRIT Rate 22.4%.
+   - Sparkle: Link Rope **3279**: Sprightly Vonwacq, +15, main ERR; subs DEF 42, ATK% 4.3%, Effect RES 7.3%, Break Effect
+     18.1% (Robin wears it; loadouts make that fine), instead of her Link Rope 4537 (Forge of the Kalpagni Lantern, Break
+     Effect). Screenshot her screen: SPD **160**, ERR **24.4%**, CRIT DMG 168.6%, Break Effect 23.9%.
+2. RMC's Technique on (it delays every enemy 50% at each wave start); Mem's Support always on Archer.
+3. Play:
+   - Rin: **Basic ATK only** (her joint follow-up refunds 4 SP). Rin's Ultimate: wave 2, inside an Archer chain.
+   - Sparkle: Skill on Archer every turn. **One** Ultimate in wave 1, inside Archer's first chain; save the next.
+   - Archer: press **End** the moment Mem reaches 100% Charge (Mem's Support then starts a fresh chain).
+   - Don't race wave 1 (it only has to end inside its 150 AV; the cycle restarts at the wave change).
+   - Wave 2, before anything moves: **Sparkle's Ultimate, then RMC's** (Mem at 60%+ Charge) -> Mem's Support + an Archer chain
+     kill phase 1 before Hoolay's first turn (~57 AV).
+4. **The sim: 0 Cycles Used** (wave 1 ~134 AV, wave 2 ~100 AV); nobody downed in **46%** of runs. RMC is the one most often
+   downed (Hoolay's Decimation of Roaring Storms ~81 AV into wave 2): a down costs the "no downed" star, not the clear, so reset
+   as you like. On your current gear the sim wipes; the two moves matter.
 
-**J1b, Archer / Sparkle / Robin / Rin (line-up in that order, slot 1 = leftmost), reset as you like.** Your two runs
-reached wave 2 inside cycle 1, so this team is fast enough; it dies. Rin went down in wave 2 both times. Since the
-enemy-action fixes (ledger 81, 88), the sim wipes this team in wave 2: Hoolay acts twice per turn and the wolftroopers
-join from the wave start, so it rates survival at about 0%. Any run that gets deep into wave 2 is worth keeping, because it
-measures how far off that is. Dropping Rin for a sustain is worse in the sim (Archer / Sparkle / Robin / Fu Xuan: 9).
+**J1-alt, Archer / Rin / Sparkle / Fu Xuan (current relics):** safe but slow, the sim says 3 Cycles Used.
 
-What I read from either video:
-- **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come, and does Hoolay act
-  at once? The data says yes to both.
-- **FV2:** does the Decaying Shadow's attack Imprison anyone (20% chance, 50% delay)? Not modelled.
-- **ST3 (Summon the Pack's speed; any Node 1 run that reaches wave 2, any team):** at Hoolay's **first wave-2 turn** (~57 AV
-  into wave 2), pause or just keep it on screen: the **Summon the Pack** entry in the action order should show **~39** AV
-  (it acts every ~95 AV, SPD 105 unscaled). **~16** would mean the old level-scaled speed (SPD 138.6) is right. The
-  engine now uses 105 (branch n1-engine-fixes; three creator videos show ~96-99 AV between its turns). Also note the Moon
-  Rage countdown, if one appears (same speed, MR3).
+What I read from any Node 1 video:
+- **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in
+  the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). Also the Moon Rage
+  countdown if one appears (MR3).
+- **RMC-12 / N1F-R2:** her Technique hit on Hoolay at the wave-2 start: the sim says **1,622** (non-crit) / 7,904 (crit); a
+  slowed clip settles it (competing readings 1,533 and ~3,874).
+- **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? **FV2:** does the
+  Decaying Shadow Imprison anyone?
 
-## Session I: Pure Fiction 2028 (prediction P40; don't look it up first)
-PF nodes can be replayed; your best score per node counts. Recommended roster: **103,300** in all (Prismatic 99,000).
+## Session I: Pure Fiction 2028 (prediction P44; don't look it up first)
+PF nodes can be replayed; your best score per node counts. Recommended roster: **102,204** in all (Prismatic 99,000).
 
 **I2, Node 2: Archer / Rin Tohsaka / Sparkle / Robin, Cacophony "Delirium", current relics. The cheapest check of
-the whole PF model: do this one first.** Record through the score screen. (The Sparkle relic A/B of the old plan is
-gone: the final run no longer wants those moves.)
+the whole PF model: do this one first.** Record through the score screen.
 
-**I3, Node 1: The Herta / Herta / Tribbie / Hyacine, Cacophony "Delirium"**, current relics; The Herta aims her
-Enhanced Skill at the enemy with the most Interpretation. The sim assumes Herta (4-star) at level 80 on The Birth of the
-Self; yours was 70, so level her first or tell me you didn't. Record through the score screen.
+**I3, Node 1: The Herta / Herta / Tribbie / Dan Heng PT, Cacophony "Delirium"**, current relics; Dan Heng PT's Technique
+with **The Herta as the overworld leader** (his Bondmate); The Herta aims at the most Interpretation. (With Hyacine instead
+of Dan Heng PT the sim is ~700 lower.) The sim assumes Herta (4-star) at level 80 on The Birth of the Self.
 
-**I4, Node 3: Elation** (Sparxie / Yao Guang / Pearl / Silver Wolf LV.999), Cacophony **"Euphoria"**, Pearl's
-Technique on **Silver Wolf LV.999**: the 40,000 cap, as on Node 1 in I1.
-Alternative to I3 + I4: keep I1's 40,000 on Node 1 and play The Herta's team on Node 3 instead (the sim: 24,360, total
-about 101,280, also Prismatic). The recommended layout is about 2,000 higher because The Herta's team scores more on Node 1.
+**I4, Node 3: Elation** (Sparxie / Yao Guang / Pearl / Silver Wolf LV.999), Cacophony **"Euphoria"**, Pearl's Technique on
+**Silver Wolf LV.999**. Also note the cycle counter when the node starts and whether it ends after cycle 4 (F-19 / PF5).
+Alternative: keep I1's 40,000 on Node 1 and play The Herta's team on Node 3 (also Prismatic, a little lower).
 
-## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P41)
-Recommended roster: **10,352** (Prismatic 10,200); the current roster is 9,506. Node 1 is done (K3: Elation + Magic Time,
-3,747; the sim now 3,741). Record each node **from the start through the score screen**. Besides the score, I read the
-boss mechanics off the video, so these clips are the anchors that narrow each node's error bar.
+## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45)
+Recommended roster: **10,412** (Prismatic 10,200). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); the sim
+now slightly prefers **EMC in Sparxie's place with Demon City's Collapse (3,806 vs 3,760)**: inside the bar, either is fine.
+Record each node **from the start through the score screen**.
 
-**K1, Node 2 (Guide of Withering and Decay): the widest bar (±10%), so the most valuable clip.**
-1. The Herta / Anaxa / Tribbie / Hyacine, Finality's Axiom **"Unstoppable Momentum"**, current relics. The Herta aims
-   her Enhanced Skill at **the Guide** (the boss's main body in the middle; the two Long Arms of Sorrow flank it and share its HP).
-2. **Save Skill Points for The Herta:** Anaxa uses his Skill only at **2+ SP**, Tribbie only at **3+ SP** (Basic ATK
-   otherwise). The sim picks this play here.
-3. What I read: the first hit on the Guide **before any Arm is broken** and a hit **after both Arms are broken**
-   (Tenacious Resolve, AS9); the Frenzy icon about 400 AV into a phase (AS8); whether Anaxa's Sublimation blocks the
+**K1, Node 2 (Guide of Withering and Decay): now the most valuable clip.** The node 2 model is unsupported since the
+Steadfast fix (ledger 105: ~18% of damage missing; investigation `as-n2-gap.md`).
+1. The Herta / Anaxa / Tribbie / Hyacine, Finality's Axiom **"Unstoppable Momentum"**, current relics. The Herta aims at
+   **the Guide**. Anaxa's Skill only at **2+ SP**, Tribbie's only at **3+ SP**.
+2. What I read: hits on the Guide before / after the Arms break (AS9), the Frenzy icon (AS8), Anaxa's Sublimation vs the
    Guide's out-of-turn actions (AN-C6).
 
-**K2, Node 3 (Silver Knight of Virtuous Gallantry): no anchor at all yet.**
-1. Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**, current relics. Use Dan Heng PT's Technique with
-   **Phainon as the overworld leader** when the fight starts, so Phainon is his Bondmate from the first turn (the sim: about
-   140 points more than with Sunday or Sparkle leading).
-2. Let it play out; I read the Knight's first turns, which statues he summons and when, the Speartip blast when one dies,
-   and which statue gets marked Soulfreed (AS11). Also: Phainon's E1 kill speed-up during the transformation (PH-C) and
-   whether a statue that leaves with its summoner counts as a kill (PH-E).
+**K2, Node 3 (Silver Knight): no anchor yet.** Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**, Dan Heng
+PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11), PH-C / PH-E, and (DH-IG2) who acts
+first after: Dan Heng PT's Skill on Phainon, Sunday's Skill on Phainon, then Phainon's Ultimate (the Souldragon or Khaslana?).
 
 ## Session H: kit checks from the FiniteHSR comparison and Herta's review
 Why each check matters and what each outcome means: `review-finitehsr-2026-12.md` section 5 (TH-*) and

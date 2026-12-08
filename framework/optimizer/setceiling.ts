@@ -93,11 +93,15 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     const c = ctx.memberOf.get(k)!.m.character
     keysOf.set(c, [...(keysOf.get(c) ?? []), { mi, key: k, node: m.entries.indexOf(splitKey(k)[0]) + 1 }])
   }))
-  const want = who.toLowerCase() === 'all' ? [...keysOf.keys()] : who.split(',').map(s => s.trim()).map(s => {
+  const wanted = who.toLowerCase() === 'all' ? [...keysOf.keys()] : who.split(',').map(s => s.trim()).map(s => {
     const id = [...keysOf.keys()].find(c => c === s || ctx.charName(c).toLowerCase() === s.toLowerCase())
     if (!id) throw new Error(`--set-ceiling ${s}: not fielded in these runs (fielded: ${[...keysOf.keys()].map(ctx.charName).join(', ')})`)
     return id
   })
+  // A character with an empty slot (e.g. no Planar Sphere) has nothing to relabel there: skipped, and said so.
+  const emptySlot = (c: string) => keysOf.get(c)!.some(x => SLOTS.some(sl => !build[x.key][sl]))
+  const want = wanted.filter(c => !emptySlot(c))
+  for (const c of wanted.filter(emptySlot)) log(`  skipped ${ctx.charName(c)}: an empty relic slot (${SLOTS.filter(sl => keysOf.get(c)!.some(x => !build[x.key][sl])).join(', ')}): equip a piece there first`)
   const nodeName = (mi: number, node: number) => `${modes[mi].mode.toUpperCase()} n${node}`
 
   // ---- sets the sim can run
