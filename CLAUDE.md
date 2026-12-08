@@ -28,7 +28,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
   +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-1, 0] cycles (sim 11 since 2026-12-09), Elation n2 [-2, 0], The Herta + DHPT
   n3 [-2, 0]; PF n1 Elation ~7% slow (open); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
-  values are flagged (a node 2 targeting search is a follow-up).
+  values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
+  bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). With Node 2 = 1 and Node 3 = 10 in game: 11, full stars. Test plan Session J.
 - Runs 2026-12-09 on NouSR 2bf378e (all fixes through the memosprite kill energy; farm not rerun; `framework/optimizer/runs/*-2026-12-09.*`
@@ -63,7 +64,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Rosters are a decision variable: the user fields Elation + The Herta + Archer ("Phainon E1S1 feels like a brick" without E2)
   but wants the maths to pick teams and flex sustains.
 - Targeting default (highest-hp) is an assumption to measure: report the sensitivity (team x stage x targeting) before trusting
-  it; if it matters, search it and output a per-step playbook (stages: sensitivity <= 1 cycle so far, AS n2 is the exception).
+  it; if it matters, search it and output a per-step playbook (stages: sensitivity <= 1 cycle so far; AS n2 searched, ledger 132: default best).
 - Fail fast (2026-12-08): an invalid number (NaN, infinite, negative multiple or price) stops the engine with an error rather
   than dealing 0 silently (NouSR DESIGN.md "Fail fast on invalid numbers", ledger 112).
 - Phainon's countdown (2026-12-08, review PH-H; supersedes "60% (E1 66%) of base SPD 94, ~161 AV at E1"): one countdown at 60%
