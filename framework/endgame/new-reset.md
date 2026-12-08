@@ -35,12 +35,14 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
 ## 3. Generate stages and stage buffs
 1. Add the period to the stage list in `tools/gamedata/stages/stage-list.mjs` (`MOC_*` / `PF` / `AS` objects and
    their 3 rows, ids from step 2). Keep the previous period's rows while its results matter.
-2. `node tools/gamedata/fetch.mjs --needs`, then `node tools/gamedata/stages/build-stages.mjs --check` ->
-   `data/stages/<mode>-<group>-<floor>-node<n>.json` (the build stops and names any file still missing).
+2. `node tools/gamedata/fetch.mjs --needs`, then `node tools/gamedata/stages/build-stages.mjs` ->
+   `data/stages/<mode>-<group>-<floor>-node<n>.json` (the build stops and names any file still missing). Then
+   `build-stages.mjs --check`: read-only since 2026-12-08 (review-harsh F-20): it writes nothing, prints the cross-checks and exits 1
+   when a stage file is out of date, missing or no longer generated.
    `Select-String data/stages/*.json -Pattern 'unresolved_abilities|modelled.: false'` lists what is fetched but not decoded. `--check`'s cross-checks are for the 2026-11 periods; add one per new period
    once you have an in-game number (step 6).
-3. `node tools/gamedata/stage-buffs.mjs --check` -> `data/stage-buffs/options.json`; it lists the current Cacophony / Finality's
-   Axiom options whose bound ability has no entry in `data/stage-buffs/effects.json`.
+3. `node tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/options.json` (`--check` compares without writing); it lists the
+   current Cacophony / Finality's Axiom options whose bound ability has no entry in `data/stage-buffs/effects.json`.
 
 ## 4. Hand review (what is not automatic)
 - **Turn patterns.** Each enemy's `rotation.confidence`: `decoded` (hand-read in rotations.mjs from the AI file), `inferred` /
