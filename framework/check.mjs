@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The whole gate in one command (standards S1, AGENTS.md §13): NouSR typecheck / tests / build, the framework bundles, every
-// framework `node --test` file, the two generator `--check`s and `run.cjs --check`. Prints one summary line per step and a final
+// framework `node --test` file, the two generator `--check`s, `run.cjs --check` and the in-game anchors (standards S3,
+// framework/validation/anchors/run.mjs: fails only when a sim number left its declared tolerance or gap bound). Prints one summary line per step and a final
 // line to paste into a commit message. Exit code 1 if any step failed.
 //
 //   node framework/check.mjs              everything (minutes: the suite + every scenario)
@@ -63,6 +64,7 @@ const STEPS = [
   { id: 'stages-check', group: 'check', title: 'build-stages --check', cwd: nousr, cmd: [node, 'tools/gamedata/stages/build-stages.mjs', '--check'] },
   { id: 'stage-buffs-check', group: 'check', title: 'stage-buffs --check', cwd: nousr, cmd: [node, 'tools/gamedata/stage-buffs.mjs', '--check'] },
   { id: 'scenarios-check', group: 'check', title: 'run.cjs --check', cwd: path.join(here, 'nousr'), cmd: [node, 'run.cjs', '--check'], summary: /(\d+ scenarios, \d+ differ[^\n]*)/ },
+  { id: 'anchors', group: 'check', title: 'in-game anchors', cwd: root, cmd: [node, path.join(here, 'validation', 'anchors', 'run.mjs')], summary: /(\d+ anchors: [^\n]*)/ },
 ]
 
 if (flag('--list')) {

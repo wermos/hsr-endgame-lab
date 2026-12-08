@@ -1,0 +1,24 @@
+{
+  "id": "moc1036-n2-elation-clear",
+  "ledger": "ledger 32, 41, 42, 54, 84",
+  "source": "user recording `21.56.14.24` (Session E), results screen \"Node 2: Cycles Used: Cycle 1\"",
+  "scenario": "framework/nousr/elation-team-moc12-node2.scenario.json",
+  "team": "elation",
+  "quantity": {
+    "kind": "clear_cycle"
+  },
+  "observed": 2,
+  "observed_note": "\"Cycles Used: Cycle 1\" = NouSR clear cycle 2 (ledger 42)",
+  "unit": "abs",
+  "tolerance": [
+    0,
+    0
+  ],
+  "status": "gap",
+  "gap_reason": "The Elation sim is about one cycle slow (open: ledger 67 / 75, the early burst and the play order; the J3 run on a later export also gave game 2, P33).",
+  "gap_bound": [
+    0,
+    2
+  ],
+  "gap_bound_source": "framework/optimizer/objective.ts MOC_ANCHORS elation [-2, 0] (game - sim) = sim - game in [0, +2]"
+}

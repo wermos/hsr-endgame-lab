@@ -1,0 +1,186 @@
+{
+  "$schema": "../../../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Anchor I1 (user recording 2026-12-06 18.33.17.40): Elation (Pearl / Silver Wolf LV.999 / Yao Guang / Sparxie) on Pure Fiction 2028 node 1, Euphoria, Pearl's Technique on SW LV.999, Yao Guang on Planar Sphere 23653. In game: cleared in cycle 3 (~290-300 AV), 40,000 points (P29, ledger 67 / 75).",
+  "notes": "Copy of framework/nousr/elation-team-pf-node1.scenario.json (same policy) pinned to the export taken before the recording (2026-12-06T18-01-55), with Yao Guang's sphere swapped for 23653 as worn in the recording (P29: her screen matched) and the recording's setting.",
+  "account": "../../../../archive_output-2026-12-06T18-01-55.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 4,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    },
+    "notes": "Real stage (data/stages) with the Pure Fiction rules of src/modes/pureFiction.ts: respawning spawn queues, the wave Boss losing 3% Max HP per kill, Grit / Surging Grit / Concordant Truce, and the score (stage.score in the result). 4 cycles per node (ChallengeStoryMazeExtra TurnLimit; the Starward node has no limit in the data, 4 is used)."
+  },
+  "enemies": {
+    "stage": "pf-2028-4-node1",
+    "targeting": "highest-hp",
+    "notes": "Primary target: highest rank, then highest current HP, kept until defeated.",
+    "stage_buff": "Euphoria"
+  },
+  "teams": [
+    {
+      "id": "elation",
+      "members": [
+        {
+          "key": "pearl",
+          "character": "1503",
+          "levels": "max",
+          "kit_options": {
+            "technique_target": "sw"
+          }
+        },
+        {
+          "key": "sw",
+          "character": "1506",
+          "levels": "max"
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "levels": "max",
+          "relics": [
+            "25265",
+            "24113",
+            "25381",
+            "17911",
+            "23653",
+            "23393"
+          ]
+        },
+        {
+          "key": "sparxie",
+          "character": "1501",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "yaoguang",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sw",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sparxie",
+          "use": "ultimate"
+        },
+        {
+          "unit": "pearl",
+          "use": "ultimate",
+          "target": "sparxie"
+        },
+        {
+          "unit": "sparxie",
+          "use": "engagement",
+          "when": [
+            {
+              "what": "sparxie.thrill",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "engagement",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sparxie.livestream",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparxie",
+          "use": "skill"
+        },
+        {
+          "unit": "sparxie",
+          "use": "basic"
+        },
+        {
+          "unit": "sw",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sw.godmode",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "basic"
+        },
+        {
+          "unit": "yaoguang",
+          "use": "skill",
+          "when": [
+            {
+              "what": "yaoguang.zone_active",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "yaoguang",
+          "use": "basic"
+        },
+        {
+          "unit": "pearl",
+          "use": "basic",
+          "when": [
+            {
+              "what": "pearl.deep_learning",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "skill",
+          "when": [
+            {
+              "what": "pearl.certified_banger",
+              "max": 20
+            },
+            {
+              "what": "team.skill_points",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

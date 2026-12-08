@@ -1,0 +1,24 @@
+{
+  "id": "as3022-n2-archer-hyacine-points",
+  "ledger": "ledger 35, 46, 105, 106",
+  "source": "user screenshot (ledger 35) and recording `06.23.45.29` (ledger 46; targeting read in ledger 106)",
+  "scenario": "framework/nousr/as-user-run-node2.scenario.json",
+  "team": "archer_hyacine",
+  "quantity": {
+    "kind": "points"
+  },
+  "observed": 3293,
+  "observed_note": "3,293 with Innervation (boss down at ~707 AV)",
+  "unit": "rel",
+  "tolerance": [
+    -0.01,
+    0.01
+  ],
+  "status": "gap",
+  "gap_reason": "-7.6% after the re-anchor on the recording's targeting (ledger 106); open: TG1 (Tengoku from Skill 3), AS12 (lent Weakness RES), the rest of the missing node 2 damage (AS5 / AS9).",
+  "gap_bound": [
+    -0.1,
+    0.1
+  ],
+  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[2] +-10% (validated for archer_hyacine, ledger 106)"
+}

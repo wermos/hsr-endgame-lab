@@ -157,6 +157,8 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
   unit (`src/**/*.test.ts`) on every change; integration (`*.integration.test.ts`, real Fribbels) for kits and pricing;
   scenario regression (`node framework/nousr/run.cjs --check`) for any engine, data or export change; generator checks
   (`--check`) for any generator or datamine change. A behaviour-preserving refactor shows no diff in the last two.
+  In-game anchors (`node framework/validation/anchors/run.mjs`, gate step `anchors`, standards S3) for any engine, data or
+  export change: a FAIL blocks; a PROMOTE moves the anchor to `pass` with a ledger row.
   *Why: each level catches what the others cannot.*
 - **X8. Cover the matrix** for a kit or mechanic change (every row that can apply): E0, the account's eidolon and each
   eidolon that changes the mechanic; 1, 3 and 5 enemies on the generic profile and one real stage with waves, deaths and a
@@ -172,14 +174,15 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
   game into `framework/validation/ledger.md` "Open predictions": id, date made, the predicted value(s), and the command
   that produced it. It is not edited after the user looks. *Why: a prediction adjusted after the fact proves nothing.*
 - **V2. Close the loop.** Fill in the observed value, move the row to the table with ✅ or ❌, and investigate every ❌ to
-  a root cause before building on that part. Open guesses go to `assumptions.md` (id, assumption, why, impact, how to
+  a root cause before building on that part. A ledger row that compares the sim with the game gets an anchor file
+  (`framework/validation/anchors/README.md`), or says why not. Open guesses go to `assumptions.md` (id, assumption, why, impact, how to
   check); engine readings to `tools/nousr/docs/in-game-checks.md`. *Why: unexplained misses compound.*
 - **V3. Benefit check before any recommendation.** Every recommended move passes `framework/optimizer/robust.ts` (gain
   positive at every enemy HP scale, mean at least 1%) and `objective.ts` `verdict` (gain larger than the widest error bar
   of the teams it touches); anything else is reported as "within error bars (no recommendation)". *Why: user,
   2026-12-05: "it doesn't make sense to recommend things without checking that they are benefitting me".*
 - **V4. Error bars come from anchors.** `errorBar` changes only with a ledger row that it cites; a mode or team without
-  an anchor keeps a nominal bar flagged unvalidated. *Why: the bar decides what counts as a recommendation.*
+  an anchor keeps a nominal bar flagged unvalidated. A bar must contain the `gap_bound` of every anchor it cites. *Why: the bar decides what counts as a recommendation.*
 - **V5. Results carry provenance:** NouSR commit, export file, datamine commit, and the options used (scorer such as
   `--pf-score`, targeting). Runs made on an engine or data state that has since changed are labelled PROVISIONAL or moved
   to a stale folder with a README (model: `optimizer/runs/stale-engine-2026-12-05-0130/`). *Why: a number without its

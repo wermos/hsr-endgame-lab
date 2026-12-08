@@ -1,0 +1,24 @@
+{
+  "id": "showcase-elation-yabuli-clear",
+  "ledger": "ledger 97, P45; ledger 32 (the user's run of the same node)",
+  "source": "showcase framework/validation/showcases/elation-yabuli-eqjwj4MGFIU.md (YouTube eqjwj4MGFIU), results screen \"Node 2: Cycle 0\"",
+  "scenario": "framework/validation/anchors/scenarios/showcase-elation-yabuli-eqjwj4MGFIU.scenario.json",
+  "team": "elation_emc_video",
+  "quantity": {
+    "kind": "clear_cycle"
+  },
+  "observed": 1,
+  "observed_note": "0 Cycles Used = NouSR clear cycle 1 (ledger 42); wave 1 at ~134 AV, wave 2 at ~135 AV",
+  "unit": "abs",
+  "tolerance": [
+    0,
+    0
+  ],
+  "status": "gap",
+  "gap_reason": "The sim clears in cycle 4 (432 AV) against the game's cycle 1: the Elation sim is slow on this node (the user's run: one cycle, moc1036-n2-elation-clear), and the creator's play differs (SW LV.999's alphaWolf Instant held for the last wave-1 kill and its kill continuation into Yabuli; the sim ends wave 1 at 82 AV vs ~134); 3 of 4 four-piece sets and SW's planar are the user's, not the creator's (scenario notes).",
+  "gap_bound": [
+    0,
+    3
+  ],
+  "gap_bound_source": "today's miss (+3 cycles, NouSR 8d16338); objective.ts MOC_ANCHORS has the elation bar [-2, 0] for the user's builds only"
+}

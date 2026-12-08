@@ -1,0 +1,24 @@
+{
+  "id": "moc1036-n3-herta-dhpt-clear",
+  "ledger": "ledger 76, 82, 84, 94",
+  "source": "user recording J3 `2026.12.07 - 01.44.18.52`, results screen \"Node 3: Cycles Used 10\"",
+  "scenario": "framework/nousr/herta-dhpt-moc12-node3.scenario.json",
+  "team": "herta_dhpt",
+  "quantity": {
+    "kind": "clear_cycle"
+  },
+  "observed": 11,
+  "observed_note": "Cycles Used 10 = NouSR clear cycle 11 (ledger 42)",
+  "unit": "abs",
+  "tolerance": [
+    0,
+    0
+  ],
+  "status": "gap",
+  "gap_reason": "The sim clears 2 cycles late since the TL2 / TL3 fix (ledger 94: a ~2 AV ordering shift around The Herta's layer break snowballs through the break windows); enemy actions 29 vs ~60 in the game (ledger 76), open.",
+  "gap_bound": [
+    0,
+    2
+  ],
+  "gap_bound_source": "framework/optimizer/objective.ts MOC_ANCHORS herta_dhpt [-2, 0] (game - sim) = sim - game in [0, +2]"
+}

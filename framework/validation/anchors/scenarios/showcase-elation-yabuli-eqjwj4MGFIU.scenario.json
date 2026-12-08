@@ -1,0 +1,754 @@
+{
+  "$schema": "../../../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Anchor (showcase, YouTube eqjwj4MGFIU): Silver Wolf LV.999 / Trailblazer (Elation) / Yao Guang / Pearl, 0 Cycles Used on MoC 1036 Node 2 (Yabuli). Builds from the HoYoLAB cards (framework/validation/showcases/elation-yabuli-eqjwj4MGFIU.md section 2).",
+  "notes": "Inline account (fit-showcase-builds.mjs) as for the Archer showcases: screen HP / ATK / DEF / SPD / CRIT / Effect RES matched where the cards show them (Elation 18 / 30 / 10% and ERR 124.4% come out as on the cards with no fitting). APPROXIMATIONS: 4-piece sets of the Trailblazer, Yao Guang and Pearl and Silver Wolf LV.999's planar set are not on the cards: the user's own sets on those characters (Diviner of Distant Reach, Dreamlit Actor, Punklorde Stage Zero), Sprightly Vonwacq inferred from ERR 124.4% and the 40% opening advance; Pearl's CRIT and Yao Guang's DEF not shown (not fitted); the Trailblazer's traces were incomplete and her light cone Lv 70: run at max and Lv 80, so her ATK is 1825 vs card 1623 and CRIT Rate 17.0% vs 14.6%. Play: the user's elation_emc policy (framework/nousr/elation-team.scenario.json; EMC's Ultimate on SW LV.999), Pearl's Technique on SW LV.999 as in the video; line-up order as read.",
+  "account": {
+    "source": "reliquary_archiver",
+    "build": "showcase (fit-showcase-builds.mjs)",
+    "version": 4,
+    "characters": [
+      {
+        "id": "1506",
+        "name": "Silver Wolf LV.999",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 0,
+        "ability_version": 0
+      },
+      {
+        "id": "8010",
+        "name": "Trailblazer (Elation)",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 6,
+        "ability_version": 0
+      },
+      {
+        "id": "1502",
+        "name": "Yao Guang",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 1,
+        "ability_version": 0
+      },
+      {
+        "id": "1503",
+        "name": "Pearl",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 0,
+        "ability_version": 0
+      }
+    ],
+    "light_cones": [
+      {
+        "id": "23057",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 1,
+        "location": "1506",
+        "_uid": "1009"
+      },
+      {
+        "id": "24006",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 1,
+        "location": "8010",
+        "_uid": "2009"
+      },
+      {
+        "id": "23054",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 1,
+        "location": "1502",
+        "_uid": "3009"
+      },
+      {
+        "id": "21064",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 5,
+        "location": "1503",
+        "_uid": "4009"
+      }
+    ],
+    "relics": [
+      {
+        "set_id": "129",
+        "name": "Ever-Glorious Magical Girl",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.1969
+          },
+          {
+            "key": "DEF_",
+            "value": 2.562
+          },
+          {
+            "key": "SPD",
+            "value": 9.2227
+          }
+        ],
+        "location": "1506",
+        "_uid": "1000"
+      },
+      {
+        "set_id": "129",
+        "name": "Ever-Glorious Magical Girl",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.1969
+          },
+          {
+            "key": "DEF_",
+            "value": 2.562
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 9.7167
+          }
+        ],
+        "location": "1506",
+        "_uid": "1001"
+      },
+      {
+        "set_id": "129",
+        "name": "Ever-Glorious Magical Girl",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "CRIT Rate",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.1969
+          },
+          {
+            "key": "DEF_",
+            "value": 2.562
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 30.2498
+          }
+        ],
+        "location": "1506",
+        "_uid": "1002"
+      },
+      {
+        "set_id": "129",
+        "name": "Ever-Glorious Magical Girl",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 5.5664
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 9.7167
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 30.2498
+          }
+        ],
+        "location": "1506",
+        "_uid": "1003"
+      },
+      {
+        "set_id": "325",
+        "name": "Punklorde Stage Zero",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "DEF",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 5.5664
+          },
+          {
+            "key": "SPD",
+            "value": 9.2227
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 9.7167
+          }
+        ],
+        "location": "1506",
+        "_uid": "1004"
+      },
+      {
+        "set_id": "325",
+        "name": "Punklorde Stage Zero",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 5.5664
+          },
+          {
+            "key": "SPD",
+            "value": 9.2227
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 30.2498
+          }
+        ],
+        "location": "1506",
+        "_uid": "1005"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 7.5147
+          },
+          {
+            "key": "DEF_",
+            "value": 2.6892
+          }
+        ],
+        "location": "8010",
+        "_uid": "2000"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 7.5147
+          },
+          {
+            "key": "SPD",
+            "value": 12.3693
+          }
+        ],
+        "location": "8010",
+        "_uid": "2001"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Outgoing Healing Boost",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 7.5147
+          },
+          {
+            "key": "SPD",
+            "value": 12.3693
+          }
+        ],
+        "location": "8010",
+        "_uid": "2002"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 2.6892
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 11.1167
+          }
+        ],
+        "location": "8010",
+        "_uid": "2003"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "DEF",
+        "substats": [
+          {
+            "key": "SPD",
+            "value": 12.3693
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 11.1167
+          }
+        ],
+        "location": "8010",
+        "_uid": "2004"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Energy Regeneration Rate",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 2.6892
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 11.1167
+          }
+        ],
+        "location": "8010",
+        "_uid": "2005"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 2.2597
+          },
+          {
+            "key": "ATK_",
+            "value": 6.8687
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 13.3833
+          }
+        ],
+        "location": "1502",
+        "_uid": "3000"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 2.2597
+          },
+          {
+            "key": "SPD",
+            "value": 14.076
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 13.3833
+          }
+        ],
+        "location": "1502",
+        "_uid": "3001"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 6.8687
+          },
+          {
+            "key": "SPD",
+            "value": 14.076
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 13.3833
+          }
+        ],
+        "location": "1502",
+        "_uid": "3002"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 2.2597
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 4.75
+          }
+        ],
+        "location": "1502",
+        "_uid": "3003"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "SPD",
+            "value": 14.076
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 4.75
+          }
+        ],
+        "location": "1502",
+        "_uid": "3004"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Energy Regeneration Rate",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 6.8687
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 4.75
+          }
+        ],
+        "location": "1502",
+        "_uid": "3005"
+      },
+      {
+        "set_id": "133",
+        "name": "Dreamlit Actor",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 10.361
+          },
+          {
+            "key": "DEF_",
+            "value": 14.3589
+          },
+          {
+            "key": "Effect RES_",
+            "value": 5.1833
+          }
+        ],
+        "location": "1503",
+        "_uid": "4000"
+      },
+      {
+        "set_id": "133",
+        "name": "Dreamlit Actor",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 10.361
+          },
+          {
+            "key": "DEF_",
+            "value": 14.3589
+          },
+          {
+            "key": "Effect RES_",
+            "value": 5.1833
+          }
+        ],
+        "location": "1503",
+        "_uid": "4001"
+      },
+      {
+        "set_id": "133",
+        "name": "Dreamlit Actor",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "DEF",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 10.361
+          },
+          {
+            "key": "SPD",
+            "value": 6.176
+          },
+          {
+            "key": "Effect RES_",
+            "value": 5.1833
+          }
+        ],
+        "location": "1503",
+        "_uid": "4002"
+      },
+      {
+        "set_id": "133",
+        "name": "Dreamlit Actor",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 10.6062
+          },
+          {
+            "key": "DEF_",
+            "value": 14.3589
+          }
+        ],
+        "location": "1503",
+        "_uid": "4003"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "DEF",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 10.6062
+          },
+          {
+            "key": "SPD",
+            "value": 6.176
+          }
+        ],
+        "location": "1503",
+        "_uid": "4004"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Energy Regeneration Rate",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 10.6062
+          },
+          {
+            "key": "SPD",
+            "value": 6.176
+          }
+        ],
+        "location": "1503",
+        "_uid": "4005"
+      }
+    ]
+  },
+  "battle": {
+    "mode": "moc",
+    "cycles": 30,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "stage": "moc-1036-12-node2",
+    "targeting": "highest-hp"
+  },
+  "teams": [
+    {
+      "id": "elation_emc_video",
+      "members": [
+        {
+          "key": "sw",
+          "character": "1506",
+          "levels": "max"
+        },
+        {
+          "key": "emc",
+          "character": "8010",
+          "levels": "max"
+        },
+        {
+          "key": "yaoguang",
+          "character": "1502",
+          "levels": "max"
+        },
+        {
+          "key": "pearl",
+          "character": "1503",
+          "levels": "max",
+          "kit_options": {
+            "technique_target": "sw"
+          }
+        }
+      ],
+      "policy": [
+        {
+          "unit": "yaoguang",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sw",
+          "use": "ultimate"
+        },
+        {
+          "unit": "emc",
+          "use": "ultimate",
+          "target": "sw"
+        },
+        {
+          "unit": "pearl",
+          "use": "ultimate",
+          "target": "sw"
+        },
+        {
+          "unit": "sw",
+          "use": "basic",
+          "when": [
+            {
+              "what": "sw.godmode",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sw",
+          "use": "basic"
+        },
+        {
+          "unit": "yaoguang",
+          "use": "skill",
+          "when": [
+            {
+              "what": "yaoguang.zone_active",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "yaoguang",
+          "use": "basic"
+        },
+        {
+          "unit": "pearl",
+          "use": "basic",
+          "when": [
+            {
+              "what": "pearl.deep_learning",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "skill",
+          "when": [
+            {
+              "what": "pearl.certified_banger",
+              "max": 20
+            },
+            {
+              "what": "team.skill_points",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "pearl",
+          "use": "basic"
+        },
+        {
+          "unit": "emc",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "emc",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

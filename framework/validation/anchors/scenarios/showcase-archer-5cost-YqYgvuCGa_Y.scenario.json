@@ -1,0 +1,818 @@
+{
+  "$schema": "../../../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Anchor (showcase, YouTube YqYgvuCGa_Y): Archer / Sparkle / Trailblazer (Remembrance) / Rin Tohsaka, 0 Cycles Used on MoC 1036 Node 1 (Hoolay). Builds from the creator's build screens (framework/validation/showcases/archer-5cost-hoolay-YqYgvuCGa_Y.md section 2).",
+  "notes": "Inline account (fit-showcase-builds.mjs) as for the 6-cost showcase; only the six screen stats (HP / ATK / DEF / SPD / CRIT Rate / CRIT DMG) were readable, so BE / EHR / RES come from the main stats and traces alone and the main stats are inferred (ERR ropes on Sparkle, the Trailblazer and Rin). APPROXIMATIONS: The Hell Where Ideals Burn 23046 S1 (Archer) and Flickering Stars 23061 S1 (Rin) are not registered in NouSR: run on The Finale of a Lie 23056 S1 and 24004 S5, stats matched, passives not; the Trailblazer's traces were not maxed (8/12, 4/12, 3/12, 2/7, a minor ATK node locked) and her light cone was Lv 70: run at max traces and Lv 80, so her ATK is 1515 vs screen 1400; Rin's and Sparkle's Basic ATK were level 1 on the screens: run at max (NouSR has no level table for them yet), so their Basic ATKs hit a little harder than in the video. Play: the policy study's order (section 4), line-up as in the video (the study found this line-up order slightly worse in the sim).",
+  "account": {
+    "source": "reliquary_archiver",
+    "build": "showcase (fit-showcase-builds.mjs)",
+    "version": 4,
+    "characters": [
+      {
+        "id": "1015",
+        "name": "Archer",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 0,
+        "ability_version": 0
+      },
+      {
+        "id": "1306",
+        "name": "Sparkle",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 0,
+        "ability_version": 1
+      },
+      {
+        "id": "8008",
+        "name": "Trailblazer (Remembrance)",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 6,
+        "ability_version": 0
+      },
+      {
+        "id": "1508",
+        "name": "Rin Tohsaka",
+        "level": 80,
+        "ascension": 6,
+        "eidolon": 0,
+        "ability_version": 0
+      }
+    ],
+    "light_cones": [
+      {
+        "id": "23056",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 1,
+        "location": "1015",
+        "_uid": "1009"
+      },
+      {
+        "id": "21018",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 5,
+        "location": "1306",
+        "_uid": "2009"
+      },
+      {
+        "id": "22006",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 5,
+        "location": "8008",
+        "_uid": "3009"
+      },
+      {
+        "id": "24004",
+        "level": 80,
+        "ascension": 6,
+        "superimposition": 5,
+        "location": "1508",
+        "_uid": "4009"
+      }
+    ],
+    "relics": [
+      {
+        "set_id": "108",
+        "name": "Genius of Brilliant Stars",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 9.613
+          },
+          {
+            "key": "ATK_",
+            "value": 1.3403
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 7.3166
+          }
+        ],
+        "location": "1015",
+        "_uid": "1000"
+      },
+      {
+        "set_id": "108",
+        "name": "Genius of Brilliant Stars",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 9.613
+          },
+          {
+            "key": "ATK_",
+            "value": 1.3403
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 7.3166
+          }
+        ],
+        "location": "1015",
+        "_uid": "1001"
+      },
+      {
+        "set_id": "108",
+        "name": "Genius of Brilliant Stars",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "CRIT Rate",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 9.613
+          },
+          {
+            "key": "DEF_",
+            "value": 6.645
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 35.65
+          }
+        ],
+        "location": "1015",
+        "_uid": "1002"
+      },
+      {
+        "set_id": "108",
+        "name": "Genius of Brilliant Stars",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 6.645
+          },
+          {
+            "key": "SPD",
+            "value": 0.1667
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 7.3166
+          }
+        ],
+        "location": "1015",
+        "_uid": "1003"
+      },
+      {
+        "set_id": "309",
+        "name": "Rutilant Arena",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Quantum DMG Boost",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 1.3403
+          },
+          {
+            "key": "SPD",
+            "value": 0.1667
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 35.65
+          }
+        ],
+        "location": "1015",
+        "_uid": "1004"
+      },
+      {
+        "set_id": "309",
+        "name": "Rutilant Arena",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 6.645
+          },
+          {
+            "key": "SPD",
+            "value": 0.1667
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 35.65
+          }
+        ],
+        "location": "1015",
+        "_uid": "1005"
+      },
+      {
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.1903
+          },
+          {
+            "key": "DEF_",
+            "value": 2.0113
+          },
+          {
+            "key": "SPD",
+            "value": 14.4893
+          }
+        ],
+        "location": "1306",
+        "_uid": "2000"
+      },
+      {
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.1903
+          },
+          {
+            "key": "DEF_",
+            "value": 2.0113
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 0.0167
+          }
+        ],
+        "location": "1306",
+        "_uid": "2001"
+      },
+      {
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "CRIT DMG",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.1903
+          },
+          {
+            "key": "DEF_",
+            "value": 2.0113
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 0.0167
+          }
+        ],
+        "location": "1306",
+        "_uid": "2002"
+      },
+      {
+        "set_id": "110",
+        "name": "Eagle of Twilight Line",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 3.4637
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 0.0167
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 7.7833
+          }
+        ],
+        "location": "1306",
+        "_uid": "2003"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "DEF",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 3.4637
+          },
+          {
+            "key": "SPD",
+            "value": 14.4893
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 7.7833
+          }
+        ],
+        "location": "1306",
+        "_uid": "2004"
+      },
+      {
+        "set_id": "308",
+        "name": "Sprightly Vonwacq",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Energy Regeneration Rate",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 3.4637
+          },
+          {
+            "key": "SPD",
+            "value": 14.4893
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 7.7833
+          }
+        ],
+        "location": "1306",
+        "_uid": "2005"
+      },
+      {
+        "set_id": "127",
+        "name": "World-Remaking Deliverer",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 4.2524
+          },
+          {
+            "key": "SPD",
+            "value": 10.156
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 5.4167
+          }
+        ],
+        "location": "8008",
+        "_uid": "3000"
+      },
+      {
+        "set_id": "127",
+        "name": "World-Remaking Deliverer",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 4.2524
+          },
+          {
+            "key": "SPD",
+            "value": 10.156
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 5.4167
+          }
+        ],
+        "location": "8008",
+        "_uid": "3001"
+      },
+      {
+        "set_id": "127",
+        "name": "World-Remaking Deliverer",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "CRIT DMG",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 4.2524
+          },
+          {
+            "key": "SPD",
+            "value": 10.156
+          }
+        ],
+        "location": "8008",
+        "_uid": "3002"
+      },
+      {
+        "set_id": "127",
+        "name": "World-Remaking Deliverer",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 5.6761
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 1.95
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 5.4167
+          }
+        ],
+        "location": "8008",
+        "_uid": "3003"
+      },
+      {
+        "set_id": "323",
+        "name": "Amphoreus, the Eternal Land",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 5.6761
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 1.95
+          }
+        ],
+        "location": "8008",
+        "_uid": "3004"
+      },
+      {
+        "set_id": "323",
+        "name": "Amphoreus, the Eternal Land",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Energy Regeneration Rate",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 5.6761
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 1.95
+          }
+        ],
+        "location": "8008",
+        "_uid": "3005"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Head",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "HP",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.088
+          },
+          {
+            "key": "ATK_",
+            "value": 7.5273
+          },
+          {
+            "key": "SPD",
+            "value": 10.4093
+          }
+        ],
+        "location": "1508",
+        "_uid": "4000"
+      },
+      {
+        "set_id": "130",
+        "name": "Diviner of Distant Reach",
+        "slot": "Hands",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.088
+          },
+          {
+            "key": "DEF_",
+            "value": 11.7267
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 13.55
+          }
+        ],
+        "location": "1508",
+        "_uid": "4001"
+      },
+      {
+        "set_id": "114",
+        "name": "Messenger Traversing Hackerspace",
+        "slot": "Body",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "CRIT Rate",
+        "substats": [
+          {
+            "key": "HP_",
+            "value": 6.088
+          },
+          {
+            "key": "DEF_",
+            "value": 11.7267
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 12.0833
+          }
+        ],
+        "location": "1508",
+        "_uid": "4002"
+      },
+      {
+        "set_id": "114",
+        "name": "Messenger Traversing Hackerspace",
+        "slot": "Feet",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "SPD",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 7.5273
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 13.55
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 12.0833
+          }
+        ],
+        "location": "1508",
+        "_uid": "4003"
+      },
+      {
+        "set_id": "317",
+        "name": "Lushaka, the Sunken Seas",
+        "slot": "Planar Sphere",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "ATK",
+        "substats": [
+          {
+            "key": "DEF_",
+            "value": 11.7267
+          },
+          {
+            "key": "SPD",
+            "value": 10.4093
+          },
+          {
+            "key": "CRIT Rate_",
+            "value": 13.55
+          }
+        ],
+        "location": "1508",
+        "_uid": "4004"
+      },
+      {
+        "set_id": "317",
+        "name": "Lushaka, the Sunken Seas",
+        "slot": "Link Rope",
+        "rarity": 5,
+        "level": 15,
+        "mainstat": "Energy Regeneration Rate",
+        "substats": [
+          {
+            "key": "ATK_",
+            "value": 7.5273
+          },
+          {
+            "key": "SPD",
+            "value": 10.4093
+          },
+          {
+            "key": "CRIT DMG_",
+            "value": 12.0833
+          }
+        ],
+        "location": "1508",
+        "_uid": "4005"
+      }
+    ]
+  },
+  "battle": {
+    "mode": "moc",
+    "cycles": 30,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "stage": "moc-1036-12-node1",
+    "targeting": "highest-hp"
+  },
+  "teams": [
+    {
+      "id": "archer_rmc_video",
+      "members": [
+        {
+          "key": "archer",
+          "character": "1015",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max"
+        },
+        {
+          "key": "rmc",
+          "character": "8008",
+          "levels": "max",
+          "kit_options": {
+            "support_target": "archer"
+          }
+        },
+        {
+          "key": "rin",
+          "character": "1508",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "archer",
+          "use": "ultimate"
+        },
+        {
+          "unit": "rin",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            },
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.cycle",
+              "max": 1
+            },
+            {
+              "what": "battle.wave",
+              "max": 1
+            },
+            {
+              "what": "archer.circuit",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "battle.wave",
+              "min": 2
+            },
+            {
+              "what": "rmc.charge",
+              "min": 60
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "end",
+          "when": [
+            {
+              "what": "archer.circuit",
+              "is": true
+            },
+            {
+              "what": "rmc.mem_ready",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "skill"
+        },
+        {
+          "unit": "archer",
+          "use": "basic"
+        },
+        {
+          "unit": "rin",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        },
+        {
+          "unit": "rmc",
+          "use": "skill",
+          "when": [
+            {
+              "what": "rmc.mem",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "rmc",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}
