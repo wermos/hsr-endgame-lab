@@ -358,7 +358,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   // SPD with hypothetical relics (character screen, Fribbels' basic stats), cached.
   const spdCache = new Map<string, number>()
   const spdOf = (k: string, slots: Record<string, string>) => {
-    const uids = SLOTS.map(s => slots[s])
+    const uids = SLOTS.map(s => slots[s]).filter((u): u is string => !!u) // an empty slot contributes nothing
     const ck = `${k}|${uids.join(',')}`
     let v = spdCache.get(ck)
     if (v === undefined) {
@@ -454,10 +454,12 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     }
   }
   /** Proxy gain of `relic` on `key` in error-bar units (stats only; set bonuses priced by `breakCost`). */
+  /** The stat vector of the piece `key` wears in `slot`; an empty slot (no piece equipped) is all zeros. */
+  const wornVec = (key: string, slot: string): Record<string, number> => (build[key][slot] ? vecOf(judge.relicOf(build[key][slot])) : {})
   const proxyGain = (m: ModeCtx, key: string, relic: ScanRelic) => {
     const w = weights[key] ?? {}
     // The worn piece may be a hypothetical one (sequential valuation, `setBase`): read it through the judge.
-    return toUnits(m, key, dot(w, vecOf(relic)) - dot(w, vecOf(judge.relicOf(build[key][relic.slot]))))
+    return toUnits(m, key, dot(w, vecOf(relic)) - dot(w, wornVec(key, relic.slot)))
   }
   /** The screen's score: stat proxy minus the measured value of any set tier the placement breaks. */
   const screenScore = (mi: number, key: string, relic: ScanRelic) => proxyGain(modes[mi], key, relic) - breakCost(mi, key, relic).cost
@@ -465,7 +467,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
    * Cheap screen test: does `relic` carry less flat SPD than the piece `key` wears (main stat + lines; set SPD% changes are not
    * seen here, the full valuation measures the character screen)?
    */
-  const lowersSpd = (key: string, relic: ScanRelic) => (vecOf(relic).SPD ?? 0) < (vecOf(judge.relicOf(build[key][relic.slot])).SPD ?? 0) - 1e-9
+  const lowersSpd = (key: string, relic: ScanRelic) => (vecOf(relic).SPD ?? 0) < (wornVec(key, relic.slot).SPD ?? 0) - 1e-9
   /** Top `p` placements per mode for `relic` by `screenScore` (breaks priced, not deprioritized; SPD-lowering last unless allowed). */
   const screen = (relic: ScanRelic, p: number): Placement[] => modes.flatMap((m, mi) => m.keys
     .map(k => ({ m: mi, key: k, low: !allowSpd && lowersSpd(k, relic), g: screenScore(mi, k, relic) }))
@@ -528,7 +530,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
    * scale (the sims are deterministic). Returns the largest |change| (0 expected).
    */
   const selfTest = async (slot = 'Head'): Promise<number> => {
-    const items = modes.flatMap((m, mi) => m.keys.map(k => ({ relic: { ...ctx.relicOf(build[k][slot]), _uid: `self:${k}:${slot}` } as ScanRelic, placements: [{ m: mi, key: k }] })))
+    const items = modes.flatMap((m, mi) => m.keys.filter(k => !!build[k][slot]).map(k => ({ relic: { ...ctx.relicOf(build[k][slot]), _uid: `self:${k}:${slot}` } as ScanRelic, placements: [{ m: mi, key: k }] })))
     const v = await value(items)
     return Math.max(...v.flatMap(x => x.all.flatMap(p => p.deltas.filter(d => !Number.isNaN(d)).map(Math.abs))))
   }
