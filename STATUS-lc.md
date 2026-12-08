@@ -20,7 +20,11 @@ Ledger rows `#?`. Never push, never merge into main.
 5. [x] reviews done (no High/Medium); fixes NouSR 30527ef, parent commit 'validation: independent reviews ...'
 6. [x] showcase scenarios refit with 23046 / 23061 S1 (exact stats); anchors: 19 run, 0 FAIL; both showcase clears still GAP (wipe in wave 2), 6-cost wave-1 AV PASS 133.3. Exports copied into the worktree root (git-ignored) so account scenarios resolve.
 7. [x] Finale vs Hell: P46 Finale 0 Cycles Used, Hell wipes; per hit 0.899x; stored scenarios 0.88-0.91 generic, Finale ahead on stages except PF n2 (+2.2% Hell). Report `framework/validation/lc-archer-rin-2026-12.md`.
-8. [ ] `node framework/check.mjs` green; final commit
+8. [x] gate green with the datamine linked by junction (removed afterwards): `Gate (framework/check.mjs --workers 4): all passed` (NouSR 3,345 tests, 42 scenarios 0 differ, 19 anchors 0 fail). DONE: nothing pushed, not merged.
+
+## Follow-ups (not done here)
+- `fit-showcase-builds.mjs --check` compares LF text with CRLF working copies, so it reports a freshly checked-out file as changed on Windows (not in the gate).
+- The engine's `battleStart` comes after battle-entry inserts: When She Decided to See and Sprightly Vonwacq latch there too (review-lc-23046 finding 1 noted it).
 
 ## Mutation results
 - unit 19/20 (F7 equivalent), integration 6/7 (F1 equivalent there). Scripts: scratchpad `mutate.py` + `muts-*.json` (not durable; rewrite if lost).
