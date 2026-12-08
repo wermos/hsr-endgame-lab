@@ -19,8 +19,13 @@ Node 1 needs two relic moves (J1). Since then (2026-12-08 / 09) the engine took 
 
 ## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
 **Budget:** Node 2 took 1 cycle and Node 3 took 10, so Node 1 must use **1 cycle** for full stars (12 or fewer in all).
-**Status (2026-12-08):** you made both relic moves and the screen stats matched; a partial attempt is recorded
-(2026-12-08 20:04, until the first ally went down; being read, ledger row to follow). A full attempt is still open.
+**Status (2026-12-09):** you made both relic moves and the screen stats matched. The partial attempt (2026-12-08 20:04, to
+RMC's down in Hoolay's phase II; ledger 127) settled P47 (her Technique hit 1,878 = the sim's 1,878.4 on this gear), EG3 and
+the Moon Rage half of ST3, but it was played in a different order (Sparkle's Ultimate before Archer's first Skill, RMC's Skill
+and Ultimate in wave 1), so **P46 is still untested**: a full attempt in the order below is still open. Two sim gaps it showed
+(ledger 128): at the rage start the game pushed Summon the Pack far back (no second wolftrooper), and the period's Aha turn
+also comes for a team without an Elation character (~56k on Hoolay). The sim clears P46 only for enemy HP x0.935-1.005 of
+the stage file (ledger 126): it really is knife-edge.
 The sim now clears it in **0** with the creators' team, two relic moves and their play order (policy study, ledger 100).
 Record each attempt through the results screen ("Cycles Used"), or up to where you give up.
 
@@ -47,12 +52,11 @@ Record each attempt through the results screen ("Cycles Used"), or up to where y
 
 What I read from any Node 1 video:
 - **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in
-  the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). Also the Moon Rage
-  countdown if one appears (MR3): its entry should first read ~95 AV after the banner (SPD 105 unscaled; ~72 if scaled).
-- **RMC-12 / N1F-R2:** her Technique hit on Hoolay at the wave-2 start: the sim says **1,622** (non-crit) / 7,904 (crit); a
-  slowed clip settles it (competing readings 1,533 and ~3,874).
+  the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). (The Moon Rage countdown
+  half is settled: 96, ledger 127.) Also where the Pack's entry moves when Moon Rage starts (ledger 128).
 - **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? **FV2:** does the
-  Decaying Shadow Imprison anyone?
+  Decaying Shadow Imprison anyone? **MR2:** does Irate gain +1 per enemy attack? **MR3:** which skill Hoolay uses right after
+  the rage starts (let the enemy turn finish once).
 - **KE2 (memosprite kill energy, ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half of the Enhanced Basic) that defeats an
   enemy RMC's own hits had not: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill (without the
   kill credit, only the skill energy). A paused frame of her Energy before / after is enough.

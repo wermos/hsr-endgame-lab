@@ -110,6 +110,11 @@ Recording `2026.12.07 - 23.48.25.01` (AS 3023 n1). **Ledger 98.** Absent: the da
 ## H1 / H2: The Herta's Message gate and Hear Me Out on a crowd — ✅ 2026-12-08
 Recording `2026.12.07 - 23.58.06.02` (PF 2028 n2). **Ledger 99.** TH-B (gate holds, +1) and TH-C settled; TH-A supported (far enemies' multiplier inferred: a clean check stays in test-plan "Not urgent"). Found DP1 (PF death blasts use scaled HP).
 
+## J (partial): MoC 1036 Node 1 on the P46 gear, to the first down — settled in part 2026-12-09
+Recording 2026.12.08 20.04.39 (ledger 127; timeline `recordings/rec-2026-12-08-2004-hoolay-timeline.md`): P47 (RMC's Technique
+hit 1,878 = sim 1,878.4), EG3 (the period's Punchline and Aha turn apply without an Elation character), ST3's Moon Rage half
+(countdown 96, unscaled SPD), MR1. Played in another order than P46, so P46 stays open (test-plan Session J); gaps in ledger 128.
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).
