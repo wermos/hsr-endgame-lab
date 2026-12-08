@@ -1,0 +1,76 @@
+# Hyacine (1409)  path Memory  element Wind  max energy 140
+
+## Abilities
+
+### When Breeze Kisses Cirrus [Basic ATK | Single Target] id 140901
+  Lv6 (energy +20, skill points +1, toughness 30/0/0): Deals Wind DMG equal to 50% of Hyacine's Max HP to one designated enemy.
+  Lv7 (energy +20, skill points +1, toughness 30/0/0): Deals Wind DMG equal to 55% of Hyacine's Max HP to one designated enemy.
+
+### Love Over the Rainbow [Skill | Restore] id 140902
+  Lv10 (energy +30, skill points -1, toughness 0/0/0): Summons memosprite Little Ica. Restores HP equal to 8% of Hyacine's Max HP plus 160 for all allies (except Little Ica), and restores HP equal to 10% of Hyacine's Max HP plus 200 for Little Ica.
+  Lv12 (energy +30, skill points -1, toughness 0/0/0): Summons memosprite Little Ica. Restores HP equal to 8.8% of Hyacine's Max HP plus 178 for all allies (except Little Ica), and restores HP equal to 11% of Hyacine's Max HP plus 222.5 for Little Ica.
+
+### We Who Fly <unbreak>Into Twilight</unbreak> [Ultimate | Support] id 140903
+  Lv10 (energy +5, costs 140 energy, toughness 0/0/0): Summons memosprite Little Ica. Restores HP equal to 10% of Hyacine's Max HP plus 200 for all allies (except Little Ica), and restores HP equal to 12% of Hyacine's Max HP plus 240 for Little Ica. Hyacine enters the "After Rain" state, lasting for 3 turn(s). This duration decreases by 1 at the start of Hyacine's every turn. While "After Rain" is active, all ally targets increase their Max HP by 30% plus 600.
+  Lv12 (energy +5, costs 140 energy, toughness 0/0/0): Summons memosprite Little Ica. Restores HP equal to 11% of Hyacine's Max HP plus 222.5 for all allies (except Little Ica), and restores HP equal to 13.2% of Hyacine's Max HP plus 267 for Little Ica. Hyacine enters the "After Rain" state, lasting for 3 turn(s). This duration decreases by 1 at the start of Hyacine's every turn. While "After Rain" is active, all ally targets increase their Max HP by 33% plus 667.5.
+
+### First Light Heals the World [Talent | Enhance] id 140904
+  Lv10 (energy +0, toughness 0/0/0): The memosprite Little Ica initially has Max HP equal to 50% of Hyacine's Max HP. When Hyacine or Little Ica provides healing, increases Little Ica's DMG dealt by 80% for 2 turn(s). Stacks up to 3 time(s).
+  Lv12 (energy +0, toughness 0/0/0): The memosprite Little Ica initially has Max HP equal to 50% of Hyacine's Max HP. When Hyacine or Little Ica provides healing, increases Little Ica's DMG dealt by 88% for 2 turn(s). Stacks up to 3 time(s).
+
+### Attack [ | ] id 140906
+  Lv1 (energy +0, toughness 30/0/0): Attacks an enemy, and after entering combat, reduces their Toughness of the corresponding Type.
+
+### Day So Right, Life So Fine! [Technique | Restore] id 140907
+  Lv1 (energy +0, toughness 0/0/0): When the next battle starts, restores HP by an amount equal to 30% of Hyacine's Max HP plus 600 for all allies and increases Max HP by 20%, lasting for 2 turn(s).
+
+## Memosprite
+
+### Little Ica, memosprite id 11409
+- SPD: SpeedBase 0; SpeedInherit 0 (both 0 in this table; check the abilities for a rule)
+- HP: HPBase 0; HPInherit = parameter #1 of ability 140904: Lv10 0.5, Lv12 0.5
+- base aggro: 100
+
+### Rainclouds, Time to Go! [Memosprite Skill | AoE] id 1140901
+  Lv6 (energy +5, toughness 0/30/0): Deals Wind DMG to all enemies by an amount equal to 20% of the tally of healing done by Hyacine and Little Ica in the current battle, and clears 50% of this tally of healing.
+  Lv7 (energy +5, toughness 0/30/0): Deals Wind DMG to all enemies by an amount equal to 22% of the tally of healing done by Hyacine and Little Ica in the current battle, and clears 50% of this tally of healing.
+
+### Take Sky in Hand [Memosprite Talent | Restore] id 1140903
+  Lv6 (energy +0, toughness 0/0/0): Little Ica maintains 0 SPD, is immune to debuffs, and will not appear in the Action Order. / If the HP of an ally target (except Little Ica) is reduced, then at the start of any target's turn or after any target takes action, Little Ica will consume 4% of their own Max HP and heal the ally target with reduced HP for an amount equal to 2% of Hyacine's Max HP plus 20. / While Hyacine is in the "After Rain" state, Little Ica gains 1 extra turn and automatically casts "Rainclouds, Time to Go!" immediately after Hyacine uses an ability. Moreover, when Little Ica triggers the Talent's healing effect, additionally restores HP for all ally targets by an amount equal to 2% of Hyacine's Max HP plus 20. After Little Ica uses an ability, the duration of all their Continuous Effects decreases by 1 turn.
+  Lv7 (energy +0, toughness 0/0/0): Little Ica maintains 0 SPD, is immune to debuffs, and will not appear in the Action Order. / If the HP of an ally target (except Little Ica) is reduced, then at the start of any target's turn or after any target takes action, Little Ica will consume 4% of their own Max HP and heal the ally target with reduced HP for an amount equal to 2.2% of Hyacine's Max HP plus 22. / While Hyacine is in the "After Rain" state, Little Ica gains 1 extra turn and automatically casts "Rainclouds, Time to Go!" immediately after Hyacine uses an ability. Moreover, when Little Ica triggers the Talent's healing effect, additionally restores HP for all ally targets by an amount equal to 2.2% of Hyacine's Max HP plus 22. After Little Ica uses an ability, the duration of all their Continuous Effects decreases by 1 turn.
+
+### Soar, Unto the Sunlight [Memosprite Talent | Enhance] id 1140905
+  Lv6 (energy +0, toughness 0/0/0): When summoned, regenerates 15 Energy for Hyacine. On the first summon, additionally regenerates 30 Energy.
+  Lv7 (energy +0, toughness 0/0/0): When summoned, regenerates 15 Energy for Hyacine. On the first summon, additionally regenerates 30 Energy.
+
+### Fall, Then Take Wing [Memosprite Talent | Enhance] id 1140906
+  Lv6 (energy +0, toughness 0/0/0): Upon disappearing, advances the action of Hyacine by 30%.
+  Lv7 (energy +0, toughness 0/0/0): Upon disappearing, advances the action of Hyacine by 30%.
+
+## Traces
+- Gloomy Grin: Increases Hyacine's and Little Ica's CRIT Rate by 100%. When providing healing to an ally target whose current HP is equal to or less than 50% of their Max HP, increases Hyacine's and Little Ica's Outgoing Healing by 25%.
+- Stormy Caress: Increases Hyacine's Effect RES by 50%. When using Skill and Ultimate, dispels 1 debuff(s) from all ally targets.
+- Tempestuous Halt: When Hyacine's SPD exceeds 200, increases her and Little Ica's Max HP by 20%. Then, for every 1 excess SPD, increases Hyacine's and Little Ica's Outgoing Healing by 1%. Up to a max of 200 excess SPD can be taken into account for this effect.
+- stat: SpeedDelta +2
+- stat: StatusResistanceBase +0.04
+- stat: SpeedDelta +2
+- stat: HPAddedRatio +0.04
+- stat: SpeedDelta +3
+- stat: StatusResistanceBase +0.06
+- stat: SpeedDelta +3
+- stat: HPAddedRatio +0.06
+- stat: StatusResistanceBase +0.08
+- stat: SpeedDelta +4
+- Rainclouds, Time to Go!: (text not found)
+- Take Sky in Hand: (text not found)
+
+## Eidolons
+- E1 Cradle the Candle of Night: While Hyacine is in the "After Rain" state, all ally targets additionally increase their Max HP by 50%, and after using an attack, immediately restore their HP by an amount equal to 8% of Hyacine's Max HP.
+- E2 Come Sit in My Courtyard: When an ally target's HP decreases, SPD increases by 30%, lasting for 2 turn(s).
+- E3 Depart, Unto the Sun!: Ultimate Lv. +2, up to a maximum of Lv. 15. / Basic ATK Lv. +1, up to a maximum of Lv. 10. / Memosprite Skill Lv. +1, up to a maximum of Lv. 10.
+- E4 Sunlit Amber, Yours to Keep: The "Tempestuous Halt" Trace gets enhanced: For every 1 excess SPD, additionally increases Hyacine's and Little Ica's CRIT DMG by 2%.
+- E5 Twilight Drapes the Tide: Skill Lv. +2, up to a maximum of Lv. 15. / Talent Lv. +2, up to a maximum of Lv. 15. / Memosprite Talent Lv. +1, up to a maximum of Lv. 10.
+- E6 O Sky, Heed My Plea: When Little Ica uses Memosprite Skill, the amount cleared from the tally of healing is changed to 12%. While Little Ica is on the field, all ally targets' All-Type RES PEN increases by 20%.
+
+## Affinitive Eidolon
+(none)

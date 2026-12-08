@@ -1,6 +1,6 @@
 # Phainon kit for NouSR — design notes
 
-Sources: game text (`tools/nousr/.gamedata`, datamine 957e082, 4.7.0; dump in `phainon-kit-text.txt`), Fribbels
+Sources: game text (`tools/nousr/.gamedata`, datamine 957e082, 4.7.0; dump in `kit-text-1408.txt`), Fribbels
 `conditionals/character/1400/Phainon.ts`, and the account's own recording (2026-12-04, MoC-style stage with the
 "Aha's Big Help" special mechanic; team Phainon E1 / Sunday / Sparkle / DHPT).
 
