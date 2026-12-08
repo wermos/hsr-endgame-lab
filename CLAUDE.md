@@ -26,8 +26,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   values are flagged (a node 2 targeting search is a follow-up).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). With Node 2 = 1 and Node 3 = 10 in game: 11, full stars. Test plan Session J.
-- Runs: the 2026-12-08 Starward / upgrade (top 10) / Recon / farm / set-ceiling rerun on NouSR 8d16338 is in
-  `framework/optimizer/runs/*-2026-12-08.*` (results: see the latest ledger rows and predictions).
+- Runs 2026-12-08 on NouSR 8d16338 (`framework/optimizer/runs/*-2026-12-08.*`, ledger 111): MoC no Starward change (P46 is
+  the plan); PF swap nodes 1-2, The Herta / Anaxa / Tribbie / DHPT on Node 1 (P48, 101,604); AS EMC team / The Herta + Anaxa /
+  Phainon (P45, 10,412); no relic changes; level nothing; Recon: no target worth it yet; farm planar Smelted Heart (tiny);
+  set ceiling: keep every set, Pearl re-equips her owned Vonwacq rope (P43).
 - Standards (user, 2026-12-08): adopted S1 (`framework/check.mjs`), S3 (anchors as checks, incl. showcase clears), S5, S7
   (`failure-classes.md`), S8 (area prefix in commit subjects), S9 (`framework/validation/briefs/`), S10, S11, this split; S2 (CI)
   left out for now; S6 waits for a reset; S13 later (`framework/endgame/standards-proposals-2026-12.md`).

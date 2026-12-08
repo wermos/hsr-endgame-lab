@@ -1,24 +1,24 @@
 Set ceiling on the value engine — PF points uncapped; MoC counted av; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json; characters: all
 MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_fuxuan, n2 elation [pearl.technique_target=sw], n3 herta_anaxa [the_herta.aim=most-stacks + policy=base] on current builds; node values at scale 1: 460.2 AV, 348.5 AV, 1994.9 AV
-PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on the recommended build; node values at scale 1: 26160 pts, 36800 pts, 38800 pts
-AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3806 pts, 3207 pts, 3395 pts
+PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on the recommended build; node values at scale 1: 26880 pts, 36800 pts, 38800 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3806 pts, 3211 pts, 3395 pts
   settings MOC n2 elation: pearl.technique_target=sw <- baseline | pearl.technique_target=yaoguang | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
   settings MOC n3 herta_anaxa: the_herta.aim=most-stacks + policy=base | the_herta.aim=boss + policy=base | the_herta.aim=boss + policy=sp_reserve <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
-  settings PF n1 herta_herta_dhpt: Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 herta_dhpt: Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
   settings PF n2 archer_robin: Delirium + policy=base <- baseline | Riddle Fanatic + policy=base | Euphoria + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
   settings PF n3 elation: Euphoria + pearl.technique_target=sw | Euphoria + pearl.technique_target=sparxie <- baseline | Euphoria + pearl.technique_target=yaoguang (top 3 under this run's scoring, --settings-top; the run's own first)
   settings AS n1 elation_emc: Demon City's Collapse <- baseline | Magic Time | Empire of Wealth (top 3 under this run's scoring, --settings-top; the run's own first)
-  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve | Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve <- baseline | Unstoppable Momentum + the_herta.aim=most-stacks + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve <- baseline | Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve | Unstoppable Momentum + the_herta.aim=most-stacks + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
   settings AS n3 phainon_dhpt_sunday_sparkle: Land of Fertility + dhpt.technique_bondmate=phainon <- baseline | Literary Brilliance + dhpt.technique_bondmate=phainon | Beaming Bliss + dhpt.technique_bondmate=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
   noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
     MOC n1 archer_fuxuan: jitter 17.5 AV; detectable gain 22.1 AV at 5 scales vs the 1% bar 28.0
     MOC n2 elation: jitter 5.7 AV; detectable gain 7.2 AV at 5 scales vs the 1% bar 28.0
     MOC n3 herta_anaxa: jitter 217.6 AV; detectable gain 275.2 AV at 5 scales vs the 1% bar 28.0 -> NOISY: 9 scales, detectable 205.1 AV
-    PF n1 herta_herta_dhpt: jitter 168.3 pts; detectable gain 212.9 pts at 5 scales vs the 1% bar 1017.6
-    PF n2 archer_robin: jitter 1622.6 pts; detectable gain 2052.4 pts at 5 scales vs the 1% bar 1017.6 -> NOISY: 9 scales, detectable 1529.8 pts
-    PF n3 elation: jitter 343.2 pts; detectable gain 434.1 pts at 5 scales vs the 1% bar 1017.6
+    PF n1 herta_dhpt: jitter 401.1 pts; detectable gain 507.3 pts at 5 scales vs the 1% bar 1024.8
+    PF n2 archer_robin: jitter 1622.6 pts; detectable gain 2052.4 pts at 5 scales vs the 1% bar 1024.8 -> NOISY: 9 scales, detectable 1529.8 pts
+    PF n3 elation: jitter 343.2 pts; detectable gain 434.1 pts at 5 scales vs the 1% bar 1024.8
     AS n1 elation_emc: jitter 20.6 pts; detectable gain 26.0 pts at 5 scales vs the 1% bar 104.1
-    AS n2 herta_anaxa: jitter 17.5 pts; detectable gain 22.2 pts at 5 scales vs the 1% bar 104.1
+    AS n2 herta_anaxa: jitter 22.6 pts; detectable gain 28.6 pts at 5 scales vs the 1% bar 104.1
     AS n3 phainon_dhpt_sunday_sparkle: jitter 34.2 pts; detectable gain 43.3 pts at 5 scales vs the 1% bar 104.1
   MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
   NOT VALUED (downed allies, F-09): MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build
@@ -33,14 +33,14 @@ AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], 
     Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.16 bars, Sprightly Vonwacq 2-piece worth 0.09 bars
     Pearl MOC: Dreamlit Actor 4-piece worth 0.15 bars
     Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.14 bars, Punklorde Stage Zero 2-piece worth 0.16 bars
-    The Herta MOC: Scholar Lost in Erudition 4-piece worth -5.13 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -5.40 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Anaxa MOC: Eagle of Twilight Line 4-piece worth -6.21 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -1.46 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Tribbie MOC: Poet of Mourning Collapse 4-piece worth -1.79 bars (a gain from breaking that fails the noise rule: priced 0.00), Bone Collection's Serene Demesne 2-piece worth -4.88 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth -1.42 bars (a gain from breaking that fails the noise rule: priced 0.00), Giant Tree of Rapt Brooding 2-piece worth 8.62 bars
-    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.03 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.04 bars
-    Herta PF: The Ashblazing Grand Duke 4-piece worth -0.00 bars, Sigonia, the Unclaimed Desolation 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.07 bars, Bone Collection's Serene Demesne 2-piece worth 0.01 bars
-    Dan Heng • Permansor Terrae PF: Self-Enshrouded Recluse 4-piece worth 0.03 bars, Lushaka, the Sunken Seas 2-piece worth 0.05 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth -5.85 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -6.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth -6.89 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -1.69 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth -2.56 bars (a gain from breaking that fails the noise rule: priced 0.00), Bone Collection's Serene Demesne 2-piece worth -4.93 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth -2.03 bars (a gain from breaking that fails the noise rule: priced 0.00), Giant Tree of Rapt Brooding 2-piece worth -1.27 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.05 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.05 bars
+    Anaxa PF: Eagle of Twilight Line 4-piece worth -0.00 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.03 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.05 bars, Bone Collection's Serene Demesne 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Dan Heng • Permansor Terrae PF: Self-Enshrouded Recluse 4-piece worth 0.02 bars, Lushaka, the Sunken Seas 2-piece worth 0.05 bars
     Archer PF: Genius of Brilliant Stars 4-piece worth -0.14 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.07 bars (a gain from breaking that fails the noise rule: priced 0.00)
     Rin Tohsaka PF: Genius of Brilliant Stars 4-piece worth 0.01 bars
     Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00), Diviner of Distant Reach 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00)
@@ -53,10 +53,10 @@ AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], 
     Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
     Pearl AS: Dreamlit Actor 4-piece worth 0.07 bars
     Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.07 bars
-    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.12 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.17 bars
-    Anaxa AS: Eagle of Twilight Line 4-piece worth -0.04 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.03 bars
-    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.04 bars, Bone Collection's Serene Demesne 2-piece worth 0.04 bars
-    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.13 bars, Giant Tree of Rapt Brooding 2-piece worth 0.01 bars
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.09 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.11 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth -0.02 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.03 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.08 bars, Bone Collection's Serene Demesne 2-piece worth 0.03 bars
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.14 bars, Giant Tree of Rapt Brooding 2-piece worth 0.10 bars
     Phainon AS: Wavestrider Captain 4-piece worth 0.11 bars, Arcadia of Woven Dreams 2-piece worth 0.09 bars
     Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.05 bars, Lushaka, the Sunken Seas 2-piece worth 0.07 bars
     Sunday AS: Sacerdos' Relived Ordeal 4-piece worth 0.08 bars, Lushaka, the Sunken Seas 2-piece worth 0.01 bars
@@ -65,13 +65,13 @@ AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], 
   skipped Trailblazer: an empty relic slot (Link Rope): equip a piece there first
   sets the sim can run: 22 relic, 16 planar; not modelled (cannot be simulated): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, As Navigator Isee Sees It, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
 
-Relabels: 17 characters on 35 nodes, 1059 options (~62 per character) = 2182 builds x ~17 sims (node settings x HP scales) = ~36124 sims (cached ones are not repeated); then 2+2 pairs of the 3 best 2-piece probes
-  29524 sims in 758 s
+Relabels: 16 characters on 35 nodes, 997 options (~62 per character) = 2182 builds x ~17 sims (node settings x HP scales) = ~36124 sims (cached ones are not repeated); then 2+2 pairs of the 3 best 2-piece probes
+  29524 sims in 694 s
   self-test (current sets relabelled to themselves): largest change 0 (0 expected)
-  2+2 pairs: 3 options, 45 sims
-  owned lens: 40 owned builds simulated (964 sims, 46 s); costs from 2000 random drops per (member, slot, main stat)
+  2+2 pairs: 3 options, 90 sims
+  owned lens: 34 owned builds simulated (859 sims, 42 s); costs from 2000 random drops per (member, slot, main stat)
   combined pairs simulated: 0
-sim cache: 4633 hits (59 re-checked), 29587 simulated
+sim cache: 4633 hits (75 re-checked), 29527 simulated
   Archer: relic keep | planar keep
   Rin Tohsaka: relic keep | planar keep
   Sparkle: relic keep | planar keep
@@ -84,14 +84,14 @@ sim cache: 4633 hits (59 re-checked), 29587 simulated
   Anaxa: relic keep | planar keep
   Tribbie: relic keep | planar keep
   Hyacine: relic keep | planar keep
-  Herta: relic keep | planar keep
   Dan Heng • Permansor Terrae: relic keep | planar keep
   Robin: relic keep | planar keep
   Phainon: relic keep | planar keep
   Sunday: relic keep | planar keep
 
-34220 sims, 13.5 min; wrote runs/set-ceiling-2026-12-08.md, runs/set-ceiling-2026-12-08.json and runs/set-ceiling-2026-12-08.log
-Sparkle: relic keep | planar keep
+34160 sims, 12.4 min; wrote runs/set-ceiling-2026-12-08.md, runs/set-ceiling-2026-12-08.json and runs/set-ceiling-2026-12-08.log
+hsaka: relic keep | planar keep
+  Sparkle: relic keep | planar keep
   Fu Xuan: relic keep | planar keep
   Sparxie: relic keep | planar keep
   Yao Guang: relic keep | planar keep
@@ -101,10 +101,9 @@ Sparkle: relic keep | planar keep
   Anaxa: relic keep | planar keep
   Tribbie: relic keep | planar keep
   Hyacine: relic keep | planar keep
-  Herta: relic keep | planar keep
   Dan Heng • Permansor Terrae: relic keep | planar keep
   Robin: relic keep | planar keep
   Phainon: relic keep | planar keep
   Sunday: relic keep | planar keep
 
-34220 sims, 13.5 min; wrote runs/set-ceiling-2026-12-08.md, runs/set-ceiling-2026-12-08.json and runs/set-ceiling-2026-12-08.log
+34160 sims, 12.4 min; wrote runs/set-ceiling-2026-12-08.md, runs/set-ceiling-2026-12-08.json and runs/set-ceiling-2026-12-08.log

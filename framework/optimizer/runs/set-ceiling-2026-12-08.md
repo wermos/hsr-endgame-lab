@@ -4,7 +4,7 @@ Made by `node dist/optimize.js --set-ceiling all --workers 10` (framework/optimi
 
 **How to read:** each character keeps its exact pieces; only the set ids change (relabel), so a gain is purely the set bonus, simulated on the node(s) where the Starward runs field the character. Gains in error-bar units (bars: MoC AV/100 over the team's bar, PF/AS relative points over the bar) +- the standard error over the paired enemy-HP scales; `*` = passes the benefit check (mean > 2 SE and >= 1% of the roster), `~` = significant but under 1%, `SPD-` = lowers the character-screen SPD (not counted, OP2). **total** = sum over modes of the counted gains (floored at 0: loadouts let a mode keep its old set). **owned** = the account's own pieces of that set (any main stat, no less flat SPD, best by the sim-derived proxy, not worn by another member of the mode's roster), simulated as a real build. **TP** = expected Trailblaze Power until every slot that needs it has a drop of the set (any main stat) at least as good by the sim-derived proxy and with no less flat SPD (in brackets: the proxy alone, without the SPD floor); levelling not counted; `>=` = a slot had no qualifying drop in the sample (rule-of-three bound).
 
-Rosters: **MOC moc-1036-12** n1 archer_fuxuan, n2 elation, n3 herta_anaxa (current builds); **PF pf-2028-4** n1 herta_herta_dhpt, n2 archer_robin, n3 elation (recommended builds); **AS as-3023-4** n1 elation_emc, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle (recommended builds).
+Rosters: **MOC moc-1036-12** n1 archer_fuxuan, n2 elation, n3 herta_anaxa (current builds); **PF pf-2028-4** n1 herta_dhpt, n2 archer_robin, n3 elation (recommended builds); **AS as-3023-4** n1 elation_emc, n2 herta_anaxa, n3 phainon_dhpt_sunday_sparkle (recommended builds).
 
 Sets simulated: 22 relic, 16 planar (those with a NouSR module). Not modelled, so never suggested: Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, As Navigator Isee Sees It, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center.
 
@@ -23,10 +23,9 @@ Sets simulated: 22 relic, 16 planar (those with a NouSR module). Not modelled, s
 | Pearl | MOC n2, PF n3, AS n1 | keep | re-equip owned Sprightly Vonwacq (+0.21 bars) | - |
 | Silver Wolf LV.999 | MOC n2, PF n3, AS n1 | keep | keep | - |
 | The Herta | MOC n3, PF n1, AS n2 | keep | keep | - |
-| Anaxa | MOC n3, AS n2 | keep | keep | - |
+| Anaxa | MOC n3, PF n1, AS n2 | keep | keep | - |
 | Tribbie | MOC n3, PF n1, AS n2 | keep | keep | - |
 | Hyacine | MOC n3, AS n2 | keep | keep | - |
-| Herta | PF n1 | keep | keep | - |
 | Dan Heng • Permansor Terrae | PF n1, AS n3 | keep | keep | - |
 | Robin | PF n2 | keep | keep | - |
 | Phainon | AS n3 | keep | keep | - |
@@ -251,7 +250,7 @@ Worn: relic Ever-Glorious Magical Girl (4); planar Tengoku@Livestream (2)
 |---|---|---|---|---|---|
 | current: Tengoku@Livestream (2) | 0 | 0 | 0 | worn | - |
 | no bonus (reference) | -0.01 +- 0.01 | -0.01 +- 0.03 | +0.00 | - | - |
-| Sigonia, the Unclaimed Desolation | -0.00 +- 0.00 | +0.01 +- 0.00~ | +0.01 | yes: +0.00 (-0.04 +- 0.01 / -0.01 +- 0.09) | 2,493 (proxy only 2,493) at To Sweet Dreams |
+| Sigonia, the Unclaimed Desolation | -0.00 +- 0.00 | +0.01 +- 0.00~ | +0.01 | yes: +0.00 (-0.04 +- 0.01 / -0.04 +- 0.04) | 2,102 (proxy only 2,102) at To Sweet Dreams |
 | Izumo Gensei and Takama Divine Realm | +0.00 +- 0.00~ | +0.01 +- 0.00~ | +0.01 | yes: +0.00 (-0.02 +- 0.01 / -0.01 +- 0.03) | owned (0 TP) |
 | Punklorde Stage Zero | +0.00 +- 0.00 | +0.00 +- 0.00 | +0.00 | yes: +0.00 (-0.07 +- 0.04 / -0.07 +- 0.03) | 1,894 (proxy only 1,894) at Gilded Recollection |
 | Bone Collection's Serene Demesne | -0.01 +- 0.01 | -0.01 +- 0.03 | +0.00 |  |  |
@@ -334,7 +333,7 @@ Owned pieces for Sprightly Vonwacq:
 | no bonus (reference) | -0.20 +- 0.04 SPD- | -0.05 +- 0.05 SPD- | -0.08 +- 0.03 SPD- | +0.00 | - | - |
 | Warrior Goddess of Sun and Thunder (4) | -0.05 +- 0.02 | -0.00 +- 0.03 | -0.05 +- 0.03 | +0.00 | no (missing Head, Hands, Body) | 9,554 (proxy only 1,634) at Path of Thundersurge |
 | Messenger Traversing Hackerspace (4) | -0.03 +- 0.02 | -0.07 +- 0.07 | -0.05 +- 0.03 | +0.00 | no (missing Hands, Body, Feet) | 79,597 (proxy only 0) at Path of Elixir Seekers |
-| Eagle of Twilight Line (4) | -0.18 +- 0.03 SPD- | +0.07 +- 0.06 SPD- | -0.07 +- 0.03 SPD- | +0.00 | no (missing Hands, Body) | 9,554 (proxy only 0) at Path of Gelid Wind |
+| Eagle of Twilight Line (4) | -0.18 +- 0.03 SPD- | +0.07 +- 0.06 SPD- | -0.07 +- 0.03 SPD- | +0.00 | no (missing Hands, Body) | 12,014 (proxy only 2,087) at Path of Gelid Wind |
 | Sacerdos' Relived Ordeal (4) | -0.10 +- 0.04 | -0.06 +- 0.04 | -0.07 +- 0.03 | +0.00 |  |  |
 | Musketeer of Wild Wheat (4) | -0.15 +- 0.05 | -0.08 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
 | Messenger Traversing Hackerspace (2) probe | -0.15 +- 0.05 | -0.08 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
@@ -396,7 +395,7 @@ Worn: relic Ever-Glorious Magical Girl (4); planar Punklorde Stage Zero (2)
 | no bonus (reference) | -0.16 +- 0.05 | -0.08 +- 0.02 | -0.07 +- 0.03 | +0.00 | - | - |
 | Tengoku@Livestream | -0.04 +- 0.01 | +0.04 +- 0.03 | -0.07 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 48,539 (proxy only 18,071) at Within the West Wind |
 | Sigonia, the Unclaimed Desolation | -0.05 +- 0.02 | +0.01 +- 0.05 | -0.07 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 48,539 (proxy only 18,071) at To Sweet Dreams |
-| Izumo Gensei and Takama Divine Realm | -0.09 +- 0.04 | -0.03 +- 0.05 | -0.05 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 48,539 (proxy only 12,579) at To Sweet Dreams |
+| Izumo Gensei and Takama Divine Realm | -0.09 +- 0.04 | -0.03 +- 0.05 | -0.05 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 48,539 (proxy only 18,071) at To Sweet Dreams |
 | Sprightly Vonwacq | -0.16 +- 0.05 | -0.08 +- 0.02 | -0.00 +- 0.00 | +0.00 |  |  |
 | Giant Tree of Rapt Brooding | -0.11 +- 0.05 | -0.08 +- 0.02 | -0.07 +- 0.03 | +0.00 |  |  |
 | Rutilant Arena | -0.14 +- 0.04 | -0.07 +- 0.05 | -0.07 +- 0.03 | +0.00 |  |  |
@@ -405,7 +404,7 @@ Worn: relic Ever-Glorious Magical Girl (4); planar Punklorde Stage Zero (2)
 (7 more options with lower totals in the JSON.)
 
 
-## The Herta (MOC n3 herta_anaxa, PF n1 herta_herta_dhpt, AS n2 herta_anaxa)
+## The Herta (MOC n3 herta_anaxa, PF n1 herta_dhpt, AS n2 herta_anaxa)
 
 Worn: relic Scholar Lost in Erudition (4); planar Izumo Gensei and Takama Divine Realm (2)
 
@@ -416,42 +415,42 @@ Worn: relic Scholar Lost in Erudition (4); planar Izumo Gensei and Takama Divine
 - 7269 Planar Sphere +15 Izumo Gensei and Takama Divine Realm, main Ice DMG Boost · ATK 19, CRIT Rate 5.8%, CRIT DMG 23.3%, Effect RES 3.8% · The Herta
 - 8198 Link Rope +15 Izumo Gensei and Takama Divine Realm, main ATK% · CRIT Rate 2.5%, CRIT DMG 16.8%, Effect Hit Rate 7.7%, Effect RES 7.7% · The Herta
 
-**Relic verdict:** keep. Highest relic ceiling: Longevous Disciple (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.08 +- 0.05, AS n2 -0.10 +- 0.04
+**Relic verdict:** keep. Highest relic ceiling: Musketeer of Wild Wheat (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.07 +- 0.10, AS n2 -0.13 +- 0.02
 
-**Planar verdict:** keep. Highest planar ceiling: Rutilant Arena: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.04 +- 0.05, AS n2 -0.04 +- 0.03
+**Planar verdict:** keep. Highest planar ceiling: Rutilant Arena: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.03 +- 0.03, AS n2 -0.03 +- 0.03
 
 | relic option | MOC n3 | PF n1 | AS n2 | total | owned | TP to farm |
 |---|---|---|---|---|---|---|
 | current: Scholar Lost in Erudition (4) | 0 | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.05 | -0.14 +- 0.02 | +0.00 | - | - |
-| Longevous Disciple (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.08 +- 0.05 | -0.10 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.33 +- 0.04 / -0.37 +- 0.04) | 905 (proxy only 905) at Path of Elixir Seekers |
-| The Wind-Soaring Valorous (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.09 +- 0.06 | -0.12 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.23 +- 0.05 / -0.17 +- 0.01) | 905 (proxy only 905) at Path of Cavalier |
-| Genius of Brilliant Stars (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.06 | -0.08 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.29 +- 0.04 / -0.20 +- 0.01) | 821 (proxy only 821) at Path of Providence |
-| Pioneer Diver of Dead Waters (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.09 | -0.05 +- 0.03 | +0.00 |  |  |
-| Wavestrider Captain (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.06 | -0.11 +- 0.04 | +0.00 |  |  |
-| Ever-Glorious Magical Girl (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.06 | -0.14 +- 0.03 | +0.00 |  |  |
-| Wavestrider Captain (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.06 | -0.14 +- 0.03 | +0.00 |  |  |
-| Ever-Glorious Magical Girl (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.06 | -0.14 +- 0.03 | +0.00 |  |  |
-| World-Remaking Deliverer (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.08 | -0.12 +- 0.04 | +0.00 |  |  |
-| Scholar Lost in Erudition (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.08 | -0.12 +- 0.04 | +0.00 |  |  |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.03 | -0.09 +- 0.01 | +0.00 | - | - |
+| Musketeer of Wild Wheat (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.07 +- 0.10 | -0.13 +- 0.02 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.27 +- 0.03 / -0.31 +- 0.01) | 1,562 (proxy only 1,562) at Path of Drifting |
+| Pioneer Diver of Dead Waters (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.02 | -0.05 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.07 +- 0.04 / -0.16 +- 0.01) | 18,456 (proxy only 18,456) at Path of Dreamdive |
+| Longevous Disciple (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.02 +- 0.04 | -0.11 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.28 +- 0.05 / -0.31 +- 0.01) | 18,456 (proxy only 18,456) at Path of Elixir Seekers |
+| Genius of Brilliant Stars (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.02 | -0.08 +- 0.05 | +0.00 |  |  |
+| Longevous Disciple (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.03 | -0.08 +- 0.01 | +0.00 |  |  |
+| World-Remaking Deliverer (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.03 | -0.09 +- 0.02 | +0.00 |  |  |
+| Scholar Lost in Erudition (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.03 | -0.09 +- 0.02 | +0.00 |  |  |
+| World-Remaking Deliverer (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.03 | -0.09 +- 0.02 | +0.00 |  |  |
+| Eagle of Twilight Line (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.03 | -0.09 +- 0.01 | +0.00 |  |  |
+| The Ashblazing Grand Duke (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.03 | -0.09 +- 0.01 | +0.00 |  |  |
 (33 more options with lower totals in the JSON.)
 
 | planar option | MOC n3 | PF n1 | AS n2 | total | owned | TP to farm |
 |---|---|---|---|---|---|---|
 | current: Izumo Gensei and Takama Divine Realm (2) | 0 | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.08 | -0.17 +- 0.02 | +0.00 | - | - |
-| Rutilant Arena | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.05 | -0.04 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.31 +- 0.04 / -0.24 +- 0.02) | 367 (proxy only 367) at Fruit of Evil |
-| Amphoreus, The Eternal Land | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.01 +- 0.05 | -0.08 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.19 +- 0.04 / -0.22 +- 0.01) | 307 (proxy only 307) at Within the West Wind |
-| Sigonia, the Unclaimed Desolation | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.07 | -0.12 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.18 +- 0.07 / -0.17 +- 0.01) | owned (0 TP) |
-| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.00 +- 0.05 | -0.12 +- 0.04 | +0.00 |  |  |
-| Tengoku@Livestream | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.00 +- 0.05 | -0.12 +- 0.04 | +0.00 |  |  |
-| Inert Salsotto | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.05 | -0.08 +- 0.04 | +0.00 |  |  |
-| Pan-Cosmic Commercial Enterprise | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.09 | -0.14 +- 0.03 | +0.00 |  |  |
-| Arcadia of Woven Dreams | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.08 | -0.14 +- 0.03 | +0.00 |  |  |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.04 | -0.11 +- 0.03 | +0.00 | - | - |
+| Rutilant Arena | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | -0.03 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.12 +- 0.03 / -0.26 +- 0.02) | 1,462 (proxy only 1,462) at Fruit of Evil |
+| Inert Salsotto | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.04 | -0.10 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.04 +- 0.06 / -0.19 +- 0.01) | 55,818 (proxy only 55,818) at Permafrost |
+| Sigonia, the Unclaimed Desolation | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.00 +- 0.00 | -0.11 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / +0.01 +- 0.06 / -0.17 +- 0.01) | 55,788 (proxy only 55,788) at To Sweet Dreams |
+| Amphoreus, The Eternal Land | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.02 +- 0.04 | -0.11 +- 0.05 | +0.00 |  |  |
+| Arcadia of Woven Dreams | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.04 | -0.08 +- 0.01 | +0.00 |  |  |
+| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.04 | -0.09 +- 0.02 | +0.00 |  |  |
+| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.03 | -0.11 +- 0.03 | +0.00 |  |  |
+| Tengoku@Livestream | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.03 | -0.11 +- 0.03 | +0.00 |  |  |
 (7 more options with lower totals in the JSON.)
 
 
-## Anaxa (MOC n3 herta_anaxa, AS n2 herta_anaxa)
+## Anaxa (MOC n3 herta_anaxa, PF n1 herta_dhpt, AS n2 herta_anaxa)
 
 Worn: relic Eagle of Twilight Line (4); planar Izumo Gensei and Takama Divine Realm (2)
 
@@ -462,42 +461,42 @@ Worn: relic Eagle of Twilight Line (4); planar Izumo Gensei and Takama Divine Re
 - 6008 Planar Sphere +15 Izumo Gensei and Takama Divine Realm, main Wind DMG Boost · ATK 21, SPD 4, CRIT DMG 22.0%, Effect Hit Rate 4.3% · Anaxa
 - 5993 Link Rope +15 Izumo Gensei and Takama Divine Realm, main Energy Regeneration Rate · HP% 7.7%, SPD 6, CRIT Rate 5.8%, CRIT DMG 6.4% · Anaxa
 
-**Relic verdict:** keep. Highest relic ceiling: Genius of Brilliant Stars (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), AS n2 +0.04 +- 0.01~
+**Relic verdict:** keep. Highest relic ceiling: Scholar Lost in Erudition (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.10 +- 0.07, AS n2 +0.02 +- 0.01~
 
-**Planar verdict:** keep. Highest planar ceiling: Lushaka, the Sunken Seas: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), AS n2 +0.03 +- 0.01~
+**Planar verdict:** keep. Highest planar ceiling: Fleet of the Ageless: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.00 +- 0.00, AS n2 +0.01 +- 0.01
 
-| relic option | MOC n3 | AS n2 | total | owned | TP to farm |
-|---|---|---|---|---|---|
-| current: Eagle of Twilight Line (4) | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 | - | - |
-| Genius of Brilliant Stars (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 | no (missing Head, Hands) | 6,888 (proxy only 5,040) at Path of Providence |
-| Thief of Shooting Meteor (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 | no (missing Head, Hands) | 6,888 (proxy only 5,040) at Path of Jabbing Punch |
-| The Ashblazing Grand Duke (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 | no (missing Head, Hands, Feet) | 7,079 (proxy only 5,294) at Path of Darkness |
-| Pioneer Diver of Dead Waters (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
-| Watchmaker, Master of Dream Machinations (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
-| The Wind-Soaring Valorous (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
-| Scholar Lost in Erudition (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
-| Hero of Triumphant Song (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
-| Wavestrider Captain (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
-| World-Remaking Deliverer (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ | +0.04 |  |  |
+| relic option | MOC n3 | PF n1 | AS n2 | total | owned | TP to farm |
+|---|---|---|---|---|---|---|
+| current: Eagle of Twilight Line (4) | 0 | 0 | 0 | 0 | worn | - |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.00 +- 0.00 | +0.02 +- 0.01~ | +0.02 | - | - |
+| Scholar Lost in Erudition (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.10 +- 0.07 | +0.02 +- 0.01~ | +0.02 | no (missing Head, Hands, Feet) | 17,941 (proxy only 15,705) at Path of Uncertainty |
+| Longevous Disciple (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 | no (missing Head, Hands, Feet) | 17,941 (proxy only 16,000) at Path of Elixir Seekers |
+| Hero of Triumphant Song (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 | no (missing Head, Hands) | 17,934 (proxy only 15,991) at Path of Aria |
+| Musketeer of Wild Wheat (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 |  |  |
+| The Wind-Soaring Valorous (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 |  |  |
+| Hero of Triumphant Song (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 |  |  |
+| Musketeer of Wild Wheat (2) + Guard of Wuthering Snow (2) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 |  |  |
+| Musketeer of Wild Wheat (2) + Genius of Brilliant Stars (2) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.03 | +0.02 +- 0.01~ | +0.02 |  |  |
+| Wavestrider Captain (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.05 | +0.02 +- 0.01~ | +0.02 |  |  |
+| The Wind-Soaring Valorous (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.04 | +0.02 +- 0.01~ | +0.02 |  |  |
 (36 more options with lower totals in the JSON.)
 
-| planar option | MOC n3 | AS n2 | total | owned | TP to farm |
-|---|---|---|---|---|---|
-| current: Izumo Gensei and Takama Divine Realm (2) | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.03 | +0.00 | - | - |
-| Lushaka, the Sunken Seas | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.01~ | +0.03 | no (missing Link Rope) | 51,655 (proxy only 46,176) at Famished Worker |
-| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.01 +- 0.01 | +0.00 | no (missing Planar Sphere, Link Rope) | 51,667 (proxy only 46,185) at Untoppled Walls |
-| Rutilant Arena | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.01 | +0.00 | no (missing Planar Sphere, Link Rope) | 6,370 (proxy only 942) at Fruit of Evil |
-| Sprightly Vonwacq | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.01 | +0.00 |  |  |
-| Inert Salsotto | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.02 | +0.00 |  |  |
-| Amphoreus, The Eternal Land | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.02 | +0.00 |  |  |
-| Pan-Cosmic Commercial Enterprise | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.03 | +0.00 |  |  |
-| Broken Keel | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.03 | +0.00 |  |  |
+| planar option | MOC n3 | PF n1 | AS n2 | total | owned | TP to farm |
+|---|---|---|---|---|---|---|
+| current: Izumo Gensei and Takama Divine Realm (2) | 0 | 0 | 0 | 0 | worn | - |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 | - | - |
+| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.00 +- 0.00 | +0.01 +- 0.01 | +0.00 | no (missing Planar Sphere, Link Rope) | 152,425 (proxy only 145,151) at Untoppled Walls |
+| Bone Collection's Serene Demesne | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 507,974 (proxy only 789) at Unceasing Strife |
+| Pan-Cosmic Commercial Enterprise | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 507,974 (proxy only 319) at Gentle Words |
+| Broken Keel | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| Arcadia of Woven Dreams | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| Tengoku@Livestream | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| Punklorde Stage Zero | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
 (7 more options with lower totals in the JSON.)
 
 
-## Tribbie (MOC n3 herta_anaxa, PF n1 herta_herta_dhpt, AS n2 herta_anaxa)
+## Tribbie (MOC n3 herta_anaxa, PF n1 herta_dhpt, AS n2 herta_anaxa)
 
 Worn: relic Poet of Mourning Collapse (4); planar Bone Collection's Serene Demesne (2)
 
@@ -508,38 +507,38 @@ Worn: relic Poet of Mourning Collapse (4); planar Bone Collection's Serene Demes
 - 16614 Planar Sphere +15 Bone Collection's Serene Demesne, main HP% · ATK 16, DEF 38, CRIT DMG 18.1%, Effect Hit Rate 6.9% · Tribbie
 - 6675 Link Rope +15 Bone Collection's Serene Demesne, main Energy Regeneration Rate · ATK 57, DEF 55, HP% 4.3%, CRIT DMG 12.9% · Tribbie
 
-**Relic verdict:** keep. Highest relic ceiling: Longevous Disciple (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 -0.01 +- 0.05, AS n2 -0.06 +- 0.01
+**Relic verdict:** keep. Highest relic ceiling: Pioneer Diver of Dead Waters (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 -0.01 +- 0.06, AS n2 -0.08 +- 0.01
 
-**Planar verdict:** keep. Highest planar ceiling: Sigonia, the Unclaimed Desolation: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.04 +- 0.04, AS n2 -0.04 +- 0.03
+**Planar verdict:** keep. Highest planar ceiling: Fleet of the Ageless: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), PF n1 +0.03 +- 0.02, AS n2 -0.03 +- 0.03
 
 | relic option | MOC n3 | PF n1 | AS n2 | total | owned | TP to farm |
 |---|---|---|---|---|---|---|
 | current: Poet of Mourning Collapse (4) | 0 | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.07 +- 0.01 | +0.00 | - | - |
-| Longevous Disciple (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.05 | -0.06 +- 0.01 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.18 +- 0.06 / -0.13 +- 0.02) | 7,996 (proxy only 7,996) at Path of Elixir Seekers |
-| Longevous Disciple (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.03 +- 0.06 | -0.07 +- 0.01 | +0.00 |  |  |
-| Wavestrider Captain (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.04 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.31 +- 0.06 / -0.24 +- 0.09) | 7,996 (proxy only 7,996) at Path of Thundersurge |
-| Ever-Glorious Magical Girl (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.04 +- 0.04 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.28 +- 0.08 / -0.21 +- 0.02) | 7,991 (proxy only 7,991) at Path of Possession |
-| Wavestrider Captain (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.04 +- 0.04 | +0.00 |  |  |
-| Ever-Glorious Magical Girl (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.04 +- 0.04 | +0.00 |  |  |
-| Genius of Brilliant Stars (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.07 +- 0.04 | -0.04 +- 0.04 | +0.00 |  |  |
-| Poet of Mourning Collapse (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.07 +- 0.04 | -0.04 +- 0.04 | +0.00 |  |  |
-| Thief of Shooting Meteor (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.06 +- 0.01 | +0.00 |  |  |
-| Genius of Brilliant Stars (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.04 | -0.07 +- 0.01 | +0.00 |  |  |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.10 +- 0.01 | +0.00 | - | - |
+| Pioneer Diver of Dead Waters (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.06 | -0.08 +- 0.01 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.12 +- 0.03 / -0.24 +- 0.04) | 7,657 (proxy only 7,657) at Path of Dreamdive |
+| Longevous Disciple (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.05 | -0.07 +- 0.01 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.16 +- 0.04 / -0.14 +- 0.02) | 7,657 (proxy only 7,657) at Path of Elixir Seekers |
+| Eagle of Twilight Line (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.02 +- 0.04 | -0.09 +- 0.00 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.14 +- 0.04 / -0.12 +- 0.02) | 7,653 (proxy only 7,653) at Path of Gelid Wind |
+| Thief of Shooting Meteor (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.08 +- 0.01 | +0.00 |  |  |
+| Genius of Brilliant Stars (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.05 | -0.08 +- 0.01 | +0.00 |  |  |
+| Longevous Disciple (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.08 +- 0.02 | +0.00 |  |  |
+| Wavestrider Captain (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.08 +- 0.02 | +0.00 |  |  |
+| Ever-Glorious Magical Girl (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.08 +- 0.02 | +0.00 |  |  |
+| Genius of Brilliant Stars (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.08 +- 0.02 | +0.00 |  |  |
+| Pioneer Diver of Dead Waters (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.07 | -0.08 +- 0.02 | +0.00 |  |  |
 (33 more options with lower totals in the JSON.)
 
 | planar option | MOC n3 | PF n1 | AS n2 | total | owned | TP to farm |
 |---|---|---|---|---|---|---|
 | current: Bone Collection's Serene Demesne (2) | 0 | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.04 | -0.04 +- 0.03 | +0.00 | - | - |
-| Sigonia, the Unclaimed Desolation | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.04 | -0.04 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.10 +- 0.05 / -0.06 +- 0.01) | 3,063 (proxy only 3,063) at To Sweet Dreams |
-| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.07 | -0.04 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.12 +- 0.06 / -0.06 +- 0.01) | 3,063 (proxy only 3,063) at Untoppled Walls |
-| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.07 | -0.04 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.18 +- 0.06 / -0.08 +- 0.01) | 3,063 (proxy only 3,063) at Famished Worker |
-| Tengoku@Livestream | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.07 | -0.04 +- 0.03 | +0.00 |  |  |
-| Lushaka, the Sunken Seas | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.00 +- 0.07 | -0.02 +- 0.02 | +0.00 |  |  |
-| Inert Salsotto | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.01 +- 0.03 | -0.04 +- 0.03 | +0.00 |  |  |
-| Sprightly Vonwacq | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.03 | -0.06 +- 0.02 | +0.00 |  |  |
-| Izumo Gensei and Takama Divine Realm | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.04 | -0.04 +- 0.03 | +0.00 |  |  |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.02 | -0.03 +- 0.03 | +0.00 | - | - |
+| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / +0.00 +- 0.06 / -0.02 +- 0.01) | 11,650 (proxy only 11,650) at Untoppled Walls |
+| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.06 +- 0.02 / -0.18 +- 0.02) | 11,650 (proxy only 11,650) at Famished Worker |
+| Tengoku@Livestream | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.02 | -0.03 +- 0.03 | +0.00 | yes: +0.00 (not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) / -0.06 +- 0.02 / -0.14 +- 0.01) | 11,650 (proxy only 11,650) at Within the West Wind |
+| Inert Salsotto | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| Sigonia, the Unclaimed Desolation | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| Giant Tree of Rapt Brooding | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.06 +- 0.03 | -0.07 +- 0.01 | +0.00 |  |  |
+| Pan-Cosmic Commercial Enterprise | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
+| Rutilant Arena | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.02 | -0.03 +- 0.03 | +0.00 |  |  |
 (7 more options with lower totals in the JSON.)
 
 
@@ -554,88 +553,42 @@ Worn: relic Warrior Goddess of Sun and Thunder (4); planar Giant Tree of Rapt Br
 - 19606 Planar Sphere +15 Giant Tree of Rapt Brooding, main HP% · DEF 19, CRIT DMG 23.9%, Effect Hit Rate 7.3%, HP 42 · Hyacine
 - 7871 Link Rope +15 Giant Tree of Rapt Brooding, main Energy Regeneration Rate · SPD 9, Effect RES 3.8%, Break Effect 11.6%, ATK% 3.8% · Hyacine
 
-**Relic verdict:** keep. Highest relic ceiling: Messenger Traversing Hackerspace (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), AS n2 +0.03 +- 0.01~
+**Relic verdict:** keep. Highest relic ceiling: Messenger Traversing Hackerspace (4): MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), AS n2 -0.04 +- 0.01
 
-**Planar verdict:** keep. Highest planar ceiling: Fleet of the Ageless: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), AS n2 +0.04 +- 0.01~ SPD-
+**Planar verdict:** keep. Highest planar ceiling: Amphoreus, The Eternal Land: MOC n3 not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build), AS n2 +0.02 +- 0.01 SPD-
 
 | relic option | MOC n3 | AS n2 | total | owned | TP to farm |
 |---|---|---|---|---|---|
 | current: Warrior Goddess of Sun and Thunder (4) | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.01 SPD- | +0.00 | - | - |
-| Messenger Traversing Hackerspace (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.01~ | +0.03 | no (missing Head, Feet) | 76,443 (proxy only 76,443) at Path of Elixir Seekers |
-| Hero of Triumphant Song (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.04 SPD- | +0.00 | no (missing Head) | 101,904 (proxy only 699) at Path of Aria |
-| World-Remaking Deliverer (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.10 +- 0.03 SPD- | +0.00 | no (missing Head, Feet) | 101,904 (proxy only 729) at Path of Hidden Salvation |
-| Musketeer of Wild Wheat (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
-| Sacerdos' Relived Ordeal (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
-| Diviner of Distant Reach (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
-| Dreamlit Actor (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
-| Messenger Traversing Hackerspace (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
-| Sacerdos' Relived Ordeal (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
-| Warrior Goddess of Sun and Thunder (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.13 +- 0.02 | +0.00 |  |  |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.15 +- 0.02 SPD- | +0.00 | - | - |
+| Messenger Traversing Hackerspace (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.04 +- 0.01 | +0.00 | no (missing Head, Feet) | 152,581 (proxy only 845) at Path of Elixir Seekers |
+| Hero of Triumphant Song (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.07 +- 0.05 SPD- | +0.00 | no (missing Head) | 152,581 (proxy only 717) at Path of Aria |
+| World-Remaking Deliverer (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.10 +- 0.02 SPD- | +0.00 | no (missing Head, Feet) | 152,581 (proxy only 747) at Path of Hidden Salvation |
+| Musketeer of Wild Wheat (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
+| Sacerdos' Relived Ordeal (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
+| Diviner of Distant Reach (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
+| Dreamlit Actor (4) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
+| Messenger Traversing Hackerspace (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
+| Sacerdos' Relived Ordeal (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
+| Warrior Goddess of Sun and Thunder (2) probe | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.14 +- 0.02 | +0.00 |  |  |
 (33 more options with lower totals in the JSON.)
 
 | planar option | MOC n3 | AS n2 | total | owned | TP to farm |
 |---|---|---|---|---|---|
 | current: Giant Tree of Rapt Brooding (2) | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.03 SPD- | +0.00 | - | - |
-| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.04 +- 0.01~ SPD- | +0.00 | no (missing Link Rope) | 761,905 (proxy only 761,905) at Untoppled Walls |
-| Broken Keel | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.03 +- 0.01~ SPD- | +0.00 | no (missing Link Rope) | 761,905 (proxy only 761,905) at Fruit of Evil |
-| Bone Collection's Serene Demesne | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.00 +- 0.03 SPD- | +0.00 | no (missing Link Rope) | 761,905 (proxy only 761,905) at Unceasing Strife |
-| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | refused (The Wondrous BananAmusement Park on hyacine (1409): NOT MODE) | +0.00 |  |  |
-| Amphoreus, The Eternal Land | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.02 SPD- | +0.00 |  |  |
-| Pan-Cosmic Commercial Enterprise | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.03 SPD- | +0.00 |  |  |
-| Inert Salsotto | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.03 SPD- | +0.00 |  |  |
-| Rutilant Arena | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.01 +- 0.03 SPD- | +0.00 |  |  |
+| no bonus (reference) | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.10 +- 0.02 SPD- | +0.00 | - | - |
+| Amphoreus, The Eternal Land | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | +0.02 +- 0.01 SPD- | +0.00 | no (missing Link Rope) | 1,015,873 (proxy only 1,015,873) at Within the West Wind |
+| The Wondrous BananAmusement Park | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | refused (The Wondrous BananAmusement Park on hyacine (1409): NOT MODE) | +0.00 | no (missing Link Rope) | 46,526 (proxy only 6,512) at Famished Worker |
+| Lushaka, the Sunken Seas | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.05 +- 0.01 SPD- | +0.00 | no (missing Link Rope) | 46,526 (proxy only 6,512) at Famished Worker |
+| Fleet of the Ageless | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.01 SPD- | +0.00 |  |  |
+| Broken Keel | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.06 +- 0.01 SPD- | +0.00 |  |  |
+| Bone Collection's Serene Demesne | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.08 +- 0.01 SPD- | +0.00 |  |  |
+| Tengoku@Livestream | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.08 +- 0.01 SPD- | +0.00 |  |  |
+| Pan-Cosmic Commercial Enterprise | not allowed (not valued: MOC n3 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 1 allies downed at enemy HP x1 on this build) | -0.10 +- 0.02 SPD- | +0.00 |  |  |
 (7 more options with lower totals in the JSON.)
 
 
-## Herta (PF n1 herta_herta_dhpt)
-
-Worn: relic The Ashblazing Grand Duke (4); planar Sigonia, the Unclaimed Desolation (2)
-
-- 5468 Head +15 The Ashblazing Grand Duke, main HP · HP% 3.8%, CRIT Rate 8.4%, CRIT DMG 12.9%, Effect Hit Rate 8.2% · Herta
-- 2756 Hands +15 The Ashblazing Grand Duke, main ATK · DEF 19, ATK% 3.8%, CRIT Rate 14.9%, Effect Hit Rate 3.4% · Herta
-- 3827 Body +15 The Ashblazing Grand Duke, main CRIT Rate · ATK% 12.5%, DEF% 15.1%, SPD 2, Break Effect 12.9% · Herta
-- 5623 Feet +15 The Ashblazing Grand Duke, main ATK% · HP 38, SPD 4, CRIT Rate 12.3%, Effect Hit Rate 3.4% · Herta
-- 5759 Planar Sphere +15 Sigonia, the Unclaimed Desolation, main ATK% · HP 110, DEF 21, CRIT Rate 6.1%, CRIT DMG 11.0% · Herta
-- 4192 Link Rope +15 Sigonia, the Unclaimed Desolation, main ATK% · HP% 3.4%, SPD 2, CRIT DMG 22.6%, Effect RES 8.6% · Herta
-
-**Relic verdict:** keep. Highest relic ceiling: Messenger Traversing Hackerspace (4): PF n1 +0.07 +- 0.08
-
-**Planar verdict:** keep. Highest planar ceiling: Giant Tree of Rapt Brooding: PF n1 +0.09 +- 0.05
-
-| relic option | PF n1 | total | owned | TP to farm |
-|---|---|---|---|---|
-| current: The Ashblazing Grand Duke (4) | 0 | 0 | worn | - |
-| no bonus (reference) | -0.01 +- 0.09 | +0.00 | - | - |
-| Messenger Traversing Hackerspace (4) | +0.07 +- 0.08 | +0.00 | no (missing Body, Feet) | 1,577 (proxy only 460) at Path of Elixir Seekers |
-| Sacerdos' Relived Ordeal (4) | +0.07 +- 0.08 | +0.00 | yes: +0.00 (-0.05 +- 0.04) | owned (0 TP) |
-| Warrior Goddess of Sun and Thunder (4) | +0.07 +- 0.08 | +0.00 | yes: +0.00 (-0.00 +- 0.07) | owned (0 TP) |
-| Diviner of Distant Reach (4) | +0.07 +- 0.08 | +0.00 |  |  |
-| Dreamlit Actor (4) | +0.07 +- 0.08 | +0.00 |  |  |
-| Messenger Traversing Hackerspace (2) probe | +0.07 +- 0.08 | +0.00 |  |  |
-| Sacerdos' Relived Ordeal (2) probe | +0.07 +- 0.08 | +0.00 |  |  |
-| Warrior Goddess of Sun and Thunder (2) probe | +0.07 +- 0.08 | +0.00 |  |  |
-| Diviner of Distant Reach (2) probe | +0.07 +- 0.08 | +0.00 |  |  |
-| Dreamlit Actor (2) probe | +0.07 +- 0.08 | +0.00 |  |  |
-(33 more options with lower totals in the JSON.)
-
-| planar option | PF n1 | total | owned | TP to farm |
-|---|---|---|---|---|
-| current: Sigonia, the Unclaimed Desolation (2) | 0 | 0 | worn | - |
-| no bonus (reference) | +0.02 +- 0.06 | +0.00 | - | - |
-| Giant Tree of Rapt Brooding | +0.09 +- 0.05 | +0.00 | yes: +0.00 (-0.04 +- 0.09) | owned (0 TP) |
-| Sprightly Vonwacq | +0.07 +- 0.06 | +0.00 | yes: +0.00 (-0.04 +- 0.03) | owned (0 TP) |
-| Rutilant Arena | +0.04 +- 0.05 | +0.00 | yes: +0.00 (-0.07 +- 0.06) | owned (0 TP) |
-| Lushaka, the Sunken Seas | +0.04 +- 0.06 | +0.00 |  |  |
-| Broken Keel | +0.02 +- 0.06 | +0.00 |  |  |
-| Arcadia of Woven Dreams | +0.02 +- 0.06 | +0.00 |  |  |
-| Punklorde Stage Zero | +0.02 +- 0.06 | +0.00 |  |  |
-| Fleet of the Ageless | +0.02 +- 0.07 | +0.00 |  |  |
-(7 more options with lower totals in the JSON.)
-
-
-## Dan Heng • Permansor Terrae (PF n1 herta_herta_dhpt, AS n3 phainon_dhpt_sunday_sparkle)
+## Dan Heng • Permansor Terrae (PF n1 herta_dhpt, AS n3 phainon_dhpt_sunday_sparkle)
 
 Worn: relic Self-Enshrouded Recluse (4); planar Lushaka, the Sunken Seas (2)
 
@@ -646,38 +599,38 @@ Worn: relic Self-Enshrouded Recluse (4); planar Lushaka, the Sunken Seas (2)
 - 10697 Planar Sphere +15 Lushaka, the Sunken Seas, main ATK% · HP% 3.8%, SPD 7, CRIT Rate 5.8%, Effect Hit Rate 8.6% · Dan Heng • Permansor Terrae
 - 9891 Link Rope +15 Lushaka, the Sunken Seas, main ATK% · HP 71, SPD 10, Effect RES 7.3%, Break Effect 5.1% · Dan Heng • Permansor Terrae
 
-**Relic verdict:** keep. Highest relic ceiling: Messenger Traversing Hackerspace (4): PF n1 +0.04 +- 0.06, AS n3 -0.05 +- 0.05
+**Relic verdict:** keep. Highest relic ceiling: Eagle of Twilight Line (4): PF n1 +0.04 +- 0.04, AS n3 -0.05 +- 0.05
 
-**Planar verdict:** keep. Highest planar ceiling: Fleet of the Ageless: PF n1 +0.02 +- 0.06, AS n3 -0.03 +- 0.05
+**Planar verdict:** keep. Highest planar ceiling: Fleet of the Ageless: PF n1 -0.03 +- 0.05, AS n3 -0.03 +- 0.05
 
 | relic option | PF n1 | AS n3 | total | owned | TP to farm |
 |---|---|---|---|---|---|
 | current: Self-Enshrouded Recluse (4) | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | -0.03 +- 0.07 | -0.05 +- 0.05 | +0.00 | - | - |
-| Messenger Traversing Hackerspace (4) | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 | no (missing Hands, Body, Feet) | 2,690 (proxy only 389) at Path of Elixir Seekers |
-| Sacerdos' Relived Ordeal (4) | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 | no (missing Body) | owned (0 TP) |
-| Warrior Goddess of Sun and Thunder (4) | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 | yes: +0.00 (-0.01 +- 0.04 / -0.08 +- 0.04) | owned (0 TP) |
-| Dreamlit Actor (4) | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 |  |  |
-| Messenger Traversing Hackerspace (2) probe | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 |  |  |
-| Sacerdos' Relived Ordeal (2) probe | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 |  |  |
-| Warrior Goddess of Sun and Thunder (2) probe | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 |  |  |
-| Diviner of Distant Reach (2) probe | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 |  |  |
-| Dreamlit Actor (2) probe | +0.04 +- 0.06 | -0.05 +- 0.05 | +0.00 |  |  |
-| Thief of Shooting Meteor (4) | -0.02 +- 0.04 | +0.01 +- 0.04 | +0.00 |  |  |
+| no bonus (reference) | -0.02 +- 0.05 | -0.05 +- 0.05 | +0.00 | - | - |
+| Eagle of Twilight Line (4) | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 | no (missing Hands) | 8,237 (proxy only 0) at Path of Gelid Wind |
+| Messenger Traversing Hackerspace (4) | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 | no (missing Hands, Body, Feet) | 8,575 (proxy only 2,141) at Path of Elixir Seekers |
+| Sacerdos' Relived Ordeal (4) | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 | no (missing Body) | 8,237 (proxy only 1,596) at Path of Uncertainty |
+| Warrior Goddess of Sun and Thunder (4) | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
+| Dreamlit Actor (4) | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
+| Messenger Traversing Hackerspace (2) probe | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
+| Sacerdos' Relived Ordeal (2) probe | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
+| Warrior Goddess of Sun and Thunder (2) probe | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
+| Diviner of Distant Reach (2) probe | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
+| Dreamlit Actor (2) probe | +0.04 +- 0.04 | -0.05 +- 0.05 | +0.00 |  |  |
 (33 more options with lower totals in the JSON.)
 
 | planar option | PF n1 | AS n3 | total | owned | TP to farm |
 |---|---|---|---|---|---|
 | current: Lushaka, the Sunken Seas (2) | 0 | 0 | 0 | worn | - |
-| no bonus (reference) | -0.05 +- 0.09 | -0.07 +- 0.03 | +0.00 | - | - |
-| Fleet of the Ageless | +0.02 +- 0.06 | -0.03 +- 0.05 | +0.00 | no (missing Planar Sphere, Link Rope) | 75,744 (proxy only 0) at Untoppled Walls |
-| Giant Tree of Rapt Brooding | -0.01 +- 0.04 | -0.07 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 75,744 (proxy only 155) at Unceasing Strife |
-| Broken Keel | -0.05 +- 0.09 | -0.07 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 75,744 (proxy only 0) at Fruit of Evil |
-| Arcadia of Woven Dreams | -0.05 +- 0.09 | -0.07 +- 0.03 | +0.00 |  |  |
-| Punklorde Stage Zero | -0.05 +- 0.09 | -0.07 +- 0.03 | +0.00 |  |  |
-| Bone Collection's Serene Demesne | -0.06 +- 0.04 | -0.07 +- 0.03 | +0.00 |  |  |
-| Pan-Cosmic Commercial Enterprise | -0.08 +- 0.07 | -0.07 +- 0.03 | +0.00 |  |  |
-| Izumo Gensei and Takama Divine Realm | -0.08 +- 0.07 | -0.07 +- 0.03 | +0.00 |  |  |
+| no bonus (reference) | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 | - | - |
+| Fleet of the Ageless | -0.03 +- 0.05 | -0.03 +- 0.05 | +0.00 | no (missing Planar Sphere, Link Rope) | 61,162 (proxy only 1,060) at Untoppled Walls |
+| Giant Tree of Rapt Brooding | -0.03 +- 0.04 | -0.07 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 61,162 (proxy only 992) at Unceasing Strife |
+| Izumo Gensei and Takama Divine Realm | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 | no (missing Planar Sphere, Link Rope) | 61,162 (proxy only 0) at To Sweet Dreams |
+| Pan-Cosmic Commercial Enterprise | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
+| Inert Salsotto | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
+| Rutilant Arena | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
+| Broken Keel | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
+| Sigonia, the Unclaimed Desolation | -0.05 +- 0.03 | -0.07 +- 0.03 | +0.00 |  |  |
 (7 more options with lower totals in the JSON.)
 
 
@@ -718,7 +671,7 @@ Worn: relic The Wind-Soaring Valorous (2) + Musketeer of Wild Wheat (2); planar 
 | no bonus (reference) | -0.14 +- 0.19 | +0.00 | - | - |
 | Fleet of the Ageless | -0.03 +- 0.17 | +0.00 | yes: +0.00 (-1.02 +- 0.14) | 2,146 (proxy only 2,146) at Untoppled Walls |
 | Lushaka, the Sunken Seas | -0.07 +- 0.19 | +0.00 | yes: +0.00 (-0.23 +- 0.22) | owned (0 TP) |
-| Izumo Gensei and Takama Divine Realm | -0.13 +- 0.19 | +0.00 | yes: +0.00 (-0.23 +- 0.20) | owned (0 TP) |
+| Izumo Gensei and Takama Divine Realm | -0.13 +- 0.19 | +0.00 | yes: +0.00 (-0.99 +- 0.12) | 2,146 (proxy only 2,146) at To Sweet Dreams |
 | Pan-Cosmic Commercial Enterprise | -0.14 +- 0.19 | +0.00 |  |  |
 | Inert Salsotto | -0.14 +- 0.19 | +0.00 |  |  |
 | Rutilant Arena | -0.14 +- 0.19 | +0.00 |  |  |
@@ -819,4 +772,4 @@ Worn: relic Sacerdos' Relived Ordeal (4); planar Lushaka, the Sunken Seas (2)
 (7 more options with lower totals in the JSON.)
 
 
-Compute: 34220 sims, 13.5 min on 10 workers.
+Compute: 34160 sims, 12.4 min on 10 workers.

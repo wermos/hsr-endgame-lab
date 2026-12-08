@@ -9,8 +9,8 @@ anything built on it is trusted.
 General: record with Win + Alt + R, auto-battle off, techniques used unless stated. You don't need to narrate; I read
 the frames. Every new recording is also scanned for the open checks listed under each session and in "Not urgent".
 
-The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P44-P46,
-rows 100-105): engine NouSR 6497565, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
+The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P45, P46,
+P48, rows 100-110): engine NouSR 8d16338, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
 Node 1 needs two relic moves (J1).
 
 ---
@@ -50,15 +50,16 @@ What I read from any Node 1 video:
 - **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? **FV2:** does the
   Decaying Shadow Imprison anyone?
 
-## Session I: Pure Fiction 2028 (prediction P44; don't look it up first)
-PF nodes can be replayed; your best score per node counts. Recommended roster: **102,204** in all (Prismatic 99,000).
+## Session I: Pure Fiction 2028 (prediction P48; don't look it up first)
+PF nodes can be replayed; your best score per node counts. Recommended roster: **101,604** in all (Prismatic 99,000).
 
 **I2, Node 2: Archer / Rin Tohsaka / Sparkle / Robin, Cacophony "Delirium", current relics. The cheapest check of
 the whole PF model: do this one first.** Record through the score screen.
 
-**I3, Node 1: The Herta / Herta / Tribbie / Dan Heng PT, Cacophony "Delirium"**, current relics; Dan Heng PT's Technique
-with **The Herta as the overworld leader** (his Bondmate); The Herta aims at the most Interpretation. (With Hyacine instead
-of Dan Heng PT the sim is ~700 lower.) The sim assumes Herta (4-star) at level 80 on The Birth of the Self.
+**I3, Node 1: The Herta / Anaxa / Tribbie / Dan Heng PT, Cacophony "Delirium"**, current relics; Dan Heng PT's Technique
+with **The Herta as the overworld leader** (his Bondmate); The Herta aims at the most Interpretation. Sim 26,240. Two other
+line-ups are within 440 points (inside the error bar, either is fine): The Herta / Herta / Tribbie / Hyacine 26,160 and The
+Herta / Herta / Tribbie / Dan Heng PT 25,800 (the sim assumes Herta (4-star) at level 80 on The Birth of the Self).
 
 **I4, Node 3: Elation** (Sparxie / Yao Guang / Pearl / Silver Wolf LV.999), Cacophony **"Euphoria"**, Pearl's Technique on
 **Silver Wolf LV.999**. Also note the cycle counter when the node starts ("Cycle 1/4"?) and whether the fight ends after cycle 4: this settles PF5 (node 3's
