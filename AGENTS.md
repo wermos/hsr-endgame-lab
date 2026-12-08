@@ -199,6 +199,9 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
   (capped / expected / uncapped). *Why: comparable with the results screen.*
 - **R4. Lead with the decision,** then the range, what was not modelled or not checked, and links to the
   recommendations file and run logs. *Why: the user acts on the first line.*
+- **R5. Name relics in full:** never a bare uid; give uid, set, slot, main stat, substats, level and current wearer, as
+  `node framework/relics/show.mjs <uid>` prints them (user, 2026-12-06), in test plans, recommendations and outputs. *Why:
+  the user finds the piece in game by its description, not its uid.*
 
 ## 9. Git
 

@@ -1,6 +1,8 @@
 # Development standards: proposals that need the user's decision (2026-12)
 
-Status: **PROPOSED 2026-12-06, nothing decided.** Written with the root [`AGENTS.md`](../../AGENTS.md), after a study of
+Status: **DECIDED 2026-12-08 (user):** yes to S1, S3 (with other players' recorded clears as tests too), S5, S7, S8 (option b, an area
+prefix), S9, S10, S11 and the CLAUDE.md / AGENTS.md split; S2 (CI) left out for now ("we can add it later"); S6 waits for a reset;
+S13 kept for later; S4 and S12 were already done. Order of work: S1, S3, S7, S9, the split, then S5, S8, S10, S11. Proposed 2026-12-06. Written with the root [`AGENTS.md`](../../AGENTS.md), after a study of
 how two related projects run their development:
 
 - **NouSR** (upstream `smttyZ/nousr` at e3dcccc, our fork at fe8b6c0): `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`,

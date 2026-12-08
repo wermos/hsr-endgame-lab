@@ -21,6 +21,24 @@ Scenario names in `nousr/`: `<team>.scenario.json` = generic enemy (1 / 3 / 5 ta
 `<team>-pf-node<n>`, `<team>-as-node<n>` = the current period's real stage; `elation-team-moc` = generic enemy with the MoC
 period rule; `as-user-run-node<n>` = the user's recorded AS runs (anchors).
 
+## Game data (datamine)
+
+Datamine: DimbreathBot/TurnBasedGameData @ 957e082 (game 4.7.0), all fetched by ONE helper (AGENTS.md D1), from `tools/nousr`:
+`node tools/gamedata/fetch.mjs [commit] [--stages | --needs | --extra <paths> | --full]` (plain HTTPS; `--stages` / `--needs` also fetch
+every config / AI / ability file the stage enemies reference, `stages/needs.mjs`; the generator fails on a missing one).
+
+| Folder (git-ignored) | What |
+|---|---|
+| `.gamedata/` | base tables (+ `ld/` collab tables) |
+| `.gamedata-merged/` | base + `*LD` rows (Archer 1015, Rin 1508): the data dir for `kit-text.mjs` / `lc-text.mjs` |
+| `.gamedata-stages/` | extra files for the stage generator, paths mirroring the datamine (its ability indexes list this dir only: `--needs`) |
+| `.gamedata-full/` | **the whole datamine** (`--full`, 2026-12-07): Config/ (131,677 files), ExcelOutput/ (all 2,317 tables), Stages/, Story/, TextMapEN + TextMapMainEN (2.2 GB; a shallow sparse checkout of the same commit) |
+
+Every reader falls back to `.gamedata-full/` for a file the folders above lack (`lib.mjs` `datamineFile`, used by `readTable` / `open` /
+the stage `readConfig`); those folders keep priority, and the fallback refuses a different commit. When a rule "should be in the data",
+grep `.gamedata-full/` directly. Stage data: `tools/gamedata/stages/` (`periods.mjs`, `build-stages.mjs --check`, `dump.mjs`) ->
+`data/stages/`; stage buffs: `tools/gamedata/stage-buffs.mjs` -> `data/stage-buffs/`.
+
 ## NouSR with your own builds
 
 Scenarios live in `nousr/`. `"account"` points at the export; members use their equipped relics.
