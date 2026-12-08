@@ -40,7 +40,8 @@ Record each attempt through the results screen ("Cycles Used"), or up to where y
 3. Play:
    - Rin: **Basic ATK only** (her joint follow-up refunds 4 SP). Rin's Ultimate: wave 2, inside an Archer chain.
    - Sparkle: Skill on Archer every turn. **One** Ultimate in wave 1, inside Archer's first chain; save the next.
-   - Archer: press **End** the moment Mem reaches 100% Charge (Mem's Support then starts a fresh chain).
+   - Archer: press **End** the moment Mem reaches 100% Charge (Mem's Support then starts a fresh chain), even after one Skill.
+     Firing 2+ more Skills first wipes in the sim at the stage's HP (ledger 129).
    - **Wave 1: no Ultimate from RMC or Rin.** Both are for wave 2's opening.
    - Don't race wave 1 (it only has to end inside its 150 AV; the cycle restarts at the wave change). **Why:** Sparkle needs
      her Skill at ~134 AV (her 3rd turn) to reach 110 Energy exactly as wave 1 ends; if wave 1 dies before that turn, she
