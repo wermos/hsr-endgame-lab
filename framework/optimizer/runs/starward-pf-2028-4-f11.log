@@ -1,0 +1,459 @@
+Starward roster optimizer — PF pf-2028-4, nodes pf-2028-4-node1, pf-2028-4-node2, pf-2028-4-node3; most points over the 3 nodes; Starward lines 60,000 / 75,000 / 90,000, Prismatic 99,000
+  PF points counted as: expected (--pf-score capped|expected|uncapped; objective.ts pfPoints); tables show the game's (capped) points with the uncapped value beside them
+  node 1: wave 1: aggressive-reading-material-5012030 + furiae-warrior-4012010 + furbo-journalist-501211002 + aggressive-reading-material-5012030 + furiae-warrior-4012010 | wave 2: aurumaton-spectral-envoy-201302012 | wave 3: gepard-100402014; period none; Big Help off; targeting highest-hp
+    buffs: 3031353 "Euphoria", 3031354 "Delirium", 3031366 "Riddle Fanatic"
+  node 2: wave 1: furiae-philosopher-4012020 + meteoric-eagle-4022010 + furbo-journalist-501211002 + furiae-philosopher-4012020 + meteoric-eagle-4022010 | wave 2: moonlit-pegasus-402302002 | wave 3: cocolia-100401012; period none; Big Help off; targeting highest-hp
+    buffs: 3031353 "Euphoria", 3031354 "Delirium", 3031366 "Riddle Fanatic"
+  node 3: wave 1: autonomous-wand-5012010 + security-doggo-5012020 + furbo-journalist-501211002 + autonomous-wand-5012010 + security-doggo-5012020 | wave 2: noontide-gryphon-402301002 | wave 3: paramount-bliss-inverted-illwish-archlotus-5024014; period none; Big Help on; targeting highest-hp
+    buffs: 3031353 "Euphoria", 3031354 "Delirium", 3031366 "Riddle Fanatic"
+  candidates: elation (Sparxie, Yao Guang, Pearl, Silver Wolf LV.999); elation_emc (Trailblazer, Yao Guang, Pearl, Silver Wolf LV.999); herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine); herta_dhpt (The Herta, Anaxa, Tribbie, Dan Heng • Permansor Terrae); archer_fuxuan (Archer, Rin Tohsaka, Sparkle, Fu Xuan); archer_hyacine (Archer, Rin Tohsaka, Sparkle, Hyacine); archer_robin (Archer, Rin Tohsaka, Sparkle, Robin); archer_rmc (Archer, Rin Tohsaka, Sparkle, Trailblazer); phainon_dhpt_sunday_sparkle (Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle); herta_herta (The Herta, Herta, Tribbie, Hyacine); herta_herta_dhpt (The Herta, Herta, Tribbie, Dan Heng • Permansor Terrae)
+  current roster: elation + herta_anaxa + archer_fuxuan; simulated up to 5 cycles per node
+  kit variants searched for elation: pearl.technique_target in {sw, sparxie, yaoguang}
+  kit variants searched for herta_anaxa: the_herta.aim in {most-stacks, boss}
+  kit variants searched for herta_dhpt: the_herta.aim in {most-stacks, boss}; dhpt.technique_bondmate in {the_herta, anaxa, tribbie}
+  kit variants searched for herta_herta: the_herta.aim in {most-stacks, boss}
+  kit variants searched for herta_herta_dhpt: the_herta.aim in {most-stacks, boss}; dhpt.technique_bondmate in {the_herta, herta, tribbie}
+  kit variants searched for phainon_dhpt_sunday_sparkle: dhpt.technique_bondmate in {phainon, sunday, sparkle}
+  policy variants searched for archer_robin: base; j1 (Robin's Ultimate when not in Archer's circuit and SP >= 8; Rin's Basic when Robin's Ultimate is ready (outside the circuit); Archer's Skills re-target highest HP in Concerto; ledger 80 (J1 wave 1, MoC 1036 node 1): probe P2, exact rules in fixtures/policy-probes.json (incl. archer.circuit false on Rin's Basic and archer.circuit_skills >= 1 on the re-target); wave 1 at 72 AV vs 95 AV on the default rules (same on NouSR 4e7b75d); hurts MoC n3 / PF / AS n1)
+  policy variants searched for herta_dhpt: base; sp_reserve (Anaxa's Skill only at SP >= 2, Tribbie's only at SP >= 3; ledger 82 / 84 (J3, MoC 1036 node 3): Skill Points kept for The Herta's Enhanced Skills in the Judge's break windows; probe j3_sp (fixtures/policy-probes.json): cycle 12 vs 13 before toughness carry-over (1,440 pool probe); with carry-over (NouSR 4e7b75d) 12 vs 11 on the default rules. The carry-over fit (ledger 84) and the J3 anchor use the DEFAULT policy (game 11), so this variant is a searched alternative, not the calibration (review PV-3))
+  policy variants searched for herta_anaxa: base; sp_reserve (Anaxa's Skill only at SP >= 2, Tribbie's only at SP >= 3; ledger 82 / 84 (J3, MoC 1036 node 3): Skill Points kept for The Herta's Enhanced Skills in the Judge's break windows; probe j3_sp (fixtures/policy-probes.json): cycle 12 vs 13 before toughness carry-over (1,440 pool probe); with carry-over (NouSR 4e7b75d) 12 vs 11 on the default rules. The carry-over fit (ledger 84) and the J3 anchor use the DEFAULT policy (game 11), so this variant is a searched alternative, not the calibration (review PV-3))
+  policy variants searched for archer_rmc: base; n1_video (Rin Basic only; one Sparkle Ultimate in wave 1 inside Archer's circuit, the other Ultimates held for wave 2 (RMC's at Mem's Charge >= 60); Archer ends his chain when Mem is ready; policy study framework/validation/policy-study-moc1036-n1.md (3 creator 0-cycle clears of MoC 1036 n1, ledger 96 / 100): with Vonwacq 24372 on RMC + 3279 on Sparkle, 0 Cycles Used, 45.7% nobody downed (20,000 replays))
+  not modelled: pf-2028-4-node2: moonlit-pegasus-402302002: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: pf-2028-4-node3: noontide-gryphon-402301002: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
+  not modelled: pf-2028-4-node3: paramount-bliss-inverted-illwish-archlotus-5024014: summons illwish-lotus-5022010 but has no summon attack; they never appear
+  error bars: PF unvalidated: nominal +-5%
+
+(0) Settings on current builds (333 sims, 22 s so far); best per team x node kept (ties keep the first = the scenario's own):
+  elation                      n1: Euphoria + pearl.technique_target=sw 40,000 pts (unc. 62,041) <- x1 | Euphoria + pearl.technique_target=sparxie 40,000 pts (unc. 55,134) | Euphoria + pearl.technique_target=yaoguang 40,000 pts (unc. 62,346) | Delirium + pearl.technique_target=sw 40,000 pts (unc. 52,608) | Delirium + pearl.technique_target=sparxie 40,000 pts (unc. 49,025) | Delirium + pearl.technique_target=yaoguang 40,000 pts (unc. 52,608) | Riddle Fanatic + pearl.technique_target=sw 40,000 pts (unc. 45,562) | Riddle Fanatic + pearl.technique_target=sparxie 40,000 pts (unc. 47,130) | Riddle Fanatic + pearl.technique_target=yaoguang 40,000 pts (unc. 44,003)
+  elation                      n2: Euphoria + pearl.technique_target=sw 40,000 pts (unc. 50,838) <- x1 | Euphoria + pearl.technique_target=sparxie 40,000 pts (unc. 49,509) | Euphoria + pearl.technique_target=yaoguang 40,000 pts (unc. 50,838) | Delirium + pearl.technique_target=sw 40,000 pts (unc. 47,519) | Delirium + pearl.technique_target=sparxie 40,000 pts (unc. 44,242) | Delirium + pearl.technique_target=yaoguang 40,000 pts (unc. 48,592) | Riddle Fanatic + pearl.technique_target=sw 39,600 pts | Riddle Fanatic + pearl.technique_target=sparxie 40,000 pts (unc. 40,352) | Riddle Fanatic + pearl.technique_target=yaoguang 40,000 pts (unc. 42,474)
+  elation                      n3: Euphoria + pearl.technique_target=sw 38,600 pts | Euphoria + pearl.technique_target=sparxie 38,800 pts <- x1 | Euphoria + pearl.technique_target=yaoguang 38,120 pts | Delirium + pearl.technique_target=sw 37,120 pts | Delirium + pearl.technique_target=sparxie 37,760 pts | Delirium + pearl.technique_target=yaoguang 37,240 pts | Riddle Fanatic + pearl.technique_target=sw 35,080 pts | Riddle Fanatic + pearl.technique_target=sparxie 35,440 pts | Riddle Fanatic + pearl.technique_target=yaoguang 35,440 pts
+  elation_emc                  n1: Euphoria 40,000 pts (unc. 46,618) <- x1 | Delirium 40,000 pts (unc. 47,737) | Riddle Fanatic 40,000 pts (unc. 40,138)
+  elation_emc                  n2: Euphoria 40,000 pts (unc. 40,903) <- x1 | Delirium 40,000 pts (unc. 40,145) | Riddle Fanatic 37,840 pts
+  elation_emc                  n3: Euphoria 32,880 pts | Delirium 35,320 pts <- x1 | Riddle Fanatic 32,640 pts
+  herta_anaxa                  n1: Euphoria + the_herta.aim=most-stacks + policy=base 24,600 pts | Euphoria + the_herta.aim=most-stacks + policy=sp_reserve 25,680 pts | Euphoria + the_herta.aim=boss + policy=base 24,600 pts | Euphoria + the_herta.aim=boss + policy=sp_reserve 25,200 pts | Delirium + the_herta.aim=most-stacks + policy=base 25,960 pts <- x1 | Delirium + the_herta.aim=most-stacks + policy=sp_reserve 25,880 pts | Delirium + the_herta.aim=boss + policy=base 25,960 pts | Delirium + the_herta.aim=boss + policy=sp_reserve 25,880 pts | Riddle Fanatic + the_herta.aim=most-stacks + policy=base 24,520 pts | Riddle Fanatic + the_herta.aim=most-stacks + policy=sp_reserve 24,520 pts | Riddle Fanatic + the_herta.aim=boss + policy=base 24,520 pts | Riddle Fanatic + the_herta.aim=boss + policy=sp_reserve 24,520 pts
+  herta_anaxa                  n2: Euphoria + the_herta.aim=most-stacks + policy=base 24,560 pts | Euphoria + the_herta.aim=most-stacks + policy=sp_reserve 25,600 pts | Euphoria + the_herta.aim=boss + policy=base 24,560 pts | Euphoria + the_herta.aim=boss + policy=sp_reserve 25,600 pts | Delirium + the_herta.aim=most-stacks + policy=base 26,000 pts <- x1 | Delirium + the_herta.aim=most-stacks + policy=sp_reserve 25,600 pts | Delirium + the_herta.aim=boss + policy=base 26,000 pts | Delirium + the_herta.aim=boss + policy=sp_reserve 25,600 pts | Riddle Fanatic + the_herta.aim=most-stacks + policy=base 24,280 pts | Riddle Fanatic + the_herta.aim=most-stacks + policy=sp_reserve 24,480 pts | Riddle Fanatic + the_herta.aim=boss + policy=base 24,280 pts | Riddle Fanatic + the_herta.aim=boss + policy=sp_reserve 24,480 pts
+  herta_anaxa                  n3: Euphoria + the_herta.aim=most-stacks + policy=base 23,360 pts | Euphoria + the_herta.aim=most-stacks + policy=sp_reserve 24,120 pts | Euphoria + the_herta.aim=boss + policy=base 23,360 pts | Euphoria + the_herta.aim=boss + policy=sp_reserve 24,120 pts | Delirium + the_herta.aim=most-stacks + policy=base 24,240 pts | Delirium + the_herta.aim=most-stacks + policy=sp_reserve 24,480 pts <- x1 | Delirium + the_herta.aim=boss + policy=base 24,240 pts | Delirium + the_herta.aim=boss + policy=sp_reserve 24,480 pts | Riddle Fanatic + the_herta.aim=most-stacks + policy=base 24,000 pts | Riddle Fanatic + the_herta.aim=most-stacks + policy=sp_reserve 24,280 pts | Riddle Fanatic + the_herta.aim=boss + policy=base 24,000 pts | Riddle Fanatic + the_herta.aim=boss + policy=sp_reserve 24,280 pts
+  herta_dhpt                   n1: Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 25,720 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,600 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,360 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,880 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 24,400 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,400 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 25,720 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,600 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,360 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,880 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 24,400 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,400 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 26,240 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 26,880 pts <- x1 | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 25,960 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 26,240 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 25,880 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 25,960 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 26,240 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 26,880 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 25,960 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 26,240 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 25,880 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 25,960 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 24,280 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,600 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,360 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,920 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 24,480 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,520 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 24,280 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,600 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,360 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,920 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 24,480 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,520 pts
+  herta_dhpt                   n2: Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 25,680 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 25,720 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,400 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,080 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 25,080 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 25,560 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 25,680 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 25,720 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,400 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,080 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 25,080 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 25,560 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 25,840 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 27,560 pts <- x1 | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,440 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,600 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 25,640 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 26,040 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 25,840 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 27,560 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,440 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,600 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 25,640 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 26,040 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 25,040 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 25,720 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,360 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,040 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 25,080 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 25,080 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 25,040 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 25,720 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,360 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 25,040 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 25,080 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 25,080 pts
+  herta_dhpt                   n3: Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 24,040 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,280 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,080 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 24,120 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 24,040 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,200 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 24,040 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,280 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,080 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 24,120 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 24,040 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,200 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 24,640 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,400 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,320 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 24,280 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 24,760 pts <- x1 | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,600 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 24,640 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,400 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,320 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 24,280 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 24,760 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,600 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base 24,040 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,320 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base 24,000 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve 24,000 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base 23,080 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,080 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base 24,040 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve 24,320 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base 24,000 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve 24,000 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base 23,080 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve 24,080 pts
+  archer_fuxuan                n1: Euphoria 26,200 pts | Delirium 26,400 pts <- x1 | Riddle Fanatic 26,200 pts
+  archer_fuxuan                n2: Euphoria 24,040 pts | Delirium 25,720 pts <- x1 | Riddle Fanatic 24,040 pts
+  archer_fuxuan                n3: Euphoria 24,600 pts | Delirium 24,800 pts <- x1 | Riddle Fanatic 24,600 pts
+  archer_hyacine               n1: Euphoria 25,640 pts | Delirium 27,840 pts <- x1 | Riddle Fanatic 25,680 pts
+  archer_hyacine               n2: Euphoria 25,760 pts <- x1 | Delirium 25,560 pts | Riddle Fanatic 24,960 pts
+  archer_hyacine               n3: Euphoria 22,280 pts | Delirium 24,840 pts <- x1 | Riddle Fanatic 23,280 pts
+  archer_robin                 n1: Euphoria + policy=base 26,400 pts 4 DOWNED | Euphoria + policy=j1 24,800 pts 4 DOWNED | Delirium + policy=base 30,000 pts 4 DOWNED <- x1 | Delirium + policy=j1 25,000 pts 4 DOWNED | Riddle Fanatic + policy=base 26,400 pts 4 DOWNED | Riddle Fanatic + policy=j1 24,800 pts 4 DOWNED
+  archer_robin                 n2: Euphoria + policy=base 30,120 pts | Euphoria + policy=j1 28,760 pts | Delirium + policy=base 36,800 pts <- x1 | Delirium + policy=j1 29,960 pts | Riddle Fanatic + policy=base 34,640 pts | Riddle Fanatic + policy=j1 28,760 pts
+  archer_robin                 n3: Euphoria + policy=base 25,720 pts 4 DOWNED | Euphoria + policy=j1 26,160 pts 4 DOWNED | Delirium + policy=base 28,200 pts 2 DOWNED <- x1 | Delirium + policy=j1 26,160 pts 4 DOWNED | Riddle Fanatic + policy=base 24,640 pts 2 DOWNED | Riddle Fanatic + policy=j1 25,520 pts 4 DOWNED
+  archer_rmc                   n1: Euphoria + policy=base 22,320 pts 4 DOWNED | Euphoria + policy=n1_video 25,040 pts 4 DOWNED | Delirium + policy=base 25,920 pts 4 DOWNED | Delirium + policy=n1_video 26,840 pts 4 DOWNED <- x1 | Riddle Fanatic + policy=base 22,320 pts 4 DOWNED | Riddle Fanatic + policy=n1_video 25,040 pts 4 DOWNED
+  archer_rmc                   n2: Euphoria + policy=base 27,720 pts | Euphoria + policy=n1_video 31,200 pts | Delirium + policy=base 30,200 pts | Delirium + policy=n1_video 33,120 pts <- x1 | Riddle Fanatic + policy=base 26,560 pts | Riddle Fanatic + policy=n1_video 31,200 pts
+  archer_rmc                   n3: Euphoria + policy=base 25,680 pts 1 DOWNED | Euphoria + policy=n1_video 26,240 pts 1 DOWNED | Delirium + policy=base 26,120 pts 3 DOWNED | Delirium + policy=n1_video 26,840 pts 1 DOWNED <- x1 | Riddle Fanatic + policy=base 24,560 pts | Riddle Fanatic + policy=n1_video 26,440 pts 1 DOWNED
+  phainon_dhpt_sunday_sparkle  n1: Euphoria + dhpt.technique_bondmate=phainon 26,760 pts | Euphoria + dhpt.technique_bondmate=sunday 24,200 pts | Euphoria + dhpt.technique_bondmate=sparkle 24,200 pts | Delirium + dhpt.technique_bondmate=phainon 26,920 pts <- x1 | Delirium + dhpt.technique_bondmate=sunday 24,880 pts | Delirium + dhpt.technique_bondmate=sparkle 24,880 pts | Riddle Fanatic + dhpt.technique_bondmate=phainon 26,760 pts | Riddle Fanatic + dhpt.technique_bondmate=sunday 24,160 pts | Riddle Fanatic + dhpt.technique_bondmate=sparkle 24,160 pts
+  phainon_dhpt_sunday_sparkle  n2: Euphoria + dhpt.technique_bondmate=phainon 25,280 pts | Euphoria + dhpt.technique_bondmate=sunday 24,000 pts | Euphoria + dhpt.technique_bondmate=sparkle 24,000 pts | Delirium + dhpt.technique_bondmate=phainon 26,880 pts <- x1 | Delirium + dhpt.technique_bondmate=sunday 24,160 pts | Delirium + dhpt.technique_bondmate=sparkle 24,160 pts | Riddle Fanatic + dhpt.technique_bondmate=phainon 25,240 pts | Riddle Fanatic + dhpt.technique_bondmate=sunday 24,000 pts | Riddle Fanatic + dhpt.technique_bondmate=sparkle 24,000 pts
+  phainon_dhpt_sunday_sparkle  n3: Euphoria + dhpt.technique_bondmate=phainon 22,960 pts | Euphoria + dhpt.technique_bondmate=sunday 13,840 pts | Euphoria + dhpt.technique_bondmate=sparkle 13,840 pts | Delirium + dhpt.technique_bondmate=phainon 24,080 pts <- x1 | Delirium + dhpt.technique_bondmate=sunday 16,320 pts | Delirium + dhpt.technique_bondmate=sparkle 16,320 pts | Riddle Fanatic + dhpt.technique_bondmate=phainon 21,520 pts | Riddle Fanatic + dhpt.technique_bondmate=sunday 13,600 pts | Riddle Fanatic + dhpt.technique_bondmate=sparkle 13,600 pts
+  herta_herta                  n1: Euphoria + the_herta.aim=most-stacks 25,880 pts | Euphoria + the_herta.aim=boss 25,880 pts | Delirium + the_herta.aim=most-stacks 26,160 pts <- x1 | Delirium + the_herta.aim=boss 26,160 pts | Riddle Fanatic + the_herta.aim=most-stacks 25,840 pts | Riddle Fanatic + the_herta.aim=boss 25,840 pts
+  herta_herta                  n2: Euphoria + the_herta.aim=most-stacks 24,440 pts | Euphoria + the_herta.aim=boss 24,440 pts | Delirium + the_herta.aim=most-stacks 25,840 pts <- x1 | Delirium + the_herta.aim=boss 25,840 pts | Riddle Fanatic + the_herta.aim=most-stacks 25,720 pts | Riddle Fanatic + the_herta.aim=boss 25,720 pts
+  herta_herta                  n3: Euphoria + the_herta.aim=most-stacks 24,200 pts | Euphoria + the_herta.aim=boss 24,200 pts | Delirium + the_herta.aim=most-stacks 24,360 pts <- x1 | Delirium + the_herta.aim=boss 24,360 pts | Riddle Fanatic + the_herta.aim=most-stacks 24,240 pts | Riddle Fanatic + the_herta.aim=boss 24,240 pts
+  herta_herta_dhpt             n1: Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,560 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 24,560 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 25,760 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,560 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=herta 24,560 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 25,760 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 25,800 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 26,120 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 26,120 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 25,800 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=herta 26,120 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 26,160 pts <- x1 | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 25,080 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 25,640 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 25,600 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 25,080 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=herta 25,640 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 25,160 pts
+  herta_herta_dhpt             n2: Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,480 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 24,440 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 24,480 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,480 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=herta 24,440 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 24,480 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,480 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 25,680 pts <- x1 | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 25,640 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,480 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=herta 25,680 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 25,640 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,480 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 24,440 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 24,480 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,480 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=herta 24,440 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 24,480 pts
+  herta_herta_dhpt             n3: Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,360 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 24,240 pts | Euphoria + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 24,280 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,360 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=herta 24,240 pts | Euphoria + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 24,280 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,600 pts | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 24,640 pts <- x1 | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 24,360 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,600 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=herta 24,640 pts | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 24,360 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta 24,360 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta 24,240 pts | Riddle Fanatic + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie 24,280 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=the_herta 24,360 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=herta 24,240 pts | Riddle Fanatic + the_herta.aim=boss + dhpt.technique_bondmate=tribbie 24,280 pts
+
+(0b) Setting check (review F-08 / PV-1): a pick other than the default replaces it only when it beats the default at enemy HP x 0.96 / 0.98 / 1.02 / 1.04 (x1, where it was picked, left out; current builds; mean gain > 2 x SE and >= 1.0%; 18 s)
+  elation n1                       x1 pick = the default Euphoria + pearl.technique_target=sw
+                                   played vs the best other (Euphoria + pearl.technique_target=sparxie): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  elation n2                       x1 pick = the default Euphoria + pearl.technique_target=sw
+                                   played vs the best other (Euphoria + pearl.technique_target=sparxie): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  elation n3                       Euphoria + pearl.technique_target=sparxie vs the default Euphoria + pearl.technique_target=sw: does not pass -> the DEFAULT is played, mean 0.12%, per scale 214 / -763 / -33.6 / 751
+                                   played vs the best other (Euphoria + pearl.technique_target=sparxie): within steps (no preference), mean -0.10%, per scale -214 / 763 / 33.6 / -751
+  elation_emc n1                   x1 pick = the default Euphoria
+                                   played vs the best other (Delirium): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  elation_emc n2                   x1 pick = the default Euphoria
+                                   played vs the best other (Delirium): within steps (no preference), mean -1.41%, per scale -39.2 / -358 / -893 / -959
+  elation_emc n3                   x1 pick = the default Delirium
+                                   played vs the best other (Euphoria): PREFERRED, mean 4.54%, per scale -40.0 / 2,520 / 2,520 / 960
+  herta_anaxa n1                   x1 pick = the default Delirium + the_herta.aim=most-stacks + policy=base
+                                   played vs the best other (Delirium + the_herta.aim=boss + policy=base): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  herta_anaxa n2                   x1 pick = the default Delirium + the_herta.aim=most-stacks + policy=base
+                                   played vs the best other (Delirium + the_herta.aim=boss + policy=base): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  herta_anaxa n3                   Delirium + the_herta.aim=most-stacks + policy=sp_reserve vs the default Delirium + the_herta.aim=most-stacks + policy=base: does not pass -> the DEFAULT is played, mean 0.99%, per scale 280 / 240 / 200 / 240
+                                   played vs the best other (Delirium + the_herta.aim=most-stacks + policy=sp_reserve): within steps (no preference), mean -0.98%, per scale -280 / -240 / -200 / -240
+  herta_dhpt n1                    Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: does not pass -> the DEFAULT is played, mean 0.21%, per scale -720 / 80.0 / 600 / 240
+                                   played vs the best other (Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve): within steps (no preference), mean -0.18%, per scale 720 / -80.0 / -600 / -240
+  herta_dhpt n2                    Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: does not pass -> the DEFAULT is played, mean 2.33%, per scale 1,880 / 600 / 160 / -200
+                                   played vs the best other (Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve): within steps (no preference), mean -2.19%, per scale -1,880 / -600 / -160 / 200
+  herta_dhpt n3                    Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: does not pass -> the DEFAULT is played, mean 0.13%, per scale 280 / -400 / 120 / 120
+                                   played vs the best other (Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base): within steps (no preference), mean -0.12%, per scale -280 / 400 / -120 / -120
+  archer_fuxuan n1                 x1 pick = the default Delirium
+                                   played vs the best other (Euphoria): PREFERRED, mean 1.99%, per scale 520 / -80.0 / 560 / 1,040
+  archer_fuxuan n2                 x1 pick = the default Delirium
+                                   played vs the best other (Euphoria): PREFERRED, mean 3.76%, per scale 200 / 200 / 1,640 / 1,600
+  archer_fuxuan n3                 x1 pick = the default Delirium
+                                   played vs the best other (Euphoria): within steps (no preference), mean 0.82%, per scale -120 / -120 / 520 / 520
+  archer_hyacine n1                x1 pick = the default Delirium
+                                   played vs the best other (Riddle Fanatic): PREFERRED, mean 5.11%, per scale 2,280 / 2,280 / 400 / 280
+  archer_hyacine n2                x1 pick = the default Euphoria
+                                   played vs the best other (Delirium): within steps (no preference), mean 1.27%, per scale 1,000 / 1,000 / -40.0 / -720
+  archer_hyacine n3                x1 pick = the default Delirium
+                                   played vs the best other (Riddle Fanatic): PREFERRED, mean 5.80%, per scale 800 / 880 / 1,760 / 1,960
+  archer_robin n1                  x1 pick = the default Delirium + policy=base
+                                   played vs the best other (Euphoria + policy=base): PREFERRED, mean 13.24%, per scale 3,640 / 3,600 / 3,080 / 3,080
+  archer_robin n2                  x1 pick = the default Delirium + policy=base
+                                   played vs the best other (Riddle Fanatic + policy=base): within steps (no preference), mean 6.80%, per scale -3,720 / 2,080 / 5,284 / 5,230
+  archer_robin n3                  x1 pick = the default Delirium + policy=base
+                                   played vs the best other (Euphoria + policy=j1): PREFERRED, mean 2.27%, per scale 1,040 / 280 / 360 / 640
+  archer_rmc n1                    Delirium + policy=n1_video vs the default Delirium + policy=base: does not pass -> the DEFAULT is played, mean 22.04%, per scale -80.0 / 1,120 / 920 / 11,920
+                                   played vs the best other (Delirium + policy=n1_video): within steps (no preference), mean -12.98%, per scale 80.0 / -1,120 / -920 / -11,920
+  archer_rmc n2                    Delirium + policy=n1_video vs the default Delirium + policy=base: PASSES -> played, mean 18.85%, per scale 3,800 / 3,600 / 6,320 / 7,160
+                                   played vs the best other (Euphoria + policy=n1_video): PREFERRED, mean 11.55%, per scale 2,120 / 1,920 / 5,080 / 4,480
+  archer_rmc n3                    Delirium + policy=n1_video vs the default Delirium + policy=base: does not pass -> the DEFAULT is played, mean 2.16%, per scale -400 / 160 / 1,320 / 1,160
+                                   played vs the best other (Delirium + policy=n1_video): within steps (no preference), mean -2.04%, per scale 400 / -160 / -1,320 / -1,160
+  phainon_dhpt_sunday_sparkle n1   x1 pick = the default Delirium + dhpt.technique_bondmate=phainon
+                                   played vs the best other (Euphoria + dhpt.technique_bondmate=phainon): within steps (no preference), mean 0.60%, per scale 120 / 160 / 120 / 240
+  phainon_dhpt_sunday_sparkle n2   x1 pick = the default Delirium + dhpt.technique_bondmate=phainon
+                                   played vs the best other (Euphoria + dhpt.technique_bondmate=phainon): within steps (no preference), mean 3.24%, per scale 1,560 / 1,600 / 80.0 / 40.0
+  phainon_dhpt_sunday_sparkle n3   x1 pick = the default Delirium + dhpt.technique_bondmate=phainon
+                                   played vs the best other (Euphoria + dhpt.technique_bondmate=phainon): PREFERRED, mean 8.79%, per scale 80.0 / 3,600 / 2,840 / 840
+  herta_herta n1                   x1 pick = the default Delirium + the_herta.aim=most-stacks
+                                   played vs the best other (Delirium + the_herta.aim=boss): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  herta_herta n2                   x1 pick = the default Delirium + the_herta.aim=most-stacks
+                                   played vs the best other (Delirium + the_herta.aim=boss): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  herta_herta n3                   x1 pick = the default Delirium + the_herta.aim=most-stacks
+                                   played vs the best other (Delirium + the_herta.aim=boss): within steps (no preference), mean 0.00%, per scale 0.0 / 0.0 / 0.0 / 0.0
+  herta_herta_dhpt n1              Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: does not pass -> the DEFAULT is played, mean 0.77%, per scale 440 / 320 / 160 / -120
+                                   played vs the best other (Delirium + the_herta.aim=boss + dhpt.technique_bondmate=tribbie): within steps (no preference), mean -0.76%, per scale -440 / -320 / -160 / 120
+  herta_herta_dhpt n2              Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: does not pass -> the DEFAULT is played, mean -1.44%, per scale -1,080 / 360 / -1,440 / 640
+                                   played vs the best other (Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta): within steps (no preference), mean 1.59%, per scale 1,080 / -360 / 1,440 / -640
+  herta_herta_dhpt n3              Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: does not pass -> the DEFAULT is played, mean -0.37%, per scale 0.0 / -280 / -80.0 / 0.0
+                                   played vs the best other (Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=herta): within steps (no preference), mean 0.37%, per scale 0.0 / 280 / 80.0 / 0.0
+sim cache: 0 hits (0 re-checked), 300 simulated
+
+(1) Current builds, each team on each node (best setting):
+  elation                      n1: 40,000 pts (unc. 62,041) [Euphoria + pearl.technique_target=sw] | n2: 40,000 pts (unc. 50,838) [Euphoria + pearl.technique_target=sw] | n3: 38,600 pts [Euphoria + pearl.technique_target=sw]
+  elation_emc                  n1: 40,000 pts (unc. 46,618) [Euphoria] | n2: 40,000 pts (unc. 40,903) [Euphoria] | n3: 35,320 pts [Delirium]
+  herta_anaxa                  n1: 25,960 pts [Delirium + the_herta.aim=most-stacks + policy=base] | n2: 26,000 pts [Delirium + the_herta.aim=most-stacks + policy=base] | n3: 24,240 pts [Delirium + the_herta.aim=most-stacks + policy=base]
+  herta_dhpt                   n1: 26,240 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n2: 25,840 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n3: 24,640 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base]
+  archer_fuxuan                n1: 26,400 pts [Delirium] | n2: 25,720 pts [Delirium] | n3: 24,800 pts [Delirium]
+  archer_hyacine               n1: 27,840 pts [Delirium] | n2: 25,760 pts [Euphoria] | n3: 24,840 pts [Delirium]
+  archer_robin                 n1: 30,000 pts 4 DOWNED [Delirium + policy=base] | n2: 36,800 pts [Delirium + policy=base] | n3: 28,200 pts 2 DOWNED [Delirium + policy=base]
+  archer_rmc                   n1: 25,920 pts 4 DOWNED [Delirium + policy=base] | n2: 33,120 pts [Delirium + policy=n1_video] | n3: 26,120 pts 3 DOWNED [Delirium + policy=base]
+  phainon_dhpt_sunday_sparkle  n1: 26,920 pts [Delirium + dhpt.technique_bondmate=phainon] | n2: 26,880 pts [Delirium + dhpt.technique_bondmate=phainon] | n3: 24,080 pts [Delirium + dhpt.technique_bondmate=phainon]
+  herta_herta                  n1: 26,160 pts [Delirium + the_herta.aim=most-stacks] | n2: 25,840 pts [Delirium + the_herta.aim=most-stacks] | n3: 24,360 pts [Delirium + the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: 25,800 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: 24,480 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: 24,600 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+
+Rosters on current builds (best assignment of each roster):
+  101,604 pts (3 stars + Prismatic, 2,604 above Prismatic)       (26,240+36,800+38,564; game 98,633-104,574 pts)   n1 herta_dhpt, n2 archer_robin, n3 elation
+  101,524 pts (3 stars + Prismatic, 2,524 above Prismatic)       (26,160+36,800+38,564; game 98,555-104,493 pts)   n1 herta_herta, n2 archer_robin, n3 elation
+  101,440 pts (3 stars + Prismatic, 2,440 above Prismatic)       (40,000+36,800+24,640; game 98,456-104,424 pts)   n1 elation_emc, n2 archer_robin, n3 herta_dhpt
+  101,400 pts (3 stars + Prismatic, 2,400 above Prismatic)       (40,000+36,800+24,600; game 98,417-104,383 pts)   n1 elation_emc, n2 archer_robin, n3 herta_herta_dhpt
+  101,400 pts (3 stars + Prismatic, 2,400 above Prismatic)       (40,000+36,800+24,600; game 98,417-104,383 pts)   n1 elation, n2 archer_robin, n3 herta_herta_dhpt
+  101,324 pts (3 stars + Prismatic, 2,324 above Prismatic)       (25,960+36,800+38,564; game 98,359-104,288 pts)   n1 herta_anaxa, n2 archer_robin, n3 elation
+  101,160 pts (3 stars + Prismatic, 2,160 above Prismatic)       (40,000+36,800+24,360; game 98,182-104,138 pts)   n1 elation_emc, n2 archer_robin, n3 herta_herta
+  101,040 pts (3 stars + Prismatic, 2,040 above Prismatic)       (40,000+36,800+24,240; game 98,064-104,016 pts)   n1 elation_emc, n2 archer_robin, n3 herta_anaxa
+  97,924 pts (3 stars, 1,076 short of 99,000)                    (26,240+33,120+38,564; game 95,063-100,784 pts)   n1 herta_dhpt, n2 archer_rmc, n3 elation
+  97,844 pts (3 stars, 1,156 short of 99,000)                    (26,160+33,120+38,564; game 94,985-100,702 pts)   n1 herta_herta, n2 archer_rmc, n3 elation
+  97,760 pts (3 stars, 1,240 short of 99,000)                    (40,000+33,120+24,640; game 94,886-100,634 pts)   n1 elation_emc, n2 archer_rmc, n3 herta_dhpt
+  97,720 pts (3 stars, 1,280 short of 99,000)                    (40,000+33,120+24,600; game 94,847-100,593 pts)   n1 elation_emc, n2 archer_rmc, n3 herta_herta_dhpt
+  not fieldable: elation + elation_emc + herta_anaxa: Yao Guang is in 2 teams of the roster (elation, elation_emc): a character can be fielded once
+  not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
+  not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
+  not fieldable: elation + herta_anaxa + herta_herta: The Herta is in 2 teams of the roster (herta_anaxa, herta_herta): a character can be fielded once
+  not fieldable: elation + herta_anaxa + herta_herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_herta_dhpt): a character can be fielded once
+  not fieldable: elation + herta_dhpt + phainon_dhpt_sunday_sparkle: Dan Heng • Permansor Terrae is in 2 teams of the roster (herta_dhpt, phainon_dhpt_sunday_sparkle): a character can be fielded once
+
+(2) Proxy weights: 1710 probe builds in 65 s
+sim cache: 8 hits (0 re-checked), 24 simulated
+  setting check on the optimized build: elation@n3 x1 pick Euphoria + pearl.technique_target=yaoguang vs the default Euphoria + pearl.technique_target=sw: kept default (mean -0.37%)
+  setting changed on the optimized build: elation_emc@n2 Euphoria -> Delirium
+  setting check on the optimized build: herta_dhpt@n3 x1 pick Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: kept default (mean 0.13%)
+  setting changed on the optimized build: archer_hyacine@n2 Euphoria -> Delirium
+  setting check on the optimized build: archer_rmc@n2 x1 pick Delirium + policy=n1_video vs the default Delirium + policy=base: passed (mean 18.56%)
+  setting check on the optimized build: herta_herta_dhpt@n1 x1 pick Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta vs the default Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: kept default (mean 0.08%)
+    searched 33 team x node entries in 217 s (3516 team builds simulated so far, SPD floor on)
+
+Each team x node optimized on its own (whole account available; current -> optimized [setting]):
+  elation                      n1: 40,000 pts (unc. 62,041) -> 40,000 pts (unc. 62,041) [Euphoria + pearl.technique_target=sw] | n2: 40,000 pts (unc. 50,838) -> 40,000 pts (unc. 50,838) [Euphoria + pearl.technique_target=sw] | n3: 38,600 pts -> 39,280 pts [Euphoria + pearl.technique_target=sw]
+  elation_emc                  n1: 40,000 pts (unc. 46,618) -> 40,000 pts (unc. 46,618) [Euphoria] | n2: 40,000 pts (unc. 40,145) -> 40,000 pts (unc. 41,650) [Delirium] | n3: 35,320 pts -> 37,920 pts [Delirium]
+  herta_anaxa                  n1: 25,960 pts -> 26,320 pts [Delirium + the_herta.aim=most-stacks + policy=base] | n2: 26,000 pts -> 26,000 pts [Delirium + the_herta.aim=most-stacks + policy=base] | n3: 24,240 pts -> 24,440 pts [Delirium + the_herta.aim=most-stacks + policy=base]
+  herta_dhpt                   n1: 26,240 pts -> 27,040 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n2: 25,840 pts -> 26,080 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n3: 24,640 pts -> 24,640 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base]
+  archer_fuxuan                n1: 26,400 pts -> 29,760 pts [Delirium] | n2: 25,720 pts -> 29,160 pts [Delirium] | n3: 24,800 pts -> 25,040 pts [Delirium]
+  archer_hyacine               n1: 27,840 pts -> 29,400 pts [Delirium] | n2: 25,560 pts -> 28,400 pts [Delirium] | n3: 24,840 pts -> 25,120 pts [Delirium]
+  archer_robin                 n1: 30,000 pts 4 DOWNED -> 31,960 pts 4 DOWNED [Delirium + policy=base] | n2: 36,800 pts -> 37,920 pts [Delirium + policy=base] | n3: 28,200 pts 2 DOWNED -> 31,280 pts 1 DOWNED [Delirium + policy=base]
+  archer_rmc                   n1: 25,920 pts 4 DOWNED -> 31,600 pts 4 DOWNED [Delirium + policy=base] | n2: 33,120 pts -> 35,800 pts [Delirium + policy=n1_video] | n3: 26,120 pts 3 DOWNED -> 27,640 pts 1 DOWNED [Delirium + policy=base]
+  phainon_dhpt_sunday_sparkle  n1: 26,920 pts -> 27,440 pts [Delirium + dhpt.technique_bondmate=phainon] | n2: 26,880 pts -> 26,880 pts [Delirium + dhpt.technique_bondmate=phainon] | n3: 24,080 pts -> 24,080 pts [Delirium + dhpt.technique_bondmate=phainon]
+  herta_herta                  n1: 26,160 pts -> 26,440 pts [Delirium + the_herta.aim=most-stacks] | n2: 25,840 pts -> 25,840 pts [Delirium + the_herta.aim=most-stacks] | n3: 24,360 pts -> 24,840 pts [Delirium + the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: 25,800 pts -> 27,000 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: 24,480 pts -> 25,960 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: 24,600 pts -> 24,720 pts [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+
+Rosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):
+  104,043 pts (3 stars + Prismatic, 5,043 above Prismatic)       (27,040+37,920+39,083; game 101,003-107,083 pts)   n1 herta_dhpt, n2 archer_robin, n3 elation
+  104,003 pts (3 stars + Prismatic, 5,003 above Prismatic)       (27,000+37,920+39,083; game 100,964-107,042 pts)   n1 herta_herta_dhpt, n2 archer_robin, n3 elation
+  103,443 pts (3 stars + Prismatic, 4,443 above Prismatic)       (26,440+37,920+39,083; game 100,416-106,470 pts)   n1 herta_herta, n2 archer_robin, n3 elation
+  103,323 pts (3 stars + Prismatic, 4,323 above Prismatic)       (26,320+37,920+39,083; game 100,299-106,347 pts)   n1 herta_anaxa, n2 archer_robin, n3 elation
+  102,880 pts (3 stars + Prismatic, 3,880 above Prismatic)       (27,040+37,920+37,920; game 99,877-105,883 pts)   n1 herta_dhpt, n2 archer_robin, n3 elation_emc
+  102,840 pts (3 stars + Prismatic, 3,840 above Prismatic)       (27,000+37,920+37,920; game 99,838-105,842 pts)   n1 herta_herta_dhpt, n2 archer_robin, n3 elation_emc
+  102,760 pts (3 stars + Prismatic, 3,760 above Prismatic)       (40,000+37,920+24,840; game 99,737-105,783 pts)   n1 elation_emc, n2 archer_robin, n3 herta_herta
+  102,360 pts (3 stars + Prismatic, 3,360 above Prismatic)       (40,000+37,920+24,440; game 99,345-105,375 pts)   n1 elation_emc, n2 archer_robin, n3 herta_anaxa
+  101,923 pts (3 stars + Prismatic, 2,923 above Prismatic)       (27,040+35,800+39,083; game 98,948-104,898 pts)   n1 herta_dhpt, n2 archer_rmc, n3 elation
+  101,883 pts (3 stars + Prismatic, 2,883 above Prismatic)       (27,000+35,800+39,083; game 98,909-104,857 pts)   n1 herta_herta_dhpt, n2 archer_rmc, n3 elation
+  101,323 pts (3 stars + Prismatic, 2,323 above Prismatic)       (26,440+35,800+39,083; game 98,362-104,285 pts)   n1 herta_herta, n2 archer_rmc, n3 elation
+  101,203 pts (3 stars + Prismatic, 2,203 above Prismatic)       (26,320+35,800+39,083; game 98,244-104,162 pts)   n1 herta_anaxa, n2 archer_rmc, n3 elation
+
+(3) Joint re-optimization of 4 rosters (relics exclusive inside each roster), SPD floor, then phase B without it
+    139 s
+sim cache: 36 hits (0 re-checked), 174 simulated
+
+(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (34 s)
+
+==============================================================================================================
+Roster node 1: archer_fuxuan [Delirium], node 2: herta_anaxa [Delirium + the_herta.aim=most-stacks + policy=base], node 3: elation [Euphoria + pearl.technique_target=sw]
+==============================================================================================================
+                                 node 1: archer_fuxuan    node 2: herta_anaxa      node 3: elation         
+  current builds                 26,400 pts               26,000 pts               38,600 pts               total 90,964 pts (3 stars, 8,036 short of 99,000)
+  merged team-by-team optima     29,760 pts               26,000 pts               36,800 pts               total 92,560 pts (3 stars, 6,440 short of 99,000)
+  joint, SPD floor (recommended) 29,760 pts               26,000 pts               38,760 pts               total 94,457 pts (3 stars, 4,543 short of 99,000)
+  + SPD-lowering moves           29,760 pts               26,000 pts               40,000 pts               total 95,260 pts (3 stars, 3,740 short of 99,000)
+  error bars: current game 88,290-93,638 pts; recommended game 91,692-97,223 pts
+  build verdict: RECOMMEND: gain 5.4% of the changed nodes; relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: archer_fuxuan, elation)
+  relic conflicts resolved at the joint start: elation/yaoguang Link Rope wanted 23393, got 9891
+  search: 348 builds (converged, 2 passes), phase B 300 builds (budget)
+
+Benefit check (each move undone; roster points lost per HP scale; 26 builds):
+  KEPT     elation/yaoguang Link Rope 23393→17648 + archer_fuxuan/sparkle Link Rope 4537→23393: mean 2.03%, per scale 3,230 / 3,561 / 1,614 / 1,561 / -720
+  KEPT     archer_fuxuan/sparkle Head 13450→3342: mean 3.04%, per scale 3,560 / 3,480 / 3,320 / 1,720 / 1,680
+  DROPPED  elation/yaoguang Head 25265→22311: mean 0.13%, per scale -37.2 / 0.0 / 803 / -310 / 160
+  DROPPED  elation/sparxie Hands 22500→18423: mean 0.25%, per scale 74.8 / 39.5 / 460 / 32.7 / 520
+  DROPPED  elation/sparxie Head 21401→18872: mean 0.11%, per scale 116 / -673 / -460 / 352 / 1,120
+  DROPPED  elation/yaoguang Planar Sphere 23653→24372: mean -0.06%, per scale 39.5 / 31.4 / 0.0 / -480 / 120
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.04%  elation/sparxie: Planar Sphere: 27111 -> 12802 (Arcadia of Woven Dreams)   [below 0.5%]
+           elation/sparxie Planar Sphere 27111→12802
+   +0.48%  elation/sparxie: planar Tengoku@Livestream (unworn pieces)   [below 0.5%]
+           elation/sparxie Planar Sphere 12802→27111; elation/sparxie Link Rope 12801→25608
+   +0.56%  elation/yaoguang: Head: 25265 -> 22311 (Diviner of Distant Reach)
+           elation/yaoguang Head 25265→22311   [elation/yaoguang SPD 195.3→199.9]
+   +0.09%  elation/yaoguang: Feet: 17911 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Feet 17911→18471
+   +0.04%  elation/yaoguang: Planar Sphere: 23653 -> 24372 (Sprightly Vonwacq)   [below 0.5%]
+           elation/yaoguang Planar Sphere 23653→24372   [elation/yaoguang SPD 199.9→199.3]
+   +1.69%  elation/yaoguang: Link Rope: 9891 -> 17648 (Lushaka, the Sunken Seas)
+           elation/yaoguang Link Rope 9891→17648   [elation/yaoguang SPD 199.3→193.5]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): elation/yaoguang Feet 18471→17911
+
+Recommended relics (* = changed from the account now):
+  archer_fuxuan/archer (Archer) — unchanged
+  archer_fuxuan/rin (Rin Tohsaka) — unchanged
+  archer_fuxuan/sparkle (Sparkle)
+    * Head            3342  Sacerdos' Relived Ordeal · HP 705.6 · +15 · DEF 57.2, ATK% 4.3, DEF% 4.9, SPD 6.3   (unequipped)
+      Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9
+      Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6
+      Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
+      Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5
+    * Link Rope      23393  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · SPD 7.2, CD 11.0, RES 8.2, HP 38.1   (from elation/yaoguang)
+  archer_fuxuan/fuxuan (Fu Xuan) — unchanged
+  herta_anaxa/the_herta (The Herta) — unchanged
+  herta_anaxa/anaxa (Anaxa) — unchanged
+  herta_anaxa/tribbie (Tribbie) — unchanged
+  herta_anaxa/hyacine (Hyacine) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang)
+      Head           25265  Diviner of Distant Reach · HP 705.6 · +15 · DEF 21.2, CD 29.2, RES 3.9, BE 11.0
+      Hands          24113  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 16.9, HP% 4.3, SPD 11.5, RES 7.8
+      Body           25381  Diviner of Distant Reach · CRIT Rate 32.4 · +15 · ATK 21.2, SPD 6.9, CD 5.8, RES 11.2
+      Feet           17911  Diviner of Distant Reach · SPD 25.0 · +15 · HP 33.9, DEF 55.0, ATK% 3.5, CD 23.3
+      Planar Sphere  23653  Sprightly Vonwacq · ATK% 43.2 · +15 · DEF% 4.9, EHR 3.5, BE 18.1, SPD 7.5
+    * Link Rope      17648  Lushaka, the Sunken Seas · Energy Regeneration Rate 19.4 · +15 · ATK 21.2, DEF 21.2, SPD 4.3, RES 15.1   (worn by Ruan Mei now)
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  Sparkle — re-run: node ../relics/dist/predict.js --char "1306" --equip 3342,23393
+    HP                                     5080  →  5016
+    ATK                                    1394  →  1357
+    DEF                                    1155  →  1215
+    SPD                     170  (exact 170.15)  →  173  (exact 173.85)
+    CRIT Rate             22.1%  (exact 22.172)  →  16.3%  (exact 16.340)
+    CRIT DMG            174.4%  (exact 174.440)  →  167.9%  (exact 167.960)
+    Break Effect          70.6%  (exact 70.632)  →  5.8%  (exact 5.832)
+    Energy Regen            0.0%  (exact 0.000)  →  24.4%  (exact 24.439)
+  Yao Guang — re-run: node ../relics/dist/predict.js --char "1502" --equip 17648
+    HP                                     3177  →  3139
+    ATK                                    1833  →  1854
+    DEF                                    1334  →  1355
+    SPD                     192  (exact 192.37)  →  189  (exact 189.47)
+    CRIT DMG            119.3%  (exact 119.336)  →  108.3%  (exact 108.320)
+    Effect RES            31.1%  (exact 31.104)  →  38.0%  (exact 38.016)
+    Energy Regen          24.4%  (exact 24.439)  →  19.4%  (exact 19.439)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  elation/sparxie: Head 21401→18872; Hands 22500→18423   [SPD 146.13 → 146.13]
+  elation/yaoguang: Head 25265→22311; Planar Sphere 23653→24372   [SPD 189.47 → 193.47]
+
+Flags:
+  - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
+  - elation/yaoguang: SPD drops 192.37 → 189.47
+  - elation/yaoguang: uses relic(s) 17648 now worn outside the roster — fine with loadouts, but those characters lose them in any roster that fields both
+
+==============================================================================================================
+Roster node 1: herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base], node 2: archer_robin [Delirium + policy=base], node 3: elation [Euphoria + pearl.technique_target=sw]
+==============================================================================================================
+                                 node 1: herta_dhpt       node 2: archer_robin     node 3: elation         
+  current builds                 26,240 pts               36,800 pts               38,600 pts               total 101,604 pts (3 stars + Prismatic, 2,604 above Prismatic)
+  merged team-by-team optima     27,040 pts               37,920 pts               39,280 pts               total 104,043 pts (3 stars + Prismatic, 5,043 above Prismatic)
+  joint, SPD floor (recommended) 26,240 pts               36,800 pts               38,600 pts               total 101,604 pts (3 stars + Prismatic, 2,604 above Prismatic)
+  + SPD-lowering moves           26,960 pts               38,240 pts               39,960 pts               total 104,677 pts (3 stars + Prismatic, 5,677 above Prismatic)
+  error bars: current game 98,633-104,574 pts; recommended game 98,633-104,574 pts
+  build verdict: no change (teams changed: none)
+  search: 173 builds (converged, 1 passes), phase B 300 builds (budget)
+
+Benefit check (each move undone; roster points lost per HP scale; 21 builds):
+  DROPPED  elation/sparxie Link Rope 25608→12801: mean -0.24%, per scale -743 / -132 / 452 / -70.3 / -694
+  DROPPED  archer_robin/archer Head 28959→31545: mean 0.15%, per scale 4,080 / 1,160 / 1,120 / -1,084 / -4,750
+  DROPPED  elation/sparxie Head 21401→18872: mean 0.17%, per scale 710 / 32.3 / 33.6 / 34.9 / 35.4
+  DROPPED  elation/sparxie Hands 22500→18423: mean 0.03%, per scale 0.0 / -303 / 34.0 / -137 / 579
+  DROPPED  herta_dhpt/the_herta Head 11649→11000: mean 0.44%, per scale -200 / 960 / 800 / -320 / 1,000
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+  (none)
+
+Recommended relics (* = changed from the account now):
+  herta_dhpt/the_herta (The Herta) — unchanged
+  herta_dhpt/anaxa (Anaxa) — unchanged
+  herta_dhpt/tribbie (Tribbie) — unchanged
+  herta_dhpt/dhpt (Dan Heng • Permansor Terrae) — unchanged
+  archer_robin/archer (Archer) — unchanged
+  archer_robin/rin (Rin Tohsaka) — unchanged
+  archer_robin/sparkle (Sparkle) — unchanged
+  archer_robin/robin (Robin) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  (nothing changes)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  herta_dhpt/the_herta: Head 11649→11000   [SPD 104.00 → 108.90]
+  herta_dhpt/anaxa: Body 22875→27592; Link Rope 5993→20323   [SPD 147.03 → 140.13]
+  archer_robin/archer: Head 28959→31545   [SPD 132.33 → 132.33]
+  archer_robin/rin: Head 28203→8075; Hands 28181→22956; Body 27592→22875; Feet 28136→7027   [SPD 143.13 → 108.90]
+  elation/sparxie: Head 21401→18872; Hands 22500→18423; Body 18977→21565; Feet 18689→18437; Link Rope 25608→12801   [SPD 146.13 → 116.20]
+
+Flags:
+  - (none)
+
+==============================================================================================================
+Roster node 1: herta_herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta], node 2: archer_robin [Delirium + policy=base], node 3: elation [Euphoria + pearl.technique_target=sw]
+==============================================================================================================
+                                 node 1: herta_herta_dhpt node 2: archer_robin     node 3: elation         
+  current builds                 25,800 pts               36,800 pts               38,600 pts               total 101,164 pts (3 stars + Prismatic, 2,164 above Prismatic)
+  merged team-by-team optima     27,000 pts               37,920 pts               39,280 pts               total 104,003 pts (3 stars + Prismatic, 5,003 above Prismatic)
+  joint, SPD floor (recommended) 25,800 pts               36,800 pts               38,600 pts               total 101,164 pts (3 stars + Prismatic, 2,164 above Prismatic)
+  + SPD-lowering moves           27,000 pts               38,240 pts               39,960 pts               total 104,717 pts (3 stars + Prismatic, 5,717 above Prismatic)
+  error bars: current game 98,203-104,125 pts; recommended game 98,203-104,125 pts
+  build verdict: no change (teams changed: none)
+  search: 214 builds (converged, 1 passes), phase B 300 builds (budget)
+
+Benefit check (each move undone; roster points lost per HP scale; 36 builds):
+  DROPPED  elation/sparxie Link Rope 25608→12801: mean -0.24%, per scale -743 / -132 / 452 / -70.3 / -694
+  DROPPED  archer_robin/archer Head 28959→31545: mean 0.16%, per scale 4,080 / 1,160 / 1,120 / -1,084 / -4,750
+  DROPPED  elation/sparxie Head 21401→18872: mean 0.17%, per scale 710 / 32.3 / 33.6 / 34.9 / 35.4
+  DROPPED  elation/sparxie Hands 22500→18423: mean 0.03%, per scale 0.0 / -303 / 34.0 / -137 / 579
+  DROPPED  herta_herta_dhpt/herta Head 5468→16511: mean 0.45%, per scale 1,120 / 840 / 200 / -520 / 560
+  DROPPED  herta_herta_dhpt/the_herta Hands 5364→10980: mean -0.15%, per scale -1,160 / -880 / 600 / 760 / 0.0
+  DROPPED  herta_herta_dhpt/the_herta Head 11649→24051: mean 0.58%, per scale 1,040 / 1,080 / 400 / 0.0 / 360
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+  (none)
+
+Recommended relics (* = changed from the account now):
+  herta_herta_dhpt/the_herta (The Herta) — unchanged
+  herta_herta_dhpt/herta (Herta) — unchanged
+  herta_herta_dhpt/tribbie (Tribbie) — unchanged
+  herta_herta_dhpt/dhpt (Dan Heng • Permansor Terrae) — unchanged
+  archer_robin/archer (Archer) — unchanged
+  archer_robin/rin (Rin Tohsaka) — unchanged
+  archer_robin/sparkle (Sparkle) — unchanged
+  archer_robin/robin (Robin) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  (nothing changes)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  herta_herta_dhpt/the_herta: Head 11649→24051; Hands 5364→10980   [SPD 104.00 → 117.50]
+  herta_herta_dhpt/herta: Head 5468→16511   [SPD 109.80 → 116.70]
+  archer_robin/archer: Head 28959→31545   [SPD 132.33 → 132.33]
+  archer_robin/rin: Head 28203→8075; Hands 28181→22956; Body 27592→22875; Feet 28136→7027   [SPD 143.13 → 108.90]
+  elation/sparxie: Head 21401→18872; Hands 22500→18423; Body 18977→21565; Feet 18689→18437; Link Rope 25608→12801   [SPD 146.13 → 116.20]
+
+Flags:
+  - (none)
+
+==============================================================================================================
+Roster node 1: herta_herta [Delirium + the_herta.aim=most-stacks], node 2: archer_robin [Delirium + policy=base], node 3: elation [Euphoria + pearl.technique_target=sw]
+==============================================================================================================
+                                 node 1: herta_herta      node 2: archer_robin     node 3: elation         
+  current builds                 26,160 pts               36,800 pts               38,600 pts               total 101,524 pts (3 stars + Prismatic, 2,524 above Prismatic)
+  merged team-by-team optima     26,440 pts               37,920 pts               39,280 pts               total 103,443 pts (3 stars + Prismatic, 4,443 above Prismatic)
+  joint, SPD floor (recommended) 26,160 pts               36,800 pts               38,600 pts               total 101,524 pts (3 stars + Prismatic, 2,524 above Prismatic)
+  + SPD-lowering moves           26,960 pts               38,240 pts               39,960 pts               total 104,677 pts (3 stars + Prismatic, 5,677 above Prismatic)
+  error bars: current game 98,555-104,493 pts; recommended game 98,555-104,493 pts
+  build verdict: no change (teams changed: none)
+  search: 193 builds (converged, 1 passes), phase B 300 builds (budget)
+
+Benefit check (each move undone; roster points lost per HP scale; 28 builds):
+  DROPPED  elation/sparxie Link Rope 25608→12801: mean -0.24%, per scale -743 / -132 / 452 / -70.3 / -694
+  DROPPED  herta_herta/the_herta Feet 16004→12799: mean -0.11%, per scale 40.0 / -80.0 / 320 / 120 / -960
+  DROPPED  archer_robin/archer Head 28959→31545: mean 0.15%, per scale 4,080 / 1,160 / 1,120 / -1,084 / -4,750
+  DROPPED  elation/sparxie Head 21401→18872: mean 0.17%, per scale 710 / 32.3 / 33.6 / 34.9 / 35.4
+  DROPPED  elation/sparxie Hands 22500→18423: mean 0.03%, per scale 0.0 / -303 / 34.0 / -137 / 579
+  DROPPED  herta_herta/herta Hands 2756→18080: mean 0.32%, per scale -80.0 / 1,000 / -40.0 / -80.0 / 840
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+  (none)
+
+Recommended relics (* = changed from the account now):
+  herta_herta/the_herta (The Herta) — unchanged
+  herta_herta/herta (Herta) — unchanged
+  herta_herta/tribbie (Tribbie) — unchanged
+  herta_herta/hyacine (Hyacine) — unchanged
+  archer_robin/archer (Archer) — unchanged
+  archer_robin/rin (Rin Tohsaka) — unchanged
+  archer_robin/sparkle (Sparkle) — unchanged
+  archer_robin/robin (Robin) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  (nothing changes)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  herta_herta/the_herta: Feet 16004→12799   [SPD 104.00 → 104.00]
+  herta_herta/herta: Hands 2756→18080   [SPD 109.80 → 115.00]
+  herta_herta/hyacine: Feet 25752→16520   [SPD 176.03 → 176.00]
+  archer_robin/archer: Head 28959→31545   [SPD 132.33 → 132.33]
+  archer_robin/rin: Head 28203→8075; Hands 28181→22956; Body 27592→22875; Feet 28136→7027   [SPD 143.13 → 108.90]
+  elation/sparxie: Head 21401→18872; Hands 22500→18423; Body 18977→21565; Feet 18689→18437; Link Rope 25608→12801   [SPD 146.13 → 116.20]
+
+Flags:
+  - (none)
+
+==============================================================================================================
+Summary (recommended = joint, SPD floor; per node and total; points)
+  herta_dhpt / archer_robin / elation                              now 26,240+36,800+38,564 = 101,604 recommended 26,240+36,800+38,564 = 101,604 +SPD-lowering 26,960+38,237+39,480 = 104,677
+  herta_herta / archer_robin / elation                             now 26,160+36,800+38,564 = 101,524 recommended 26,160+36,800+38,564 = 101,524 +SPD-lowering 26,960+38,237+39,480 = 104,677
+  herta_herta_dhpt / archer_robin / elation                        now 25,800+36,800+38,564 = 101,164 recommended 25,800+36,800+38,564 = 101,164 +SPD-lowering 27,000+38,237+39,480 = 104,717
+  archer_fuxuan / herta_anaxa / elation                            now 26,400+26,000+38,564 = 90,964 recommended 29,760+26,000+38,697 = 94,457 +SPD-lowering 29,760+26,000+39,500 = 95,260   <- current roster
+      recommended build lowers SPD vs the account for: elation/yaoguang 192.4->189.5
+
+Against the current roster on current builds (90,964 pts (3 stars, 8,036 short of 99,000)):
+  herta_dhpt / archer_robin / elation                              101,604 pts (3 stars + Prismatic, 2,604 above Prismatic): RECOMMEND: gain 20.3% of the changed nodes vs bar 5.6% (2 node(s) swapped: n1 archer_fuxuan->herta_dhpt, n2 herta_anaxa->archer_robin, bars in quadrature) [unvalidated bar]
+  herta_herta / archer_robin / elation                             101,524 pts (3 stars + Prismatic, 2,524 above Prismatic): RECOMMEND: gain 20.2% of the changed nodes vs bar 5.6% (2 node(s) swapped: n1 archer_fuxuan->herta_herta, n2 herta_anaxa->archer_robin, bars in quadrature) [unvalidated bar]
+  herta_herta_dhpt / archer_robin / elation                        101,164 pts (3 stars + Prismatic, 2,164 above Prismatic): RECOMMEND: gain 19.5% of the changed nodes vs bar 5.6% (2 node(s) swapped: n1 archer_fuxuan->herta_herta_dhpt, n2 herta_anaxa->archer_robin, bars in quadrature) [unvalidated bar]
+  archer_fuxuan / herta_anaxa / elation                            94,457 pts (3 stars, 4,543 short of 99,000): RECOMMEND: gain 5.4% of the changed nodes; relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar
+
+6707 sims, 495 s wall, 15.4 sims/s on 10 workers
+sim cache: 118 hits (0 re-checked), 6589 simulated
+wrote runs/starward-pf-2028-4-f11.json
