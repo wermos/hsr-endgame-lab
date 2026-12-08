@@ -92,6 +92,7 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
    and note her Energy before and after one Follow-Up (HE2: +5 per hit).
 
 ## Not urgent
+- **TG1 Tengoku@Livestream timing (ledger 106):** in an Archer turn that starts with Tengoku off, Skills 1-3 on one broken target: NouSR gives the +32% to the Skill whose Skill Point use takes the turn to 3; the AS node 2 recording suggests it comes one Skill later (240,521 -> 338,922 = x1.409 vs the kernel's x1.332 stack step). Predicted ratios if the recording is right: Skill 2 / Skill 1 = x1.497, Skill 3 / Skill 2 = x1.406. Any Archer + Tengoku clip with damage numbers answers it.
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
   edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
   compared with their own bounce. Any recording of The Herta in PF / MoC may contain one; just mention it.

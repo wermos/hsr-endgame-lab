@@ -474,11 +474,12 @@ export interface ErrorBar { lo: number, hi: number, unit: 'cycles' | 'relative',
 /**
  * Apocalyptic Shadow bars per node (user, 2026-12-06: the bar reflects how far each boss's model is trusted; set from the anchors,
  * narrowed only by new recordings). AS 3022/3023: node 1 Conductor +0.7% (Elation run, ledger 56), node 2 Guide -9.8%
- * (Archer + Hyacine run, ledger 56, open AS9), node 3 Silver Knight no anchor.
+ * (Archer + Hyacine run, ledger 56; after the Steadfast fix, ledger 105, re-anchored on the recording's targeting: -7.6%,
+ * ledger 106), node 3 Silver Knight no anchor.
  */
 export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   1: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 1 +-5% (anchor +0.7%, ledger 56)' },
-  2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: false, note: 'AS node 2 UNSUPPORTED: the -9.8% anchor broke with the Steadfast fix (ledger 105; recorded run 3,293 vs sim 1,265, open: framework/validation/as-n2-gap.md); nominal +-10%' },
+  2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -7.6%: sim 3,042 vs game 3,293 with the targeting of the recording, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106)' },
   3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'AS node 3 unanchored: nominal +-5%' },
 }
 /**

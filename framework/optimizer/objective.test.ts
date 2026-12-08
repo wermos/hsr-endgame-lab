@@ -272,7 +272,7 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.deepEqual([errorBar('moc', 'elation', 2).lo, errorBar('moc', 'elation', 2).hi], [-2, 0])
   assert.equal(errorBar('moc', 'archer_fuxuan').validated, false)
   assert.equal(barWidth(errorBar('as', 'elation', 1)), 0.05, 'AS node 1: +-5%')
-  assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -9.8%)')
+  assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -7.6%, ledger 106)')
   assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 unanchored')
   assert.equal(barWidth(errorBar('as', 'elation')), 0.10, 'AS without a node: the widest node bar')
   // Review-harsh F-05: the width is the boss's, "validated" only for the team the anchor recorded.
@@ -280,7 +280,8 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(errorBar('as', 'herta_anaxa', 1).validated, false, 'AS node 1 on another team: borrowed, not validated')
   assert.equal(barWidth(errorBar('as', 'herta_anaxa', 1)), 0.05, 'AS node 1 on another team: same width')
   assert.match(errorBar('as', 'herta_anaxa', 1).note, /applied to herta_anaxa \(anchor team elation\)/)
-  assert.equal(errorBar('as', 'archer_hyacine', 2).validated, false, 'AS node 2: unsupported since ledger 105, even for its anchor team')
+  assert.equal(errorBar('as', 'archer_hyacine', 2).validated, true, 'AS node 2: re-anchored on the recording targeting (ledger 106)')
+  assert.equal(errorBar('as', 'herta_anaxa', 2).validated, false, 'AS node 2 on another team: borrowed, not validated')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF is unvalidated')
 })
 
