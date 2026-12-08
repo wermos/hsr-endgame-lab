@@ -136,6 +136,8 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
 - **X1. Fully green.** `npm test`, `npm run typecheck` and `npm run build` in `tools/nousr`, and the framework's
   `node --test` files (`framework/optimizer/*.test.ts`, `framework/relics/*.test.ts`) pass. No "known failures"; a skip
   needs a reason in the test (e.g. the data folder is absent). *Why: a tolerated failure hides the next one.*
+  **One command runs the whole gate: `node framework/check.mjs`** (`--fast` = typecheck + all tests; `--no-build` while a
+  detached optimizer run is going; `--list` for the steps). Paste its final "Gate" line into the commit message (standards S1).
 - **X2. Compare the failing set, not the count.** If anything fails, list failing test names before and after your
   change; a different failure under the same total is a regression. *Why: counts mask swaps.*
 - **X3. Flakiness:** integration tests can time out when several full suites run at once. Rerun the failing file alone:
@@ -265,7 +267,8 @@ as verified.
 - [ ] The expected behaviour was written from game text / data before the code was read or changed (T1, K1).
 - [ ] For a bug: a test failed before the fix and passes after (X4).
 - [ ] New tests are mutation-checked; "x/y caught" is in the commit (X5).
-- [ ] `npm run typecheck`, `npm test`, `npm run build` (NouSR) and the framework `node --test` files pass; failing sets
+- [ ] `node framework/check.mjs` passes (NouSR typecheck / tests / build, the framework bundles and `node --test` files, the
+      generator `--check`s, `run.cjs --check`), or each failing step is explained; failing sets
       compared if anything failed (X1, X2).
 - [ ] Generators `--check` and `run.cjs --check` show no diff, or every diff is explained (D4, X7).
 - [ ] Headers, `IN-GAME CHECK`s, `NOT MODELLED`, assumptions, ledger rows and docs (DESIGN.md "local fork" sections,

@@ -2,6 +2,7 @@
 
 Your Reliquary Archiver export (`..\archive_output-*.json`, newest file is used) feeds the simulators in `..\tools`.
 **New endgame period (MoC / PF / AS)? Follow [`endgame/new-reset.md`](endgame/new-reset.md).**
+**Before a commit: `node framework/check.mjs`** (the whole gate; `--fast` for typecheck + tests only).
 
 ## Layout
 
