@@ -1,6 +1,6 @@
 {
   "id": "moc1036-n3-herta-dhpt-clear",
-  "ledger": "ledger 76, 82, 84, 94",
+  "ledger": "ledger 76, 82, 84, 94, 123, 124",
   "source": "user recording J3 `2026.12.07 - 01.44.18.52`, results screen \"Node 3: Cycles Used 10\"",
   "scenario": "framework/nousr/herta-dhpt-moc12-node3.scenario.json",
   "team": "herta_dhpt",
@@ -15,7 +15,7 @@
     0
   ],
   "status": "gap",
-  "gap_reason": "The sim clears 2 cycles late since the TL2 / TL3 fix (ledger 94: a ~2 AV ordering shift around The Herta's layer break snowballs through the break windows); enemy actions 29 vs ~60 in the game (ledger 76), open.",
+  "gap_reason": "The sim clears 2 cycles late (13 vs 11 on NouSR herta-dhpt-n3 with hsr-framework and judge-n3 merged; 14 without this branch's kit fixes, outside the bound). Enemy actions are not the cause (ledger 123: 97 sim actions, per-AV rates Judge 0.039 vs game 0.032, Pheasants 0.026 vs 0.021; the 29 vs ~60 of ledger 76 no longer holds). Phase 1 and the phase change match the recording (+255 AV vs ~+253 after the wave start); the whole gap is in phase 2: the Judge's first break 168 AV after the phase change (game ~132), its second revive to kill 155 AV (game ~38, inside the second break window; the sim's window ends first). Ultimate timing and ordering (ledger 94) drive it; no enemy-model error found.",
   "gap_bound": [
     0,
     2
