@@ -219,8 +219,10 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
 - **Gi5. No absolute paths or personal details** (home folder, user name, UID) in committed files; outputs record
   repo-relative paths. Check: `git grep -nI -E "C:[\\/]+[U]sers|[A]ppData"` is empty (the brackets keep this line
   from matching itself). *Why: the repository will be public.*
-- **Gi6. Commit message:** a summary line; a body with what changed and why, ledger / assumption / audit ids, tests
-  added, "Mutations x/y", the suite count, and the NouSR commit for a parent commit; then the attribution trailer the
+- **Gi6. Commit message:** a summary line starting with an area prefix (user, 2026-12-08, standards S8): `engine:`,
+  `kit(<name>):`, `stages:`, `data:`, `optimizer:`, `relics:`, `validation:`, `runs:`, `tooling:`, `docs:`, or
+  `merge(<branch>):`, so `git log --grep "^kit(herta)"` finds an area across both repositories; a body with what
+  changed and why, ledger / assumption / audit ids, tests added, "Mutations x/y", the suite count, and the NouSR commit for a parent commit; then the attribution trailer the
   session specifies. *Why: the log is the project's changelog (NouSR's own commits are the model).*
 - **Gi7. No rewriting shared history** (amend, rebase, force) and `git diff --check` is clean before a commit. *Why:
   history is a record; whitespace and conflict markers slip in on this machine (M5).*
