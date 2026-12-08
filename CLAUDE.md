@@ -31,10 +31,12 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   values are flagged (a node 2 targeting search is a follow-up).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). With Node 2 = 1 and Node 3 = 10 in game: 11, full stars. Test plan Session J.
-- Runs 2026-12-08 on NouSR 8d16338, before the Phainon fixes (AS advice that fields Phainon is provisional until rerun; `framework/optimizer/runs/*-2026-12-08.*`, ledger 111): MoC no Starward change (P46 is
-  the plan); PF swap nodes 1-2, The Herta / Anaxa / Tribbie / DHPT on Node 1 (P48, 101,604); AS EMC team / The Herta + Anaxa /
-  Phainon (P45, 10,412); no relic changes; level nothing; Recon: no target worth it yet; farm planar Smelted Heart (tiny);
-  set ceiling: keep every set, Pearl re-equips her owned Vonwacq rope (P43).
+- Runs 2026-12-09 on NouSR 2bf378e (all fixes through the memosprite kill energy; farm not rerun; `framework/optimizer/runs/*-2026-12-09.*`
+  and `starward-*`, ledger 131): MoC no Starward change (P46 is the plan); PF The Herta / Anaxa / Tribbie / DHPT on Node 1, Archer +
+  Robin, Elation (102,540); AS EMC team / The Herta + Anaxa / Phainon (10,424); no relic moves; level 10712 (Scholar SPD Feet, Pela)
+  for Hyacine flagged, value all from MoC n3 (already cleared; noisy node); Recon best 1.05 +- 0.43 bars (The Herta 60 / Pearl 40 /
+  Fu Xuan 20 boxes; was 0.03: re-check before ~12-20); set ceiling: keep every set, Tribbie re-equips her owned BananAmusement Park
+  (+0.68 bars). Farm (2026-12-08): planar Smelted Heart (tiny).
 - Standards (user, 2026-12-08): adopted S1 (`framework/check.mjs`), S3 (anchors as checks, incl. showcase clears), S5, S7
   (`failure-classes.md`), S8 (area prefix in commit subjects), S9 (`framework/validation/briefs/`), S10, S11, this split; S2 (CI)
   left out for now; S6 waits for a reset; S13 later (`framework/endgame/standards-proposals-2026-12.md`).

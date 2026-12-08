@@ -1,0 +1,93 @@
+Upgrade planner — PROVISIONAL (engine still changing); PF points counted uncapped; MoC counted av; noise rule mean > 2 x SE; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json
+MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_fuxuan, n2 elation [pearl.technique_target=sw], n3 herta_anaxa [the_herta.aim=most-stacks + policy=base] on current builds; node values at scale 1: 475.5 AV, 348.5 AV, 1706.2 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=yaoguang] on the recommended build; node values at scale 1: 26880 pts, 36800 pts, 40000 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3806 pts, 3211 pts, 3407 pts
+  settings MOC n2 elation: pearl.technique_target=sw <- baseline | pearl.technique_target=yaoguang | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n3 herta_anaxa: the_herta.aim=most-stacks + policy=base <- baseline | the_herta.aim=most-stacks + policy=sp_reserve | the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 herta_dhpt: Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n2 archer_robin: Delirium + policy=base <- baseline | Riddle Fanatic + policy=base | Euphoria + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n3 elation: Euphoria + pearl.technique_target=yaoguang <- baseline | Euphoria + pearl.technique_target=sw | Euphoria + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n1 elation_emc: Demon City's Collapse <- baseline | Magic Time | Empire of Wealth (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve <- baseline | Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve | Unstoppable Momentum + the_herta.aim=most-stacks + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n3 phainon_dhpt_sunday_sparkle: Land of Fertility + dhpt.technique_bondmate=phainon <- baseline | Literary Brilliance + dhpt.technique_bondmate=phainon | Beaming Bliss + dhpt.technique_bondmate=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_fuxuan: jitter 19.6 AV; detectable gain 24.8 AV at 5 scales vs the 1% bar 25.3
+    MOC n2 elation: jitter 5.7 AV; detectable gain 7.2 AV at 5 scales vs the 1% bar 25.3
+    MOC n3 herta_anaxa: jitter 95.1 AV; detectable gain 120.3 AV at 5 scales vs the 1% bar 25.3 -> NOISY: 9 scales, detectable 89.7 AV
+    PF n1 herta_dhpt: jitter 401.1 pts; detectable gain 507.3 pts at 5 scales vs the 1% bar 1036.8
+    PF n2 archer_robin: jitter 1622.6 pts; detectable gain 2052.4 pts at 5 scales vs the 1% bar 1036.8 -> NOISY: 9 scales, detectable 1529.8 pts
+    PF n3 elation: jitter 738.9 pts; detectable gain 934.6 pts at 5 scales vs the 1% bar 1036.8
+    AS n1 elation_emc: jitter 20.6 pts; detectable gain 26.0 pts at 5 scales vs the 1% bar 104.2
+    AS n2 herta_anaxa: jitter 22.6 pts; detectable gain 28.6 pts at 5 scales vs the 1% bar 104.2
+    AS n3 phainon_dhpt_sunday_sparkle: jitter 15.9 pts; detectable gain 20.2 pts at 5 scales vs the 1% bar 104.2
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 225 sims in 11 s on 14 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2335 probe sims in 68 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1127 sims in 49 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.25 bars, Tengoku@Livestream 2-piece worth 0.41 bars
+    Rin Tohsaka MOC: Genius of Brilliant Stars 4-piece worth 0.00 bars
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.30 bars, Diviner of Distant Reach 2-piece worth 0.30 bars
+    Fu Xuan MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.23 bars, Broken Keel 2-piece worth 0.04 bars
+    Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.04 bars, Tengoku@Livestream 2-piece worth 0.01 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.16 bars, Sprightly Vonwacq 2-piece worth 0.09 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.15 bars
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.16 bars, Punklorde Stage Zero 2-piece worth 0.16 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth 13.69 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 16.18 bars
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth -1.13 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 4.97 bars
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth 0.24 bars, Bone Collection's Serene Demesne 2-piece worth 5.02 bars
+    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth -0.34 bars (a gain from breaking that fails the noise rule: priced 0.00), Giant Tree of Rapt Brooding 2-piece worth 3.87 bars
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.05 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.05 bars
+    Anaxa PF: Eagle of Twilight Line 4-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -0.03 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.09 bars, Bone Collection's Serene Demesne 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Dan Heng • Permansor Terrae PF: Self-Enshrouded Recluse 4-piece worth 0.00 bars, Lushaka, the Sunken Seas 2-piece worth 0.03 bars
+    Archer PF: Genius of Brilliant Stars 4-piece worth -0.14 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.07 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Rin Tohsaka PF: Genius of Brilliant Stars 4-piece worth 0.01 bars
+    Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00), Diviner of Distant Reach 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Robin PF: The Wind-Soaring Valorous 2-piece worth 0.01 bars, Musketeer of Wild Wheat 2-piece worth 0.01 bars, Sprightly Vonwacq 2-piece worth 0.15 bars
+    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.28 bars, Sprightly Vonwacq 2-piece worth 0.15 bars
+    Pearl PF: Dreamlit Actor 4-piece worth 0.17 bars
+    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.32 bars, Punklorde Stage Zero 2-piece worth 0.21 bars
+    Trailblazer AS: Diviner of Distant Reach 4-piece worth 0.00 bars
+    Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
+    Pearl AS: Dreamlit Actor 4-piece worth 0.08 bars
+    Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.07 bars
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.10 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.11 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.12 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.03 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.09 bars, Bone Collection's Serene Demesne 2-piece worth 0.03 bars
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.14 bars, Giant Tree of Rapt Brooding 2-piece worth 0.10 bars
+    Phainon AS: Wavestrider Captain 4-piece worth 0.10 bars, Arcadia of Woven Dreams 2-piece worth 0.11 bars
+    Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.05 bars, Lushaka, the Sunken Seas 2-piece worth 0.07 bars
+    Sunday AS: Sacerdos' Relived Ordeal 4-piece worth 0.08 bars, Lushaka, the Sunken Seas 2-piece worth 0.03 bars
+    Sparkle AS: Sacerdos' Relived Ordeal 2-piece worth 0.00 bars, Diviner of Distant Reach 2-piece worth 0.00 bars
+  export: archive_output-2026-12-07T04-11-37.json
+
+Prefilter: 2185 five-star relics below +15 (0 unreadable); 2184 have a positive best-case proxy bound; top 10 kept (bound 119.329 .. 119.222 error bars)
+    bound 119.329 6846 Feet Scholar Lost in Erudition SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.190; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.263
+    bound 119.324 10712 Feet Scholar Lost in Erudition SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.184; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.265
+    bound 119.322 16261 Feet Scholar Lost in Erudition SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.180; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.266
+    bound 119.236 28050 Feet Guard of Wuthering Snow SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.196; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.165
+    bound 119.230 2762 Feet Prisoner in Deep Confinement SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.191; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.164
+    bound 119.229 4730 Feet The Wind-Soaring Valorous SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.185; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.169
+    bound 119.228 12567 Feet Wavestrider Captain SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.196; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.157
+    bound 119.224 28078 Feet Genius of Brilliant Stars SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.191; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.157
+    bound 119.223 8984 Feet Hunter of Glacial Forest SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.182; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.166
+    bound 119.222 22234 Feet Ever-Glorious Magical Girl SPD: Tribbie in MOC (team: The Herta, Anaxa, Tribbie, Hyacine) 117.875; Robin in PF (team: Archer, Rin Tohsaka, Sparkle, Robin) 1.182; The Herta in AS (team: The Herta, Anaxa, Tribbie, Hyacine) 0.165
+  planned: 240 simulated compositions x up to 6 placements x 9 HP scales = at most 12960 sims (fewer: shared builds are cached)
+  [1/10] 6846 Feet +0 Scholar Lost in Erudition, main SPD | ATK 21, Effect RES 3.8%, Break Effect 5.1% [+ DEF 19 at +3] | unequipped  bound 119.329  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 3485 sims, 129 s  -> do not level: no outcome wins
+  [2/10] 10712 Feet +0 Scholar Lost in Erudition, main SPD | ATK% 3.4%, CRIT Rate 2.9%, Effect RES 3.4% [+ Effect Hit Rate 3.4% at +3] | Pela  bound 119.324  now 0.00  P(worth levelling) 100% (+15 alone 100%)  E[gain] 1.222  24/35 comps, 3185 sims, 148 s  -> decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread 5% of E): equip at +0 and check, then level to +3 (adds the known 4th line Effect Hit Rate); then level to +6, then continue whatever the roll (ATK% 100%, CRIT Rate 100%, Effect RES 100%, Effect Hit Rate 100%)
+  [3/10] 16261 Feet +0 Scholar Lost in Erudition, main SPD | ATK 16, DEF% 4.8%, Break Effect 5.1% [+ ATK% 3.4% at +3] | unequipped  bound 119.322  now 0.00  P(worth levelling)  14% (+15 alone 14%)  E[gain] 0.166  24/35 comps, 3185 sims, 73 s  -> decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread 24% of E): equip at +0 and check, then level to +3 (adds the known 4th line ATK%); then level to +6, then continue whatever the roll (ATK 11%, DEF% 8%, Break Effect 5%, ATK% 31%)
+  [4/10] 28050 Feet +0 Guard of Wuthering Snow, main SPD | DEF 16, DEF% 4.8%, CRIT Rate 2.5%, Effect RES 4.3% | unequipped  bound 119.236  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 3485 sims, 69 s  -> do not level: no outcome wins
+  [5/10] 2762 Feet +0 Prisoner in Deep Confinement, main SPD | DEF 19, CRIT Rate 2.5%, Break Effect 5.8% [+ ATK 19 at +3] | unequipped  bound 119.230  now 0.00  P(worth levelling)  25% (+15 alone 25%)  E[gain] 0.244  24/35 comps, 3185 sims, 121 s  -> level to +3 (adds the known 4th line ATK); then level to +6; continue if the roll goes into CRIT Rate 31%, Break Effect 41%, ATK 28%; stop if into DEF 1%
+  [6/10] 4730 Feet +0 The Wind-Soaring Valorous, main SPD | ATK 21, ATK% 4.3%, DEF% 4.8%, CRIT Rate 2.5% | unequipped  bound 119.229  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 3185 sims, 68 s  -> do not level: no outcome wins
+  [7/10] 12567 Feet +0 Wavestrider Captain, main SPD | DEF 21, DEF% 4.3%, Effect Hit Rate 3.8%, Effect RES 3.8% | unequipped  bound 119.228  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 3470 sims, 66 s  -> do not level: no outcome wins
+  [8/10] 28078 Feet +0 Genius of Brilliant Stars, main SPD | ATK 16, DEF% 4.3%, Effect Hit Rate 3.8%, Effect RES 3.4% | unequipped  bound 119.224  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/56 comps, 3485 sims, 70 s  -> do not level: no outcome wins
+  [9/10] 8984 Feet +0 Hunter of Glacial Forest, main SPD | ATK% 4.3%, CRIT Rate 2.5%, Effect Hit Rate 4.3% [+ Break Effect 5.1% at +3] | unequipped  bound 119.223  now 0.00  P(worth levelling) 100% (+15 alone 100%)  E[gain] 0.966  24/35 comps, 3185 sims, 66 s  -> decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread 0% of E): equip at +0 and check, then level to +3 (adds the known 4th line Break Effect); then level to +6, then continue whatever the roll (ATK% 100%, CRIT Rate 100%, Effect Hit Rate 100%, Break Effect 100%)
+  [10/10] 22234 Feet +0 Ever-Glorious Magical Girl, main SPD | DEF 16, ATK% 4.3%, Effect RES 3.4% [+ CRIT Rate 3.2% at +3] | unequipped  bound 119.222  now 0.00  P(worth levelling)  36% (+15 alone 36%)  E[gain] 0.343  24/35 comps, 3185 sims, 66 s  -> level to +3 (adds the known 4th line CRIT Rate); then level to +6, then continue whatever the roll (DEF 6%, ATK% 43%, Effect RES 40%, CRIT Rate 53%)
+  sequential: 10712 (Scholar Lost in Erudition Feet) taken as levelled on Hyacine in MOC (team: The Herta, Anaxa, Tribbie, Hyacine); re-valuing 3 substitute(s)
+  [after 10712] 8984 Feet +0 Hunter of Glacial Forest, main SPD | ATK% 4.3%, CRIT Rate 2.5%, Effect Hit Rate 4.3% [+ Break Effect 5.1% at +3] | unequipped  bound 119.223  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 1350 sims, 32 s  -> do not level: no outcome wins
+  [after 10712] 22234 Feet +0 Ever-Glorious Magical Girl, main SPD | DEF 16, ATK% 4.3%, Effect RES 3.4% [+ CRIT Rate 3.2% at +3] | unequipped  bound 119.222  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 1350 sims, 27 s  -> do not level: no outcome wins
+  [after 10712] 2762 Feet +0 Prisoner in Deep Confinement, main SPD | DEF 19, CRIT Rate 2.5%, Break Effect 5.8% [+ ATK 19 at +3] | unequipped  bound 119.230  now 0.00  P(worth levelling)   0% (+15 alone 0%)  E[gain] 0.000  24/35 comps, 1350 sims, 26 s  -> do not level: no outcome wins
+sim cache: 57 hits (1 re-checked), 40715 simulated
+
+40772 sims, 18.2 min; wrote runs/upgrade-2026-12-09.md and runs/upgrade-2026-12-09.json

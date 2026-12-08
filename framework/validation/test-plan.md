@@ -13,7 +13,8 @@ The predictions below come from the runs of 2026-12-08 (`framework/optimizer/run
 P48, rows 100-110): engine NouSR 8d16338, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
 Node 1 needs two relic moves (J1). Since then (2026-12-08 / 09) the engine took the Phainon, The Herta / Dan Heng PT, Fu Xuan
 (Skill at Matrix turns left <= 1), Pheasant and memosprite kill-energy fixes (ledger 116-125). A rerun on NouSR 2bf378e is going
-(2026-12-09, everything except farming); the PF / AS numbers below are updated when it lands. P46 (Session J) does not move.
+(2026-12-09, everything except farming) landed: same rosters, PF 102,540 (was 101,604), AS 10,424 (was 10,412); numbers below
+updated. P46 (Session J) does not move.
 
 ---
 
@@ -79,7 +80,7 @@ What I read from any Node 1 video:
 - **RMC-EB:** RMC's Energy across one Enhanced Basic ATK: expected **+30** once (not +60). **RMC-E4M** only matters at E4.
 
 ## Session I: Pure Fiction 2028 (prediction P48; don't look it up first)
-PF nodes can be replayed; your best score per node counts. Recommended roster: **101,604** in all (Prismatic 99,000).
+PF nodes can be replayed; your best score per node counts. Recommended roster: **102,540** in all (Prismatic 99,000; rerun 2026-12-09 on NouSR 2bf378e).
 
 **I2, Node 2: Archer / Rin Tohsaka / Sparkle / Robin, Cacophony "Delirium", current relics. The cheapest check of
 the whole PF model: do this one first.** Record through the score screen.
@@ -95,7 +96,7 @@ cycle limit is a guess; it sets the battle length of every PF node 3 score; F-19
 Alternative: keep I1's 40,000 on Node 1 and play The Herta's team on Node 3 (also Prismatic, a little lower).
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45)
-Recommended roster: **10,412** (Prismatic 10,200). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); the sim
+Recommended roster: **10,424** (Prismatic 10,200; rerun 2026-12-09). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); the sim
 now slightly prefers **EMC in Sparxie's place with Demon City's Collapse (3,806 vs 3,760)**: inside the bar, either is fine.
 Record each node **from the start through the score screen**.
 
