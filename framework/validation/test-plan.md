@@ -35,7 +35,7 @@ broke where the plan below now has a bold rule. 1: Archer kept using Skills afte
 before Sparkle's 3rd turn. 2: wave 1 = the sim, but wave 2 opened with RMC's Ultimate and Sparkle's came mid-chain (the sim fails
 to clear that way too), so phase I outlived Hoolay's first turn and Moon Rage came. 3: the plan worked (phase I dead before
 Hoolay acted, 1 enemy attack) until a phase II AoE downed Rin. FV2 settled (the Shadow Imprisons; it hit Mem). Attempt 4 (08:24, ledger 147):
-rules (a), (b), Rin's Ultimate and phase I before Hoolay all held. In phase II, RMC's 2nd Ultimate (3:11) started Mem's Support
+rules (a), (b) and phase I before Hoolay held; Rin's Ultimate was held from ~1:52 (already full) to the 2nd chain. In phase II, RMC's 2nd Ultimate (3:11) started Mem's Support
 and an Archer chain on 3 SP before Sparkle's turn (her Ultimate was not full until her Skill at ~3:40); the chain after her
 Ultimate then hit the 5-Skill cap with 6 SP unspent, Hoolay was left at 9% and Moon Rage wiped the team. Crit luck was not the
 cause (all 5 of Rin's follow-ups crit).
