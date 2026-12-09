@@ -611,6 +611,12 @@ export interface BarAnchor {
   /** The anchor's random-target 5-95% range against its EV run, in bar units, unrounded (`spreadInBarUnits`). */
   spread: readonly [number, number]
   ledger: string
+  /**
+   * Set while the user holds the bar unchanged although the anchor moved outside it (the anchor file then carries a
+   * `known_failure`): the reason. `fromMisses` / `spread` keep the values the bar was last set from; the tests check only that
+   * `sim` is the stored result and that the anchor is a known failure.
+   */
+  frozen?: string
 }
 
 export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: number, game: readonly number[] }> = [
@@ -629,7 +635,9 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // miss -2 (a ~2 AV ordering shift around The Herta's layer break snowballs through the break windows) -> bar [-2, 0].
   // On NouSR f71d758 (MoC period's Laughter / +5 Punchline for every team, ledger 137) the sim gives 11 again: miss 0 -> [-1, +1].
   // Random-target spread 10..13 around the EV 11 (ledger 143; the 2-cycle step noise ledger 94 saw): the bar [-1, +2].
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 11, game: [11], fromMisses: [-1, 1], spread: [-1, 2], ledger: 'ledger 76, 82, 84, 94, 137, 143; review PV-3' },
+  // Sim 11 -> 13 on NouSR fdd43c5 (Anaxa's implants count for toughness, ledger 149; no implant bug, the EV path is a knife edge,
+  // seeds mean 11.23): the user holds the bar until J3's wave-2 phase 1 is decoded (2026-12-09); the anchor is a known failure.
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 13, game: [11], fromMisses: [-1, 1], spread: [-1, 2], ledger: 'ledger 76, 82, 84, 94, 137, 143, 149; review PV-3', frozen: 'user 2026-12-09: bar held at its sim-11 values until the J3 phase-1 decode (ledger 149)' },
 ]
 
 /**
@@ -639,10 +647,12 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * vs game ~290-300 AV: misses +14.1% / +18.0%; with today's nominal +-5% (bars only widen) -> [-5%, +18%]. Random-target spread
  * (spread/spread-2026-12-09.json, regenerated on NouSR f0b5343 with the drawn Top Loot Box effect, ledger 144 / 145; 200 seeds):
  * clear 311.4-386.2 AV (5-95%) -> EV / seed - 1 = -11.4%..+9.9%; hulled with the misses [-5%, +18%] -> the bar [-11.5%, +18%]
- * (on d6f7f13, without the drawn box effect: 290.1-370.4 AV, -7.6%..+17.9%, bar [-8%, +18%]). `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
+ * (on d6f7f13, without the drawn box effect: 290.1-370.4 AV, -7.6%..+17.9%, bar [-8%, +18%]).
+ * On NouSR fdd43c5 (SW LV.999's Technique box at every wave entry, ledgers 148 / 150): EV 290.13 AV (misses 0.0% / -3.3%, inside
+ * [-5%, +18%]: bars only widen) but every seed slower: 309.4-386.2 AV (5-95%) -> -24.9%..-6.2% -> the bar [-25%, +18%]. `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, simAV: number, gameAV: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 342.1563976762017, gameAV: [290, 300], fromMisses: [-0.05, 0.18], spread: [-0.11395946727138406, 0.09860160343871234], ledger: 'P29, ledger 67, 75, 117, 140, 143' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 290.13212595820266, gameAV: [290, 300], fromMisses: [-0.05, 0.18], spread: [-0.248680354388791, -0.062264593874265736], ledger: 'P29, ledger 67, 75, 117, 140, 143' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */
@@ -685,8 +695,9 @@ export function errorBar(mode: Mode, team: string, node?: number, opts: { nodeSp
   const base = a
     ? `game = sim ${fmtBar(own, unit)} (anchor node ${a.node}: misses ${fmtBar(a.fromMisses, unit)}, random-target spread ${fmtBar(roundOut(a.spread, unit), unit)}; ${a.ledger})${onNode ? '' : `, applied off its node${node === undefined ? '' : ` (node ${node})`}`}`
     : `no anchor, nominal ${fmtBar(own, unit)}`
+  const held = a?.frozen ? `; bar held (${a.frozen})` : ''
   const widened = wider ? `; widened to ${fmtBar(bar, unit)} by the random-target spread of ${ns.teams.join(' / ')} on node ${node} (${fmtBar(roundOut(ns.spread, unit), unit)})` : ''
-  return { lo: bar[0], hi: bar[1], unit, validated: onNode, note: `${team} ${label}: ${base}${widened}` }
+  return { lo: bar[0], hi: bar[1], unit, validated: onNode, note: `${team} ${label}: ${base}${widened}${held}` }
 }
 
 /** Half-width of a bar (the size a gain must exceed). */

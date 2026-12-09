@@ -301,7 +301,9 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(errorBar('as', 'herta_anaxa', 2).validated, false, 'AS node 2 on another team: borrowed, not validated')
   // PF (user 2026-12-09 (c)): the I1 anchor (PF 2028 n1, Elation): sim 342.16 AV vs game ~290-300 -> points misses +14.1% / +18.0%
   // (342.16 / 300 - 1, 342.16 / 290 - 1), with the nominal +-5% -> [-5%, +18%]; seeds 311.4-386.2 AV -> -11.4%..+9.9% -> [-11.5%, +18%] (ledger 145).
-  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.115, 0.18])
+  // On NouSR fdd43c5 (SW LV.999's Technique at every wave entry, ledger 148 / 150): EV 290.13 AV (misses 0.0% / -3.3%, inside
+  // [-5%, +18%], bars only widen) but seeds 309.4-386.2 AV -> -24.9%..-6.2% -> [-25%, +18%].
+  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.25, 0.18])
   assert.equal(errorBar('pf', 'elation', 1).validated, true, 'PF node 1: Elation is the anchor team')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF without a node: not validated')
   assert.equal(errorBar('pf', 'elation', 3).validated, false, 'off its node')
@@ -352,7 +354,7 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
   // PF node 1: Elation's anchored bar [-11.5%, +18%] (18%) in, the unanchored team's nominal 5% out: sqrt((0.18 x 34,000)^2 +
   // (0.05 x 30,000)^2) / 30,000 = 21.0%: +13.3% does not pass (with the nominal 5% each: 7.6%, it did); on node 2 (no PF anchor) a
   // swap between two unanchored teams keeps 5% each: 7.6%.
-  assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.18 * 34000, 0.05 * 30000) / 30000) < 1e-12)
+  assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.25 * 34000, 0.05 * 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).recommend, false)
   assert.ok(Math.abs(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).bar - 0.05 * Math.hypot(34000, 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).recommend, true)
@@ -480,6 +482,12 @@ test('MoC error bars contain every anchor miss; the stored anchor results still 
     const run = r.runs.find(x => x.team === a.team)
     assert.ok(run, `${a.scenario}: no run of team ${a.team}`)
     assert.equal(run.stage.clear_cycle, a.sim, `${a.scenario}: the stored sim cycle moved; review the ${a.team} bar`)
+    if (a.frozen) {
+      // A held bar: the anchor must be a declared known failure (anchors/run.mjs), and the bar is not checked against the miss.
+      const f = JSON.parse(readFileSync(join(import.meta.dirname, '../validation/anchors', `${a.anchor}.json`), 'utf8')) as { known_failure?: unknown }
+      assert.ok(f.known_failure, `${a.anchor}: MOC_ANCHORS ${a.team} is frozen but the anchor has no known_failure`)
+      continue
+    }
     const b = errorBar('moc', a.team, a.node)
     assert.ok(b.validated, `${a.team} is validated on its anchored node`)
     for (const g of a.game) assert.ok(b.lo <= g - a.sim && g - a.sim <= b.hi, `${a.team}: miss ${g - a.sim} outside [${b.lo}, ${b.hi}]`)
@@ -521,6 +529,7 @@ test('bars from the stored random-target spread: literals match the newest sprea
   for (const a of MOC_ANCHORS) {
     const e = entry(a.anchor)
     assert.equal(e.ev, a.sim, `${a.anchor}: the spread's EV cycle is not MOC_ANCHORS sim ${a.sim} (rerun run.mjs --spread --write)`)
+    if (a.frozen) continue // bar held by the user: its literals are the last values it was set from (MOC_ANCHORS `frozen`)
     same(spreadInBarUnits('cycles', e.ev, e.seeds), a.spread, `MOC_ANCHORS ${a.team}`)
     const b = errorBar('moc', a.team, a.node)
     assert.deepEqual(loHi(b), roundOut(hull(a.fromMisses, a.spread), 'cycles'), `${a.team}: bar = hull(misses, spread) rounded out`)

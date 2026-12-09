@@ -1,6 +1,6 @@
 {
   "id": "moc1036-n3-herta-dhpt-clear",
-  "ledger": "ledger 76, 82, 84, 94, 123, 124, 137, 138",
+  "ledger": "ledger 76, 82, 84, 94, 123, 124, 137, 138, 149",
   "source": "user recording J3 `2026.12.07 - 01.44.18.52`, results screen \"Node 3: Cycles Used 10\"",
   "scenario": "framework/nousr/herta-dhpt-moc12-node3.scenario.json",
   "team": "herta_dhpt",
@@ -20,5 +20,10 @@
     -1,
     1
   ],
-  "gap_bound_source": "framework/optimizer/objective.ts MOC_ANCHORS herta_dhpt fromMisses [-1, +1] (game - sim) = sim - game in [-1, +1]: the misses' part of the bar; the full bar adds the random-target spread (EV 11, seeds 10..13: [-1, +2] game - sim, ledger 143), so the bar contains this bound (AGENTS.md V4) and the gate still tracks the EV run"
+  "gap_bound_source": "framework/optimizer/objective.ts MOC_ANCHORS herta_dhpt fromMisses [-1, +1] (game - sim) = sim - game in [-1, +1]: the misses' part of the bar; the full bar adds the random-target spread (EV 11, seeds 10..13: [-1, +2] game - sim, ledger 143), so the bar contains this bound (AGENTS.md V4) and the gate still tracks the EV run",
+  "known_failure": {
+    "since": "2026-12-09, NouSR fdd43c5 (anaxa-implant merged, ledger 149)",
+    "decided": "user 2026-12-09: decode J3's wave-2 phase 1 first, then decide the bar (keep as a FAIL meanwhile; same rule as the user's 2026-12-08 23:41 decision for this team); reversible",
+    "reason": "With Anaxa's implants counting for toughness the EV run clears in 13 (game 11). Traced (ledger 149, .work/reports/anaxa-implant.md): no implant bug; the EV path sits on a knife edge (13 only for enemy HP x0.9995-1.002, 12 either side); 100 random-target seeds: mean 11.23 (10..14), base f0b5343 11.17. Wave 1 now ends at 338.3 AV (Ultimate 4 + Skill 8, closer to the game's Ultimate 4 + Skill 9), the Ultimates go into wave 1's finish, and phase 1 takes +393 AV to the phase change (game ~+253). Open: job j3-wave2-decode (the recording's phase 1)."
+  }
 }
