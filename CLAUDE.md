@@ -37,8 +37,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
   shares Sparkle with Node 1): 0 + 1 + 10 = 11, full stars. Test plan Session J.
-- Starward 2026-12-10 on NouSR 07e96c2 (chain10, ledger 157; Starward only, user): MoC banked (0 + 1 + 10 = 11; the generic search
-  now 17, The Herta's sp_reserve play fails the HP-scale check); PF same roster 101,841 (P(no down) 52%); AS same roster 10,441.
+- Starward 2026-12-10 on NouSR 5335048 + export 2026-12-10T02-04-25 (chain11, ledger 161; Starward only, user): MoC banked
+  (0 + 1 + 10 = 11; generic search 17); PF The Herta / Anaxa / Tribbie / DHPT, Archer + RMC, Elation 99,000 (P(no down) 67%; Archer +
+  Robin fell with the export's re-equipped Sparkle / Robin; all within bars); AS same roster 10,443. chain10 (07e96c2): ledger 157.
 - Runs 2026-12-09 on NouSR fdd43c5 (chain9, ledger 152, replacing 139; farm not rerun; `framework/optimizer/runs/*-2026-12-09.*`,
   `starward-*` superseded by chain10): MoC banked (P46 is the plan: 0 + 1 + 10 = 11); PF The Herta / Anaxa / Tribbie / DHPT on Node 1,
   Archer + Robin, Elation (101,904; P(no down) 52%: Archer + Robin n2 48%); AS EMC team / The Herta + Anaxa / Phainon (10,441); no
@@ -111,4 +112,4 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   Arm play; needs a per-team targeting setting in Starward. No effect on today's roster (ledger 132).
 - Open: DH-IG2 clip (Sunday fix); the AS n2 targeting search; F-11 convergence run; PV-4r; retaliation per game attack
   (Herta-1013 #26); a personal name in history (F-01, commit c042ff0; also an absolute home path in `conductor-dmg-gap.md` up to 2026-12-09, from
-  e8c5d91) to scrub before the first push.
+  e8c5d91, and in `runs/starward-moc-1036-12.log` of commit 348777e, a crash stack trace, replaced on 2026-12-10) to scrub before the first push.
