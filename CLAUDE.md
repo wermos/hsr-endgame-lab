@@ -82,6 +82,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   (nominal) bar, not widened by other teams' spreads (the spread belongs to a team's fight). PF price keeps 5% (`PF_PRICE_BAR`).
 - Candidate pool (2026-12-09): long term, Ruan Mei, Bronya and original Silver Wolf join Starward's candidate teams (a reviewed
   kit first for SW); not for the current period. Due at the next reset (`new-reset.md` section 5).
+- Down-risk column (2026-12-09): Starward prints P(down) per node and P(no down) per roster (`framework/optimizer/downrisk.ts`,
+  2,000 random-target replays per node, ledger 151); shown only, never priced.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
@@ -106,4 +108,5 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   every buff, anchored) instead of the default Guide play (3,361, clears only with Unstoppable Momentum, unrecorded)? Recommended:
   Arm play; needs a per-team targeting setting in Starward. No effect on today's roster (ledger 132).
 - Open: DH-IG2 clip (Sunday fix); the AS n2 targeting search; F-11 convergence run; PV-4r; retaliation per game attack
-  (Herta-1013 #26); a personal name in history (F-01, commit c042ff0) to scrub before the first push.
+  (Herta-1013 #26); a personal name in history (F-01, commit c042ff0; also an absolute home path in `conductor-dmg-gap.md` up to 2026-12-09, from
+  e8c5d91) to scrub before the first push.

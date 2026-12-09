@@ -15,6 +15,8 @@
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
  *        build against that alternative, with the same benefit check)
+ *        [--down-risk 2000 | --no-down-risk]   (downrisk.ts: P(down) per node and P(no down) per roster next to every printed roster,
+ *        from NouSR's death-risk replay; shown only, never priced or ranked; user 2026-12-09)
  *
  * Mode (from the period id): moc = least cycles (objective.ts `rosterTotals`, game "Cycles Used" count, <= 12 over the 3
  * nodes for full stars); pf / as = most points summed over the 3 nodes against the Starward lines (`scoreTotals`).
@@ -43,12 +45,14 @@ import {
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
+import { downRiskHeader, downRiskOptions, nodeDetail, nodeDown, rosterDown, rosterLine, type NodeDown } from './downrisk'
+import { encode } from './simcache'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
 import { adoptSetting, checkScales, DEFAULT_NOISE_K, settingPreference } from './value-rules'
 import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
 import type { Build, Evaluation, SearchResult } from './search'
-import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
+import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type SimTask, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
 const HERE = resolve(import.meta.dirname, '..')
 /**
@@ -259,11 +263,49 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   for (const e of ctx.entries) for (const u of e.sc.enemies.stage!.stage.unmodelled) warnings.add(`${e.sc.enemies.stage!.stage.id}: ${u}`)
   for (const w of warnings) console.log(`  not modelled: ${w}`)
   console.log(`  error bars: ${[...new Set(teamIds.flatMap(t => Array.from({ length: NODES }, (_, n) => errorBar(mode, t, n + 1).note)))].join('; ')}`)
+  // Down risk (downrisk.ts; user 2026-12-09): next to every printed roster, computed after its ranking; never priced or ranked.
+  const drOpts = downRiskOptions({ flag, arg })
+  console.log(`  ${drOpts ? downRiskHeader(drOpts) : 'down risk: off (--no-down-risk)'}`)
 
   const counts = ctx.entries.map(e => e.sc.enemies.counts)
   const cfg: WorkerConfig = { role: 'sim-worker', teams: refs }
   const pool = new SimPool(entryUrl, cfg, arg('workers') === undefined ? undefined : num('workers', 0))
   const conflicts = (teams: string[]) => conflictsOf(ctx, teams.map(t => idxOf(t, 0)))
+  const downCache = new Map<string, NodeDown>()
+  const downStats = { runs: 0, ms: 0 }
+  /**
+   * P(down) of team x node entries on the given builds: each run once more with its death-risk replay, through the pool (and the sim
+   * cache across runs). The replay's own run must equal the priced run `ev` (the recorder only listens), or the run stops.
+   */
+  const downOf = async (items: Array<{ idx: number, build: Build, ev: TeamEval | undefined }>): Promise<NodeDown[]> => {
+    const keyOf = (x: { idx: number, build: Build }) => `${x.idx}|${JSON.stringify(keysOf(ctx, x.idx).map(k => x.build[k]))}`
+    const todo = new Map<string, typeof items[number]>()
+    for (const x of items) if (!downCache.has(keyOf(x))) todo.set(keyOf(x), x)
+    if (todo.size) {
+      const t = performance.now()
+      const list = [...todo]
+      const tasks: SimTask[] = list.map(([, x], id) => {
+        if (counts[x.idx].length !== 1) throw new Error(`down risk: ${tag(x.idx)} runs ${counts[x.idx].length} enemy counts, a stage node runs one`)
+        return { id, team: x.idx, relics: relicsFor(ctx, x.build, x.idx), count: counts[x.idx][0], deathRisk: drOpts! }
+      })
+      const res = await pool.run(tasks)
+      list.forEach(([k, x], i) => {
+        const o = res[i], priced = x.ev && !x.ev.error ? x.ev.stages?.[0] : undefined
+        if (!o.error && priced && encode(o.stage) !== encode(priced)) throw new Error(`down risk: the replayed run of ${tag(x.idx)} [${settingTag(x.idx)}] differs from the priced run`)
+        downCache.set(k, nodeDown(o.deathRisk, o.downed, o.error))
+      })
+      downStats.runs += list.length
+      downStats.ms += performance.now() - t
+    }
+    return items.map(x => downCache.get(keyOf(x))!)
+  }
+  /** Down risk of rosters (entry per node) on a build per entry; undefined with --no-down-risk. */
+  const rosterDowns = async (rosters: number[][], buildOf: (i: number) => Build, evOf: (i: number) => TeamEval | undefined): Promise<NodeDown[][] | undefined> => {
+    if (!drOpts) return undefined
+    const flat = await downOf(rosters.flat().map(i => ({ idx: i, build: buildOf(i), ev: evOf(i) })))
+    return rosters.map((_, r) => flat.slice(r * NODES, (r + 1) * NODES))
+  }
+  const downJson = (ds: NodeDown[] | undefined) => ds && { nodes: ds, roster: rosterDown(ds) }
   const better = (a: TeamEval | undefined, b: TeamEval | undefined) => (a && !a.error ? a.sum : -Infinity) > (b && !b.error ? b.sum : -Infinity) + 1e-9
   const out: Record<string, unknown> = {
     prefix, mode, nodes, candidates: teamIds, current, ...(mode === 'moc' ? { target: STARWARD.target } : {}),
@@ -344,10 +386,12 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     console.log(`\n(1) Current builds, each team on each node (best setting):`)
     printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
     const baseRank = rank((t, n) => spec.node(base.get(idxOf(t, n))))
+    const baseRosters = bestPerRoster(baseRank.ranked)
+    const baseDowns = await rosterDowns(baseRosters.slice(0, 12).map(a => a.teams.map((t, n) => idxOf(t, n))), () => ctx.original, i => base.get(i))
     console.log('\nRosters on current builds (best assignment of each roster):')
-    printRanking(bestPerRoster(baseRank.ranked), 12)
+    printRanking(baseRosters, 12, baseDowns)
     for (const u of baseRank.unfieldable.filter((x, i, a) => a.findIndex(y => y.why.join() === x.why.join()) === i).slice(0, 6)) console.log(`  not fieldable: ${u.teams.join(' + ')}: ${u.why[0]}`)
-    out.base = { matrix: matrixJson(teamIds, idxOf, base), rosters: bestPerRoster(baseRank.ranked).map(assignJson) }
+    out.base = { matrix: matrixJson(teamIds, idxOf, base), rosters: baseRosters.map((a, k) => ({ ...assignJson(a), ...(baseDowns?.[k] && { downRisk: downJson(baseDowns[k]) }) })) }
     if (arg('check-moves')) {
       // Moves the user already made (or is weighing), checked like a recommendation: --rosters "t1,t2,t3" (node order) and
       // --check-moves "team/member=uid,uid;..." = the relics the member would wear INSTEAD of the current ones. Each move
@@ -468,10 +512,11 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))} -> ${fmtEval(spec.objective, indepEval.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
     const indepRank = rank((t, n) => spec.node(indepEval.get(idxOf(t, n)) ?? base.get(idxOf(t, n))))
     const perRoster = bestPerRoster(indepRank.ranked)
+    const indepDowns = await rosterDowns(perRoster.slice(0, 12).map(a => a.teams.map((t, n) => idxOf(t, n))), i => indep.get(i)?.best ?? ctx.original, i => indepEval.get(i) ?? base.get(i))
     console.log('\nRosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):')
-    printRanking(perRoster, 12)
+    printRanking(perRoster, 12, indepDowns)
     out.independent = {
-      matrix: matrixJson(teamIds, idxOf, indepEval), rosters: perRoster.map(assignJson),
+      matrix: matrixJson(teamIds, idxOf, indepEval), rosters: perRoster.map((a, k) => ({ ...assignJson(a), ...(indepDowns?.[k] && { downRisk: downJson(indepDowns[k]) }) })),
       entries: Object.fromEntries([...indep].filter(([i]) => chosen.flat().includes(i)).map(([i, x]) => [tag(i), Object.fromEntries(keysOf(ctx, i).map(k => [splitKey(k)[1], x.best[k]]))])),
       settings: Object.fromEntries(chosen.flatMap(p => p).map(i => [tag(i), settingTag(i)])),
     }
@@ -560,10 +605,17 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       console.log(`(5) Benefit check: enemy Max HP x ${judgeB.scales.join(' / ')}; a move stays only if its mean gain > ${judgeB.noiseK} x SE over the paired scales (--noise-k, user 2026-12-06) and >= ${(100 * judgeB.minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
     }
 
+    // Down risk of each joint roster on its current and recommended builds (one batch each; after the benefit check set the builds).
+    const jointDowns = drOpts ? await (async () => {
+      const cur = await rosterDowns(joint.map(j => j.idxs), () => ctx.original, i => base.get(i))
+      const rec = await downOf(joint.flatMap(j => j.idxs.map(i => ({ idx: i, build: j.r.safe.best, ev: j.jj.teamEval(j.r.safe.best, i) }))))
+      return joint.map((_, k) => ({ current: cur![k], recommended: rec.slice(k * NODES, (k + 1) * NODES) }))
+    })() : undefined
     const reports: unknown[] = []
     for (const j of joint) {
       const { a, idxs, keys, r, jj, totalsOf } = j
       const orig = subBuild(ctx.original, keys)
+      const jd = jointDowns?.[joint.indexOf(j)]
       const tb = totalsOf(orig), tm = totalsOf(j.merged.build), ts = totalsOf(r.safe.best), tf = r.free ? totalsOf(r.free.best) : undefined
       console.log(`\n${'='.repeat(110)}\nRoster ${a.teams.map((t, n) => `node ${n + 1}: ${t}${settingTag(idxs[n]) ? ` [${settingTag(idxs[n])}]` : ''}`).join(', ')}\n${'='.repeat(110)}`)
       // Review PV-5: a policy variant is an instruction to the player: its rules in words, per node that plays one.
@@ -583,6 +635,13 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       })))
       console.log(`  error bars: current ${rangeText({ teams: a.teams, nodes: nodesOf(orig) })}; recommended ${rangeText({ teams: a.teams, nodes: nodesOf(r.safe.best) })}`)
       console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`)
+      if (jd) {
+        console.log(`  down risk, recommended build (not priced): ${rosterLine(jd.recommended)}`)
+        for (let n = 0; n < NODES; n++) console.log(`    ${nodeDetail(jd.recommended[n], n + 1)}`)
+        const notes = [...new Set(jd.recommended.flatMap(d => (d.kind === 'error' ? [] : d.notes)).filter(x => !x.startsWith('negative HP allowed')))]
+        if (notes.length) console.log(`    replay notes: ${notes.join('; ')}`)
+        if (encode(jd.current) !== encode(jd.recommended)) console.log(`  down risk, current builds: ${rosterLine(jd.current)}`)
+      }
       if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
       console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes)${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
       const g = gates.get(joint.indexOf(j))
@@ -616,6 +675,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         spdLowering: r.free && Object.fromEntries(keys.filter(k => JSON.stringify(r.free!.best[k]) !== JSON.stringify(r.safe.best[k])).map(k => [rosterLabel(k), { from: r.safe.best[k], to: r.free!.best[k], spd: [spd(k, r.safe.best[k]), spd(k, r.free!.best[k])] }])),
         predictions: preds as Prediction[], flags, conflictsResolved: j.merged.lost,
         benefitCheck: g && { kept: g.kept, dropped: g.dropped, evaluated: g.evaluated },
+        ...(jd && { downRisk: { current: downJson(jd.current), recommended: downJson(jd.recommended) } }),
       })
     }
     out.joint = reports
@@ -629,6 +689,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         return `${per.join('+')} = ${mode === 'moc' ? (Number.isFinite(t.cycles!) ? t.cycles : 'X') : Number.isFinite(t.points!) ? Math.round(t.points!).toLocaleString('en-US') : 'X'}`
       }
       console.log(`  ${j.a.teams.join(' / ').padEnd(64)} now ${show(subBuild(ctx.original, j.keys)).padEnd(22)} recommended ${show(j.r.safe.best).padEnd(22)}${j.r.free ? ` +SPD-lowering ${show(j.r.free.best)}` : ''}${[...j.a.teams].sort().join('|') === curKey ? '   <- current roster' : ''}`)
+      const jd = jointDowns?.[joint.indexOf(j)]
+      if (jd) console.log(`      recommended: ${rosterLine(jd.recommended)}`)
       const slower = j.keys.filter(k => spd(k, j.r.safe.best[k]) < spd(k, ctx.original[k]) - 1e-9)
       if (slower.length) console.log(`      recommended build lowers SPD vs the account for: ${slower.map(k => `${rosterLabel(k)} ${spd(k, ctx.original[k]).toFixed(1)}->${spd(k, j.r.safe.best[k]).toFixed(1)}`).join(', ')}`)
     }
@@ -668,6 +730,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     out.wallSeconds = wall
   } finally {
     await pool.close()
+    if (drOpts) {
+      console.log(`down risk: ${downStats.runs} runs with ${drOpts.trials.toLocaleString('en-US')} replays each, ${(downStats.ms / 1000).toFixed(0)} s wall (in the total above)`)
+      out.downRisk = { ...drOpts, note: downRiskHeader(drOpts), runs: downStats.runs, wallSeconds: downStats.ms / 1000 }
+    }
     const file = arg('json')
     if (file) { writeFileSync(file, JSON.stringify({ provenance: runProvenance(ctx.exportPath, [prefix], { pfScore: getPfScore(), mocScore: getMocScore(), policyVariants: basename(arg('policy-variants') ?? DEFAULT_POLICY_VARIANTS) }), ...out })); console.log(`wrote ${file}`) }
   }
@@ -699,11 +765,13 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   function printMatrix(teams: string[], cell: (idx: number) => string, idx: (t: string, n: number) => number): void {
     for (const t of teams) console.log(`  ${t.padEnd(28)} ${Array.from({ length: NODES }, (_, n) => `n${n + 1}: ${cell(idx(t, n))}`).join(' | ')}`)
   }
-  function printRanking(list: A[], n: number): void {
-    for (const a of list.slice(0, n)) {
+  /** `downs[k]`: the k-th roster's down risk (downrisk.ts), printed on the line under it. */
+  function printRanking(list: A[], n: number, downs?: NodeDown[][]): void {
+    list.slice(0, n).forEach((a, k) => {
       const per = a.nodes.map(x => (mode === 'moc' ? (x.cleared && x.cycle !== undefined ? String(gameCycles(x.cycle)) : 'X') : Number.isFinite(x.points) ? Math.round(x.points).toLocaleString('en-US') : 'X')).join('+')
-      console.log(`  ${spec.describe(a.totals).padEnd(62)} (${per}; ${rangeText(a)})   ${a.teams.map((t, k) => `n${k + 1} ${t}`).join(', ')}${[...a.teams].sort().join('|') === [...current].sort().join('|') ? '   <- current roster' : ''}`)
-    }
+      console.log(`  ${spec.describe(a.totals).padEnd(62)} (${per}; ${rangeText(a)})   ${a.teams.map((t, n) => `n${n + 1} ${t}`).join(', ')}${[...a.teams].sort().join('|') === [...current].sort().join('|') ? '   <- current roster' : ''}`)
+      if (downs?.[k]) console.log(`      ${rosterLine(downs[k])}`)
+    })
   }
   function assignJson(a: A) { return { teams: a.teams, totals: a.totals, range: rosterRange(mode, a.teams, a.nodes.map(spec.perNode)), nodes: a.nodes, settings: a.teams.map((t, n) => settingTag(idxOf(t, n))) } }
   function matrixJson(teams: string[], idx: (t: string, n: number) => number, m: Map<number, TeamEval>) {

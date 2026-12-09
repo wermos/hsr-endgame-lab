@@ -1,7 +1,8 @@
 /**
  * The judge: NouSR's `runTeam` on scenarios held in memory, with members' relics replaced (no scenario file is written).
  * Runs in worker threads, one Fribbels kernel per worker; one task = one team build at one enemy count.
- * Only public functions of NouSR's run API are used (loadScenarioFile, runTeam).
+ * Only public functions of NouSR's run API are used (loadScenarioFile, buildBattleSetup + Battle = runTeam), plus its death-risk
+ * recorder and replay for the down-risk column (downrisk.ts).
  */
 import { readFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
@@ -9,7 +10,9 @@ import { dirname, resolve } from 'node:path'
 import { Worker } from 'node:worker_threads'
 import type { MessagePort } from 'node:worker_threads'
 import { loadScenarioFile, parseScenario, resolveAccountPath } from '../../tools/nousr/src/scenario/load'
-import { runTeam } from '../../tools/nousr/src/run/run'
+import { buildBattleSetup } from '../../tools/nousr/src/run/run'
+import { Battle } from '../../tools/nousr/src/battle/battle'
+import { DeathRiskRecorder, simulateDeathRisk, type DeathRiskTrace } from '../../tools/nousr/src/battle/deathRisk'
 import { FribbelsKernel } from '../../tools/nousr/src/kernel/fribbels/fribbelsKernel'
 import { memoizeKernel } from '../../tools/nousr/src/kernel/memo'
 import { repoPath } from '../../tools/nousr/src/paths'
@@ -22,6 +25,7 @@ import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/t
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
+import type { DownRiskOptions, RunDownRisk } from './downrisk'
 import { cycleEndAV, PF_PRICE_BAR, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
 
 export interface ScenarioOverrides {
@@ -169,8 +173,11 @@ export function findTeam(sc: Scenario, id: string | undefined): Team {
 /** One team of the roster: which scenario file and team, with the command line's overrides. */
 export interface TeamRef { scenarioPath: string, teamId: string, overrides: ScenarioOverrides }
 
-/** One run: team `team` (index into the roster) with these members' relics replaced, against `count` enemies. */
-export interface SimTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number }
+/**
+ * One run: team `team` (index into the roster) with these members' relics replaced, against `count` enemies. `deathRisk`: also
+ * replay the run with random enemy targets (downrisk.ts; the run's own numbers do not change; part of the sim cache key).
+ */
+export interface SimTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: DownRiskOptions }
 export interface SimOut {
   id: number
   total: number
@@ -183,14 +190,34 @@ export interface SimOut {
    * objective.ts `uncappedPoints`), `mode` = the stage mode ('pf' | 'as').
    */
   stage?: StageOutcome & { cost: number, avCost: number, points?: number, stars?: number, max?: number, limitAV?: number, mode?: string }
+  /** With `SimTask.deathRisk`: the replay's summary (downrisk.ts). */
+  deathRisk?: RunDownRisk
   error?: string
 }
 
-/** One run: total damage, downed allies and, on a stage, the clear (objective.ts). */
+/** The replay of a recorded run, summed up for downrisk.ts (NouSR deathRisk.ts `simulateDeathRisk`). */
+export function downRiskOf(trace: DeathRiskTrace, o: DownRiskOptions): RunDownRisk {
+  const r = simulateDeathRisk(trace, o)
+  const clean = Math.round(r.noneDowned.p * r.trials)
+  if (Math.abs(clean - r.noneDowned.p * r.trials) > 1e-6) throw new Error(`down risk: ${r.noneDowned.p} x ${r.trials} trials is not a whole number of trials`)
+  return {
+    trials: r.trials, seed: r.seed, bounce: r.bounce, clean, cleanLow: r.noneDowned.low, cleanHigh: r.noneDowned.high,
+    negativeHp: trace.steps.some(s => (s.type === 'attack' || s.type === 'loss') && s.negativeHpFloor !== undefined),
+    units: r.units.map(u => ({ unit: u.unit, kind: u.kind, pDowned: u.pDowned })),
+    // The most frequent causes of character downs (memosprite downs do not count).
+    top: r.downs.filter(d => r.units.some(u => u.unit === d.unit && u.kind === 'character')).slice(0, 3).map(d => ({ unit: d.unit, enemyName: d.enemyName, attack: d.attack, cycle: d.cycle, wave: d.wave, p: d.p })),
+    notes: r.notes,
+  }
+}
+
+/** One run: total damage, downed allies and, on a stage, the clear (objective.ts); with `task.deathRisk`, its replay too. */
 export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: SimTask): SimOut {
   const t: Team = { ...team, members: team.members.map(m => (task.relics[m.key] ? { ...m, relics: task.relics[m.key] } : m)) }
   try {
-    const r = runTeam(sc, t, task.count, { kernel })
+    // = NouSR's runTeam, with the death-risk recorder attached before the battle runs when asked (it only listens).
+    const battle = new Battle(buildBattleSetup(sc, t, task.count, { kernel }))
+    const recorder = task.deathRisk ? new DeathRiskRecorder(battle) : undefined
+    const r = battle.run()
     const o = stageOutcome(r)
     const cyc = sc.enemies.stage?.stage.cycles
     const sc0 = r.stage?.score
@@ -200,6 +227,7 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
         points: sc0.points, stars: sc0.stars, max: sc0.max, mode: sc0.mode,
         ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }),
       }) } }),
+      ...(recorder && { deathRisk: downRiskOf(recorder.trace(), task.deathRisk!) }),
     }
   } catch (e) {
     return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
