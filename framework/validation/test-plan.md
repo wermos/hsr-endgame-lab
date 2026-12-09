@@ -186,6 +186,14 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
   (a lost turn, or pushed back?), and what removes it.
 - **The Serpent's revive:** after the green +3,441,299 revive heal, is there a second heal (a second HP lock) before it dies?
   (sim: yes, at ~267 AV; J3 showed none, but an animation may have hidden it).
+- **Phase 2 (jobs j3-wave2-decode / j3-phase2-decode; the sim's phase 2 matches yours once the start state matches, until one
+  Pheasant death it misses):** after the Judge's first summon in phase 2, pause on every Pheasant death: the banner "defeated the
+  summon ... reducing its Toughness", any green revive heal (+537,703 first; a second, smaller ~+268,852 would be a re-lock), and
+  whether Aha's Laughter hit that Pheasant between its revive and its death. J3 at 518-522 s: The Herta's Enhanced Skill defeated
+  one 56 AV after its revive; the sim re-locks it instead, so its first break comes a Judge turn late.
+- **The Herta at "Phase II":** a screenshot of the four Energy rings when the phase changes, her Interpretation stacks (tap her
+  buff icon before her first phase-2 action), and the target of each Enhanced Skill on the unbroken Judge (J3's unbroken one at
+  518-522 s did 38% more than the sim's; broken ones agree within 3-7%).
 - Optional, for the play guide (ledger 141): Anaxa's Skill only when SP >= 2 (otherwise Basic). Sim: 9 Cycles Used against the
   default play's 10 (your J3: 10). Only if you want to test it; you already have full stars.
 
