@@ -224,7 +224,7 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (Matrix
   still up at the start of Fu Xuan's 4th turn after Skill, Basic, Basic; +50 energy on the recast); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
-  stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (two DIFFERENT allies' Ultimates queued back to back, the second before her follow-up for the first has fired: two follow-ups, as the text and the sim say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; being checked in J3); K2
+  stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (optional: two DIFFERENT allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up has fired: two follow-ups, as the text, the sim and the user's experience say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; not in J3 or PF 2028 n2, ledger 159); K2
   DH-IG2, SU-IG1.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
 - **PS1, Pheasant Graze assists (ledger 122):** in any MoC 1036 Node 3 recording with two Pheasants in Hemotort Resonance, one
@@ -243,6 +243,10 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, pause before and after: how many Pheasants are left, and
   the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
   not break the Judge where the sim's do.
+- **TG1-U, does an Ultimate restart Tengoku's count? (optional; assumptions AR7b, ledger 159):** an Archer turn that starts with
+  Tengoku off (the fight's first chain, or after a one-Skill turn), with an Ultimate (Sparkle's is easiest) cast between his Skill 1
+  and Skill 2 and no Joint ATK between them; damage popups on one target. Skill 2 / Skill 1 about x1.62: no restart (as NouSR);
+  about x1.53: a restart. None of the existing recordings has such a turn (their Ultimates come before Skill 1 or with the buff on).
 - **FS4, Radiant Crown across Rin's Joint ATK (Flickering Stars, assumptions FS4; ledger 158):** Archer from 5 SP, Rin wearing
   Flickering Stars without the crown: Skill 1, Rin's Joint ATK, Skill 2. Does the crown appear at Skill 2 or at Skill 3? Tengoku's
   count restarts at that Joint ATK (TG1, settled from the AS node 2 recording); the crown resets on the turn end, which the Joint ATK

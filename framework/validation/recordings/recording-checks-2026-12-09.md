@@ -1,4 +1,4 @@
-# Recording checks TG1 and TH-E1 from existing recordings (2026-12-09, ledger #?)
+# Recording checks TG1 and TH-E1 from existing recordings (2026-12-09, ledger 158, 159)
 
 Question (user, 2026-12-09): two test-plan items, TG1 (Tengoku@Livestream's timing) and TH-E1 (The Herta's Energy between two
 Ultimates), asked for new recordings. Recordings we already have should answer them. Answer both from those recordings, and ask for a
