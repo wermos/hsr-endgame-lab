@@ -49,7 +49,7 @@ cause (all 5 of Rin's follow-ups crit).
      Effect). Screenshot her screen: SPD **160**, ERR **24.4%**, CRIT DMG 168.6%, Break Effect 23.9%.
 2. RMC's Technique on (it delays every enemy 50% at each wave start); Mem's Support always on Archer.
 3. Play:
-   - Rin: **Basic ATK only** (her joint follow-up refunds 4 SP). Rin's Ultimate: wave 2, inside an Archer chain.
+   - Rin: **Basic ATK only** (her joint follow-up refunds 4 SP). Rin's Ultimate: wave 2 only, inside an Archer chain (rule below).
    - Sparkle: Skill on Archer every turn. **One** Ultimate in wave 1, inside Archer's first chain; save the next.
    - Archer: press **End** the moment Mem reaches 100% Charge (Mem's Support then starts a fresh chain), even after one Skill.
      Firing 2+ more Skills first wipes in the sim at the stage's HP (ledger 129).
@@ -72,9 +72,12 @@ cause (all 5 of Rin's follow-ups crit).
        24% forward).
      - RMC's Ultimate next: Mem +40% Charge -> 100% -> Mem acts at once (Lemme! Help You! on Archer) -> Archer acts at AV 0 with
        11 SP: 5 Skills under Mem's Support, his Ultimate inside the chain. Hoolay ~45%, before the wolftrooper or Hoolay move.
-     - Rin's Ultimate: not at AV 0 (she is at ~150/160 then; the AV-0 chain fills her). Use it at ~43 AV, after Sparkle's Skill,
-       right after Archer's first Skill of that chain: +1 SP and enemies take 20% more DMG, so that whole chain kills phase 1 before
-       Hoolay's first turn (~57). If she is already full at the wave start, use it inside the AV-0 chain instead.
+     - **Rin's Ultimate: the first time she is full during an Archer chain in wave 2, cast it after one of Archer's Skills,
+       before his next.** It gives +1 SP at once, and Hoolay takes 20% more DMG for 3 of Hoolay's own turns. Phase I should die
+       before Hoolay's first turn, so the debuff covers every chain until then, whenever you cast it. Usually she fills only at
+       the end of the opening chain (Rin's joint follow-up), so it comes in the next chain, the one after Sparkle's Skill (~43 AV).
+       If she is already full during the opening chain (07:55: a wolftrooper AoE filled her), cast it there. Don't hold it for later,
+       and don't cast it outside an Archer chain. Phase II removes the debuff: when she is full again, the same rule.
      - Sparkle's next Ultimate: ~100 AV, on her own turn right after her Skill (it fills her), then Archer's chain with his
        Ultimate; that chain kills phase 2. **Hold RMC's 2nd Ultimate** until Archer's chain after Sparkle's Ultimate hits the
        5-Skill cap with SP left, so Mem's Support starts one more chain with that SP. Fired earlier (08:24: at 3:11, Mem 60%+), it
