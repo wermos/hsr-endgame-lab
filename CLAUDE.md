@@ -17,10 +17,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-09)
-- Engine: NouSR f71d758 (hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
+- Engine: NouSR d6f7f13 (opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
   its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light
   cones 23046 / 23061 (120), as-n2, review triage, fail-fast, re-review fixes (116, 119, 124), Concordant Truce order (117),
-  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,408 green. On f71d758 the default play
+  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,435 green. On f71d758 the default play
   gives Phainon MoC n3 10 and The Herta + DHPT n3 11 (= game); both anchors left as gaps for the user (Phainon kept a gap by the
   user 2026-12-09; The Herta's wave 1 ends a cycle early: wave-1 anchor KNOWN-FAIL). In-flight: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on
