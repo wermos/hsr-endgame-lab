@@ -159,13 +159,18 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 ## Session L: recordings that settle today's open points (2026-12-09; all optional, none blocks a decision)
 Each is one replay you can record whenever convenient; what to look at is listed so a plain recording is enough.
 
-**L1, PF 2028 Node 1, Elation (the I1 line-up and play), record through the score screen** (ledger 140, 144): the sim is
-still ~22 points of Gepard HP behind your I1 run at 150 AV, and neither random targets nor your recorded Ultimate order explain it.
-- The **Punchline counter** (bottom right) through Pearl's Basic ATK in cycle 1 (I1 3:29-3:35 went 4 -> 24; the sim gains 4):
-  pause on each number change; a screenshot of Silver Wolf LV.999's Hidden MMR before and after that Basic if you can.
+**L1, PF 2028 Node 1, Elation (the I1 line-up and play), record through the score screen** (ledger 140, 144; job elation-pf-n1): the sim is
+~55-80 AV slower than your I1 run (sim 370 AV, cycle 4; your ~290-300, cycle 3; faster than every random-target run). The
+"Punchline 4 -> 24" of row 144 is settled: it is Welcome to the Cosmic City's +20 after Silver Wolf LV.999's Ultimate (I1 3:36-3:37).
+- **The first Aha Instant (~0:40-0:45 in I1): pause on every Concordant Truce popcorn hit.** Read each hit's damage, which enemy
+  it lands on, and the Furbo's HP bar before and after. In I1 the Truce killed the Furbo ("Ugly Close-Up", +10 Punchline); the sim
+  leaves it at 39% with the hits spread evenly. This is the sim's first divergence from I1 and settles PF7 (which debuffs the
+  Truce's hit takes). **Medium priority: the most useful Elation recording now.**
+- **Wave 1's end (~1:19-1:31 in I1):** does Silver Wolf LV.999's kill continuation finish before Surging Grit's extra Aha turn
+  (I1: continuation first, extra turn at 1:31; the sim does the extra turn first, so its continuation lands in wave 2)?
 - **Wave 2's end:** the Aurumaton's HP bar at Sparxie's turn near 68 AV (I1: 28%; sim 43%) and who lands the last hit.
-- **Silver Wolf LV.999's Technique box at the wave-2 and wave-3 entries** (being fixed: job sw-technique): the box and its
-  effect (Sword / Kaboom / Bean) at each wave start.
+- **Silver Wolf LV.999's Technique box at the wave-2 and wave-3 entries** (built: ledger 148; always a Bean in the data): the box,
+  its effect and its damage at each wave start (I1 1:50: 525,546, not yet priced by the sim).
 - **Pearl's Ultimate:** where Silver Wolf LV.999 sits in the Action Order right after it (does she also get pushed forward 30%,
   on top of her extra turn? `in-game-checks.md`).
 
@@ -173,7 +178,7 @@ still ~22 points of Gepard HP behind your I1 run at 150 AV, and neither random t
 ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 = 11 is not promoted until wave 1 matches).
 - **Dan Heng PT's first turn: use his Basic ATK, not his Skill** (J3 used the Skill at SP 3; the sim uses the Basic). With the
   sim's play the two runs can be compared turn by turn.
-- **Anaxa's implanted Weaknesses** (being modelled: job anaxa-implant): after each Anaxa Skill, a screenshot of the target's
+- **Anaxa's implanted Weaknesses** (modelled since ledger 149; this checks the model): after each Anaxa Skill, a screenshot of the target's
   Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to (J3: Tribbie's Quantum Basic broke
   the Envoy at 93.5 s).
 - **Strong Reverberation** (RV1 below): when the Envoy puts it on an ally, that ally's place in the Action Order before and after
@@ -208,6 +213,9 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip, e.g. I4).
 - **FX-R1 (Fu Xuan, ledger 119):** her Talent's HP Restore lands between a multi-action enemy's actions, not after its whole turn.
   Any Fu Xuan clip against Hoolay (J1-alt) or a two-action boss shows it.
+- **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
+  watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
+  a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
 - **SW-IG1 / SW-IG4, original Silver Wolf (review 2026-12-09; needed before Starward prices her at the next reset):** SW-IG1: have
   her hit one enemy three times before it takes 4 turns (Basic, Skill, Basic) and open its status list after each attack. The data
   predicts a Bug type it did not have each time (1, 2, then all 3 different). SW-IG4: with a character whose Type the target is
