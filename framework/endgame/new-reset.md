@@ -91,14 +91,18 @@ Per mode, one **full-fight recording** of a node with a team we simulate, plus i
 - **MoC:** the results screen's "Cycles Used: Cycle N" counts cycle BOUNDARIES crossed: NouSR cycle c -> game N = c - 1
   (ledger 42; `objective.ts gameCycles`). Compare N, and from the recording the AV/time of each wave clear and boss phase change.
 - **PF:** the node's points from the results screen vs `stage.score.points`, and per wave (`parts`: wave 1 Ensemble, wave 2/3
-  Boss) from the recording's score counter. PF is still unanchored (error bar nominal).
+  Boss) from the recording's score counter. PF 2028 is anchored on node 1 for Elation only (recording I1, a clear AV turned into
+  uncapped points: `objective.ts` `PF_ANCHORS`, 2026-12-09); other PF teams and nodes have the nominal bar.
 - **AS:** the node's points vs `stage.score` (`parts`: Boss HP, action value left) and when Steadfast Safeguard broke.
 - Also: a boss's first two turns (pattern check), and one enemy HP bar read at a known moment if possible.
 
 ## 7. Record results
 Ledger row: date, what, evidence (recording file name + timestamps), prediction (with command), observed, status ✅ / ❌.
 Error bars: MoC in game cycles (e.g. "range 11-13"), PF / AS relative (+-5% until anchored); update `errorBar()` in
-`optimizer/objective.ts` when an anchor narrows or widens one, citing the ledger row. Every ❌ is investigated before building on it;
+`optimizer/objective.ts` when an anchor narrows or widens one, citing the ledger row. The anchored bars also hold the anchor's
+random-target spread (user 2026-12-09 (c)): after the new period's anchors exist, run
+`node framework/validation/anchors/run.mjs --spread --write` and paste the `spread` literals `objective.test.ts` asks for
+(`MOC_ANCHORS`, `AS_SPREADS`, `PF_ANCHORS`); the old period's spreads and node spreads go with its anchors. Every ❌ is investigated before building on it;
 open guesses go to `framework/validation/assumptions.md`, engine readings to `tools/nousr/docs/in-game-checks.md`.
 
 ## Dry run (2026-12-05, current periods, commit 957e082)

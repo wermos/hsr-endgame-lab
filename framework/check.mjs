@@ -8,6 +8,8 @@
 //   node framework/check.mjs --fast       typecheck + NouSR tests + framework tests (no builds, no scenarios)
 //   node framework/check.mjs --no-build   everything except the two build steps (checks run on the dist/ already there)
 //   node framework/check.mjs --only nousr-test,framework-test   chosen steps (ids from --list)
+//   node framework/check.mjs --only anchors-spread   the opt-in anchor spread (Monte Carlo over random targets, minutes; in no
+//                                         default run: user decision 2026-12-09 (a)); --list shows its group as "optin"
 //   node framework/check.mjs --list       list the steps
 //   --workers N                           vitest workers (default 8: leaves CPU for other work)
 //
@@ -65,6 +67,9 @@ const STEPS = [
   { id: 'stage-buffs-check', group: 'check', title: 'stage-buffs --check', cwd: nousr, cmd: [node, 'tools/gamedata/stage-buffs.mjs', '--check'] },
   { id: 'scenarios-check', group: 'check', title: 'run.cjs --check', cwd: path.join(here, 'nousr'), cmd: [node, 'run.cjs', '--check'], summary: /(\d+ scenarios, \d+ differ[^\n]*)/ },
   { id: 'anchors', group: 'check', title: 'in-game anchors', cwd: root, cmd: [node, path.join(here, 'validation', 'anchors', 'run.mjs')], summary: /(\d+ anchors: [^\n]*)/ },
+  // Opt-in only (--only anchors-spread): prints the anchors' random-target spread and writes nothing (storing it is
+  // `run.mjs --spread --write`). Never in the default run (user decision 2026-12-09 (a): minutes of Monte Carlo).
+  { id: 'anchors-spread', group: 'optin', title: 'anchor spread (MC)', cwd: root, cmd: [node, path.join(here, 'validation', 'anchors', 'run.mjs'), '--spread'], summary: /(\d+ anchors with a spread[^\n]*)/ },
 ]
 
 if (flag('--list')) {
@@ -72,7 +77,7 @@ if (flag('--list')) {
   process.exit(0)
 }
 
-let chosen = STEPS
+let chosen = STEPS.filter(s => s.group !== 'optin')
 const only = value('--only', null)
 if (only !== null) {
   const ids = only.split(',')
@@ -83,7 +88,7 @@ if (only !== null) {
   }
   chosen = STEPS.filter(s => ids.includes(s.id))
 } else if (flag('--fast')) chosen = STEPS.filter(s => s.group === 'fast')
-else if (flag('--no-build')) chosen = STEPS.filter(s => s.group !== 'build')
+else if (flag('--no-build')) chosen = chosen.filter(s => s.group !== 'build')
 
 /** Runs one command; returns { ok, out, ms }. Output is kept and shown only on failure. */
 function exec(cmd, cwd) {
@@ -114,7 +119,7 @@ for (const s of chosen) {
 }
 
 const failed = results.filter(r => !r.ok)
-const skipped = STEPS.filter(s => !chosen.includes(s)).map(s => s.id)
+const skipped = STEPS.filter(s => !chosen.includes(s) && s.group !== 'optin').map(s => s.id)
 const line = `Gate (framework/check.mjs${argv.length ? ` ${argv.join(' ')}` : ''}): ${failed.length ? `FAILED ${failed.map(r => r.s.id).join(', ')}` : 'all passed'}` +
   ` (${results.map(r => `${r.s.id}${r.notes.length ? ` ${r.notes.join(', ')}` : ''}`).join('; ')})${skipped.length ? `; not run: ${skipped.join(', ')}` : ''}`
 console.log(`\n${line}`)

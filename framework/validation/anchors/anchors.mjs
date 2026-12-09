@@ -142,6 +142,103 @@ function classifyBare(anchor, value) {
   return { status: blo <= lo && hi <= bhi ? 'GAP' : 'FAIL', miss: [lo, hi] }
 }
 
+// ------------------------------------------------------------------------------------------------ random-target spread
+// The spread mode (`run.mjs --spread`, user decision 2026-12-09 (a) / (c), ledger 140): each anchor's scenario also runs as
+// NouSR's Monte Carlo over random enemy targets (`cli.js run --random <n>`, DESIGN.md "Random targets on crowds"); the
+// expected-value (EV) run stays the sim's number, and the seeds show how far target luck alone moves the anchored quantity.
+
+/** Kinds a Monte Carlo seed can move: every kind but `stat` (a character screen does not depend on targets). */
+export const SPREAD_KINDS = KINDS.filter(k => k !== 'stat')
+
+/**
+ * Each seed of a Monte Carlo run (`runs[].monte_carlo.per_seed`) as a result `readQuantity` can read: the seed's clear, clear
+ * cycle, waves and points in the shape of the EV run's `stage`. Throws when the run has no Monte Carlo block.
+ */
+export function seedResults(anchor, result) {
+  const run = result.runs?.find(r => r.team === anchor.team)
+  if (!run) throw new Error(`${anchor.id}: team ${anchor.team} not in the result`)
+  const mc = run.monte_carlo
+  if (!mc || !Array.isArray(mc.per_seed)) throw new Error(`${anchor.id}: the run has no monte_carlo.per_seed (run with --random <n>)`)
+  return mc.per_seed.map(s => ({
+    seed: s.seed,
+    result: { runs: [{ team: anchor.team, stage: {
+      cleared: s.cleared, cleared_at: s.cleared_at, clear_cycle: s.clear_cycle, waves: s.waves ?? [],
+      ...(s.points !== undefined && { score: { points: s.points } }),
+    } }] },
+  }))
+}
+
+/** Percentile of a sorted list by linear interpolation between order statistics (as NouSR's `spread`, src/run/monteCarlo.ts). */
+export function quantile(sorted, p) {
+  const x = p * (sorted.length - 1)
+  const lo = Math.floor(x)
+  const hi = Math.min(sorted.length - 1, lo + 1)
+  if (sorted[lo] === sorted[hi]) return sorted[lo] // also Infinity, where the interpolation would give NaN
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (x - lo)
+}
+
+/**
+ * The spread of an anchor's quantity over the seeds. `seeds` = each seed's value (null = none: the seed did not clear, or did
+ * not clear that wave). A seed with no value counts as later than every value (a clear cycle or AV that never came), so it
+ * sits at the top of the percentiles (null in the output = not reached). Returns:
+ *   ev, n, none (seeds without a value), mean / sd / min / max over the seeds with a value, p5 / p50 / p95 over all seeds,
+ *   rel_to_ev: p5 and p95 against the EV in the anchor's unit (abs: seed - ev; rel: seed / ev - 1; null without an EV),
+ *   game: per observed value the share of seeds at or below it and at or above it, and `beyond` = the share on the far side
+ *   of the game value seen from the EV (the seeds at least as far from the EV as the game, in its direction; when the game
+ *   equals the EV: the seeds equal to it).
+ */
+export function spreadOf(anchor, ev, seeds) {
+  if (!SPREAD_KINDS.includes(anchor.quantity.kind)) throw new Error(`${anchor.id}: a ${anchor.quantity.kind} anchor has no random-target spread`)
+  if (!seeds.length) throw new Error(`${anchor.id}: no seeds`)
+  const vals = seeds.map(v => (v === null ? Infinity : v))
+  const sorted = [...vals].sort((a, b) => a - b)
+  const got = vals.filter(Number.isFinite)
+  const n = vals.length
+  const mean = got.length ? got.reduce((t, v) => t + v, 0) / got.length : null
+  const sd = got.length > 1 ? Math.sqrt(got.reduce((t, v) => t + (v - mean) ** 2, 0) / (got.length - 1)) : got.length ? 0 : null
+  const fin = x => (Number.isFinite(x) ? x : null)
+  const p = q => fin(quantile(sorted, q))
+  const rel = x => (x === null || !isNum(ev) ? null : anchor.unit === 'rel' ? x / ev - 1 : x - ev)
+  const share = f => vals.filter(f).length / n
+  const game = [anchor.observed].flat().map(o => {
+    const below = share(v => v <= o), above = share(v => v >= o)
+    const evv = isNum(ev) ? ev : Infinity // no EV value: the sim never got there, so the game is below it
+    return { value: o, at_or_below: below, at_or_above: above, beyond: o < evv ? below : o > evv ? above : share(v => v === o) }
+  })
+  return {
+    ev: isNum(ev) ? ev : null, n, none: n - got.length, mean, sd,
+    min: got.length ? Math.min(...got) : null, max: got.length ? Math.max(...got) : null,
+    p5: p(0.05), p50: p(0.5), p95: p(0.95),
+    rel_to_ev: { p5: rel(p(0.05)), p95: rel(p(0.95)) },
+    game,
+  }
+}
+
+/** One spread report line: the EV, the game, the seeds' mean and 5-95% range, and where the game value falls among the seeds. */
+export function spreadLine(anchor, s) {
+  const k = anchor.quantity.kind
+  const what = { clear_cycle: 'clear cycle', clear_av: 'clear AV', points: 'points', wave_av: `wave ${anchor.quantity.wave} AV`, wave_cycle: `wave ${anchor.quantity.wave} cycle` }[k]
+  const num = v => (v === null ? 'none' : k === 'clear_av' || k === 'wave_av' ? v.toFixed(1) : k === 'points' ? Math.round(v).toLocaleString('en-US') : Number.isInteger(v) ? String(v) : v.toFixed(2))
+  const pct = x => `${(100 * x).toFixed(1)}%`
+  const relTxt = s.rel_to_ev.p5 === null ? '' : ` = EV ${fmt(s.rel_to_ev.p5, anchor.unit, k)}..${s.rel_to_ev.p95 === null ? 'none' : fmt(s.rel_to_ev.p95, anchor.unit, k)}`
+  const games = s.game.map(g => `game ${num(g.value)}: ${pct(g.beyond)} of seeds at or beyond it (<= ${pct(g.at_or_below)}, >= ${pct(g.at_or_above)})`).join('; ')
+  return `${anchor.id.padEnd(40)} ${what}: EV ${num(s.ev)} | seeds mean ${num(s.mean)}, 5-95% ${num(s.p5)}..${num(s.p95)}${relTxt}${s.none ? `, ${s.none}/${s.n} without a value` : ''} | ${games}`
+}
+
+/**
+ * Staleness of a stored spread file against today's engine: a list of warnings (empty = current). `stored` = the file's
+ * object; `nousr` = tools/nousr's HEAD commit; `anchors` = the anchors loaded now (ids missing from the file are listed).
+ */
+export function spreadStaleness(stored, nousr, anchors) {
+  const w = []
+  if (stored.nousr?.commit !== nousr) w.push(`made on NouSR ${String(stored.nousr?.commit).slice(0, 7)}, tools/nousr is at ${String(nousr).slice(0, 7)}`)
+  if (stored.nousr?.dirty) w.push('made on a NouSR tree with uncommitted changes')
+  const have = new Set((stored.anchors ?? []).map(a => a.id))
+  const missing = anchors.filter(a => SPREAD_KINDS.includes(a.quantity.kind) && !have.has(a.id)).map(a => a.id)
+  if (missing.length) w.push(`no spread for ${missing.join(', ')}`)
+  return w
+}
+
 /** A number as a line shows it: relative misses in percent, AVs to 0.1, counts whole. */
 export function fmt(x, unit, kind) {
   if (unit === 'rel') return `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1)}%`

@@ -22,7 +22,7 @@ import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/t
 import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
-import { barWidth, cycleEndAV, errorBar, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
+import { cycleEndAV, PF_PRICE_BAR, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
 
 export interface ScenarioOverrides {
   /** Enemy counts to run (replaces `enemies.counts`). */
@@ -239,7 +239,7 @@ export const getPfScore = (): PfScore => pfScore
 /** A score node's points as the objective counts them: PF under the --pf-score setting, AS as the game gives them. */
 export function stagePoints(s: NonNullable<SimOut['stage']>, how: PfScore = pfScore): number {
   if (s.points === undefined) return NaN
-  return s.mode === 'pf' ? pfPoints({ ...s, points: s.points }, how, barWidth(errorBar('pf', ''))) : s.points
+  return s.mode === 'pf' ? pfPoints({ ...s, points: s.points }, how, PF_PRICE_BAR) : s.points
 }
 
 export interface WorkerConfig { role: 'sim-worker', teams: TeamRef[] }

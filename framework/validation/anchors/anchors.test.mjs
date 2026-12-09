@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { anchorProblems, classify, loadAnchors, missInterval, readQuantity } from './anchors.mjs'
+import { anchorProblems, classify, loadAnchors, missInterval, quantile, readQuantity, seedResults, spreadLine, spreadOf, spreadStaleness } from './anchors.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..', '..', '..')
@@ -137,4 +137,76 @@ test('every committed anchor file is valid, has a unique id and names a scenario
   const anchors = loadAnchors(here)
   assert.ok(anchors.length >= 15)
   for (const a of anchors) assert.ok(fs.existsSync(path.join(root, a.scenario)), `${a.id}: ${a.scenario} missing`)
+})
+
+// ------------------------------------------------------------------------------------------------ random-target spread
+// Spread mode (run.mjs --spread, user decision 2026-12-09 (a)): worked values below are counted by hand from the listed seeds.
+
+test('quantile: linear interpolation between order statistics (NouSR src/run/monteCarlo.ts spread)', () => {
+  const xs = [10, 11, 12, 13] // p5: x = 0.05 x 3 = 0.15 -> 10.15; p95: x = 2.85 -> 12.85; p50: 11.5
+  assert.ok(Math.abs(quantile(xs, 0.05) - 10.15) < 1e-12)
+  assert.ok(Math.abs(quantile(xs, 0.95) - 12.85) < 1e-12)
+  assert.equal(quantile(xs, 0.5), 11.5)
+  assert.equal(quantile([1, Infinity, Infinity], 0.95), Infinity, 'two seeds without a value at the top: not reached')
+})
+
+// A Monte Carlo block in the shape `cli.js run --random` writes (runs[].monte_carlo.per_seed, snake_case).
+const mcResult = { runs: [{ team: 'herta', stage: { cleared: true, clear_cycle: 11, cleared_at: 1192.6, waves: [{ wave: 1, cleared_at: 295.4, cycle: 3 }, { wave: 2, cleared_at: 1192.6, cycle: 11 }] },
+  monte_carlo: { seeds: 3, per_seed: [
+    { seed: 1, cleared: true, cleared_at: 1166.5, clear_cycle: 10, waves: [{ wave: 1, cleared_at: 330.1, cycle: 3 }, { wave: 2, cleared_at: 1166.5, cycle: 10 }] },
+    { seed: 2, cleared: true, cleared_at: 1257.5, clear_cycle: 12, waves: [{ wave: 1, cleared_at: 295.4, cycle: 3 }, { wave: 2, cleared_at: 1257.5, cycle: 12 }], points: 3740 },
+    { seed: 3, cleared: false, waves: [{ wave: 1, cleared_at: 379.3, cycle: 4 }, { wave: 2 }] },
+  ] } }] }
+
+test('seedResults: each seed reads like the EV run (clear cycle, waves, points); a run without --random throws', () => {
+  const a = { id: 'h', team: 'herta', quantity: { kind: 'clear_cycle' } }
+  const seeds = seedResults(a, mcResult)
+  assert.deepEqual(seeds.map(s => s.seed), [1, 2, 3])
+  assert.deepEqual(seeds.map(s => readQuantity(a, s.result).value), [10, 12, null])
+  assert.deepEqual(seeds.map(s => readQuantity({ ...a, quantity: { kind: 'wave_cycle', wave: 1 } }, s.result).value), [3, 3, 4])
+  assert.ok(Math.abs(readQuantity({ ...a, quantity: { kind: 'wave_av', wave: 2 } }, seeds[0].result).value - 836.4) < 1e-9) // 1166.5 - 330.1
+  assert.equal(readQuantity({ ...a, quantity: { kind: 'points' } }, seeds[1].result).value, 3740)
+  assert.throws(() => seedResults(a, { runs: [{ team: 'herta', stage: {} }] }), /no monte_carlo\.per_seed/)
+  assert.throws(() => seedResults({ ...a, team: 'x' }, mcResult), /team x not in the result/)
+})
+
+test('spreadOf: mean / sd over the seeds with a value, percentiles over all (none = later than any), the game among the seeds', () => {
+  // The Herta + DHPT on MoC n3 (abs, game 11, EV 11), ten seeds: 10 x2, 11 x4, 12 x3, 13 x1 (the report's 18 / 44 / 31.5 / 6.5%
+  // shape). Sorted index x = 0.05 x 9 = 0.45 -> p5 = 10; x = 8.55 -> p95 = 12 + 0.55 x (13 - 12) = 12.55.
+  const herta = { id: 'h', quantity: { kind: 'clear_cycle' }, observed: 11, unit: 'abs' }
+  const s = spreadOf(herta, 11, [10, 10, 11, 11, 11, 11, 12, 12, 12, 13])
+  assert.equal(s.mean, 11.3) // 113 / 10
+  assert.deepEqual([s.p5, s.p50, s.none], [10, 11, 0])
+  assert.ok(Math.abs(s.p95 - 12.55) < 1e-12)
+  assert.ok(Math.abs(s.rel_to_ev.p95 - 1.55) < 1e-12)
+  assert.equal(s.rel_to_ev.p5, -1)
+  // The game equals the EV: "beyond" = the seeds equal to it (4 of 10); at or below 6, at or above 8.
+  assert.deepEqual(s.game, [{ value: 11, at_or_below: 0.6, at_or_above: 0.8, beyond: 0.4 }])
+  // Phainon (game 11 and 10, EV 10): game 11 is above the EV -> beyond = at or above; game 10 = the EV -> the seeds equal to 10.
+  const ph = spreadOf({ ...herta, observed: [11, 10] }, 10, [8, 8, 9, 10, 10, 10, 10, 11])
+  assert.deepEqual(ph.game.map(g => g.beyond), [1 / 8, 4 / 8])
+  // Game below the EV (Elation n2: game 2, EV 3): beyond = at or below; none of three seeds.
+  assert.equal(spreadOf({ ...herta, observed: 2 }, 3, [3, 3, 3]).game[0].beyond, 0)
+  // Relative unit (AS points): p5 / EV - 1. Seeds 3,740 x1 and 3,766 x3: p5 at x = 0.15 -> 3,740 + 0.15 x 26 = 3,743.9.
+  const as = spreadOf({ id: 'a', quantity: { kind: 'points' }, observed: 3747, unit: 'rel' }, 3766, [3766, 3740, 3766, 3766])
+  assert.ok(Math.abs(as.rel_to_ev.p5 - (3743.9 / 3766 - 1)) < 1e-12)
+  assert.equal(as.rel_to_ev.p95, 0)
+})
+
+test('spreadOf: seeds that did not clear sit above every value; with no EV value the game counts as below it', () => {
+  // Showcase Archer 6-cost: EV did not clear, 1 of 4 seeds clears in cycle 1 (game 1).
+  const sc = spreadOf({ id: 's', quantity: { kind: 'clear_cycle' }, observed: 1, unit: 'abs' }, null, [1, null, null, null])
+  assert.deepEqual([sc.ev, sc.none, sc.mean, sc.p5, sc.p95, sc.rel_to_ev.p5], [null, 3, 1, null, null, null])
+  assert.equal(sc.game[0].beyond, 0.25) // at or below the game's 1
+  assert.throws(() => spreadOf({ id: 'x', quantity: { kind: 'stat' }, observed: 1, unit: 'abs' }, 1, [1]), /no random-target spread/)
+  assert.match(spreadLine({ id: 's', quantity: { kind: 'clear_cycle' }, unit: 'abs' }, sc), /EV none .* 3\/4 without a value .* game 1: 25\.0% of seeds at or beyond it/)
+})
+
+test('spreadStaleness: another NouSR commit, a dirty tree or an anchor without a spread is a warning', () => {
+  const anchors = [{ id: 'a', quantity: { kind: 'clear_cycle' } }, { id: 'b', quantity: { kind: 'stat' } }]
+  const stored = { nousr: { commit: 'd6f7f13f', dirty: false }, anchors: [{ id: 'a' }] }
+  assert.deepEqual(spreadStaleness(stored, 'd6f7f13f', anchors), [], 'stat anchors have no spread')
+  assert.match(spreadStaleness(stored, 'abcdef12', anchors).join(), /made on NouSR d6f7f13, tools\/nousr is at abcdef1/)
+  assert.match(spreadStaleness({ ...stored, nousr: { commit: 'd6f7f13f', dirty: true } }, 'd6f7f13f', anchors).join(), /uncommitted/)
+  assert.match(spreadStaleness({ ...stored, anchors: [] }, 'd6f7f13f', anchors).join(), /no spread for a/)
 })

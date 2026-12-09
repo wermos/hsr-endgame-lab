@@ -13,6 +13,26 @@ The runner runs each scenario once with `tools/nousr/dist/cli.js` (into a temp f
 reads each anchor's quantity and prints one line per anchor and a summary. It needs the export a scenario is pinned to, so it
 runs locally only.
 
+## Random-target spread (opt-in)
+
+The gate compares the expected-value (EV) run with the game. How far target luck alone moves an anchored number is measured
+separately (user decision 2026-12-09 (a), ledger 140 / #?): NouSR's Monte Carlo over random enemy targets (`cli.js run
+--random <n>`, DESIGN.md "Random targets on crowds": bounce targets, kits' random-target groups, Concordant Truce, Let There
+Be Laughter; procs, kit-side random choices, debuffs, crits and enemy targeting stay EV).
+
+```
+node framework/validation/anchors/run.mjs --spread [n] [--seed s] [--jobs j] [--write] [id-regex]   # n = 200, s = 1, j <= 3
+node framework/check.mjs --only anchors-spread                                                     # the same, opt-in step
+```
+
+Per anchor (every kind but `stat`): the EV value, the seeds' mean and 5-95% range (also against the EV in the anchor's unit)
+and, per game value, the share of seeds at or beyond it (on its side of the EV; when it equals the EV, the seeds equal to it).
+A seed that does not clear counts as later than every clear. `--write` (whole set only, no skip) stores
+`spread/spread-<date>.json` (provenance: NouSR and framework commits, exports, seeds; every seed's value) and `.txt`.
+`objective.ts`'s error bars are set from the newest stored file (`objective.test.ts` checks every bar against it), and the
+gate's summary line warns (never fails) when that file is stale: made on another NouSR commit or a dirty tree, or missing an
+anchor. Rerun `--spread --write` after an engine change that moves an anchor, then review the bars.
+
 ## Statuses
 
 | Status | Meaning | Exit |

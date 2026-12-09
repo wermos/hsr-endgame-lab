@@ -77,7 +77,9 @@ Fribbels' defaults; damage = Fribbels' default combo for the character. For gear
 `technique_target`, policy variants) and relics, scored by NouSR on the period's real stages. MoC = fewest game "Cycles Used" (NouSR
 cycle - 1; full stars at <= 12 over 3 nodes); PF / AS = most points over 3 nodes vs the Starward lines. Every result
 carries its error-bar range (`objective.ts` `errorBar`; MoC bars of anchored teams come from `MOC_ANCHORS`, checked against the
-stored anchor results). **Recommendation rule (`verdict`, user 2026-12-06, review F-06 / F-07, ledger 69):** a node whose team or
+stored anchor results; since 2026-12-09 every anchored bar also contains its anchor's random-target 5-95% spread from
+`validation/anchors/spread/spread-<date>.json` (`run.mjs --spread --write`), and a team without an anchor on a node takes that
+node's anchored spreads; PF has an anchored bar for Elation on PF 2028 n1, `PF_ANCHORS`). **Recommendation rule (`verdict`, user 2026-12-06, review F-06 / F-07, ledger 69):** a node whose team or
 setting changes must beat its error bars: both the outgoing and the incoming team's for a team swap (two biased sim estimates),
 the team's own once for a setting change; all of them combine in quadrature (sqrt of the sum of squares: MoC in cycles, PF / AS
 in points over the changed nodes). PF / AS gains are relative to the changed
