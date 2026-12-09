@@ -107,3 +107,35 @@ Not seen: **no enemy turn in waves 1 and 2.** Every wave-1/2 enemy died or respa
    - **Where the order first diverges:** sim #7-#10 (SW Ult, Pearl Ult and two αWolf at 31.2, straight after A1). In the game, after A1 comes SW's own turn at 51.0 (Skill, then Ult).
 
 Could not read: the exact A3 and A4 card totals (half covered); the exact number of Engagement Farming presses; the AV of enemy turns; whether two Slackers acted at 4:44-4:48 or one twice.
+
+## 4. Re-check on NouSR fdd43c5 and the Grit fix (2026-12-09, job elation-pf-n1; framework ledger row after 149)
+
+Section 3's sim column predates rows 117-149. Computed with `nousr run` on the I1 anchor scenario (default play) and its
+`-recorded` variant (the recording's casts), EV runs; "fix" = NouSR elation-pf-n1 d6e83ee (Grit counts an expected Top Loot Box
+Bean as its chance of a Punchline gain, not a whole one). Seeds: `--random 200`.
+
+| Checkpoint | Game | Default play fdd43c5 | Default play fix | Seeds fix (mean / 5-95%) | Recorded play fdd43c5 | Recorded play fix |
+|---|---|---|---|---|---|---|
+| Wave 1 / wave 2 end (AV) | ~61.7 / ~68.4 | 31.2 / 82.2 | 31.2 / 82.2 | 31.2 / 82.2 | 61.7 / 86.7 | 61.7 / 86.7 |
+| Aurumaton before Sparxie's 68.4 turn | 28% | 32% | 32% | - | 42% | 47% |
+| Punchline of Aha Instant A3 | 110 | 102.8 (56.5 AV) | 102.8 | - | 102.9 (65.2) | 92.9 (65.2) |
+| SW LV.999 Ultimates in cycle 1 | 51.0, 123.4 | 31.2, 104.1 | 31.2, 104.1 | - | 51.0, 137.7 | 51.0, 137.7 |
+| Hidden MMR at Pearl's ~123.4 Basic | >= 60 (Ultimate follows) | 115 (in Godmode) | 115 | - | 59 | 59 |
+| Gepard HP at 150 / 250 AV | 56% / 24% | 78% / 14% | 78% / 37% | 78.3% / 33.6% | 83% / 47% | 83% / 58% |
+| Clear AV (cycle) | ~290-300 (3) | 290.1 (3) | 370.4 (4) | 354.3 / 318.3-386.2 (3 in 110 of 200) | 381.7 (4) | 425.0 (4) |
+
+Readings:
+- The default play's 290.1 matched for the wrong reason: an extra Surging Grit at 155.1 AV fed by expected Bean boxes counted as whole
+  Punchline gains (ledger). Before the fix the EV run was faster than all 200 seeds; after it, rank 125 of 200. The game is below every
+  seed (min 316.5).
+- The default play does not follow the recording (SW's Ultimate at 31.2 inside A1, wave 1 over at 31.2); the recorded play does through
+  61.7 (wave 1 ends in A2 as in game). First divergence: in A1 the game's Concordant Truce kills the Furbo Journalist (popcorn 0:42,
+  "Ugly Close-Up" 0:44, +10 Punchline); the sim leaves it at 39% (it dies at 51.0 for +5). Second, at 61.7: the sim gives Surging Grit's
+  extra Aha turn before SW's kill continuation (which then lands in wave 2); the game resumed the continuation first (1:20-1:26) and gave
+  the extra turn at 1:31.
+- Wave 2 stays ~18 AV long in the sim: Aurumaton 47% vs 28% before Sparxie's turn (A3's Punchline 92.9 vs 110; the wave-2 Technique box
+  damage, 525,546 at 1:50, is not priced), and the game's three Zone boxes on Sparxie's Engagement Farming (2:35-2:38, 23% -> 6%).
+- Punchline 4 -> 24 at 3:29-3:37 (action-order column at 1 fps): Aha shows 4 through Pearl's Basic (3:29-3:35) and 24 from 3:37, after
+  SW's Ultimate cut-in at 3:36: the +20 of Welcome to the Cosmic City after her Ultimate (the sim has it). What differs is the Hidden MMR
+  before it: 59 in the sim (0 after Godmode 1 + Pro-Gamer Move 55 + refill 4) vs >= 60 in game, where A4's Truce killed an add (+1
+  Punchline, 3:24); in the sim wave 3 began 18 AV later, so A4's adds were untouched.
