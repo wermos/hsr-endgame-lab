@@ -188,7 +188,19 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
 - Optional, for the play guide (ledger 141): Anaxa's Skill only when SP >= 2 (otherwise Basic). Sim: 9 Cycles Used against the
   default play's 10 (your J3: 10). Only if you want to test it; you already have full stars.
 
+**L3, MoC 1036 Node 2, Elation (your banked line-up), recorded at 60 fps** (job elation-moc-n2): the sim clears in cycle 3
+(your 1 Cycle Used = cycle 2) even with your recorded play order. The biggest unexplained piece is how Silver Wolf LV.999's
+Enhanced Basic ATK splits between Yabuli and the Seed Germs.
+- **Wave 2, Silver Wolf's first Enhanced Basic ATK with Yabuli and 2 Seed Germs on the field: play it back slowed.** Yabuli's and
+  each germ's HP before and after, and the big number on each target. The sim (uniform random bounces, as the game config says)
+  puts about 1/3 of the damage on Yabuli; recording 21.56 suggests 49%. **Soon: the most useful Elation MoC recording.**
+- In the same run, every "Depredate Evolution" heal (amount, which germ, when), and whether the other enemies' actions advance
+  when Yabuli is attacked (not modelled in the sim).
+
 ## Not urgent
+- **EL-W1b, Aha after a late wave 1:** an Elation MoC run where wave 1 ends at least 15 AV after Aha's turn (e.g. Silver Wolf
+  LV.999 finishes it at ~83 AV): Aha's first place in the wave-2 Action Order. The sim (Aha keeps its gauge) puts Aha before
+  everyone at ~50 AV into wave 2. Settles EL-W1 (recording 21.56's wave 1 ended too early to tell).
 - **EL-W1 / EL-L1 / EL-L2, Aha (job hoolay-gaps):** in any MoC run with a wave change while Aha is on the bar: Aha's place in the
   Action Order just before and just after the change (kept, or back to a full turn?). In a team with no Elation character, a
   "Let There Be Laughter" turn: one ally's Energy before and after (count the hits on them), and the Trailblazer (Remembrance)'s
