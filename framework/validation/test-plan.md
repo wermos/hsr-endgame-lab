@@ -35,9 +35,10 @@ broke where the plan below now has a bold rule. 1: Archer kept using Skills afte
 before Sparkle's 3rd turn. 2: wave 1 = the sim, but wave 2 opened with RMC's Ultimate and Sparkle's came mid-chain (the sim fails
 to clear that way too), so phase I outlived Hoolay's first turn and Moon Rage came. 3: the plan worked (phase I dead before
 Hoolay acted, 1 enemy attack) until a phase II AoE downed Rin. FV2 settled (the Shadow Imprisons; it hit Mem). Attempt 4 (08:24, ledger 147):
-rules (a), (b), Rin's Ultimate and phase I before Hoolay all held, but Sparkle's 2nd Ultimate came between phase II chains: chain 1
-ran out of SP after 4 Skills and chain 2 hit the 5-Skill cap with 6 SP unspent, so Hoolay was left at 9% and Moon Rage wiped the team.
-Crit luck was not the cause (all 5 of Rin's follow-ups crit).
+rules (a), (b), Rin's Ultimate and phase I before Hoolay all held. In phase II, RMC's 2nd Ultimate (3:11) started Mem's Support
+and an Archer chain on 3 SP before Sparkle's turn (her Ultimate was not full until her Skill at ~3:40); the chain after her
+Ultimate then hit the 5-Skill cap with 6 SP unspent, Hoolay was left at 9% and Moon Rage wiped the team. Crit luck was not the
+cause (all 5 of Rin's follow-ups crit).
 
 **J1, Archer / Rin Tohsaka / Sparkle / Trailblazer (Remembrance), line-up in that order (slot 1 = leftmost).**
 1. In the **MoC loadout**, equip:
@@ -74,9 +75,11 @@ Crit luck was not the cause (all 5 of Rin's follow-ups crit).
      - Rin's Ultimate: not at AV 0 (she is at ~150/160 then; the AV-0 chain fills her). Use it at ~43 AV, after Sparkle's Skill,
        right after Archer's first Skill of that chain: +1 SP and enemies take 20% more DMG, so that whole chain kills phase 1 before
        Hoolay's first turn (~57). If she is already full at the wave start, use it inside the AV-0 chain instead.
-     - **Sparkle's next Ultimate: inside the first phase II Archer chain** (~100 AV, with Archer's Ultimate), the moment SP runs
-       low, never between chains: Archer's turn ends at 5 Skills, so SP saved for a later chain is wasted (08:24: chain 1 ran dry
-       after 4 Skills, chain 2 ended with 6 SP unspent and Hoolay at 9%). That chain kills phase 2.
+     - Sparkle's next Ultimate: ~100 AV, on her own turn right after her Skill (it fills her), then Archer's chain with his
+       Ultimate; that chain kills phase 2. **Hold RMC's 2nd Ultimate** until Archer's chain after Sparkle's Ultimate hits the
+       5-Skill cap with SP left, so Mem's Support starts one more chain with that SP. Fired earlier (08:24: at 3:11, Mem 60%+), it
+       starts a chain on ~3 SP, and the later chain then ends at the cap with 6 SP unspent (Hoolay left at 9%). The Mem 60%+ rule
+       above is for the wave-2 opening only. (From the recording; not simulated.)
      Every enemy attack counts toward Moon Rage (6 starts it); the sim wins with 5, which is why phase 1 must die before
      Hoolay's first turn.
 4. **The sim: 0 Cycles Used** (wave 1 ~134 AV, wave 2 ~100 AV); nobody downed in **46%** of runs. RMC is the one most often
