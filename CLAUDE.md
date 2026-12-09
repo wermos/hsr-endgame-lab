@@ -78,6 +78,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Error bars from the spread (2026-12-09, (c); ledger 143 / 145): a bar contains every recorded miss AND the anchor's seed 5-95%
   range around its EV (MoC whole cycles, PF / AS 0.5%, rounded outwards; bars only widen). Teams without an anchor keep their own
   (nominal) bar, not widened by other teams' spreads (the spread belongs to a team's fight). PF price keeps 5% (`PF_PRICE_BAR`).
+- Candidate pool (2026-12-09): long term, Ruan Mei, Bronya and original Silver Wolf join Starward's candidate teams (a reviewed
+  kit first for SW); not for the current period. Due at the next reset (`new-reset.md` section 5).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

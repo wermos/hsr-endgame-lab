@@ -81,7 +81,9 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
   node dist/optimize.js --starward <mode>-<group>-<floor> --json runs/starward-<id>.json                      # full search, long
   node dist/optimize.js --recon runs/a.json,runs/b.json,runs/c.json --json runs/recon-<month>.json               # Relic Recon
   ```
-  Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. Write the advice into
+  Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. **Next reset (user, 2026-12-09):** before
+  the first Starward run, add candidate teams with Ruan Mei, Bronya and original Silver Wolf (1006). Their kits exist; SW's is
+  upstream-only, so it gets an independent review first (kit-review skill). Write the advice into
   CLAUDE.md "Current state" and the ledger's open predictions (with the command), and mark the previous period's advice SUPERSEDED
   in the same commit (review F-02); a change is only a recommendation when its gain exceeds the error bar (`objective.ts`).
 
