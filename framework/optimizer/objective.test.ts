@@ -305,7 +305,9 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   // [-5%, +18%], bars only widen) but seeds 309.4-386.2 AV -> -24.9%..-6.2% -> [-25%, +18%].
   // On NouSR 07e96c2 (the Grit fix, ledger 153: the 290.13 was an EV artifact): EV 370.43 AV -> misses +23.5% / +27.7% -> [-5%, +28%];
   // seeds 318.3-386.2 AV -> -4.1%..+16.4%, inside -> [-5%, +28%] (the -25% edge came from the artifact's spread, gone with it).
-  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.05, 0.28])
+  // On NouSR d726e8d (Punchline / Certified Banger uncapped, ledger 160): EV 319.58 AV, cycle 3 = game -> misses +6.5% / +10.2%,
+  // inside [-5%, +28%] (bars only widen); seeds 318.7-386.2 AV -> -17.2%..+0.3% -> [-17.5%, +28%].
+  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.175, 0.28])
   assert.equal(errorBar('pf', 'elation', 1).validated, true, 'PF node 1: Elation is the anchor team')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF without a node: not validated')
   assert.equal(errorBar('pf', 'elation', 3).validated, false, 'off its node')
@@ -353,7 +355,7 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 2)]).recommend, false)
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 1)]).recommend, true)
   assert.match(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).text, /unvalidated/)
-  // PF node 1: Elation's anchored bar [-5%, +28%] (28%; ledger 153) in, the unanchored team's nominal 5% out: sqrt((0.28 x 34,000)^2 +
+  // PF node 1: Elation's anchored bar [-17.5%, +28%] (28%; ledger 153, 160) in, the unanchored team's nominal 5% out: sqrt((0.28 x 34,000)^2 +
   // (0.05 x 30,000)^2) / 30,000 = 32.1%: +13.3% does not pass (with the nominal 5% each: 7.6%, it did); on node 2 (no PF anchor) a
   // swap between two unanchored teams keeps 5% each: 7.6%.
   assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.28 * 34000, 0.05 * 30000) / 30000) < 1e-12)

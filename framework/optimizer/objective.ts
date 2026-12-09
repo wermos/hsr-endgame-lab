@@ -652,10 +652,12 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * [-5%, +18%]: bars only widen) but every seed slower: 309.4-386.2 AV (5-95%) -> -24.9%..-6.2% -> the bar [-25%, +18%].
  * On NouSR 07e96c2 (the Grit fix, ledger 153: the 290.13 was an EV artifact, expected Bean boxes counted as whole +2 Grit): EV
  * 370.43 AV, misses +23.5% / +27.7%; seeds 318.3-386.2 AV -> -4.1%..+16.4% -> the bar [-5%, +28%] (the -25% edge came from the
- * artifact's spread and goes with it; the upper edge widens). `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
+ * artifact's spread and goes with it; the upper edge widens).
+ * On NouSR d726e8d (the Punchline taken into account and Certified Banger reach Fribbels uncapped, ledger 160): EV 319.58 AV,
+ * cycle 3 = game, misses +6.5% / +10.2% (inside: bars only widen); seeds 318.7-386.2 AV -> -17.2%..+0.3% -> the bar [-17.5%, +28%]. `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, simAV: number, gameAV: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 370.43439578927814, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.04073139764364586, 0.1638633750909586], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 319.5834782481285, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.17241379310344873, 0.002728660716849186], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */

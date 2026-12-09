@@ -1,6 +1,6 @@
 {
   "id": "pf2028-n1-elation-clear",
-  "ledger": "P29, ledger 67, 75, 153",
+  "ledger": "P29, ledger 67, 75, 153, 160",
   "source": "user recording I1 `2026.12.06 - 18.33.17.40` (cycle marker 3 -> 2 -> 1, kill at ~8:01)",
   "scenario": "framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json",
   "team": "elation",
@@ -14,11 +14,6 @@
     0,
     0
   ],
-  "status": "gap",
-  "gap_reason": "Since the Grit fix (ledger 153, NouSR 1728e30) the expected-value run clears in cycle 4 (370.4 AV); 55% of the 200 random-target seeds clear in cycle 3 like the game (seeds 5-95% 318-386 AV). Before, the EV run matched the game's cycle 3 only through the Grit artifact (expected Bean boxes counted as whole +2 Grit). Decoded causes of the slow clear (ledger 144, 153): the game's Concordant Truce kills the Furbo in the first Aha Instant (+10 Punchline) while the sim leaves it at 39%; wave 2 ends at 86.7 AV vs the game's ~68.4; Silver Wolf LV.999's second Ultimate comes at 137.7 vs 123.4. Test plan L1 / PF-GRIT.",
-  "gap_bound": [
-    0,
-    1
-  ],
-  "gap_bound_source": "today's miss (+1 cycle) inside the seeds' 5-95% range (cycle 3..4)"
+  "status": "pass",
+  "pass_note": "Promoted 2026-12-10 (ledger 160): with the Punchline taken into account reaching Fribbels uncapped (NouSR d726e8d; the kits sent up to ~155 and were priced at 100), the expected-value run clears in cycle 3 (319.6 AV) like the game; 57.5% of the 200 random-target seeds clear in cycle 3, the rest in cycle 4 (seeds 5-95% 319-386 AV)."
 }
