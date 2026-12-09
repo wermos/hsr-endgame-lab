@@ -86,8 +86,11 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 
 ## Account
 - Sparkle is the buffed version (ability_version 1). Archer E1, Rin E0, Phainon E1, The Herta E2.
-- Generalist supports also owned: Ruan Mei, Bronya, original Silver Wolf (1006, ability_version 1 = Nova Flare buffed); no Ruan
-  Mei / Bronya kits yet.
+- Generalist supports also owned: Ruan Mei, Bronya, original Silver Wolf (1006, ability_version 1 = Nova Flare buffed). Ruan Mei
+  and Bronya kits exist and are reviewed (`ruanMei.ts`, `bronya.ts`; kit-status; ledger 71 / 119), with scenarios
+  `ruanmei-team` / `bronya-team` (each in Robin's slot of the Archer team), but neither is in Starward's default candidates
+  (`framework/optimizer/starward.ts`), so the roster search never fields them. Original Silver Wolf has an upstream kit (`silverWolf.ts`, buffed version; kit-status
+  "upstream-only"), not in the candidates either.
 - Scenarios follow the newest export (`"account": "../../archive_output-*.json"`); anchors of recorded runs stay pinned to their
   recording's export (2026-12-04T20-38-19, ledger 50; J3 2026-12-07T04-11-37). A new export moves results: `run.cjs --check`.
 - AS period id: the live "Navigator's Netherveil" is datamine group 3022 (11-16 -> 12-28); our `as-3023-*` files come from
