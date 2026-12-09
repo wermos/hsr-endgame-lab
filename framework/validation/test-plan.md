@@ -224,7 +224,7 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (Matrix
   still up at the start of Fu Xuan's 4th turn after Skill, Basic, Basic; +50 energy on the recast); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
-  stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (two Ultimates back to back: Tribbie follows up once or twice); K2
+  stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (two DIFFERENT allies' Ultimates queued back to back, the second before her follow-up for the first has fired: two follow-ups, as the text and the sim say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; being checked in J3); K2
   DH-IG2, SU-IG1.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
 - **PS1, Pheasant Graze assists (ledger 122):** in any MoC 1036 Node 3 recording with two Pheasants in Hemotort Resonance, one
