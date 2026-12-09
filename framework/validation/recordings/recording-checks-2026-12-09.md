@@ -212,3 +212,136 @@ No decision moves. The stored results were not regenerated: that is the lead's s
 - **FS4:** raise to Medium, with a pointer to 1.2. Tengoku's count restarts at the Joint ATK. Radiant Crown resets on
   `OnListenTurnEnd`, and if the Joint ATK is a turn phase it may end one too. The check as written (Archer from 5 SP, Skill 1, Joint
   ATK, Skill 2: crown at Skill 2 or Skill 3?) stays.
+
+## 5. Follow-ups (2026-12-10): an Ultimate inside the chain, who counts for Tengoku, Tribbie's queued follow-up (TB-C2)
+
+All from existing recordings. Frames are in the git-ignored `.work/frames/recording-checks/` only (they show the UID).
+
+### 5.1 Does an Ultimate restart Tengoku's count? No recording can show it
+
+**Verdict: unanswerable from the existing recordings.** The sim keeps "no restart" and a test now pins it (NouSR f0cd30a).
+
+What would answer it: an Archer turn that starts with Tengoku off, with an Ultimate between Skill 1 and Skill 2 and no Joint ATK
+between them. Then Skill 2 / Skill 1 is about x1.62 if there is no restart and x1.53 if there is one (section 1.4).
+
+Why no recording has one:
+- Tengoku lasts 3 of Archer's turns, and every Archer turn with 2 or more Skills triggers it again. So his turn starts with it off only
+  at the fight's first chain, or after a one-Skill turn.
+- In every such turn on record, the Ultimates come before Skill 1 (Sparkle's, then sometimes Rin's or the Trailblazer's):
+  - MoC 1036 Node 1, 2026-12-08 20.04 (section 1.1);
+  - the four P46 attempts of 2026-12-09: 07.44, 07.50 (incl. its turn 2 after a one-Skill turn, 34-40 s: x1.6217 / x1.3481, the
+    buff at Skill 2), 07.55 and 08.24;
+  - the Archer run 2026-12-09 01.37.54 (Sparkle's Ultimate 23-26 s, Skills at 164,778 / 267,217);
+  - AS node 2, 06.23.45.29 (no Ultimate in the first chain).
+- The mid-chain Ultimates on record come when the buff is already on, so they show nothing:
+  - Archer's own, after Skill 3-4: 07.44 at 1:22-1:39, 08.24 at about 2:32 and 3:28, 01.37.54 at 41-43 s;
+  - Sparkle's in 07.50 wave 2: after a Joint ATK that had already restarted the count.
+
+Scanned: the four attempts in full at 0.5-1 fps; 07.50 and 06.23.45.29 in the chains in detail.
+
+### 5.2 Tengoku counts only the wearer's own Skill Points (settled)
+
+**Verdict: wearer only.** The config says so, and the AS node 2 recording agrees. The sim now counts only the wearer's own Skill
+Points (NouSR bf630a0).
+
+**Data.** `MRelic_324_Main` `OnListenBpChange` counts a change only when `ParamEntity` = `ModifierOwnerEntity` (section 1.2).
+
+**Recording 2026.12.05 06.23.45.29 (AS node 2), in order:**
+1. **0:49-0:50.** Archer's talent follow-up (SP 5 -> 6). Archer's buff row then holds 5 icons: Guardian, Rin's Talent CRIT DMG, and
+   three team buffs.
+2. **0:52-0:58.** Rin's Enhanced Skill ("Bounce", her own turn): SP 6 -> 2 (4 consumed), Gem 35 -> 47.
+   - Rin's row gains her Talent buff, and Sparkle's row gains its talent stacks.
+   - **Archer's row is unchanged from 56.0 to 58.5 s** (2 fps strip). Every later buff on him shows as a new icon pushed in at the
+     left: 59 s (enemy turn), 63.5 s (Sparkle's Skill), 76 s (Rin's Talent at his Skill 1).
+   - Under "anyone counts" Tengoku's +32% would have been added here, for 3 of his turns.
+   - Archer takes no turn before 1:10 (battle start 0:32; his only action is the talent follow-up).
+3. **1:15-1:28.** Archer's first chain, from 9 SP:
+   - Skill 1 at 76.5 s: one "CRIT DMG Boost" label (Rin's Talent).
+   - **Skill 2 at 83.5-84 s: two "CRIT DMG Boost" labels at once.**
+   - Skill 3 at 86.5 s: one label.
+
+**Method check.** The same two-label / two-icon pop shows at Skill 2 in P46 attempt 4 (08.24, 29.0 s). Section 1.1 established that
+the buff lands at Skill 2 there. So Tengoku shows as its own HUD icon and label when it is added, and in AS n2 it was added at Skill 2,
+not at Rin's spend.
+
+**The damage ratio does not decide it.**
+- TOTAL DAMAGE: Skill 1 132,701 (130,706 + Break 1,995), Skill 2 188,460, Skill 3 247,859; then Rin's Joint ATK 229,085 and Skill 4
+  275,399.
+- Ratios: Skill 2 / Skill 1 = x1.442, Skill 3 / Skill 2 = x1.315.
+- Skill 1 hit the right Arm (401207704: Ice / Quantum, 2 Weakness types, so Tenacious Resolve -10%) and broke it. Skills 2 and 3 hit
+  the left Arm (4 types with the lent ones, Tenacious Resolve 0, unbroken).
+- With the stack step implied by Skill 3 / Skill 2 (x1.460 for 0 -> 1 stack) and Tenacious Resolve, the model gives Skill 2 / Skill 1
+  = x1.62 (anyone) or x1.71 (wearer only). Both are far above the game's x1.442. Skill 1 on the right Arm is 12-19% above what the
+  model gives relative to Skill 2.
+- That gap is open (a lead for the node 2 stage model: Tenacious Resolve on an Arm, or the right Arm's state), not evidence for either
+  reading.
+
+**What changes.**
+- Only the wearer's own consumption counts: a teammate's spend never triggers the wearer's buff.
+- Rin's Enhanced Skill no longer gives Archer Tengoku. Archer's 2 Skills no longer give Rin hers, if she wears it.
+- Moves on the stored results, against the 341327a build (`run.cjs --check`; 4 of 82 team runs change, all others identical):
+
+  | Scenario / team | 341327a | bf630a0 |
+  |---|---|---|
+  | `archer-team-moc12-node2` archer_fuxuan | 63,051,611, cleared in cycle 10 | **53,132,417, not cleared** (all four downed in cycles 9-10) |
+  | `archer-team-moc12-node2` archer_hyacine | 61,089,274, cycle 11 | 61,074,490, cycle 11 |
+  | `archer-team-moc12-node2` archer_robin | 31,800,011, not cleared | 31,780,912, not cleared |
+  | `as-user-run-node2` archer_hyacine (anchor) | 41,212,324, 3,042 | 41,205,148, **3,042** (score unchanged) |
+
+- The Fu Xuan line is a threshold case: the clear in cycle 10 came just before the team went down in the old run. It is not in
+  Starward's banked MoC plan (Node 2 = Elation).
+- P46, the PF points, the other AS scores and every non-Archer team are unchanged.
+
+### 5.3 TB-C2: does a second ally Ultimate while Tribbie's follow-up is queued give a second follow-up? No recording shows it
+
+**Verdict: unanswerable from the existing recordings.** The sim's one-follow-up-per-Ultimate is neither confirmed nor refuted.
+
+What it needs: two different allies (neither has triggered her talent since her own last Ultimate) casting Ultimates back to back,
+the second queued before her follow-up for the first one runs. Then count her follow-ups.
+
+What the recordings show:
+- **Every ally Ultimate is followed by its own talent follow-up before the next ally acts.** None has two allies' Ultimates back to
+  back.
+- **J3 (2026.12.07 01.44.18.52, MoC n3)**, from the wave 1, wave 2 and phase 2 decodes:
+  - Anaxa 37-39 -> follow-up 40-41;
+  - Dan Heng PT 47-49 -> 52;
+  - The Herta 67-72 -> 73-74;
+  - Anaxa 122-127 -> 128-129;
+  - Dan Heng PT 153-155 -> 157;
+  - Dan Heng PT 228-231 -> 232-233;
+  - Anaxa 241-243 -> 244-245 (after Tribbie's own Ultimate at 236-239);
+  - The Herta 262-265 -> 266-267;
+  - wave 2 at 288-298, 334-336, 342-346, 371-379 and 389-393;
+  - phase 2 at 434-448, 455-465 and 698-703;
+  - two phase 2 stretches are decoded only in summary (580-616, 667-695). In both, the allies' Ultimates are separated by other
+    actions (a Basic ATK, Anaxa's Skill), so neither is a TB-C2 case.
+- **PF 2028 node 2 (2026.12.07 23.58.06.02)**, scanned in full at 0.5 fps, the Ultimate stretches at 2 fps:
+  - H2 (Robin / The Herta / Hyacine / Tribbie): Hyacine 31.5-34 -> follow-up 35.5-37. The wings at 20.5-22 are Robin's Skill (Pinion's
+    Aria), not her Ultimate.
+  - H1 (Anaxa / The Herta / Hyacine / Tribbie): Hyacine 106-108 -> 109-110; Anaxa 117-121 -> 122-123; The Herta 203-206 -> 207.5;
+    Hyacine 261.5-265 -> 265.5-267.
+- **No other recording has Tribbie:** 01.37.54 and the MoC attempts are the Archer team; 23.48.25 is the Elation team.
+
+**The fix, if a recording shows 1 follow-up (described, not built).** In `src/kits/tribbie.ts`:
+- Today she performs the follow-up synchronously inside the ally's `actionUsed` (`talentFollowUp()` at once).
+- The data reading (`TurnInsertAbility Avatar_Tribbie_00_Insert`, `PreCheck AbilityOwnerInsertUnusedCount 1`, the ally's tag removed
+  first) needs a "queued insert pending" state:
+  - a `pending` flag set when the insert is queued and cleared when her follow-up starts;
+  - a second ally Ultimate while `pending` still adds that ally to `talentUsedBy` (the tag is spent) but queues nothing.
+- That needs the engine to let the next queued Ultimate run before the inserted follow-up. Today the follow-up runs inside the first
+  Ultimate's reaction, so a second Ultimate can never see it pending. So it is an engine change (an insert queue with the game's
+  ordering: Ultimates queued by the player before inserts), not a kit-only one.
+- Size: kit ~15 lines plus tests. The engine's insert queue is the larger part: the timeline's action ordering, every kit that inserts
+  follow-ups from `actionUsed`, an estimated 100-200 lines and a full-suite re-baseline.
+- Recommend: only after a TB-C2 recording shows 1.
+
+### 5.4 Proposed edits (for the lead)
+
+- **AR7:** the wearer-only half is now settled and built (bf630a0). Keep only "an Ultimate / memosprite insert restarts the count?"
+  open, with 5.1's reason that no recording has it.
+- **TG1 optional line** (section 4): add "no existing recording can show it (5.1)".
+- **TB-C2 / TB2:** keep. Add "not in J3 or PF 2028 n2 (5.3); needs a staged recording: two allies with full energy, the second
+  Ultimate tapped during the first's animation".
+- **Starward:** if Archer + Fu Xuan on MoC Node 2 matters for a later period, re-run after the merge (5.2 table).
+- **Stage model lead (AS node 2):** the first chain's Skill 1 on the right Arm is 12-19% above the model relative to Skill 2 on the left
+  Arm (5.2). Candidates: Tenacious Resolve on an Arm with 2 Weakness types, the right Arm's state before its break.
