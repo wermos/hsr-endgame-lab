@@ -1,61 +1,61 @@
 Set ceiling on the value engine — PF points uncapped; MoC counted av; inputs runs/starward-moc-1036-12.json, runs/starward-pf-2028-4.json, runs/starward-as-3023-4.json; characters: all
-MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_fuxuan, n2 herta_anaxa [the_herta.aim=most-stacks + policy=base], n3 elation [pearl.technique_target=sw] on the recommended build; node values at scale 1: 498.4 AV, 1388.6 AV, 267.1 AV
-PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=yaoguang] on the recommended build; node values at scale 1: 26880 pts, 36800 pts, 40000 pts
-AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3806 pts, 3211 pts, 3407 pts
-  settings MOC n2 herta_anaxa: the_herta.aim=most-stacks + policy=base <- baseline | the_herta.aim=most-stacks + policy=sp_reserve | the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+MOC moc-1036-12 (starward-moc-1036-12.json): n1 archer_fuxuan, n2 herta_dhpt [the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve], n3 elation [pearl.technique_target=sw] on the recommended build; node values at scale 1: 498.4 AV, 1153.5 AV, 267.1 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_dhpt [Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on the recommended build; node values at scale 1: 26280 pts, 36800 pts, 40000 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=most-stacks + policy=base], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3806 pts, 3228 pts, 3407 pts
+  settings MOC n2 herta_dhpt: the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline | the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
   settings MOC n3 elation: pearl.technique_target=sw <- baseline | pearl.technique_target=sparxie | pearl.technique_target=yaoguang (top 3 under this run's scoring, --settings-top; the run's own first)
-  settings PF n1 herta_dhpt: Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 herta_dhpt: Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base <- baseline | Delirium + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base | Delirium + the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
   settings PF n2 archer_robin: Delirium + policy=base <- baseline | Riddle Fanatic + policy=base | Euphoria + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
-  settings PF n3 elation: Euphoria + pearl.technique_target=yaoguang <- baseline | Euphoria + pearl.technique_target=sw | Euphoria + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n3 elation: Euphoria + pearl.technique_target=sw | Euphoria + pearl.technique_target=yaoguang <- baseline | Euphoria + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
   settings AS n1 elation_emc: Demon City's Collapse <- baseline | Magic Time | Empire of Wealth (top 3 under this run's scoring, --settings-top; the run's own first)
-  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=most-stacks + policy=sp_reserve <- baseline | Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve | Unstoppable Momentum + the_herta.aim=most-stacks + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=most-stacks + policy=base <- baseline | Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve | Innervation + the_herta.aim=boss + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
   settings AS n3 phainon_dhpt_sunday_sparkle: Land of Fertility + dhpt.technique_bondmate=phainon <- baseline | Literary Brilliance + dhpt.technique_bondmate=phainon | Beaming Bliss + dhpt.technique_bondmate=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
   noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
-    MOC n1 archer_fuxuan: jitter 16.6 AV; detectable gain 21.0 AV at 5 scales vs the 1% bar 21.5
-    MOC n2 herta_anaxa: jitter 32.3 AV; detectable gain 40.9 AV at 5 scales vs the 1% bar 21.5 -> NOISY: 9 scales, detectable 30.5 AV
-    MOC n3 elation: jitter 30.2 AV; detectable gain 38.2 AV at 5 scales vs the 1% bar 21.5 -> NOISY: 9 scales, detectable 28.5 AV
-    PF n1 herta_dhpt: jitter 401.1 pts; detectable gain 507.3 pts at 5 scales vs the 1% bar 1036.8
-    PF n2 archer_robin: jitter 1622.6 pts; detectable gain 2052.4 pts at 5 scales vs the 1% bar 1036.8 -> NOISY: 9 scales, detectable 1529.8 pts
-    PF n3 elation: jitter 738.9 pts; detectable gain 934.6 pts at 5 scales vs the 1% bar 1036.8
-    AS n1 elation_emc: jitter 20.6 pts; detectable gain 26.0 pts at 5 scales vs the 1% bar 104.2
-    AS n2 herta_anaxa: jitter 22.6 pts; detectable gain 28.6 pts at 5 scales vs the 1% bar 104.2
-    AS n3 phainon_dhpt_sunday_sparkle: jitter 15.9 pts; detectable gain 20.2 pts at 5 scales vs the 1% bar 104.2
+    MOC n1 archer_fuxuan: jitter 16.6 AV; detectable gain 21.0 AV at 5 scales vs the 1% bar 19.2 -> NOISY: 9 scales, detectable 15.6 AV
+    MOC n2 herta_dhpt: jitter 97.6 AV; detectable gain 123.5 AV at 5 scales vs the 1% bar 19.2 -> NOISY: 9 scales, detectable 92.0 AV
+    MOC n3 elation: jitter 30.2 AV; detectable gain 38.2 AV at 5 scales vs the 1% bar 19.2 -> NOISY: 9 scales, detectable 28.5 AV
+    PF n1 herta_dhpt: jitter 24.2 pts; detectable gain 30.6 pts at 5 scales vs the 1% bar 1030.8
+    PF n2 archer_robin: jitter 1622.6 pts; detectable gain 2052.4 pts at 5 scales vs the 1% bar 1030.8 -> NOISY: 9 scales, detectable 1529.8 pts
+    PF n3 elation: jitter 679.7 pts; detectable gain 859.8 pts at 5 scales vs the 1% bar 1030.8
+    AS n1 elation_emc: jitter 20.6 pts; detectable gain 26.0 pts at 5 scales vs the 1% bar 104.4
+    AS n2 herta_anaxa: jitter 14.2 pts; detectable gain 18.0 pts at 5 scales vs the 1% bar 104.4
+    AS n3 phainon_dhpt_sunday_sparkle: jitter 15.9 pts; detectable gain 20.2 pts at 5 scales vs the 1% bar 104.4
   MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
-  baselines: 225 sims in 1 s on 14 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
-  proxy weights (placement screen; mean over the 5 standard HP scales): 2335 probe sims in 5 s
-  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1211 sims in 1 s
-    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.25 bars, Tengoku@Livestream 2-piece worth 0.39 bars
-    Rin Tohsaka MOC: Genius of Brilliant Stars 4-piece worth -0.07 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.41 bars, Diviner of Distant Reach 2-piece worth 0.41 bars
-    Fu Xuan MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.20 bars, Broken Keel 2-piece worth 0.03 bars
-    The Herta MOC: Scholar Lost in Erudition 4-piece worth 0.63 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 1.10 bars
-    Anaxa MOC: Eagle of Twilight Line 4-piece worth 0.05 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.09 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Tribbie MOC: Poet of Mourning Collapse 4-piece worth 1.23 bars, Bone Collection's Serene Demesne 2-piece worth 0.21 bars
-    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.40 bars, Giant Tree of Rapt Brooding 2-piece worth 3.63 bars
+  baselines: 225 sims in 1 s on 8 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2335 probe sims in 4 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1239 sims in 1 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.25 bars, Tengoku@Livestream 2-piece worth 0.47 bars
+    Rin Tohsaka MOC: Genius of Brilliant Stars 4-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.42 bars, Diviner of Distant Reach 2-piece worth 0.42 bars
+    Fu Xuan MOC: Warrior Goddess of Sun and Thunder 4-piece worth 0.24 bars, Broken Keel 2-piece worth 0.08 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth 1.45 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 1.46 bars
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth 0.62 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.25 bars
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth 0.42 bars, Bone Collection's Serene Demesne 2-piece worth 0.42 bars
+    Dan Heng • Permansor Terrae MOC: Self-Enshrouded Recluse 4-piece worth 0.76 bars, Lushaka, the Sunken Seas 2-piece worth 0.32 bars
     Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.01 bars, Tengoku@Livestream 2-piece worth 0.01 bars
-    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.05 bars, Sprightly Vonwacq 2-piece worth -0.17 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.06 bars, Sprightly Vonwacq 2-piece worth -0.17 bars
     Pearl MOC: Dreamlit Actor 4-piece worth 0.09 bars
     Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.09 bars, Punklorde Stage Zero 2-piece worth 0.09 bars
-    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.05 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.05 bars
-    Anaxa PF: Eagle of Twilight Line 4-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -0.03 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.09 bars, Bone Collection's Serene Demesne 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Dan Heng • Permansor Terrae PF: Self-Enshrouded Recluse 4-piece worth 0.00 bars, Lushaka, the Sunken Seas 2-piece worth 0.03 bars
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.01 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.03 bars
+    Anaxa PF: Eagle of Twilight Line 4-piece worth 0.06 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.00 bars
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.04 bars, Bone Collection's Serene Demesne 2-piece worth 0.01 bars
+    Dan Heng • Permansor Terrae PF: Self-Enshrouded Recluse 4-piece worth 0.01 bars, Lushaka, the Sunken Seas 2-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00)
     Archer PF: Genius of Brilliant Stars 4-piece worth -0.14 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.07 bars (a gain from breaking that fails the noise rule: priced 0.00)
     Rin Tohsaka PF: Genius of Brilliant Stars 4-piece worth 0.01 bars
     Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00), Diviner of Distant Reach 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00)
     Robin PF: The Wind-Soaring Valorous 2-piece worth 0.01 bars, Musketeer of Wild Wheat 2-piece worth 0.01 bars, Sprightly Vonwacq 2-piece worth 0.15 bars
-    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
-    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.28 bars, Sprightly Vonwacq 2-piece worth 0.15 bars
-    Pearl PF: Dreamlit Actor 4-piece worth 0.17 bars
-    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.32 bars, Punklorde Stage Zero 2-piece worth 0.21 bars
+    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.00 bars
+    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.04 bars, Sprightly Vonwacq 2-piece worth 0.04 bars
+    Pearl PF: Dreamlit Actor 4-piece worth 0.01 bars
+    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.05 bars, Punklorde Stage Zero 2-piece worth 0.04 bars
     Trailblazer AS: Diviner of Distant Reach 4-piece worth 0.00 bars
     Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
     Pearl AS: Dreamlit Actor 4-piece worth 0.08 bars
     Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.07 bars
-    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.10 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.11 bars
-    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.12 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.03 bars
-    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.09 bars, Bone Collection's Serene Demesne 2-piece worth 0.03 bars
-    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.14 bars, Giant Tree of Rapt Brooding 2-piece worth 0.10 bars
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.01 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.05 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.06 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.00 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.04 bars, Bone Collection's Serene Demesne 2-piece worth 0.01 bars
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.06 bars, Giant Tree of Rapt Brooding 2-piece worth 0.05 bars
     Phainon AS: Wavestrider Captain 4-piece worth 0.10 bars, Arcadia of Woven Dreams 2-piece worth 0.11 bars
     Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.05 bars, Lushaka, the Sunken Seas 2-piece worth 0.07 bars
     Sunday AS: Sacerdos' Relived Ordeal 4-piece worth 0.08 bars, Lushaka, the Sunken Seas 2-piece worth 0.03 bars
@@ -64,37 +64,37 @@ AS as-3023-4 (starward-as-3023-4.json): n1 elation_emc [Demon City's Collapse], 
   skipped Trailblazer: an empty relic slot (Link Rope): equip a piece there first
   sets the sim can run: 22 relic, 16 planar; not modelled (cannot be simulated): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, As Navigator Isee Sees It, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
 
-Relabels: 16 characters on 35 nodes, 997 options (~62 per character) = 2182 builds x ~18 sims (node settings x HP scales) = ~39034 sims (cached ones are not repeated); then 2+2 pairs of the 3 best 2-piece probes
-  39208 sims in 811 s
+Relabels: 16 characters on 35 nodes, 997 options (~62 per character) = 2182 builds x ~18 sims (node settings x HP scales) = ~40003 sims (cached ones are not repeated); then 2+2 pairs of the 3 best 2-piece probes
+  40212 sims in 749 s
   self-test (current sets relabelled to themselves): largest change 0 (0 expected)
   2+2 pairs: 3 options, 126 sims
-  owned lens: 35 owned builds simulated (1263 sims, 65 s); costs from 2000 random drops per (member, slot, main stat)
+  owned lens: 37 owned builds simulated (1380 sims, 55 s); costs from 2000 random drops per (member, slot, main stat)
   combined pairs simulated: 1
-sim cache: 19204 hits (208 re-checked), 25206 simulated
+sim cache: 5089 hits (61 re-checked), 40470 simulated
   Archer: relic keep | planar keep
   Rin Tohsaka: relic keep | planar keep
   Sparkle: relic keep | planar keep
   Fu Xuan: relic keep | planar keep
   The Herta: relic keep | planar keep
-  Anaxa: relic farm Diviner of Distant Reach (4) at Path of Possession (~5,442 TP for +0.94 bars, 0.17 per 1,000 TP) | planar keep
+  Anaxa: relic keep | planar keep
   Tribbie: relic keep | planar keep
+  Dan Heng • Permansor Terrae: relic keep | planar keep
+  Sparxie: relic keep (the best ceiling, Diviner of Distant Reach (4) +0.17 bars, out of reach: ~>=101,948 TP at Path of Possession) | planar farm Giant Tree of Rapt Brooding at (nothing to farm) (~0 TP for +0.14 bars, 0.00 per 1,000 TP)
+  Yao Guang: relic keep (the best ceiling, Messenger Traversing Hackerspace (4) +0.12 bars, out of reach: ~311,799 TP at Path of Elixir Seekers) | planar keep (Punklorde Stage Zero +0.17 bars is not counted: "no bonus" does as well, so the gain is from dropping the current set, not from its bonus)
+  Pearl: relic farm Messenger Traversing Hackerspace (4) at Path of Elixir Seekers (~11,941 TP for +0.15 bars, 0.01 per 1,000 TP) | planar keep
+  Silver Wolf LV.999: relic keep | planar keep
+  Robin: relic keep | planar keep
   Hyacine: relic keep | planar keep
-  Sparxie: relic keep (the best ceiling, Diviner of Distant Reach (4) +0.17 bars, out of reach: ~>=102,203 TP at Path of Possession) | planar farm Sprightly Vonwacq at (nothing to farm) (~0 TP for +0.14 bars, 0.00 per 1,000 TP)
-  Yao Guang: relic keep (the best ceiling, Messenger Traversing Hackerspace (4) +0.12 bars, out of reach: ~>=123,030 TP at Path of Elixir Seekers) | planar keep (Punklorde Stage Zero +0.17 bars is not counted: "no bonus" does as well, so the gain is from dropping the current set, not from its bonus)
-  Pearl: relic farm Messenger Traversing Hackerspace (4) at Path of Elixir Seekers (~11,941 TP for +0.15 bars, 0.01 per 1,000 TP) | planar keep
-  Silver Wolf LV.999: relic keep | planar keep
-  Dan Heng • Permansor Terrae: relic keep | planar keep
-  Robin: relic keep | planar keep
   Phainon: relic keep | planar keep
   Sunday: relic keep | planar keep
 
-44410 sims, 15.0 min; wrote runs/set-ceiling-2026-12-09.md, runs/set-ceiling-2026-12-09.json and runs/set-ceiling-2026-12-09.log
-er Traversing Hackerspace (4) +0.12 bars, out of reach: ~>=123,030 TP at Path of Elixir Seekers) | planar keep (Punklorde Stage Zero +0.17 bars is not counted: "no bonus" does as well, so the gain is from dropping the current set, not from its bonus)
+45559 sims, 13.7 min; wrote runs/set-ceiling-2026-12-09.md, runs/set-ceiling-2026-12-09.json and runs/set-ceiling-2026-12-09.log
+(the best ceiling, Messenger Traversing Hackerspace (4) +0.12 bars, out of reach: ~311,799 TP at Path of Elixir Seekers) | planar keep (Punklorde Stage Zero +0.17 bars is not counted: "no bonus" does as well, so the gain is from dropping the current set, not from its bonus)
   Pearl: relic farm Messenger Traversing Hackerspace (4) at Path of Elixir Seekers (~11,941 TP for +0.15 bars, 0.01 per 1,000 TP) | planar keep
   Silver Wolf LV.999: relic keep | planar keep
-  Dan Heng • Permansor Terrae: relic keep | planar keep
   Robin: relic keep | planar keep
+  Hyacine: relic keep | planar keep
   Phainon: relic keep | planar keep
   Sunday: relic keep | planar keep
 
-44410 sims, 15.0 min; wrote runs/set-ceiling-2026-12-09.md, runs/set-ceiling-2026-12-09.json and runs/set-ceiling-2026-12-09.log
+45559 sims, 13.7 min; wrote runs/set-ceiling-2026-12-09.md, runs/set-ceiling-2026-12-09.json and runs/set-ceiling-2026-12-09.log
