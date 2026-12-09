@@ -106,6 +106,17 @@ Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_
 at SP >= 2, Tribbie's at SP >= 3). `--policy-variants <file>|none` swaps or turns them off.
 Every run JSON starts with `provenance` (framework / NouSR / kernel commits with a dirty flag, datamine commit, export file
 name, arguments, every option the run read with its default; `provenance.ts`).
+**Down risk (`optimizer/downrisk.ts`, user 2026-12-09):** under every roster Starward prints (the two rankings and each joint
+roster, plus the summary), a line `P(down) n1 .. | n2 .. | n3 .. -> P(no down) x% (band)`. P(down) of a node = the share of
+`--down-risk` replays (default 2,000, seed 1) of that node's expected-value run (EV crits; enemy hits do not crit) with random
+enemy targets in which a character is downed (NouSR's death-risk replay, `nousr run --death-risk`, DESIGN.md / ledger 68; memosprites
+do not count; the replay keeps the EV timeline, so a downed ally still acts). P(no down) of a roster = the product over its nodes,
+taken as independent; its band multiplies the nodes' 95% Wilson ends (conservative). `n/a` = negative HP allowed on the node (AS 3023
+n2): the replay downs no one there, so it is not measured, not 0%. `(EV k down)` = the priced run itself ends with k downed.
+**Shown only: never in a price, a ranking or a verdict** (decision "Random targets (2026-12-09)"). The replays run after each
+ranking, only for the printed rosters' team x node builds (sim cache key includes the replay options; ~2-3 s for a ranking of 12
+on 3 workers); the replayed run must equal the priced run or the run stops. The JSON keeps it under `downRisk` (per roster in
+`base` / `independent` rosters and each `joint` report). `--no-down-risk` skips it.
 
 ```powershell
 cd ..\tools\nousr
@@ -117,7 +128,7 @@ node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-20
 node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
 node dist/optimize.js --farm runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-<date>.md/.json
 node dist/optimize.js --set-ceiling all   # (or Pearl,Archer) the three Starward runs by default -> runs/set-ceiling-<date>.md/.json/.log
-node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts policy-variants.test.ts setceiling-plan.test.ts
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts policy-variants.test.ts setceiling-plan.test.ts downrisk.test.ts
 ```
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.

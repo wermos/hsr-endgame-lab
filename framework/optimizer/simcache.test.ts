@@ -1,5 +1,6 @@
 // node --test simcache.test.ts
 import { test } from 'node:test'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -22,6 +23,19 @@ test('relicContent / taskKey: uid, location, lock and discard do not count; ever
   assert.notEqual(taskKey('team', { relics: { sparkle: [relic()] }, count: 3 }), k) // enemy count
   assert.notEqual(taskKey('other team', { relics: { sparkle: [relic()] }, count: 1 }), k) // pool team (scenario, overrides)
   assert.notEqual(taskKey('team', { relics: { robin: [relic()] }, count: 1 }), k) // which member wears it
+})
+
+test('taskKey: the death-risk replay\'s options are in the key when asked for; a task without them keeps its old key', () => {
+  const plain = { relics: { sparkle: [relic()] }, count: 1 }
+  // The key a task without a replay always had: sha256 of [teamKey, count, members] (no fourth element).
+  const old = createHash('sha256').update(JSON.stringify(['team', 1, [['sparkle', [relicContent(relic())]]]])).digest('hex')
+  assert.equal(taskKey('team', plain), old)
+  const dr = taskKey('team', { ...plain, deathRisk: { trials: 2000, seed: 1, bounce: 'aggro' } })
+  assert.notEqual(dr, old) // a replay result never answers a plain task, nor the reverse
+  assert.equal(taskKey('team', { ...plain, deathRisk: { bounce: 'aggro', seed: 1, trials: 2000 } }), dr) // key order does not count
+  assert.notEqual(taskKey('team', { ...plain, deathRisk: { trials: 500, seed: 1, bounce: 'aggro' } }), dr)
+  assert.notEqual(taskKey('team', { ...plain, deathRisk: { trials: 2000, seed: 2, bounce: 'aggro' } }), dr)
+  assert.notEqual(taskKey('team', { ...plain, deathRisk: { trials: 2000, seed: 1, bounce: 'uniform' } }), dr)
 })
 
 test('encode / decode keep every number exactly, -0 and non-finite ones included', () => {

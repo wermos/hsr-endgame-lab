@@ -6,7 +6,8 @@
  * - **Key** = SHA-256 of: the version (the bundle that runs, every file under tools/nousr/data, the Node version) + the scenario
  *   file's text and the account export it names + team id + overrides (stage, buff, kit options, enemy HP scale, ...) + the enemy
  *   count + each replaced member's relics by content (`_uid`, `location`, `lock`, `discard` left out: the simulation does not read
- *   them, NouSR kernel/fribbels/scannedRelics.ts). Paths are not in the key, so a moved checkout keeps its cache.
+ *   them, NouSR kernel/fribbels/scannedRelics.ts) + the death-risk replay's options when the task asks for one (downrisk.ts; a task
+ *   without them keeps the key it always had). Paths are not in the key, so a moved checkout keeps its cache.
  * - **Value** = the raw `SimOut` (without its task id), independent of the objective and of `--pf-score`. Runs that ended in an
  *   error are not stored.
  * - **Check:** about 1 in 100 hits (chosen by key, so the same ones each time) is simulated again and must match to the bit, or
@@ -23,7 +24,7 @@ import { fileURLToPath } from 'node:url'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
 /** What the cache needs from sim.ts (kept structural so this file has no NouSR runtime imports and `node --test` runs it). */
-export interface CacheTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number }
+export interface CacheTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: object }
 export interface CacheOut { id: number, error?: string }
 export interface CacheTeamRef { scenarioPath: string, teamId: string, overrides: object }
 
@@ -45,9 +46,11 @@ export function relicContent(r: ScanRelic): string {
 }
 
 /** The cache key of one task, given the key of its pool team (`teamKey`). */
-export function taskKey(teamKey: string, task: Pick<CacheTask, 'relics' | 'count'>): string {
+export function taskKey(teamKey: string, task: Pick<CacheTask, 'relics' | 'count' | 'deathRisk'>): string {
   const members = Object.keys(task.relics).sort().map(m => [m, task.relics[m].map(relicContent).sort()])
-  return sha(JSON.stringify([teamKey, task.count, members]))
+  if (task.deathRisk === undefined) return sha(JSON.stringify([teamKey, task.count, members]))
+  const dr = task.deathRisk as Record<string, unknown>
+  return sha(JSON.stringify([teamKey, task.count, members, Object.keys(dr).sort().map(k => [k, dr[k]])]))
 }
 
 /** Whether a hit with this key is simulated again (about 1 in `every`). */
