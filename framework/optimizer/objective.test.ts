@@ -278,15 +278,16 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.deepEqual(loHi(errorBar('moc', 'elation', 2)), [-2, 0])
   assert.deepEqual(loHi(errorBar('moc', 'herta_dhpt', 3)), [-1, 2])
   assert.equal(errorBar('moc', 'archer_fuxuan').validated, false)
-  // A team without an anchor on node 3: nominal [-1, +1] hulled with the node's anchored spreads (Phainon -2..+1, The Herta + DHPT
-  // -1..+2) -> [-2, +2]; on node 1 (no anchor) nominal; node 2's only spread (Elation, 0..0) leaves the nominal bar.
-  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3)), [-2, 2])
+  // A team without an anchor keeps its own bar on every node (user 2026-12-09): nominal [-1, +1]. The agent's alternative rule
+  // (opt-in `nodeSpread: true`, comparisons only) hulls it with the node's anchored spreads (Phainon -2..+1, The Herta + DHPT
+  // -1..+2) -> [-2, +2] on node 3; node 2's only spread (Elation, 0..0) leaves the nominal bar.
+  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3)), [-1, 1])
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 1)), [-1, 1])
-  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 2)), [-1, 1])
-  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: false })), [-1, 1], 'the alternative rule keeps the nominal bar')
-  // An anchored team off its node: its own bar, widened by that node's spreads (Elation [-2, 0] on node 3 -> [-2, +2]), unvalidated.
-  assert.deepEqual([...loHi(errorBar('moc', 'elation', 3)), errorBar('moc', 'elation', 3).validated], [-2, 2, false])
-  assert.match(errorBar('moc', 'herta_anaxa', 3).note, /widened to -2\.\.\+2 by the random-target spread of phainon_dhpt_sunday_sparkle \/ herta_dhpt on node 3/)
+  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 2, { nodeSpread: true })), [-1, 1])
+  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true })), [-2, 2], 'the opt-in alternative widens by the node spreads')
+  // An anchored team off its node: its own bar (Elation [-2, 0] on node 3), unvalidated.
+  assert.deepEqual([...loHi(errorBar('moc', 'elation', 3)), errorBar('moc', 'elation', 3).validated], [-2, 0, false])
+  assert.match(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true }).note, /widened to -2\.\.\+2 by the random-target spread of phainon_dhpt_sunday_sparkle \/ herta_dhpt on node 3/)
   assert.equal(barWidth(errorBar('as', 'elation', 1)), 0.05, 'AS node 1: +-5%')
   assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -7.6%, ledger 106)')
   assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 unanchored')
@@ -299,12 +300,12 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(errorBar('as', 'archer_hyacine', 2).validated, true, 'AS node 2: re-anchored on the recording targeting (ledger 106)')
   assert.equal(errorBar('as', 'herta_anaxa', 2).validated, false, 'AS node 2 on another team: borrowed, not validated')
   // PF (user 2026-12-09 (c)): the I1 anchor (PF 2028 n1, Elation): sim 342.16 AV vs game ~290-300 -> points misses +14.1% / +18.0%
-  // (342.16 / 300 - 1, 342.16 / 290 - 1), with the nominal +-5% -> [-5%, +18%]; seeds 290.1-370.4 AV -> -7.6%..+17.9% -> [-8%, +18%].
-  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.08, 0.18])
+  // (342.16 / 300 - 1, 342.16 / 290 - 1), with the nominal +-5% -> [-5%, +18%]; seeds 311.4-386.2 AV -> -11.4%..+9.9% -> [-11.5%, +18%] (ledger 145).
+  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.115, 0.18])
   assert.equal(errorBar('pf', 'elation', 1).validated, true, 'PF node 1: Elation is the anchor team')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF without a node: not validated')
   assert.equal(errorBar('pf', 'elation', 3).validated, false, 'off its node')
-  assert.deepEqual(loHi(errorBar('pf', 'herta_dhpt', 1)), [-0.08, 0.18], 'another team on PF node 1: widened by Elation\'s spread')
+  assert.deepEqual(loHi(errorBar('pf', 'herta_dhpt', 1)), [-0.05, 0.05], 'another team on PF node 1: its own nominal bar (user 2026-12-09)')
   assert.deepEqual([...loHi(errorBar('pf', 'herta_dhpt', 2)), errorBar('pf', 'herta_dhpt', 2).validated], [-0.05, 0.05, false], 'PF node 2: nominal')
   assert.equal(PF_PRICE_BAR, 0.05, 'the optimizer\'s PF price keeps the nominal width (user decision 2026-12-09 (a))')
 })
@@ -339,19 +340,19 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
   assert.equal(verdict('as', [nc(1, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).recommend, true)
   assert.ok(Math.abs(verdict('as', [nc(1, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).bar - Math.hypot(162, 150) / 3000) < 1e-12)
   assert.equal(verdict('as', [nc(2, 'archer_fuxuan', 'herta_anaxa', 3000, 3240)]).recommend, false)
-  // MoC: the outgoing and incoming bars in quadrature. Node 3: herta_anaxa (no anchor there) widened to [-2, +2] by the node's
-  // spreads, Phainon [-2, +1] (misses [0, +1], seeds 8..11 around 10): sqrt(4 + 4) = 2.83; 2 cycles saved do not pass (they did with
-  // the bars before the spread rule, sqrt(1 + 1) = 1.41), 3 do. Elation on its node 2 (no spread there): sqrt(1 + 4) = 2.24.
-  assert.ok(Math.abs(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(8)) < 1e-12)
+  // MoC: the outgoing and incoming bars in quadrature. Node 3: herta_anaxa (no anchor: nominal 1) and Phainon [-2, +1] (misses
+  // [0, +1], seeds 8..11 around 10; half-width 2): sqrt(1 + 4) = 2.24; 2 cycles saved do not pass (they did with the bars before the
+  // spread rule, sqrt(1 + 1) = 1.41), 3 do. Elation on its node 2 (no spread there): sqrt(1 + 4) = 2.24.
+  assert.ok(Math.abs(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(5)) < 1e-12)
   assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 7)]).recommend, false)
   assert.equal(verdict('moc', [nc(3, 'herta_anaxa', 'phainon_dhpt_sunday_sparkle', 9, 6)]).recommend, true)
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 2)]).recommend, false)
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 1)]).recommend, true)
   assert.match(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).text, /unvalidated/)
-  // PF node 1: both teams at 18% (Elation's anchored bar [-8%, +18%], the other team widened to it): sqrt((0.18 x 34,000)^2 +
-  // (0.18 x 30,000)^2) / 30,000 = 27.2%: +13.3% does not pass (with the nominal 5%: 7.6%, it did); on node 2 (no PF anchor) a swap
-  // between two unanchored teams keeps 5% each: 7.6%.
-  assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - 0.18 * Math.hypot(34000, 30000) / 30000) < 1e-12)
+  // PF node 1: Elation's anchored bar [-11.5%, +18%] (18%) in, the unanchored team's nominal 5% out: sqrt((0.18 x 34,000)^2 +
+  // (0.05 x 30,000)^2) / 30,000 = 21.0%: +13.3% does not pass (with the nominal 5% each: 7.6%, it did); on node 2 (no PF anchor) a
+  // swap between two unanchored teams keeps 5% each: 7.6%.
+  assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.18 * 34000, 0.05 * 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).recommend, false)
   assert.ok(Math.abs(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).bar - 0.05 * Math.hypot(34000, 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).recommend, true)
@@ -363,16 +364,16 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
 
 // User decision 2026-12-06 (F-06): the bars of several changed nodes combine in quadrature.
 test('verdict: two and three swapped nodes combine their bars in quadrature (F-06)', () => {
-  // MoC, three swapped unanchored nodes: six bars (outgoing + incoming per node), 1 cycle on nodes 1 and 2, 2 on node 3 (the
-  // node-3 spreads widen every team without an anchor there): sqrt(1 + 1 + 1 + 1 + 4 + 4) = 3.46: 4 cycles saved pass, 3 do not
-  // (incoming bars alone, sqrt(1 + 1 + 4) = 2.45, would pass 3; a summed bar, 8, would refuse 4).
-  const three = verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 2)])
-  assert.ok(Math.abs(three.bar - Math.sqrt(12)) < 1e-12)
-  assert.deepEqual([three.gain, three.recommend], [4, true])
-  assert.equal(verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 3)]).recommend, false)
-  // MoC, two nodes: nominal -> Elation n2 (1, 2) and unanchored -> Phainon n3 (2, 2): sqrt(1 + 4 + 4 + 4) = 3.61; 4 saved pass,
+  // MoC, three swapped unanchored nodes: six nominal bars of 1 cycle (outgoing + incoming per node; teams without an anchor keep
+  // their own bar, user 2026-12-09): sqrt(6) = 2.45: 3 cycles saved pass, 2 do not (incoming bars alone, sqrt(3) = 1.73, would
+  // pass 2; a summed bar, 6, would refuse 3).
+  const three = verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 3)])
+  assert.ok(Math.abs(three.bar - Math.sqrt(6)) < 1e-12)
+  assert.deepEqual([three.gain, three.recommend], [3, true])
+  assert.equal(verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 4)]).recommend, false)
+  // MoC, two nodes: nominal -> Elation n2 (1, 2) and nominal -> Phainon n3 (1, 2): sqrt(1 + 4 + 1 + 4) = 3.16; 4 saved pass,
   // 3 do not.
-  assert.ok(Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(13)) < 1e-12)
+  assert.ok(Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(10)) < 1e-12)
   assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 7)]).recommend, true)
   assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, false)
   // AS, two swapped nodes (5% and 10%), each 3,000 -> 3,300: gain 10% of the changed nodes; bar
@@ -405,9 +406,9 @@ test('verdict: node-relative gains; relic moves inside unchanged teams are judge
 })
 
 test('rosterRange: node bars centred and combined in quadrature (F-06), MoC rounded outwards and never below 0', () => {
-  // Three unanchored MoC teams at 5 game cycles: nodes 1 and 2 nominal (half-width 1), node 3 widened to [-2, +2] (2):
-  // 15 +- sqrt(1 + 1 + 4) = 15 +- 2.45 -> 12..18 (summed bars: 11..19; with node 3 nominal it was 13..17).
-  assert.deepEqual(rosterRange('moc', ['a', 'b', 'c'], [5, 5, 5]), [12, 18])
+  // Three unanchored MoC teams at 5 game cycles, nominal bars (half-width 1): 15 +- sqrt(3) = 15 +- 1.73 -> 13..17 (summed bars:
+  // 12..18).
+  assert.deepEqual(rosterRange('moc', ['a', 'b', 'c'], [5, 5, 5]), [13, 17])
   assert.deepEqual(rosterRange('moc', ['a', 'b'], [5, 5]), [8, 12], 'nodes 1 and 2 only: 10 +- sqrt(2) = 8.59..11.41, rounded outwards')
   // Phainon n1 [-2, +1] (its bar off its node; no spread on node 1) at 5 and Elation n2 [-2, 0] at 1: centre 5 - 0.5 + 1 - 1 = 4.5,
   // half-widths 1.5 and 1 -> 4.5 +- 1.80 = 2.70..6.30; the floor max(0, 5 - 2) + max(0, 1 - 2) = 3 -> 3..7.

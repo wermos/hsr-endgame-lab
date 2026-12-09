@@ -16,7 +16,7 @@
 // Exit code 1 only on a FAIL or a FIXED (or a broken anchor file). Each scenario runs once, one at a time, however many anchors read it.
 // Writes nothing in the repository. The summary line also says when the stored spread file (below) is stale (a warning only).
 //
-// Spread mode (opt-in, not part of the gate; user decision 2026-12-09 (a), ledger 140 / #?):
+// Spread mode (opt-in, not part of the gate; user decision 2026-12-09 (a), ledger 140 / 143):
 //
 //   node framework/validation/anchors/run.mjs --spread [n] [--seed s] [--jobs j] [--write] [id-regex]
 //

@@ -17,19 +17,19 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-09)
-- Engine: NouSR d6f7f13 (opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
+- Engine: NouSR f0b5343 (policy quantity `acted_this_turn`, Monte Carlo draws the Top Loot Box effect (ledger 144); opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
   its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light
   cones 23046 / 23061 (120), as-n2, review triage, fail-fast, re-review fixes (116, 119, 124), Concordant Truce order (117),
-  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,435 green. On f71d758 the default play
-  gives Phainon MoC n3 10 and The Herta + DHPT n3 11 (= game); both anchors left as gaps for the user (Phainon kept a gap by the
-  user 2026-12-09; The Herta's wave 1 ends a cycle early: wave-1 anchor KNOWN-FAIL). In-flight: `.work/STATUS.md`.
+  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,442 green. On f71d758 the default play
+  gives Phainon MoC n3 10 (= game, promoted: ledger 141 / 145) and The Herta + DHPT n3 11 (= game, kept a gap: its wave 1 ends a
+  cycle early, wave-1 anchor KNOWN-FAIL; causes decoded in ledger 142). In-flight: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on
   2026-12-08 through the re-review fixes) and
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
-  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [0, +1] cycles (sim 10, ledger 137), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-1, +1] (sim 11); PF n1 Elation ~7% slow (open); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-2, +1] cycles (sim 10 = game, anchor PROMOTED, ledger 145), Elation n2 [-2, 0], The Herta + DHPT
+  n3 [-1, +2] (sim 11); PF n1 Elation [-11.5%, +18%] (~7% slow, open); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
@@ -72,6 +72,12 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Phainon's countdown (2026-12-08, review PH-H; supersedes "60% (E1 66%) of base SPD 94, ~161 AV at E1"): one countdown at 60%
   (E1 66%) of Phainon's `BaseSpeed` property, base SPD 94 plus any light cone `AbilityProperty BaseSpeed` (Thus Burns the Dawn +12):
   0.66 x 106 = 69.96 SPD, ~143 AV at E1 (157 at E0; 161 only without the cone). Built in NouSR 5304c2e; IN-GAME CHECK PH-H open.
+- Random targets (2026-12-09): the expected-value run stays the optimizer's price and the gate's number (decision (a); no Monte
+  Carlo inside the pricing, not (b): wall time). `framework/validation/anchors/run.mjs --spread [n] --write` stores the anchors'
+  random-target spread (`anchors/spread/spread-<date>.json`; the gate line warns when stale: rerun after an engine change).
+- Error bars from the spread (2026-12-09, (c); ledger 143 / 145): a bar contains every recorded miss AND the anchor's seed 5-95%
+  range around its EV (MoC whole cycles, PF / AS 0.5%, rounded outwards; bars only widen). Teams without an anchor keep their own
+  (nominal) bar, not widened by other teams' spreads (the spread belongs to a team's fight). PF price keeps 5% (`PF_PRICE_BAR`).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

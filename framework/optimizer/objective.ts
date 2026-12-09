@@ -35,7 +35,7 @@
  * Error bars from the anchors' random-target spread [D, user 2026-12-09 (c); ledger 143] (section "error bars" below): a bar
  * contains every recorded miss AND the anchor's Monte Carlo 5-95% range against its expected-value run (NouSR `--random`, stored by
  * `framework/validation/anchors/run.mjs --spread --write`), rounded outwards (MoC whole cycles, PF / AS 0.5%); bars only widen.
- * Teams without an anchor on a node take the spreads of the teams anchored there. The optimizer still prices candidates by the EV
+ * Teams without an anchor keep their own bar (nominal) [user 2026-12-09]. The optimizer still prices candidates by the EV
  * run (user (a); no Monte Carlo in the pricing, not (b)); the PF price keeps the nominal width (`PF_PRICE_BAR`).
  */
 
@@ -475,7 +475,8 @@ export type Mode = 'moc' | ScoreMode
  * - MoC other teams: no anchor -> nominal [-1, +1], flagged unvalidated [D].
  * - AS: per node (`AS_NODE_BARS`, user 2026-12-06), with the node anchor's spread (`AS_SPREADS`).
  * - PF: anchored teams `PF_ANCHORS` (user 2026-12-09 (c)); other teams nominal +-5%, flagged unvalidated [D].
- * - Teams without an anchor on the node (MoC / PF): their bar widened by the spreads of the teams anchored there (`nodeSpread`).
+ * - Teams without an anchor on the node (MoC / PF): their own bar, NOT widened by other teams' spreads (user 2026-12-09: the spread
+ *   is a property of a team's fight, not of the node; `nodeSpread` is kept for comparisons, opt-in).
  *
  * Bars from the anchors' random-target spread [D, user 2026-12-09 (c); ledger 143]. A bar contains
  *   (1) every recorded miss: the bar the misses set (`fromMisses`; the bars of 2026-12-05..08, which only new recordings narrow:
@@ -491,7 +492,8 @@ export type Mode = 'moc' | ScoreMode
  * that file and prints the literal to paste when one differs. The gate's anchors line warns when the file is stale.
  * A team with no anchor on a node takes its own bar (nominal, or its anchor's bar off its node) widened by the spreads of the
  * teams anchored on that node (spread only: a miss is that team's model bias, the spread is how far target luck moves a clear
- * on that stage), flagged unvalidated [D, agent 2026-12-09, open for the user: the alternative keeps the nominal bar].
+ * on that stage), flagged unvalidated [D, agent 2026-12-09] -- SUPERSEDED (user 2026-12-09): teams without an anchor keep their
+ * own bar; the node-spread widening is opt-in (`opts.nodeSpread: true`) for comparisons only.
  * The spreads belong to this period's stages (MoC 1036, PF 2028, AS 3022/3023): at a reset they go with the anchors.
  * The optimizer's PF price (`expectedPoints` in sim.ts `stagePoints`) keeps the nominal width `PF_PRICE_BAR`: the EV run is
  * the price (user decision 2026-12-09 (a)); these bars judge verdicts and ranges.
@@ -612,14 +614,14 @@ export interface BarAnchor {
 }
 
 export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: number, game: readonly number[] }> = [
-  { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', anchor: 'moc1036-n2-elation-clear', sim: 3, game: [2], fromMisses: [-2, 0], spread: [0, 0], ledger: 'ledger 32, 42, 54, 84, #?' },
+  { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', anchor: 'moc1036-n2-elation-clear', sim: 3, game: [2], fromMisses: [-2, 0], spread: [0, 0], ledger: 'ledger 32, 42, 54, 84, 143' },
   // Widened to [0, +3] until the TL1 carry-over check (user 2026-12-07, ledger 87); TL1 measured (ledger 89) and the TL2 / TL3 fix
   // merged (ledger 94): misses 0 / +1 -> back to [0, +1] as the user's rule says.
   // Sim 9 -> 11 on NouSR 1354a05 (Souldragon Coreflame fix, ledgers 116, 119, 123): misses 0 / -1 -> [-1, 0]. The anchor itself is
   // kept a gap by the user (2026-12-09: the recorded play order gives 12 vs the game's 10; anchors/moc1036-n3-phainon-clear.json).
   // Sim 11 -> 10 on NouSR f71d758 (MoC period for every team, Moon Rage pack timer; ledger 137): misses +1 / 0 -> [0, +1].
   // Random-target spread 8..11 around the EV 10 (ledger 143): the bar [-2, +1].
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', anchor: 'moc1036-n3-phainon-clear', sim: 10, game: [11, 10], fromMisses: [0, 1], spread: [-2, 1], ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, #?' },
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', anchor: 'moc1036-n3-phainon-clear', sim: 10, game: [11, 10], fromMisses: [0, 1], spread: [-2, 1], ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143' },
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
@@ -627,7 +629,7 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // miss -2 (a ~2 AV ordering shift around The Herta's layer break snowballs through the break windows) -> bar [-2, 0].
   // On NouSR f71d758 (MoC period's Laughter / +5 Punchline for every team, ledger 137) the sim gives 11 again: miss 0 -> [-1, +1].
   // Random-target spread 10..13 around the EV 11 (ledger 143; the 2-cycle step noise ledger 94 saw): the bar [-1, +2].
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 11, game: [11], fromMisses: [-1, 1], spread: [-1, 2], ledger: 'ledger 76, 82, 84, 94, 137, #?; review PV-3' },
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 11, game: [11], fromMisses: [-1, 1], spread: [-1, 2], ledger: 'ledger 76, 82, 84, 94, 137, 143; review PV-3' },
 ]
 
 /**
@@ -635,11 +637,12 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * anchors/pf2028-n1-elation-clear-av.json, scenario pinned to export 2026-12-06T18-01-55). The anchor is a clear AV; the bar is
  * on uncapped points (game = sim x (1 + e), points = max x limitAV / clear AV): miss e = sim AV / game AV - 1. Sim (EV) 342.16 AV
  * vs game ~290-300 AV: misses +14.1% / +18.0%; with today's nominal +-5% (bars only widen) -> [-5%, +18%]. Random-target spread
- * (spread/spread-2026-12-09.json, NouSR d6f7f13, 200 seeds): clear 290.1-370.4 AV (5-95%) -> EV / seed - 1 = -7.6%..+17.9% ->
- * the bar [-8%, +18%]. `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
+ * (spread/spread-2026-12-09.json, regenerated on NouSR f0b5343 with the drawn Top Loot Box effect, ledger 144 / 145; 200 seeds):
+ * clear 311.4-386.2 AV (5-95%) -> EV / seed - 1 = -11.4%..+9.9%; hulled with the misses [-5%, +18%] -> the bar [-11.5%, +18%]
+ * (on d6f7f13, without the drawn box effect: 290.1-370.4 AV, -7.6%..+17.9%, bar [-8%, +18%]). `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, simAV: number, gameAV: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 342.1563976762017, gameAV: [290, 300], fromMisses: [-0.05, 0.18], spread: [-0.07633739856371848, 0.17931234449195022], ledger: 'P29, ledger 67, 75, 117, 140, #?' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 342.1563976762017, gameAV: [290, 300], fromMisses: [-0.05, 0.18], spread: [-0.11395946727138406, 0.09860160343871234], ledger: 'P29, ledger 67, 75, 117, 140, 143' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */
@@ -661,8 +664,8 @@ export function nodeSpread(mode: 'moc' | 'pf', node: number): { spread: [number,
 
 /**
  * The error bar of `team` in `mode`, on `node` (1-based) when known; without a node, AS takes its widest node bar and MoC / PF
- * the team's own bar (an anchored team's, or the nominal one). `opts.nodeSpread: false` leaves out the node spreads for teams
- * without an anchor on the node (the alternative rule, for comparisons only).
+ * the team's own bar (an anchored team's, or the nominal one). `opts.nodeSpread: true` widens a team without an anchor on the node
+ * by the node's anchored spreads (the agent's alternative rule, for comparisons only; the user chose the own bar, 2026-12-09).
  */
 export function errorBar(mode: Mode, team: string, node?: number, opts: { nodeSpread?: boolean } = {}): ErrorBar {
   if (mode === 'as') {
@@ -676,7 +679,7 @@ export function errorBar(mode: Mode, team: string, node?: number, opts: { nodeSp
   const a = (mode === 'moc' ? MOC_ANCHORS : PF_ANCHORS).find(x => x.team === team)
   const own = a ? roundOut(hull(a.fromMisses, a.spread), unit) : mode === 'moc' ? [-1, 1] as [number, number] : [...PF_NOMINAL] as [number, number]
   const onNode = a !== undefined && node === a.node
-  const ns = !onNode && node !== undefined && opts.nodeSpread !== false ? nodeSpread(mode, node) : undefined
+  const ns = !onNode && node !== undefined && opts.nodeSpread === true ? nodeSpread(mode, node) : undefined
   const bar = ns ? roundOut(hull(own, ns.spread), unit) : own
   const wider = ns !== undefined && (bar[0] < own[0] || bar[1] > own[1])
   const base = a

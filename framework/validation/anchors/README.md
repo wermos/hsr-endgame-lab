@@ -16,7 +16,7 @@ runs locally only.
 ## Random-target spread (opt-in)
 
 The gate compares the expected-value (EV) run with the game. How far target luck alone moves an anchored number is measured
-separately (user decision 2026-12-09 (a), ledger 140 / #?): NouSR's Monte Carlo over random enemy targets (`cli.js run
+separately (user decision 2026-12-09 (a), ledger 140 / 143): NouSR's Monte Carlo over random enemy targets (`cli.js run
 --random <n>`, DESIGN.md "Random targets on crowds": bounce targets, kits' random-target groups, Concordant Truce, Let There
 Be Laughter; procs, kit-side random choices, debuffs, crits and enemy targeting stay EV).
 

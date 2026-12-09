@@ -133,6 +133,33 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
    the highest-rank enemy below 42, ties by current HP (an elite already at 42 does not take them). Any I3 frame where a stacked
    minion dies next to an elite shows it.
 
+## Session L: recordings that settle today's open points (2026-12-09; all optional, none blocks a decision)
+Each is one replay you can record whenever convenient; what to look at is listed so a plain recording is enough.
+
+**L1, PF 2028 Node 1, Elation (the I1 line-up and play), record through the score screen** (ledger 140, 144): the sim is
+still ~22 points of Gepard HP behind your I1 run at 150 AV, and neither random targets nor your recorded Ultimate order explain it.
+- The **Punchline counter** (bottom right) through Pearl's Basic ATK in cycle 1 (I1 3:29-3:35 went 4 -> 24; the sim gains 4):
+  pause on each number change; a screenshot of Silver Wolf LV.999's Hidden MMR before and after that Basic if you can.
+- **Wave 2's end:** the Aurumaton's HP bar at Sparxie's turn near 68 AV (I1: 28%; sim 43%) and who lands the last hit.
+- **Silver Wolf LV.999's Technique box at the wave-2 and wave-3 entries** (being fixed: job sw-technique): the box and its
+  effect (Sword / Kaboom / Bean) at each wave start.
+- **Pearl's Ultimate:** where Silver Wolf LV.999 sits in the Action Order right after it (does she also get pushed forward 30%,
+  on top of her extra turn? `in-game-checks.md`).
+
+**L2, MoC 1036 Node 3, The Herta / Anaxa / Tribbie / Dan Heng PT (the J3 line-up)** (ledger 138, 142): settles why the sim
+ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 = 11 is not promoted until wave 1 matches).
+- **Dan Heng PT's first turn: use his Basic ATK, not his Skill** (J3 used the Skill at SP 3; the sim uses the Basic). With the
+  sim's play the two runs can be compared turn by turn.
+- **Anaxa's implanted Weaknesses** (being modelled: job anaxa-implant): after each Anaxa Skill, a screenshot of the target's
+  Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to (J3: Tribbie's Quantum Basic broke
+  the Envoy at 93.5 s).
+- **Strong Reverberation** (RV1 below): when the Envoy puts it on an ally, that ally's place in the Action Order before and after
+  (a lost turn, or pushed back?), and what removes it.
+- **The Serpent's revive:** after the green +3,441,299 revive heal, is there a second heal (a second HP lock) before it dies?
+  (sim: yes, at ~267 AV; J3 showed none, but an animation may have hidden it).
+- Optional, for the play guide (ledger 141): Anaxa's Skill only when SP >= 2 (otherwise Basic). Sim: 9 Cycles Used against the
+  default play's 10 (your J3: 10). Only if you want to test it; you already have full stars.
+
 ## Not urgent
 - **EL-W1 / EL-L1 / EL-L2, Aha (job hoolay-gaps):** in any MoC run with a wave change while Aha is on the bar: Aha's place in the
   Action Order just before and just after the change (kept, or back to a full turn?). In a team with no Elation character, a

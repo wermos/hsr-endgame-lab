@@ -1,6 +1,6 @@
 {
   "id": "moc1036-n3-phainon-clear",
-  "ledger": "ledger 36, 44, 84, 89, 94, 104, 122, 124, 137",
+  "ledger": "ledger 36, 44, 84, 89, 94, 104, 122, 124, 137, 141, 145",
   "source": "the user's two full runs of MoC 1036 node 3: results \"10\" (ledger 36) and recording `2026.12.05 - 06.42.19.30`, results \"9\" (ledger 44)",
   "scenario": "framework/nousr/phainon-team-moc12-node3.scenario.json",
   "team": "phainon_dhpt_sunday_sparkle",
@@ -11,17 +11,11 @@
     11,
     10
   ],
-  "observed_note": "Cycles Used 10 and 9 = NouSR clear cycle 11 and 10 (ledger 42); the user's run-to-run spread is ~1 cycle",
+  "observed_note": "Cycles Used 10 and 9 = NouSR clear cycle 11 and 10 (ledger 42); the user's run-to-run spread is ~1 cycle; PROMOTED 2026-12-09 (user: promote if justified): the default play and the recorded run's own play (hold15c8) both clear in NouSR cycle 10 on NouSR f71d758 / d6f7f13 (ledger 141)",
   "unit": "abs",
   "tolerance": [
     0,
     0
   ],
-  "status": "gap",
-  "gap_reason": "KEPT A GAP BY THE USER (2026-12-09). On NouSR f71d758 (MoC period for every team, ledger 137) the default play clears in NouSR cycle 10, equal to the recording's 10; the recorded play (hold15c8) is not yet re-run on this engine, so the runner's PROMOTE is not taken. Earlier: since ledger 124 (no Coreflame from enhanced Souldragon turns) the scenario clears in NouSR cycle 11, equal to the first, unrecorded run, but with the recorded run's own play (the cycle-8 Ultimate held to 15 Coreflame, judge-n3's hold15c8) the sim clears in 12 against the recording's 10. A match on the run whose play is not recorded is not promoted. Before ledger 124: The sim clears 1-2 cycles early. Recording 06.42.19.30 (results 9 = NouSR 10), compared action by action (ledger 122): the Judge's phase 2 matches the model; the run held one Ultimate from 12 to 15 Coreflame in cycle 8, and the sim with that hold clears in NouSR cycle 10 (= the recording). The first run (11) is not recorded.",
-  "gap_bound": [
-    -1,
-    0
-  ],
-  "gap_bound_source": "framework/optimizer/objective.ts MOC_ANCHORS phainon_dhpt_sunday_sparkle fromMisses [0, +1] (game - sim) = sim - game in [-1, 0]: the misses' part of the bar; the full bar adds the random-target spread (EV 10, seeds 8..11: [-2, +1] game - sim, ledger 143), so the bar contains this bound (AGENTS.md V4) and the gate still tracks the EV run"
+  "status": "pass"
 }
