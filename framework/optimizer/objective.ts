@@ -649,10 +649,13 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * clear 311.4-386.2 AV (5-95%) -> EV / seed - 1 = -11.4%..+9.9%; hulled with the misses [-5%, +18%] -> the bar [-11.5%, +18%]
  * (on d6f7f13, without the drawn box effect: 290.1-370.4 AV, -7.6%..+17.9%, bar [-8%, +18%]).
  * On NouSR fdd43c5 (SW LV.999's Technique box at every wave entry, ledgers 148 / 150): EV 290.13 AV (misses 0.0% / -3.3%, inside
- * [-5%, +18%]: bars only widen) but every seed slower: 309.4-386.2 AV (5-95%) -> -24.9%..-6.2% -> the bar [-25%, +18%]. `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
+ * [-5%, +18%]: bars only widen) but every seed slower: 309.4-386.2 AV (5-95%) -> -24.9%..-6.2% -> the bar [-25%, +18%].
+ * On NouSR 07e96c2 (the Grit fix, ledger 153: the 290.13 was an EV artifact, expected Bean boxes counted as whole +2 Grit): EV
+ * 370.43 AV, misses +23.5% / +27.7%; seeds 318.3-386.2 AV -> -4.1%..+16.4% -> the bar [-5%, +28%] (the -25% edge came from the
+ * artifact's spread and goes with it; the upper edge widens). `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, simAV: number, gameAV: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 290.13212595820266, gameAV: [290, 300], fromMisses: [-0.05, 0.18], spread: [-0.248680354388791, -0.062264593874265736], ledger: 'P29, ledger 67, 75, 117, 140, 143' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 370.43439578927814, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.04073139764364586, 0.1638633750909586], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */

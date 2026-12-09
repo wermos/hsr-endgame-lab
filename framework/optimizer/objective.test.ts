@@ -303,7 +303,9 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   // (342.16 / 300 - 1, 342.16 / 290 - 1), with the nominal +-5% -> [-5%, +18%]; seeds 311.4-386.2 AV -> -11.4%..+9.9% -> [-11.5%, +18%] (ledger 145).
   // On NouSR fdd43c5 (SW LV.999's Technique at every wave entry, ledger 148 / 150): EV 290.13 AV (misses 0.0% / -3.3%, inside
   // [-5%, +18%], bars only widen) but seeds 309.4-386.2 AV -> -24.9%..-6.2% -> [-25%, +18%].
-  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.25, 0.18])
+  // On NouSR 07e96c2 (the Grit fix, ledger 153: the 290.13 was an EV artifact): EV 370.43 AV -> misses +23.5% / +27.7% -> [-5%, +28%];
+  // seeds 318.3-386.2 AV -> -4.1%..+16.4%, inside -> [-5%, +28%] (the -25% edge came from the artifact's spread, gone with it).
+  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.05, 0.28])
   assert.equal(errorBar('pf', 'elation', 1).validated, true, 'PF node 1: Elation is the anchor team')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF without a node: not validated')
   assert.equal(errorBar('pf', 'elation', 3).validated, false, 'off its node')
@@ -351,10 +353,10 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 2)]).recommend, false)
   assert.equal(verdict('moc', [nc(2, 'herta_anaxa', 'elation', 4, 1)]).recommend, true)
   assert.match(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).text, /unvalidated/)
-  // PF node 1: Elation's anchored bar [-11.5%, +18%] (18%) in, the unanchored team's nominal 5% out: sqrt((0.18 x 34,000)^2 +
-  // (0.05 x 30,000)^2) / 30,000 = 21.0%: +13.3% does not pass (with the nominal 5% each: 7.6%, it did); on node 2 (no PF anchor) a
+  // PF node 1: Elation's anchored bar [-5%, +28%] (28%; ledger 153) in, the unanchored team's nominal 5% out: sqrt((0.28 x 34,000)^2 +
+  // (0.05 x 30,000)^2) / 30,000 = 32.1%: +13.3% does not pass (with the nominal 5% each: 7.6%, it did); on node 2 (no PF anchor) a
   // swap between two unanchored teams keeps 5% each: 7.6%.
-  assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.25 * 34000, 0.05 * 30000) / 30000) < 1e-12)
+  assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.28 * 34000, 0.05 * 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).recommend, false)
   assert.ok(Math.abs(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).bar - 0.05 * Math.hypot(34000, 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).recommend, true)
