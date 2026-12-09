@@ -178,7 +178,8 @@ Each is one replay you can record whenever convenient; what to look at is listed
 ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 = 11 is not promoted until wave 1 matches).
 - **Dan Heng PT's first turn: use his Basic ATK, not his Skill** (J3 used the Skill at SP 3; the sim uses the Basic). With the
   sim's play the two runs can be compared turn by turn.
-- **Anaxa's implanted Weaknesses** (modelled since ledger 149; this checks the model): after each Anaxa Skill, a screenshot of the target's
+- **Anaxa's implanted Weaknesses** (modelled since ledger 149; J3 at 425 s showed the Judge's phase change removes them: fixed on
+  branch j3-wave2-decode; this checks the model further): after each Anaxa Skill, a screenshot of the target's
   Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to (J3: Tribbie's Quantum Basic broke
   the Envoy at 93.5 s).
 - **Strong Reverberation** (RV1 below): when the Envoy puts it on an ally, that ally's place in the Action Order before and after
@@ -228,6 +229,16 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
   a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
+- **JL1, the Judge's lock-on SPD (job j3-wave2-decode):** in any MoC 1036 Node 3 run, pause right after Hemotort Glower and tap
+  the Action Order to show action values: the AV gap to the Judge's next entry, and again after its Teethgrind turn. Sim (stage
+  data, SPD +50%): ~34 AV each; J3 suggests ~51 (no SPD-up). Settles whether the lock-on SPD applies.
+- **JP1, Pheasant deaths vs the Judge's Toughness (same run as JL1; ledger 89 TL2):** when the banner "defeated the summon of
+  'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, pause before and after: how many Pheasants are left, and
+  the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
+  not break the Judge where the sim's do.
+- **TH-E1, The Herta's Energy between two Ultimates (J3 line-up, Node 3):** her Ultimate energy (x/220) right after an Ultimate and
+  just before her next natural turn, plus the ally attacks and Pheasant kills between. Sim: +9 per ally attack (+15 with 5
+  enemies), +10 per Pheasant kill, +30 per Skill (J3 regained ~215 in ~56 AV).
 - **SW-IG1 / SW-IG4, original Silver Wolf (review 2026-12-09; needed before Starward prices her at the next reset):** SW-IG1: have
   her hit one enemy three times before it takes 4 turns (Basic, Skill, Basic) and open its status list after each attack. The data
   predicts a Bug type it did not have each time (1, 2, then all 3 different). SW-IG4: with a character whose Type the target is
