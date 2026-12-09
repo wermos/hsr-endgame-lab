@@ -30,6 +30,11 @@ also comes for a team without an Elation character (~56k on Hoolay). Both are mo
 P46 did not move: the sim still clears it only for enemy HP x0.935-1.005 of the stage file (ledger 126): it really is knife-edge.
 The sim now clears it in **0** with the creators' team, two relic moves and their play order (policy study, ledger 100).
 Record each attempt through the results screen ("Cycles Used"), or up to where you give up.
+**Three P46 attempts (2026-12-09 07:44 / 07:50 / 07:55; ledger 146, `recordings/moc1036-n1-attempts-2026-12-09.md`):** each one
+broke where the plan below now has a bold rule. 1: Archer kept using Skills after his Ultimate killed the Rebel, so the Shadow died
+before Sparkle's 3rd turn. 2: wave 1 = the sim, but wave 2 opened with RMC's Ultimate and Sparkle's came mid-chain (the sim fails
+to clear that way too), so phase I outlived Hoolay's first turn and Moon Rage came. 3: the plan worked (phase I dead before
+Hoolay acted, 1 enemy attack) until a phase II AoE downed Rin. FV2 settled (the Shadow Imprisons; it hit Mem).
 
 **J1, Archer / Rin Tohsaka / Sparkle / Trailblazer (Remembrance), line-up in that order (slot 1 = leftmost).**
 1. In the **MoC loadout**, equip:
@@ -48,9 +53,16 @@ Record each attempt through the results screen ("Cycles Used"), or up to where y
    - Don't race wave 1 (it only has to end inside its 150 AV; the cycle restarts at the wave change). **Why:** Sparkle needs
      her Skill at ~134 AV (her 3rd turn) to reach 110 Energy exactly as wave 1 ends; if wave 1 dies before that turn, she
      starts wave 2 without her Ultimate (the 2026-12-08 attempt: RMC's Ultimate in wave 1 ended it early, Sparkle at ~2/3).
-   - **Check at the wave change:** Sparkle's and RMC's Ultimates both full. If either is not, wave 2 can't open with the burst
-     and the enemies move first: reset.
-   - Wave 2, before anything moves: **Sparkle's Ultimate, then RMC's** (Mem at 60%+ Charge) -> Mem's Support + an Archer chain
+   - **When Archer's Ultimate kills the Rocking Rebel, press End** unless Sparkle has already had her 3rd wave-1 Skill: the
+     order is then Rin, the Shadow, Mem, Sparkle, and Archer's next turn kills the Shadow (2026-12-09 07:44: the Skills after the
+     Ultimate killed it with Sparkle 4 turns away).
+   - **Check at the wave change:** Sparkle's and RMC's Ultimates both full. RMC not full, or Sparkle far short: reset. Sparkle
+     can be ~1 Energy short even after her 3rd Skill (in the sim she reaches 110 only on Archer's 2nd Skill after it, and her
+     Energy from enemy hits is luck). Then don't reset: RMC's Ultimate, let the wolftrooper's AoE come (it fills her and Mem),
+     then Sparkle's Ultimate before Mem's Support (07:55: this worked once; not simulated).
+   - Wave 2, before anything moves: **Sparkle's Ultimate first, before Archer's first Skill, then RMC's** (2026-12-09 07:50:
+     RMC's first and Sparkle's after Archer's first Skill left phase I alive into Moon Rage; the sim with Sparkle's Ultimate
+     mid-chain does not clear) (Mem at 60%+ Charge) -> Mem's Support + an Archer chain
      kill phase 1 before Hoolay's first turn (~57 AV). Why, in order (sim trace of P46):
      - Sparkle's Ultimate first: Skill Points 5 -> 11 (enough for 5 Skills), Cipher (+40% ATK) and Dance! Dance! Dance! (everyone
        24% forward).
@@ -72,8 +84,8 @@ What I read from any Node 1 video:
 - **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in
   the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). (The Moon Rage countdown
   half is settled: 96, ledger 127.) Also where the Pack's entry moves when Moon Rage starts (ledger 128).
-- **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? **FV2:** does the
-  Decaying Shadow Imprison anyone? **MR2:** does Irate gain +1 per enemy attack? **MR3:** which skill Hoolay uses right after
+- **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? (FV2 settled 2026-12-09: the Shadow
+  Imprisons; ledger 146.) **MR2:** does Irate gain +1 per enemy attack? **MR3:** which skill Hoolay uses right after
   the rage starts (let the enemy turn finish once).
 - **KE2 (memosprite kill energy, ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half of the Enhanced Basic) that defeats an
   enemy RMC's own hits had not: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill (without the

@@ -115,6 +115,12 @@ Recording 2026.12.08 20.04.39 (ledger 127; timeline `recordings/rec-2026-12-08-2
 hit 1,878 = sim 1,878.4), EG3 (the period's Punchline and Aha turn apply without an Elation character), ST3's Moon Rage half
 (countdown 96, unscaled SPD), MR1. Played in another order than P46, so P46 stays open (test-plan Session J); gaps in ledger 128.
 
+## J (attempts): MoC 1036 Node 1, three P46 attempts — settled in part 2026-12-09
+Recordings 2026.12.09 07.44 / 07.50 / 07.55 (ledger 146; `recordings/moc1036-n1-attempts-2026-12-09.md`): FV2 (the Decaying
+Shadow's Imprisonment lands; on Mem), the attempt-2 wave 1 matching the sim turn for turn, and two play rules added to Session J
+(End after the Rebel dies unless Sparkle had her 3rd Skill; Sparkle's wave-2 Ultimate strictly first). No clear yet: P46 stays
+open.
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).
