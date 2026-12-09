@@ -208,6 +208,12 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip, e.g. I4).
 - **FX-R1 (Fu Xuan, ledger 119):** her Talent's HP Restore lands between a multi-action enemy's actions, not after its whole turn.
   Any Fu Xuan clip against Hoolay (J1-alt) or a two-action boss shows it.
+- **SW-IG1 / SW-IG4, original Silver Wolf (review 2026-12-09; needed before Starward prices her at the next reset):** SW-IG1: have
+  her hit one enemy three times before it takes 4 turns (Basic, Skill, Basic) and open its status list after each attack. The data
+  predicts a Bug type it did not have each time (1, 2, then all 3 different). SW-IG4: with a character whose Type the target is
+  already weak to in the leftmost slot, use her Skill: which Weakness appears (another member's Type, or none)? And with a team
+  whose every Type the target already has: is any Weakness implanted? Optional SW-IG3: after her Ultimate, is the DEF -45% icon
+  already gone when the enemy's 3rd turn begins, before it acts?
 - **BR-CD (Bronya):** only if you field Bronya: her Ultimate's CRIT DMG buff counts in-battle CRIT DMG buffs (Broken Keel).
 - **RMC-SE (AS boss-break Energy refill):** whether RMC's Talent counts Energy that the AS boss break refills. Any AS clip with
   RMC on the team and a boss break shows it.
