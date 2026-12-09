@@ -17,11 +17,12 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-09)
-- Engine: NouSR fdd43c5 (Anaxa's implanted Weaknesses count for toughness (ledger 149); SW LV.999's Technique box at every wave
+- Engine: NouSR 07e96c2 (Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
+  Anaxa's implants (155); Anaxa's implanted Weaknesses count for toughness (ledger 149); SW LV.999's Technique box at every wave
   entry (148); policy quantity `acted_this_turn`, Monte Carlo draws the Top Loot Box effect (ledger 144); opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
   its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light
   cones 23046 / 23061 (120), as-n2, review triage, fail-fast, re-review fixes (116, 119, 124), Concordant Truce order (117),
-  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,442 green. On f71d758 the default play
+  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,471 green. On f71d758 the default play
   gives Phainon MoC n3 10 (= game, promoted: ledger 141 / 145) and The Herta + DHPT n3 11 (= game, kept a gap: its wave 1 ends a
   cycle early, wave-1 anchor KNOWN-FAIL; causes decoded in ledger 142). In-flight: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on
@@ -30,14 +31,16 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
   +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-2, +1] cycles (sim 10 = game, anchor PROMOTED, ledger 145), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-1, +2] held by the user (sim 13 since Anaxa's implants, known failure until the J3 phase-1 decode, ledger 149 / 150); PF n1 Elation [-25%, +18%] (EV 290.1 = game since the SW LV.999 Technique fix, but seeds 309-386: not promoted, ledger 150); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  n3 [-1, +2] held by the user (sim 13 since Anaxa's implants, known failure until the J3 phase-1 decode, ledger 149 / 150); PF n1 Elation [-5%, +28%] (EV 370.4 AV vs game ~290-300 since the Grit fix: the 290.1 was an EV artifact; both PF anchors gaps, ledger 153 / 157); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
   shares Sparkle with Node 1): 0 + 1 + 10 = 11, full stars. Test plan Session J.
+- Starward 2026-12-10 on NouSR 07e96c2 (chain10, ledger 157; Starward only, user): MoC banked (0 + 1 + 10 = 11; the generic search
+  now 17, The Herta's sp_reserve play fails the HP-scale check); PF same roster 101,841 (P(no down) 52%); AS same roster 10,441.
 - Runs 2026-12-09 on NouSR fdd43c5 (chain9, ledger 152, replacing 139; farm not rerun; `framework/optimizer/runs/*-2026-12-09.*`,
-  `starward-*`, now with P(down)): MoC banked (P46 is the plan: 0 + 1 + 10 = 11); PF The Herta / Anaxa / Tribbie / DHPT on Node 1,
+  `starward-*` superseded by chain10): MoC banked (P46 is the plan: 0 + 1 + 10 = 11); PF The Herta / Anaxa / Tribbie / DHPT on Node 1,
   Archer + Robin, Elation (101,904; P(no down) 52%: Archer + Robin n2 48%); AS EMC team / The Herta + Anaxa / Phainon (10,441); no
   relic moves, no relic clearly worth levelling (best 37%); Recon best 0.375 +- 0.08 bars (The Herta 120 boxes; was 0.99 Tribbie /
   Sparkle: unstable, re-check before ~12-20); set ceiling: keep every set. Farm (2026-12-08): planar Smelted Heart (tiny).
