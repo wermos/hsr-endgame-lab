@@ -215,7 +215,6 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   "Let There Be Laughter" turn: one ally's Energy before and after (count the hits on them), and the Trailblazer (Remembrance)'s
   Energy when Mem is hit and she is not.
 - **IG-AHA1 Aha Instant vs a boss phase change (ledger 114):** in any Elation run where an Aha Instant empties a boss's HP bar BEFORE its last Elation Skill: after the bar refills, do the remaining Elation Skills fire before the boss's Phase II entrance (banner, buffs, actions)? K3 showed the case where the last Skill emptied it (the boss waited for the Instant).
-- **TG1 Tengoku@Livestream timing (ledger 106):** in an Archer turn that starts with Tengoku off, Skills 1-3 on one broken target: NouSR gives the +32% to the Skill whose Skill Point use takes the turn to 3; the AS node 2 recording suggests it comes one Skill later (240,521 -> 338,922 = x1.409 vs the kernel's x1.332 stack step). Predicted ratios if the recording is right: Skill 2 / Skill 1 = x1.497, Skill 3 / Skill 2 = x1.406. Any Archer + Tengoku clip with damage numbers answers it.
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
   edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
   compared with their own bounce. Any recording of The Herta in PF / MoC may contain one; just mention it.
@@ -244,9 +243,10 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, pause before and after: how many Pheasants are left, and
   the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
   not break the Judge where the sim's do.
-- **TH-E1, The Herta's Energy between two Ultimates (J3 line-up, Node 3):** her Ultimate energy (x/220) right after an Ultimate and
-  just before her next natural turn, plus the ally attacks and Pheasant kills between. Sim: +9 per ally attack (+15 with 5
-  enemies), +10 per Pheasant kill, +30 per Skill (J3 regained ~215 in ~56 AV).
+- **FS4, Radiant Crown across Rin's Joint ATK (Flickering Stars, assumptions FS4; ledger 158):** Archer from 5 SP, Rin wearing
+  Flickering Stars without the crown: Skill 1, Rin's Joint ATK, Skill 2. Does the crown appear at Skill 2 or at Skill 3? Tengoku's
+  count restarts at that Joint ATK (TG1, settled from the AS node 2 recording); the crown resets on the turn end, which the Joint ATK
+  may also trigger. Look in an existing recording first if Rin wore Flickering Stars in one.
 - **SW-IG1 / SW-IG4, original Silver Wolf (review 2026-12-09; needed before Starward prices her at the next reset):** SW-IG1: have
   her hit one enemy three times before it takes 4 turns (Basic, Skill, Basic) and open its status list after each attack. The data
   predicts a Bug type it did not have each time (1, 2, then all 3 different). SW-IG4: with a character whose Type the target is

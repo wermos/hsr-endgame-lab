@@ -17,12 +17,12 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-09)
-- Engine: NouSR 07e96c2 (Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
+- Engine: NouSR 2ddcf0f (Tengoku@Livestream's count restarts at an inserted follow-up, TG1 settled from recordings (ledger 158); Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
   Anaxa's implants (155); Anaxa's implanted Weaknesses count for toughness (ledger 149); SW LV.999's Technique box at every wave
   entry (148); policy quantity `acted_this_turn`, Monte Carlo draws the Top Loot Box effect (ledger 144); opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
   its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light
   cones 23046 / 23061 (120), as-n2, review triage, fail-fast, re-review fixes (116, 119, 124), Concordant Truce order (117),
-  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,471 green. On f71d758 the default play
+  Pheasant AI (122); Sunday's summon pull 1f47b19 held for the DH-IG2 clip). Suite 3,473 green. On f71d758 the default play
   gives Phainon MoC n3 10 (= game, promoted: ledger 141 / 145) and The Herta + DHPT n3 11 (= game, kept a gap: its wave 1 ends a
   cycle early, wave-1 anchor KNOWN-FAIL; causes decoded in ledger 142). In-flight: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on

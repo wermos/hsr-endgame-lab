@@ -129,3 +129,8 @@ open.
 - **Aha's SPD formula:** 80 + SPD₁/5 + SPD₂/10 + SPD₃/20 + SPD₄/40 over the Elation characters, fastest first (fandom
   wiki, "Aha Instant"; the user considers it correct). The game text only says it "increases based on the number of
   Elation characters". Still checked indirectly by P6 (turn order).
+- **TG1 Tengoku@Livestream timing and TH-E1 The Herta's Energy (2026-12-10, ledger 158):** answered from existing recordings,
+  no new recording. TG1: the 2026-12-08 20.04 Hoolay run (Archer's second turn, three Skills with nothing between): Skill 2 /
+  Skill 1 x1.622, Skill 3 / Skill 2 x1.348 = NouSR's buff at the Skill Point change; the AS node 2 difference is Rin's Joint ATK
+  restarting the count (fixed in NouSR). TH-E1: J3's Ultimate icon fill (+-4-6 Energy) shows every sim source at its size;
+  the Judge's hits on her gave ~+20-25 that the sim spreads as an expected share.
