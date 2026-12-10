@@ -20,7 +20,9 @@ Every commit of the user's own (committer wermos) is SSH-signed (ED25519, the us
 `wermos/hsr-optimizer` `hsr-framework-perf` (7 commits on Fribbels' 31644d9), NouSR `hsr-framework` (the 206 commits on top of
 `upstream/main`; upstream's commits untouched) and main (all 265). Submodule pointers were remapped to the signed commits
 (NouSR -> vendor, main -> NouSR), so every old checkout still resolves. Branches `gap-measure-engine` / `gap-measure-stage`
-(main and NouSR, unmerged measurement work) were moved onto the signed history the same way.
+(main and NouSR, unmerged measurement work) were moved onto the signed history the same way. The Starward setting-check job (main branch
+`claude/compassionate-franklin-8d5e7a`, NouSR `setting-mc`, made on the old history) was rebased onto the signed history,
+signed and merged the same day (main 02034f8, NouSR abc96c0).
 
 ## Old -> new hashes
 A hash cited in the ledger, a doc or a result file before this date is in the left column.
@@ -97,7 +99,7 @@ A hash cited in the ledger, a doc or a result file before this date is in the le
 | b36a74b33f | 12565cb24e | Ledger 67: Elation PF gap investigation (the 11-12M readouts include the PF per-kill True  |
 | 0f3cfb4e77 | 7118c5667a | Death risk merged (NouSR): J1 no-down 90.5%, 97% with Rin / Sparkle / Robin / Archer; P38  |
 | 9cf5955ece | 5eb3bd2e6e | SW3 settled: Silver Wolf LV.999's loot-box draw decoded (SP- and MMR-weighted, no repeats; |
-| 3626297183 | f22b45dd08 | Silver Wolf LV.999 loot-box rule in the kit (NouSR): Elation results regenerated (within Â |
+| 3626297183 | f22b45dd08 | Silver Wolf LV.999 loot-box rule in the kit (NouSR): Elation results regenerated (within |
 | 01b4de686f | 860410d1b2 | J1 line-up redone on the corrected sweep side: Archer / Sparkle / Robin / Rin 97.0% (as pl |
 | af475b29af | 48d790b668 | Ledger 67: A5 traced in the sim: all enemy debuffs and Surging Grit on, Concordant Truce m |
 | 789bb80a81 | 26340a837a | Ledger 74: J1 attempt 2: enemy hits match within 1 HP; the sim misses OneMorePerTurn (Hool |
@@ -295,6 +297,9 @@ A hash cited in the ledger, a doc or a result file before this date is in the le
 | 56700f4048 | 1176e4eca1 | docs: real repository URLs in the README; history scrub recorded (old -> new hash map) |
 | (branch gap-measure-engine) | a0c3a1ee35 | validation: engine-side gap sensitivity - crits drawn, downs, thresholds measured (ledger  |
 | (branch gap-measure-stage) | d647d7cd33 | validation: stage- and kit-side gap brackets (CC, enemy SPD, Silver Knight, FoD, Technique |
+| a0ffab390c (branch claude/compassionate-franklin-8d5e7a) | fe78b62 | optimizer: design options for Starward's setting choice (relics per setting, Monte Carlo che |
+| a41e35df5b (same branch) | 7b7bf0e | optimizer: Starward setting check by chance (fair rule) on NouSR 010f4d4; Node 1 J1-b build |
+| (merge, new) | 02034f8 | merge(starward-setting-check): Starward setting check by chance (fair rule), Node 1 J1-b bu |
 
 ### NouSR (wermos/nousr)
 | before | signed | subject |
@@ -508,6 +513,9 @@ A hash cited in the ledger, a doc or a result file before this date is in the le
 | 0e928c2fdf | ddd7f3d3c2 | engine: opt-in crit draw for the Monte Carlo (--random-crits; default unchanged) |
 | 398d7bdb98 | 42c2ea5022 | engine: critDraws test narrows the part shape before reading its target (typecheck) |
 | 4f65d977af | 8a8e95a740 | engine: opt-in technique-damage bracket (NOUSR_TECHNIQUE_DAMAGE=1), measurement only |
+| 010f4d4a9e (branch setting-mc) | 6d12a95c2d | feat(random): crits and enemy targets of allies drawn in the Monte Carlo option; <key>.ult |
+| (new) | a32755fe29 | kernel: KERNEL_ID names the re-signed vendor commit d782c9b (was 07459b8, same tree) |
+| (merge, new) | abc96c05fc | merge(setting-mc): crits and enemy targets of allies drawn in the Monte Carlo option (Sta |
 
 ### Vendor fork (wermos/hsr-optimizer)
 | before | signed | subject |
