@@ -111,5 +111,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   every buff, anchored) instead of the default Guide play (3,361, clears only with Unstoppable Momentum, unrecorded)? Recommended:
   Arm play; needs a per-team targeting setting in Starward. No effect on today's roster (ledger 132).
 - Open: DH-IG2 clip (Sunday fix); the AS n2 targeting search; F-11 convergence run; PV-4r; retaliation per game attack
-  (Herta-1013 #26); a personal name in history (F-01, commit c042ff0; also an absolute home path in `conductor-dmg-gap.md` up to 2026-12-09, from
-  e8c5d91, and in `runs/starward-moc-1036-12.log` of commit 348777e, a crash stack trace, replaced on 2026-12-10) to scrub before the first push.
+  (Herta-1013 #26).
+- History scrubbed (2026-12-10, user): the home path (a personal name) in 5 file versions of the unpushed main commits (F-01's
+  `upgrade-2026-12-06.*`, `conductor-dmg-gap.md`, the 348777e crash log) was removed before the next push; every main-repo hash
+  from 2026-12-06 on changed (old -> new: `framework/validation/history-rewrite-2026-12-10.md`; NouSR hashes unchanged).
