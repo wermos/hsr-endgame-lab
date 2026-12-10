@@ -32,7 +32,7 @@
         { "op": "when", "match": { "unit": "sparkle", "use": "ultimate" }, "when": [{ "what": "battle.wave", "min": 2 }] },
         { "op": "insert", "before": { "unit": "rmc", "use": "ultimate" },
           "rule": { "unit": "sparkle", "use": "ultimate",
-                    "when": [{ "what": "battle.cycle", "max": 1 }, { "what": "battle.wave", "max": 1 }, { "what": "archer.circuit", "is": true }] } },
+                    "when": [{ "what": "battle.cycle", "max": 1 }, { "what": "battle.wave", "max": 1 }, { "what": "archer.circuit", "is": true }, { "what": "sparkle.ultimates_this_wave", "max": 0 }] } },
         { "op": "when", "match": { "unit": "rmc", "use": "ultimate" },
           "when": [{ "what": "battle.wave", "min": 2 }, { "what": "rmc.charge", "min": 60 }] },
         { "op": "insert", "before": { "unit": "archer", "use": "skill" },

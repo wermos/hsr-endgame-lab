@@ -1,7 +1,9 @@
 # How Starward picks a non-default setting: design options (2026-12-10)
 
-Status: **proposal, waiting for the user's choice.** Nothing below is built yet. Code: `starward.ts` steps (0b) and (2),
-`value-rules.ts` `settingPreference` / `adoptSetting` / `checkScales`. README section "Policy variants".
+Status: **built (2026-12-10) as the user chose: 1b + 2b with V2, p_min 0.2, R 3, crits and enemy targets of allies drawn.**
+NouSR 010f4d4 (branch setting-mc), framework code on this branch: `starward.ts` steps (0b) and (2), `value-rules.ts`
+`chanceToBeat` / `wilson` / `expectedBanked` / `clearByCycle`, `sim.ts` `SimTask.monteCarlo`. Results: section 7. Sections 1-6 are
+the proposal as written before the choice.
 
 ## 1. The case: MoC 1036 Node 1, Archer / Rin / Sparkle / Trailblazer (Remembrance)
 
@@ -138,3 +140,52 @@ draw enemy targets of allies in 2b (recommended; without it P46's chance is over
   A fix: also start from the current build, or keep the better of the two starts.
 - When the current roster fails a node, the build verdict reads "gain NaN cycle(s)" and recommends nothing, even when a
   searched roster reaches 12 cycles (probe 2: "+ SPD-lowering moves" 0 + 11 + 1 = 12, full stars; verdict "no gain").
+
+## 7. Built: what Node 1 shows (2026-12-10, ledger 162)
+
+Probe: Starward MoC 1036 with three candidates (elation, herta_anaxa, archer_rmc), 8 workers, no down risk
+(`.work/scripts/setting-mc-probe3.sh`; outputs `.work/runs-out/setting-mc/probe3-r3.*`, `probe3-r5.*` with `--attempts 5`).
+
+- **Policy gap found and fixed first.** In seeded runs `n1_video` let Sparkle fire a second wave-1 Ultimate whenever her energy
+  filled early, which spent the Ultimate the play saves for wave 2. New NouSR policy quantity `<key>.ultimates_this_wave`; the
+  variant's wave-1 Ultimate rule now has `sparkle.ultimates_this_wave max 0` (EV unchanged: 234.8 AV, 0 downed).
+- **(0b), current builds (P46's gear):** `n1_video` reaches 0 Cycles Used in 17 / 200 seeds = 8.5% (95% 5.4-13.2%; targets only
+  80%, crits only 63%, ally targets only 13%). Below p_min 0.2: the default plays (it does not clear: 1.5% of its seeds clear).
+- **(2), 1b builds:** relics searched for `n1_video` give 213.5 AV and **63 / 200 = 31.5% (95% 25.5-38.2%) per attempt: passes;
+  played.** P_3 = 67.9%, P_5 = 84.9%. The default does not clear on either searched build, so there is no clearing fallback.
+- **Joint step:** the recommended joint build stays the current relics (the joint-search follow-up of section 6), so the roster's
+  Node 1 is back at 8.5% per attempt; summary 0 + 2 + 13 = 15 cycles on the probe's three candidates.
+- **R does not decide.** The verdict reads only the lower bound against p_min; R sets the reported P_R and expected banked result.
+  `--attempts 5` gave the same picks (Computed: probe3-r5).
+- **Flaw seen (for the user):** the pick's seeds are compared with the default's EV result, not the default's own seeds. Elation n1
+  (0b): the pick beats "1 Cycles Used" in 31.5% of seeds and passes, while the default itself reaches 0 cycles in 32.5% of its
+  seeds. A fair rule compares both plays on the same event (e.g. also require p_pick - p_default > 0, two-proportion test).
+- Also seen: The Herta / Anaxa seeds often fail to clear in 30 cycles where EV clears in 11-13 (n3 pick: ~50% clear by cycle 27),
+  as drawn enemy targets down allies the EV spread keeps alive (cf. down risk, ledger 151). Worth a look before trusting the chance
+  numbers on long fights.
+- Cost: 24 entries x 200 seeds = 284 s of the 660 s probe on 8 workers (long fights dominate).
+
+### 7b. The fair version (user, 2026-12-10), built
+
+The flaw above is fixed: the default's own seeds are scored on the same event, and a pick is played only when its Wilson
+lower bound is >= p_min **and** the Newcombe (hybrid score) 95% lower bound of p_pick - p_default is > 0
+(`value-rules.ts` `newcombe`, `chancePreferred`). Probe 4 (`.work/scripts/setting-mc-probe4.sh`, outputs
+`.work/runs-out/setting-mc/probe4.*`, 674 s):
+
+| step | node, pick | pick vs default (per attempt) | difference, 95% | verdict |
+|---|---|---|---|---|
+| 0b | elation n1 | 31.5% vs 32.5% | -1.0% (-10.1 to 8.1) | default kept (was played before the fix) |
+| 0b | herta_anaxa n2 | | +2.5% | default kept |
+| 0b | herta_anaxa n3, `sp_reserve` | | +15.0% (6.7 to 23.1) | played |
+| 0b | archer_rmc n1, `n1_video` (current gear) | 8.5% vs 2.5% | | below p_min: default |
+| 2 | elation n2, `yaoguang` | 48.0% vs 25.5% | +22.5% (13.1 to 31.3) | played |
+| 2 | archer_rmc n1, `n1_video` (searched gear) | 31.5% vs 0.5% | +31.0% (24.5 to 37.7) | played |
+
+Joint summary on the three candidates: 0 + 2 + 13 = 15 cycles (the joint step still keeps current relics, section 6).
+
+**Which of the searched Node 1 moves matter** (CLI, `.work/scenarios/node1-moves.scenario.json`, 200 seeds, same draws;
+0 Cycles Used per attempt): P46 gear 17/200 = 8.5%; Starward's full pick 63/200 = 31.5%; the same without RMC's Body 5850
+61/200 = 30.5%; Rin's four Eagle of Twilight Line pieces alone 58/200 = 29.0% (but its EV run wipes: 4 downed); without pieces
+worn by other characters 12/200 = 6.0%. Rin's SPD (143 -> 152, 4-piece Eagle) carries the gain; Sparkle's three pieces (SPD 160 ->
+177) make the EV run clear; RMC's Body is noise and breaks her 4-piece Hero of Triumphant Song. Written up for the user as
+test-plan J1-b (Rin's 4 + Sparkle's 3 moves; J1 kept).

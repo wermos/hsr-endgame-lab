@@ -11,6 +11,9 @@
  *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f] [--eidolon key=n,...]
  *        (--entry-builds reuses builds by team@node, not by setting: a reused build may have been optimized under another setting)
  *        [--no-setting-check]   (keeps the x1 setting picks unchecked; not for recommendations)
+ *        [--min-chance 0.2] [--attempts 3] [--mc-seeds 200] [--mc-seed 1]   (the setting check by chance, value-rules.ts: a pick
+ *        replaces the default when one attempt beats the default's result with a chance whose 95% lower bound >= min-chance; Monte
+ *        Carlo at the stage's own HP, enemy targets, crits and the enemies' targets of allies drawn; user 2026-12-10)
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
@@ -23,9 +26,12 @@
  *
  * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant x policy variant) with current builds;
  * per team x node the best setting at enemy HP x1, which replaces the DEFAULT (the scenario's own kit options and base policy at the
- * pick's stage buff) only when it beats the default under the setting check (0b) on the gate scales without x1 (review PV-1 / PV-7);
- * (1) the matrix of those; (2) each team x node optimized on its own (whole account, SPD floor), then its settings re-checked on the
- * optimized build under the same rule (the x1 pick, checked against the default on the optimized build); (3) every conflict-free roster x assignment ranked on
+ * pick's stage buff) only when it passes the setting check by chance (0b; user 2026-12-10, setting-choice-design-2026-12.md 2b / V2:
+ * one attempt beats the default's result with a 95%-lower-bound chance >= --min-chance and more often than the default's own attempts
+ * do (the fair version: Newcombe lower bound of the difference > 0), the default kept as the fallback);
+ * (1) the matrix of those; (2) each team x node optimized on its own (whole account, SPD floor), for the x1 pick AND its default (1b):
+ * every setting on both searched builds, the best (setting, build) pair checked by chance against the default's best pair;
+ * (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
  * roster), SPD floor first, then a phase B without it reported apart. Every result carries its margin to the Starward lines
  * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
@@ -49,10 +55,13 @@ import { downRiskHeader, downRiskOptions, nodeDetail, nodeDown, rosterDown, rost
 import { encode } from './simcache'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
-import { adoptSetting, checkScales, DEFAULT_NOISE_K, settingPreference } from './value-rules'
+import {
+  adoptSetting, chancePreferred, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
+  median, withAttempts, type BeatRef, type SeedOutcome,
+} from './value-rules'
 import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
 import type { Build, Evaluation, SearchResult } from './search'
-import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type Objective, type SimTask, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
+import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type MonteCarloTask, type Objective, type SimTask, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
 const HERE = resolve(import.meta.dirname, '..')
 /**
@@ -306,6 +315,99 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     return rosters.map((_, r) => flat.slice(r * NODES, (r + 1) * NODES))
   }
   const downJson = (ds: NodeDown[] | undefined) => ds && { nodes: ds, roster: rosterDown(ds) }
+  // The setting check by chance (value-rules.ts; user 2026-12-10, setting-choice-design-2026-12.md 2b / V2).
+  const minChance = num('min-chance', DEFAULT_MIN_CHANCE), attempts = num('attempts', DEFAULT_ATTEMPTS), minRel = num('gate-min', DEFAULT_MIN_REL)
+  if (!(minChance >= 0 && minChance <= 1)) throw new Error(`--min-chance takes a chance in [0, 1], got ${minChance}`)
+  if (!(Number.isInteger(attempts) && attempts >= 1)) throw new Error(`--attempts takes a whole number >= 1, got ${attempts}`)
+  const mcTask: MonteCarloTask = { seeds: num('mc-seeds', DEFAULT_MC_SEEDS), baseSeed: num('mc-seed', 1), crits: true, allyTargets: true }
+  if (!(Number.isInteger(mcTask.seeds) && mcTask.seeds >= 1 && Number.isInteger(mcTask.baseSeed))) throw new Error(`--mc-seeds takes a whole number >= 1 and --mc-seed a whole number; got ${mcTask.seeds} / ${mcTask.baseSeed}`)
+  const mcCache = new Map<string, SeedOutcome[] | { error: string }>()
+  const mcStats = { runs: 0, ms: 0 }
+  /** Seeded runs of team x node entries on the given builds (sim.ts `SimTask.monteCarlo`), through the pool and the sim cache. */
+  const mcOf = async (items: Array<{ idx: number, build: Build }>): Promise<Array<SeedOutcome[] | { error: string }>> => {
+    const keyOf = (x: { idx: number, build: Build }) => `${x.idx}|${JSON.stringify(keysOf(ctx, x.idx).map(k => x.build[k]))}`
+    const todo = new Map<string, typeof items[number]>()
+    for (const x of items) if (!mcCache.has(keyOf(x))) todo.set(keyOf(x), x)
+    if (todo.size) {
+      const t = performance.now()
+      const list = [...todo]
+      const res = await pool.run(list.map(([, x], id) => {
+        if (counts[x.idx].length !== 1) throw new Error(`setting check: ${tag(x.idx)} runs ${counts[x.idx].length} enemy counts, a stage node runs one`)
+        return { id, team: x.idx, relics: relicsFor(ctx, x.build, x.idx), count: counts[x.idx][0], monteCarlo: mcTask }
+      }))
+      list.forEach(([k], i) => mcCache.set(k, res[i].error !== undefined ? { error: res[i].error! } : res[i].monteCarlo!))
+      mcStats.runs += list.length
+      mcStats.ms += performance.now() - t
+    }
+    return items.map(x => mcCache.get(keyOf(x))!)
+  }
+  type Played = { idx: number, build: Build, ev: TeamEval | undefined }
+  /**
+   * V2: the pick's chance that one attempt beats the default's result (MoC: fewer cycles than the default's EV clear; PF / AS: >= gate-min
+   * more points than the default's median seed), its 95% interval, the verdict, the chance with R attempts and the expected banked result.
+   */
+  interface Chance {
+    ref: BeatRef, pickFails: boolean, defFails: boolean, error?: string
+    chance?: ReturnType<typeof chanceToBeat>, defChance?: ReturnType<typeof chanceToBeat>, diff?: { diff: number, low: number, high: number }
+    preferred?: boolean, pR?: number, banked?: number
+    pickByCycle?: Array<{ cycles: number, p: number }>, defByCycle?: Array<{ cycles: number, p: number }>, pickMedian?: number, defMedian?: number
+  }
+  const chanceCheck = async (pick: Played, def: Played): Promise<Chance> => {
+    const [ps, ds] = await mcOf([pick, def])
+    const defStage = def.ev && !def.ev.error ? def.ev.stages?.[0] : undefined
+    const ref: BeatRef = mode === 'moc'
+      ? { mode, ...(defStage?.cleared && defStage.cycle !== undefined && { cycle: defStage.cycle }) }
+      : { mode, points: Array.isArray(ds) ? median(ds.map(x => x.points ?? NaN)) : NaN }
+    const pickFails = !!pick.ev?.error || !Array.isArray(ps) || ps.some(x => x.error !== undefined)
+    const defFails = !!def.ev?.error || !Array.isArray(ds)
+    if (!Array.isArray(ps)) return { ref, pickFails, defFails, error: ps.error }
+    const chance = chanceToBeat(ps, ref, minRel)
+    // The fair version (user 2026-12-10): the default's own seeds on the same event; the pick must beat that chance too.
+    const defChance = Array.isArray(ds) ? chanceToBeat(ds, ref, minRel) : undefined
+    const verdict = defChance ? chancePreferred(chance, defChance, minChance) : undefined
+    const defaultValue = ref.mode === 'moc' ? (ref.cycle !== undefined ? gameCycles(ref.cycle) : NaN) : ref.points
+    return {
+      ref, pickFails, defFails, chance, ...(defChance && { defChance }), ...(verdict && { diff: verdict.diff }),
+      preferred: verdict ? verdict.preferred : chance.low >= minChance, pR: withAttempts(chance.p, attempts),
+      ...(Number.isFinite(defaultValue) && { banked: expectedBanked(ps, ref, minRel, attempts, defaultValue) }),
+      ...(mode === 'moc' && { pickByCycle: clearByCycle(ps), ...(Array.isArray(ds) && { defByCycle: clearByCycle(ds) }) }),
+      ...(mode !== 'moc' && Array.isArray(ds) && { pickMedian: median(ps.map(x => x.points ?? NaN)), defMedian: median(ds.map(x => x.points ?? NaN)) }),
+    }
+  }
+  const pct = (x: number) => `${(100 * x).toFixed(1)}%`
+  /** Only the cycles where the chance rises (cumulative), so a long tail of single seeds stays short. */
+  const byCycleText = (xs: Array<{ cycles: number, p: number }> | undefined) => {
+    const steps = (xs ?? []).filter((x, k, a) => x.p > (k ? a[k - 1].p : 0))
+    if (!steps.length) return 'never clears'
+    const shown = steps.length > 6 ? [...steps.slice(0, 5), steps[steps.length - 1]] : steps
+    return shown.map((x, k) => `${k === 5 && steps.length > 6 ? '... ' : ''}<=${x.cycles}: ${pct(x.p)}`).join(', ')
+  }
+  const chanceText = (r: Chance): string => {
+    if (r.chance === undefined) return `the pick's seeded runs fail (${r.error ?? 'error'})`
+    const refText = r.ref.mode === 'moc' ? (r.ref.cycle !== undefined ? `the default's ${gameCycles(r.ref.cycle)} Cycles Used` : 'the default (no clear)') : `the default's median ${Number.isFinite(r.ref.points) ? Math.round(r.ref.points).toLocaleString('en-US') : '-'} pts by ${pct(minRel)}`
+    const c = r.chance, dc = r.defChance, df = r.diff
+    return `one attempt beats ${refText}: pick ${c.k}/${c.n} = ${pct(c.p)} (95% ${pct(c.low)}-${pct(c.high)}; needs >= ${pct(minChance)} at the low end)${c.errors ? `, ${c.errors} seeds FAILED to run` : ''}`
+      + (dc && df ? `, default ${dc.k}/${dc.n} = ${pct(dc.p)}; pick - default ${pct(df.diff)} (95% ${pct(df.low)} to ${pct(df.high)}; needs > 0 at the low end)` : ', default seeds failed to run')
+      + `; with ${attempts} attempts ${pct(r.pR!)}${dc ? ` (default ${pct(withAttempts(dc.p, attempts))})` : ''}`
+      + (r.banked !== undefined ? `, expected banked ${r.ref.mode === 'moc' ? `${r.banked.toFixed(2)} cycles` : `${Math.round(r.banked).toLocaleString('en-US')} pts`}` : '')
+  }
+  const chanceDetail = (r: Chance): string | undefined => (r.chance === undefined ? undefined : mode === 'moc'
+    ? `P(clear by game cycle k) per attempt: pick ${byCycleText(r.pickByCycle)}; default ${byCycleText(r.defByCycle)}`
+    : r.pickMedian !== undefined ? `median seed points: pick ${Math.round(r.pickMedian).toLocaleString('en-US')}, default ${Math.round(r.defMedian!).toLocaleString('en-US')}` : undefined)
+  /** One node's seeded runs in words: MoC P(clear by game cycle k), PF / AS the median and 5-95% of the points. */
+  const nodeChanceText = (x: SeedOutcome[] | { error: string }): string => {
+    if (!Array.isArray(x)) return `error: ${x.error}`
+    const failed = x.filter(s => s.error !== undefined).length
+    const tail = failed ? ` (${failed} seeds FAILED)` : ''
+    if (mode === 'moc') return `${byCycleText(clearByCycle(x))}${tail}`
+    const pts = x.map(s => s.points ?? NaN).filter(Number.isFinite).sort((a, b) => a - b)
+    const q = (f: number) => pts[Math.min(pts.length - 1, Math.floor(f * pts.length))]
+    return pts.length ? `median ${Math.round(median(pts)).toLocaleString('en-US')} pts (5-95% ${Math.round(q(0.05)).toLocaleString('en-US')}-${Math.round(q(0.95)).toLocaleString('en-US')})${tail}` : `no points${tail}`
+  }
+  const chanceJson = (r: Chance) => ({
+    ref: r.ref, ...(r.chance && { chance: r.chance, preferred: r.preferred, withAttempts: r.pR, attempts, minChance }), ...(r.defChance && { defaultChance: r.defChance, difference: r.diff }), ...(r.banked !== undefined && { expectedBanked: r.banked }),
+    ...(r.pickByCycle && { pickByCycle: r.pickByCycle }), ...(r.defByCycle && { defaultByCycle: r.defByCycle }), ...(r.error && { error: r.error }),
+  })
   const better = (a: TeamEval | undefined, b: TeamEval | undefined) => (a && !a.error ? a.sum : -Infinity) > (b && !b.error ? b.sum : -Infinity) + 1e-9
   const out: Record<string, unknown> = {
     prefix, mode, nodes, candidates: teamIds, current, ...(mode === 'moc' ? { target: STARWARD.target } : {}),
@@ -343,42 +445,28 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     }))
     out.settingsBase = settingRows
     // Review F-08 / PV-1 / PV-7: the x1 pick is a lucky kill step as often as not. A pick that is not the default replaces the default
-    // only when it beats THE DEFAULT under the setting check (mean gain > k x SE and >= gate-min) on the gate scales WITHOUT x1 (the scale
-    // that made the pick); else the default is played. The pick against the runner-up stays as an informational line (stage buffs).
+    // only when it passes the setting check by chance (user 2026-12-10, V2): one attempt beats the default's result with a chance whose
+    // 95% lower bound is >= --min-chance, from seeded runs at the stage's own HP (independent of the x1 run that made the pick).
     if (pairs.length && flag('no-setting-check')) console.log('\n(0b) Setting check OFF (--no-setting-check): the x1 picks are kept unchecked; not for recommendations')
     if (pairs.length && !flag('no-setting-check')) {
       const tC = performance.now()
-      const scales = checkScales(arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES])
-      const minRel = num('gate-min', DEFAULT_MIN_REL), noiseK = num('noise-k', DEFAULT_NOISE_K)
-      const entries = [...new Set(pairs.flatMap(p => [p.best, p.def, p.runner]))]
-      const sj = scaledJudge(entryUrl, ctx, refs, entries, scales, () => spec.objective, arg('workers') === undefined ? undefined : num('workers', 0))
-      try {
-        const own = (i: number) => subBuild(ctx.original, keysOf(ctx, i))
-        await sj.ensure(entries.map(i => ({ build: own(i), entry: i })))
-        const vals = (i: number) => scales.map((_, si) => { const e = sj.teamEval(own(i), si, i); return e && !e.error ? e.sum : NaN })
-        const fails = (i: number) => !!base.get(i)?.error || vals(i).some(Number.isNaN)
-        const show = (x: number[]) => x.map(v => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1))).join(' / ')
-        console.log(`
-(0b) Setting check (review F-08 / PV-1): a pick other than the default replaces it only when it beats the default at enemy HP x ${scales.join(' / ')} (x1, where it was picked, left out; current builds; mean gain > ${noiseK} x SE and >= ${(100 * minRel).toFixed(1)}%; ${((performance.now() - tC) / 1000).toFixed(0)} s)`)
-        for (const p of pairs) {
-          const r = p.best !== p.def ? settingPreference(vals(p.best), vals(p.def), minRel, noiseK) : undefined
-          const d = adoptSetting({ pick: p.best, def: p.def, ...(r && { preferred: r.preferred }), pickFails: fails(p.best), defFails: fails(p.def) })
-          chosen[p.c][p.n] = d.chosen
-          ;(p.row.settings as Array<{ chosen: boolean }>).forEach((x, k) => { x.chosen = p.ss[k] === d.chosen })
-          p.row.adoption = { x1Pick: settingTag(p.best), default: settingTag(p.def), chosen: settingTag(d.chosen), why: d.why, ...(r && { deltas: r.deltas, meanRel: r.meanRel }) }
-          const head = `  ${p.label.padEnd(32)} `
-          if (r) console.log(`${head}${settingTag(p.best)} vs the default ${settingTag(p.def) || '(default)'}: ${d.why === 'passed' ? 'PASSES -> played' : d.why === 'default fails' ? 'the default fails to run -> pick played' : 'does not pass -> the DEFAULT is played'}, mean ${(100 * r.meanRel).toFixed(2)}%, per scale ${show(r.deltas)}`)
-          else console.log(`${head}x1 pick = the default ${settingTag(p.def) || '(default)'}`)
-          // Informational (stage buffs, kit options): the played setting against its best x1 rival.
-          let rival = p.ss.find(i => i !== d.chosen)!
-          for (const i of p.ss) if (i !== d.chosen && better(base.get(i), base.get(rival))) rival = i
-          if (!fails(d.chosen) && !fails(rival)) {
-            const q = settingPreference(vals(d.chosen), vals(rival), minRel, noiseK)
-            p.row.preference = { chosen: settingTag(d.chosen), runnerUp: settingTag(rival), preferred: q.preferred, deltas: q.deltas, meanRel: q.meanRel }
-            console.log(`${''.padEnd(head.length)}played vs the best other (${settingTag(rival) || '(default)'}): ${q.preferred ? 'PREFERRED' : 'within steps (no preference)'}, mean ${(100 * q.meanRel).toFixed(2)}%, per scale ${show(q.deltas)}`)
-          }
-        }
-      } finally { await sj.close() }
+      const own = (i: number): Played => ({ idx: i, build: subBuild(ctx.original, keysOf(ctx, i)), ev: base.get(i) })
+      const checks = pairs.filter(p => p.best !== p.def)
+      await mcOf(checks.flatMap(p => [own(p.best), own(p.def)]))
+      console.log(`
+(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= ${pct(minChance)} (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); ${mcTask.seeds} seeds (--mc-seeds) at the stage's own HP, enemy targets, crits and the enemies' targets of allies drawn; current builds; the default stays the fallback (${((performance.now() - tC) / 1000).toFixed(0)} s)`)
+      for (const p of pairs) {
+        const head = `  ${p.label.padEnd(32)} `
+        if (p.best === p.def) { console.log(`${head}x1 pick = the default ${settingTag(p.def) || '(default)'}`); continue }
+        const r = await chanceCheck(own(p.best), own(p.def))
+        const d = adoptSetting({ pick: p.best, def: p.def, ...(r.chance && { preferred: r.preferred }), pickFails: r.pickFails, defFails: r.defFails })
+        chosen[p.c][p.n] = d.chosen
+        ;(p.row.settings as Array<{ chosen: boolean }>).forEach((x, k) => { x.chosen = p.ss[k] === d.chosen })
+        p.row.adoption = { x1Pick: settingTag(p.best), default: settingTag(p.def), chosen: settingTag(d.chosen), why: d.why, ...chanceJson(r) }
+        console.log(`${head}${settingTag(p.best)} vs the default ${settingTag(p.def) || '(default)'}: ${d.why === 'passed' ? 'PASSES -> played' : d.why === 'default fails' ? 'the default fails to run -> pick played' : 'does not pass -> the DEFAULT is played'}; ${chanceText(r)}`)
+        const detail = chanceDetail(r)
+        if (detail) console.log(`${''.padEnd(head.length)}${detail}`)
+      }
     }
     // Review PV-2: the settings the step-1 baseline is ranked under (the roster verdicts compare a later setting change with these).
     const baseChosen = chosen.map(p => [...p])
@@ -425,7 +513,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const sharedCache = new Map<string, TeamEval>()
     const baseline = all.map(i => base.get(i)!.sum)
     const judge = makeRosterEvaluator(pool, counts, ctx.relicOf, baseline, spec.objective, sharedCache)
-    const live = chosen.flat().filter(i => !base.get(i)!.error)
+    // 1b (user 2026-12-10): relics are searched for the x1 pick AND its default, so each play is judged on its own best build.
+    const live = [...new Set([...chosen.flat(), ...pairs.flatMap(p => [p.best, p.def])])].sort((a, b) => a - b).filter(i => !base.get(i)!.error)
     const liveKeys = live.flatMap(i => keysOf(ctx, i))
     const tW = performance.now()
     const w = await memberWeights(ctx, pool, counts, spec.objective, liveKeys, ctx.original, base)
@@ -458,50 +547,51 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // Settings re-checked on the optimized build: the same relics under the node's other settings.
     const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(Object.entries(b).map(([k, s]) => [rosterKey(to, splitKey(k)[1]), { ...s }]))
     const recheck: unknown[] = []
+    const teamOfEntry = (i: number) => entryOf.findIndex(p => p.some(ss => ss.includes(i)))
     const others = [...indep].flatMap(([i, x]) => {
-      const c = chosen.findIndex(p => p.includes(i)), n = nodeOfEntry(i)
+      const c = teamOfEntry(i), n = nodeOfEntry(i)
       return entryOf[c][n].filter(j => j !== i).map(j => ({ i, j, b: moved(x.best, i, j) }))
     })
     if (others.length) {
       await judge.evaluate(others.map(o => o.b))
-      // The x1 pick per entry on its optimized build; a pick that is not the default must then beat the default on that build at the
-      // check scales (review PV-1), as in 0b.
+      // Per team x node (1b): every setting on every searched build (the x1 pick's and the default's); the best (setting, build) pair at
+      // x1 is played when it is the default's, else it must pass the check by chance against the default's best pair (V2).
       const buildFor = (i: number, j: number): Build => (j === i ? indep.get(i)!.best : moved(indep.get(i)!.best, i, j))
-      const picks = searched.map(([i]) => {
-        const c = chosen.findIndex(p => p.includes(i)), n = nodeOfEntry(i)
-        let best = i
-        for (const o of others.filter(o => o.i === i)) if (better(judge.teamEval(o.b, o.j), judge.teamEval(buildFor(i, best), best))) best = o.j
-        return { i, c, n, best, def: defaultOf(best) }
-      })
-      const checked = new Map<number, { preferred: boolean, deltas: number[], meanRel: number, fails: [boolean, boolean] }>()
-      const toCheck = picks.filter(p => p.best !== p.def)
-      if (toCheck.length && !flag('no-setting-check')) {
-        const scales = checkScales(arg('gate-scales') ? arg('gate-scales')!.split(',').map(Number) : [...DEFAULT_SCALES])
-        const minRel = num('gate-min', DEFAULT_MIN_REL), noiseK = num('noise-k', DEFAULT_NOISE_K)
-        const sj = scaledJudge(entryUrl, ctx, refs, [...new Set(toCheck.flatMap(p => [p.best, p.def]))], scales, () => spec.objective, arg('workers') === undefined ? undefined : num('workers', 0))
-        try {
-          await sj.ensure(toCheck.flatMap(p => [p.best, p.def].map(j => ({ build: buildFor(p.i, j), entry: j }))))
-          const vals = (p: typeof toCheck[number], j: number) => scales.map((_, si) => { const e = sj.teamEval(buildFor(p.i, j), si, j); return e && !e.error ? e.sum : NaN })
-          for (const p of toCheck) {
-            const a = vals(p, p.best), b = vals(p, p.def)
-            checked.set(p.i, { ...settingPreference(a, b, minRel, noiseK), fails: [a.some(Number.isNaN), b.some(Number.isNaN)] })
-          }
-        } finally { await sj.close() }
+      const groups = new Map<string, { c: number, n: number, searchedOn: number[] }>()
+      for (const [i] of searched) {
+        const c = teamOfEntry(i), n = nodeOfEntry(i)
+        const g = groups.get(`${c}|${n}`) ?? { c, n, searchedOn: [] }
+        g.searchedOn.push(i)
+        groups.set(`${c}|${n}`, g)
       }
-      for (const p of picks) {
-        const r = checked.get(p.i)
-        const d = adoptSetting({ pick: p.best, def: p.def, ...(r && { preferred: r.preferred, pickFails: r.fails[0], defFails: r.fails[1] }) })
-        const fin = d.chosen
-        const row = entryOf[p.c][p.n].map(j => ({ setting: settingTag(j), result: judge.teamEval(buildFor(p.i, j), j)?.stages?.[0] }))
-        recheck.push({ team: teamIds[p.c], node: p.n + 1, kept: settingTag(fin), was: settingTag(p.i), x1Pick: settingTag(p.best), default: settingTag(p.def), why: d.why, ...(r && { deltas: r.deltas, meanRel: r.meanRel }), settings: row })
-        if (p.best !== p.def) console.log(`  setting check on the optimized build: ${teamIds[p.c]}@n${p.n + 1} x1 pick ${settingTag(p.best)} vs the default ${settingTag(p.def) || '(default)'}: ${d.why}${r ? ` (mean ${(100 * r.meanRel).toFixed(2)}%)` : ''}`)
-        if (fin !== p.i) {
-          indep.set(fin, { best: buildFor(p.i, fin) })
-          // Same members under another setting: they keep the proxy weights and set plans measured for the old entry.
-          for (const k of keysOf(ctx, p.i)) { const nk = rosterKey(fin, splitKey(k)[1]); w.weights[nk] = w.weights[k]; setPlans[nk] = setPlans[k] }
-          chosen[p.c][p.n] = fin
-          console.log(`  setting changed on the optimized build: ${teamIds[p.c]}@n${p.n + 1} ${settingTag(p.i)} -> ${settingTag(fin)}`)
+      for (const { c, n, searchedOn } of groups.values()) {
+        const cands = searchedOn.flatMap(i => entryOf[c][n].map(j => ({ i, j, b: buildFor(i, j), ev: judge.teamEval(buildFor(i, j), j) })))
+        let best = cands[0]
+        for (const x of cands) if (better(x.ev, best.ev)) best = x
+        const def = defaultOf(best.j)
+        let defPair = cands.find(x => x.j === def)!
+        for (const x of cands) if (x.j === def && better(x.ev, defPair.ev)) defPair = x
+        const r = best.j !== def && !flag('no-setting-check') ? await chanceCheck({ idx: best.j, build: best.b, ev: best.ev }, { idx: def, build: defPair.b, ev: defPair.ev }) : undefined
+        const d = adoptSetting({ pick: best.j, def, ...(r?.chance && { preferred: r.preferred }), ...(r && { pickFails: r.pickFails, defFails: r.defFails }) })
+        const fin = d.chosen === best.j ? best : defPair
+        const was = chosen[c][n]
+        const row = cands.map(x => ({ setting: settingTag(x.j), build: settingTag(x.i), result: x.ev?.stages?.[0] }))
+        recheck.push({ team: teamIds[c], node: n + 1, kept: settingTag(fin.j), keptBuild: settingTag(fin.i), was: settingTag(was), x1Pick: settingTag(best.j), x1PickBuild: settingTag(best.i), default: settingTag(def), defaultBuild: settingTag(defPair.i), why: d.why, ...(r && chanceJson(r)), settings: row })
+        if (best.j !== def) {
+          const head = `  setting check on the optimized builds: ${teamIds[c]}@n${n + 1} `
+          console.log(`${head}x1 pick ${settingTag(best.j)} (relics searched for ${settingTag(best.i) || '(default)'}; ${fmtEval(spec.objective, best.ev)}) vs the default ${settingTag(def) || '(default)'} (relics searched for ${settingTag(defPair.i) || '(default)'}; ${fmtEval(spec.objective, defPair.ev)}): ${d.why}${r ? `; ${chanceText(r)}` : ''}`)
+          const detail = r && chanceDetail(r)
+          if (detail) console.log(`${''.padEnd(head.length)}${detail}`)
         }
+        // The played pair's build, under its setting's entry; the other searched entries of this team x node leave the table.
+        for (const i of searchedOn) if (i !== fin.j) indep.delete(i)
+        indep.set(fin.j, { best: fin.b })
+        if (fin.i !== fin.j) {
+          // Same members under another setting: they keep the proxy weights and set plans measured for the searched entry.
+          for (const k of keysOf(ctx, fin.i)) { const nk = rosterKey(fin.j, splitKey(k)[1]); w.weights[nk] = w.weights[k]; setPlans[nk] = setPlans[k] }
+        }
+        chosen[c][n] = fin.j
+        if (fin.j !== was) console.log(`  setting changed on the optimized builds: ${teamIds[c]}@n${n + 1} ${settingTag(was)} -> ${settingTag(fin.j)}`)
       }
       out.settingsOptimized = recheck
     }
@@ -611,6 +701,9 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const rec = await downOf(joint.flatMap(j => j.idxs.map(i => ({ idx: i, build: j.r.safe.best, ev: j.jj.teamEval(j.r.safe.best, i) }))))
       return joint.map((_, k) => ({ current: cur![k], recommended: rec.slice(k * NODES, (k + 1) * NODES) }))
     })() : undefined
+    // Chance per attempt of each joint roster's recommended build, per node under its played setting (shown, never priced; user
+    // 2026-12-10): the same seeded runs as the setting check.
+    const jointChances = flag('no-setting-check') ? undefined : await mcOf(joint.flatMap(j => j.idxs.map(i => ({ idx: i, build: j.r.safe.best }))))
     const reports: unknown[] = []
     for (const j of joint) {
       const { a, idxs, keys, r, jj, totalsOf } = j
@@ -642,6 +735,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         if (notes.length) console.log(`    replay notes: ${notes.join('; ')}`)
         if (encode(jd.current) !== encode(jd.recommended)) console.log(`  down risk, current builds: ${rosterLine(jd.current)}`)
       }
+      const jc = jointChances?.slice(joint.indexOf(j) * NODES, (joint.indexOf(j) + 1) * NODES)
+      if (jc) console.log(`  chance per attempt, recommended build (not priced; ${mcTask.seeds} seeds, crits and targets drawn): ${jc.map((x, n) => `n${n + 1} ${nodeChanceText(x)}`).join(' | ')}`)
       if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
       console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes)${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
       const g = gates.get(joint.indexOf(j))
@@ -676,6 +771,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         predictions: preds as Prediction[], flags, conflictsResolved: j.merged.lost,
         benefitCheck: g && { kept: g.kept, dropped: g.dropped, evaluated: g.evaluated },
         ...(jd && { downRisk: { current: downJson(jd.current), recommended: downJson(jd.recommended) } }),
+        ...(jc && { chance: jc.map(x => (Array.isArray(x) ? (mode === 'moc' ? { byCycle: clearByCycle(x) } : { medianPoints: median(x.map(s => s.points ?? NaN)) }) : x)) }),
       })
     }
     out.joint = reports
@@ -730,6 +826,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     out.wallSeconds = wall
   } finally {
     await pool.close()
+    if (mcStats.runs) {
+      console.log(`setting check by chance: ${mcStats.runs} runs with ${mcTask.seeds} seeds each, ${(mcStats.ms / 1000).toFixed(0)} s wall (in the total above)`)
+      out.settingCheck = { ...mcTask, minChance, attempts, minRel, runs: mcStats.runs, wallSeconds: mcStats.ms / 1000 }
+    }
     if (drOpts) {
       console.log(`down risk: ${downStats.runs} runs with ${drOpts.trials.toLocaleString('en-US')} replays each, ${(downStats.ms / 1000).toFixed(0)} s wall (in the total above)`)
       out.downRisk = { ...drOpts, note: downRiskHeader(drOpts), runs: downStats.runs, wallSeconds: downStats.ms / 1000 }

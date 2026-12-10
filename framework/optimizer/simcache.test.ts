@@ -38,6 +38,24 @@ test('taskKey: the death-risk replay\'s options are in the key when asked for; a
   assert.notEqual(taskKey('team', { ...plain, deathRisk: { trials: 2000, seed: 1, bounce: 'uniform' } }), dr)
 })
 
+test('taskKey: the Monte Carlo option is in the key (seeds, base seed, what is drawn); without it the old keys hold', () => {
+  const plain = { relics: { sparkle: [relic()] }, count: 1 }
+  const drOpts = { trials: 2000, seed: 1, bounce: 'aggro' }
+  const mcOpts = { seeds: 200, baseSeed: 1, crits: true, allyTargets: true }
+  const mc = taskKey('team', { ...plain, monteCarlo: mcOpts })
+  assert.notEqual(mc, taskKey('team', plain))
+  assert.equal(taskKey('team', { ...plain, monteCarlo: { allyTargets: true, crits: true, baseSeed: 1, seeds: 200 } }), mc)
+  for (const change of [{ seeds: 100 }, { baseSeed: 2 }, { crits: false }, { allyTargets: false }]) {
+    assert.notEqual(taskKey('team', { ...plain, monteCarlo: { ...mcOpts, ...change } }), mc)
+  }
+  // With a death-risk replay too: differs from either alone; the replay-only key is unchanged by the new code.
+  const both = taskKey('team', { ...plain, deathRisk: drOpts, monteCarlo: mcOpts })
+  assert.notEqual(both, mc)
+  const drOld = createHash('sha256').update(JSON.stringify(['team', 1, [['sparkle', [relicContent(relic())]]], [['bounce', 'aggro'], ['seed', 1], ['trials', 2000]]])).digest('hex')
+  assert.equal(taskKey('team', { ...plain, deathRisk: drOpts }), drOld)
+  assert.notEqual(both, drOld)
+})
+
 test('encode / decode keep every number exactly, -0 and non-finite ones included', () => {
   const v = { a: -0, b: Infinity, c: -Infinity, d: Number.NaN, e: 0.1 + 0.2, f: [1e-300, -5] }
   const back = decode<typeof v>(encode(v))

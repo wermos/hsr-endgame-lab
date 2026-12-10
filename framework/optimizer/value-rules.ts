@@ -78,7 +78,8 @@ export function checkScales(scales: number[], selectedOn: number[] = [1]): numbe
 
 /**
  * Review PV-1 / PV-7: a node setting other than the default (the scenario's own kit options and base policy, at the pick's stage buff)
- * replaces the default only when it beats THE DEFAULT under the setting check (`settingPreference` on `checkScales`): the question is
+ * replaces the default only when it beats THE DEFAULT under the setting check (since 2026-12-10 by chance, `chancePreferred`; before,
+ * `settingPreference` on `checkScales`, kept for reference and tests): the question is
  * "change how I play?", not "is the pick better than the runner-up?". `preferred` undefined = the check was not run (--no-setting-check:
  * the pick is kept, unchecked). A default that fails to run (a sim error) while the pick runs is replaced.
  */
@@ -87,6 +88,106 @@ export function adoptSetting(o: { pick: number, def: number, preferred?: boolean
   if (o.defFails && !o.pickFails) return { chosen: o.pick, why: 'default fails' }
   if (o.preferred === undefined) return { chosen: o.pick, why: 'not checked' }
   return o.preferred ? { chosen: o.pick, why: 'passed' } : { chosen: o.def, why: 'kept default' }
+}
+
+/**
+ * Setting choice by chance (user 2026-12-10, setting-choice-design-2026-12.md: 2b with V2, then "the fair version"). The event A = "one
+ * attempt beats the default's result" (MoC: clears in fewer cycles than the default's expected-value clear; PF / AS: >= gate-min more
+ * points than the median of the default's seeds) is measured for BOTH plays by Monte Carlo at the stage's own HP (NouSR
+ * `BattleSetup.random`: enemy targets, crits and the enemies' targets of allies drawn). A pick other than the default replaces it when
+ * (1) the Wilson 95% lower bound of P_pick(A) is at least `--min-chance` (default 0.2) and (2) P_pick(A) - P_default(A) is above 0 at
+ * its Newcombe 95% lower bound (the default can reach the same result by luck: the pick must be better at it, not only able to).
+ * The default stays the reported fallback; with R attempts (`--attempts`, default 3, reported only) P_R = 1 - (1 - p)^R and the
+ * expected banked result P_R x pick + (1 - P_R) x default. Pricing stays expected value (decision 2026-12-09).
+ */
+export const DEFAULT_MIN_CHANCE = 0.2
+export const DEFAULT_ATTEMPTS = 3
+export const DEFAULT_MC_SEEDS = 200
+
+/** One seeded attempt (sim.ts `SimOut.monteCarlo`): NouSR's clear cycle (game Cycles Used = cycle - 1), PF / AS game points. */
+export interface SeedOutcome { cleared: boolean, cycle?: number, clearedAt?: number, points?: number, downed: number, error?: string }
+
+/** Wilson score interval of k successes in n trials (z = 1.96: 95%). */
+export function wilson(k: number, n: number, z = 1.96): { low: number, high: number } {
+  if (!(Number.isInteger(k) && Number.isInteger(n) && n > 0 && k >= 0 && k <= n)) throw new Error(`wilson: needs 0 <= k <= n, n >= 1 whole numbers; got ${k} / ${n}`)
+  const p = k / n, z2 = z * z
+  const mid = (p + z2 / (2 * n)) / (1 + z2 / n)
+  const half = (z / (1 + z2 / n)) * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n))
+  return { low: Math.max(0, mid - half), high: Math.min(1, mid + half) }
+}
+
+/**
+ * The default's result a pick's attempt must beat. MoC: the default's expected-value clear cycle (NouSR count; undefined = the
+ * default does not clear, so any clear beats it). PF / AS: the median of the default's own seeded points (NaN = none).
+ */
+export type BeatRef = { mode: 'moc', cycle?: number } | { mode: 'pf' | 'as', points: number }
+
+/** Whether one attempt beats the default (MoC: clears in fewer cycles; PF / AS: >= (1 + minRel) x the default's points). */
+export function beatsDefault(seed: SeedOutcome, ref: BeatRef, minRel: number): boolean {
+  if (seed.error !== undefined) return false
+  if (ref.mode === 'moc') return seed.cleared && seed.cycle !== undefined && (ref.cycle === undefined || seed.cycle < ref.cycle)
+  if (seed.points === undefined || !Number.isFinite(seed.points)) return false
+  return Number.isNaN(ref.points) ? seed.points > 0 : seed.points >= ref.points * (1 + minRel) && seed.points > ref.points
+}
+
+/** The median of the finite values (NaN when none). */
+export function median(xs: number[]): number {
+  const v = xs.filter(Number.isFinite).sort((a, b) => a - b)
+  if (!v.length) return NaN
+  const m = v.length >> 1
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2
+}
+
+/** Chance that one attempt beats the default: k of n seeds, p = k / n and its Wilson 95% interval; `errors` = seeds that failed to run. */
+export function chanceToBeat(seeds: SeedOutcome[], ref: BeatRef, minRel: number): { k: number, n: number, p: number, low: number, high: number, errors: number } {
+  const n = seeds.length
+  if (!n) throw new Error('chanceToBeat: no seeds')
+  const k = seeds.filter(s => beatsDefault(s, ref, minRel)).length
+  return { k, n, p: k / n, ...wilson(k, n), errors: seeds.filter(s => s.error !== undefined).length }
+}
+
+/**
+ * Newcombe's hybrid score interval (method 10) for p1 - p2 of two independent binomials, from each one's Wilson interval:
+ * low = d - sqrt((p1 - l1)^2 + (u2 - p2)^2), high = d + sqrt((u1 - p1)^2 + (p2 - l2)^2), d = p1 - p2.
+ */
+export function newcombe(k1: number, n1: number, k2: number, n2: number): { diff: number, low: number, high: number } {
+  const a = wilson(k1, n1), b = wilson(k2, n2), p1 = k1 / n1, p2 = k2 / n2
+  return { diff: p1 - p2, low: p1 - p2 - Math.hypot(p1 - a.low, b.high - p2), high: p1 - p2 + Math.hypot(a.high - p1, p2 - b.low) }
+}
+
+/**
+ * The fair verdict (user 2026-12-10): preferred when the pick's chance of A has its lower bound at `minChance` or above AND beats the
+ * default's chance of the same event (Newcombe lower bound > 0). The caller then applies `adoptSetting`.
+ */
+export function chancePreferred(pick: { k: number, n: number, low: number }, def: { k: number, n: number }, minChance: number): { preferred: boolean, diff: { diff: number, low: number, high: number } } {
+  const diff = newcombe(pick.k, pick.n, def.k, def.n)
+  return { preferred: pick.low >= minChance && diff.low > 0, diff }
+}
+
+/** P_R = 1 - (1 - p)^R: the chance that at least one of R attempts beats the default. */
+export function withAttempts(p: number, attempts: number): number {
+  if (!(p >= 0 && p <= 1) || !(Number.isInteger(attempts) && attempts >= 1)) throw new Error(`withAttempts: p in [0, 1] and a whole number of attempts >= 1; got ${p} / ${attempts}`)
+  return 1 - (1 - p) ** attempts
+}
+
+/**
+ * Expected banked result after R attempts: P_R x (the mean result of the attempts that beat the default) + (1 - P_R) x the default's
+ * (an approximation: the first beating attempt is banked, not the best of several). MoC in game cycles, PF / AS in points.
+ */
+export function expectedBanked(seeds: SeedOutcome[], ref: BeatRef, minRel: number, attempts: number, defaultValue: number): number {
+  const wins = seeds.filter(s => beatsDefault(s, ref, minRel))
+  const pR = withAttempts(wins.length / seeds.length, attempts)
+  if (!wins.length) return defaultValue
+  const win = wins.reduce((t, s) => t + (ref.mode === 'moc' ? s.cycle! - 1 : s.points!), 0) / wins.length
+  return pR * win + (1 - pR) * defaultValue
+}
+
+/** MoC: P(clear by game cycle k) per attempt, k = 0 .. the last cycle any seed cleared in (cumulative). */
+export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number, p: number }> {
+  const done = seeds.filter(s => s.error === undefined && s.cleared && s.cycle !== undefined).map(s => s.cycle! - 1)
+  if (!done.length || !seeds.length) return []
+  const last = Math.max(...done)
+  return Array.from({ length: last + 1 }, (_, k) => ({ cycles: k, p: done.filter(c => c <= k).length / seeds.length }))
 }
 
 /** Units that count: an insignificant gain is 0 (a loss keeps its value). */

@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
 /** What the cache needs from sim.ts (kept structural so this file has no NouSR runtime imports and `node --test` runs it). */
-export interface CacheTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: object }
+export interface CacheTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: object, monteCarlo?: object }
 export interface CacheOut { id: number, error?: string }
 export interface CacheTeamRef { scenarioPath: string, teamId: string, overrides: object }
 
@@ -46,11 +46,13 @@ export function relicContent(r: ScanRelic): string {
 }
 
 /** The cache key of one task, given the key of its pool team (`teamKey`). */
-export function taskKey(teamKey: string, task: Pick<CacheTask, 'relics' | 'count' | 'deathRisk'>): string {
+export function taskKey(teamKey: string, task: Pick<CacheTask, 'relics' | 'count' | 'deathRisk' | 'monteCarlo'>): string {
   const members = Object.keys(task.relics).sort().map(m => [m, task.relics[m].map(relicContent).sort()])
-  if (task.deathRisk === undefined) return sha(JSON.stringify([teamKey, task.count, members]))
-  const dr = task.deathRisk as Record<string, unknown>
-  return sha(JSON.stringify([teamKey, task.count, members, Object.keys(dr).sort().map(k => [k, dr[k]])]))
+  const sorted = (o: object) => Object.keys(o).sort().map(k => [k, (o as Record<string, unknown>)[k]])
+  // Keys of tasks without the Monte Carlo option are the old ones (entries cached before it stay valid).
+  const mc = task.monteCarlo === undefined ? [] : [['monteCarlo', sorted(task.monteCarlo)]]
+  if (task.deathRisk === undefined && !mc.length) return sha(JSON.stringify([teamKey, task.count, members]))
+  return sha(JSON.stringify([teamKey, task.count, members, ...(task.deathRisk === undefined ? [] : [sorted(task.deathRisk)]), ...mc]))
 }
 
 /** Whether a hit with this key is simulated again (about 1 in `every`). */
