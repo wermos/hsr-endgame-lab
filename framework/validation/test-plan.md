@@ -20,6 +20,9 @@ ledger 139) changed no PF or AS number and no roster. P46 (Session J) does not m
 ---
 
 ## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
+**✅ CLEARED 2026-12-10: Node 1 in 0 Cycles Used, on J1-c's gear with Sparkle kept on 3342 / 24358 (the sim: 35.7% per attempt).
+Starward 0 + 1 + 10 = 11 cycles, 34 remaining, full stars (screenshot; ledger 162).** Number of attempts not yet counted (OP3).
+The video items below (ST3, MR6) stay open for any Node 1 recording.
 **Budget:** Node 2 (Elation) took 1 cycle and Node 3 (The Herta team, J3) took 10, so Node 1 must use **1 cycle** for full stars (12 or fewer in all).
 **Status (2026-12-09):** you made both relic moves and the screen stats matched. The partial attempt (2026-12-08 20:04, to
 RMC's down in Hoolay's phase II; ledger 127) settled P47 (her Technique hit 1,878 = the sim's 1,878.4 on this gear), EG3 and
