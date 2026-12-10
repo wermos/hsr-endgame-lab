@@ -14,7 +14,8 @@
  *        [--no-setting-check]   (keeps the x1 setting picks unchecked; not for recommendations)
  *        [--min-chance 0.2] [--attempts 3] [--mc-seeds 200] [--mc-seed 1]   (the setting check by chance, value-rules.ts: a pick
  *        replaces the default when one attempt beats the default's result with a chance whose 95% lower bound >= min-chance; Monte
- *        Carlo at the stage's own HP, enemy targets, crits and the enemies' targets of allies drawn; user 2026-12-10)
+ *        Carlo at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; user
+ *        2026-12-10)
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
@@ -337,7 +338,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const minChance = num('min-chance', DEFAULT_MIN_CHANCE), attempts = num('attempts', DEFAULT_ATTEMPTS), minRel = num('gate-min', DEFAULT_MIN_REL)
   if (!(minChance >= 0 && minChance <= 1)) throw new Error(`--min-chance takes a chance in [0, 1], got ${minChance}`)
   if (!(Number.isInteger(attempts) && attempts >= 1)) throw new Error(`--attempts takes a whole number >= 1, got ${attempts}`)
-  const mcTask: MonteCarloTask = { seeds: num('mc-seeds', DEFAULT_MC_SEEDS), baseSeed: num('mc-seed', 1), crits: true, allyTargets: true }
+  const mcTask: MonteCarloTask = { seeds: num('mc-seeds', DEFAULT_MC_SEEDS), baseSeed: num('mc-seed', 1), crits: true, allyTargets: true, allyCc: true }
   if (!(Number.isInteger(mcTask.seeds) && mcTask.seeds >= 1 && Number.isInteger(mcTask.baseSeed))) throw new Error(`--mc-seeds takes a whole number >= 1 and --mc-seed a whole number; got ${mcTask.seeds} / ${mcTask.baseSeed}`)
   const mcCache = new Map<string, SeedOutcome[] | { error: string }>()
   const mcStats = { runs: 0, ms: 0 }
@@ -474,7 +475,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const checks = pairs.filter(p => p.best !== p.def)
       await mcOf(checks.flatMap(p => [own(p.best), own(p.def)]))
       console.log(`
-(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= ${pct(minChance)} (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); ${mcTask.seeds} seeds (--mc-seeds) at the stage's own HP, enemy targets, crits and the enemies' targets of allies drawn; current builds; the default stays the fallback (${((performance.now() - tC) / 1000).toFixed(0)} s)`)
+(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= ${pct(minChance)} (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); ${mcTask.seeds} seeds (--mc-seeds) at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; current builds; the default stays the fallback (${((performance.now() - tC) / 1000).toFixed(0)} s)`)
       for (const p of pairs) {
         const head = `  ${p.label.padEnd(32)} `
         if (p.best === p.def) { console.log(`${head}x1 pick = the default ${settingTag(p.def) || '(default)'}`); continue }

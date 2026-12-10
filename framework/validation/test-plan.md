@@ -21,7 +21,8 @@ ledger 139) changed no PF or AS number and no roster. P46 (Session J) does not m
 
 ## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
 **✅ CLEARED 2026-12-10: Node 1 in 0 Cycles Used, on J1-c's gear with Archer on a new Body 30918 (CRIT DMG) and Sparkle on Head 3342, Rope 3279 kept
-(export 2026-12-10T15-04-26, taken after the clear; the sim: **44.1% per attempt**, table J1-c).
+(export 2026-12-10T15-04-26, taken after the clear; the sim: **44.1% per attempt, 27.0% with the Decaying Shadow's Imprisonment**,
+J1-c steps 5-7).
 Starward 0 + 1 + 10 = 11 cycles, 34 remaining, full stars (screenshot; ledger 162).** **2 attempts** (OP3): the 1st lost Archer and RMC (downed), the 2nd was clean. No recording. The user saw the J1-c
 mechanism: Rin's Ultimate inside Archer's wave-2 opening chain, her Basic ATK before Sparkle's first wave-2 turn.
 The video items below (ST3, MR6) stay open for any Node 1 recording.
@@ -192,6 +193,27 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
    delayed: Sparkle's Skill could not bring his turn back into the cycle. Consistent with the game data (the delay comes with the
    Imprisonment as it lands; a dispel removes the state, not the delay already taken). An Imprisoned Archer in wave 1 can push
    wave 1 past the cycle: such an attempt is lost; the sim's 44.1% does not count this.
+   **Modelled 2026-12-10 (user "model it"; NouSR DESIGN.md "Ally Imprisonment", drawn with `--random-draw ally-cc`): 20% base x
+   (1 + 36% enemy Effect Hit Rate) x (1 - Effect RES) per hit (Skill03: 2 rolls, Liberation: 1 per bounce), the ally delayed 50%,
+   no Ultimate, next turn lost.** 1,000 attempts on the cleared gear (`.work/runs-out/setting-mc/node1-imprison-seeds.jsonl`):
+
+   | Gear (1,000 attempts, Imprisonment drawn) | 0 Cycles Used | without Imprisonment |
+   |---|---|---|
+   | **The cleared gear (Archer Body 30918, SPD Feet 28966)** | **270/1000 = 27.0%** | 44.1% |
+   | Same, Sparkle's Rope 24358 | 26.8% | 45.0% |
+   | Archer's old Body 28470 | 19.2% | 36.7% |
+   | Archer's ATK% Feet 29384 (export 15-43) | 1.6% | 1.3% |
+
+   | First ally Imprisoned in wave 1 | attempts | clear |
+   |---|---|---|
+   | nobody | 450 | 45.6% |
+   | Archer / Rin / Sparkle | 93 / 94 / 114 | 0% each |
+   | RMC | 116 | 10.3% |
+   | Mem | 133 | 39.8% |
+
+   **Restart signal:** Archer, Rin or Sparkle Imprisoned in wave 1 means no 0-cycle in the sim (0 of 301): restart at once. The sim
+   always takes the lost turn; an early dispel (the effect you tied to Silver Wolf LV.999) would leave only the delay, so the 0% is a
+   floor, not proven. Effect RES on those three lowers the chance (x (1 - RES)).
 
 **Why it works (2026-12-10, user asked; design doc 7d).**
 - **Wave 2 is a fresh 150 AV.** At the MoC wave change every gauge is full again and the cycle restarts (in-game check, NouSR

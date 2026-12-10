@@ -94,7 +94,7 @@ export function adoptSetting(o: { pick: number, def: number, preferred?: boolean
  * Setting choice by chance (user 2026-12-10, setting-choice-design-2026-12.md: 2b with V2, then "the fair version"). The event A = "one
  * attempt beats the default's result" (MoC: clears in fewer cycles than the default's expected-value clear; PF / AS: >= gate-min more
  * points than the median of the default's seeds) is measured for BOTH plays by Monte Carlo at the stage's own HP (NouSR
- * `BattleSetup.random`: enemy targets, crits and the enemies' targets of allies drawn). A pick other than the default replaces it when
+ * `BattleSetup.random`: enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn). A pick other than the default replaces it when
  * (1) the Wilson 95% lower bound of P_pick(A) is at least `--min-chance` (default 0.2) and (2) P_pick(A) - P_default(A) is above 0 at
  * its Newcombe 95% lower bound (the default can reach the same result by luck: the pick must be better at it, not only able to).
  * The default stays the reported fallback; with R attempts (`--attempts`, default 3, reported only) P_R = 1 - (1 - p)^R and the

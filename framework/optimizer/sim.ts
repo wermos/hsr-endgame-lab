@@ -183,12 +183,13 @@ export interface SimTask {
   id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: DownRiskOptions
   /**
    * Also play the run once per seed `baseSeed` .. `baseSeed + seeds - 1` with NouSR's Monte Carlo option (random enemy targets; with
-   * `crits` / `allyTargets` also crits and the enemies' targets of allies), for the setting check by chance (value-rules.ts). The
+   * `crits` / `allyTargets` / `allyCc` also crits, the enemies' targets of allies and enemy Imprisonment of allies), for the setting
+   * check by chance (value-rules.ts). The
    * expected-value result is unchanged; part of the sim cache key.
    */
   monteCarlo?: MonteCarloTask
 }
-export interface MonteCarloTask { seeds: number, baseSeed: number, crits: boolean, allyTargets: boolean }
+export interface MonteCarloTask { seeds: number, baseSeed: number, crits: boolean, allyTargets: boolean, allyCc?: boolean }
 export interface SimOut {
   id: number
   total: number
@@ -263,7 +264,7 @@ function seededRuns(setup: ReturnType<typeof buildBattleSetup>, mc: MonteCarloTa
   if (!(Number.isInteger(mc.seeds) && mc.seeds >= 1 && Number.isInteger(mc.baseSeed))) throw new Error(`monteCarlo: a whole number of seeds >= 1 and a whole base seed; got ${mc.seeds} / ${mc.baseSeed}`)
   return Array.from({ length: mc.seeds }, (_, i) => {
     try {
-      return seedOutcome(new Battle({ ...setup, random: { seed: mc.baseSeed + i, ...(mc.crits && { crits: true }), ...(mc.allyTargets && { allyTargets: true }) } }).run())
+      return seedOutcome(new Battle({ ...setup, random: { seed: mc.baseSeed + i, ...(mc.crits && { crits: true }), ...(mc.allyTargets && { allyTargets: true }), ...(mc.allyCc === true && { allyCc: true }) } }).run())
     } catch (e) {
       return { cleared: false, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 200) }
     }

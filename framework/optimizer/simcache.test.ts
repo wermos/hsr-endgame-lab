@@ -45,7 +45,7 @@ test('taskKey: the Monte Carlo option is in the key (seeds, base seed, what is d
   const mc = taskKey('team', { ...plain, monteCarlo: mcOpts })
   assert.notEqual(mc, taskKey('team', plain))
   assert.equal(taskKey('team', { ...plain, monteCarlo: { allyTargets: true, crits: true, baseSeed: 1, seeds: 200 } }), mc)
-  for (const change of [{ seeds: 100 }, { baseSeed: 2 }, { crits: false }, { allyTargets: false }]) {
+  for (const change of [{ seeds: 100 }, { baseSeed: 2 }, { crits: false }, { allyTargets: false }, { allyCc: true }]) {
     assert.notEqual(taskKey('team', { ...plain, monteCarlo: { ...mcOpts, ...change } }), mc)
   }
   // With a death-risk replay too: differs from either alone; the replay-only key is unchanged by the new code.

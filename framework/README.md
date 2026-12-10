@@ -93,7 +93,8 @@ default only when ONE ATTEMPT of it beats the default's result with a chance who
 `--min-chance` (0.2) AND more often than the default's own attempts do (the fair version, user 2026-12-10: the default's seeds are
 scored on the same event, and the difference must be above 0 at its Newcombe 95% lower bound; without it a pick passed while the
 default reached the same result by luck as often, Elation n1 31.5% vs 32.5%). The chance comes from `--mc-seeds` (200) seeded runs at the stage's own HP with NouSR's Monte Carlo option:
-enemy targets, crits and the enemies' targets of allies drawn (NouSR DESIGN.md "Crits and enemy targets drawn"). MoC: an attempt
+enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn (NouSR DESIGN.md "Crits and enemy targets
+drawn", "Ally Imprisonment"; MoC 1036 Node 1's Decaying Shadow). MoC: an attempt
 beats the default when it clears in fewer cycles than the default's expected-value clear (any clear when the default does not
 clear); PF / AS: at least `--gate-min` (1%) more points than the median of the default's own seeds. The default stays in the report
 as the fallback, with the chance after `--attempts` (3) tries, P_R = 1 - (1 - p)^R, and the expected banked result
