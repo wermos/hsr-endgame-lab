@@ -5,6 +5,7 @@
  *
  *   node dist/optimize.js --starward moc-1036-12 | pf-2028-4 | as-3023-4
  *        [--candidates file:team,...] [--current elation,herta_anaxa,archer_fuxuan] [--top 3] [--budget-entry 200]
+ *        [--banked team@node,...]   (MoC: nodes already cleared; banked.ts)
  *        [--budget-joint 300] [--free-budget 150] [--stage-cycles N] [--targeting ...] [--kit-variants "team:member.option=a|b;..."]
  *        [--policy-variants file|none]   (policy-variants.ts: named rule edits of a team's policy, searched per node; default
  *        policy-variants.json next to this file)
@@ -33,7 +34,9 @@
  * every setting on both searched builds, the best (setting, build) pair checked by chance against the default's best pair;
  * (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
- * roster), SPD floor first, then a phase B without it reported apart. Every result carries its margin to the Starward lines
+ * roster), SPD floor first, then a phase B without it reported apart. --banked team@node (MoC, user 2026-12-10): a cleared node's
+ * team is pinned to it in every roster, keeps its setting and relics, and its members' relics are out of every other team's pool
+ * (steps 2-4: moving them would reset the node). In step 2 a team of the current roster also leaves its roster-mates' relics alone. Every result carries its margin to the Starward lines
  * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
  * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
  */
@@ -51,6 +54,7 @@ import {
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
+import { excludedFor, parseBanked, relicsOf } from './banked'
 import { downRiskHeader, downRiskOptions, nodeDetail, nodeDown, rosterDown, rosterLine, type NodeDown } from './downrisk'
 import { encode } from './simcache'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
@@ -251,6 +255,13 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const rosterLabel = (k: string) => `${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`
   const current = (arg('current') ?? 'elation,herta_anaxa,archer_fuxuan').split(',').map(s => s.trim())
   for (const t of current) if (!teamIds.includes(t)) throw new Error(`--current: no candidate team "${t}" (${teamIds.join(', ')})`)
+  // Banked MoC nodes (banked.ts): pinned team per node; its entries' roster keys and the relics they wear are locked.
+  const banked = parseBanked(arg('banked'), teamIds, NODES)
+  if (banked.some(t => t !== undefined) && mode !== 'moc') throw new Error('--banked: MoC only (Pure Fiction / Apocalyptic Shadow nodes can be replayed)')
+  for (const t of banked) if (t !== undefined && !current.includes(t)) throw new Error(`--banked: "${t}" is not in --current (${current.join(', ')})`)
+  const isBanked = (c: number, n: number) => banked[n] === teamIds[c]
+  const bankedKeys = new Set(banked.flatMap((t, n) => (t === undefined ? [] : entryOf[teamIds.indexOf(t)][n].flatMap(i => keysOf(ctx, i)))))
+  const locked = relicsOf(ctx.original, bankedKeys)
 
   const what = mode === 'moc' ? `full stars at <= ${STARWARD.target} cycles used (game count) of ${STARWARD.pool}` : `most points over the 3 nodes; Starward lines ${mode === 'pf' ? '60,000 / 75,000 / 90,000, Prismatic 99,000' : '6,000 / 7,800 / 9,900, Prismatic 10,200'}`
   console.log(`Starward roster optimizer — ${mode.toUpperCase()} ${prefix}, nodes ${nodes.join(', ')}; ${what}`)
@@ -264,6 +275,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   }
   console.log(`  candidates: ${teamIds.map((t, c) => `${t} (${ctx.entries[entryOf[c][0][0]].team.members.map(m => ctx.charName(m.character)).join(', ')})`).join('; ')}`)
   console.log(`  current roster: ${current.join(' + ')}; simulated up to ${cycles} cycles per node`)
+  if (locked.size) console.log(`  banked (--banked): ${banked.map((t, n) => (t ? `n${n + 1} ${t}` : '')).filter(Boolean).join(', ')}: pinned, setting and relics kept; their ${locked.size} relics are locked for every other team`)
   for (const [t, vs] of kitVariants) console.log(`  kit variants searched for ${t}: ${vs.map(v => `${v.member}.${v.option} in {${v.values.join(', ')}}`).join('; ')}`)
   const searchedPolicies = [...policyVariants].filter(([t]) => teamIds.includes(t))
   for (const [t, vs] of searchedPolicies) console.log(`  policy variants searched for ${t}: ${vs.map(v => `${v.name}${v.note ? ` (${v.note}; ${v.source ?? ''})` : ''}`).join('; ')}`)
@@ -411,10 +423,11 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const better = (a: TeamEval | undefined, b: TeamEval | undefined) => (a && !a.error ? a.sum : -Infinity) > (b && !b.error ? b.sum : -Infinity) + 1e-9
   const out: Record<string, unknown> = {
     prefix, mode, nodes, candidates: teamIds, current, ...(mode === 'moc' ? { target: STARWARD.target } : {}),
+    ...(locked.size && { banked: Object.fromEntries(banked.flatMap((t, n) => (t ? [[`n${n + 1}`, t]] : []))), lockedRelics: [...locked].sort() }),
     // The searched variants' edits by team and name: value.ts resolves a label's policy=<name> here (upgrade / Recon re-read runs).
     ...(searchedPolicies.length && { policyVariants: Object.fromEntries(searchedPolicies.map(([t, vs]) => [t, Object.fromEntries(vs.map(v => [v.name, v.edits]))])) }),
   }
-  const rank = (result: (t: string, n: number) => NodeResult & ScoreNode) => rankBy(teamIds, NODES, result, conflicts, spec.totals)
+  const rank = (result: (t: string, n: number) => NodeResult & ScoreNode) => rankBy(teamIds, NODES, result, conflicts, spec.totals, undefined, banked)
   type A = Assignment<NodeResult & ScoreNode, ReturnType<ModeSpec['totals']>>
   const rangeText = (a: { teams: string[], nodes: Array<NodeResult & ScoreNode> }) => {
     const [lo, hi] = rosterRange(mode, a.teams, a.nodes.map(spec.perNode))
@@ -431,6 +444,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (multi) console.log(`\n(0) Settings on current builds (${all.length} sims, ${((performance.now() - t0) / 1000).toFixed(0)} s so far); best per team x node kept (ties keep the first = the scenario's own):`)
     const pairs: Array<{ row: Record<string, unknown>, label: string, c: number, n: number, ss: number[], best: number, def: number, runner: number }> = []
     entryOf.forEach((perNode, c) => perNode.forEach((ss, n) => {
+      if (isBanked(c, n)) { chosen[c][n] = defaultOf(ss[0]); return } // played already: its setting is the default, never re-picked
       let best = ss[0]
       for (const i of ss) if (better(base.get(i), base.get(best))) best = i
       chosen[c][n] = best // provisional: the x1 pick; 0b keeps it only when it passes against the default (PV-1)
@@ -525,17 +539,23 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const perSlot = { sameSet: num('same-set', 3), otherSet: num('other-set', 2) }
     const floorOf = (keys: string[], b: Build) => Object.fromEntries(keys.map(k => [k, Math.min(spd(k, ctx.original[k]), spd(k, b[k]))]))
     const indep = new Map<number, { best: Build, res?: SearchResult }>()
+    const teamOfEntry = (i: number) => entryOf.findIndex(p => p.some(ss => ss.includes(i)))
     const reuseFile = arg('entry-builds') ? JSON.parse(readFileSync(arg('entry-builds')!, 'utf8')) as { independent?: { entries: Record<string, Record<string, Record<string, string>>> }, entries?: Record<string, Record<string, Record<string, string>>> } : undefined
     const reuse = reuseFile && { entries: reuseFile.independent?.entries ?? reuseFile.entries ?? {} }
     const tS = performance.now()
+    // What step 2 may not use for an entry: the banked teams' relics, and for a team of the current roster its roster-mates' relics
+    // (the roster it is fielded in; review of 2026-12-10: the 1b build of n1_video borrowed Anaxa's and Yao Guang's pieces).
+    const mateKeys = (c: number) => (current.includes(teamIds[c]) ? current.filter(t => t !== teamIds[c]).flatMap(t => keysOf(ctx, entryOf[teamIds.indexOf(t)][0][0])) : [])
+    const excludeOf = (i: number) => excludedFor(new Set([...locked, ...relicsOf(ctx.original, mateKeys(teamOfEntry(i)))]), ctx.original, keysOf(ctx, i))
     await Promise.all(live.map(async (i) => {
       const keys = keysOf(ctx, i)
+      const start = subBuild(ctx.original, keys)
+      if (keys.some(k => bankedKeys.has(k))) { indep.set(i, { best: start }); return } // banked: kept as it cleared
       const prev = reuse?.entries[tag(i)]
       if (prev) { indep.set(i, { best: Object.fromEntries(keys.map(k => [k, { ...prev[splitKey(k)[1]] }])) }); return }
-      const start = subBuild(ctx.original, keys)
       const r = await searchTwoPhase(ctx, {
         keys, start, weights: w.weights, setPlans, evaluate: judge.evaluate, budget: num('budget-entry', 200), freeBudget: 0,
-        spdFloor: floorOf(keys, start), spd, perSlot, requireProxyGain: !flag('no-proxy-filter'), ...pruneFor(false),
+        spdFloor: floorOf(keys, start), spd, perSlot, requireProxyGain: !flag('no-proxy-filter'), ...pruneFor(false), exclude: excludeOf(i),
       })
       indep.set(i, { best: r.safe.best, res: r.safe })
     }))
@@ -547,9 +567,9 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // Settings re-checked on the optimized build: the same relics under the node's other settings.
     const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(Object.entries(b).map(([k, s]) => [rosterKey(to, splitKey(k)[1]), { ...s }]))
     const recheck: unknown[] = []
-    const teamOfEntry = (i: number) => entryOf.findIndex(p => p.some(ss => ss.includes(i)))
     const others = [...indep].flatMap(([i, x]) => {
       const c = teamOfEntry(i), n = nodeOfEntry(i)
+      if (isBanked(c, n)) return []
       return entryOf[c][n].filter(j => j !== i).map(j => ({ i, j, b: moved(x.best, i, j) }))
     })
     if (others.length) {
@@ -560,6 +580,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const groups = new Map<string, { c: number, n: number, searchedOn: number[] }>()
       for (const [i] of searched) {
         const c = teamOfEntry(i), n = nodeOfEntry(i)
+        if (isBanked(c, n)) continue
         const g = groups.get(`${c}|${n}`) ?? { c, n, searchedOn: [] }
         g.searchedOn.push(i)
         groups.set(`${c}|${n}`, g)
@@ -598,7 +619,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const indepEval = new Map<number, TeamEval>()
     for (const [i, x] of indep) indepEval.set(i, judge.teamEval(x.best, i)!)
     console.log(`    searched ${live.length} team x node entries in ${((performance.now() - tS) / 1000).toFixed(0)} s (${judge.teamSims()} team builds simulated so far, SPD floor on)`)
-    console.log('\nEach team x node optimized on its own (whole account available; current -> optimized [setting]):')
+    console.log(`\nEach team x node optimized on its own (whole account available${locked.size ? ' but the banked relics' : ''}; a current-roster team leaves its roster-mates' relics; current -> optimized [setting]):`)
     printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))} -> ${fmtEval(spec.objective, indepEval.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
     const indepRank = rank((t, n) => spec.node(indepEval.get(idxOf(t, n)) ?? base.get(idxOf(t, n))))
     const perRoster = bestPerRoster(indepRank.ranked)
@@ -634,7 +655,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const idxs = a.teams.map((t, n) => idxOf(t, n))
       const keys = idxs.flatMap(i => keysOf(ctx, i))
       const gain = (i: number) => Math.abs((indepEval.get(i)?.sum ?? base.get(i)!.sum) - base.get(i)!.sum)
-      const order = [...idxs].sort((x, y) => gain(y) - gain(x)).flatMap(i => keysOf(ctx, i))
+      const pinnedFirst = (i: number) => (keysOf(ctx, i).some(k => bankedKeys.has(k)) ? 0 : 1)
+      const order = [...idxs].sort((x, y) => pinnedFirst(x) - pinnedFirst(y) || gain(y) - gain(x)).flatMap(i => keysOf(ctx, i))
       const optimizedB: Build = {}
       for (const i of idxs) for (const k of keysOf(ctx, i)) optimizedB[k] = { ...(indep.get(i)?.best[k] ?? ctx.original[k]) }
       const spdIn = (uid: string | undefined) => (uid ? ctx.vec.get(uid)?.SPD ?? 0 : 0)
@@ -644,7 +666,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         const need = spdIn(optimizedB[member][slot])
         let best: string | undefined, bv = -Infinity, fastest: string | undefined, fv = -Infinity
         for (const it of ctx.items) {
-          if (it.slot !== slot || taken.has(it.uid)) continue
+          if (it.slot !== slot || taken.has(it.uid) || (locked.has(it.uid) && !bankedKeys.has(member))) continue
           const s = spdIn(it.uid)
           if (s > fv) { fv = s; fastest = it.uid }
           if (s < need) continue
@@ -669,6 +691,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const r = await searchTwoPhase(ctx, {
         keys, start, weights: w.weights, setPlans, evaluate: jj.evaluate, budget: num('budget-joint', 300),
         freeBudget: num('free-budget', 150), spdFloor: floorOf(keys, start), spd, perSlot, requireProxyGain: !flag('no-proxy-filter'), ...pruneFor(true),
+        frozen: new Set(keys.filter(k => bankedKeys.has(k))),
       })
       await jj.evaluate([subBuild(ctx.original, keys), subBuild(merged.build, keys)])
       const totalsOf = (b: Build) => spec.totals(idxs.map(i => spec.node(jj.teamEval(b, i))))

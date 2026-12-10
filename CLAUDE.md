@@ -96,6 +96,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   user 2026-12-10: Newcombe lower bound of the difference > 0), from 200 seeded runs at the stage's own HP with enemy targets, crits
   and the enemies' targets of allies drawn; the default stays the fallback, chance after 3 attempts and expected banked result
   reported only (2b / V2; `--min-chance`, `--attempts`, `--mc-seeds`). Replaces the HP-scale setting check; pricing stays EV.
+- MoC relic lock (2026-12-10, user): relics worn by an already-cleared MoC node's characters can't be used on another node (it
+  resets that node). Starward `--banked team@node` pins the team, keeps its setting and relics and locks them for every other team
+  (`framework/optimizer/banked.ts`); step 2 also keeps a current-roster team off its roster-mates' relics.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

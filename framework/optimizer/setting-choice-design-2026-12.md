@@ -199,3 +199,18 @@ runs after the verdict. Fix (not built): in step 2, hold the other nodes' curren
 team's pool, as the joint step does, and for banked nodes lock what they cleared with. A hand-run legal search (48 locked relics
 removed) still finds a 4-piece Eagle for Rin from free pieces: 293/1000 = 29.3% vs 13.0% on J1's gear (test plan J1-b).
 
+**Built (2026-12-10, user "do the fix"):** `--banked team@node` (`banked.ts`; README "Banked MoC nodes"): banked teams pinned to their
+node, setting and relics kept, their relics locked out of step 2 and held in the joint search; step 2 also keeps a current-roster
+team off its roster-mates' relics. Tests `banked.test.ts` (5; mutations 8/8 caught).
+
+Probe 5 (`.work/scripts/setting-mc-probe5.sh`; export 2026-12-10T11-57-15 with Anaxa's Eagle pieces modelled back on him, which
+puts exactly the 48 relics of the clear back on the two lineups; `--banked elation@2,herta_anaxa@3`, 406 s): both banked teams pinned
+and unchanged, no locked relic in any other team's build (step 2 and joint). Node 1: step 2 searched `n1_video` without the locked
+relics and found Rin 22906 / 18471 / 28181 / 25145 (no Eagle 4-piece), AV 218.3, **19.0% per attempt (14.2-25.0%) vs the default 1.5%:
+fails p_min, default played**; summary 1 + 2 + 13 = 16. The hand-found legal build (Rin's 4-piece Eagle) reads 29.3% on 1,000 seeds.
+**Limitation found:** the relic search scores builds by the expected-value run, which already clears Node 1 in 0 cycles with or
+without the Eagle set, so it cannot see what raises the per-attempt chance; the chance check only reads the build EV found. A
+search scored by the seeded chance (or the chance as a tie-break among builds EV cannot separate) would be needed; not built.
+(The probe banked `herta_anaxa`, the Hyacine version; the real Node 3 lineup is `herta_dhpt`: use `--banked elation@2,herta_dhpt@3
+--current elation,herta_dhpt,archer_rmc`.)
+

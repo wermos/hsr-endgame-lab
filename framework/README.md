@@ -105,6 +105,13 @@ expected value: rosters and the relic search use the chosen setting's EV run. Ea
 of its recommended build per node (MoC: P(clear by game cycle k); PF / AS: median and 5-95% points), shown, never priced.
 `--no-setting-check` skips the check (picks kept unchecked; not for recommendations). Before 2026-12-10 the check compared the EV
 runs at enemy HP x0.96 / 0.98 / 1.02 / 1.04 (`settingPreference`, review F-08 / PV-1); the HP scales stay in the relic benefit check.
+**Banked MoC nodes (`--banked team@node,...`, user 2026-12-10; `optimizer/banked.ts`):** relics worn by the characters of an
+already-cleared MoC node cannot be used on another node (moving them resets that node). A banked team is pinned to its node in every
+roster (`rankBy` `pinned`), keeps its default setting (no setting check) and its relics as the export shows them (export after the
+cleared gear is back on), and its members' relics are out of every other team's pool: step (2) searches without them, the joint
+search holds the banked members (`frozen`), so their pieces are never taken. Step (2) also keeps a current-roster team off its
+roster-mates' relics (the roster it is fielded in), so the setting check never reads a build that borrows them. MoC only; each banked
+team must be in `--current`.
 **Policy variants (`optimizer/policy-variants.json`, `policy-variants.ts`; ledger 80, 82 / 84):** the same team may play
 differently per node. A variant is a named list of edits to the team's scenario `policy` array (`insert` before / after a rule,
 `remove`, `replace`, `when` = replace a rule's conditions, `condition` = set or drop one condition by `what`), rules addressed by

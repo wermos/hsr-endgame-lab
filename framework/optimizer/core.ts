@@ -239,6 +239,10 @@ export interface SearchOpts {
   prune?: { original: Build, keep: (cand: Evaluation, ref: Evaluation, b: Build) => boolean }
   perSlot: { sameSet: number, otherSet: number }
   requireProxyGain: boolean
+  /** Relics the search may not use (banked.ts: a banked MoC node's pieces). None of them may be in `start`. */
+  exclude?: Set<string>
+  /** Members held as they are (in `start`, never changed; their pieces are never taken): a banked team in a joint search. */
+  frozen?: Set<string>
   log?: (l: string) => void
 }
 
@@ -256,8 +260,10 @@ export interface TwoPhase {
 /** The search, in two phases when an SPD floor is given (stage-sim-spec / the caller: SPD-lowering moves are reported apart). */
 export async function searchTwoPhase(ctx: Ctx, o: SearchOpts): Promise<TwoPhase> {
   const proxy = (member: string, uid: string) => dot(o.weights[member], ctx.vec.get(uid)!)
+  const members = o.frozen ? o.keys.filter(k => !o.frozen!.has(k)) : o.keys
+  const items = o.exclude?.size ? ctx.items.filter(it => !o.exclude!.has(it.uid)) : ctx.items
   const common = {
-    members: o.keys, items: ctx.items, proxy, perSlot: o.perSlot, requireProxyGain: o.requireProxyGain,
+    members, items, proxy, perSlot: o.perSlot, requireProxyGain: o.requireProxyGain,
     setPlans: o.setPlans, evaluate: o.evaluate, log: o.log,
   }
   const floor = o.spdFloor

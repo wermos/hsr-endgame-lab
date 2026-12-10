@@ -326,6 +326,8 @@ export function rankAssignments(
 export function rankBy<N, T extends { cost: number }>(
   teams: string[], nodeCount: number, result: (team: string, node: number) => N,
   conflicts: (teams: string[]) => string[], totalsOf: (nodes: N[]) => T, onlyTeams?: string[],
+  /** Per node, a team every assignment must put there (a banked MoC node, banked.ts); undefined = open. */
+  pinned?: Array<string | undefined>,
 ): { ranked: Array<Assignment<N, T>>, unfieldable: Array<{ teams: string[], why: string[] }> } {
   const opts = { only: onlyTeams }
   const rosterTotals = totalsOf
@@ -334,9 +336,11 @@ export function rankBy<N, T extends { cost: number }>(
   const only = opts.only && [...opts.only].sort().join('|')
   for (const combo of combinations(teams, nodeCount)) {
     if (only !== undefined && [...combo].sort().join('|') !== only) continue
+    if (pinned?.some(t => t !== undefined && !combo.includes(t))) continue
     const why = conflicts(combo)
     if (why.length) { unfieldable.push({ teams: combo, why }); continue }
     for (const p of permutations(combo)) {
+      if (pinned?.some((t, n) => t !== undefined && p[n] !== t)) continue
       const nodes = p.map((t, n) => result(t, n))
       ranked.push({ teams: p, nodes, totals: rosterTotals(nodes) })
     }
