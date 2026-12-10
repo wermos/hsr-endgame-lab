@@ -179,7 +179,8 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
    68%, 2: 0%), and Archer's hits without Mem's Support lack its True DMG, so a miss reads as "less damage" (the boss ends
    near half HP, not close). Mem's Charge is 1% per 10 Energy any ally actually gains (none at the cap), so it hangs on which
    allies the enemies hit: drawing only the enemies' targets gives 48.4% clears, drawing only crits 99.9% (Archer's CRIT Rate
-   93.8%). Not in your hands beyond the play order; watch Mem's Charge in wave 2: no second Support before ~260 AV, restart.
+   93.8%). Not in your hands beyond the play order; watch Mem's Charge in wave 2: clears get the second Support 84-115 AV into wave 2 (5-95%), so a Charge far from 100% by
+   Sparkle's second wave-2 turn is a likely miss.
 
 **Why it works (2026-12-10, user asked; design doc 7d).**
 - **Wave 2 is a fresh 150 AV.** At the MoC wave change every gauge is full again and the cycle restarts (in-game check, NouSR
