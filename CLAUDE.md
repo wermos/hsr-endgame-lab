@@ -17,7 +17,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-09)
-- Engine: NouSR 5335048 (Punchline and Certified Banger reach Fribbels uncapped: the game has no cap, Fribbels' UI sliders clamped them at 100 / 200 (ledger 160); Tengoku@Livestream counts only the wearer's own Skill Points and restarts at an inserted follow-up, settled from recordings (ledgers 158, 159); Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
+- Engine: NouSR a32755f (= 5335048 re-signed as d7bbe46, plus the kernel id renamed to the re-signed vendor commit d782c9b; no number moved; Punchline and Certified Banger reach Fribbels uncapped: the game has no cap, Fribbels' UI sliders clamped them at 100 / 200 (ledger 160); Tengoku@Livestream counts only the wearer's own Skill Points and restarts at an inserted follow-up, settled from recordings (ledgers 158, 159); Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
   Anaxa's implants (155); Anaxa's implanted Weaknesses count for toughness (ledger 149); SW LV.999's Technique box at every wave
   entry (148); policy quantity `acted_this_turn`, Monte Carlo draws the Top Loot Box effect (ledger 144); opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
   its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light
@@ -113,5 +113,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Open: DH-IG2 clip (Sunday fix); the AS n2 targeting search; F-11 convergence run; PV-4r; retaliation per game attack
   (Herta-1013 #26).
 - History scrubbed (2026-12-10, user): the home path (a personal name) in 5 file versions of the unpushed main commits (F-01's
-  `upgrade-2026-12-06.*`, `conductor-dmg-gap.md`, the 348777e crash log) was removed before the next push; every main-repo hash
-  from 2026-12-06 on changed (old -> new: `framework/validation/history-rewrite-2026-12-10.md`; NouSR hashes unchanged).
+  `upgrade-2026-12-06.*`, `conductor-dmg-gap.md`, the 348777e crash log) was removed before the next push.
+- Signed commits (2026-12-10, user): SSH signing (`gpg.format ssh`, `commit.gpgsign true`) in main, NouSR and the vendor fork;
+  every own commit of the three was re-signed, so EVERY commit hash in this file, the ledger and result files dated before
+  2026-12-10 is pre-signing (e.g. NouSR 5335048 = d7bbe46): old -> new for all three repos in
+  `framework/validation/history-rewrite-2026-12-10.md`. The user force-pushes the three repos once.
