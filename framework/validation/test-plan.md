@@ -112,10 +112,28 @@ clear); P(nobody downed) was not measured for these gears.
 1. In the **MoC loadout**, keep J1's RMC Sphere 24372. Sparkle's J1 Rope 3279 is replaced (below).
    Four of these pieces are worn by Anaxa (Node 3's team) and two by Yao Guang (Node 2's team). Nodes 2 and 3 are banked
    (1 + 10 cycles), so loadouts, or moving them for these attempts, cost nothing.
+**Status (2026-12-10, export 2026-12-10T11-57-15): Rin is in this gear, with your newly levelled Body 22906 in place of
+6232; Sparkle and RMC are in J1's gear. That is enough: play it as it is.** 22906: Eagle of Twilight Line, +15, main ATK%; subs
+ATK 21, CRIT Rate 9.0%, Effect RES 7.3%, SPD 4 (exact 4.6). Rin's screen: **SPD 152** (exact 152.03), ATK 3174, CRIT Rate 34.1%,
+CRIT DMG 99.6%, Effect RES 19.0%, HP 3145, DEF 1072. 1,000 attempts each, same draws (`.work/scenarios/node1-export1157.scenario.json`):
+
+| Gear | 0 Cycles Used per attempt (95% range) | in 3 attempts | in 5 |
+|---|---|---|---|
+| **As worn now (Rin's 4 Eagle pieces with 22906; Sparkle / RMC as J1)** | **273/1000 = 27.3% (24.6-30.1%)** | 62% | 80% |
+| The same + Sparkle's 3 moves below | 259/1000 = 25.9% (23.3-28.7%) | 59% | 78% |
+| 6232 instead of 22906, + Sparkle's 3 moves (export 02-04-25) | 274/1000 = 27.4% (24.7-30.2%) | | |
+
+(The 200-attempt table above read ~30%; on 1,000 attempts the same gear reads 27.4%.) 22906 and 6232 are the same for this
+fight (difference -2.9 to +4.9 points); Sparkle's moves add nothing now (as worn minus with them: -2.5 to +5.3 points), so leave
+Yao Guang's pieces on Yao Guang. With 22906 the expected-value run clears without Sparkle's moves (with 6232 it wiped), so the
+note below about making both is superseded. **As worn, J1 step 3's timings apply as written** (Sparkle's Skills ~34, ~78,
+~134 AV; wave 1 ends ~134 AV); only Rin moves earlier (Basic ATKs ~44 and ~102 AV; her Ultimate ~43 AV into wave 2, then the
+Eagle 25% advance). The sim's wave-2 lines below (~39 / ~91 AV) are for the variant with Sparkle's moves.
    - **Rin Tohsaka**: 4-piece Genius of Brilliant Stars -> **4-piece Eagle of Twilight Line** (after her Ultimate her action is
      Advanced Forward 25%). Keeps her Sphere 23413 and Rope 27793.
      - Body **6232**: Eagle of Twilight Line, +15, main Effect Hit Rate; subs HP% 8.6%, DEF% 9.7%, SPD 4, Break Effect 11.6%
        (Silver Wolf wears it), instead of 27592 (Genius, CRIT Rate main).
+       Or **22906** (worn now; see the status above): the same odds.
      - Feet **8307**: Eagle of Twilight Line, +15, main SPD; subs HP 33, DEF% 4.8%, CRIT Rate 8.4%, Break Effect 16.8% (Anaxa),
        instead of 28136 (Genius, SPD main).
      - Hands **14577**: Eagle of Twilight Line, +15, main ATK; subs ATK% 11.6%, DEF% 4.3%, Effect RES 3.4%, SPD 7 (Anaxa), instead

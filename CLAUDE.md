@@ -37,7 +37,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). New (2026-12-10, ledger 162): the same play on Starward's searched relics (Rin's 4 Eagle pieces from
-  Anaxa / Silver Wolf + 3 Sparkle pieces) reaches 0 Cycles Used in ~30% of attempts vs 8.5% on P46's gear: test plan J1-b (J1 kept). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
+  Anaxa / Silver Wolf + 3 Sparkle pieces) reaches 0 Cycles Used in ~27% of attempts (1,000 runs) vs 8.5% on P46's gear: test plan J1-b (J1 kept). Worn since export
+  2026-12-10T11-57-15 with the user's new Eagle Body 22906; Sparkle's moves add nothing. Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
   shares Sparkle with Node 1): 0 + 1 + 10 = 11, full stars. Test plan Session J.
 - Starward 2026-12-10 on NouSR 5335048 + export 2026-12-10T02-04-25 (chain11, ledger 161; Starward only, user): MoC banked
   (0 + 1 + 10 = 11; generic search 17); PF The Herta / Anaxa / Tribbie / DHPT, Archer + RMC, Elation 99,000 (P(no down) 67%; Archer +
