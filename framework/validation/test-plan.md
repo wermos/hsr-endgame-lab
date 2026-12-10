@@ -181,6 +181,17 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
    allies the enemies hit: drawing only the enemies' targets gives 48.4% clears, drawing only crits 99.9% (Archer's CRIT Rate
    93.8%). Not in your hands beyond the play order; watch Mem's Charge in wave 2: clears get the second Support 84-115 AV into wave 2 (5-95%), so a Charge far from 100% by
    Sparkle's second wave-2 turn is a likely miss.
+6. **Keep Archer on SPD Feet 28966 (2026-12-10, export 15-43 has ATK% Feet 29384, SPD 105): 13/1000 = 1.3% (0.8-2.2%) vs 44.1%.**
+   Not a breakpoint on his own turn count but on the order: at SPD 130 Sparkle's advance puts his first turn at 38.5 AV, before
+   Rin's (44.5), and wave 1 ends at 129.8 on Sparkle's turn with Sparkle's, RMC's and Rin's Ultimates and 9 Skill Points ready for
+   the wave-2 opener. At 105 his first turn is 47.6 AV, after Rin's: wave 1 ends sooner (95.2) but inside his own circuit, with 3
+   Skill Points and Sparkle's Ultimate spent, so wave 2 opens dry (2 Skills at 150 AV) and the team is downed (4 in the EV run).
+   (`.work/scenarios/node1-boots.scenario.json`.)
+7. **Imprisonment in wave 1 (user, 2026-12-10, not modelled: NouSR in-game check FV2).** The Decaying Shadow's attacks may Imprison
+   (`MCommon_Confine`, 20% base chance, 50% action delay). Seen in game: Archer Imprisoned, freed by SW LV.999's dispel, still
+   delayed: Sparkle's Skill could not bring his turn back into the cycle. Consistent with the game data (the delay comes with the
+   Imprisonment as it lands; a dispel removes the state, not the delay already taken). An Imprisoned Archer in wave 1 can push
+   wave 1 past the cycle: such an attempt is lost; the sim's 44.1% does not count this.
 
 **Why it works (2026-12-10, user asked; design doc 7d).**
 - **Wave 2 is a fresh 150 AV.** At the MoC wave change every gauge is full again and the cycle restarts (in-game check, NouSR
