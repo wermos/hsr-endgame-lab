@@ -173,6 +173,13 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
    Basic ATK at ~164 AV (the Eagle advance), before Sparkle's first wave-2 turn (~178 AV), which should open with Skill Points at
    or near the cap and end with Rin's Joint ATK.
 4. Record each attempt as in J1. Caveats as J1-b: J1-c over J1-b is the robust part, the absolute 39% less so.
+5. **What decides an attempt on the cleared gear (2026-12-10, user: "he's doing less dmg" on retries; 1,000 seeded runs,
+   `.work/runs-out/setting-mc/node1-clear-gear-seeds.jsonl`):** a **second Mem's Support ("Lemme! Help You!") on Archer in
+   wave 2**. With it 70% of attempts clear (630 runs), without it 0% (355). It brings Archer's third Ultimate (3 Ultimates:
+   68%, 2: 0%), and Archer's hits without Mem's Support lack its True DMG, so a miss reads as "less damage" (the boss ends
+   near half HP, not close). Mem's Charge is 1% per 10 Energy any ally actually gains (none at the cap), so it hangs on which
+   allies the enemies hit: drawing only the enemies' targets gives 48.4% clears, drawing only crits 99.9% (Archer's CRIT Rate
+   93.8%). Not in your hands beyond the play order; watch Mem's Charge in wave 2: no second Support before ~260 AV, restart.
 
 **Why it works (2026-12-10, user asked; design doc 7d).**
 - **Wave 2 is a fresh 150 AV.** At the MoC wave change every gauge is full again and the cycle restarts (in-game check, NouSR
