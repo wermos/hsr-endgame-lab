@@ -21,7 +21,8 @@ ledger 139) changed no PF or AS number and no roster. P46 (Session J) does not m
 
 ## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
 **✅ CLEARED 2026-12-10: Node 1 in 0 Cycles Used, on J1-c's gear with Sparkle kept on 3342 / 24358 (the sim: 35.7% per attempt).
-Starward 0 + 1 + 10 = 11 cycles, 34 remaining, full stars (screenshot; ledger 162).** Number of attempts not yet counted (OP3).
+Starward 0 + 1 + 10 = 11 cycles, 34 remaining, full stars (screenshot; ledger 162).** **2 attempts** (OP3): the 1st lost Archer and RMC (downed), the 2nd was clean. No recording. The user saw the J1-c
+mechanism: Rin's Ultimate inside Archer's wave-2 opening chain, her Basic ATK before Sparkle's first wave-2 turn.
 The video items below (ST3, MR6) stay open for any Node 1 recording.
 **Budget:** Node 2 (Elation) took 1 cycle and Node 3 (The Herta team, J3) took 10, so Node 1 must use **1 cycle** for full stars (12 or fewer in all).
 **Status (2026-12-09):** you made both relic moves and the screen stats matched. The partial attempt (2026-12-08 20:04, to
