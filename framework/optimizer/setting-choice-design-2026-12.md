@@ -189,3 +189,13 @@ Joint summary on the three candidates: 0 + 2 + 13 = 15 cycles (the joint step st
 worn by other characters 12/200 = 6.0%. Rin's SPD (143 -> 152, 4-piece Eagle) carries the gain; Sparkle's three pieces (SPD 160 ->
 177) make the EV run clear; RMC's Body is noise and breaks her 4-piece Hero of Triumphant Song. Written up for the user as
 test-plan J1-b (Rin's 4 + Sparkle's 3 moves; J1 kept).
+
+### 7c. Correction: MoC relics are exclusive across the three nodes (user, 2026-12-10)
+
+Relics worn by an already-cleared node's characters can't be used on another node: moving them resets that node. Step 2's
+1b search (relics per setting) searches each team alone, so `n1_video`'s 31.5% build borrowed Anaxa's (Node 3) and Yao Guang's
+(Node 2) pieces and its "played" verdict rested on a build the roster can't field. The joint step does keep relics exclusive, but it
+runs after the verdict. Fix (not built): in step 2, hold the other nodes' current relics (the roster's other teams) out of each
+team's pool, as the joint step does, and for banked nodes lock what they cleared with. A hand-run legal search (48 locked relics
+removed) still finds a 4-piece Eagle for Rin from free pieces: 293/1000 = 29.3% vs 13.0% on J1's gear (test plan J1-b).
+

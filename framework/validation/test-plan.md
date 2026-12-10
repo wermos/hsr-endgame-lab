@@ -91,92 +91,57 @@ cause (all 5 of Rin's follow-ups crit).
 
 **J1-alt, Archer / Rin / Sparkle / Fu Xuan (current relics):** safe but slow, the sim says 3 Cycles Used.
 
-**J1-b (new 2026-12-10, ledger 162): J1's team, line-up and play order on the relics Starward searched for it. About 3.6x
-J1's odds of 0 Cycles Used per attempt.** J1 above is unchanged and stays the fallback. Found by the new setting check
-(Starward searches relics for the 0-cycle play itself); re-checked with the CLI on export 2026-12-10T02-04-25 at the stage's own
-HP, 200 attempts each, with crits, the enemies' targets of allies and bounce targets drawn
-(`.work/scenarios/node1-moves.scenario.json`):
+**J1-b (2026-12-10, rewritten the same day; ledger 162): J1's team, line-up and play order, with Rin in a 4-piece Eagle of
+Twilight Line built only from relics no cleared node uses. About 2.3x J1's odds of 0 Cycles Used per attempt.** J1 above is
+unchanged and stays the fallback. **Rule (user, 2026-12-10): a relic worn by a character of an already-cleared node cannot be
+used on Node 1; moving it resets that node.** The first J1-b borrowed Anaxa's Eagle Feet / Hands / Head (8307, 14577, 6192: Node 3)
+and Yao Guang's 23393 / 24113 (Node 2), so it is withdrawn. **Give Anaxa back 8307, 14577 and 6192** (export 2026-12-10T11-57-15
+shows them on Rin). If that move already reset Node 3, Node 3 must be replayed (J3's gear) and its relics stay locked after.
+
+Locked: the 48 relics the Node 2 lineup (Sparxie, Yao Guang, Pearl, Silver Wolf LV.999) and the Node 3 lineup (The Herta, Anaxa,
+Tribbie, Dan Heng PT) wore at the clear (export 2026-12-07T04-11-37; unchanged in 2026-12-10T02-04-25). Searched with the optimizer on
+an export without them, then checked at the stage's own HP, 1,000 attempts per gear, crits, the enemies' targets of allies and
+bounce targets drawn, same draws (`.work/scenarios/node1-legal.scenario.json`, `node1-sens`, `node1-archer`):
 
 | Gear, same play order | 0 Cycles Used per attempt (95% range) | in 3 attempts | in 5 | attempts on average |
 |---|---|---|---|---|
-| J1's gear (now worn) | 17/200 = 8.5% (5.4-13.2%) | 23% | 36% | ~12 |
-| **J1-b: Rin's 4 + Sparkle's 3 moves below** | **61/200 = 30.5% (24.5-37.2%)** | 66% | 84% | ~3.3 |
-| J1-b + RMC's Body 5850 (Starward's full pick) | 63/200 = 31.5% (25.5-38.2%) | 68% | 85% | ~3.2 |
-| Rin's 4 moves only | 58/200 = 29.0% (23.2-35.6%) | 64% | 82% | ~3.4 |
-| No pieces borrowed from other characters | 12/200 = 6.0% | | | |
+| J1's gear | 130/1000 = 13.0% (11.1-15.2%) | 34% | 50% | ~7.7 |
+| **J1-b: Rin's 3 legal Eagle pieces + your Body 22906; Sparkle, RMC, Archer as J1** | **293/1000 = 29.3% (26.6-32.2%)** | 65% | 82% | ~3.4 |
+| The same with Body 6232 instead of 22906, + Sparkle's 2 free moves (3342, 24358: SPD 173) | 298/1000 = 29.8% | | | |
+| The same with 22906 + Sparkle's 2 free moves | 275/1000 = 27.5% | | | |
+| Sparkle's 2 free moves only (Rin in Genius) | 141/1000 = 14.1% | | | |
 
-Reading: **Rin's four Eagle pieces carry almost all of the gain.** Without Sparkle's moves the expected-value run wipes
-(4 downed), so make both. RMC's Body changes nothing measurable (63 vs 61 of 200, within noise) and would break her 4-piece Hero
-of Triumphant Song, so skip it. The odds count only 0 Cycles Used. A down is not counted (it costs the "no downed" star, not the
-clear); P(nobody downed) was not measured for these gears.
-1. In the **MoC loadout**, keep J1's RMC Sphere 24372. Sparkle's J1 Rope 3279 is replaced (below).
-   Four of these pieces are worn by Anaxa (Node 3's team) and two by Yao Guang (Node 2's team). Nodes 2 and 3 are banked
-   (1 + 10 cycles), so loadouts, or moving them for these attempts, cost nothing.
-**Status (2026-12-10, export 2026-12-10T11-57-15): Rin is in this gear, with your newly levelled Body 22906 in place of
-6232; Sparkle and RMC are in J1's gear. That is enough: play it as it is.** 22906: Eagle of Twilight Line, +15, main ATK%; subs
-ATK 21, CRIT Rate 9.0%, Effect RES 7.3%, SPD 4 (exact 4.6). Rin's screen: **SPD 152** (exact 152.03), ATK 3174, CRIT Rate 34.1%,
-CRIT DMG 99.6%, Effect RES 19.0%, HP 3145, DEF 1072. 1,000 attempts each, same draws (`.work/scenarios/node1-export1157.scenario.json`):
-
-| Gear | 0 Cycles Used per attempt (95% range) | in 3 attempts | in 5 |
-|---|---|---|---|
-| **As worn now (Rin's 4 Eagle pieces with 22906; Sparkle / RMC as J1)** | **273/1000 = 27.3% (24.6-30.1%)** | 62% | 80% |
-| The same + Sparkle's 3 moves below | 259/1000 = 25.9% (23.3-28.7%) | 59% | 78% |
-| 6232 instead of 22906, + Sparkle's 3 moves (export 02-04-25) | 274/1000 = 27.4% (24.7-30.2%) | | |
-
-(The 200-attempt table above read ~30%; on 1,000 attempts the same gear reads 27.4%.) 22906 and 6232 are the same for this
-fight (difference -2.9 to +4.9 points); Sparkle's moves add nothing now (as worn minus with them: -2.5 to +5.3 points), so leave
-Yao Guang's pieces on Yao Guang. With 22906 the expected-value run clears without Sparkle's moves (with 6232 it wiped), so the
-note below about making both is superseded. **As worn, J1 step 3's timings apply as written** (Sparkle's Skills ~34, ~78,
-~134 AV; wave 1 ends ~134 AV); only Rin moves earlier (Basic ATKs ~44 and ~102 AV; her Ultimate ~43 AV into wave 2, then the
-Eagle 25% advance). The sim's wave-2 lines below (~39 / ~91 AV) are for the variant with Sparkle's moves.
-   - **Rin Tohsaka**: 4-piece Genius of Brilliant Stars -> **4-piece Eagle of Twilight Line** (after her Ultimate her action is
-     Advanced Forward 25%). Keeps her Sphere 23413 and Rope 27793.
-     - Body **6232**: Eagle of Twilight Line, +15, main Effect Hit Rate; subs HP% 8.6%, DEF% 9.7%, SPD 4, Break Effect 11.6%
-       (Silver Wolf wears it), instead of 27592 (Genius, CRIT Rate main).
-       Or **22906** (worn now; see the status above): the same odds.
-     - Feet **8307**: Eagle of Twilight Line, +15, main SPD; subs HP 33, DEF% 4.8%, CRIT Rate 8.4%, Break Effect 16.8% (Anaxa),
-       instead of 28136 (Genius, SPD main).
-     - Hands **14577**: Eagle of Twilight Line, +15, main ATK; subs ATK% 11.6%, DEF% 4.3%, Effect RES 3.4%, SPD 7 (Anaxa), instead
-       of 28181 (Genius, ATK main).
-     - Head **6192**: Eagle of Twilight Line, +15, main HP; subs SPD 6, CRIT Rate 5.8%, Effect RES 8.2%, Break Effect 5.8%
-       (Anaxa), instead of 28203 (Genius, HP main).
-     - Screenshot her screen. The sim says **SPD 152** (was 143), ATK 2622, CRIT Rate 25.0% (was 48.7%), CRIT DMG 99.6%,
-       Effect Hit Rate 43.2%, Break Effect 34.3%, HP 3327, DEF 1155. Her own damage halves (2.8% -> 1.4% of the team's), but the
-       SPD moves her turns earlier and Archer's chains with them.
-   - **Sparkle**: keeps her Sphere 8321, Feet 17245 and Body 19223.
-     - Link Rope **23393**: Sprightly Vonwacq, +15, main ERR; subs SPD 7, CRIT DMG 11.0%, Effect RES 8.2%, HP 38 (Yao Guang),
-       instead of J1's 3279 (Sprightly Vonwacq, ERR main). ERR is unchanged.
-     - Head **3342**: Sacerdos' Relived Ordeal, +15, main HP; subs DEF 57, ATK% 4.3%, DEF% 4.8%, SPD 6 (unequipped), instead
-       of 13450 (Sacerdos' Relived Ordeal, HP main). Her 4-piece Sacerdos stays.
-     - Hands **24113**: Diviner of Distant Reach, +15, main ATK; subs DEF 16, HP% 4.3%, SPD 11, Effect RES 7.7% (Yao Guang),
-       instead of 18809 (Diviner of Distant Reach, ATK main).
-     - Screenshot her screen. The sim says **SPD 177** (was 160), ERR 24.4% (unchanged), CRIT DMG 167.9%, CRIT Rate 13.1%,
-       Break Effect 5.8%, HP 5118.
-   - **RMC**: J1's gear (Sphere 24372; screen SPD 134). Archer: as worn (Tengoku@Livestream / Genius).
+(The 200-attempt numbers earlier today read 8.5% for J1's gear; 1,000 attempts read 13.0%.) Reading: **Rin's 4-piece Eagle (her
+action Advanced Forward 25% after her Ultimate) carries the gain.** Which Body and Sparkle's SPD don't matter (within noise).
+1. In the **MoC loadout**, J1's gear for everyone, except Rin:
+   - **Rin Tohsaka**: 4-piece Genius of Brilliant Stars -> **4-piece Eagle of Twilight Line**. Keeps her Sphere 23413 and Rope 27793.
+     - Body **22906** (worn now): Eagle of Twilight Line, +15, main ATK%; subs ATK 21, CRIT Rate 9.0%, Effect RES 7.3%, SPD 4
+       (exact 4.6).
+     - Head **8183**: Eagle of Twilight Line, +15, main HP; subs HP% 7.7%, ATK% 8.2%, SPD 4, Break Effect 11.0% (unequipped).
+     - Hands **6240**: Eagle of Twilight Line, +15, main ATK; subs DEF 40, ATK% 3.8%, SPD 4, CRIT Rate 9.0% (original Silver
+       Wolf wears it: in no cleared lineup).
+     - Feet **8139**: Eagle of Twilight Line, +15, main SPD; subs HP 110, ATK 33, CRIT DMG 5.1%, Effect RES 8.2% (unequipped).
+     - Screenshot her screen. The sim says **SPD 147** (exact 147.43), ATK 3213, HP 3385, DEF 1033, CRIT Rate 28.9%, CRIT DMG
+       104.7%, Break Effect 11.0%, Effect RES 15.5%.
+   - Sparkle, RMC, Archer: J1's gear (Sparkle's Rope 3279, RMC's Sphere 24372; Archer as worn).
 2. Technique and Mem's Support: as J1 step 2.
-3. Play: **J1 step 3 exactly**, every bold rule included: one Sparkle Ultimate in wave 1 (the sim's policy now enforces it), no
-   RMC or Rin Ultimate in wave 1, End when Mem reaches 100% Charge, the wave-2 opening (Sparkle's Ultimate, then RMC's, then Mem's
-   Support and Archer's chain), Rin's Ultimate inside an Archer chain, and RMC's 2nd Ultimate held. Only the timings move. The sim's
-   run on this gear (expected value, highest-HP targeting):
-   - Wave 1: RMC's Skill ~22 AV. Sparkle's Skills ~31, ~71 and ~122 AV (J1: ~34, ~78, ~134). Archer's first chain ~38 AV, with
-     Sparkle's Ultimate inside it and Mem's Support. The Rebel dies in the chain at ~76 AV and that chain goes on to the Shadow. Rin's
-     Basic ATKs ~44 and ~102 AV. Mem's Baddies! Trouble! ~115 AV. **Wave 1 ends ~122 AV, in the chain right after Sparkle's
-     3rd Skill** (J1: ~134). "Don't race wave 1" holds the same way: her 3rd Skill must come before the Shadow dies.
-   - Wave 2 (AV from the wave start): the opening chain at 0. Sparkle's Skill and Rin's Ultimate (after Archer's first Skill)
-     ~39. RMC's Enhanced Basic ~54. Mem ~77. **Sparkle's Skill + Ultimate ~91** (J1: ~100), then Archer's chain with his
-     Ultimate. One more Mem's Support chain ~105 AV kills Hoolay (clear 227 AV in all; J1's gear 235). With RMC's Body 5850 the
-     clear comes in the ~91 chain (213.5 AV).
-   - Rin's Eagle 4-piece advances her 25% after her Ultimate, so expect her next turn sooner than J1's.
-4. **The sim: 0 Cycles Used** in the expected-value run. Per attempt **~30%** (table). Record each attempt as in J1 (through
-   "Cycles Used", or up to where you give up), and note the gear. A J1-b attempt also checks the new crit and ally-target draws
-   (OP3 in assumptions.md).
-   Caveats:
-   - Wave 1 ends ~12 AV earlier, so check Sparkle's Energy at the wave change exactly as in J1. If she is short, use J1's
-     wolftrooper-AoE recovery.
-   - Rin's CRIT Rate drops to 25%, so her joint follow-ups crit less often. The sim prices that; the 2026-12-09 attempt 4 note
-     ("all 5 of Rin's follow-ups crit") was on J1's gear.
-   - The odds come from the sim's model of this stage, including the hoolay-gaps fixes and the IN-GAME CHECKs above. They are
-     relative: J1-b over J1 is the robust part, the absolute 30% less so.
+3. Play: **J1 step 3 exactly**, every bold rule included, and J1's timings (the sim: Sparkle's Skills ~34, ~78, ~134 AV; wave 1
+   ends ~134 AV; wave-2 opening chain at its start). Only Rin moves earlier (Basic ATKs ~44 and ~102 AV), and after her Ultimate
+   the Eagle 4-piece advances her 25%.
+4. **The sim: 0 Cycles Used** in the expected-value run, ~29% per attempt (table). Record each attempt as in J1 (through "Cycles
+   Used", or up to where you give up), and note the gear. A J1-b attempt also checks the new crit and ally-target draws (OP3).
+   Caveats: the odds come from the sim's model of this stage (the hoolay-gaps fixes and the IN-GAME CHECKs above); J1-b over J1
+   is the robust part, the absolute 29% less so. Rin's CRIT Rate drops to 29% (her joint follow-ups crit less); the sim prices it.
+
+**Levelling for Node 1 (asked 2026-12-10): little to gain.** What moves the odds, from 1,000-attempt probes on J1-b (a stat added by
+replacing a junk sub): Archer +17.5% CRIT DMG 28.2% (no change), **+35% CRIT DMG 34.8% (+1.4 to +9.6 points)**, +11.7% ATK 26.9%,
++6.9 SPD 28.2%; Rin +6.9 SPD 29.2%; RMC +6.9 SPD 27.8% (all no change). Archer must keep his mains: a CRIT DMG-main Body (CRIT Rate
+~61%) gives 1.7%, ATK%-main Feet (SPD ~107) 6.3%, CD-heavy Hands 28196 27.2%. So only ~6 more CRIT DMG rolls on Archer, on pieces with
+his mains (Head HP, Hands ATK, Body CRIT Rate, Feet SPD) and his CRIT Rate kept (93.8% now), would show; his weak slots are the Body
+28470 (no crit sub) and Feet 28966 (no CRIT DMG). Lottery tickets if mats are spare (Genius of Brilliant Stars, unequipped, +0):
+Body CRIT Rate main 30578 (ATK% 3.9%, Effect RES 3.9%, Break Effect 5.8%: needs CRIT DMG as its 4th sub); Head 30947 (CRIT Rate 2.9%,
+CRIT DMG 5.8%, Effect Hit Rate 3.9%); Hands 31429 / 31604 (HP 42 / 33, CRIT Rate 2.9%, CRIT DMG 5.2%). A result is worth testing only
+if it adds CRIT DMG over the piece it replaces without losing CRIT Rate; send a new export and it gets the same 1,000-attempt check.
 
 What I read from any Node 1 video:
 - **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in
