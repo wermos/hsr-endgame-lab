@@ -1,7 +1,7 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, newcombe, chanceToBeat, clearByCycle, expectedBanked, median, wilson, withAttempts, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
+import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, chanceScore, chanceSearchApplies, newcombe, chanceToBeat, clearByCycle, expectedBanked, median, wilson, withAttempts, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -329,4 +329,31 @@ test('newcombe: worked values (Newcombe 1998, example: 56/70 vs 48/80 -> 0.2000,
   const e = newcombe(10, 50, 10, 50)
   assert.equal(e.diff, 0)
   assert.ok(Math.abs(e.low + e.high) < 1e-12 && e.low < 0)
+})
+
+test('chance search (user 2026-12-10): MoC only, where the pick EV-clears in fewer cycles than the default or the default does not clear', () => {
+  assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 1 }, { cleared: true, cycle: 2 }), true) // Node 1: 0 vs 1 Cycles Used
+  assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 1 }, { cleared: false }), true) // the default does not clear
+  assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 1 }, undefined), true)
+  assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 2 }, { cleared: true, cycle: 2 }), false) // EV ties: no gap to protect
+  assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 3 }, { cleared: true, cycle: 2 }), false)
+  assert.equal(chanceSearchApplies('moc', { cleared: false, cycle: 1 }, { cleared: false }), false) // the pick does not clear
+  assert.equal(chanceSearchApplies('moc', { cleared: true }, { cleared: true, cycle: 2 }), false) // no cycle: nothing to keep
+  assert.equal(chanceSearchApplies('moc', { cleared: true }, { cleared: false }), false)
+  assert.equal(chanceSearchApplies('moc', undefined, { cleared: true, cycle: 2 }), false)
+  assert.equal(chanceSearchApplies('pf', { cleared: true, cycle: 1 }, { cleared: true, cycle: 2 }), false)
+  assert.equal(chanceSearchApplies('as', { cleared: true, cycle: 1 }, { cleared: false }), false)
+})
+
+test('chance score: seeds + 1 while the EV clear holds, 0 once it is lost', () => {
+  const start = { cleared: true, cycle: 1 }
+  assert.equal(chanceScore(29, { cleared: true, cycle: 1 }, start), 30)
+  assert.equal(chanceScore(0, { cleared: true, cycle: 1 }, start), 1) // k 0 still beats a lost clear
+  assert.equal(chanceScore(40, { cleared: true, cycle: 0 }, start), 41) // a faster EV clear counts too
+  assert.equal(chanceScore(40, { cleared: true, cycle: 2 }, start), 0) // one cycle more: lost
+  assert.equal(chanceScore(40, { cleared: false, cycle: 1 }, start), 0)
+  assert.equal(chanceScore(40, { cleared: true }, start), 0)
+  assert.equal(chanceScore(40, undefined, start), 0)
+  assert.equal(chanceScore(40, { cleared: true, cycle: 1 }, { cleared: false, cycle: 1 }), 0)
+  assert.equal(chanceScore(40, { cleared: true, cycle: 1 }, { cleared: true }), 0)
 })

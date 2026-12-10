@@ -133,15 +133,95 @@ action Advanced Forward 25% after her Ultimate) carries the gain.** Which Body a
    Caveats: the odds come from the sim's model of this stage (the hoolay-gaps fixes and the IN-GAME CHECKs above); J1-b over J1
    is the robust part, the absolute 29% less so. Rin's CRIT Rate drops to 29% (her joint follow-ups crit less); the sim prices it.
 
-**Levelling for Node 1 (asked 2026-12-10): little to gain.** What moves the odds, from 1,000-attempt probes on J1-b (a stat added by
-replacing a junk sub): Archer +17.5% CRIT DMG 28.2% (no change), **+35% CRIT DMG 34.8% (+1.4 to +9.6 points)**, +11.7% ATK 26.9%,
-+6.9 SPD 28.2%; Rin +6.9 SPD 29.2%; RMC +6.9 SPD 27.8% (all no change). Archer must keep his mains: a CRIT DMG-main Body (CRIT Rate
-~61%) gives 1.7%, ATK%-main Feet (SPD ~107) 6.3%, CD-heavy Hands 28196 27.2%. So only ~6 more CRIT DMG rolls on Archer, on pieces with
-his mains (Head HP, Hands ATK, Body CRIT Rate, Feet SPD) and his CRIT Rate kept (93.8% now), would show; his weak slots are the Body
-28470 (no crit sub) and Feet 28966 (no CRIT DMG). Lottery tickets if mats are spare (Genius of Brilliant Stars, unequipped, +0):
-Body CRIT Rate main 30578 (ATK% 3.9%, Effect RES 3.9%, Break Effect 5.8%: needs CRIT DMG as its 4th sub); Head 30947 (CRIT Rate 2.9%,
-CRIT DMG 5.8%, Effect Hit Rate 3.9%); Hands 31429 / 31604 (HP 42 / 33, CRIT Rate 2.9%, CRIT DMG 5.2%). A result is worth testing only
-if it adds CRIT DMG over the piece it replaces without losing CRIT Rate; send a new export and it gets the same 1,000-attempt check.
+**J1-c (2026-12-10, from Starward's new chance search; ledger 162): J1-b with Rin's Link Rope 27793 swapped for Hyacine's 7871
+(Energy Regeneration Rate). About 3x J1's odds per attempt; J1 and J1-b above stay as they are (J1 the fallback).** Same 1,000
+attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.json`, `node1-ablation`, `node1-starward`):
+
+| Gear, same play order | 0 Cycles Used per attempt (95% range) | in 3 attempts | in 5 | attempts on average |
+|---|---|---|---|---|
+| **J1-c: J1-b + Rin's Rope 7871; Sparkle, RMC, Archer as J1** | **389/1000 = 38.9% (35.9-42.0%)** | 77% | 91% | ~2.6 |
+| J1-c + Sparkle's 2 free moves (3342, 24358: SPD 173; the EV search's pick) | 357/1000 = 35.7% (32.8-38.7%) | | | |
+| J1-c + Sparkle's Rope 24358 only | 368/1000 = 36.8% | | | |
+| Rope 7871 without the Eagle 4-piece (Rin's J1 pieces) | 161/1000 = 16.1% | | | |
+| Eagle Head / Hands / Feet with Rin's J1 Body (2-piece only), Rope 27793 / 7871 | 13.2% / 16.5% | | | |
+
+1. In the **MoC loadout**, J1-b's gear, except Rin's Link Rope:
+   - **Rin Tohsaka**, Link Rope 27793 (Tengoku@Livestream, main ATK%) -> **7871**: Giant Tree of Rapt Brooding, +15, main Energy
+     Regeneration Rate 19.4%; subs SPD 9 (exact 9.8), Effect RES 3.8%, Break Effect 11.6%, ATK% 3.8% (Hyacine wears it: in no
+     cleared lineup). Body 22906, Head 8183, Hands 6240, Feet 8139, Sphere 23413 as J1-b.
+   - Screenshot her screen. The sim says **SPD 150** (exact 150.33), ATK 2730, HP 3347, DEF 976, CRIT Rate 23.1%, CRIT DMG 104.7%,
+     Break Effect 22.6%, Effect RES 19.4%, Energy Regen 19.4%.
+   - Sparkle, RMC, Archer: J1's gear (Sparkle's Rope 3279: her SPD 160 is enough, below).
+   - **User, 2026-12-10: playing J1-c with Sparkle kept on 3342 / 24358 (SPD 173): 35.7%.** Against 38.9% the difference is 3.2
+     points (95% -1.0 to +7.4): at most a few points, maybe none.
+2. Technique, Mem's Support and play: J1-b steps 2 and 3 (J1's play order exactly).
+3. **What to watch:** Rin's **Ultimate inside Archer's wave-2 opening chain** (~134 AV, the sim's expected-value run), then her
+   Basic ATK at ~164 AV (the Eagle advance), before Sparkle's first wave-2 turn (~178 AV), which should open with Skill Points at
+   or near the cap and end with Rin's Joint ATK.
+4. Record each attempt as in J1. Caveats as J1-b: J1-c over J1-b is the robust part, the absolute 39% less so.
+
+**Why it works (2026-12-10, user asked; design doc 7d).**
+- **Wave 2 is a fresh 150 AV.** At the MoC wave change every gauge is full again and the cycle restarts (in-game check, NouSR
+  DESIGN.md). SPD carries nothing over; without advances, any unit with SPD 134-199 acts twice in it.
+- **What decides a 0-cycle clear:** Archer's circuit at Sparkle's first wave-2 turn (~178 AV) must be fully fuelled: Skill Points,
+  and Rin's Joint ATK ready (it fires once per Rin turn: "has not triggered since her last turn ended").
+- **Without Eagle** (seeded log, seed 1 on J1's gear): Rin's Ultimate lands in the opening chain, her next turn is ~181 AV, after
+  that circuit. The circuit has no Joint ATK and runs dry (SP 8 -> 0); the boss is at 62% HP at the cycle end.
+- **With the Eagle 4-piece** (same seed): the 25% advance after her Ultimate brings her Basic ATK to ~165 AV: +2 Skill Points (hers
+  and Archer's follow-up) and the Joint ATK re-armed. The circuit runs 5 Skills + Joint ATK + Archer's Ultimate; clear at 221 AV.
+- **Rope 7871** (Energy Regeneration Rate) makes that early Ultimate more frequent, which only pays with the advance:
+
+| Rin's set / Rope (1,000 attempts) | Rope 27793 | Rope 7871 |
+|---|---|---|
+| no Eagle 4-piece | 13.0% (J1) | 16.1% |
+| Eagle 4-piece | 29.3% (J1-b) | **38.9% (J1-c)** |
+
+- **Sparkle's SPD buys nothing:** at 160 and at 173 she has the same two wave-2 turns. From ~175.5 a third fits inside the cycle on
+  paper, but 173 + 1 / 2 / 3 SPD read 34.4% / 34.4% / 33.8%. The expected-value run likes her SPD only because wave 1 ends ~9 AV
+  sooner (clear AV 218 vs 235), which does not change Cycles Used.
+
+**Rin's planars (asked 2026-12-10): keep Sphere 23413 + Rope 7871, no 2-piece.** On the build you wear (J1-c with Sparkle's
+3342 / 24358), 1,000 attempts each (`.work/scenarios/node1-planar-*`, `node1-sphere-*`):
+
+| Rin's Sphere + Rope | 0 Cycles Used per attempt |
+|---|---|
+| **23413 (Sprightly Vonwacq, Quantum DMG) + 7871 (Giant Tree): no 2-piece (now)** | **35.7%** |
+| 23413 + Sparkle's old Rope 3279: Sprightly 2-piece (ERR +5%, 40% advance at battle start) | 12.4% |
+| Giant Tree Quantum Sphere 14986 levelled to +15 + 7871: Giant Tree 2-piece (SPD +6%, ~159) | 30.6% |
+| 23413 with an HP% main instead of Quantum DMG (what-if) | 39.9% |
+| 23413 without its CRIT DMG 12.3% line (what-if) | 35.7% |
+
+- Rin's own stats barely matter: her Joint ATK's big hit is Archer's (his ATK, his damage). What matters is **where her turns fall**.
+- Sprightly's advance moves her first turn (37.3 AV) before Archer's opening chain (37.8 AV); the J1 play is built on the reverse.
+- At ~159 SPD her 4th turn lands just before Sparkle's 218 AV turn instead of inside that circuit.
+- The Quantum DMG main does nothing for the clear (the HP% what-if's +4 points is ~2 standard errors: maybe noise).
+
+**Levelling for Node 1 (asked 2026-12-10): skip it.** 1,000-attempt probes on J1-b (29.3%), a stat added by replacing a junk line:
+
+| Change | 0 Cycles Used per attempt | vs J1-b |
+|---|---|---|
+| Archer +17.5% CRIT DMG | 28.2% | none |
+| **Archer +35% CRIT DMG (~6 rolls)** | **34.8%** | **+1.4 to +9.6 points** |
+| Archer +11.7% ATK | 26.9% | none |
+| +6.9 SPD on Archer / Rin / RMC | 28.2% / 29.2% / 27.8% | none |
+| Archer CRIT DMG-main Body (his CRIT Rate ~61%) | 1.7% | much worse |
+| Archer ATK%-main Feet (his SPD ~107) | 6.3% | much worse |
+| Archer CRIT DMG-heavy Hands 28196 | 27.2% | none |
+
+- Only ~6 more CRIT DMG rolls on Archer would show, on pieces with his mains (Head HP, Hands ATK, Body CRIT Rate, Feet SPD) and
+  his CRIT Rate kept (93.8% now). His weak slots: Body 28470 (no crit line), Feet 28966 (no CRIT DMG).
+- A +0 3-line relic gets its 4th line at +3 (already decided: `show.mjs` prints it) and then 4 rolls, each landing on one of the 4
+  lines with chance 1/4. All 4 on CRIT DMG: (1/4)^4 = 0.4%.
+
+| Spare piece (Genius of Brilliant Stars, +0, unequipped) | Lines, with the 4th at +3 | Verdict |
+|---|---|---|
+| Body 30578, main CRIT Rate | ATK% 3.8%, Effect RES 3.8%, Break Effect 5.8%, **DEF% 4.3%** | no CRIT DMG line: skip |
+| Head 30947, main HP | CRIT Rate 2.9%, CRIT DMG 5.8%, Effect Hit Rate 3.8%, ATK 19 | best case ~29% CRIT DMG (0.4%); typical ~2 rolls |
+| Hands 31429, main ATK | HP 42, CRIT Rate 2.9%, CRIT DMG 5.1%, DEF 21 | same odds |
+| Hands 31604, main ATK | HP 33, CRIT Rate 2.9%, CRIT DMG 5.1%, SPD 2 | same odds |
+
+Even the best case (~+29% CRIT DMG on one slot, minus what that slot has now) stays under the +35% that showed. Not worth the
+mats; a new export of any levelled piece gets the same 1,000-attempt check.
 
 What I read from any Node 1 video:
 - **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in

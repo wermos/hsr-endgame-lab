@@ -190,6 +190,38 @@ export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number, p: n
   return Array.from({ length: last + 1 }, (_, k) => ({ cycles: k, p: done.filter(c => c <= k).length / seeds.length }))
 }
 
+// ------------------------------------------------------------- chance-scored relic search (user 2026-12-10)
+
+/** A run's clear as the chance search reads it (NouSR cycle count; game Cycles Used = cycle - 1). */
+export interface ClearOf { cleared: boolean, cycle?: number }
+
+/**
+ * Starward step 2 runs a second relic search scored by the seeded chance for a MoC (setting, default) pair only where the
+ * expected-value run cannot rank the builds: the pick's EV build already clears in fewer cycles than the default's (or the default
+ * does not clear), so every build that keeps that clear is the same to EV, while the chance of one attempt doing it differs
+ * (Node 1, 2026-12-10: Rin's 4-piece Eagle 13% -> 29% at the same EV result).
+ */
+export function chanceSearchApplies(mode: string, pick: ClearOf | undefined, def: ClearOf | undefined): boolean {
+  if (mode !== 'moc' || !pick?.cleared || pick.cycle === undefined) return false
+  if (!def?.cleared || def.cycle === undefined) return true
+  return pick.cycle < def.cycle
+}
+
+/**
+ * The chance search's score of one build: k seeds of n beat the default's result, but only if the build's own EV run keeps the
+ * start's clear (cleared, in no more cycles); otherwise 0, so the search never trades the EV result for luck. k + 1 keeps a
+ * relative gain finite when the start beats no seed.
+ */
+/**
+ * The chance search's score of one build: k (search seeds that beat the default's result) + 1 while the build's EV run still clears
+ * in at most the start build's cycles, else 0, so no move that loses the EV clear is taken and a build with k = 0 still beats one
+ * that lost the clear.
+ */
+export function chanceScore(k: number, ev: ClearOf | undefined, start: ClearOf): number {
+  if (!ev?.cleared || ev.cycle === undefined || !start.cleared || start.cycle === undefined) return 0
+  return ev.cycle <= start.cycle ? k + 1 : 0
+}
+
 /** Units that count: an insignificant gain is 0 (a loss keeps its value). */
 export const countedUnits = (v: ScoredPlacement): number => (v.significant === false && v.units > 0 ? 0 : v.units)
 

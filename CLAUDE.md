@@ -38,7 +38,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). New (2026-12-10, ledger 162): with Rin in a 4-piece Eagle of Twilight Line from relics no
   cleared node uses (22906 / 8183 / 6240 / 8139) the same play reaches 0 Cycles Used in ~29% of attempts vs 13% on J1's gear
-  (1,000 runs each): test plan J1-b (J1 kept). Relics of a cleared MoC node can't move to another node (user: it resets that node). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
+  (1,000 runs each): test plan J1-b (J1 kept). J1-c (Starward's chance search): J1-b + Rin's Rope 7871 (ERR) 38.9%; the Eagle advance
+  carries it, Sparkle's SPD buys nothing (wave 2 restarts the cycle; test plan "Why it works"). Relics of a cleared MoC node can't move to another node (user: it resets that node). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
   shares Sparkle with Node 1): 0 + 1 + 10 = 11, full stars. Test plan Session J.
 - Starward 2026-12-10 on NouSR 5335048 + export 2026-12-10T02-04-25 (chain11, ledger 161; Starward only, user): MoC banked
   (0 + 1 + 10 = 11; generic search 17); PF The Herta / Anaxa / Tribbie / DHPT, Archer + RMC, Elation 99,000 (P(no down) 67%; Archer +
@@ -99,6 +100,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - MoC relic lock (2026-12-10, user): relics worn by an already-cleared MoC node's characters can't be used on another node (it
   resets that node). Starward `--banked team@node` pins the team, keeps its setting and relics and locks them for every other team
   (`framework/optimizer/banked.ts`); step 2 also keeps a current-roster team off its roster-mates' relics.
+- Chance search (2026-12-10, user "build it here"): where a MoC x1 pick's EV build already clears in fewer cycles than the default's,
+  Starward step 2 searches its relics again scored by seeded attempts that beat the default (EV can't rank those builds), then
+  reverts moves the chance doesn't need; the found build is held in the joint search and not EV benefit-checked (README "Chance
+  search"; pricing stays EV).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

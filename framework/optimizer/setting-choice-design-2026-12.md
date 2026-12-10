@@ -214,3 +214,34 @@ search scored by the seeded chance (or the chance as a tie-break among builds EV
 (The probe banked `herta_anaxa`, the Hyacine version; the real Node 3 lineup is `herta_dhpt`: use `--banked elation@2,herta_dhpt@3
 --current elation,herta_dhpt,archer_rmc`.)
 
+### 7d. Chance search, built (user "build it here", 2026-12-10)
+
+Where the x1 pick's EV build already clears a MoC node in fewer cycles than the default's (`value-rules.ts` `chanceSearchApplies`),
+step 2 searches the pick's relics again, scored by how many of 100 seeded runs (seeds apart from the check's) beat the default's EV
+result (`chanceScore`: k + 1 while the EV clear holds, else 0), a move needing a 10% relative gain; then a revert pass (`revert.ts`)
+puts each moved slot back on the account's piece while the count does not drop. The build is held through the joint search
+(`frozen`, merged first, kept out of the no-op prune) and is the reference of the EV benefit check; the roster report prints its
+chance on current vs recommended relics. Banked teams' other nodes are skipped. README "Chance search".
+
+Probe 6 (`.work/scripts/setting-mc-probe6.sh`; export 2026-12-10T11-57-15 with Anaxa's Eagle pieces modelled back on him; the real
+lineups `--banked elation@2,herta_dhpt@3 --current elation,herta_dhpt,archer_rmc`), Node 1 `n1_video`: the EV search found Rin's
+4-piece Eagle with Rope 7871 plus Sparkle 3342 / 24358 (42/100 search seeds); the chance search found nothing better; the revert pass
+put Sparkle's two pieces back (49/100); the check read 75/200 = 37.5% (31.1-44.4%) vs the default 0%: played. The roster recommends
+Rin's four moves (8183, 6240, 8139, 7871; 22906 already worn), 8.5% -> 37.5% on the check's seeds (difference 29.0%, 21.1-36.6%).
+Three faults found on the way, fixed before the commit: the hold only applied when the chance search moved (the EV-found Eagle build
+was pruned back to 8.5%); the joint search's no-op prune ignored `frozen` (with Sparkle reverted the held build had the current EV,
+so the prune undid Rin's moves); banked teams' other nodes were chance-searched for nothing (~460 s).
+
+1,000-seed reads of the builds (same draws as test plan J1-b): J1-b + Rope 7871 with Sparkle on J1 gear 38.9% (35.9-42.0%; test plan
+J1-c), with Sparkle's two moves 35.7%, J1-b 29.3%, J1 13.0%. Ablation (Eagle 4-piece x Rope 7871): neither 13.0% (the Eagle Head /
+Hands / Feet as a 2-piece: 13.2%, so the pieces' stats do nothing), Eagle 4-piece only 29.3%, Rope only 16.1%, both 38.9%. Seeded
+action logs (a throwaway harness, `.work/scripts/seedlog.tmp.test.ts.txt`): the clear hinges on Archer's circuit at Sparkle's first
+wave-2 turn (~178 AV) having Skill Points and Rin's Joint ATK (once per Rin turn); when Rin's Ultimate lands in the opening chain, only
+the Eagle advance brings her next turn (~165 AV) before that circuit; the Rope makes that early Ultimate more frequent. Sparkle's SPD:
+the MoC wave change restarts the cycle (150 AV), so 160 and 173 give the same two wave-2 turns; 173 + 1 / 2 / 3 SPD read 34.4% /
+34.4% / 33.8% on 1,000 seeds (a third turn that fits on paper from ~175.5 does not help). The EV objective counted her SPD as a gain
+because wave 1 ends ~9 AV sooner, which does not change Cycles Used: the case the chance search and its revert pass exist for.
+Rin's planars (user, same day; 1,000 seeds on the user's build, 35.7%): a planar 2-piece hurts. Sprightly (Sphere 23413 + Rope 3279)
+12.4%: its battle-start 40% advance puts Rin's first turn (37.3 AV) before Archer's opening chain (37.8 AV), which the play is built on
+the reverse of. Giant Tree (Sphere 14986 modelled at +15 + Rope 7871, SPD ~159) 30.6%: her 4th turn moves just before Sparkle's 218 AV
+turn. The Sphere's Quantum DMG main does nothing for the clear (HP% main what-if 39.9%). Rin's turn placement, not her stats, matters.

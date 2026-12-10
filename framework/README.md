@@ -112,6 +112,16 @@ cleared gear is back on), and its members' relics are out of every other team's 
 search holds the banked members (`frozen`), so their pieces are never taken. Step (2) also keeps a current-roster team off its
 roster-mates' relics (the roster it is fielded in), so the setting check never reads a build that borrows them. MoC only; each banked
 team must be in `--current`.
+**Chance search (MoC, user 2026-12-10; `value-rules.ts` `chanceSearchApplies` / `chanceScore`):** where the x1 pick's EV build
+already clears in fewer cycles than the default's (or the default does not clear), every build that keeps that clear is the same to
+the EV run, while the chance per attempt differs. Step (2) then searches the pick's relics once more (same pool and locks), scoring a
+build by how many of `--chance-seeds` (100) seeded runs beat the default's EV result, seeds apart from the check's (base seed
++1,000,000); a move must keep the EV clear and gain more than `--chance-min-gain` (0.1, relative), `--chance-budget` (60) builds.
+Then a revert pass (`optimizer/revert.ts`) puts each moved slot back on the account's piece while the count does not drop (EV-only
+moves, e.g. SPD that ends wave 1 sooner without changing Cycles Used). The setting check then reads the found build on its own 200
+seeds. The joint search holds a chance-searched team (`frozen`: not searched, not pruned, merged first) and the EV benefit check
+takes its build as the reference (EV can't see its gain; the check by chance judged it); the roster report prints its chance on
+current vs recommended relics. Banked teams' other nodes are skipped. `--no-chance-search` skips it.
 **Policy variants (`optimizer/policy-variants.json`, `policy-variants.ts`; ledger 80, 82 / 84):** the same team may play
 differently per node. A variant is a named list of edits to the team's scenario `policy` array (`insert` before / after a rule,
 `remove`, `replace`, `when` = replace a rule's conditions, `condition` = set or drop one condition by `what`), rules addressed by

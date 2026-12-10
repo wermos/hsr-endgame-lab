@@ -239,6 +239,8 @@ export interface SearchOpts {
   prune?: { original: Build, keep: (cand: Evaluation, ref: Evaluation, b: Build) => boolean }
   perSlot: { sameSet: number, otherSet: number }
   requireProxyGain: boolean
+  /** Accept a move only above this relative gain (search.ts `minGain`; the chance search's noise guard). */
+  minGain?: number
   /** Relics the search may not use (banked.ts: a banked MoC node's pieces). None of them may be in `start`. */
   exclude?: Set<string>
   /** Members held as they are (in `start`, never changed; their pieces are never taken): a banked team in a joint search. */
@@ -264,7 +266,7 @@ export async function searchTwoPhase(ctx: Ctx, o: SearchOpts): Promise<TwoPhase>
   const items = o.exclude?.size ? ctx.items.filter(it => !o.exclude!.has(it.uid)) : ctx.items
   const common = {
     members, items, proxy, perSlot: o.perSlot, requireProxyGain: o.requireProxyGain,
-    setPlans: o.setPlans, evaluate: o.evaluate, log: o.log,
+    setPlans: o.setPlans, evaluate: o.evaluate, log: o.log, ...(o.minGain !== undefined && { minGain: o.minGain }),
   }
   const floor = o.spdFloor
   const order = spdOrderPairs(ctx, o.keys)
@@ -275,7 +277,7 @@ export async function searchTwoPhase(ctx: Ctx, o: SearchOpts): Promise<TwoPhase>
   let safe = first
   let pruned: TwoPhase['pruned']
   if (o.prune) {
-    const p = await pruneNoOps({ keys: o.keys, build: first.best, original: o.prune.original, evaluate: o.evaluate, keep: o.prune.keep, accept })
+    const p = await pruneNoOps({ keys: members, build: first.best, original: o.prune.original, evaluate: o.evaluate, keep: o.prune.keep, accept })
     if (p.reverted.length) {
       const [e] = await o.evaluate([p.build])
       safe = { ...first, best: p.build, final: e }
@@ -287,7 +289,7 @@ export async function searchTwoPhase(ctx: Ctx, o: SearchOpts): Promise<TwoPhase>
   let free = await search({ ...common, start: safe.best, maxEvaluations: o.freeBudget, accept: hard })
   if (o.prune) {
     // Phase B's no-op changes go back to the phase A pieces.
-    const p = await pruneNoOps({ keys: o.keys, build: free.best, original: safe.best, evaluate: o.evaluate, keep: o.prune.keep, accept: hard })
+    const p = await pruneNoOps({ keys: members, build: free.best, original: safe.best, evaluate: o.evaluate, keep: o.prune.keep, accept: hard })
     if (p.reverted.length) { const [e] = await o.evaluate([p.build]); free = { ...free, best: p.build, final: e } }
   }
   return { safe, first, pruned, free }

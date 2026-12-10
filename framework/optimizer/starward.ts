@@ -36,7 +36,12 @@
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
  * roster), SPD floor first, then a phase B without it reported apart. --banked team@node (MoC, user 2026-12-10): a cleared node's
  * team is pinned to it in every roster, keeps its setting and relics, and its members' relics are out of every other team's pool
- * (steps 2-4: moving them would reset the node). In step 2 a team of the current roster also leaves its roster-mates' relics alone. Every result carries its margin to the Starward lines
+ * (steps 2-4: moving them would reset the node). In step 2 a team of the current roster also leaves its roster-mates' relics alone.
+ * Chance search (MoC, user 2026-12-10; value-rules.ts `chanceSearchApplies`): where the x1 pick's EV build already clears in fewer
+ * cycles than the default's, EV cannot rank builds that keep that clear, so step 2 searches the pick's relics once more, scored by how
+ * many seeded attempts (--chance-seeds 100, seeds apart from the check's) beat the default's result; a move must keep the EV clear and
+ * gain over --chance-min-gain (0.1, relative). The found build is held through the joint search and exempt from the EV benefit check
+ * (the setting check by chance judges it). --chance-budget 60 builds; --no-chance-search skips it. Every result carries its margin to the Starward lines
  * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
  * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
  */
@@ -55,12 +60,13 @@ import {
 } from './objective'
 import { dot } from './proxy'
 import { excludedFor, parseBanked, relicsOf } from './banked'
+import { revertWhileNotWorse } from './revert'
 import { downRiskHeader, downRiskOptions, nodeDetail, nodeDown, rosterDown, rosterLine, type NodeDown } from './downrisk'
 import { encode } from './simcache'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
 import {
-  adoptSetting, chancePreferred, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
+  adoptSetting, chancePreferred, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
   median, withAttempts, type BeatRef, type SeedOutcome,
 } from './value-rules'
 import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
@@ -336,8 +342,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const mcCache = new Map<string, SeedOutcome[] | { error: string }>()
   const mcStats = { runs: 0, ms: 0 }
   /** Seeded runs of team x node entries on the given builds (sim.ts `SimTask.monteCarlo`), through the pool and the sim cache. */
-  const mcOf = async (items: Array<{ idx: number, build: Build }>): Promise<Array<SeedOutcome[] | { error: string }>> => {
-    const keyOf = (x: { idx: number, build: Build }) => `${x.idx}|${JSON.stringify(keysOf(ctx, x.idx).map(k => x.build[k]))}`
+  const mcOf = async (items: Array<{ idx: number, build: Build }>, task: MonteCarloTask = mcTask): Promise<Array<SeedOutcome[] | { error: string }>> => {
+    const keyOf = (x: { idx: number, build: Build }) => `${task.seeds}|${task.baseSeed}|${x.idx}|${JSON.stringify(keysOf(ctx, x.idx).map(k => x.build[k]))}`
     const todo = new Map<string, typeof items[number]>()
     for (const x of items) if (!mcCache.has(keyOf(x))) todo.set(keyOf(x), x)
     if (todo.size) {
@@ -345,7 +351,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const list = [...todo]
       const res = await pool.run(list.map(([, x], id) => {
         if (counts[x.idx].length !== 1) throw new Error(`setting check: ${tag(x.idx)} runs ${counts[x.idx].length} enemy counts, a stage node runs one`)
-        return { id, team: x.idx, relics: relicsFor(ctx, x.build, x.idx), count: counts[x.idx][0], monteCarlo: mcTask }
+        return { id, team: x.idx, relics: relicsFor(ctx, x.build, x.idx), count: counts[x.idx][0], monteCarlo: task }
       }))
       list.forEach(([k], i) => mcCache.set(k, res[i].error !== undefined ? { error: res[i].error! } : res[i].monteCarlo!))
       mcStats.runs += list.length
@@ -564,6 +570,54 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     indep.clear()
     for (const [i, x] of searched) indep.set(i, x)
     await judge.evaluate([...indep.values()].map(x => x.best))
+    // Chance search (header; user 2026-12-10): the x1 pick's relics searched once more by the seeded chance, where EV cannot rank them.
+    const chanceBuilt = new Map<number, Build>(), chanceRef = new Map<number, { ref: BeatRef, label: string }>()
+    const chanceRows: unknown[] = []
+    if (!flag('no-setting-check') && !flag('no-chance-search')) {
+      const searchTask: MonteCarloTask = { ...mcTask, seeds: num('chance-seeds', 100), baseSeed: mcTask.baseSeed + 1_000_000 }
+      const stageOf = (i: number, b: Build) => { const ev = judge.teamEval(b, i); return ev && !ev.error ? ev.stages?.[0] : undefined }
+      for (const p of pairs) {
+        if (p.best === p.def || !indep.has(p.best) || !indep.has(p.def)) continue
+        if (banked.includes(teamIds[p.c])) continue // pinned to its banked node: its other nodes are never played
+        const i = p.best, keys = keysOf(ctx, i), start = indep.get(i)!.best
+        const ps = stageOf(i, start), ds = stageOf(p.def, indep.get(p.def)!.best)
+        if (!ps || !chanceSearchApplies(mode, ps, ds)) continue
+        const ref: BeatRef = { mode: 'moc', ...(ds?.cleared && ds.cycle !== undefined && { cycle: ds.cycle }) }
+        const tC = performance.now()
+        const score = async (builds: Build[]): Promise<Evaluation[]> => {
+          const evs = await judge.evaluate(builds)
+          const seeds = await mcOf(builds.map(b => ({ idx: i, build: b })), searchTask)
+          return builds.map((b, k) => {
+            const sk = seeds[k]
+            const beat = Array.isArray(sk) ? chanceToBeat(sk, ref, minRel).k : 0
+            const err = !Array.isArray(sk) ? sk.error : evs[k].error
+            return { score: Array.isArray(sk) ? chanceScore(beat, stageOf(i, b), ps) : 0, parts: [beat], downed: evs[k].downed, ...(err !== undefined && { error: err }) }
+          })
+        }
+        const r = await searchTwoPhase(ctx, {
+          keys, start, weights: w.weights, setPlans, evaluate: score, budget: num('chance-budget', 60), freeBudget: 0, spdFloor: floorOf(keys, start), spd,
+          perSlot, requireProxyGain: false, minGain: num('chance-min-gain', 0.1), exclude: excludeOf(i),
+        })
+        const k0 = r.safe.start.parts[0], n = searchTask.seeds
+        const searched = r.safe.final.parts[0] > k0 ? r.safe.best : start
+        // Revert pass (revert.ts): moves EV wanted but the chance does not need go back to the account's pieces (ties revert).
+        const rv = await revertWhileNotWorse(searched, ctx.original, keys, excludeOf(i), async bs => (await score(bs)).map(e => e.score))
+        const final = rv.build, k1 = (await score([final]))[0].parts[0]
+        const took = JSON.stringify(final) !== JSON.stringify(start)
+        const label = ref.cycle !== undefined ? `${gameCycles(ref.cycle)} Cycles Used` : 'result (no clear)'
+        console.log(`  chance search ${tag(i)} [${settingTag(i)}]: ${k0}/${n} -> ${k1}/${n} search seeds beat the default's ${label}; ${r.safe.evaluations} + ${rv.evaluations} builds (search + revert, ${rv.reverted.length} reverted), ${((performance.now() - tC) / 1000).toFixed(0)} s${took ? '' : '; step 2 build kept'}`)
+        if (took) {
+          printDiff(keys, start, final, rosterLabel, spd, l => console.log(`  ${l}`))
+          indep.set(i, { best: final })
+        }
+        // Held either way: EV cannot rank builds that keep this clear, so the joint prune and the EV benefit check would undo
+        // EV-neutral moves the chance depends on (probe 6: Rin's 4-piece Eagle, 32% -> 8.5% per attempt).
+        chanceBuilt.set(i, final)
+        chanceRef.set(i, { ref, label })
+        chanceRows.push({ entry: tag(i), setting: settingTag(i), searchSeeds: n, baseSeed: searchTask.baseSeed, before: k0, after: k1, evaluations: r.safe.evaluations + rv.evaluations, reverted: rv.reverted.map(x => ({ ...x, key: rosterLabel(x.key) })), changed: took, ...(took && { build: Object.fromEntries(keys.map(k => [splitKey(k)[1], final[k]])) }) })
+      }
+      if (chanceRows.length) out.chanceSearch = chanceRows
+    }
     // Settings re-checked on the optimized build: the same relics under the node's other settings.
     const moved = (b: Build, from: number, to: number): Build => Object.fromEntries(Object.entries(b).map(([k, s]) => [rosterKey(to, splitKey(k)[1]), { ...s }]))
     const recheck: unknown[] = []
@@ -616,6 +670,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       }
       out.settingsOptimized = recheck
     }
+    // Entries on their chance-searched build (moved or not): held in the joint search, exempt from the EV benefit check.
+    const chanceKeys = new Set([...indep].filter(([i, x]) => chanceBuilt.has(i) && JSON.stringify(x.best) === JSON.stringify(chanceBuilt.get(i))).flatMap(([i]) => keysOf(ctx, i)))
     const indepEval = new Map<number, TeamEval>()
     for (const [i, x] of indep) indepEval.set(i, judge.teamEval(x.best, i)!)
     console.log(`    searched ${live.length} team x node entries in ${((performance.now() - tS) / 1000).toFixed(0)} s (${judge.teamSims()} team builds simulated so far, SPD floor on)`)
@@ -655,7 +711,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const idxs = a.teams.map((t, n) => idxOf(t, n))
       const keys = idxs.flatMap(i => keysOf(ctx, i))
       const gain = (i: number) => Math.abs((indepEval.get(i)?.sum ?? base.get(i)!.sum) - base.get(i)!.sum)
-      const pinnedFirst = (i: number) => (keysOf(ctx, i).some(k => bankedKeys.has(k)) ? 0 : 1)
+      const pinnedFirst = (i: number) => (keysOf(ctx, i).some(k => bankedKeys.has(k) || chanceKeys.has(k)) ? 0 : 1)
       const order = [...idxs].sort((x, y) => pinnedFirst(x) - pinnedFirst(y) || gain(y) - gain(x)).flatMap(i => keysOf(ctx, i))
       const optimizedB: Build = {}
       for (const i of idxs) for (const k of keysOf(ctx, i)) optimizedB[k] = { ...(indep.get(i)?.best[k] ?? ctx.original[k]) }
@@ -691,7 +747,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const r = await searchTwoPhase(ctx, {
         keys, start, weights: w.weights, setPlans, evaluate: jj.evaluate, budget: num('budget-joint', 300),
         freeBudget: num('free-budget', 150), spdFloor: floorOf(keys, start), spd, perSlot, requireProxyGain: !flag('no-proxy-filter'), ...pruneFor(true),
-        frozen: new Set(keys.filter(k => bankedKeys.has(k))),
+        frozen: new Set(keys.filter(k => bankedKeys.has(k) || chanceKeys.has(k))),
       })
       await jj.evaluate([subBuild(ctx.original, keys), subBuild(merged.build, keys)])
       const totalsOf = (b: Build) => spec.totals(idxs.map(i => spec.node(jj.teamEval(b, i))))
@@ -706,7 +762,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const judgeB = benefitJudge([...new Set(joint.flatMap(j => j.idxs))])
       try {
         for (const [ji, j] of joint.entries()) {
-          const g = await gateMoves(subBuild(ctx.original, j.keys), j.r.safe.best, judgeB.valueFor(j.idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
+          // A chance-searched member's moves are judged by the setting check by chance, not here: its build is the reference.
+          const ref0 = subBuild(ctx.original, j.keys)
+          for (const k of j.keys) if (chanceKeys.has(k)) ref0[k] = { ...j.r.safe.best[k] }
+          const g = await gateMoves(ref0, j.r.safe.best, judgeB.valueFor(j.idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
           gates.set(ji, g)
           if (JSON.stringify(g.build) !== JSON.stringify(j.r.safe.best)) {
             j.r.safe.best = g.build
@@ -727,6 +786,12 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // Chance per attempt of each joint roster's recommended build, per node under its played setting (shown, never priced; user
     // 2026-12-10): the same seeded runs as the setting check.
     const jointChances = flag('no-setting-check') ? undefined : await mcOf(joint.flatMap(j => j.idxs.map(i => ({ idx: i, build: j.r.safe.best }))))
+    // Held entries whose relics moved: EV sees no gain, so the moves are shown with the chance per attempt they buy (check's seeds).
+    const heldOf = (j: typeof joint[number]) => j.idxs.filter(i => chanceRef.has(i) && keysOf(ctx, i).every(k => chanceKeys.has(k))
+      && keysOf(ctx, i).some(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k])))
+    const heldItems = joint.flatMap(j => heldOf(j).flatMap(i => [{ idx: i, build: ctx.original }, { idx: i, build: j.r.safe.best }]))
+    const heldSeeds = heldItems.length ? await mcOf(heldItems) : []
+    let heldAt = 0
     const reports: unknown[] = []
     for (const j of joint) {
       const { a, idxs, keys, r, jj, totalsOf } = j
@@ -750,7 +815,17 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         node: n + 1, fromTeam: t, toTeam: t, from: spec.perNode(nodesOf(orig)[n]), to: spec.perNode(nodesOf(r.safe.best)[n]), swapped: false, relics: changedTeams.includes(t),
       })))
       console.log(`  error bars: current ${rangeText({ teams: a.teams, nodes: nodesOf(orig) })}; recommended ${rangeText({ teams: a.teams, nodes: nodesOf(r.safe.best) })}`)
-      console.log(`  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`)
+      const held = keys.filter(k => chanceKeys.has(k)).map(rosterLabel)
+      if (held.length) console.log(`  chance-searched in step 2 (held in the joint search, not EV benefit-checked; the setting check by chance judged them): ${held.join(', ')}`)
+      const heldRows = heldOf(j).map((i) => {
+        const [cur, rec] = [heldSeeds[heldAt++], heldSeeds[heldAt++]]
+        if (!Array.isArray(cur) || !Array.isArray(rec)) return { entry: tag(i), error: ((Array.isArray(cur) ? rec : cur) as { error: string }).error }
+        const { ref, label } = chanceRef.get(i)!, c = chanceToBeat(cur, ref, minRel), b = chanceToBeat(rec, ref, minRel), d = newcombe(b.k, b.n, c.k, c.n)
+        console.log(`  relic moves for the chance (EV sees none): ${tag(i)}: one attempt beats the default's ${label}: current relics ${c.k}/${c.n} = ${pct(c.p)} -> recommended ${b.k}/${b.n} = ${pct(b.p)} (difference ${pct(d.diff)}, 95% ${pct(d.low)} to ${pct(d.high)})`)
+        return { entry: tag(i), current: { k: c.k, n: c.n }, recommended: { k: b.k, n: b.n }, difference: d }
+      })
+      const forChance = heldRows.some(h => 'recommended' in h) ? `; EV verdict only: the relic moves of ${heldRows.map(h => h.entry).join(', ')} are recommended for the chance per attempt (line above)` : ''
+      console.log(`  build verdict: ${v.text}${forChance} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`)
       if (jd) {
         console.log(`  down risk, recommended build (not priced): ${rosterLine(jd.recommended)}`)
         for (let n = 0; n < NODES; n++) console.log(`    ${nodeDetail(jd.recommended[n], n + 1)}`)
@@ -791,7 +866,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         best: Object.fromEntries(keys.map(k => [rosterLabel(k), r.safe.best[k]])),
         pruned: r.pruned, moves: r.first.moves.map(m => ({ member: rosterLabel(m.member), description: m.description, gain: m.gain, changes: m.changes.map(c => ({ ...c, member: rosterLabel(c.member) })) })),
         spdLowering: r.free && Object.fromEntries(keys.filter(k => JSON.stringify(r.free!.best[k]) !== JSON.stringify(r.safe.best[k])).map(k => [rosterLabel(k), { from: r.safe.best[k], to: r.free!.best[k], spd: [spd(k, r.safe.best[k]), spd(k, r.free!.best[k])] }])),
-        predictions: preds as Prediction[], flags, conflictsResolved: j.merged.lost,
+        predictions: preds as Prediction[], flags, conflictsResolved: j.merged.lost, ...(heldRows.length && { chanceMoves: heldRows }),
         benefitCheck: g && { kept: g.kept, dropped: g.dropped, evaluated: g.evaluated },
         ...(jd && { downRisk: { current: downJson(jd.current), recommended: downJson(jd.recommended) } }),
         ...(jc && { chance: jc.map(x => (Array.isArray(x) ? (mode === 'moc' ? { byCycle: clearByCycle(x) } : { medianPoints: median(x.map(s => s.points ?? NaN)) }) : x)) }),
