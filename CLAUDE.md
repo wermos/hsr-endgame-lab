@@ -17,8 +17,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-09)
-- Engine: NouSR abc96c0 (= 5335048 re-signed as d7bbe46, plus a32755f: the kernel id renamed to the re-signed vendor commit d782c9b,
-  no number moved; plus the setting-mc merge: crits and enemies' targets of allies drawn in the opt-in Monte Carlo, EV path unchanged, ledger 162; Punchline and Certified Banger reach Fribbels uncapped: the game has no cap, Fribbels' UI sliders clamped them at 100 / 200 (ledger 160); Tengoku@Livestream counts only the wearer's own Skill Points and restarts at an inserted follow-up, settled from recordings (ledgers 158, 159); Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
+- Engine: NouSR a835bf7 (= 5335048 re-signed as d7bbe46, plus a32755f: the kernel id renamed to the re-signed vendor commit d782c9b,
+  no number moved; plus the setting-mc merge abc96c0: crits and enemies' targets of allies drawn in the opt-in Monte Carlo, EV path
+  unchanged, ledger 162; plus a835bf7 (= 08c6551 signed): the Decaying Shadow's Imprisonment of allies, drawn in the Monte Carlo
+  (`--random-draw ally-cc`), EV run unchanged (ledger 162); Punchline and Certified Banger reach Fribbels uncapped: the game has no cap, Fribbels' UI sliders clamped them at 100 / 200 (ledger 160); Tengoku@Livestream counts only the wearer's own Skill Points and restarts at an inserted follow-up, settled from recordings (ledgers 158, 159); Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
   Anaxa's implants (155); Anaxa's implanted Weaknesses count for toughness (ledger 149); SW LV.999's Technique box at every wave
   entry (148); policy quantity `acted_this_turn`, Monte Carlo draws the Top Loot Box effect (ledger 144); opt-in Monte Carlo over random enemy targets `nousr run --random <n>`, EV path unchanged (ledger 140); hoolay-gaps: Moon Rage pack timer, the MoC period's Laughter / +5 Punchline for every team, Aha keeps
   its gauge at the MoC wave change (ledgers 135-137); Phainon Low / Info triage PH-L (134); memosprite kill energy (125), light

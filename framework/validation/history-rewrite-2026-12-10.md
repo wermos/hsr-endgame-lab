@@ -22,7 +22,8 @@ Every commit of the user's own (committer wermos) is SSH-signed (ED25519, the us
 (NouSR -> vendor, main -> NouSR), so every old checkout still resolves. Branches `gap-measure-engine` / `gap-measure-stage`
 (main and NouSR, unmerged measurement work) were moved onto the signed history the same way. The Starward setting-check job (main branch
 `claude/compassionate-franklin-8d5e7a`, NouSR `setting-mc`, made on the old history) was rebased onto the signed history,
-signed and merged the same day (main 02034f8, NouSR abc96c0).
+signed and merged the same day (main 02034f8, NouSR abc96c0); its later commits (J1-b status and rewrite, banked nodes, J1-c,
+the Decaying Shadow's Imprisonment) were cherry-picked and signed the same way (main up to 32f1040, NouSR a835bf7).
 
 ## Old -> new hashes
 A hash cited in the ledger, a doc or a result file before this date is in the left column.
@@ -300,6 +301,17 @@ A hash cited in the ledger, a doc or a result file before this date is in the le
 | a0ffab390c (branch claude/compassionate-franklin-8d5e7a) | fe78b62 | optimizer: design options for Starward's setting choice (relics per setting, Monte Carlo che |
 | a41e35df5b (same branch) | 7b7bf0e | optimizer: Starward setting check by chance (fair rule) on NouSR 010f4d4; Node 1 J1-b build |
 | (merge, new) | 02034f8 | merge(starward-setting-check): Starward setting check by chance (fair rule), Node 1 J1-b bu |
+| f3f010d (branch claude/compassionate-franklin-8d5e7a) | 1c7c5f9 | validation: J1-b status on export 2026-12-10T11-57-15 (Rin's Eagle Body 22906; Sparkle's m |
+| 06f0519 (branch claude/compassionate-franklin-8d5e7a) | 88b8e9c | validation: J1-b rewritten with legal relics (cleared MoC nodes' relics are locked); level |
+| 2e5b3ae (branch claude/compassionate-franklin-8d5e7a) | 9795377 | optimizer: Starward --banked team@node (MoC): cleared nodes pinned, their relics locked fo |
+| ceff226 (branch claude/compassionate-franklin-8d5e7a) | 0a62286 | optimizer: Starward chance search for MoC picks EV can't rank, revert pass; Node 1 J1-c (R |
+| 361ae4b (branch claude/compassionate-franklin-8d5e7a) | ec24564 | validation: MoC 1036 Node 1 cleared in 0 Cycles Used in game (J1-c gear); Starward 0 + 1 + |
+| b4025b0 (branch claude/compassionate-franklin-8d5e7a) | db19d1b | validation: MoC 1036 Node 1 0-cycle clear took 2 attempts (1st lost Archer and RMC); J1-c  |
+| 118f8af (branch claude/compassionate-franklin-8d5e7a) | 7b9e46d | validation: MoC 1036 Node 1 cleared gear is J1-c + Archer's Body 30918 (CRIT DMG), Sparkle |
+| 3199959 (branch claude/compassionate-franklin-8d5e7a) | c9e27b7 | validation: MoC 1036 Node 1 attempts are decided by a second Mem's Support on Archer in wa |
+| 4b16bdd (branch claude/compassionate-franklin-8d5e7a) | 9eebc2e | validation: Node 1 restart signal from the second Mem's Support timing (84-115 AV into wav |
+| 1633186 (branch claude/compassionate-franklin-8d5e7a) | f491214 | validation: MoC 1036 Node 1 needs Archer's SPD Feet (ATK% Feet 1.3% vs 44.1%); Imprisonmen |
+| 5267831 (branch claude/compassionate-franklin-8d5e7a) | 32f1040 | optimizer: Starward draws the Decaying Shadow's Imprisonment (NouSR 08c6551); MoC 1036 Nod |
 
 ### NouSR (wermos/nousr)
 | before | signed | subject |
@@ -516,6 +528,7 @@ A hash cited in the ledger, a doc or a result file before this date is in the le
 | 010f4d4a9e (branch setting-mc) | 6d12a95c2d | feat(random): crits and enemy targets of allies drawn in the Monte Carlo option; <key>.ult |
 | (new) | a32755fe29 | kernel: KERNEL_ID names the re-signed vendor commit d782c9b (was 07459b8, same tree) |
 | (merge, new) | abc96c05fc | merge(setting-mc): crits and enemy targets of allies drawn in the Monte Carlo option (Sta |
+| 08c6551858 (branch setting-mc) | a835bf7479 | feat(random): enemy Imprisonment of allies drawn (--random-draw ally-cc); Decaying Shadow' |
 
 ### Vendor fork (wermos/hsr-optimizer)
 | before | signed | subject |
