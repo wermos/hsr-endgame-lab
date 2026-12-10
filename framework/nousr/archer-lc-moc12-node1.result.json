@@ -4,12 +4,12 @@
   "game_version": "4.7",
   "generator": {
     "nousr": "0.0.0",
-    "nousr_commit": "53350487e1e2f16ff2ff34a9778bca16ba2138e2",
+    "nousr_commit": "010f4d4a9e02f5a48d9da0f72d523196e1dae359",
     "kernel": "fribbels/hsr-optimizer@07459b8"
   },
   "scenario": {
     "path": "..\\..\\framework\\nousr\\archer-lc-moc12-node1.scenario.json",
-    "sha256": "11618f000c6ce5d21820d6e18d33fc87feadd839eece6e58891b481514e955d0",
+    "sha256": "9c4aa46bce5ee8567608e440e72185fc8d1faf9df97aab7c6de4071351d56e7b",
     "account_sha256": "5a185c63d58ef460cd6fee9cf93cfc1bdd65433cc08620ac99d854581ecca7b6",
     "content": {
       "$schema": "../../tools/nousr/schema/scenario.schema.json",
@@ -120,6 +120,10 @@
                 {
                   "what": "archer.circuit",
                   "is": true
+                },
+                {
+                  "what": "sparkle.ultimates_this_wave",
+                  "max": 0
                 }
               ]
             },
@@ -296,6 +300,10 @@
                 {
                   "what": "archer.circuit",
                   "is": true
+                },
+                {
+                  "what": "sparkle.ultimates_this_wave",
+                  "max": 0
                 }
               ]
             },
@@ -1830,11 +1838,11 @@
         "cycles": 30,
         "action_value": 3050
       },
-      "total": 18979784.390735053,
+      "total": 16738766.925096966,
       "unattributed": 6148.042542538951,
       "per_cycle": [
-        18978292.728923198,
-        1491.6618118544134,
+        16738766.925096966,
+        0,
         0,
         0,
         0,
@@ -1867,25 +1875,25 @@
       "by_member": [
         {
           "member": "archer",
-          "damage": 18517315.46488029,
-          "share": 0.9756336048748523,
+          "damage": 16319291.379941924,
+          "share": 0.9749398777680506,
           "actions": {
             "basic": 0,
-            "skill": 33,
-            "ultimate": 5,
+            "skill": 29,
+            "ultimate": 4,
             "follow_up": 9
           },
           "by_ability": {
             "FUA": 973152.3307529608,
-            "SKILL": 13086007.862289853,
-            "UNIQUE": 1186328.237169822,
-            "ULT": 3271827.0346676563
+            "SKILL": 11665337.605123684,
+            "UNIQUE": 964360.8227211286,
+            "ULT": 2716440.62134415
           }
         },
         {
           "member": "rin",
-          "damage": 375739.03103127226,
-          "share": 0.019796801865393614,
+          "damage": 334237.3121434181,
+          "share": 0.019967857467582364,
           "actions": {
             "basic": 3,
             "skill": 0,
@@ -1893,32 +1901,30 @@
             "follow_up": 4
           },
           "by_ability": {
-            "UNIQUE": 226084.69131688873,
+            "UNIQUE": 186445.41262612262,
             "BASIC": 36912.798284383236,
-            "ULT": 112741.54143000033
+            "ULT": 110879.10123291223
           }
         },
         {
           "member": "sparkle",
-          "damage": 1491.6618118544134,
-          "share": 0.00007859213683073057,
+          "damage": 0,
+          "share": 0,
           "actions": {
-            "basic": 1,
+            "basic": 0,
             "skill": 5,
-            "ultimate": 4,
+            "ultimate": 3,
             "follow_up": 0
           },
-          "by_ability": {
-            "BASIC": 1491.6618118544134
-          }
+          "by_ability": {}
         },
         {
           "member": "rmc",
           "damage": 85238.2330116293,
-          "share": 0.004491001122923092,
+          "share": 0.005092264764367374,
           "actions": {
             "basic": 2,
-            "skill": 6,
+            "skill": 5,
             "ultimate": 1,
             "follow_up": 0
           },
@@ -1932,23 +1938,23 @@
       "downed": [
         {
           "member": "rmc",
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1
         },
         {
           "member": "rin",
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1
         },
         {
           "member": "archer",
-          "at": 284.0298218729471,
+          "at": 270.35476442882714,
           "cycle": 1
         },
         {
           "member": "sparkle",
-          "at": 321.90860975173496,
-          "cycle": 2
+          "at": 270.35476442882714,
+          "cycle": 1
         }
       ],
       "objectives": {
@@ -1994,7 +2000,7 @@
             "name": "borisin-warhead-hoolay-2034010",
             "wave": 2,
             "max_hp": 6241196,
-            "hp": 1892533.4287631118,
+            "hp": 4366630.150581505,
             "phase": 2
           },
           {
@@ -2002,12 +2008,11 @@
             "name": "sableclaw-wolftrooper-203201003",
             "wave": 2,
             "max_hp": 453905,
-            "hp": 0,
-            "defeated_at": 246.1510339941592,
+            "hp": 84017.62667520178,
             "summoner": "enemy3"
           }
         ],
-        "overkill": 697366.2718772803,
+        "overkill": 852103.9408816745,
         "big_help": false
       },
       "actions": [
@@ -2479,13 +2484,13 @@
           "serial": 34,
           "at": 134.47139820051288,
           "cycle": 1,
-          "actor": "sparkle",
-          "action": "ultimate",
-          "kind": "ultimate",
-          "damage": 0,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 450664.7631604788,
           "sp_before": 5,
-          "sp_after": 11,
-          "expected_enemies_hit": 0,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy2"
         },
@@ -2493,12 +2498,12 @@
           "serial": 35,
           "at": 134.47139820051288,
           "cycle": 1,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 450664.7631604788,
-          "sp_before": 11,
-          "sp_after": 11,
+          "actor": "rin",
+          "action": "joint_follow_up",
+          "kind": "follow_up",
+          "damage": 214041.83984137612,
+          "sp_before": 5,
+          "sp_after": 9,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy2"
@@ -2511,8 +2516,8 @@
           "action": "skill",
           "kind": "skill",
           "damage": 450664.7631604788,
-          "sp_before": 11,
-          "sp_after": 9,
+          "sp_before": 9,
+          "sp_after": 7,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy2"
@@ -2521,13 +2526,13 @@
           "serial": 37,
           "at": 134.47139820051288,
           "cycle": 1,
-          "actor": "rmc",
+          "actor": "sparkle",
           "action": "ultimate",
           "kind": "ultimate",
-          "damage": 20945.38421667595,
-          "sp_before": 9,
-          "sp_after": 9,
-          "expected_enemies_hit": 1,
+          "damage": 0,
+          "sp_before": 7,
+          "sp_after": 11,
+          "expected_enemies_hit": 0,
           "debuffed": {},
           "target": "enemy3"
         },
@@ -2535,14 +2540,13 @@
           "serial": 38,
           "at": 134.47139820051288,
           "cycle": 1,
-          "actor": "rmc.mem",
-          "owner": "rmc",
-          "action": "lemme_help_you",
-          "kind": "skill",
-          "damage": 0,
-          "sp_before": 9,
-          "sp_after": 9,
-          "expected_enemies_hit": 0,
+          "actor": "rmc",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 20945.38421667595,
+          "sp_before": 11,
+          "sp_after": 11,
+          "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
         },
@@ -2550,13 +2554,14 @@
           "serial": 39,
           "at": 134.47139820051288,
           "cycle": 1,
-          "actor": "archer",
-          "action": "skill",
+          "actor": "rmc.mem",
+          "owner": "rmc",
+          "action": "lemme_help_you",
           "kind": "skill",
-          "damage": 242146.27030766572,
-          "sp_before": 9,
-          "sp_after": 7,
-          "expected_enemies_hit": 1,
+          "damage": 0,
+          "sp_before": 11,
+          "sp_after": 11,
+          "expected_enemies_hit": 0,
           "debuffed": {},
           "target": "enemy3"
         },
@@ -2567,9 +2572,9 @@
           "actor": "archer",
           "action": "skill",
           "kind": "skill",
-          "damage": 371442.4480207656,
-          "sp_before": 7,
-          "sp_after": 5,
+          "damage": 242146.27030766572,
+          "sp_before": 11,
+          "sp_after": 9,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
@@ -2581,9 +2586,9 @@
           "actor": "archer",
           "action": "skill",
           "kind": "skill",
-          "damage": 500738.6257338653,
-          "sp_before": 5,
-          "sp_after": 5,
+          "damage": 371442.4480207656,
+          "sp_before": 9,
+          "sp_after": 7,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
@@ -2592,13 +2597,13 @@
           "serial": 42,
           "at": 134.47139820051288,
           "cycle": 1,
-          "actor": "rin",
-          "action": "joint_follow_up",
-          "kind": "follow_up",
-          "damage": 475648.5329808358,
-          "sp_before": 5,
-          "sp_after": 9,
-          "expected_enemies_hit": 2,
+          "actor": "archer",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 500738.6257338653,
+          "sp_before": 7,
+          "sp_after": 7,
+          "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
         },
@@ -2610,8 +2615,8 @@
           "action": "ultimate",
           "kind": "ultimate",
           "damage": 672628.528632405,
-          "sp_before": 9,
-          "sp_after": 9,
+          "sp_before": 7,
+          "sp_after": 7,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
@@ -2624,8 +2629,8 @@
           "action": "skill",
           "kind": "skill",
           "damage": 500738.6257338653,
-          "sp_before": 9,
-          "sp_after": 7,
+          "sp_before": 7,
+          "sp_after": 5,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
@@ -2638,15 +2643,15 @@
           "action": "skill",
           "kind": "skill",
           "damage": 500738.6257338653,
-          "sp_before": 7,
-          "sp_after": 5,
+          "sp_before": 5,
+          "sp_after": 3,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
         },
         {
           "serial": 46,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "sparkle",
           "action": "skill",
@@ -2660,7 +2665,7 @@
         },
         {
           "serial": 47,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2674,12 +2679,12 @@
         },
         {
           "serial": 48,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "rin",
           "action": "ultimate",
           "kind": "ultimate",
-          "damage": 112741.54143000033,
+          "damage": 110879.10123291223,
           "sp_before": 3,
           "sp_after": 4,
           "expected_enemies_hit": 2,
@@ -2691,7 +2696,7 @@
         },
         {
           "serial": 49,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "archer",
           "action": "talent_follow_up",
@@ -2705,7 +2710,7 @@
         },
         {
           "serial": 50,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2719,7 +2724,7 @@
         },
         {
           "serial": 51,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2733,7 +2738,7 @@
         },
         {
           "serial": 52,
-          "at": 191.45080421767938,
+          "at": 177.7757467735594,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2747,7 +2752,7 @@
         },
         {
           "serial": 53,
-          "at": 195.62150807868352,
+          "at": 180.94548170792254,
           "cycle": 1,
           "actor": "rin",
           "action": "basic",
@@ -2761,7 +2766,7 @@
         },
         {
           "serial": 54,
-          "at": 195.62150807868352,
+          "at": 180.94548170792254,
           "cycle": 1,
           "actor": "archer",
           "action": "talent_follow_up",
@@ -2775,7 +2780,7 @@
         },
         {
           "serial": 55,
-          "at": 205.33709010174425,
+          "at": 188.32932404544871,
           "cycle": 1,
           "actor": "rmc",
           "action": "enhanced_basic",
@@ -2832,7 +2837,7 @@
         },
         {
           "serial": 59,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "sparkle",
           "action": "skill",
@@ -2846,12 +2851,12 @@
         },
         {
           "serial": 60,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
           "kind": "skill",
-          "damage": 279399.5426626913,
+          "damage": 242146.27030766572,
           "sp_before": 10,
           "sp_after": 8,
           "expected_enemies_hit": 1,
@@ -2860,7 +2865,7 @@
         },
         {
           "serial": 61,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2874,7 +2879,7 @@
         },
         {
           "serial": 62,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2888,7 +2893,7 @@
         },
         {
           "serial": 63,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2902,7 +2907,7 @@
         },
         {
           "serial": 64,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "archer",
           "action": "skill",
@@ -2916,7 +2921,7 @@
         },
         {
           "serial": 65,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "rin",
           "action": "joint_follow_up",
@@ -2930,7 +2935,7 @@
         },
         {
           "serial": 66,
-          "at": 246.1510339941592,
+          "at": 232.47597655003923,
           "cycle": 1,
           "actor": "archer",
           "action": "talent_follow_up",
@@ -2938,119 +2943,6 @@
           "damage": 134525.70572648096,
           "sp_before": 6,
           "sp_after": 7,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 67,
-          "at": 246.1510339941592,
-          "cycle": 1,
-          "actor": "rmc.mem",
-          "owner": "rmc",
-          "action": "lemme_help_you",
-          "kind": "skill",
-          "damage": 0,
-          "sp_before": 7,
-          "sp_after": 7,
-          "expected_enemies_hit": 0,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 68,
-          "at": 246.1510339941592,
-          "cycle": 1,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 199939.10879646224,
-          "sp_before": 7,
-          "sp_after": 5,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 69,
-          "at": 246.1510339941592,
-          "cycle": 1,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 316671.2187215211,
-          "sp_before": 5,
-          "sp_after": 3,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 70,
-          "at": 246.1510339941592,
-          "cycle": 1,
-          "actor": "archer",
-          "action": "ultimate",
-          "kind": "ultimate",
-          "damage": 555386.4133235062,
-          "sp_before": 3,
-          "sp_after": 3,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 71,
-          "at": 246.1510339941592,
-          "cycle": 1,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 433403.32864658,
-          "sp_before": 3,
-          "sp_after": 3,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 72,
-          "at": 246.1510339941592,
-          "cycle": 1,
-          "actor": "archer",
-          "action": "skill",
-          "kind": "skill",
-          "damage": 433403.32864658,
-          "sp_before": 3,
-          "sp_after": 1,
-          "expected_enemies_hit": 1,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 73,
-          "at": 284.4713982005129,
-          "cycle": 2,
-          "actor": "sparkle",
-          "action": "ultimate",
-          "kind": "ultimate",
-          "damage": 0,
-          "sp_before": 1,
-          "sp_after": 7,
-          "expected_enemies_hit": 0,
-          "debuffed": {},
-          "target": "enemy3"
-        },
-        {
-          "serial": 74,
-          "at": 289.45538256720573,
-          "cycle": 2,
-          "actor": "sparkle",
-          "action": "basic",
-          "kind": "basic",
-          "damage": 1491.6618118544134,
-          "sp_before": 7,
-          "sp_after": 8,
           "expected_enemies_hit": 1,
           "debuffed": {},
           "target": "enemy3"
@@ -3064,7 +2956,7 @@
       {
         "team": "archer_rmc_p46_hell",
         "enemy_count": 3,
-        "ratio": 0.8600313744940852
+        "ratio": 0.7584841023249237
       }
     ]
   },

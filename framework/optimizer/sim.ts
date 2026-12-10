@@ -2,7 +2,8 @@
  * The judge: NouSR's `runTeam` on scenarios held in memory, with members' relics replaced (no scenario file is written).
  * Runs in worker threads, one Fribbels kernel per worker; one task = one team build at one enemy count.
  * Only public functions of NouSR's run API are used (loadScenarioFile, buildBattleSetup + Battle = runTeam), plus its death-risk
- * recorder and replay for the down-risk column (downrisk.ts).
+ * recorder and replay for the down-risk column (downrisk.ts), and its Monte Carlo option (`BattleSetup.random`) for the setting check
+ * by chance (value-rules.ts `chanceToBeat`).
  */
 import { readFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
@@ -26,6 +27,7 @@ import type { ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
 import type { DownRiskOptions, RunDownRisk } from './downrisk'
+import type { SeedOutcome } from './value-rules'
 import { cycleEndAV, PF_PRICE_BAR, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
 
 export interface ScenarioOverrides {
@@ -177,7 +179,16 @@ export interface TeamRef { scenarioPath: string, teamId: string, overrides: Scen
  * One run: team `team` (index into the roster) with these members' relics replaced, against `count` enemies. `deathRisk`: also
  * replay the run with random enemy targets (downrisk.ts; the run's own numbers do not change; part of the sim cache key).
  */
-export interface SimTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: DownRiskOptions }
+export interface SimTask {
+  id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: DownRiskOptions
+  /**
+   * Also play the run once per seed `baseSeed` .. `baseSeed + seeds - 1` with NouSR's Monte Carlo option (random enemy targets; with
+   * `crits` / `allyTargets` also crits and the enemies' targets of allies), for the setting check by chance (value-rules.ts). The
+   * expected-value result is unchanged; part of the sim cache key.
+   */
+  monteCarlo?: MonteCarloTask
+}
+export interface MonteCarloTask { seeds: number, baseSeed: number, crits: boolean, allyTargets: boolean }
 export interface SimOut {
   id: number
   total: number
@@ -192,7 +203,18 @@ export interface SimOut {
   stage?: StageOutcome & { cost: number, avCost: number, points?: number, stars?: number, max?: number, limitAV?: number, mode?: string }
   /** With `SimTask.deathRisk`: the replay's summary (downrisk.ts). */
   deathRisk?: RunDownRisk
+  /** With `SimTask.monteCarlo`: each seed's outcome, in seed order (a seed that throws has `error`). */
+  monteCarlo?: SeedOutcome[]
   error?: string
+}
+
+/** One seeded battle's outcome (`SimTask.monteCarlo`). */
+function seedOutcome(r: BattleResult): SeedOutcome {
+  const o = stageOutcome(r)
+  return {
+    cleared: o?.cleared ?? false, ...(o?.cycle !== undefined && { cycle: o.cycle }), ...(o?.clearedAt !== undefined && { clearedAt: o.clearedAt }),
+    ...(r.stage?.score && { points: r.stage.score.points }), downed: r.downed.length,
+  }
 }
 
 /** The replay of a recorded run, summed up for downrisk.ts (NouSR deathRisk.ts `simulateDeathRisk`). */
@@ -215,7 +237,8 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
   const t: Team = { ...team, members: team.members.map(m => (task.relics[m.key] ? { ...m, relics: task.relics[m.key] } : m)) }
   try {
     // = NouSR's runTeam, with the death-risk recorder attached before the battle runs when asked (it only listens).
-    const battle = new Battle(buildBattleSetup(sc, t, task.count, { kernel }))
+    const setup = buildBattleSetup(sc, t, task.count, { kernel })
+    const battle = new Battle(setup)
     const recorder = task.deathRisk ? new DeathRiskRecorder(battle) : undefined
     const r = battle.run()
     const o = stageOutcome(r)
@@ -228,10 +251,23 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
         ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }),
       }) } }),
       ...(recorder && { deathRisk: downRiskOf(recorder.trace(), task.deathRisk!) }),
+      ...(task.monteCarlo && { monteCarlo: seededRuns(setup, task.monteCarlo) }),
     }
   } catch (e) {
     return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
   }
+}
+
+/** The seeded battles of `SimTask.monteCarlo` (NouSR `BattleSetup.random`; the setup is reused, as NouSR's runMonteCarlo does). */
+function seededRuns(setup: ReturnType<typeof buildBattleSetup>, mc: MonteCarloTask): SeedOutcome[] {
+  if (!(Number.isInteger(mc.seeds) && mc.seeds >= 1 && Number.isInteger(mc.baseSeed))) throw new Error(`monteCarlo: a whole number of seeds >= 1 and a whole base seed; got ${mc.seeds} / ${mc.baseSeed}`)
+  return Array.from({ length: mc.seeds }, (_, i) => {
+    try {
+      return seedOutcome(new Battle({ ...setup, random: { seed: mc.baseSeed + i, ...(mc.crits && { crits: true }), ...(mc.allyTargets && { allyTargets: true }) } }).run())
+    } catch (e) {
+      return { cleared: false, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 200) }
+    }
+  })
 }
 
 /**

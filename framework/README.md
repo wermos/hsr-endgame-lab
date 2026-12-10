@@ -87,9 +87,24 @@ nodes' points, not the 3-node total. Relic moves inside an unchanged team are ju
 (mean gain > k x SE over the paired scales, `--noise-k`, plus the 1% floor), not by the level-bias bar. Ranges combine the node
 bars the same way (centred, half-widths in quadrature). Cycles are always NouSR's (`clear_cycle`); since a MoC wave change restarts the cycle as a fresh 150 AV, the "AV short
 of 12" gap is measured per wave from NouSR's wave clears (`cycleSegments`), never from the elapsed AV on one grid (review F-03).
-Each node setting picked at enemy HP x1 is checked against the runner-up at the benefit check's HP scales and reported as
-"PREFERRED" or "within steps (no preference)" (step (0b), `value-rules.ts` `settingPreference`, review F-08; `--no-setting-check`
-skips it).
+**Setting check by chance (user 2026-12-10; `optimizer/setting-choice-design-2026-12.md`, options 1b + 2b / V2):** a node setting
+picked at enemy HP x1 that is not the default (the scenario's own kit options, base policy, at the pick's stage buff) replaces the
+default only when ONE ATTEMPT of it beats the default's result with a chance whose 95% (Wilson) lower bound is at least
+`--min-chance` (0.2) AND more often than the default's own attempts do (the fair version, user 2026-12-10: the default's seeds are
+scored on the same event, and the difference must be above 0 at its Newcombe 95% lower bound; without it a pick passed while the
+default reached the same result by luck as often, Elation n1 31.5% vs 32.5%). The chance comes from `--mc-seeds` (200) seeded runs at the stage's own HP with NouSR's Monte Carlo option:
+enemy targets, crits and the enemies' targets of allies drawn (NouSR DESIGN.md "Crits and enemy targets drawn"). MoC: an attempt
+beats the default when it clears in fewer cycles than the default's expected-value clear (any clear when the default does not
+clear); PF / AS: at least `--gate-min` (1%) more points than the median of the default's own seeds. The default stays in the report
+as the fallback, with the chance after `--attempts` (3) tries, P_R = 1 - (1 - p)^R, and the expected banked result
+P_R x pick + (1 - P_R) x default (`value-rules.ts` `chanceToBeat`, `chancePreferred`, `newcombe`, `expectedBanked`). R is reported
+only; the verdict reads p_min and the difference. It runs in step (0b) on current builds and in
+step (2), where relics are searched for both the x1 pick and its default (1b) and every setting is run on both searched builds: the
+best (setting, build) pair is played if it is the default's, else checked by chance against the default's best pair. Pricing stays
+expected value: rosters and the relic search use the chosen setting's EV run. Each joint roster also prints the chance per attempt
+of its recommended build per node (MoC: P(clear by game cycle k); PF / AS: median and 5-95% points), shown, never priced.
+`--no-setting-check` skips the check (picks kept unchecked; not for recommendations). Before 2026-12-10 the check compared the EV
+runs at enemy HP x0.96 / 0.98 / 1.02 / 1.04 (`settingPreference`, review F-08 / PV-1); the HP scales stay in the relic benefit check.
 **Policy variants (`optimizer/policy-variants.json`, `policy-variants.ts`; ledger 80, 82 / 84):** the same team may play
 differently per node. A variant is a named list of edits to the team's scenario `policy` array (`insert` before / after a rule,
 `remove`, `replace`, `when` = replace a rule's conditions, `condition` = set or drop one condition by `what`), rules addressed by
@@ -98,8 +113,9 @@ team searches; `base` (the scenario as is) always comes first. They multiply the
 `policy=<name>`), go through the setting check, the relic search and the joint step, and the run JSON keeps their edits
 (`policyVariants`) so `--upgrade` / `--recon` / `--farm` re-read them. The edits are part of the sim-cache key; base adds no
 override, so editing the variants file keeps base entries valid (a rebuilt bundle starts a new cache file anyway). A variant replaces
-the default (the scenario's own kit options, base policy) only when it beats the default under the setting check on the gate scales
-without x1, in step 0 and again on the optimized build (review PV-1); a setting switch carries the node's bar in the roster verdict
+the default (the scenario's own kit options, base policy) only when it passes the setting check by chance, in step 0 and again on
+the optimized builds (review PV-1); a policy condition can count a member's Ultimates in the current wave
+(`<key>.ultimates_this_wave`, NouSR 2026-12-10), so "one Ultimate in wave 1" holds when energy comes early in a seeded run; a setting switch carries the node's bar in the roster verdict
 (PV-2); roster headers and the JSON report print a chosen variant's rules in words (PV-5). The probes' exact policies:
 `optimizer/fixtures/policy-probes.json`. Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
 Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_dhpt` / `herta_anaxa` `sp_reserve` (Anaxa's Skill

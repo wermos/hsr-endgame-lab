@@ -35,7 +35,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
-  re-run after EA-8, still 0). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
+  re-run after EA-8, still 0). New (2026-12-10, ledger 162): the same play on Starward's searched relics (Rin's 4 Eagle pieces from
+  Anaxa / Silver Wolf + 3 Sparkle pieces) reaches 0 Cycles Used in ~30% of attempts vs 8.5% on P46's gear: test plan J1-b (J1 kept). Banked in game: Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
   shares Sparkle with Node 1): 0 + 1 + 10 = 11, full stars. Test plan Session J.
 - Starward 2026-12-10 on NouSR 5335048 + export 2026-12-10T02-04-25 (chain11, ledger 161; Starward only, user): MoC banked
   (0 + 1 + 10 = 11; generic search 17); PF The Herta / Anaxa / Tribbie / DHPT, Archer + RMC, Elation 99,000 (P(no down) 67%; Archer +
@@ -87,6 +88,12 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   kit first for SW); not for the current period. Due at the next reset (`new-reset.md` section 5).
 - Down-risk column (2026-12-09): Starward prints P(down) per node and P(no down) per roster (`framework/optimizer/downrisk.ts`,
   2,000 random-target replays per node, ledger 151); shown only, never priced.
+- Setting choice (2026-12-10; ledger 162, `framework/optimizer/setting-choice-design-2026-12.md`): Starward searches relics for both
+  the x1 pick and its default and compares the best (setting, build) pairs (1b); a non-default setting is played when one attempt
+  beats the default's result with a 95%-lower-bound chance >= 0.2 AND more often than the default's own attempts (the fair version,
+  user 2026-12-10: Newcombe lower bound of the difference > 0), from 200 seeded runs at the stage's own HP with enemy targets, crits
+  and the enemies' targets of allies drawn; the default stays the fallback, chance after 3 attempts and expected banked result
+  reported only (2b / V2; `--min-chance`, `--attempts`, `--mc-seeds`). Replaces the HP-scale setting check; pricing stays EV.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
