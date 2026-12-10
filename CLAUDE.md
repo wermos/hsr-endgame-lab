@@ -39,7 +39,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   re-run after EA-8, still 0). New (2026-12-10, ledger 162): with Rin in a 4-piece Eagle of Twilight Line from relics no
   cleared node uses (22906 / 8183 / 6240 / 8139) the same play reaches 0 Cycles Used in ~29% of attempts vs 13% on J1's gear
   (1,000 runs each): test plan J1-b (J1 kept). J1-c (Starward's chance search): J1-b + Rin's Rope 7871 (ERR) 38.9%; the Eagle advance
-  carries it, Sparkle's SPD buys nothing (wave 2 restarts the cycle; test plan "Why it works"). Relics of a cleared MoC node can't move to another node (user: it resets that node). **Banked in game: Node 1 = 0 (2026-12-10, J1-c gear with Sparkle on 3342 / 24358; Starward 34 remaining, new record)**, Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
+  carries it, Sparkle's SPD buys nothing (wave 2 restarts the cycle; test plan "Why it works"). Relics of a cleared MoC node can't move to another node (user: it resets that node). **Banked in game: Node 1 = 0 (2026-12-10, J1-c gear + Archer's Body 30918 + Sparkle's Head 3342, sim 44.1% per attempt; Starward 34 remaining, new record)**, Node 2 = 1 (Elation), Node 3 = 10 (The Herta / Anaxa / Tribbie / DHPT, J3; the Phainon n3 runs were tests, his team
   shares Sparkle with Node 1): 0 + 1 + 10 = 11, full stars. Test plan Session J.
 - Starward 2026-12-10 on NouSR 5335048 + export 2026-12-10T02-04-25 (chain11, ledger 161; Starward only, user): MoC banked
   (0 + 1 + 10 = 11; generic search 17); PF The Herta / Anaxa / Tribbie / DHPT, Archer + RMC, Elation 99,000 (P(no down) 67%; Archer +

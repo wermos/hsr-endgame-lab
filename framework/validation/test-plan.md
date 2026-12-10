@@ -20,7 +20,8 @@ ledger 139) changed no PF or AS number and no roster. P46 (Session J) does not m
 ---
 
 ## Session J: Memory of Chaos 1036, Node 1 (prediction P46). Full stars are possible.
-**✅ CLEARED 2026-12-10: Node 1 in 0 Cycles Used, on J1-c's gear with Sparkle kept on 3342 / 24358 (the sim: 35.7% per attempt).
+**✅ CLEARED 2026-12-10: Node 1 in 0 Cycles Used, on J1-c's gear with Archer on a new Body 30918 (CRIT DMG) and Sparkle on Head 3342, Rope 3279 kept
+(export 2026-12-10T15-04-26, taken after the clear; the sim: **44.1% per attempt**, table J1-c).
 Starward 0 + 1 + 10 = 11 cycles, 34 remaining, full stars (screenshot; ledger 162).** **2 attempts** (OP3): the 1st lost Archer and RMC (downed), the 2nd was clean. No recording. The user saw the J1-c
 mechanism: Rin's Ultimate inside Archer's wave-2 opening chain, her Basic ATK before Sparkle's first wave-2 turn.
 The video items below (ST3, MR6) stay open for any Node 1 recording.
@@ -146,6 +147,9 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
 | **J1-c: J1-b + Rin's Rope 7871; Sparkle, RMC, Archer as J1** | **389/1000 = 38.9% (35.9-42.0%)** | 77% | 91% | ~2.6 |
 | J1-c + Sparkle's 2 free moves (3342, 24358: SPD 173; the EV search's pick) | 357/1000 = 35.7% (32.8-38.7%) | | | |
 | J1-c + Sparkle's Rope 24358 only | 368/1000 = 36.8% | | | |
+| **The cleared gear (export 15-04): J1-c + Archer's Body 30918 + Sparkle's Head 3342 (Rope 3279 kept)** | **441/1000 = 44.1% (41.1-47.2%)** | 83% | 95% | ~2.3 |
+| The same with Archer's old Body 28470 | 367/1000 = 36.7% | | | |
+| The same with Body 30918 and Sparkle's Rope 24358 | 450/1000 = 45.0% | | | |
 | Rope 7871 without the Eagle 4-piece (Rin's J1 pieces) | 161/1000 = 16.1% | | | |
 | Eagle Head / Hands / Feet with Rin's J1 Body (2-piece only), Rope 27793 / 7871 | 13.2% / 16.5% | | | |
 
@@ -158,6 +162,12 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
    - Sparkle, RMC, Archer: J1's gear (Sparkle's Rope 3279: her SPD 160 is enough, below).
    - **User, 2026-12-10: playing J1-c with Sparkle kept on 3342 / 24358 (SPD 173): 35.7%.** Against 38.9% the difference is 3.2
      points (95% -1.0 to +7.4): at most a few points, maybe none.
+   - **User, 2026-12-10 (export 15-04): Archer's new Body 30918** (Genius, +15, main CRIT Rate; HP 42, HP% 12.0%, Break Effect 5.1%,
+     CRIT DMG 16.8%) replaces 28470 (main CRIT Rate; DEF 33, ATK% 15.1%, SPD 2, DEF% 4.3%), and Sparkle kept Rope 3279 (only her
+     Head moved to 3342). Same seeds: **44.1% vs 36.7% with the old Body, +7.4 points (95% +3.1 to +11.7)**. Archer loses 2 SPD,
+     which costs nothing (wave 2 restarts the cycle). The expected-value damage is the same (22.23M vs 22.21M): the gain is in
+     the drawn crits (more attempts finish the boss inside the window), seed by seed not decoded. Sparkle's Rope 24358 instead of
+     3279: 45.0%, +0.9 points (95% -3.5 to +5.2): no reason to swap (`.work/scenarios/node1-clear-gear.scenario.json`).
 2. Technique, Mem's Support and play: J1-b steps 2 and 3 (J1's play order exactly).
 3. **What to watch:** Rin's **Ultimate inside Archer's wave-2 opening chain** (~134 AV, the sim's expected-value run), then her
    Basic ATK at ~164 AV (the Eagle advance), before Sparkle's first wave-2 turn (~178 AV), which should open with Skill Points at
@@ -184,8 +194,8 @@ attempts and draws as the J1-b table (`.work/scenarios/node1-rope7871.scenario.j
   paper, but 173 + 1 / 2 / 3 SPD read 34.4% / 34.4% / 33.8%. The expected-value run likes her SPD only because wave 1 ends ~9 AV
   sooner (clear AV 218 vs 235), which does not change Cycles Used.
 
-**Rin's planars (asked 2026-12-10): keep Sphere 23413 + Rope 7871, no 2-piece.** On the build you wear (J1-c with Sparkle's
-3342 / 24358), 1,000 attempts each (`.work/scenarios/node1-planar-*`, `node1-sphere-*`):
+**Rin's planars (asked 2026-12-10): keep Sphere 23413 + Rope 7871, no 2-piece.** On J1-c with Sparkle's 3342 / 24358 and
+Archer's old Body 28470 (what I took for your build before the 15-04 export), 1,000 attempts each (`.work/scenarios/node1-planar-*`, `node1-sphere-*`):
 
 | Rin's Sphere + Rope | 0 Cycles Used per attempt |
 |---|---|

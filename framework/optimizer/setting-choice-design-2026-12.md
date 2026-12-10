@@ -241,7 +241,7 @@ the Eagle advance brings her next turn (~165 AV) before that circuit; the Rope m
 the MoC wave change restarts the cycle (150 AV), so 160 and 173 give the same two wave-2 turns; 173 + 1 / 2 / 3 SPD read 34.4% /
 34.4% / 33.8% on 1,000 seeds (a third turn that fits on paper from ~175.5 does not help). The EV objective counted her SPD as a gain
 because wave 1 ends ~9 AV sooner, which does not change Cycles Used: the case the chance search and its revert pass exist for.
-Rin's planars (user, same day; 1,000 seeds on the user's build, 35.7%): a planar 2-piece hurts. Sprightly (Sphere 23413 + Rope 3279)
+Rin's planars (user, same day; 1,000 seeds on J1-c + Sparkle 3342 / 24358, 35.7%; the gear the user cleared with, Archer's Body 30918 and Sparkle's Rope 3279, reads 44.1%: test plan J1-c): a planar 2-piece hurts. Sprightly (Sphere 23413 + Rope 3279)
 12.4%: its battle-start 40% advance puts Rin's first turn (37.3 AV) before Archer's opening chain (37.8 AV), which the play is built on
 the reverse of. Giant Tree (Sphere 14986 modelled at +15 + Rope 7871, SPD ~159) 30.6%: her 4th turn moves just before Sparkle's 218 AV
 turn. The Sphere's Quantum DMG main does nothing for the clear (HP% main what-if 39.9%). Rin's turn placement, not her stats, matters.
