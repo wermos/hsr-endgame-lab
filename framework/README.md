@@ -123,6 +123,26 @@ moves, e.g. SPD that ends wave 1 sooner without changing Cycles Used). The setti
 seeds. The joint search holds a chance-searched team (`frozen`: not searched, not pruned, merged first) and the EV benefit check
 takes its build as the reference (EV can't see its gain; the check by chance judged it); the roster report prints its chance on
 current vs recommended relics. Banked teams' other nodes are skipped. `--no-chance-search` skips it.
+**Chance-priced banked nodes (value engine, user 2026-12-12; `optimizer/chance-banked-design-2026-12.md`, `value-rules.ts`):** in
+`--recon` / `--upgrade` / `--farm` / `--set-ceiling`, a MoC node that the Starward run JSON lists as banked (`banked`) and whose EV
+baseline at enemy HP x1 downs allies is valued by its clear chance instead of being left NOT VALUED (F-09; every other downed node
+still is, and every other node keeps its EV price, byte-identical). The node's banked setting is played (no other setting) on
+`--chance-seeds` (200) seeded runs at the stage's own HP from `--chance-seed` (1), drawing what the setting check draws (enemy targets,
+crits, the enemies' targets of allies, their Imprisonment of allies), the same seeds for the baseline and every placement (common
+random numbers). Event: one attempt clears in at most the banked game Cycles Used (`--banked-result 1=0`, node=cycles; without it
+"clears at all", said in the report). Price: expected banked cycles after `--attempts` (3) tries, P_R x banked + (1 - P_R) x fallback,
+fallback `--chance-fallback` (game cycles; default banked + 1), at the engine's 100 AV per MoC cycle, so a placement gains
+100 AV x (fallback - banked) x the change in P_R, in error-bar units through the team's bar like any MoC gain. Each seed is a paired
+sample (`chanceDeltas`: their mean is that gain exactly), so the noise rule is the paired test on the chance (mean > k x SE); the 1%
+floor is taken against the MoC roster with the node at its chance price. Comparisons downstream pair per seed on the same chance
+node and per HP scale on EV nodes, and are unpaired across the two (`gainPasses`). A swap between the chance node and another node
+is not valued (the MoC relic lock). Reports print a `CHANCE-PRICED` line per such node (the per-attempt chance with its Wilson 95%
+interval, the chance with R attempts, the expected banked cycles and the fallback) where the NOT VALUED line was, and a placement on it
+reads e.g. "MOC n1 archer_rmc chance 2.5% -> 18.0% per attempt (+15.5 +- 3.0 points; 36 seeds gained, 5 lost of 200)". The placement screen still orders by the node's EV proxy (it
+only orders). Under `--moc-score cycles` the node stays NOT VALUED; `--no-chance-pricing` restores F-09 everywhere. Cost (measured
+2026-12-13, MoC 1036 n1, 200 seeds): one chance-priced placement is one task of 200 short battles, ~1 s of one worker (151 such runs
+took 38 s of wall time on 4 workers, 11% of a small `--upgrade`); a full `--recon` adds at most one per box (<= 792, ~3-4 min on 4
+workers), a full `--upgrade` at most (samples + 1) x placements per relic placed on the node.
 **Policy variants (`optimizer/policy-variants.json`, `policy-variants.ts`; ledger 80, 82 / 84):** the same team may play
 differently per node. A variant is a named list of edits to the team's scenario `policy` array (`insert` before / after a rule,
 `remove`, `replace`, `when` = replace a rule's conditions, `condition` = set or drop one condition by `what`), rules addressed by
@@ -198,7 +218,8 @@ scales, the jitter and the detectable gain. Set bonuses (user 2026-12-06):
 each fielded member's active bonus tiers are measured by sim once per run (one piece relabelled to an unworn set, stats
 unchanged; printed per member, e.g. "Sparkle MoC: Sacerdos' Relived Ordeal 2-piece worth X bars"), and a placement that breaks
 a tier is screened at its stat gain minus that value, then simulated like any other and marked "breaks X 4->2". Nodes with
-downed allies at enemy HP x1 are not valued (review F-09); downed-ally changes are reported as notes, not value.
+downed allies at enemy HP x1 are not valued (review F-09), except a banked MoC node, priced by its clear chance ("Chance-priced
+banked nodes" above); downed-ally changes are reported as notes, not value.
 
 **Upgrade planner (`--upgrade`, `optimizer/upgrade.ts`):** which relics to level and when to stop. Prefilters the export's
 5-star relics below +15 by a proxy screen (`--top 40`; a linear proxy, not an upper bound: `--spot` checks below the cut), enumerates the line-count compositions of the rolls left (a

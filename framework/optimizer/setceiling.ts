@@ -112,7 +112,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
 
   const worn = (k: string): Record<string, ScanRelic> => Object.fromEntries(SLOTS.map(s => [s, judge.relicOf(build[k][s])]))
   const toScore = (mi: number, k: string, v: PlacementValue): ModeScore => ({
-    deltas: v.deltas, base: modes[mi].rosterBase, units: v.units, se: eng.toUnits(modes[mi], k, sampleStats(v.deltas).se), worth: v.worth,
+    deltas: v.deltas, base: v.base ?? modes[mi].rosterBase, ...(v.pairing && { pairing: v.pairing }), units: v.units, se: eng.toUnits(modes[mi], k, sampleStats(v.deltas).se), worth: v.worth,
     significant: !!v.significant, spdLowering: v.spdLowering, ...(v.infeasible && { infeasible: v.infeasible }), ...(v.error && { error: v.error }),
   })
   /** Simulates options (per character, on each of its nodes) as relabels of the worn pieces, or as given real pieces. */
@@ -350,6 +350,8 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   md.push(`Rosters: ${modes.map(m => `**${m.mode.toUpperCase()} ${m.prefix}** ${m.teams.map((t, n) => `n${n + 1} ${t}`).join(', ')} (${m.build} builds)`).join('; ')}.`, '')
   md.push(`Sets simulated: ${sets.relic.length} relic, ${sets.planar.length} planar (those with a NouSR module). Not modelled, so never suggested: ${sets.unmodelled.map(s => s.name).join(', ') || '(none)'}.`, '')
   md.push(`**Limits:** a relabel keeps the worn stats, so a set whose bonus wants other stats is undervalued until a rebuild; the best of many options is biased up (winner's curse; ~5% of no-effect options pass by chance), so a farm verdict near the bar deserves a re-check; costs use the proxy only to judge "at least as good" (every gain is a sim); other members' pieces are not rearranged; nodes with downed allies are not valued (value.ts F-09).`, '')
+  if (eng.downedNodes.size) md.push(...[...eng.downedNodes.values()].map(d => `- NOT VALUED (downed allies on this build): ${d}`), '')
+  if (eng.chanceLines.length) md.push(...eng.chanceLines.map(l => `- CHANCE-PRICED (banked node; chance-banked-design-2026-12.md): ${l}`), '')
   md.push('## Summary', '', '| character | nodes | relic verdict | planar verdict | best combined ceiling |', '|---|---|---|---|---|')
   const jsonChars: unknown[] = []
   for (const c of want) {
@@ -424,7 +426,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     provenance: prov, date, files, invalid, selfTestMaxChange: selfDev, pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: allowSpd, noiseK: eng.noiseK, minRel: eng.minRel,
     standardScales: eng.std, scales: eng.scales, noise: eng.noiseRows, fiveStarsPerRun: FIVE_STARS_PER_RUN, mainOdds: MAIN_ODDS, draws, pairs: nPairs, top: topN,
     sets: sets, modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build })),
-    characters: jsonChars, notValued: [...eng.downedNodes.values()], sims: judge.pool.sims, wallSeconds: wall,
+    characters: jsonChars, notValued: [...eng.downedNodes.values()], chancePriced: eng.chanceLines, sims: judge.pool.sims, wallSeconds: wall,
   }))
   for (const c of want) { const v = verdicts.get(c)!; log(`  ${ctx.charName(c)}: relic ${v.relic.text} | planar ${v.planar.text}`) }
   log(`\n${judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min; wrote ${out}.md, ${out}.json and ${out}.log`)
