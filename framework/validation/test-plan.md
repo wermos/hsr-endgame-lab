@@ -139,6 +139,11 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
 - **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip; the I4 clip had none legible).
+- **PF-T1, Concordant Truce on a dying enemy (ledger 177):** in any Elation PF clip at 60 fps, an Aha Instant where a Truce hit kills
+  an enemy: does a later Truce hit still land on it (its bar at 0, a popup on it)? The data says no (each hit picks among enemies
+  above 0 HP); I1 0:42 seemed to show 1-2 hits on the Furbo after its bar emptied.
+- **PH-SD2, Phainon targeted by a non-character action (assumptions PH-SD2):** if a memosprite's or a follow-up's buff / heal
+  reaches Phainon without picking him, his Coreflame before and after it (+0 or +1?).
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
   a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
