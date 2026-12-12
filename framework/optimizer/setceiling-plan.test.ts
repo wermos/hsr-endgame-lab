@@ -212,6 +212,18 @@ test('beats: the paired per-scale difference must pass in some mode', () => {
   assert.ok(!beats([undefined, ms(SMALL)], [undefined, ms(SMALL)], 0.01, 2))
 })
 
+test('beats on a chance-priced node (value-rules.ts gainPasses): per seed on the same node, unpaired against an HP-scale result', () => {
+  // Per-seed price samples (AV) on one chance node, relative to a 1,000 AV roster: [0, 0, 100, 100] vs [0, 0, 0, 100].
+  const seedBase = [1000, 1000, 1000, 1000]
+  const c = (d: number[]) => ms(d, { pairing: 'chance:0:1:4', base: seedBase })
+  // Paired: d = [0, 0, 100, 0], mean 25, SE 25: 2 x SE = 50 > 25, not a gain; against no change [100 x 4]: +10%, a gain.
+  assert.ok(!beats([c([0, 0, 100, 100])], [c([0, 0, 0, 100])], 0.01, 2))
+  assert.ok(beats([c([100, 100, 100, 100])], undefined, 0.01, 2))
+  // Unpaired against an HP-scale option: [100 x 4] (10% of 1,000) vs BIG (mean 30, 3% of 1,000; SE 0.32): +70, rel +7% -> beats.
+  assert.ok(beats([c([100, 100, 100, 100])], [ms(BIG)], 0.01, 2))
+  assert.ok(!beats([ms(BIG)], [c([100, 100, 100, 100])], 0.01, 2))
+})
+
 const dom = { id: 'planar-x', name: 'Planar Ornament: X' } as unknown as Domain
 void dom
 const cand = (label: string, ceiling: Array<ModeScore | undefined>, o: Partial<Candidate> = {}): Candidate => ({ option: planarPair({ id: label, name: label }), ceiling, cost: { tp: 1000, domains: [`dom-${label}`], bound: false }, ...o })

@@ -14,7 +14,7 @@
  *   slots of one domain form a coupon-collector problem with unequal probabilities, solved exactly by inclusion-exclusion.
  * - Verdict: keep, re-equip an owned set, or farm a set (paired noise rule on the per-scale deltas: value-rules.ts `passes`).
  */
-import { passes } from './value-rules.ts'
+import { gainPasses } from './value-rules.ts'
 import type { Domain } from '../relics/drops.ts'
 
 export const RELIC4 = ['Head', 'Hands', 'Body', 'Feet'] as const
@@ -195,6 +195,8 @@ export interface ModeScore {
   deltas: number[]
   /** The mode's roster value per scale (value.ts `rosterBase`), for the 1% bar. */
   base: number[]
+  /** value.ts `PlacementValue.pairing`: undefined = per HP scale; else a chance-priced node's seed set (`base` then per seed). */
+  pairing?: string
   units: number
   se: number
   worth: boolean
@@ -222,8 +224,8 @@ export function beats(a: PerMode, b: PerMode | undefined, minRel: number, k: num
   return a.some((x, m) => {
     if (!usable(x, allowSpd)) return false
     const y = b?.[m]
-    const d = x.deltas.map((v, s) => v - (usable(y, allowSpd) ? (Number.isNaN(y.deltas[s]) ? NaN : y.deltas[s]) : 0))
-    return passes(d, x.base, minRel, k)
+    // Paired per HP scale, or per seed on a chance-priced node (value-rules.ts `gainPasses`; unpaired across the two kinds).
+    return gainPasses(x, usable(y, allowSpd) ? y : undefined, x.base, minRel, k)
   })
 }
 

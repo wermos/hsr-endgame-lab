@@ -1,6 +1,7 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { attemptMatches, AV_PER_CYCLE, chanceChange, chanceDeltas, chanceFallback, chancePairing, expectedBankedCycles, gainPaired, gainPasses, parseBankedResult } from './value-rules.ts'
 import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, chanceScore, chanceSearchApplies, newcombe, chanceToBeat, clearByCycle, expectedBanked, median, wilson, withAttempts, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
@@ -356,4 +357,133 @@ test('chance score: seeds + 1 while the EV clear holds, 0 once it is lost', () =
   assert.equal(chanceScore(40, undefined, start), 0)
   assert.equal(chanceScore(40, { cleared: true, cycle: 1 }, { cleared: false, cycle: 1 }), 0)
   assert.equal(chanceScore(40, { cleared: true, cycle: 1 }, { cleared: true }), 0)
+})
+
+// ---- chance-priced banked MoC nodes (user 2026-12-12; chance-banked-design-2026-12.md)
+
+test('--banked-result: node=game Cycles Used, comma-separated; anything else refused', () => {
+  assert.deepEqual([...parseBankedResult('1=0')], [[1, 0]])
+  assert.deepEqual([...parseBankedResult('1=0, 3=10')], [[1, 0], [3, 10]])
+  assert.equal(parseBankedResult(undefined).size, 0)
+  assert.equal(parseBankedResult('').size, 0)
+  for (const bad of ['1', '0=1', '1=-1', '1=a', '1=0,1=2', '1=0.5']) assert.throws(() => parseBankedResult(bad), /--banked-result/, bad)
+})
+
+test('one attempt matches the banked result: clears in <= the banked game Cycles Used (NouSR cycle - 1); errors fail fast', () => {
+  // Node 1 banked at 0 Cycles Used = a clear in NouSR cycle 1.
+  assert.equal(attemptMatches({ cleared: true, cycle: 1, downed: 0 }, 0), true)
+  assert.equal(attemptMatches({ cleared: true, cycle: 2, downed: 0 }, 0), false) // 1 Cycle Used
+  assert.equal(attemptMatches({ cleared: true, cycle: 2, downed: 3 }, 1), true) // downs do not matter, the clear does
+  assert.equal(attemptMatches({ cleared: false, downed: 4 }, 0), false)
+  assert.equal(attemptMatches({ cleared: true, cycle: 9, downed: 0 }, undefined), true) // no banked result: any clear
+  assert.equal(attemptMatches({ cleared: false, downed: 0 }, undefined), false)
+  assert.throws(() => attemptMatches({ cleared: false, downed: 0, error: 'boom' }, 0), /seeded run failed: boom/)
+  assert.throws(() => attemptMatches({ cleared: true, downed: 0 }, 0), /valid cycle count/)
+  assert.throws(() => attemptMatches({ cleared: true, cycle: 0, downed: 0 }, 0), /valid cycle count/)
+})
+
+test('fallback: default banked + 1; a given fallback must be above the banked result; none without a banked result', () => {
+  assert.deepEqual(chanceFallback(0, undefined), { gap: 1, fallback: 1 })
+  assert.deepEqual(chanceFallback(0, 3), { gap: 3, fallback: 3 })
+  assert.deepEqual(chanceFallback(10, undefined), { gap: 1, fallback: 11 })
+  assert.deepEqual(chanceFallback(undefined, undefined), { gap: 1 })
+  assert.throws(() => chanceFallback(undefined, 2), /needs --banked-result/)
+  assert.throws(() => chanceFallback(2, 2), /more cycles than the banked result/)
+  assert.throws(() => chanceFallback(2, 1), /more cycles/)
+  assert.throws(() => chanceFallback(2, NaN), /more cycles/)
+})
+
+test('expected banked cycles after R attempts: P_R x banked + (1 - P_R) x fallback', () => {
+  // p 31%, R 3: P_3 = 1 - 0.69^3 = 1 - 0.328509 = 0.671491; banked 0, fallback 1 -> E = 0.328509 cycles.
+  assert.ok(Math.abs(expectedBankedCycles(0.31, 3, 0, 1) - 0.328509) < 1e-12)
+  // banked 10, fallback 12, p 0.5, R 1: 0.5 x 10 + 0.5 x 12 = 11.
+  assert.ok(Math.abs(expectedBankedCycles(0.5, 1, 10, 12) - 11) < 1e-12)
+  assert.equal(expectedBankedCycles(1, 3, 0, 1), 0)
+  assert.equal(expectedBankedCycles(0, 3, 0, 1), 1)
+  assert.throws(() => expectedBankedCycles(1.2, 3, 0, 1))
+})
+
+// 10 seeds: the baseline matches on seed 0 only (p 0.1); the placement also on seeds 1 and 2 (p 0.3).
+const X0 = [true, false, false, false, false, false, false, false, false, false]
+const X1 = [true, true, true, false, false, false, false, false, false, false]
+
+test('paired chance change over the same seeds: p0 -> p1, the SE from the per-seed differences', () => {
+  const c = chanceChange(X0, X1)
+  assert.equal(c.n, 10)
+  assert.equal(c.p0, 0.1)
+  assert.equal(c.p1, 0.3)
+  assert.ok(Math.abs(c.diff - 0.2) < 1e-12)
+  // d = two 1s, eight 0s: sample variance (2 x 0.8^2 + 8 x 0.2^2) / 9 = 1.6 / 9; SE = sqrt(1.6 / 9 / 10) = 0.133333.
+  assert.ok(Math.abs(c.se - Math.sqrt(1.6 / 90)) < 1e-12)
+  assert.equal(c.better, 2)
+  assert.equal(c.worse, 0)
+  assert.throws(() => chanceChange(X0, X1.slice(1)), /same seeds/)
+  assert.throws(() => chanceChange([], []), /same seeds/)
+})
+
+test('chance price samples: their mean is 100 AV x gap x the change in P_R, exactly', () => {
+  // P_3(0.1) = 1 - 0.9^3 = 0.271, P_3(0.3) = 1 - 0.7^3 = 0.657: +0.386 -> 38.6 AV (0.386 cycles) with gap 1.
+  // Secant slope 0.386 / 0.2 = 1.93: each newly matching seed is worth 193 AV.
+  const d = chanceDeltas(X0, X1, 3, 1)
+  assert.deepEqual(d.map(x => Math.round(x * 1e9) / 1e9), [0, 193, 193, 0, 0, 0, 0, 0, 0, 0])
+  assert.ok(Math.abs(d.reduce((t, x) => t + x, 0) / d.length - AV_PER_CYCLE * 0.386) < 1e-9)
+  // Gap 3 cycles (fallback banked + 3): three times the price.
+  assert.ok(Math.abs(chanceDeltas(X0, X1, 3, 3)[1] - 579) < 1e-9)
+  // R = 1: P_1 = p, slope 1: each newly matching seed is worth 100 AV (mean 20 AV = 0.2 cycles: the chance rose by 0.2).
+  assert.deepEqual(chanceDeltas(X0, X1, 1, 1).map(x => Math.round(x * 1e9) / 1e9), [0, 100, 100, 0, 0, 0, 0, 0, 0, 0])
+  // Same p (one seed gained, one lost): the derivative 3 x 0.9^2 = 2.43 -> +-243 AV, mean 0.
+  const swap = [false, true, false, false, false, false, false, false, false, false]
+  assert.deepEqual(chanceDeltas(X0, swap, 3, 1).map(x => Math.round(x * 1e9) / 1e9), [-243, 243, 0, 0, 0, 0, 0, 0, 0, 0])
+  assert.deepEqual(chanceDeltas(X0, X0, 3, 1), Array(10).fill(0))
+  assert.throws(() => chanceDeltas(X0, X1, 3, 0), /positive/)
+})
+
+test('gains compare paired per HP scale, paired per seed on one chance node, unpaired across the two', () => {
+  const SC = [500, 500, 500, 500, 500]
+  const ch = chancePairing(0, 1, 4)
+  assert.equal(ch, 'chance:0:1:4')
+  // Same chance node: per-seed difference, relative to the chance placement's own base.
+  const a = { deltas: [100, 0, 100, 0], pairing: ch, base: [1000, 1000, 1000, 1000] }
+  const b = { deltas: [100, 0, 0, 0], pairing: ch, base: [1000, 1000, 1000, 1000] }
+  assert.deepEqual(gainPaired(a, b, SC), { d: [0, 0, 100, 0], base: a.base })
+  // No change on the other side: the samples themselves.
+  assert.deepEqual(gainPaired(a, undefined, SC).d, [100, 0, 100, 0])
+  assert.deepEqual(gainPaired(undefined, b, SC).d, [-100, 0, 0, 0])
+  // Per HP scale (no pairing): as before, base = the mode's roster value.
+  assert.deepEqual(gainPaired({ deltas: [6, 6, 6, 6, 6] }, { deltas: [1, 2, 3, 4, 5] }, SC), { d: [5, 4, 3, 2, 1], base: SC })
+  assert.deepEqual(gainPaired(undefined, undefined, SC).d, [0, 0, 0, 0, 0])
+  // Unpaired: chance [30 x 4] (mean 30, SE 0, rel 3%) vs scales [5 x 5] (mean 5, SE 0, rel 1%): +25, SE 0, rel +2% -> passes.
+  const c30 = { deltas: [30, 30, 30, 30], pairing: ch, base: [1000, 1000, 1000, 1000] }
+  const g = gainPaired(c30, { deltas: [5, 5, 5, 5, 5] }, SC)
+  assert.equal(g.unpaired!.mean, 25)
+  assert.equal(g.unpaired!.se, 0)
+  assert.ok(Math.abs(g.unpaired!.rel - 0.02) < 1e-12)
+  assert.equal(gainPasses(c30, { deltas: [5, 5, 5, 5, 5] }, SC, 0.01), true)
+  assert.equal(gainPasses(c30, { deltas: [5, 5, 5, 5, 5] }, SC, 0.03), false) // +2% < 3%
+  // Unpaired noise: [0, 100, 0, 100] has mean 50, SE 28.87; vs a zero scale vector: 2 x SE = 57.7 > 50 -> not a gain.
+  assert.equal(gainPasses({ deltas: [0, 100, 0, 100], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 0, 0, 0, 0] }, SC, 0.01), false)
+  // The other side's noise counts too: chance [150 x 4] (SE 0) vs scales [0, 200, 0, 200, 100] (mean 100, sd 100, SE 44.7) on a
+  // 5,000 roster: +50, SE 44.7 (quadrature), 2 x SE = 89.4 > 50 -> not a gain (its rel +13% would pass).
+  const big = [5000, 5000, 5000, 5000, 5000]
+  assert.equal(gainPasses({ deltas: [150, 150, 150, 150], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 200, 0, 200, 100] }, big, 0.01), false)
+  assert.equal(gainPasses({ deltas: [150, 150, 150, 150], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 200, 0, 200, 100] }, big, 0.01, 1), true) // k = 1: 44.7 < 50
+  // Paired per seed against no change: [100 x 4] is a gain of 10% (SE 0).
+  assert.equal(gainPasses({ deltas: [100, 100, 100, 100], pairing: ch, base: [1000, 1000, 1000, 1000] }, undefined, SC, 0.01), true)
+  // Same pairing on both sides cancels exactly (CRN): a placement equal to the reference gains nothing.
+  assert.equal(gainPasses(a, a, SC, 0), false)
+})
+
+test('levelling gain with a chance-priced best placement: per seed against the as-is relic on the same node, unpaired against another node', () => {
+  const ch = chancePairing(0, 1, 4), base = [1000, 1000, 1000, 1000]
+  const at15: ScoredPlacement[] = [{ m: 0, deltas: [200, 200, 200, 200], units: 1, worth: true, pairing: ch, base }]
+  const nowSame: ScoredPlacement[] = [{ m: 0, deltas: [200, 200, 0, 200], units: 0.75, worth: true, pairing: ch, base }]
+  const g = levellingGain(at15, nowSame, [BASE], 0.01)
+  assert.deepEqual(g.perMode[0], [0, 0, 200, 0]) // one seed more: mean 50, SE 50 -> fails 2 x SE
+  assert.equal(g.worth, false)
+  assert.ok(Math.abs(g.units - 0.25) < 1e-12)
+  // The as-is relic's best is on an EV node (per HP scale): unpaired, mean 200 - 30 = 170, SE 0, rel 20% - ~1.5% -> worth it.
+  const nowOther: ScoredPlacement[] = [{ m: 0, deltas: [30, 30, 30, 30, 30], units: 0.3, worth: true }]
+  const g2 = levellingGain(at15, nowOther, [BASE], 0.01)
+  assert.deepEqual(g2.perMode[0], [170])
+  assert.equal(g2.worth, true)
 })

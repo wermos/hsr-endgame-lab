@@ -143,7 +143,7 @@ export async function farm(entryUrl: URL, files: string[]): Promise<void> {
           addShare(u.where, `${ctx.charName(ctx.memberOf.get(b.key)!.m.character)} (${modes[b.m].mode.toUpperCase()}) ${u.slot}${b.breaks ? ` [${b.breaks}]` : ''}`, countedUnits(b))
         }
         for (const pl of v.all) {
-          if (pl.infeasible || pl.deltas.some(x => x === -Infinity)) continue
+          if (pl.infeasible || pl.pairing || pl.deltas.some(x => x === -Infinity)) continue // FA-4 is about the HP-scale rule: chance-priced placements (per seed) apart
           const st = sampleStats(pl.deltas)
           if (st.n < 2) continue
           fp.placements++
@@ -248,7 +248,7 @@ export async function farm(entryUrl: URL, files: string[]): Promise<void> {
     { label: 'Feet SPD 14%', odds: withFeetSpd(0.14), five: FIVE_STARS_PER_RUN },
   ].map(v => ({ label: v.label, outcome: farmOutcome(farmRows(v.odds, v.five)) }))
   const robust = robustnessText(farmOutcome(baseRows), variants)
-  const downedNote = eng.downedNodes.size ? ` (${eng.downedNodes.size} node(s) not valued: downed allies on the current build)` : ''
+  const downedNote = (eng.downedNodes.size ? ` (${eng.downedNodes.size} node(s) not valued: downed allies on the current build)` : '') + (eng.chanceNodes.size ? ` (${eng.chanceNodes.size} banked node(s) priced by clear chance: ${[...eng.chanceNodes.values()].map(c => c.name.split(' (')[0]).join(', ')})` : '')
   const verdict = checkFailed
     ? `INVALID: the unworn-class check failed (unworn sets gave different values: ${check.filter(c => !c.same).map(c => c.unit).join(', ')}), so the class reduction does not hold here and no domain ranking is given; re-run with the sets valued as themselves.`
     : `${farmVerdict(baseRows)} ${robust ? `Drop model: ${robust}.` : ''}${downedNote}`.trim()
@@ -285,8 +285,9 @@ export async function farm(entryUrl: URL, files: string[]): Promise<void> {
   md.push(`**Noise floor (FA-4):** ${fpText}; losses are floored at 0, so no-effect placements add a small positive floor to every domain (rankings within a kind move little).`)
   md.push(`**Winner's curse (FA-6):** each winner is the best of many noisy estimates (biased up, its SE too small); check a close call with fresh draws: \`--domains <cavern>,<planar> --seed-salt 1\`.`)
   md.push(`**Sets:** worn by a fielded member (valued as themselves): cavern ${wornIn('cavern').join(', ')}; planar ${wornIn('planar').join(', ')}. Every other set is "unworn": one piece cannot make a bonus, so all unworn sets of a kind are one class (simulated as ${unworn.cavern.name} / ${unworn.planar.name})${check.length ? `; check: ${check.filter(c => c.same).length} of ${check.length} drops gave identical results with a second unworn set${checkTrivial ? ' (trivially: every checked drop is worth 0)' : ''}` : ''}.`)
-  md.push(`**Limits:** the value is the FIRST drop's, against the current builds (diminishing returns after a good piece lands); levelling materials are not costed; a set bonus that needs several new drops (a new 4-piece) is not seen, nor bonuses made with owned but unworn pieces or by rebuilding a member (see \`--set-ceiling\`); nodes with downed allies are not valued.`, '')
+  md.push(`**Limits:** the value is the FIRST drop's, against the current builds (diminishing returns after a good piece lands); levelling materials are not costed; a set bonus that needs several new drops (a new 4-piece) is not seen, nor bonuses made with owned but unworn pieces or by rebuilding a member (see \`--set-ceiling\`); nodes with downed allies are not valued, except a banked MoC node, priced by its clear chance (CHANCE-PRICED).`, '')
   if (eng.downedNodes.size) md.push(...[...eng.downedNodes.values()].map(d => `- NOT VALUED (downed allies on this build): ${d}`), '')
+  if (eng.chanceLines.length) md.push(...eng.chanceLines.map(l => `- CHANCE-PRICED (banked node; chance-banked-design-2026-12.md): ${l}`), '')
   if (!checkFailed) {
     md.push('| # | kind | domain | sets | TP | E[value] per run | per 40 TP | P(a drop helps) | strata all 0 (mass; may hide) | value from (character, mode, slot) | by set |', '|---|---|---|---|---|---|---|---|---|---|---|')
     rows.forEach((x, i) => md.push(`| ${i + 1} | ${x.d.kind} | ${short(x.d)} | ${setText(x.d)} | ${x.d.tpCost} | ${x.rv.perRun.toFixed(3)} +- ${x.rv.perRunSe.toFixed(3)} | **${x.rv.per40.toFixed(3)}** +- ${x.rv.per40Se.toFixed(3)} | ${(100 * x.est.pHelps).toFixed(1)}% | ${x.est.zeroStrata} (${(100 * x.est.zeroMass).toFixed(0)}%; <= ${x.est.unseenBound.toFixed(3)}) | ${shareText(x.where)} | ${shareText(x.bySet)} |`))
@@ -309,7 +310,7 @@ export async function farm(entryUrl: URL, files: string[]): Promise<void> {
       strata: x.xs.map(y => ({ set: y.set.name, slot: y.slot, main: y.main, p: y.p, class: y.cls })),
     })),
     units: [...units.values()].map(u => ({ class: u.cls, set: u.set.name, slot: u.slot, main: u.main, values: u.values, where: Object.fromEntries(u.where) })),
-    notValued: [...eng.downedNodes.values()], sims: eng.judge.pool.sims, wallSeconds: wall, simSeconds,
+    notValued: [...eng.downedNodes.values()], chancePriced: eng.chanceLines, sims: eng.judge.pool.sims, wallSeconds: wall, simSeconds,
   }))
   console.log(`\n${eng.judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min; wrote ${out}.md and ${out}.json`)
 }

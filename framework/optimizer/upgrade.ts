@@ -39,7 +39,9 @@
  *    slot; per group the top one is taken as levelled (its probability-weighted median +15 copy, value.ts `setBase`) and the
  *    others are re-valued against that build; the report is grouped by best placement. "Decided at +0": when the +15 value
  *    barely depends on the rolls ((P90 - P10) / E < 50%), the value comes from the set / main stat: "equip at +0 and check".
- *    Downed allies (F-09): nodes with downed allies at enemy HP x1 are not valued (flagged); downed changes are notes.
+ *    Downed allies (F-09): nodes with downed allies at enemy HP x1 are not valued (flagged); downed changes are notes. A banked MoC
+ *    node whose EV run downs allies is priced by its clear chance instead (value.ts; chance-banked-design-2026-12.md; options
+ *    --banked-result node=cycles, --chance-seeds, --chance-seed, --attempts, --chance-fallback, --no-chance-pricing).
  * 8. Every relic is printed as in game (framework/relics/display.ts `relicLine`, as show.mjs: uid, slot, +level, set, main,
  *    substats truncated / floored, wearer). "Farm instead?": a character whose top candidates are mostly off-set (a set other
  *    than the one it wears in that slot) is flagged in one line (no farming analysis).
@@ -210,7 +212,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const pSim = idx.reduce((t, i) => t + comps[i].p, 0)
     idx.forEach((i, n) => vals[n].best.forEach(b => { if (b && b.units > 0) { win.set(eng.who(b), (win.get(eng.who(b)) ?? 0) + comps[i].p * b.units / pSim); winPl.set(eng.who(b), b) } }))
     const top = [...win].sort((a, b) => b[1] - a[1])[0]
-    const withBreak = (w: string | undefined) => (w ? `${w}${[winPl.get(w)?.breaks, winPl.get(w)?.setting].filter(Boolean).map(x => ` (${x})`).join('')}` : '')
+    const withBreak = (w: string | undefined) => (w ? `${w}${[winPl.get(w)?.breaks, winPl.get(w)?.setting, eng.chanceNote(winPl.get(w))].filter(Boolean).map(x => ` (${x})`).join('')}` : '')
     const nowBest = now.best.filter(b => b && b.units > 0).sort((a, b) => b!.units - a!.units)[0]
     // SPD-lowering placements that would beat the allowed best (left out of the value; CLAUDE.md OP2).
     const lowNotes = new Map<string, number>()
@@ -257,11 +259,11 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
       winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], rollSpread, decidedAt0, downedNote,
       uid: r._uid, slot: r.slot, set: r.name ?? r.set_id, main: r.mainstat, level: r.level, owner, lines, relic, nextRoll,
       winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '', wornSet, offSet: !!wp && wornSet !== setOf(r as unknown as DisplayRelic),
-      bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}` : '',
+      bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}${nowBest.chance ? ` (${eng.chanceNote(nowBest)})` : ''}` : '',
       eValue15, eValue, placement: top ? withBreak(top[0]) : '(none gains)', placementsTried: placements.map(eng.who), spdLowering,
       instruction: instr, tree: plan.previewFirst && tree.decision !== 'stop' ? [`level to +${plan.levels[0]} (adds the known 4th line ${names[3]})`, ...desc] : desc,
       compositions: comps.length, simulated: idx.length, massSimulated: pSim, sims: eng.judge.pool.sims - s0, spot: c.spot, root: tree,
-      perComposition: idx.map((i, n) => ({ add: comps[i].add, p: comps[i].p, units: vals[n].units, levelUnits: lg[n].units, worthLevel: lg[n].worth, worth15: vals[n].worth, posShare: Math.max(0, ...vals[n].best.map(b => b?.posShare ?? 0)), best: vals[n].best.map(b => (b ? `${eng.who(b)} ${b.units.toFixed(3)}` : '-')), deltas: vals[n].best.map(b => b?.deltas.map(x => Math.round(10 * x) / 10)) })),
+      perComposition: idx.map((i, n) => ({ add: comps[i].add, p: comps[i].p, units: vals[n].units, levelUnits: lg[n].units, worthLevel: lg[n].worth, worth15: vals[n].worth, posShare: Math.max(0, ...vals[n].best.map(b => b?.posShare ?? 0)), best: vals[n].best.map(b => (b ? `${eng.who(b)} ${b.units.toFixed(3)}` : '-')), deltas: vals[n].best.map(b => (b?.chance ? undefined : b?.deltas.map(x => Math.round(10 * x) / 10))), ...(vals[n].best.some(b => b?.chance) && { chance: vals[n].best.map(b => b?.chance) }) })),
     }
     console.log(`  [${tag}]${c.spot ? ' SPOT' : ''} ${relicPlain}  bound ${c.bound.toFixed(3)}  now ${now.units.toFixed(2)}${now.worth ? '*' : ''}  P(worth levelling) ${(100 * pWorth).toFixed(0).padStart(3)}% (+15 alone ${(100 * pWorth15).toFixed(0)}%)  E[gain] ${eValue.toFixed(3)}  ${idx.length}/${comps.length} comps, ${row.sims} sims, ${((performance.now() - tR) / 1000).toFixed(0)} s  -> ${instr}`)
     return row
@@ -326,8 +328,9 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   md.push(`Set bonuses: each fielded member's active bonus tiers were measured by sim (one piece relabelled to an unworn set; stats unchanged); a placement that breaks a tier is screened at its stat gain minus that measured value and then simulated like any other (marked "breaks X 4->2" in the best placement).`)
   md.push(`Compute: ${eng.judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min on ${eng.judge.pool.size} workers (at most ${S} compositions + the relic as it is x ${P} placements per mode x ${eng.scales.length} scales per relic; ${reval} substitute(s) re-valued sequentially).`, '')
   const pc = (x: number) => `${(100 * x).toFixed(0)}%`
-  md.push(`Rows are **grouped by best placement** (G1, G2, ...; one relic per member slot): inside a group the first row is valued on the build as it is, and the others (F-10, sequential) against the build with that first relic levelled (its median +15 outcome), so they show what a SECOND candidate adds; their stand-alone values are in the notes. Nodes with downed allies at enemy HP x1 are not valued (F-09), and downed-ally changes are notes, not value.`, '')
+  md.push(`Rows are **grouped by best placement** (G1, G2, ...; one relic per member slot): inside a group the first row is valued on the build as it is, and the others (F-10, sequential) against the build with that first relic levelled (its median +15 outcome), so they show what a SECOND candidate adds; their stand-alone values are in the notes. Nodes with downed allies at enemy HP x1 are not valued (F-09), except a banked MoC node, which is priced by its clear chance (CHANCE-PRICED below; user 2026-12-12), and downed-ally changes are notes, not value.`, '')
   if (eng.downedNodes.size) md.push(...[...eng.downedNodes.values()].map(d => `- NOT VALUED (downed allies on this build): ${d}`), '')
+  if (eng.chanceLines.length) md.push(...eng.chanceLines.map(l => `- CHANCE-PRICED (banked node; chance-banked-design-2026-12.md): ${l}`), '')
   md.push('| # | group | relic (uid, slot, +level, set, main, substats now, worn by) | best placement | value now | E[value +15] | E[gain] | P(worth levelling) | P by the next roll | P(>=½ bar) | instruction | notes |', '|---|---|---|---|---|---|---|---|---|---|---|---|')
   let gi = 0, n = 0
   for (const xs of gList) {
@@ -365,7 +368,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     prefilter: { candidates: cands.length, positive: nPos, bounds: bounds.slice(0, 200).map((b, i) => ({ rank: i + 1, uid: b.r._uid, bound: b.bound })) },
     relics: main.map(({ root: _r, ...x }) => ({ ...x, tree: x.tree })), trees: Object.fromEntries(main.map(x => [x.uid, x.root])),
     spot: spots.map(({ root: _r, ...x }) => ({ ...x, wouldRank: rankIn(x) })),
-    revalued: reval, notValued: [...eng.downedNodes.values()], setBonuses: Object.fromEntries([...eng.bonus].map(([k, v]) => [k, v])),
+    revalued: reval, notValued: [...eng.downedNodes.values()], chancePriced: eng.chanceLines, chance: { seeds: eng.chanceTask.seeds, baseSeed: eng.chanceTask.baseSeed, attempts: eng.attempts, runs: eng.chanceStats.runs, seconds: eng.chanceStats.ms / 1000 }, setBonuses: Object.fromEntries([...eng.bonus].map(([k, v]) => [k, v])),
     sims: eng.judge.pool.sims, wallSeconds: wall,
   }))
   console.log(`\n${eng.judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min; wrote ${out}.md and ${out}.json`)

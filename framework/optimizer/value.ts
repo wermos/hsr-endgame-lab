@@ -40,9 +40,9 @@ import { barWidth, errorBar, rosterTotals, type Mode, type NodeResult } from './
 import { dot, parseRelic, statVec, type StatVec } from './proxy'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
-import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type Objective, type TeamEval, type TeamRef } from './sim'
+import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type MonteCarloTask, type Objective, type SimOut, type TeamEval, type TeamRef } from './sim'
 import { BASE_VARIANT, type PolicyEdit, type PolicyOverride } from './policy-variants'
-import { bestPerMode, bestSettingIndex, DEFAULT_NOISE_K, evenScales, minDetectable, nodeJitter, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings } from './value-rules'
+import { attemptMatches, AV_PER_CYCLE, bestPerMode, bestSettingIndex, chanceChange, chanceDeltas, chanceFallback, chancePairing, DEFAULT_ATTEMPTS, DEFAULT_CHANCE_SEEDS, DEFAULT_NOISE_K, evenScales, expectedBankedCycles, median, minDetectable, nodeJitter, parseBankedResult, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, wilson, withAttempts, type SeedOutcome } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -137,6 +137,8 @@ interface RunJson {
   vsCurrent?: { verdicts: Array<{ teams: string[], verdict: { recommend: boolean } }> }
   /** Step (0) of the run: every setting of every team x node on current builds (label + node result at enemy HP x1). */
   settingsBase?: Array<{ team: string, node: number, settings: Array<{ setting: string, result?: Record<string, unknown> & { mode?: string, cost?: number, avCost?: number } }> }>
+  /** MoC nodes already cleared (starward.ts `--banked`): "n1" -> the team banked there. */
+  banked?: Record<string, string>
 }
 
 export interface ModeCtx {
@@ -153,7 +155,24 @@ export interface ModeCtx {
   objective: Objective
   /** Roster value per scale (PF / AS: summed points; MoC: summed penalised AV, positive). */
   rosterBase: number[]
+  /** Per node: the run JSON lists it as banked (MoC `banked`) with the team fielded there. */
+  banked: boolean[]
 }
+
+/** A chance-priced banked MoC node (user 2026-12-12; chance-banked-design-2026-12.md). */
+export interface ChanceNode {
+  /** Mode index and node index (0-based) of the node; its ctx entry. */
+  mi: number, n: number, entry: number
+  /** "MOC n1 archer_rmc (Archer, ...) [policy=n1_video]". */
+  name: string
+  /** The banked game Cycles Used (`--banked-result`); undefined = the event is "clears at all". */
+  banked?: number
+  /** Game Cycles Used banked when all R attempts fail (default banked + 1) and gap = fallback - banked (1 without a banked result). */
+  fallback?: number, gap: number
+}
+
+/** A chance-priced placement's change, as people read it (`chanceChange` + its price). */
+export interface ChanceValue { node: string, n: number, p0: number, p1: number, diff: number, se: number, better: number, worse: number, gainCycles: number }
 
 /** One way to wear a relic: member `key` of mode `m` (index into engine.modes). */
 export interface Placement { m: number, key: string }
@@ -182,6 +201,14 @@ export interface PlacementValue extends Placement {
   setting?: string
   /** The sim refused this build (e.g. a set module that cannot model the wearer): the first error, at enemy HP x1. */
   error?: string
+  /**
+   * On a chance-priced banked node: `deltas` are per-seed price samples in AV (value-rules.ts `chanceDeltas`), paired by `pairing`
+   * (the node's seed set), relative to `base` (the MoC roster with the node at its chance price) for the 1% floor; `chance` = the
+   * per-attempt chance before -> after. Undefined on every EV placement (deltas per HP scale, base = the mode's roster value).
+   */
+  pairing?: string
+  base?: number[]
+  chance?: ChanceValue
 }
 
 export interface RelicValue {
@@ -258,7 +285,8 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       }
       return primary
     })
-    pending.push({ mode, prefix: run.prefix, file, teams: j.teams, settings: j.settings.map(s => s.label), build: rec ? 'recommended' : 'current', entries, ...(rec && { best: j.best }) })
+    const banked = j.teams.map((team, n) => mode === 'moc' && run.banked?.[`n${n + 1}`] === team)
+    pending.push({ mode, prefix: run.prefix, file, teams: j.teams, settings: j.settings.map(s => s.label), build: rec ? 'recommended' : 'current', entries, banked, ...(rec && { best: j.best }) })
   }
   const ctx = loadCtx(refs)
   const build: Build = {}
@@ -327,8 +355,102 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const e = judge.teamEval(build, 0, i)!
     if (e.downed > 0) downedNodes.set(i, `${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id} (${ctx.entries[i].team.members.map(x => ctx.charName(x.character)).join(', ')}): ${e.downed} allies downed at enemy HP x1 on this build`)
   })
+  // Chance-priced banked MoC nodes (user 2026-12-12; chance-banked-design-2026-12.md): a node the Starward run lists as banked whose EV
+  // baseline downs allies is valued by its clear chance instead of F-09 (every other node: EV pricing and F-09 as before).
+  const chanceOff = flag('no-chance-pricing')
+  const attempts = num('attempts', DEFAULT_ATTEMPTS)
+  if (!(Number.isInteger(attempts) && attempts >= 1)) throw new Error(`--attempts takes a whole number >= 1, got ${attempts}`)
+  const mcTask: MonteCarloTask = { seeds: num('chance-seeds', DEFAULT_CHANCE_SEEDS), baseSeed: num('chance-seed', 1), crits: true, allyTargets: true, allyCc: true }
+  if (!(Number.isInteger(mcTask.seeds) && mcTask.seeds >= 2 && Number.isInteger(mcTask.baseSeed))) throw new Error(`--chance-seeds takes a whole number >= 2 and --chance-seed a whole number; got ${mcTask.seeds} / ${mcTask.baseSeed}`)
+  const bankedResult = parseBankedResult(arg('banked-result'))
+  const fallbackArg = arg('chance-fallback') === undefined ? undefined : num('chance-fallback', NaN)
+  for (const node of bankedResult.keys()) {
+    if (!modes.some(m => m.mode === 'moc' && m.banked[node - 1])) throw new Error(`--banked-result: node ${node} is not banked in the MoC run (its JSON \`banked\`: ${modes.filter(m => m.mode === 'moc').map(m => m.banked.map((b, n) => (b ? `n${n + 1} ${m.teams[n]}` : '')).filter(Boolean).join(', ') || 'none').join('; ') || 'no MoC run'})`)
+  }
+  const chanceNodes = new Map<number, ChanceNode>()
+  modes.forEach((m, mi) => m.entries.forEach((i, n) => {
+    if (m.mode !== 'moc' || !m.banked[n] || !downedNodes.has(i)) return
+    const name = `${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id} (${ctx.entries[i].team.members.map(x => ctx.charName(x.character)).join(', ')})${m.settings[n] ? ` [${m.settings[n]}]` : ''}`
+    if (chanceOff) return log(`  banked ${name}: chance pricing off (--no-chance-pricing): F-09 applies`)
+    if (mocCycles) return log(`  banked ${name}: not chance-priced under --moc-score cycles (the cycles roster cost has no per-node price for a chance): F-09 applies`)
+    chanceNodes.set(i, { mi, n, entry: i, name, banked: bankedResult.get(n + 1), ...chanceFallback(bankedResult.get(n + 1), fallbackArg) })
+    downedNodes.delete(i)
+  }))
+  for (const [node, b] of bankedResult) if (![...chanceNodes.values()].some(c => c.n + 1 === node)) log(`  --banked-result ${node}=${b}: node ${node} is not chance-priced (its EV run downs no ally${chanceOff ? ', or --no-chance-pricing' : ''}): not used`)
   for (const d of downedNodes.values()) log(`  NOT VALUED (downed allies, F-09): ${d}`)
   log(`  baselines: ${judge.pool.sims} sims in ${((performance.now() - t0) / 1000).toFixed(0)} s on ${judge.pool.size} workers; enemy HP scales ${std.join(' / ')}${extra.length ? ` (+ ${extra.join(' / ')} on noisy nodes)` : ''}`)
+
+  const chanceCache = new Map<string, { x?: boolean[], seeds?: SeedOutcome[], downed: number, error?: string }>()
+  const chanceStats = { runs: 0, ms: 0 }
+  const chanceKey = (b: Build, i: number) => `${i}|${keysOf(ctx, i).map(k => `${k}=${Object.entries(b[k]).sort().map(([, u]) => u).join(',')}`).join('|')}`
+  if (scales[0] !== 1) throw new Error('value engine: scale 1 must be the first scale (the chance runs use its pool block)')
+  /**
+   * Seeded runs (sim.ts `SimTask.monteCarlo`, `mcTask`: the same seeds for every build) of chance nodes on the given builds, at the stage's
+   * own HP (pool block of scale 1: team index = entry), through the pool and the sim cache; each seed scored by `attemptMatches`.
+   */
+  const chanceRuns = async (items: Array<{ b: Build, i: number }>) => {
+    const todo = new Map<string, { b: Build, i: number }>()
+    for (const it of items) { const k = chanceKey(it.b, it.i); if (!chanceCache.has(k)) todo.set(k, it) }
+    if (todo.size) {
+      const t = performance.now(), list = [...todo]
+      const res: SimOut[] = await judge.pool.run(list.map(([, x], id) => {
+        const cs = judge.countsP[x.i]
+        if (cs.length !== 1) throw new Error(`chance-priced node: ${ctx.entries[x.i].team.id} runs ${cs.length} enemy counts, a stage node runs one`)
+        return { id, team: x.i, relics: Object.fromEntries(keysOf(ctx, x.i).map(k => [splitKey(k)[1], Object.values(x.b[k]).map(judge.relicOf)])), count: cs[0], monteCarlo: mcTask }
+      }))
+      list.forEach(([k, x], n) => {
+        const r = res[n], c = chanceNodes.get(x.i)!
+        const err = r.error ?? r.monteCarlo?.find(s => s.error !== undefined)?.error ?? (r.monteCarlo?.length === mcTask.seeds ? undefined : `${r.monteCarlo?.length ?? 0} seeded runs back, ${mcTask.seeds} asked`)
+        chanceCache.set(k, err !== undefined ? { downed: 0, error: err } : { x: r.monteCarlo!.map(s => attemptMatches(s, c.banked)), seeds: r.monteCarlo!, downed: r.downed })
+      })
+      chanceStats.runs += list.length
+      chanceStats.ms += performance.now() - t
+    }
+    return items.map(it => chanceCache.get(chanceKey(it.b, it.i))!)
+  }
+  /** The baseline's seeded runs of chance node `i` on the current `build` (fail fast: the node can't be priced without them). */
+  const chanceBase = async (i: number) => {
+    const r = (await chanceRuns([{ b: build, i }]))[0]
+    if (r.error !== undefined) throw new Error(`chance-priced ${chanceNodes.get(i)!.name}: the baseline's seeded runs failed: ${r.error}`)
+    return r as Required<typeof r>
+  }
+  /** Expected banked game cycles after R attempts at per-attempt chance p (without a banked result: over the median clear of the baseline's seeds). */
+  const expectedOf = (c: ChanceNode, p: number, seeds: SeedOutcome[]) => {
+    const w = c.banked ?? (median(seeds.filter(s => s.cleared).map(s => s.cycle! - 1)) || 0)
+    return expectedBankedCycles(p, attempts, w, w + c.gap)
+  }
+  /** The MoC roster value at enemy HP x1 with every chance node at its chance price (AV_PER_CYCLE x expected cycles): the 1% floor of chance placements. */
+  const chanceRosterBase = async (mi: number) => {
+    let t = 0
+    for (const i of modes[mi].entries) {
+      const c = chanceNodes.get(i)
+      if (!c) { t += Math.abs(judge.teamEval(build, 0, i)!.sum); continue }
+      const r = await chanceBase(i)
+      t += AV_PER_CYCLE * expectedOf(c, r.x.filter(Boolean).length / r.x.length, r.seeds)
+    }
+    return t
+  }
+  const pct = (x: number) => `${(100 * x).toFixed(1)}%`
+  /** The CHANCE-PRICED line of a node on the current build (reports: engine header, recon / upgrade / farm / set ceiling). */
+  const chanceLine = async (c: ChanceNode): Promise<string> => {
+    const r = await chanceBase(c.entry), k = r.x.filter(Boolean).length, n = r.x.length, p = k / n, w = wilson(k, n)
+    const event = c.banked !== undefined ? `clears in <= ${c.banked} Cycles Used, the banked result (--banked-result)` : 'clears at all (no --banked-result given)'
+    const ev = judge.rawEval(build, 0, c.entry)! // the banked setting's own EV run (the chance runs play it, never another setting)
+    const e = expectedOf(c, p, r.seeds)
+    return `${c.name}: banked; its EV run at enemy HP x1 (the banked setting) downs ${ev.downed} allies${ev.stages?.[0]?.cleared ? '' : ' and does not clear'}, so it is priced by its clear chance (user 2026-12-12). `
+      + `Per attempt P(${event}) = ${pct(p)} (${k}/${n} seeds, 95% ${pct(w.low)}-${pct(w.high)}); with ${attempts} attempts (--attempts) ${pct(withAttempts(p, attempts))}; `
+      + (c.banked !== undefined
+        ? `expected banked ${e.toFixed(2)} cycles (fallback ${c.fallback} cycles when all ${attempts} fail = banked + ${c.gap}, --chance-fallback)`
+        : `expected ${(c.gap * (1 - withAttempts(p, attempts))).toFixed(2)} cycles over a clear (fallback = one cycle more than a clear)`)
+      + `; a placement's gain = ${AV_PER_CYCLE} AV x ${c.gap} cycle(s) x the change in the chance with ${attempts} attempts, paired over seeds ${mcTask.baseSeed}..${mcTask.baseSeed + mcTask.seeds - 1} (enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; --chance-seeds)`
+  }
+  const chanceLines: string[] = []
+  if (chanceNodes.size) {
+    const tc = performance.now()
+    await chanceRuns([...chanceNodes.keys()].map(i => ({ b: build, i })))
+    for (const c of chanceNodes.values()) { const l = await chanceLine(c); chanceLines.push(l); log(`  CHANCE-PRICED: ${l}`) }
+    log(`  chance baselines: ${chanceNodes.size} node(s) x ${mcTask.seeds} seeded runs in ${((performance.now() - tc) / 1000).toFixed(1)} s on ${judge.pool.size} workers (one placement on a chance node costs about the same)`)
+  }
 
   // Proxy weights (placement screen only), per mode on its build, at scale 1.
   // Proxy weights (placement screen only), per mode on its build, measured at EVERY HP scale and averaged: a finite difference
@@ -484,6 +606,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
    */
   const value = async (items: Array<{ relic: ScanRelic, origUid?: string, placements: Placement[], also?: ScanRelic[] }>): Promise<RelicValue[]> => {
     const reqs: Array<{ build: Build, entry: number, at?: number[] }> = []
+    const chanceReqs: Array<{ b: Build, i: number }> = []
     const plan = items.map(it => {
       judge.addRelic(it.relic)
       for (const r of it.also ?? []) judge.addRelic(r)
@@ -493,20 +616,39 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
         const bad = orderPairs[pl.m].find(([slow, fast]) => touched.includes(splitKey(slow)[0]) && spdOf(slow, b[slow]) >= spdOf(fast, b[fast]))
         // The placement runs at the union of its touched nodes' scales (all of them when a touched node is noisy).
         const at = [...new Set(touched.flatMap(idxOf))].sort((x, y) => x - y)
-        if (!bad && !touched.some(i => downedNodes.has(i))) for (const i of touched) reqs.push({ build: b, entry: i, at })
+        // A chance-priced node (design point 7): valued by seeded runs when the placement touches it alone; a swap with another node is not valued.
+        const chanceAt = touched.find(i => chanceNodes.has(i))
+        if (!bad && !touched.some(i => downedNodes.has(i)) && chanceAt === undefined) for (const i of touched) reqs.push({ build: b, entry: i, at })
+        if (!bad && !touched.some(i => downedNodes.has(i)) && chanceAt !== undefined && touched.length === 1) chanceReqs.push({ b, i: chanceAt }, { b: build, i: chanceAt })
         const spd = m.keys.filter(k => SLOTS.some(sl => b[k][sl] !== build[k][sl])).map(k => ({ key: k, before: spdOf(k, build[k]), after: spdOf(k, b[k]) }))
-        return { pl, b, touched, bad, spd, relic: it.relic, also: it.also ?? [], at }
+        return { pl, b, touched, bad, spd, relic: it.relic, also: it.also ?? [], at, chanceAt }
       })
     })
     await judge.ensure(reqs)
+    await chanceRuns(chanceReqs)
+    const chanceBaseOf = new Map<number, number>() // mode -> the MoC roster value with chance nodes at their chance price
+    for (const mi of new Set(plan.flat().filter(x => x.chanceAt !== undefined).map(x => x.pl.m))) chanceBaseOf.set(mi, await chanceRosterBase(mi))
+    const chanceBases = new Map<number, Awaited<ReturnType<typeof chanceBase>>>()
+    for (const i of new Set(chanceReqs.map(x => x.i))) chanceBases.set(i, await chanceBase(i))
     return plan.map(ps => {
-      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic, also, at }) => {
+      const all: PlacementValue[] = ps.map(({ pl, b, touched, bad, spd, relic, also, at, chanceAt }) => {
         const m = modes[pl.m]
         const spdLowering = spd.some(x => x.after < x.before - 1e-9)
         const breaks = breakCost(pl.m, pl.key, relic, also).label
         const off = touched.find(i => downedNodes.has(i))
         if (off !== undefined) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `not valued: ${downedNodes.get(off)}` }
         if (bad) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `${ctx.charName(ctx.memberOf.get(bad[0])!.m.character)} would not stay slower than ${ctx.charName(ctx.memberOf.get(bad[1])!.m.character)}` }
+        if (chanceAt !== undefined) {
+          const c = chanceNodes.get(chanceAt)!
+          if (touched.length > 1) return { ...pl, deltas: scales.map(() => 0), units: 0, posShare: 0, worth: false, spd, spdLowering, breaks, downed: 0, infeasible: `not valued: a swap between the chance-priced banked node ${c.name} and another node (chance-banked-design-2026-12.md point 7)` }
+          const r0 = chanceBases.get(chanceAt)!, r1 = chanceCache.get(chanceKey(b, chanceAt))!
+          const pairing = chancePairing(chanceAt, mcTask.baseSeed, mcTask.seeds), base = Array<number>(mcTask.seeds).fill(chanceBaseOf.get(pl.m)!)
+          if (r1.error !== undefined) return { ...pl, deltas: Array<number>(mcTask.seeds).fill(-Infinity), units: -Infinity, posShare: 0, worth: false, significant: false, spd, spdLowering, breaks, downed: 0, error: r1.error, pairing, base }
+          const deltas = chanceDeltas(r0.x, r1.x!, attempts, c.gap)
+          const ch = chanceChange(r0.x, r1.x!)
+          const mean = sampleStats(deltas).mean
+          return { ...pl, setting: '', deltas, units: toUnits(m, pl.key, mean), posShare: ch.better / ch.n, worth: passes(deltas, base, minRel, noiseK), significant: significantGain(deltas, noiseK), spd, spdLowering, breaks, downed: r1.downed - r0.downed, pairing, base, chance: { node: c.name, ...ch, gainCycles: mean / AV_PER_CYCLE } }
+        }
         const deltas = scales.map((_, si) => (!at.includes(si) ? NaN : m.mode === 'moc' && mocCycles
           ? mocRosterCost(m, build, si) - mocRosterCost(m, b, si)
           : touched.reduce((t, i) => {
@@ -555,6 +697,13 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const team = ctx.entries[splitKey(pl.key)[0]].team
     return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].mode.toUpperCase()} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
   }
-  return { ctx, modes, scales, std, noiseK, settingLabel, alts, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
+  /** A chance-priced placement in words: "MoC n1 chance 31.0% -> 35.5% per attempt (+4.5 +- 1.5 points; 9 seeds gained, 0 lost)"; '' otherwise. */
+  const chanceNote = (v: PlacementValue | undefined): string => {
+    const c = v?.chance
+    if (!c) return ''
+    const pts = (x: number) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1)}`
+    return `${c.node.split(' (')[0]} chance ${pct(c.p0)} -> ${pct(c.p1)} per attempt (${pts(c.diff)} +- ${(100 * c.se).toFixed(1)} points; ${c.better} seeds gained, ${c.worse} lost of ${c.n})`
+  }
+  return { ctx, modes, scales, std, noiseK, settingLabel, alts, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, chanceNodes, chanceLines, chanceNote, chanceStats, chanceTask: mcTask, attempts, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
 }
 export type Engine = Awaited<ReturnType<typeof loadEngine>>
