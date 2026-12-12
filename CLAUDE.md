@@ -108,8 +108,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   search"; pricing stays EV).
 - Chance-priced banked nodes (2026-12-12, user: "yes, but leave implementing that for a bit later"): a banked MoC node whose EV
   replay wipes (MoC 1036 Node 1: the played n1_video play still loses all four at EV, F-09 leaves it NOT VALUED) is to be valued by
-  its clear chance in the value engine (recon / upgrade / farm / set ceiling), not by its EV run. Not built yet; `--banked
-  team@node:setting` (replay the played setting) is built (uncommitted until its gate runs).
+  its clear chance in the value engine (recon / upgrade / farm / set ceiling), not by its EV run. `--banked team@node:setting`
+  (replay the played setting) built in 0034686; chance pricing built 2026-12-13 (merge 300b483; `framework/optimizer/chance-banked-design-2026-12.md`,
+  README "Chance-priced banked nodes"): 200 seeded attempts, event = clear within `--banked-result n=c`, price = the change in
+  the chance within `--attempts` x the cycles at stake; `--no-chance-pricing` turns it off.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

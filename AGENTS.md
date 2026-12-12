@@ -260,6 +260,9 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
 
 ## 11. This machine (Windows)
 
+- **M0.** Shell: the **PowerShell** tool (Windows PowerShell 5.1) by default for every command; the Bash tool (Git Bash) only to
+  run an existing `.sh` script. New scripts are `.ps1` or Node / Python. *Why: the user, 2026-12-13: we are on Windows; Git Bash
+  mangles paths and backslashes (M3) and is not what the user runs.*
 - **M1.** Node 26 from fnm: in tool shells first `$env:Path += ";$env:APPDATA\fnm\aliases\default"`.
 - **M2.** Edit files with the Edit / Write tools or Python, never PowerShell 5.1 `Get-Content` / `Set-Content`. *Why: they
   read UTF-8 as ANSI and write a BOM (it garbled a U+FEFF in `load.ts` once).*

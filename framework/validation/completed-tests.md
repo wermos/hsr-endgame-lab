@@ -452,6 +452,27 @@ Result:
 - **Not settled by these clips:** TG1-U (Robin's Ultimate and Surging Grit confound it), FS4, TH-A, TH-T / TH-R, AN-C1 / AN-C4, TB-C2,
   HE*, HY-C1, PF7.
 
+## Answered from existing recordings — ✅ 2026-12-13
+A frame-by-frame recheck of the open items against the user's recordings (table: `.work/test-plan-vs-recordings-2026-12-13.md`,
+local; 51 items: 6 answered, 11 partly, 30 need a new recording, 4 still being read).
+- **L1-1, I1's first Aha Instant (I1 0:42-0:43):** 15 Concordant Truce hits, 267,689 in all (the counter): 4 x 32,157 on the Furbo
+  Journalist, 4 x 19,555 on the two Furiae Warriors, 7 x 8,691 on the two Reading Materials (sum 267,685). The Furbo was at ~12-18%
+  before the first hit and at 0 after it; the other 3 Furbo hits landed while it was at 0 (the game keeps drawing Truce hits on the
+  dying enemy; the sim spreads them over standing enemies). The sim's 39% before the Truce means the divergence starts earlier.
+  PF7 data point: the debuffed Furbo took 1.644x a fresh Furiae Warrior of the same Weakness.
+- **L1-2, wave 1's end (I1 1:20-1:31):** Silver Wolf LV.999's kill continuation finishes first, then Surging Grit's extra Aha turn.
+- **L1-3, wave 2's end (I1 ~2:38-2:43.5):** the Aurumaton went 37 -> 28% before Sparxie's turn, 12 -> 6% at the Funky Munch Bean
+  box, then 6 -> 3 -> 1 -> 0% from PF's 3%-per-kill True DMG (433,335 each) of adds killed in a chain: no character lands the last hit.
+- **MR3 (clip 2026-12-10 01.38.28, MoC 1036 Node 1, the first banking attempt, not decoded before):** Hoolay's first rage action
+  was skill01 Broken Blades as Fang (on RMC), then skill02 Severed Iron as Claws as an Extra Action; no skill04 Barrenness. **The
+  engine's rage loop starts at skill04 (AIFlag 5): to be fixed.** MR2 half: Hoolay's own attacks +2 Irate each.
+- **DH-IG2 (Phainon clip 2026-12-07 07.16, 0:53-0:55):** Sunday's Skill on Phainon moved the Souldragon to right after Phainon:
+  supports the held Sunday fix (NouSR 1f47b19), to be merged.
+- **PH-SD (same clip, 0:33-0:36):** Coreflame stays 3 through an enhanced Souldragon turn and its Shields (as predicted). Also seen:
+  Dan Heng PT's own Ultimate (~0:29-0:32) gave +0 Coreflame, where assumption PH-SD says +1: to be checked against the data.
+- **I1 timeline correction:** the 632,317 at ~0:40 is Yao Guang's total ("Yao Guang destroyed the 'War Armor'"), not Sparxie's
+  (539,830).
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).

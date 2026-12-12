@@ -6,8 +6,9 @@ Every item is a **falsifiable prediction** written down before you look, or a **
 assumption (IDs refer to `assumptions.md` and `tools/nousr/docs/in-game-checks.md`). Any miss is investigated before
 anything built on it is trusted.
 
-General: record with ShadowPlay (the user's recorder; Windows' Win + Alt + R or OBS as fallbacks), auto-battle off, techniques used unless stated. You don't need to narrate; I read
-the frames. Every new recording is also scanned for the open checks listed under each session and in "Not urgent".
+General: record with ShadowPlay (the user's recorder; Windows' Win + Alt + R or OBS as fallbacks), auto-battle off, techniques used unless stated. You don't need to narrate or pause: I step through the
+recording frame by frame (the game's pause screen hides the battle, so pausing shows nothing). Anything that needs a tap (an
+enemy's Weakness list, a buff icon, the Action Order) is done while the game waits for your input on your own turn. Every new recording is also scanned for the open checks listed under each session and in "Not urgent".
 
 The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P45, P46,
 P48, rows 100-110): engine NouSR 8d16338, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
@@ -29,11 +30,11 @@ What I read from any Node 1 video:
   the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). (The Moon Rage countdown
   half is settled: 96, ledger 127.) Also where the Pack's entry moves when Moon Rage starts (ledger 128).
 - **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? (FV2 settled 2026-12-09: the Shadow
-  Imprisons; ledger 146.) **MR2:** does Irate gain +1 per enemy attack? **MR3:** which skill Hoolay uses right after
-  the rage starts (let the enemy turn finish once).
+  Imprisons; ledger 146.) **MR2 (half settled):** Hoolay's own attacks gave +2 Irate each (clip 12.10 01.38: 3 -> 5 -> 7); does a
+  wolftrooper's attack also add one? (MR3 settled from the same clip: `completed-tests.md`.)
 - **KE2 (memosprite kill energy, ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half of the Enhanced Basic) that defeats an
   enemy RMC's own hits had not: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill (without the
-  kill credit, only the skill energy). A paused frame of her Energy before / after is enough.
+  kill credit, only the skill energy). Her Energy before / after in the recording is enough.
 - **RMC-EB:** RMC's Energy across one Enhanced Basic ATK: expected **+30** once (not +60). **RMC-E4M** only matters at E4.
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45)
@@ -49,17 +50,15 @@ Steadfast fix (ledger 105: ~18% of damage missing; investigation `as-n2-gap.md`)
    Guide's out-of-turn actions (AN-C6).
 
 **K2, Node 3 (Silver Knight): no anchor yet.** Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**, Dan Heng
-PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11), PH-C / PH-E, and (DH-IG2) who acts
-first after: Dan Heng PT's Skill on Phainon, Sunday's Skill on Phainon, then Phainon's Ultimate (the Souldragon or Khaslana?).
-Also: does the Souldragon jump to right after Phainon at Sunday's Skill? This decides whether the held Sunday fix (NouSR 1f47b19) is merged.
+PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11) and PH-C / PH-E. (DH-IG2 and PH-SD
+were answered from the 2026-12-07 Phainon clip: `completed-tests.md`.)
 **P49 / PH-H (Phainon's countdown, ledger P49):** right after his Ultimate (E1, Thus Burns the Dawn, no kill during the
 transformation) the final-hit entry in the action order should read **142.9 AV** (0.66 x 106 SPD; 161.2 would mean base SPD 94).
-**PH-SD:** an enhanced Souldragon turn (its Follow-Up plus the all-ally Shields) should give Phainon **no** Coreflame.
 
 ## Session H: kit checks from the FiniteHSR comparison and Herta's review
 Why each check matters and what each outcome means: `review-finitehsr-2026-12.md` section 5 (TH-*) and
-`review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually;
-**pause on the frames named below** (or just record and I will step through the video).
+`review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually
+and just record: I step through the video for the moments named below.
 
 **H4, Herta (4-star) in Pure Fiction (HE9, HE1, HE2, HE3).** Needs Herta (4-star) fielded in PF (the 2026-12-12 I3 clip had Dan Heng PT); TH-D settled (`completed-tests.md`).
 1. I am looking for one moment: an ally **kills an enemy that was above 50% HP** while a **reinforcement spawns** at the
@@ -75,18 +74,13 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 ## Session L: recordings that settle today's open points (2026-12-09; all optional, none blocks a decision)
 Each is one replay you can record whenever convenient; what to look at is listed so a plain recording is enough.
 
-**L1, PF 2028 Node 1, Elation (the I1 line-up and play), record through the score screen** (ledger 140, 144; job elation-pf-n1): the sim is
+**L1, PF 2028 Node 1, Elation (the I1 line-up and play).** Bullets 1-3 of the old list were answered from I1 itself (2026-12-13:
+`completed-tests.md`, "Answered from existing recordings"); a new recording is only needed for the two below, and only with an
+Action Order tap on your turn right after Pearl's Ultimate. Record through the score screen (ledger 140, 144; job elation-pf-n1): the sim is
 ~55-80 AV slower than your I1 run (sim 370 AV, cycle 4; your ~290-300, cycle 3; faster than every random-target run). The
 "Punchline 4 -> 24" of row 144 is settled: it is Welcome to the Cosmic City's +20 after Silver Wolf LV.999's Ultimate (I1 3:36-3:37).
-- **The first Aha Instant (~0:40-0:45 in I1): pause on every Concordant Truce popcorn hit.** Read each hit's damage, which enemy
-  it lands on, and the Furbo's HP bar before and after. In I1 the Truce killed the Furbo ("Ugly Close-Up", +10 Punchline); the sim
-  leaves it at 39% with the hits spread evenly. This is the sim's first divergence from I1 and settles PF7 (which debuffs the
-  Truce's hit takes). **Medium priority: the most useful Elation recording now.**
-- **Wave 1's end (~1:19-1:31 in I1):** does Silver Wolf LV.999's kill continuation finish before Surging Grit's extra Aha turn
-  (I1: continuation first, extra turn at 1:31; the sim does the extra turn first, so its continuation lands in wave 2)?
-- **Wave 2's end:** the Aurumaton's HP bar at Sparxie's turn near 68 AV (I1: 28%; sim 43%) and who lands the last hit.
-- **Silver Wolf LV.999's Technique box at the wave-2 and wave-3 entries** (built: ledger 148; always a Bean in the data): the box,
-  its effect and its damage at each wave start (I1 1:50: 525,546, not yet priced by the sim).
+- **Silver Wolf LV.999's Technique box at the wave-2 and wave-3 entries** (built: ledger 148; always a Bean in the data): only the
+  box's name is missing. I1 showed the damage (1:50: 525,546; 2:49: 129,411) and +3 Punchline each time (a Bean, inferred).
 - **Pearl's Ultimate:** where Silver Wolf LV.999 sits in the Action Order right after it (does she also get pushed forward 30%,
   on top of her extra turn? `in-game-checks.md`).
 
@@ -103,7 +97,7 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
 - **The Serpent's revive:** after the green +3,441,299 revive heal, is there a second heal (a second HP lock) before it dies?
   (sim: yes, at ~267 AV; J3 showed none, but an animation may have hidden it).
 - **Phase 2 (jobs j3-wave2-decode / j3-phase2-decode; the sim's phase 2 matches yours once the start state matches, until one
-  Pheasant death it misses):** after the Judge's first summon in phase 2, pause on every Pheasant death: the banner "defeated the
+  Pheasant death it misses):** after the Judge's first summon in phase 2, every Pheasant death (from the recording): the banner "defeated the
   summon ... reducing its Toughness", any green revive heal (+537,703 first; a second, smaller ~+268,852 would be a re-lock), and
   whether Aha's Laughter hit that Pheasant between its revive and its death. J3 at 518-522 s: The Herta's Enhanced Skill defeated
   one 56 AV after its revive; the sim re-locks it instead, so its first break comes a Judge turn late.
@@ -116,7 +110,7 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
 **L3, MoC 1036 Node 2, Elation (your banked line-up), recorded at 60 fps** (job elation-moc-n2): the sim clears in cycle 3
 (your 1 Cycle Used = cycle 2) even with your recorded play order. The biggest unexplained piece is how Silver Wolf LV.999's
 Enhanced Basic ATK splits between Yabuli and the Seed Germs.
-- **Wave 2, Silver Wolf's first Enhanced Basic ATK with Yabuli and 2 Seed Germs on the field: play it back slowed.** Yabuli's and
+- **Wave 2, Silver Wolf's first Enhanced Basic ATK with Yabuli and 2 Seed Germs on the field** (I step through it frame by frame). Yabuli's and
   each germ's HP before and after, and the big number on each target. The sim (uniform random bounces, as the game config says)
   puts about 1/3 of the damage on Yabuli; recording 21.56 suggests 49%. **Soon: the most useful Elation MoC recording.**
 - In the same run, every "Depredate Evolution" heal (amount, which germ, when), and whether the other enemies' actions advance
@@ -141,7 +135,7 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   still up at the start of Fu Xuan's 4th turn after Skill, Basic, Basic; +50 energy on the recast); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
   stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (optional: two DIFFERENT allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up has fired: two follow-ups, as the text, the sim and the user's experience say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; not in J3 or PF 2028 n2, ledger 159); K2
-  DH-IG2, SU-IG1.
+  SU-IG1.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
 - **PS1, Pheasant Graze assists (ledger 122):** in any MoC 1036 Node 3 recording with two Pheasants in Hemotort Resonance, one
   Graze on an ally should land as a 280% hit, then a 120% hit from the other Pheasant about 0.4 s later.
@@ -152,11 +146,11 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
   a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
-- **JL1, the Judge's lock-on SPD (job j3-wave2-decode):** in any MoC 1036 Node 3 run, pause right after Hemotort Glower and tap
-  the Action Order to show action values: the AV gap to the Judge's next entry, and again after its Teethgrind turn. Sim (stage
+- **JL1, the Judge's lock-on SPD (job j3-wave2-decode):** in any MoC 1036 Node 3 run, on your first turn after Hemotort Glower (the game waits
+  for your input) tap the Action Order to show action values: the AV gap to the Judge's next entry, and again after its Teethgrind turn. Sim (stage
   data, SPD +50%): ~34 AV each; J3 suggests ~51 (no SPD-up). Settles whether the lock-on SPD applies.
 - **JP1, Pheasant deaths vs the Judge's Toughness (same run as JL1; ledger 89 TL2):** when the banner "defeated the summon of
-  'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, pause before and after: how many Pheasants are left, and
+  'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, from the recording before and after: how many Pheasants are left, and
   the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
   not break the Judge where the sim's do.
 - **TG1-U, does an Ultimate restart Tengoku's count? (optional; assumptions AR7b, ledger 159):** an Archer turn that starts with
