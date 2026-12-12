@@ -454,12 +454,16 @@ Result:
 
 ## Answered from existing recordings — ✅ 2026-12-13
 A frame-by-frame recheck of the open items against the user's recordings (table: `.work/test-plan-vs-recordings-2026-12-13.md`,
-local; 51 items: 6 answered, 11 partly, 30 need a new recording, 4 still being read).
+local; 51 items: 8 answered, 12 partly, 31 need a new recording).
 - **L1-1, I1's first Aha Instant (I1 0:42-0:43):** 15 Concordant Truce hits, 267,689 in all (the counter): 4 x 32,157 on the Furbo
-  Journalist, 4 x 19,555 on the two Furiae Warriors, 7 x 8,691 on the two Reading Materials (sum 267,685). The Furbo was at ~12-18%
-  before the first hit and at 0 after it; the other 3 Furbo hits landed while it was at 0 (the game keeps drawing Truce hits on the
-  dying enemy; the sim spreads them over standing enemies). The sim's 39% before the Truce means the divergence starts earlier.
-  PF7 data point: the debuffed Furbo took 1.644x a fresh Furiae Warrior of the same Weakness.
+  Journalist, 4 x 19,555 on the two Furiae Warriors, 7 x 8,691 on the two Reading Materials (sum 267,685). The Furbo (Max HP
+  525,255 = 105,051 x 5, wave-1 HP ability) was at ~12-18% before the Truce: its 2nd (or 3rd) hit killed it and 1-2 of its 4 hits
+  landed at 0 (the game keeps drawing Truce hits on the dying enemy; the sim spreads them over standing enemies). PF7 data point: the
+  debuffed Furbo took 1.644x a fresh Furiae Warrior of the same Weakness.
+- **L1, the first divergence from I1 (0:20-0:42.6):** not the Truce but **Sparxie's Elation Skill**. Yao Guang's Skill matches (game
+  632,317 vs sim 620,652; Furbo ~85-95% after it, adds at 3-10%). Sparxie's total matches too (539,830 vs 543,808), but in game her
+  main target, the Furbo, takes ~72-78% of its HP (to ~12-18%), while the sim splits her hits over 5 targets and leaves it at ~56%.
+  Being decoded (job recheck-fixes).
 - **L1-2, wave 1's end (I1 1:20-1:31):** Silver Wolf LV.999's kill continuation finishes first, then Surging Grit's extra Aha turn.
 - **L1-3, wave 2's end (I1 ~2:38-2:43.5):** the Aurumaton went 37 -> 28% before Sparxie's turn, 12 -> 6% at the Funky Munch Bean
   box, then 6 -> 3 -> 1 -> 0% from PF's 3%-per-kill True DMG (433,335 each) of adds killed in a chain: no character lands the last hit.
@@ -470,6 +474,14 @@ local; 51 items: 6 answered, 11 partly, 30 need a new recording, 4 still being r
   supports the held Sunday fix (NouSR 1f47b19), to be merged.
 - **PH-SD (same clip, 0:33-0:36):** Coreflame stays 3 through an enhanced Souldragon turn and its Shields (as predicted). Also seen:
   Dan Heng PT's own Ultimate (~0:29-0:32) gave +0 Coreflame, where assumption PH-SD says +1: to be checked against the data.
+- **FX-R1 (Fu Xuan clip 2026-12-04 20.54, MoC 1036 Node 1, 131.5-141 s):** the Rocking Rebel's "Sweep the Left!" took her
+  4,268 -> 2,875 HP; her Talent "Bleak Breeds Bliss" restored +4,687 at 134-135.5 s, before the Rebel's second (extra) action at
+  ~141 s: the restore lands between a multi-action enemy's actions, as NouSR has it (ledger 119).
+- **FX-IG1, half (same clip):** her turns Skill / Basic / Basic / Basic; the Matrix icon is on all four allies at the start of her
+  4th turn (203 s) and gone right after it (206 s), as NouSR. The recast Energy (+50) stays open (her 4th turn was a Basic).
+- **PS1 (J3, ~319 s, three Pheasants):** shield-damage popups on Dan Heng PT -655, -280, -280 at 319.47 / 319.80 / 320.00 s:
+  one 280% Graze and a 120% assist from each other Pheasant (655 / 280 = 2.34 = 280 / 120), as ledger 122 models.
+- **PH-E:** not answerable from the Phainon clips (no Pheasant on the field at the Judge's phase change, 2026-12-07 06.42 at 341 s).
 - **I1 timeline correction:** the 632,317 at ~0:40 is Yao Guang's total ("Yao Guang destroyed the 'War Armor'"), not Sparxie's
   (539,830).
 

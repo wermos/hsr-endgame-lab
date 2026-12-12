@@ -131,18 +131,14 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it, does that
   ally lose a whole turn or only get pushed back 70%, and does the Envoy's Heaven's Fall land before that ally's turn?
   Ally crowd control is not modelled.
-- **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (Matrix
-  still up at the start of Fu Xuan's 4th turn after Skill, Basic, Basic; +50 energy on the recast); K1 AN-C1 (no extra Skill right
+- **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (only
+  the +50 energy on the recast is left: a Fu Xuan Skill on the turn her Matrix ends; the Matrix half is settled); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
   stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (optional: two DIFFERENT allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up has fired: two follow-ups, as the text, the sim and the user's experience say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; not in J3 or PF 2028 n2, ledger 159); K2
   SU-IG1.
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
-- **PS1, Pheasant Graze assists (ledger 122):** in any MoC 1036 Node 3 recording with two Pheasants in Hemotort Resonance, one
-  Graze on an ally should land as a 280% hit, then a 120% hit from the other Pheasant about 0.4 s later.
 - **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip; the I4 clip had none legible).
-- **FX-R1 (Fu Xuan, ledger 119):** her Talent's HP Restore lands between a multi-action enemy's actions, not after its whole turn.
-  Any Fu Xuan clip against Hoolay (J1-alt) or a two-action boss shows it.
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
   a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
