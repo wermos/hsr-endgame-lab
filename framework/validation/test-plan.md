@@ -6,7 +6,7 @@ Every item is a **falsifiable prediction** written down before you look, or a **
 assumption (IDs refer to `assumptions.md` and `tools/nousr/docs/in-game-checks.md`). Any miss is investigated before
 anything built on it is trusted.
 
-General: record with Win + Alt + R, auto-battle off, techniques used unless stated. You don't need to narrate; I read
+General: record with ShadowPlay (the user's recorder; Windows' Win + Alt + R or OBS as fallbacks), auto-battle off, techniques used unless stated. You don't need to narrate; I read
 the frames. Every new recording is also scanned for the open checks listed under each session and in "Not urgent".
 
 The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P45, P46,

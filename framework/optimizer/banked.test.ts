@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { excludedFor, parseBanked, relicsOf } from './banked.ts'
+import { excludedFor, parseBanked, parseBankedSettings, relicsOf } from './banked.ts'
 import { rankBy } from './objective.ts'
 
 const TEAMS = ['elation', 'herta_anaxa', 'archer_rmc']
@@ -18,6 +18,16 @@ test('parseBanked: rejects bad items, unknown teams, nodes out of range, a node 
   assert.throws(() => parseBanked('elation@4', TEAMS, 3), /node 4 is not 1-3/)
   assert.throws(() => parseBanked('elation@2,herta_anaxa@2', TEAMS, 3), /node 2 given twice/)
   assert.throws(() => parseBanked('elation@2,elation@3', TEAMS, 3), /banked on two nodes/)
+})
+
+test('parseBanked / parseBankedSettings: team@node:setting keeps the played setting; none given = default (undefined)', () => {
+  const spec = 'archer_rmc@1:policy=n1_video, elation@2, herta_anaxa@n3:the_herta.aim=boss'
+  assert.deepEqual(parseBanked(spec, TEAMS, 3), ['archer_rmc', 'elation', 'herta_anaxa'])
+  assert.deepEqual(parseBankedSettings(spec, TEAMS, 3), ['policy=n1_video', undefined, 'the_herta.aim=boss'])
+  assert.deepEqual(parseBankedSettings(undefined, TEAMS, 3), [undefined, undefined, undefined])
+  assert.throws(() => parseBankedSettings('archer_rmc@1:', TEAMS, 3), /empty setting/)
+  assert.throws(() => parseBanked('archer_rmc:x@1', TEAMS, 3), /not team@node/)
+  assert.throws(() => parseBankedSettings('archer_rmc@1:policy=a,archer_rmc@2:policy=b', TEAMS, 3), /banked on two nodes/)
 })
 
 test('relicsOf / excludedFor: locked relics minus the searched team\'s own pieces', () => {

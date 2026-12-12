@@ -5,7 +5,7 @@
  *
  *   node dist/optimize.js --starward moc-1036-12 | pf-2028-4 | as-3023-4
  *        [--candidates file:team,...] [--current elation,herta_anaxa,archer_fuxuan] [--top 3] [--budget-entry 200]
- *        [--banked team@node,...]   (MoC: nodes already cleared; banked.ts)
+ *        [--banked team@node[:setting],...]   (MoC: nodes already cleared, with the setting played; banked.ts)
  *        [--budget-joint 300] [--free-budget 150] [--stage-cycles N] [--targeting ...] [--kit-variants "team:member.option=a|b;..."]
  *        [--policy-variants file|none]   (policy-variants.ts: named rule edits of a team's policy, searched per node; default
  *        policy-variants.json next to this file)
@@ -36,7 +36,8 @@
  * (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
  * roster), SPD floor first, then a phase B without it reported apart. --banked team@node (MoC, user 2026-12-10): a cleared node's
- * team is pinned to it in every roster, keeps its setting and relics, and its members' relics are out of every other team's pool
+ * team is pinned to it in every roster, keeps its setting (`team@node:setting`, the one it cleared with, user 2026-12-12; none
+ * given = the default) and relics, and its members' relics are out of every other team's pool
  * (steps 2-4: moving them would reset the node). In step 2 a team of the current roster also leaves its roster-mates' relics alone.
  * Chance search (MoC, user 2026-12-10; value-rules.ts `chanceSearchApplies`): where the x1 pick's EV build already clears in fewer
  * cycles than the default's, EV cannot rank builds that keep that clear, so step 2 searches the pick's relics once more, scored by how
@@ -60,7 +61,7 @@ import {
   verdict, type Assignment, type Mode, type NodeResult, type ScoreNode,
 } from './objective'
 import { dot } from './proxy'
-import { excludedFor, parseBanked, relicsOf } from './banked'
+import { excludedFor, parseBanked, parseBankedSettings, relicsOf } from './banked'
 import { revertWhileNotWorse } from './revert'
 import { downRiskHeader, downRiskOptions, nodeDetail, nodeDown, rosterDown, rosterLine, type NodeDown } from './downrisk'
 import { encode } from './simcache'
@@ -267,6 +268,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   if (banked.some(t => t !== undefined) && mode !== 'moc') throw new Error('--banked: MoC only (Pure Fiction / Apocalyptic Shadow nodes can be replayed)')
   for (const t of banked) if (t !== undefined && !current.includes(t)) throw new Error(`--banked: "${t}" is not in --current (${current.join(', ')})`)
   const isBanked = (c: number, n: number) => banked[n] === teamIds[c]
+  // The setting a banked node was cleared with (`team@node:setting`, user 2026-12-12); none given = its default is replayed.
+  const bankedSetting = parseBankedSettings(arg('banked'), teamIds, NODES).map((label, n) => {
+    if (label === undefined) return undefined
+    const ss = entryOf[teamIds.indexOf(banked[n]!)][n]
+    const hit = ss.find(i => settingTag(i) === label)
+    if (hit === undefined) throw new Error(`--banked: ${banked[n]}@${n + 1} has no setting "${label}" (${ss.map(settingTag).join(' | ')})`)
+    return hit
+  })
   const bankedKeys = new Set(banked.flatMap((t, n) => (t === undefined ? [] : entryOf[teamIds.indexOf(t)][n].flatMap(i => keysOf(ctx, i)))))
   const locked = relicsOf(ctx.original, bankedKeys)
 
@@ -282,7 +291,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   }
   console.log(`  candidates: ${teamIds.map((t, c) => `${t} (${ctx.entries[entryOf[c][0][0]].team.members.map(m => ctx.charName(m.character)).join(', ')})`).join('; ')}`)
   console.log(`  current roster: ${current.join(' + ')}; simulated up to ${cycles} cycles per node`)
-  if (locked.size) console.log(`  banked (--banked): ${banked.map((t, n) => (t ? `n${n + 1} ${t}` : '')).filter(Boolean).join(', ')}: pinned, setting and relics kept; their ${locked.size} relics are locked for every other team`)
+  if (locked.size) console.log(`  banked (--banked): ${banked.map((t, n) => (t ? `n${n + 1} ${t} [${bankedSetting[n] !== undefined ? settingTag(bankedSetting[n]!) : 'default setting'}]` : '')).filter(Boolean).join(', ')}: pinned, setting and relics kept; their ${locked.size} relics are locked for every other team`)
   for (const [t, vs] of kitVariants) console.log(`  kit variants searched for ${t}: ${vs.map(v => `${v.member}.${v.option} in {${v.values.join(', ')}}`).join('; ')}`)
   const searchedPolicies = [...policyVariants].filter(([t]) => teamIds.includes(t))
   for (const [t, vs] of searchedPolicies) console.log(`  policy variants searched for ${t}: ${vs.map(v => `${v.name}${v.note ? ` (${v.note}; ${v.source ?? ''})` : ''}`).join('; ')}`)
@@ -451,7 +460,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (multi) console.log(`\n(0) Settings on current builds (${all.length} sims, ${((performance.now() - t0) / 1000).toFixed(0)} s so far); best per team x node kept (ties keep the first = the scenario's own):`)
     const pairs: Array<{ row: Record<string, unknown>, label: string, c: number, n: number, ss: number[], best: number, def: number, runner: number }> = []
     entryOf.forEach((perNode, c) => perNode.forEach((ss, n) => {
-      if (isBanked(c, n)) { chosen[c][n] = defaultOf(ss[0]); return } // played already: its setting is the default, never re-picked
+      // Played already: replayed under the setting it was cleared with (--banked team@node:setting), else the default; never re-picked.
+      if (isBanked(c, n)) { chosen[c][n] = bankedSetting[n] ?? defaultOf(ss[0]); return }
       let best = ss[0]
       for (const i of ss) if (better(base.get(i), base.get(best))) best = i
       chosen[c][n] = best // provisional: the x1 pick; 0b keeps it only when it passes against the default (PV-1)

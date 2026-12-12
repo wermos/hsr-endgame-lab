@@ -106,6 +106,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   Starward step 2 searches its relics again scored by seeded attempts that beat the default (EV can't rank those builds), then
   reverts moves the chance doesn't need; the found build is held in the joint search and not EV benefit-checked (README "Chance
   search"; pricing stays EV).
+- Chance-priced banked nodes (2026-12-12, user: "yes, but leave implementing that for a bit later"): a banked MoC node whose EV
+  replay wipes (MoC 1036 Node 1: the played n1_video play still loses all four at EV, F-09 leaves it NOT VALUED) is to be valued by
+  its clear chance in the value engine (recon / upgrade / farm / set ceiling), not by its EV run. Not built yet; `--banked
+  team@node:setting` (replay the played setting) is built (uncommitted until its gate runs).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
