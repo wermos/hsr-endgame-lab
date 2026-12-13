@@ -17,11 +17,11 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-13)
-- Engine: NouSR 0faf314 (2026-12-13, on a835bf7 below: Genius of Brilliant Stars prices an applied Quantum Weakness 1a97fc0
+- Engine: NouSR 2da74e1 (2026-12-13, on a835bf7 below: Genius of Brilliant Stars prices an applied Quantum Weakness 1a97fc0
   (ledger 167); Sunday's summon pull re-applied ac7851e (DH-IG2 settled); the Furiae Philosopher's War Armor and PF 2028 n3's
   Fatal Mockery / Laughter's End / the Wand's charm d71b947 (170-174); recheck-fixes dee9954: Hoolay's rage loop by phase,
   Phainon's Coreflame by the skill's game selection, Truce hits on enemies above 0 HP (175-177); pf-n2-gaps 0faf314: Living
-  Eternal Flame, War Armor Energy on a killing attack, undecoded enemy passives as run warnings (179-180). Suite 3,603 green.)
+  Eternal Flame, War Armor Energy on a killing attack, undecoded enemy passives as run warnings (179-180); 2da74e1: the collab characters' target-selection rows (182). Suite 3,632 green.)
   Before that: NouSR a835bf7 (= 5335048 re-signed as d7bbe46, plus a32755f: the kernel id renamed to the re-signed vendor commit d782c9b,
   no number moved; plus the setting-mc merge abc96c0: crits and enemies' targets of allies drawn in the opt-in Monte Carlo, EV path
   unchanged, ledger 162; plus a835bf7 (= 08c6551 signed): the Decaying Shadow's Imprisonment of allies, drawn in the Monte Carlo
