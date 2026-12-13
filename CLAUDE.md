@@ -16,8 +16,13 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
    CLAUDE.md "Maintainer: Smitty" rules are for that maintainer's sessions, not ours; its engineering rules do apply.
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
-## Current state (2026-12-09)
-- Engine: NouSR a835bf7 (= 5335048 re-signed as d7bbe46, plus a32755f: the kernel id renamed to the re-signed vendor commit d782c9b,
+## Current state (2026-12-13)
+- Engine: NouSR 0faf314 (2026-12-13, on a835bf7 below: Genius of Brilliant Stars prices an applied Quantum Weakness 1a97fc0
+  (ledger 167); Sunday's summon pull re-applied ac7851e (DH-IG2 settled); the Furiae Philosopher's War Armor and PF 2028 n3's
+  Fatal Mockery / Laughter's End / the Wand's charm d71b947 (170-174); recheck-fixes dee9954: Hoolay's rage loop by phase,
+  Phainon's Coreflame by the skill's game selection, Truce hits on enemies above 0 HP (175-177); pf-n2-gaps 0faf314: Living
+  Eternal Flame, War Armor Energy on a killing attack, undecoded enemy passives as run warnings (179-180). Suite 3,603 green.)
+  Before that: NouSR a835bf7 (= 5335048 re-signed as d7bbe46, plus a32755f: the kernel id renamed to the re-signed vendor commit d782c9b,
   no number moved; plus the setting-mc merge abc96c0: crits and enemies' targets of allies drawn in the opt-in Monte Carlo, EV path
   unchanged, ledger 162; plus a835bf7 (= 08c6551 signed): the Decaying Shadow's Imprisonment of allies, drawn in the Monte Carlo
   (`--random-draw ally-cc`), EV run unchanged (ledger 162); Punchline and Certified Banger reach Fribbels uncapped: the game has no cap, Fribbels' UI sliders clamped them at 100 / 200 (ledger 160); Tengoku@Livestream counts only the wearer's own Skill Points and restarts at an inserted follow-up, settled from recordings (ledgers 158, 159); Grit counts a chance-weighted Punchline gain as its share (ledger 153); a dispelling phase change removes
@@ -33,8 +38,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
-  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-2, +1] cycles (sim 10 = game, anchor PROMOTED, ledger 145), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-1, +2] held by the user (sim 13 since Anaxa's implants, known failure until the J3 phase-1 decode, ledger 149 / 150); PF n1 Elation [-17.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted; clear AV 319.6 vs game ~290-300 still a gap; ledger 153 / 160); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-2, +1] cycles (sim 9 vs game 10 / 11 since PH-SD on 0faf314: known failure, user 2026-12-13, ledger 176 / 181; the user's runs may not be the best play), Elation n2 [-2, 0], The Herta + DHPT
+  n3 [-1, +2] held by the user (sim 13 since Anaxa's implants, known failure until the J3 phase-1 decode, ledger 149 / 150); PF n1 Elation [-17.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, again C3 on 0faf314 after C4 on d71b947: ledger 171 / 180; clear AV 319.6 vs game ~290-300 still a gap; ledger 153 / 160); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;

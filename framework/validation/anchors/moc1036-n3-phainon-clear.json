@@ -17,5 +17,9 @@
     0,
     0
   ],
-  "status": "pass"
-}
+  "status": "pass",
+  "known_failure": {
+    "since": "2026-12-13, NouSR 0faf314 (recheck-fixes merged, PH-SD: ledger 176)",
+    "decided": "user 2026-12-13: keep the PH-SD fix and keep this anchor as a known failure until the other cause of the fast clear is found; reversible",
+    "reason": "Phainon now gets Coreflame from a teammate's Basic / Skill / Ultimate only by the skill's game target selection (data + the 2026.12.04 07.16.23.11 clip: +0 from Dan Heng PT's Ultimate); the EV run clears in NouSR cycle 9 (game 11 and 10), one cycle faster than before. The old 10 matched only through the wrong +1. Random-target spread (200 seeds, spread-2026-12-13): mean 9.30, 5-95% 8..10; game 10 at or beyond in 33.0% of seeds, 11 in 3.5%. Open causes: a missing slowdown elsewhere in the sim, or the user's runs not being the best play (user 2026-12-13: 'It's possible that I played suboptimally and with proper play the run can be faster')."
+  }}

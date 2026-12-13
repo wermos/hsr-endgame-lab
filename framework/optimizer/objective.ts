@@ -631,7 +631,9 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // kept a gap by the user (2026-12-09: the recorded play order gives 12 vs the game's 10; anchors/moc1036-n3-phainon-clear.json).
   // Sim 11 -> 10 on NouSR f71d758 (MoC period for every team, Moon Rage pack timer; ledger 137): misses +1 / 0 -> [0, +1].
   // Random-target spread 8..11 around the EV 10 (ledger 143): the bar [-2, +1].
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', anchor: 'moc1036-n3-phainon-clear', sim: 10, game: [11, 10], fromMisses: [0, 1], spread: [-2, 1], ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143' },
+  // Sim 10 -> 9 on NouSR 0faf314 (PH-SD: Coreflame by the skill's game target selection, ledger 176; seeds mean 9.30, 5-95% 8..10):
+  // the user keeps the fix and the anchor as a known failure (2026-12-13, ledger 181); the bar is held at its sim-10 values.
+  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', anchor: 'moc1036-n3-phainon-clear', sim: 9, game: [11, 10], fromMisses: [0, 1], spread: [-2, 1], ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143, 176, 181', frozen: 'user 2026-12-13: known failure after PH-SD (ledger 176 / 181); bar held at its sim-10 values' },
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
@@ -658,10 +660,12 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * 370.43 AV, misses +23.5% / +27.7%; seeds 318.3-386.2 AV -> -4.1%..+16.4% -> the bar [-5%, +28%] (the -25% edge came from the
  * artifact's spread and goes with it; the upper edge widens).
  * On NouSR d726e8d (the Punchline taken into account and Certified Banger reach Fribbels uncapped, ledger 160): EV 319.58 AV,
- * cycle 3 = game, misses +6.5% / +10.2% (inside: bars only widen); seeds 318.7-386.2 AV -> -17.2%..+0.3% -> the bar [-17.5%, +28%]. `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
+ * cycle 3 = game, misses +6.5% / +10.2% (inside: bars only widen); seeds 318.7-386.2 AV -> -17.2%..+0.3% -> the bar [-17.5%, +28%].
+ * On NouSR 0faf314 (War Armor, WA-D and the recheck fixes, ledgers 170-181): EV 319.58 AV unchanged; seeds 316.5-386.2 AV ->
+ * -17.2%..+1.0%, inside the bar (unchanged). `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, simAV: number, gameAV: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 319.5834782481285, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.17241379310344873, 0.002728660716849186], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 319.5834782481285, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.17241379310344862, 0.009820685747322654], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */
