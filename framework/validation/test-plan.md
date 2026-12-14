@@ -23,10 +23,10 @@ recommended in PF or AS.
 ---
 
 ## Session M: Memory of Chaos 1037 "Echo of Darkness" (new period, 2026-12-14)
-**No roster or relic move to play yet.** Starward's first run (2026-12-14, EV, unmerged job reset-moc-1037) gives 12 Cycles Used
-(Node 1 Phainon / Dan Heng PT / Sunday / Bronya 7, Node 2 Archer / Rin / Sparkle / Trailblazer (Remembrance) 3, Node 3 Elation 2),
-but Node 2's The Giver / Savage God structure is being built now and the run is redone after it; the roster and relic moves land
-here then. The error bar (9 to 13) is not validated: no recording of this period exists yet.
+**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-14 with Node 2's The Giver / Savage God built (branch reset-moc-1037,
+not merged yet): **9 Cycles Used** (Phainon / Dan Heng PT / Sunday / Bronya 6, Archer / Rin / Sparkle / Trailblazer (Remembrance) 1,
+Elation 2) after three relic moves; Node 2 carries a 20% chance of someone going down. The error bar (6 to 10) is not validated: no
+recording of this period exists yet.
 
 **M0, any attempt is useful.** Record each node's first attempt from the start through the score screen, even a failed one: the
 first recordings anchor the period (the cycle count per node, who goes down, the turn order).
@@ -49,11 +49,21 @@ cycle start every hit deals True DMG to a random enemy):
   her buff's size on an ally's buff list right after her Ultimate.
 
 **Node 2** (Furiae Praetor, God-Devourer Offspring, The Giver, Master of Legions, Lance of Fury and Savage God, Mad King,
-Incarnation of Strife), **the most useful recording of the period** (its boss is being built from the data now):
-- **Wave 2 from its start:** when the Savage God appears, the shared HP bar with The Giver, when The Giver can't be targeted and what
-  ends it, the Conquer or Be Conquered banner and what it does, the Offspring's Devour.
-- **E37-1 / E37-2 / E37-3:** one Savage God Skill13 hit's number, its Skill14 hit count, and its action order in phase 2.
-- **The "distribute" attacks** of the Praetor and the Savage God: how the damage splits over your four.
+Incarnation of Strife), **the most useful recording of the period** (its boss was built from the data on 2026-12-14; ids in
+`tools/nousr/docs/in-game-checks.md` "MoC 1037"):
+- **G37-1 / G37-2 / G37-3, The Giver's turns:** it can never be targeted and is not on the Action Order (the sim). Its first action
+  should come right after the Savage God's first turn, then after every 2nd Savage God turn in phase 1 and every turn in phase 2.
+- **The shared HP bar:** emptying it in phase 1 should send both bosses to phase 2 at full HP and Toughness (no HP lost from the
+  Conquers); in phase 2 it ends the wave.
+- **G37-4 / G37-5, Conquer or Be Conquered:** where the Conquers stand, and whether killing one takes 13.5% of The Giver's Max HP
+  off the shared bar (the sim; a kill can start the phase change). Each Conquer should take double damage from its paired character.
+- **G37-6 / G37-7, Fury Falls, and All Bows to Strife:** after The Giver absorbs the Conquers left, each character's damage taken
+  vs their Max HP (sim, DEF ignored: 120% with all 4 Conquers absorbed, 75% with 3, 60% with 2, 45% with 1, 30% with none), and who
+  gets Imprisoned (only characters still holding Fear).
+- **E37-3, the Savage God's phase-2 order** (E37-1 / E37-2 settled from the data), and **G37-9:** the Praetor's Rise from the Grave
+  summons 2 Furiae Warriors.
+- **G37-8, the "distribute" attacks** of the Praetor and the Savage God: the total split over the units hit (now on every stage).
+- **Not built:** Titanic Corpus / Glory / Charge, Conquered (the heal cut), the Offspring's Devour: what they do when they happen.
 - **KE2 / RMC-EB (Trailblazer (Remembrance), in the Node 2 candidate team; ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half
   of the Enhanced Basic) that defeats an enemy: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill.
   Across one Enhanced Basic ATK: **+30** once (not +60). Her Energy before / after is enough. **RMC-E4M** only matters at E4.
