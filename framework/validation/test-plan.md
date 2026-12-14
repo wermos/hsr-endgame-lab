@@ -21,10 +21,10 @@ What to field: `playbook.md`. PF from Starward 2026-12-14 (ledger P51: one relic
 ---
 
 ## Session M: Memory of Chaos 1037 "Echo of Darkness" (new period, 2026-12-14)
-**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-14 with Node 2's The Giver / Savage God built (NouSR 74da511, ledger
-P50): **9 Cycles Used** (Phainon / Dan Heng PT / Sunday / Bronya 6, Archer / Rin / Sparkle / Trailblazer (Remembrance) 1,
-Elation 2) after three relic moves; Node 2 carries a 20% chance of someone going down. The error bar (6 to 10) is not validated: no
-recording of this period exists yet.
+**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-14 with every enemy mechanic built (NouSR f097dd5, ledger P52,
+supersedes P50): **17 Cycles Used** on current gear (Archer / Rin / Sparkle / Trailblazer (Remembrance) 1, Phainon / Dan Heng PT /
+Sunday / Ruan Mei 14, Elation 2), no full stars in the sim; Node 1's Harbinger swarm state downs P50's Phainon / Bronya team. The
+error bar is not validated: no recording of this period exists yet. IN-GAME CHECK ids: `tools/nousr/docs/in-game-checks.md` "MoC 1037".
 
 **M0, any attempt is useful.** Record each node's first attempt from the start through the score screen, even a failed one: the
 first recordings anchor the period (the cycle count per node, who goes down, the turn order).
@@ -39,10 +39,16 @@ cycle start every hit deals True DMG to a random enemy):
 
 **Node 1** (Rocking Rebel, Dark Sun Gryphon with its Archers, Harbinger of Death: Swarm Nightmare):
 - **E37-7:** the Harbinger's opening attack (the data reads 240% ATK): its number on one ally.
-- **The Gryphon's Archers (not built):** do they attack right after each Gryphon attack, or on their own turns (the sim)? The
-  Action Order after a Gryphon turn shows it.
-- **Not built, worth a look when they happen:** Corrosion / Carol of Heat Death, the Harbinger's Juvenile Stings, Nemesis, Mortal
-  Instinct and Whirling Carapace, the Rebel cancelling an Aha Instant.
+- **A37-1, the Gryphon's Archers:** they attack right after each Gryphon attack (the sim, from the data), or recover if broken
+  or frozen. The Action Order after a Gryphon turn shows it.
+- **C37-1 to C37-4, Corrosion** (half the HP a Corroded ally loses stays recoverable; each of its attacks heals 20% of that per
+  enemy hit): it survives the wave change (C37-1), DoT ticks do not feed it (C37-2), a memosprite's attack heals its owner's (C37-3),
+  Carol of Heat Death's flat part is not split over its hits (C37-4).
+- **H37-1 / H37-6, the swarm state (the period's key unknown):** who the game offers as Nemesis and whom you pick, and whether killing
+  the Stings with the Nemesis first is the way through (the sim: the first-slot character, aiming at the Sting with the least HP).
+  **H37-5:** with no Sting defeated, do the Stings split (Meiotic Division)? The Sting count on screen after their first turns.
+- **R37-1 / R37-2, the Rocking Rebel:** an Aha Instant cancels its charge (Punchline +10, its DMG taken +40%); the Frenzied blast's
+  Toughness damage.
 - **BR-CD (Bronya, now in the Node 1 candidate team):** her Ultimate's CRIT DMG buff counts in-battle CRIT DMG buffs (Broken Keel):
   her buff's size on an ally's buff list right after her Ultimate.
 
@@ -61,8 +67,12 @@ Incarnation of Strife), **the most useful recording of the period** (its boss wa
 - **E37-3, the Savage God's phase-2 order** (E37-1 / E37-2 settled from the data), and **G37-9:** the Praetor's Rise from the Grave
   summons 2 Furiae Warriors.
 - **G37-8, the "distribute" attacks** of the Praetor and the Savage God: the total split over the units hit (now on every stage).
-- **Not built:** Titanic Corpus / Glory / Charge, Conquered (the heal cut), the Offspring's Devour: what they do when they happen.
-- **KE2 / RMC-EB (Trailblazer (Remembrance), in the Node 2 candidate team; ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half
+- **G37-10 to G37-15, the Savage God's Titanic Corpus / Glory / Charge:** Corpus layers removed per attacker's Glory stack, Glory
+  before the Skill's hits, War Armor back at 0 layers, and Conquered's heal cap (Max HP x (1 - 50% x the Conquer's HP ratio)).
+- **D37-1 / D37-2, the Offspring's Devour:** how many Devours per attack (memosprites included) and the ATK lost. **B37-1:** a break
+  of the Praetor while it charges cancels Drowned in the Crimson Sea. **S37-1:** at 0 War Armor the Furiae Warrior's own attack
+  Reverberates itself.
+- **KE2 / RMC-EB (Trailblazer (Remembrance), in the Archer team, now on Node 1; ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half
   of the Enhanced Basic) that defeats an enemy: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill.
   Across one Enhanced Basic ATK: **+30** once (not +60). Her Energy before / after is enough. **RMC-E4M** only matters at E4.
 
@@ -71,7 +81,9 @@ Incarnation of Strife), **the most useful recording of the period** (its boss wa
   always does).
 - **E37-5 / E37-6, King Pom-Pom:** the Enforcer's first turn (the sim: after 0.55 of a turn), and the ally Alloy Pommy's Enhanced
   attack on a King Pom-Pom without a Quantum Weakness: its Toughness bar should not move.
-- **Not built:** Joy Ascendant splitting into Preludes and Finales, the Present's Carousal DoT and its detonation.
+- **J37-1 to J37-7, Joy Ascendant's split:** the children arrive at once with a share of its HP and Toughness; the kill Energy,
+  the children's first turns, Jubilation's assist with one of them broken, Paramount Bliss's Skill Point. **P37-1 / P37-2, the
+  Present's Carousals:** the ticks and layers, and one detonation (Wash Away All Sins) that clears them.
 
 ## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45; ends 2026-12-28)
 Recommended roster: **10,424** (Prismatic 10,200; rerun 2026-12-09). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); the sim
