@@ -153,12 +153,31 @@ export function describeTree(root: TreeNode, names: string[], maxDepth = 4): str
  * them, anchoring the fill) plus a probability-weighted sample without replacement (Efraimidis-Spirakis keys u^(1/p)).
  */
 export function pickCompositions(comps: Composition[], k: number, rnd: () => number): number[] {
+  return pickOrdered(comps, k, rnd).sort((a, b) => a - b)
+}
+
+/**
+ * `pickCompositions`' sample in the order it was drawn (user 2026-12-14, early stop A1): the extremes first (in index order), then the
+ * probability-weighted sample in draw order, so every prefix past the extremes is itself a weighted sample. Same set, same draws.
+ */
+export function pickOrdered(comps: Composition[], k: number, rnd: () => number): number[] {
   if (comps.length <= k) return comps.map((_, i) => i)
   const n = comps[0].add.reduce((t, x) => t + x, 0)
   const picked = new Set(comps.map((c, i) => (c.add.some(x => x === n) ? i : -1)).filter(i => i >= 0))
   const keyed = comps.map((c, i) => ({ i, key: rnd() ** (1 / c.p) })).filter(x => !picked.has(x.i)).sort((a, b) => b.key - a.key)
   for (const x of keyed) { if (picked.size >= k) break; picked.add(x.i) }
-  return [...picked].sort((a, b) => a - b)
+  return [...picked]
+}
+
+/**
+ * Early stop A1 (user 2026-12-14, perf-2026-12.md 6.7): of a relic's simulated compositions in draw order (`pickOrdered`), the first
+ * `after` are valued; when none of them is worth levelling the relic stops there (the rest take the nearest simulated value, as the
+ * unsimulated ones always have), else every one is valued (today's result). `after` >= the sample: no stop.
+ */
+export const DEFAULT_STOP_AFTER = 12
+export function firstLook(ordered: number[], after: number): { first: number[], rest: number[] } {
+  if (!(Number.isInteger(after) && after >= 1)) throw new Error(`--stop-after takes a whole number >= 1, got ${after}`)
+  return ordered.length > after ? { first: ordered.slice(0, after), rest: ordered.slice(after) } : { first: ordered, rest: [] }
 }
 
 /** Values for every composition from the simulated ones: the nearest simulated composition (L1 on line counts), ties averaged. */

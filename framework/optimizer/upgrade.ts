@@ -19,7 +19,9 @@
  * 3. Outcomes (upgrade-plan.ts): remaining upgrades = 5 - floor(level / 3); a 3-liner's first upgrade adds its known 4th line
  *    (`preview_substats`); every other roll goes into one of the 4 lines (1/4 each), priced at the MID tier. The line-count
  *    compositions (<= 56) with multinomial probabilities; at most `--samples` are simulated (all of them when there are fewer;
- *    else the 4 extremes + a probability-weighted sample), the others take the nearest simulated composition's result.
+ *    else the 4 extremes + a probability-weighted sample), the others take the nearest simulated composition's result. Early stop
+ *    A1 (user 2026-12-14): the sample is valued in draw order, first `--stop-after` (12) of them; a relic none of those is worth
+ *    levelling stops there (printed "stopped early"); `--no-early-stop` values the whole sample.
  * 4. Each simulated composition = a +15 copy of the relic, valued by value.ts on the relic's placements: per mode the top-1
  *    placement of each composition by the proxy screen, pooled over the compositions, the `--placements` most likely per mode
  *    (plus the member wearing the relic in that build, if any). Value = sum over modes of the best placement's mean gain over the
@@ -27,8 +29,8 @@
  * 5. Per relic: the relic AS IT IS NOW (current level and lines) is valued on the same placements (value now; * when it already
  *    passes the benefit check = an optimizer move, "equip as is"). The levelling question is the DIFFERENCE (2026-12-06: ATK
  *    boots for Dan Heng PT gained as much at +0 as at +15): P(worth levelling) = P(per mode, the +15 relic's per-scale gain minus
- *    the as-is relic's passes the benefit-check rule, value-rules.ts `levellingGain`: > 0 at every HP scale and >= 1% of the
- *    roster's value on average; ~0.2 error bars); E[gain] = E[value at +15] - value now; P(gain >= half a bar); the placement it
+ *    the as-is relic's passes the benefit-check rule, value-rules.ts `levellingGain` / `passes`: mean > 2 SE over the paired HP
+ *    scales (the noise rule, 2026-12-06) and >= 1% of the roster's value on average); E[gain] = E[value at +15] - value now; P(gain >= half a bar); the placement it
  *    would win. Placements that LOWER a member's SPD are left out and listed apart (CLAUDE.md OP2; `--allow-spd-lowering`).
  *    MoC is valued as plain AV to clear (`--moc-score av`, default here; objective.ts `MocScore`).
  * 6. Stop rule (upgrade-plan.ts `decisionTree`): at each milestone, given the rolls so far, P(worth levelling); level on iff it is
@@ -54,7 +56,7 @@ import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
 import { runProvenance, setMocScore, setPfScore } from './sim'
 import { levellingGain } from './value-rules'
-import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, rollSpreadOf, finalLines, lineName, pickCompositions, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
+import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, DEFAULT_STOP_AFTER, describeTree, farmFlags, fillNearest, firstLook, rollSpreadOf, finalLines, lineName, pickOrdered, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
 import { relicLine, setOf, type DisplayRelic } from '../relics/display'
 import { loadEngine, type Placement, type PlacementValue, type RelicValue } from './value'
 import type { ExportRelic } from '../relics/oracle'
@@ -97,7 +99,10 @@ interface Row {
   downedNote: string
   /** Sequential valuation (F-10): the relic of its group assumed levelled first, and this relic's values when valued alone. */
   after?: string, alone?: { pWorth: number, eValue: number, placement: string }
-  compositions: number, simulated: number, massSimulated: number, sims: number, spot: boolean, root: TreeNode
+  compositions: number, simulated: number, massSimulated: number,
+  /** Early stop A1: none of the first `after` of `of` sampled compositions was worth levelling, so the rest were not simulated. */
+  stoppedEarly?: { after: number, of: number }
+  sims: number, spot: boolean, root: TreeNode
   perComposition: Array<{ add: number[], p: number, units: number, levelUnits: number, worthLevel: boolean, worth15: boolean, posShare: number, best: string[], deltas: Array<number[] | undefined> }>
 }
 
@@ -107,6 +112,8 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   // MoC value as plain AV to clear (objective.ts MocScore; 2026-12-06, the PF-cap principle): relics outlive this period's cycle boundary.
   setMocScore(mocScoreOf(arg('moc-score'), 'av'))
   const K = num('top', 40), S = num('samples', 24), P = num('placements', 2), pStop = num('stop-p', 0.05), spot = num('spot', 0)
+  // Early stop A1 (user 2026-12-14): a relic none of whose first --stop-after simulated compositions is worth levelling stops there.
+  const stopAfter = flag('no-early-stop') ? Infinity : num('stop-after', DEFAULT_STOP_AFTER)
   console.log(`Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; noise rule mean > ${num('noise-k', 2)} x SE; inputs ${files.join(', ')}`)
   const eng = await loadEngine(entryUrl, files, { weights: !flag('self-test') })
   const { ctx, modes } = eng
@@ -177,12 +184,13 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const tR = performance.now(), s0 = eng.judge.pool.sims
     const { r, plan } = c
     const comps = compositions(plan.n)
-    const idx = pickCompositions(comps, S, rng(20261206 + Number(r._uid))) // per relic: a re-valuation simulates the same compositions
-    const hyps = idx.map(i => levelled(r, plan, comps[i].add, 1, comps[i].add.join('')))
+    const ordered = pickOrdered(comps, S, rng(20261206 + Number(r._uid))) // per relic: a re-valuation simulates the same compositions
+    const picked = [...ordered].sort((a, b) => a - b)
+    const hypOf = new Map(picked.map(i => [i, levelled(r, plan, comps[i].add, 1, comps[i].add.join(''))]))
     // Placements: the proxy screen's top-P per mode for each simulated composition, pooled by probability; the P most likely per
     // mode (top-1 alone left the second slot empty whenever every composition agreed: Yao Guang's PF sphere was missed, 2026-12-06).
     const tally = new Map<string, { pl: Placement, w: number }>()
-    idx.forEach((i, n) => { for (const pl of eng.screen(hyps[n], P)) { const k = `${pl.m}|${pl.key}`; const t = tally.get(k) ?? { pl, w: 0 }; t.w += comps[i].p; tally.set(k, t) } })
+    picked.forEach(i => { for (const pl of eng.screen(hypOf.get(i)!, P)) { const k = `${pl.m}|${pl.key}`; const t = tally.get(k) ?? { pl, w: 0 }; t.w += comps[i].p; tally.set(k, t) } })
     const placements: Placement[] = modes.flatMap((m, mi) => {
       const top = [...tally.values()].filter(t => t.pl.m === mi).sort((a, b) => b.w - a.w).slice(0, P).map(t => t.pl)
       const holder = m.keys.find(k => eng.build[k][r.slot] === r._uid)
@@ -192,10 +200,19 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     // The relic as it is now (current level and lines, no further rolls), on the same placements: the levelling baseline.
     const { preview_substats: _pv, ...asIs } = r as ExportRelic & { preview_substats?: unknown }
     const nowRelic = { ...asIs, location: '', _uid: `now:${r._uid}` } as unknown as ScanRelic
-    const valsAll: RelicValue[] = await eng.value([...hyps.map(h => ({ relic: h, origUid: r._uid, placements })), { relic: nowRelic, origUid: r._uid, placements: eng.allowSpd ? placements : [...placements, ...eng.screenLowering(nowRelic).filter(p => !placements.some(q => q.m === p.m && q.key === p.key))] }])
-    const now = valsAll.pop()!
-    const vals = valsAll
+    // A1: the first look's compositions (with the relic as it is), then the rest only when one of them is worth levelling.
+    const look = firstLook(ordered, Number.isFinite(stopAfter) ? stopAfter : ordered.length)
+    const valueOf = (is: number[]) => is.map(i => ({ relic: hypOf.get(i)!, origUid: r._uid, placements }))
+    const first = [...look.first].sort((a, b) => a - b) // index order: with no stop, the very call (and order) of before A1
+    const firstVals: RelicValue[] = await eng.value([...valueOf(first), { relic: nowRelic, origUid: r._uid, placements: eng.allowSpd ? placements : [...placements, ...eng.screenLowering(nowRelic).filter(p => !placements.some(q => q.m === p.m && q.key === p.key))] }])
+    const now = firstVals.pop()!
     const base = modes.map(m => m.rosterBase)
+    const valueByIdx = new Map(first.map((i, n) => [i, firstVals[n]]))
+    const stoppedEarly = look.rest.length > 0 && !firstVals.some(v => levellingGain(v.best, now.best, base, eng.minRel, eng.noiseK).worth)
+    if (!stoppedEarly && look.rest.length) (await eng.value(valueOf(look.rest))).forEach((v, n) => valueByIdx.set(look.rest[n], v))
+    const idx = picked.filter(i => valueByIdx.has(i))
+    const hyps = idx.map(i => hypOf.get(i)!)
+    const vals = idx.map(i => valueByIdx.get(i)!)
     const lg = vals.map(v => levellingGain(v.best, now.best, base, eng.minRel, eng.noiseK))
     const units15 = fillNearest(comps, new Map(idx.map((i, n) => [i, vals[n].units])))
     const units = fillNearest(comps, new Map(idx.map((i, n) => [i, lg[n].units])))
@@ -254,7 +271,8 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const dn = new Map<string, number>()
     for (const v of vals) for (const b of v.best) if (b && b.downed !== 0) dn.set(eng.who(b), b.downed)
     const downedNote = [...dn].map(([w, d]) => `${w}: ${d < 0 ? `keeps ${-d} more ally(s) alive` : `${d} more ally(s) downed`} at enemy HP x1 (not in the value)`).join('; ')
-    const instr = decidedAt0 && tree.decision !== 'stop' ? `decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread ${Math.round(100 * rollSpread)}% of E): equip at +0 and check, then ${instruction}` : instruction
+    const instr0 = decidedAt0 && tree.decision !== 'stop' ? `decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread ${Math.round(100 * rollSpread)}% of E): equip at +0 and check, then ${instruction}` : instruction
+    const instr = stoppedEarly ? `${instr0} (stopped early: none of the first ${look.first.length} of ${ordered.length} sampled outcomes is worth levelling)` : instr0
     const row: Row = {
       winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], rollSpread, decidedAt0, downedNote,
       uid: r._uid, slot: r.slot, set: r.name ?? r.set_id, main: r.mainstat, level: r.level, owner, lines, relic, nextRoll,
@@ -262,7 +280,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
       bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}${nowBest.chance ? ` (${eng.chanceNote(nowBest)})` : ''}` : '',
       eValue15, eValue, placement: top ? withBreak(top[0]) : '(none gains)', placementsTried: placements.map(eng.who), spdLowering,
       instruction: instr, tree: plan.previewFirst && tree.decision !== 'stop' ? [`level to +${plan.levels[0]} (adds the known 4th line ${names[3]})`, ...desc] : desc,
-      compositions: comps.length, simulated: idx.length, massSimulated: pSim, sims: eng.judge.pool.sims - s0, spot: c.spot, root: tree,
+      compositions: comps.length, simulated: idx.length, ...(stoppedEarly && { stoppedEarly: { after: look.first.length, of: ordered.length } }), massSimulated: pSim, sims: eng.judge.pool.sims - s0, spot: c.spot, root: tree,
       perComposition: idx.map((i, n) => ({ add: comps[i].add, p: comps[i].p, units: vals[n].units, levelUnits: lg[n].units, worthLevel: lg[n].worth, worth15: vals[n].worth, posShare: Math.max(0, ...vals[n].best.map(b => b?.posShare ?? 0)), best: vals[n].best.map(b => (b ? `${eng.who(b)} ${b.units.toFixed(3)}` : '-')), deltas: vals[n].best.map(b => (b?.chance ? undefined : b?.deltas.map(x => Math.round(10 * x) / 10))), ...(vals[n].best.some(b => b?.chance) && { chance: vals[n].best.map(b => b?.chance) }) })),
     }
     console.log(`  [${tag}]${c.spot ? ' SPOT' : ''} ${relicPlain}  bound ${c.bound.toFixed(3)}  now ${now.units.toFixed(2)}${now.worth ? '*' : ''}  P(worth levelling) ${(100 * pWorth).toFixed(0).padStart(3)}% (+15 alone ${(100 * pWorth15).toFixed(0)}%)  E[gain] ${eValue.toFixed(3)}  ${idx.length}/${comps.length} comps, ${row.sims} sims, ${((performance.now() - tR) / 1000).toFixed(0)} s  -> ${instr}`)
