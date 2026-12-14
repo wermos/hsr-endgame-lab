@@ -18,7 +18,15 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
 ## Current state (2026-12-14)
-- Engine: NouSR cde1bc3 (2026-12-14; ledger 184-199): merges pf-cc (Strong Reverberation + the Envoy's lock and Cocolia's Freeze
+- **MoC 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25; ledger 204, prediction P50; supersedes the MoC 1036 advice P46):**
+  Starward 9 Cycles Used (Phainon / Dan Heng PT / Sunday / Bronya 6, Archer / Rin / Sparkle / RMC n1_video 1 (P(down) 20%), Elation 2;
+  11 on current gear) with three relic moves (Sunday Head 3342, Sparkle Head 13235, Bronya Link Rope 20913): `playbook.md`. Error bar
+  6-10 unvalidated (no recording yet; test-plan Session M). Not built: Node 2 Titanic Corpus / Glory / Charge, Conquered, Devour; Node 1
+  Gryphon Archers, Corrosion, Harbinger Stings; Node 3 Joy Ascendant's split. Candidate pool (decision 2026-12-09) done at this reset:
+  Ruan Mei / Bronya teams added; original Silver Wolf not yet (light cone 22000 has no module, her Skill implant not built).
+- Engine: NouSR 74da511 (2026-12-14; ledger 204): merges reset-moc-1037 (MoC 1037 period module and stages; Node 2's The Giver /
+  Savage God / Conquer or Be Conquered on new generic pieces: untargetable holder, turn link, paired / absorbed summons; the
+  Distribute split on every stage, which moved two AS Node 2 non-anchor results). Suite 3,765 green. Before that: NouSR cde1bc3 (2026-12-14; ledger 184-199): merges pf-cc (Strong Reverberation + the Envoy's lock and Cocolia's Freeze
   in the drawn runs only, Archlotus Happiness / Puppet in EV), pf-dmg WITHOUT the AS n2 Fragrance of Death (Book-Smart, Safeguard,
   the Corroded Axe's Bitter Fracture, Frost Crush delay, enemy debuffs on allies; the Fragrance build 1c4a3eb waits on NouSR
   branch pf-dmg) and loose-ends (AN-R2: Anaxa's Technique implants the team leader's Type; The Herta's hit counts include enemies
@@ -48,7 +56,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   n3 [-2, +1] (sim 12 vs game 11 on cde1bc3, no longer held: user 2026-12-14, ledger 199; its wave-1 sub-anchor stays a known failure); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 342.2 AV on cde1bc3 vs game ~290-300 still a gap; ledger 153 / 160 / 198); PF n1 Herta (4-star) / The Herta / Tribbie / DHPT (Delirium) +-5% (points: sim 25,760 vs game 25,800 on cde1bc3, recording rec-0933, ledger 203); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
-- MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
+- (MoC 1036 ended 2026-12-14; history.) MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
   re-run after EA-8, still 0). New (2026-12-10, ledger 162): with Rin in a 4-piece Eagle of Twilight Line from relics no
   cleared node uses (22906 / 8183 / 6240 / 8139) the same play reaches 0 Cycles Used in ~29% of attempts vs 13% on J1's gear
   (1,000 runs each): test plan J1-b (J1 kept). J1-c (Starward's chance search): J1-b + Rin's Rope 7871 (ERR) 38.9%; the Eagle advance
