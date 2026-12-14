@@ -166,6 +166,16 @@ the optimized builds (review PV-1); a policy condition can count a member's Ulti
 `optimizer/fixtures/policy-probes.json`. Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
 Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_dhpt` / `herta_anaxa` `sp_reserve` (Anaxa's Skill
 at SP >= 2, Tribbie's at SP >= 3). `--policy-variants <file>|none` swaps or turns them off.
+**Player picks (`optimizer/player-picks.ts`; job nemesis-pick, 2026-12-15):** a stage event that asks the player to pick a character
+(MoC 1037 n1: the Harbinger of Death's Gene Duplication, pick id `nemesis`; NouSR `stagePicks` reads it from the stage file) is a
+setting axis searched ONLY on such stages: one setting per member of the team (label part `nemesis=<member key>`, last in the
+label), the default (`isDefault`) the first member = today's rule (the first standing character; NouSR H37-1). It multiplies the
+node's settings like kit options and goes through everything they do: the setting check by chance, the chance search, the joint
+step, the run JSON (`settings[].picks`; `parseSettingLabel` reads a label back for `--upgrade` / `--recon` / `--farm`), and the
+"player pick ... searched" header line. Applied through the scenario override `picks` (sim.ts) -> NouSR `teams[].picks`. A
+`--banked team@node:setting` without a `nemesis=` part on such a node means the default pick (printed as a note). A picked member
+who is downed or off the field at a Gene Duplication start (e.g. during Phainon's Transcendence) is replaced by the default rule
+for that start (NouSR warning `player-pick-fallback`). Cost: MoC 1037 n1 runs 4x its other settings.
 Every run JSON starts with `provenance` (framework / NouSR / kernel commits with a dirty flag, datamine commit, export file
 name, arguments, every option the run read with its default; `provenance.ts`).
 **Down risk (`optimizer/downrisk.ts`, user 2026-12-09):** under every roster Starward prints (the two rankings and each joint

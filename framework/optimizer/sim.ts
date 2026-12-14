@@ -57,6 +57,11 @@ export interface ScenarioOverrides {
    */
   policy?: PolicyOverride
   /**
+   * With `stage`: player picks for the stage's events (NouSR `teams[].picks`, local fork 2026-12-15, job nemesis-pick): pick id the stage
+   * declares (e.g. the Harbinger's `nemesis`) -> member key, set on team `teamId` (else the first). Absent = the mechanic's default.
+   */
+  picks?: Record<string, string>
+  /**
    * With `stage`: every stage enemy's Max HP x this (robust.ts: small HP perturbations move kills a little in time, so a
    * gain that is only a lucky kill timing changes sign while a real one does not). 1 or absent = the stage as it is.
    */
@@ -105,7 +110,7 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
   let sc: Scenario
   if (ov.stage) {
     const file = resolve(path)
-    const raw = JSON.parse(readText(file)) as { battle: Record<string, unknown>, enemies: Record<string, unknown>, teams: Array<{ id?: string, leader?: string, policy?: Rule[], members: Array<{ key: string, kit_options?: Record<string, unknown>, eidolon?: number }> }> }
+    const raw = JSON.parse(readText(file)) as { battle: Record<string, unknown>, enemies: Record<string, unknown>, teams: Array<{ id?: string, leader?: string, picks?: Record<string, string>, policy?: Rule[], members: Array<{ key: string, kit_options?: Record<string, unknown>, eidolon?: number }> }> }
     raw.enemies = {
       stage: ov.stage, ...(ov.targeting && { targeting: ov.targeting }), ...(ov.bigHelp !== undefined && { big_help: ov.bigHelp }),
       ...(ov.stageBuff !== undefined && { stage_buff: ov.stageBuff }),
@@ -118,6 +123,12 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
     // A Technique Bondmate override is the overworld leader too (leader.ts: Anaxa's Technique Type follows it, AN-R2).
     const lead = leaderOf(ov.kitOptions)
     if (lead !== undefined) for (const t of raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0))) t.leader = lead
+    // Player picks (NouSR checks the member keys and that the stage asks for each pick id).
+    if (ov.picks && Object.keys(ov.picks).length) {
+      const ts = raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0))
+      if (!ts.length) throw new Error(`picks: no team "${teamId}" in ${path}`)
+      for (const t of ts) t.picks = { ...t.picks, ...ov.picks }
+    }
     if (ov.policy) {
       const t = ov.policy.team ? raw.teams.find(x => x.id === ov.policy!.team) : raw.teams[0]
       if (!t) throw new Error(`policy: no team "${ov.policy.team}" in ${path}`)
@@ -131,7 +142,7 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
     raw.battle.cycles = ov.cycles ?? 30
     sc = parseScenario(raw, { readAccount: (p) => readAccountOnce(resolveAccountPath(dirname(file), p)) })
   } else {
-    if (ov.stageBuff !== undefined || ov.kitOptions || ov.eidolons || ov.policy) throw new Error('stageBuff / kitOptions / eidolons / policy overrides need a stage override')
+    if (ov.stageBuff !== undefined || ov.kitOptions || ov.eidolons || ov.policy || ov.picks) throw new Error('stageBuff / kitOptions / eidolons / policy / picks overrides need a stage override')
     sc = loadScenarioFile(path)
     if (ov.cycles) sc.battle.cycles = ov.cycles
   }

@@ -131,7 +131,7 @@ interface RunJson {
   prefix: string
   mode: Mode
   current: string[]
-  joint: Array<{ teams: string[], settings: Array<{ label: string, stageBuff?: number, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride }>, best: Record<string, Record<string, string>> }>
+  joint: Array<{ teams: string[], settings: Array<{ label: string, stageBuff?: number, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride, picks?: Record<string, string> }>, best: Record<string, Record<string, string>> }>
   /** The policy variants the run searched (policy-variants.ts): team -> variant name -> rule edits (base = none). */
   policyVariants?: Record<string, Record<string, PolicyEdit[]>>
   vsCurrent?: { verdicts: Array<{ teams: string[], verdict: { recommend: boolean } }> }
@@ -268,7 +268,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (!path) throw new Error(`no candidate scenario for team ${team}`)
       const s = j.settings[n]
       const stage = `${run.prefix}-node${n + 1}`
-      refs.push(parseRef(path, { ...runOv, stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }) }))
+      refs.push(parseRef(path, { ...runOv, stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }), ...(s.picks && { picks: s.picks }) }))
       const primary = refs.length - 1
       settingLabel.set(primary, s.label)
       const scoreOf = (r: NonNullable<NonNullable<RunJson['settingsBase']>[number]['settings'][number]['result']>): number =>
@@ -279,7 +279,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
         // A policy variant by name: its edits as the run recorded them (base = the scenario's own policy, no override).
         const edits = p.policy && p.policy !== BASE_VARIANT ? run.policyVariants?.[team]?.[p.policy] : undefined
         if (p.policy && p.policy !== BASE_VARIANT && !edits?.length) throw new Error(`${file}: setting "${label}" of ${team}: no policy variant "${p.policy}" in the run's policyVariants`)
-        refs.push(parseRef(path, { ...runOv, stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits && { policy: { team, variant: p.policy!, edits } }) }))
+        refs.push(parseRef(path, { ...runOv, stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits && { policy: { team, variant: p.policy!, edits } }), ...(p.picks && { picks: p.picks }) }))
         alts.set(primary, [...(alts.get(primary) ?? []), refs.length - 1])
         settingLabel.set(refs.length - 1, label)
       }

@@ -482,17 +482,24 @@ export const evenScales = (lo: number, hi: number, n: number): number[] => Array
 
 /**
  * "Euphoria + pearl.technique_target=sw + policy=j1" -> { stageBuff: 'Euphoria', kitOptions: { pearl: { technique_target: 'sw' } },
- * policy: 'j1' } (the policy variant's name: policy-variants.ts; the run JSON's `policyVariants` holds its edits).
+ * policy: 'j1' } (the policy variant's name: policy-variants.ts; the run JSON's `policyVariants` holds its edits). A part
+ * `<pick id>=<member key>` other than `policy=` is a player pick (player-picks.ts, job nemesis-pick): "nemesis=sunday" -> { picks:
+ * { nemesis: 'sunday' } }.
  */
-export function parseSettingLabel(label: string): { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string } {
-  const out: { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string } = {}
+export function parseSettingLabel(label: string): { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string, picks?: Record<string, string> } {
+  const out: { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string, picks?: Record<string, string> } = {}
   for (const part of label.split(' + ').map(s => s.trim()).filter(Boolean)) {
     const m = /^([^.=\s]+)\.([^=\s]+)=(.+)$/.exec(part)
     const p = /^policy=([A-Za-z0-9_-]+)$/.exec(part)
+    const k = /^([a-z][a-z0-9_]*)=([a-z][a-z0-9_]*)$/.exec(part)
     if (p) {
       if (out.policy !== undefined) throw new Error(`setting "${label}": two policy variants`)
       out.policy = p[1]
     } else if (m) out.kitOptions = { ...out.kitOptions, [m[1]]: { ...out.kitOptions?.[m[1]], [m[2]]: m[3] } }
+    else if (k) {
+      if (out.picks?.[k[1]] !== undefined) throw new Error(`setting "${label}": two picks for "${k[1]}"`)
+      out.picks = { ...out.picks, [k[1]]: k[2] }
+    }
     else if (out.stageBuff !== undefined) throw new Error(`setting "${label}": two stage buffs`)
     else out.stageBuff = part
   }

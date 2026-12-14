@@ -28,7 +28,8 @@
  * Mode (from the period id): moc = least cycles (objective.ts `rosterTotals`, game "Cycles Used" count, <= 12 over the 3
  * nodes for full stars); pf / as = most points summed over the 3 nodes against the Starward lines (`scoreTotals`).
  *
- * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant x policy variant) with current builds;
+ * Steps: (0) every candidate team on every node under every setting (stage buff x kit variant x policy variant x player pick: the
+ * last only on a stage that asks for one, player-picks.ts, label `nemesis=<member>`) with current builds;
  * per team x node the best setting at enemy HP x1, which replaces the DEFAULT (the scenario's own kit options and base policy at the
  * pick's stage buff) only when it passes the setting check by chance (0b; user 2026-12-10, setting-choice-design-2026-12.md 2b / V2:
  * one attempt beats the default's result with a 95%-lower-bound chance >= --min-chance and more often than the default's own attempts
@@ -52,8 +53,9 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
-import { loadStage } from '../../tools/nousr/src/stage/stage'
+import { loadStage, stagePicks } from '../../tools/nousr/src/stage/stage'
 import { stageBuffChoices } from '../../tools/nousr/src/modes/stageBuffs'
+import { teamMembers, withDefaultPicks, withPickSettings } from './player-picks'
 import { arg, flag, num, parseRef } from './cli'
 import {
   conflictsOf, fmtEval, keysOf, loadCtx, makeSpd, memberWeights, printBuilds, printDiff, printMoves, relicsFor, searchTwoPhase,
@@ -132,6 +134,8 @@ export const CYCLES: Record<Mode, number> = { moc: 30, pf: 5, as: 21 }
 /** One run setting of a team on a node. */
 interface Setting {
   label: string, stageBuff?: number, stageBuffName?: string, buffModelled?: boolean, kitOptions?: Record<string, Record<string, unknown>>, policy?: PolicyOverride
+  /** Player picks for the stage's events (player-picks.ts; e.g. `{ nemesis: 'sunday' }`), only on a stage that asks for them. */
+  picks?: Record<string, string>
   /** The scenario's own play at this stage buff: every kit option at its first (the scenario's) value, base policy (review PV-1). */
   isDefault: boolean
   /** The policy variant's rules in words (policy-variants.json `note`), when the setting plays one (review PV-5). */
@@ -243,7 +247,20 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         return { ...s, label: [s.label, `policy=${v.name}`].filter(Boolean).join(' + '), isDefault: s.isDefault && !p, ...(p && { policy: p }), ...(p && v.note && { policyNote: v.note }) }
       }))
     }
-    return out
+    // Player picks (player-picks.ts, job nemesis-pick): only where the stage asks for one (MoC 1037 n1: `nemesis`), every member.
+    return withPickSettings(out, picksOf[node], membersOf(teamId))
+  }
+  const picksOf = stages.map(s => stagePicks(s))
+  const memberCache = new Map<string, string[]>()
+  const membersOf = (teamId: string): string[] => {
+    let m = memberCache.get(teamId)
+    if (m === undefined) {
+      const c = cands.find(x => parseRef(x, {}).teamId === teamId)
+      if (c === undefined) throw new Error(`no candidate for team ${teamId}`)
+      const ref = parseRef(c, {})
+      memberCache.set(teamId, (m = teamMembers(ref.scenarioPath, ref.teamId)))
+    }
+    return m
   }
   const refs: TeamRef[] = []
   const entryOf: number[][][] = [] // [cand][node][setting] -> entry index
@@ -254,7 +271,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     for (let n = 0; n < NODES; n++) {
       perNode.push(settingsOf(teamId, n).map(s => {
         settingOfEntry.push(s)
-        refs.push(parseRef(c, { ...baseOv, stage: nodes[n], ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }) }))
+        refs.push(parseRef(c, { ...baseOv, stage: nodes[n], ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }), ...(s.picks && { picks: s.picks }) }))
         return refs.length - 1
       }))
     }
@@ -287,7 +304,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const bankedSetting = parseBankedSettings(arg('banked'), teamIds, NODES).map((label, n) => {
     if (label === undefined) return undefined
     const ss = entryOf[teamIds.indexOf(banked[n]!)][n]
-    const hit = ss.find(i => settingTag(i) === label)
+    // A label without the stage's player pick (e.g. written before the axis) means the default pick (player-picks.ts).
+    const full = withDefaultPicks(label, picksOf[n], membersOf(banked[n]!))
+    const hit = ss.find(i => settingTag(i) === label) ?? ss.find(i => settingTag(i) === full)
+    if (hit !== undefined && settingTag(hit) !== label) console.log(`  note: --banked ${banked[n]}@${n + 1}:${label} names no player pick; replayed as "${full}" (the default pick)`)
     if (hit === undefined) throw new Error(`--banked: ${banked[n]}@${n + 1} has no setting "${label}" (${ss.map(settingTag).join(' | ')})`)
     return hit
   })
@@ -308,6 +328,9 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   console.log(`  current roster: ${current.join(' + ')}; simulated up to ${cycles} cycles per node`)
   if (locked.size) console.log(`  banked (--banked): ${banked.map((t, n) => (t ? `n${n + 1} ${t} [${bankedSetting[n] !== undefined ? settingTag(bankedSetting[n]!) : 'default setting'}]` : '')).filter(Boolean).join(', ')}: pinned, setting and relics kept; their ${locked.size} relics are locked for every other team`)
   for (const [t, vs] of kitVariants) console.log(`  kit variants searched for ${t}: ${vs.map(v => `${v.member}.${v.option} in {${v.values.join(', ')}}`).join('; ')}`)
+  for (let n = 0; n < NODES; n++) {
+    for (const id of picksOf[n]) console.log(`  player pick "${id}" searched on node ${n + 1} (every member of each team; default = the first member, NouSR H37-1): ${teamIds.map(t => `${t} {${membersOf(t).join(', ')}}`).join('; ')}`)
+  }
   const searchedPolicies = [...policyVariants].filter(([t]) => teamIds.includes(t))
   for (const [t, vs] of searchedPolicies) console.log(`  policy variants searched for ${t}: ${vs.map(v => `${v.name}${v.note ? ` (${v.note}; ${v.source ?? ''})` : ''}`).join('; ')}`)
   for (const n of ctx.notes) console.log(`  note: ${n}`)
