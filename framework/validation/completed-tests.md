@@ -485,6 +485,55 @@ local; 51 items: 8 answered, 12 partly, 31 need a new recording).
 - **I1 timeline correction:** the 632,317 at ~0:40 is Yao Guang's total ("Yao Guang destroyed the 'War Armor'"), not Sparxie's
   (539,830).
 
+## Closed at the MoC reset — 2026-12-14 (not answered)
+MoC 1036 "Survival of the Fittest" ended on 2026-12-14 (banked 0 + 1 + 10 = 11, full stars). These items needed its stages or
+enemies and were never recorded; they stay open in the models (ledger rows named in each) and come back only if the enemy returns.
+Kit checks that any fight can answer moved on (KE2 / RMC-EB / BR-CD to test-plan Session M, Anaxa's implants to AN-IMP).
+- **Session J, Node 1 (Hoolay):** ST3 (Summon the Pack's speed at Hoolay's first wave-2 turn: ~39 AV expected, ledger 127 / 128), MR6
+  (the Moon Rage banner when Hoolay is broken at the 6th enemy attack), MR2's other half (does a wolftrooper's attack add Irate?).
+
+**L2, MoC 1036 Node 3, The Herta / Anaxa / Tribbie / Dan Heng PT (the J3 line-up)** (ledger 138, 142): settles why the sim
+ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 = 11 is not promoted until wave 1 matches).
+- **Dan Heng PT's first turn: use his Basic ATK, not his Skill** (J3 used the Skill at SP 3; the sim uses the Basic). With the
+  sim's play the two runs can be compared turn by turn.
+- **Anaxa's implanted Weaknesses** (modelled since ledger 149; J3 at 425 s showed the Judge's phase change removes them: fixed on
+  branch j3-wave2-decode; this checks the model further): after each Anaxa Skill, a screenshot of the target's
+  Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to (J3: Tribbie's Quantum Basic broke
+  the Envoy at 93.5 s).
+- **Strong Reverberation** (RV1 below; modelled in the drawn runs since ledger 184): rec-2038 showed the 70% push-back and that
+  Firewall's dispel keeps it; still open: with no dispel, does the ally's next turn pass without an action, and does the Envoy's
+  Heaven's Fall land first?
+- **The Serpent's revive:** after the green +3,441,299 revive heal, is there a second heal (a second HP lock) before it dies?
+  (sim: yes, at ~267 AV; J3 showed none, but an animation may have hidden it).
+- **Phase 2 (jobs j3-wave2-decode / j3-phase2-decode; the sim's phase 2 matches yours once the start state matches, until one
+  Pheasant death it misses):** after the Judge's first summon in phase 2, every Pheasant death (from the recording): the banner "defeated the
+  summon ... reducing its Toughness", any green revive heal (+537,703 first; a second, smaller ~+268,852 would be a re-lock), and
+  whether Aha's Laughter hit that Pheasant between its revive and its death. J3 at 518-522 s: The Herta's Enhanced Skill defeated
+  one 56 AV after its revive; the sim re-locks it instead, so its first break comes a Judge turn late.
+- **The Herta at "Phase II":** a screenshot of the four Energy rings when the phase changes, her Interpretation stacks (tap her
+  buff icon before her first phase-2 action), and the target of each Enhanced Skill on the unbroken Judge (J3's unbroken one at
+  518-522 s did 38% more than the sim's; broken ones agree within 3-7%).
+- Optional, for the play guide (ledger 141): Anaxa's Skill only when SP >= 2 (otherwise Basic). Sim: 9 Cycles Used against the
+  default play's 10 (your J3: 10). Only if you want to test it; you already have full stars.
+
+**L3, MoC 1036 Node 2, Elation (your banked line-up), recorded at 60 fps** (job elation-moc-n2): the sim clears in cycle 3
+(your 1 Cycle Used = cycle 2) even with your recorded play order. The biggest unexplained piece is how Silver Wolf LV.999's
+Enhanced Basic ATK splits between Yabuli and the Seed Germs.
+- **Wave 2, Silver Wolf's first Enhanced Basic ATK with Yabuli and 2 Seed Germs on the field** (I step through it frame by frame). Yabuli's and
+  each germ's HP before and after, and the big number on each target. The sim (uniform random bounces, as the game config says)
+  puts about 1/3 of the damage on Yabuli; recording 21.56 suggests 49%. **Soon: the most useful Elation MoC recording.**
+- In the same run, every "Depredate Evolution" heal (amount, which germ, when), and whether the other enemies' actions advance
+  when Yabuli is attacked (not modelled in the sim).
+
+**From "Not urgent" (Node 3):**
+- **JL1, the Judge's lock-on SPD (job j3-wave2-decode):** in any MoC 1036 Node 3 run, on your first turn after Hemotort Glower (the game waits
+  for your input) tap the Action Order to show action values: the AV gap to the Judge's next entry, and again after its Teethgrind turn. Sim (stage
+  data, SPD +50%): ~34 AV each; J3 suggests ~51 (no SPD-up). Settles whether the lock-on SPD applies.
+- **JP1, Pheasant deaths vs the Judge's Toughness (same run as JL1; ledger 89 TL2):** when the banner "defeated the summon of
+  'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, from the recording before and after: how many Pheasants are left, and
+  the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
+  not break the Judge where the sim's do.
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).

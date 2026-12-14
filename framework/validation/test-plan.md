@@ -10,34 +10,61 @@ General: record with ShadowPlay (the user's recorder; Windows' Win + Alt + R or 
 recording frame by frame (the game's pause screen hides the battle, so pausing shows nothing). Anything that needs a tap (an
 enemy's Weakness list, a buff icon, the Action Order) is done while the game waits for your input on your own turn. Every new recording is also scanned for the open checks listed under each session and in "Not urgent".
 
-The predictions below come from the runs of 2026-12-08 (`framework/optimizer/runs/starward-*.log`; ledger P45, P46,
-P48, rows 100-110): engine NouSR 8d16338, export 2026-12-07T04-11-37. **No relic changes are recommended in PF or AS.** MoC
-Node 1 needs two relic moves (J1). Since then (2026-12-08 / 09) the engine took the Phainon, The Herta / Dan Heng PT, Fu Xuan
-(Skill at Matrix turns left <= 1), Pheasant and memosprite kill-energy fixes (ledger 116-125). A rerun on NouSR 2bf378e
-(2026-12-09, everything except farming) landed: same rosters, PF 102,540 (was 101,604), AS 10,424 (was 10,412); numbers below
-updated. A second rerun on NouSR f71d758 (Moon Rage pack timer, the MoC period's Laughter for every team, Phainon Lows;
-ledger 139) changed no PF or AS number and no roster. P46 (Session J) does not move.
+**Live periods (2026-12-14):** Memory of Chaos 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25, Session M), Apocalyptic Shadow
+"Navigator's Netherveil" (to 2026-12-28, Session K), Pure Fiction 2028 "Fiction Made Truth" (to 2027-01-11, L1 and the PF items in
+"Not urgent"). MoC 1036 "Survival of the Fittest" ended at the reset (banked 0 + 1 + 10 = 11, full stars): its Session J / L2 / L3
+items and the checks only its enemies could answer moved to `completed-tests.md` ("Closed at the MoC reset"); kit checks that any fight
+can answer stayed here.
+
+The PF and AS predictions come from the Starward runs of 2026-12-08 / 09 / 10 (ledger P45, P48, 152, 161); no relic changes are
+recommended in PF or AS.
 
 ---
 
-## Session J: Memory of Chaos 1036, Node 1: open video items
-Node 1 is banked at 0 Cycles Used (2026-12-10, J1-c gear; Starward 0 + 1 + 10 = 11, full stars). The plan, the J1 / J1-b / J1-c
-gear tables, the play rules and the 0-cycle odds moved to `completed-tests.md` (Session J); play J1-c as written there for any new
-Node 1 recording.
+## Session M: Memory of Chaos 1037 "Echo of Darkness" (new period, 2026-12-14)
+**No roster or relic move to play yet.** Starward's first run (2026-12-14, EV, unmerged job reset-moc-1037) gives 12 Cycles Used
+(Node 1 Phainon / Dan Heng PT / Sunday / Bronya 7, Node 2 Archer / Rin / Sparkle / Trailblazer (Remembrance) 3, Node 3 Elation 2),
+but Node 2's The Giver / Savage God structure is being built now and the run is redone after it; the roster and relic moves land
+here then. The error bar (9 to 13) is not validated: no recording of this period exists yet.
 
-What I read from any Node 1 video:
-- **ST3 (Summon the Pack's speed):** at Hoolay's **first wave-2 turn** (~57 AV into wave 2) the **Summon the Pack** entry in
-  the action order should show **~39** AV (SPD 105, unscaled; ~16 would mean the old scaled speed). (The Moon Rage countdown
-  half is settled: 96, ledger 127.) Also where the Pack's entry moves when Moon Rage starts (ledger 128).
-- **MR6:** if Hoolay is broken when the 6th enemy attack lands, does the Moon Rage banner still come? (FV2 settled 2026-12-09: the Shadow
-  Imprisons; ledger 146.) **MR2 (half settled):** Hoolay's own attacks gave +2 Irate each (clip 12.10 01.38: 3 -> 5 -> 7); does a
-  wolftrooper's attack also add one? (MR3 settled from the same clip: `completed-tests.md`.)
-- **KE2 (memosprite kill energy, ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half of the Enhanced Basic) that defeats an
-  enemy RMC's own hits had not: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill (without the
-  kill credit, only the skill energy). Her Energy before / after in the recording is enough.
-- **RMC-EB:** RMC's Energy across one Enhanced Basic ATK: expected **+30** once (not +60). **RMC-E4M** only matters at E4.
+**M0, any attempt is useful.** Record each node's first attempt from the start through the score screen, even a failed one: the
+first recordings anchor the period (the cycle count per node, who goes down, the turn order).
 
-## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45)
+**The period buff, Memory Turbulence** (all nodes; your team's Basic ATK DMG +50%, each Basic ATK adds a hit (max 15), and at each
+cycle start every hit deals True DMG to a random enemy):
+- **MT1, a hit's size:** the data reads 12% of a minion's Max HP, 2% of an elite's, 1.2% of a boss's. On Node 1 one hit on the
+  Harbinger of Death should read **237,985** (19,832,163 x 1.2%).
+- **MT2, the wave change:** use some Basic ATKs just before wave 1 ends: do the hits land when wave 2 starts, or only at the next
+  cycle start? (sim: the next cycle start; the count carries over).
+- **MT3, cycle 1:** no hits at the battle start; cycle 1's Basic ATKs fire at the start of cycle 2.
+
+**Node 1** (Rocking Rebel, Dark Sun Gryphon with its Archers, Harbinger of Death: Swarm Nightmare):
+- **E37-7:** the Harbinger's opening attack (the data reads 240% ATK): its number on one ally.
+- **The Gryphon's Archers (not built):** do they attack right after each Gryphon attack, or on their own turns (the sim)? The
+  Action Order after a Gryphon turn shows it.
+- **Not built, worth a look when they happen:** Corrosion / Carol of Heat Death, the Harbinger's Juvenile Stings, Nemesis, Mortal
+  Instinct and Whirling Carapace, the Rebel cancelling an Aha Instant.
+- **BR-CD (Bronya, now in the Node 1 candidate team):** her Ultimate's CRIT DMG buff counts in-battle CRIT DMG buffs (Broken Keel):
+  her buff's size on an ally's buff list right after her Ultimate.
+
+**Node 2** (Furiae Praetor, God-Devourer Offspring, The Giver, Master of Legions, Lance of Fury and Savage God, Mad King,
+Incarnation of Strife), **the most useful recording of the period** (its boss is being built from the data now):
+- **Wave 2 from its start:** when the Savage God appears, the shared HP bar with The Giver, when The Giver can't be targeted and what
+  ends it, the Conquer or Be Conquered banner and what it does, the Offspring's Devour.
+- **E37-1 / E37-2 / E37-3:** one Savage God Skill13 hit's number, its Skill14 hit count, and its action order in phase 2.
+- **The "distribute" attacks** of the Praetor and the Savage God: how the damage splits over your four.
+- **KE2 / RMC-EB (Trailblazer (Remembrance), in the Node 2 candidate team; ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half
+  of the Enhanced Basic) that defeats an enemy: RMC's Energy should rise by Mem's skill energy **plus 10 x (1 + ERR)** for the kill.
+  Across one Enhanced Basic ATK: **+30** once (not +60). Her Energy before / after is enough. **RMC-E4M** only matters at E4.
+
+**Node 3** (Joy Ascendant, the Present, Alloy Mechatron: King Pom-Pom):
+- **E37-4, the Present:** how many actions per turn, and whether it uses its DoT attack when none of your team has a DoT (the sim
+  always does).
+- **E37-5 / E37-6, King Pom-Pom:** the Enforcer's first turn (the sim: after 0.55 of a turn), and the ally Alloy Pommy's Enhanced
+  attack on a King Pom-Pom without a Quantum Weakness: its Toughness bar should not move.
+- **Not built:** Joy Ascendant splitting into Preludes and Finales, the Present's Carousal DoT and its detonation.
+
+## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45; ends 2026-12-28)
 Recommended roster: **10,424** (Prismatic 10,200; rerun 2026-12-09). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); the sim
 now slightly prefers **EMC in Sparxie's place with Demon City's Collapse (3,806 vs 3,760)**: inside the bar, either is fine.
 Record each node **from the start through the score screen**.
@@ -84,39 +111,6 @@ Action Order tap on your turn right after Pearl's Ultimate. Record through the s
 - **Pearl's Ultimate:** where Silver Wolf LV.999 sits in the Action Order right after it (does she also get pushed forward 30%,
   on top of her extra turn? `in-game-checks.md`).
 
-**L2, MoC 1036 Node 3, The Herta / Anaxa / Tribbie / Dan Heng PT (the J3 line-up)** (ledger 138, 142): settles why the sim
-ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 = 11 is not promoted until wave 1 matches).
-- **Dan Heng PT's first turn: use his Basic ATK, not his Skill** (J3 used the Skill at SP 3; the sim uses the Basic). With the
-  sim's play the two runs can be compared turn by turn.
-- **Anaxa's implanted Weaknesses** (modelled since ledger 149; J3 at 425 s showed the Judge's phase change removes them: fixed on
-  branch j3-wave2-decode; this checks the model further): after each Anaxa Skill, a screenshot of the target's
-  Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to (J3: Tribbie's Quantum Basic broke
-  the Envoy at 93.5 s).
-- **Strong Reverberation** (RV1 below; modelled in the drawn runs since ledger 184): rec-2038 showed the 70% push-back and that
-  Firewall's dispel keeps it; still open: with no dispel, does the ally's next turn pass without an action, and does the Envoy's
-  Heaven's Fall land first?
-- **The Serpent's revive:** after the green +3,441,299 revive heal, is there a second heal (a second HP lock) before it dies?
-  (sim: yes, at ~267 AV; J3 showed none, but an animation may have hidden it).
-- **Phase 2 (jobs j3-wave2-decode / j3-phase2-decode; the sim's phase 2 matches yours once the start state matches, until one
-  Pheasant death it misses):** after the Judge's first summon in phase 2, every Pheasant death (from the recording): the banner "defeated the
-  summon ... reducing its Toughness", any green revive heal (+537,703 first; a second, smaller ~+268,852 would be a re-lock), and
-  whether Aha's Laughter hit that Pheasant between its revive and its death. J3 at 518-522 s: The Herta's Enhanced Skill defeated
-  one 56 AV after its revive; the sim re-locks it instead, so its first break comes a Judge turn late.
-- **The Herta at "Phase II":** a screenshot of the four Energy rings when the phase changes, her Interpretation stacks (tap her
-  buff icon before her first phase-2 action), and the target of each Enhanced Skill on the unbroken Judge (J3's unbroken one at
-  518-522 s did 38% more than the sim's; broken ones agree within 3-7%).
-- Optional, for the play guide (ledger 141): Anaxa's Skill only when SP >= 2 (otherwise Basic). Sim: 9 Cycles Used against the
-  default play's 10 (your J3: 10). Only if you want to test it; you already have full stars.
-
-**L3, MoC 1036 Node 2, Elation (your banked line-up), recorded at 60 fps** (job elation-moc-n2): the sim clears in cycle 3
-(your 1 Cycle Used = cycle 2) even with your recorded play order. The biggest unexplained piece is how Silver Wolf LV.999's
-Enhanced Basic ATK splits between Yabuli and the Seed Germs.
-- **Wave 2, Silver Wolf's first Enhanced Basic ATK with Yabuli and 2 Seed Germs on the field** (I step through it frame by frame). Yabuli's and
-  each germ's HP before and after, and the big number on each target. The sim (uniform random bounces, as the game config says)
-  puts about 1/3 of the damage on Yabuli; recording 21.56 suggests 49%. **Soon: the most useful Elation MoC recording.**
-- In the same run, every "Depredate Evolution" heal (amount, which germ, when), and whether the other enemies' actions advance
-  when Yabuli is attacked (not modelled in the sim).
-
 ## Not urgent
 - **EL-W1b, Aha after a late wave 1:** an Elation MoC run where wave 1 ends at least 15 AV after Aha's turn (e.g. Silver Wolf
   LV.999 finishes it at ~83 AV): Aha's first place in the wave-2 Action Order. The sim (Aha keeps its gauge) puts Aha before
@@ -129,7 +123,7 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
   edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
   compared with their own bounce. Any recording of The Herta in PF / MoC may contain one; just mention it.
-- **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it with no Firewall
+- **RV1, Strong Reverberation** (MoC 1036 Node 3's Envoy is gone; PF 2028 Node 1's Furiae Warriors also inflict it): next time an ally gets it with no Firewall
   that wave, does that ally lose a whole turn on top of the 70% push-back (rec-2038 showed the push-back, kept after Firewall's
   dispel), and does the Envoy's Heaven's Fall land before that ally's turn? Modelled since ledger 184 (NouSR pf-cc), drawn runs
   only (user 2026-12-14); RV2-RV4 / RV-PF in `tools/nousr/docs/in-game-checks.md`.
@@ -140,11 +134,14 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   (FZ1); one hit on the Heartbreaker before and after its break (SFG1, ~4.2x expected); a Corroded Axe's action right after a
   kill and after a break between the kill and its turn (BF1, BF3). Node 3: the Archlotus' Wicked Grin stacks and a Puppet's
   turns (HP1-HP5).
-- **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (only
+- **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): FX-IG1 (any Fu Xuan fight; only
   the +50 energy on the recast is left: a Fu Xuan Skill on the turn her Matrix ends; the Matrix half is settled); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
   stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (optional: two DIFFERENT allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up has fired: two follow-ups, as the text, the sim and the user's experience say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; not in J3 or PF 2028 n2, ledger 159); K2
   SU-IG1.
+- **AN-IMP, Anaxa's implanted Weaknesses (modelled since ledger 149; AN-R2 settled, ledger 191):** in any Anaxa fight, after each
+  Anaxa Skill, the target's Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to; at the
+  battle start, the Type his Technique implanted (the character you entered with, AN-R2).
 - **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
 - **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip; the I4 clip had none legible).
@@ -156,13 +153,6 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
   a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
-- **JL1, the Judge's lock-on SPD (job j3-wave2-decode):** in any MoC 1036 Node 3 run, on your first turn after Hemotort Glower (the game waits
-  for your input) tap the Action Order to show action values: the AV gap to the Judge's next entry, and again after its Teethgrind turn. Sim (stage
-  data, SPD +50%): ~34 AV each; J3 suggests ~51 (no SPD-up). Settles whether the lock-on SPD applies.
-- **JP1, Pheasant deaths vs the Judge's Toughness (same run as JL1; ledger 89 TL2):** when the banner "defeated the summon of
-  'Ichor Memosprite: Judge of Oblivion,' reducing its Toughness" appears, from the recording before and after: how many Pheasants are left, and
-  the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
-  not break the Judge where the sim's do.
 - **TG1-U, does an Ultimate restart Tengoku's count? (optional; assumptions AR7b, ledger 159):** an Archer turn that starts with
   Tengoku off (the fight's first chain, or after a one-Skill turn), with an Ultimate (Sparkle's is easiest) cast between his Skill 1
   and Skill 2 and no Joint ATK between them; damage popups on one target. Skill 2 / Skill 1 about x1.62: no restart (as NouSR);
@@ -171,12 +161,12 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   Flickering Stars without the crown: Skill 1, Rin's Joint ATK, Skill 2. Does the crown appear at Skill 2 or at Skill 3? Tengoku's
   count restarts at that Joint ATK (TG1, settled from the AS node 2 recording); the crown resets on the turn end, which the Joint ATK
   may also trigger. Look in an existing recording first if Rin wore Flickering Stars in one.
-- **SW-IG1 / SW-IG4, original Silver Wolf (review 2026-12-09; needed before Starward prices her at the next reset):** SW-IG1: have
+- **SW-IG1 / SW-IG4, original Silver Wolf (review 2026-12-09; needed before Starward prices her; not a candidate at the MoC 1037 reset: her light cone
+  Before the Tutorial Mission Starts has no module and her Skill's Weakness implant is not built):** SW-IG1: have
   her hit one enemy three times before it takes 4 turns (Basic, Skill, Basic) and open its status list after each attack. The data
   predicts a Bug type it did not have each time (1, 2, then all 3 different). SW-IG4: with a character whose Type the target is
   already weak to in the leftmost slot, use her Skill: which Weakness appears (another member's Type, or none)? And with a team
   whose every Type the target already has: is any Weakness implanted? Optional SW-IG3: after her Ultimate, is the DEF -45% icon
   already gone when the enemy's 3rd turn begins, before it acts?
-- **BR-CD (Bronya):** only if you field Bronya: her Ultimate's CRIT DMG buff counts in-battle CRIT DMG buffs (Broken Keel).
 - **RMC-SE (AS boss-break Energy refill):** whether RMC's Talent counts Energy that the AS boss break refills. Any AS clip with
   RMC on the team and a boss break shows it.
