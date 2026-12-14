@@ -643,7 +643,10 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // Random-target spread 10..13 around the EV 11 (ledger 143; the 2-cycle step noise ledger 94 saw): the bar [-1, +2].
   // Sim 11 -> 13 on NouSR fdd43c5 (Anaxa's implants count for toughness, ledger 149; no implant bug, the EV path is a knife edge,
   // seeds mean 11.23): the user holds the bar until J3's wave-2 phase 1 is decoded (2026-12-09); the anchor is a known failure.
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 13, game: [11], fromMisses: [-1, 1], spread: [-1, 2], ledger: 'ledger 76, 82, 84, 94, 137, 143, 149; review PV-3', frozen: 'user 2026-12-09: bar held at its sim-11 values until the J3 phase-1 decode (ledger 149)' },
+  // Sim 13 -> 12 on merged NouSR 8d566a2 (AN-R2: Anaxa's Technique implants the leader's Type, The Herta's hit counts; ledger 191,
+  // 198): miss -1, inside fromMisses. User 2026-12-14 (ledger 199): known-failure mark removed, bar no longer held; spread from
+  // spread-2026-12-14 (EV 12, seeds 10..13 = EV -2..+1).
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 12, game: [11], fromMisses: [-1, 1], spread: [-2, 1], ledger: 'ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3' },
 ]
 
 /**
@@ -663,9 +666,13 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * cycle 3 = game, misses +6.5% / +10.2% (inside: bars only widen); seeds 318.7-386.2 AV -> -17.2%..+0.3% -> the bar [-17.5%, +28%].
  * On NouSR 0faf314 (War Armor, WA-D and the recheck fixes, ledgers 170-181): EV 319.58 AV unchanged; seeds 316.5-386.2 AV ->
  * -17.2%..+1.0%, inside the bar (unchanged). `simAV` / `gameAV` as the anchor file and the stored spread file give them (objective.test.ts checks).
+ * On merged NouSR 8d566a2 (pf-cc, pf-dmg without the Fragrance of Death, loose-ends: Book-Smart + Sparxie's / SW LV.999's Technique
+ * hits, ledgers 186, 195, 198; spread/spread-2026-12-14.json): EV 342.16 AV, cycle 3 = game, misses +14.1% / +18.0% (inside
+ * fromMisses); seeds 319.4-386.2 AV (5-95%) -> -11.4%..+7.1% -> the bar [-11.5%, +28%] (the lower edge narrows from -17.5% with the
+ * spread it came from, as on 07e96c2; lead to confirm, the PF price keeps PF_PRICE_BAR).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, simAV: number, gameAV: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 319.5834782481285, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.17241379310344862, 0.009820685747322654], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', simAV: 342.1563976762016, gameAV: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.11395946727138406, 0.0713204578808653], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */

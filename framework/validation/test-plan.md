@@ -92,8 +92,9 @@ ends wave 1 a cycle early (the wave-1 anchor is a known failure; the clear's 11 
   branch j3-wave2-decode; this checks the model further): after each Anaxa Skill, a screenshot of the target's
   Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to (J3: Tribbie's Quantum Basic broke
   the Envoy at 93.5 s).
-- **Strong Reverberation** (RV1 below): when the Envoy puts it on an ally, that ally's place in the Action Order before and after
-  (a lost turn, or pushed back?), and what removes it.
+- **Strong Reverberation** (RV1 below; modelled in the drawn runs since ledger 184): rec-2038 showed the 70% push-back and that
+  Firewall's dispel keeps it; still open: with no dispel, does the ally's next turn pass without an action, and does the Envoy's
+  Heaven's Fall land first?
 - **The Serpent's revive:** after the green +3,441,299 revive heal, is there a second heal (a second HP lock) before it dies?
   (sim: yes, at ~267 AV; J3 showed none, but an animation may have hidden it).
 - **Phase 2 (jobs j3-wave2-decode / j3-phase2-decode; the sim's phase 2 matches yours once the start state matches, until one
@@ -128,9 +129,17 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
   edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
   compared with their own bounce. Any recording of The Herta in PF / MoC may contain one; just mention it.
-- **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it, does that
-  ally lose a whole turn or only get pushed back 70%, and does the Envoy's Heaven's Fall land before that ally's turn?
-  Ally crowd control is not modelled.
+- **RV1, Strong Reverberation** (the Aurumaton Spectral Envoy, MoC 1036 Node 3): next time an ally gets it with no Firewall
+  that wave, does that ally lose a whole turn on top of the 70% push-back (rec-2038 showed the push-back, kept after Firewall's
+  dispel), and does the Envoy's Heaven's Fall land before that ally's turn? Modelled since ledger 184 (NouSR pf-cc), drawn runs
+  only (user 2026-12-14); RV2-RV4 / RV-PF in `tools/nousr/docs/in-game-checks.md`.
+- **PF 2028 enemy readings (ledgers 184-189; ids in `tools/nousr/docs/in-game-checks.md`), from any PF run of this period:**
+  Node 1: a Reading Material's Book-Smart icon across an Elation character's multi-hit attack and after a Truce (BKS1-BKS3), the
+  DEF-down icon and its turn count after a Dragonfish's Nightly Luminosity (ED1), the Envoy's Lock On after a Warrior's Strong
+  Reverberation (RV-PF). Node 2: after Cocolia's Freeze, how many turns the ally loses and where it lands in the Action Order
+  (FZ1); one hit on the Heartbreaker before and after its break (SFG1, ~4.2x expected); a Corroded Axe's action right after a
+  kill and after a break between the kill and its turn (BF1, BF3). Node 3: the Archlotus' Wicked Grin stacks and a Puppet's
+  turns (HP1-HP5).
 - **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): J1-alt FX-IG1 (only
   the +50 energy on the recast is left: a Fu Xuan Skill on the turn her Matrix ends; the Matrix half is settled); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent

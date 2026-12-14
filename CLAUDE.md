@@ -16,8 +16,13 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
    CLAUDE.md "Maintainer: Smitty" rules are for that maintainer's sessions, not ours; its engineering rules do apply.
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
-## Current state (2026-12-13)
-- Engine: NouSR 927ac78 (2026-12-13, on a835bf7 below: Genius of Brilliant Stars prices an applied Quantum Weakness 1a97fc0
+## Current state (2026-12-14)
+- Engine: NouSR cde1bc3 (2026-12-14; ledger 184-199): merges pf-cc (Strong Reverberation + the Envoy's lock and Cocolia's Freeze
+  in the drawn runs only, Archlotus Happiness / Puppet in EV), pf-dmg WITHOUT the AS n2 Fragrance of Death (Book-Smart, Safeguard,
+  the Corroded Axe's Bitter Fracture, Frost Crush delay, enemy debuffs on allies; the Fragrance build 1c4a3eb waits on NouSR
+  branch pf-dmg) and loose-ends (AN-R2: Anaxa's Technique implants the team leader's Type; The Herta's hit counts include enemies
+  her action defeats; retaliation once per game attack; Sparxie / SW LV.999 Technique damage; enter-battle effects on later
+  enemies; `--log` any count). Suite 3,734 green. Before that: NouSR 927ac78 (2026-12-13, on a835bf7 below: Genius of Brilliant Stars prices an applied Quantum Weakness 1a97fc0
   (ledger 167); Sunday's summon pull re-applied ac7851e (DH-IG2 settled); the Furiae Philosopher's War Armor and PF 2028 n3's
   Fatal Mockery / Laughter's End / the Wand's charm d71b947 (170-174); recheck-fixes dee9954: Hoolay's rage loop by phase,
   Phainon's Coreflame by the skill's game selection, Truce hits on enemies above 0 HP (175-177); pf-n2-gaps 0faf314: Living
@@ -39,7 +44,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
   +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-2, +1] cycles (sim 9 vs game 10 / 11 since PH-SD on 0faf314: known failure, user 2026-12-13, ledger 176 / 181; the user's runs may not be the best play), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-1, +2] held by the user (sim 13 since Anaxa's implants, known failure until the J3 phase-1 decode, ledger 149 / 150); PF n1 Elation [-17.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, again C3 on 0faf314 after C4 on d71b947: ledger 171 / 180; clear AV 319.6 vs game ~290-300 still a gap; ledger 153 / 160); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  n3 [-2, +1] (sim 12 vs game 11 on cde1bc3, no longer held: user 2026-12-14, ledger 199; its wave-1 sub-anchor stays a known failure); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 342.2 AV on cde1bc3 vs game ~290-300 still a gap; ledger 153 / 160 / 198); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
@@ -117,6 +122,11 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   (replay the played setting) built in 0034686; chance pricing built 2026-12-13 (merge 300b483; `framework/optimizer/chance-banked-design-2026-12.md`,
   README "Chance-priced banked nodes"): 200 seeded attempts, event = clear within `--banked-result n=c`, price = the change in
   the chance within `--attempts` x the cycles at stake; `--no-chance-pricing` turns it off.
+- Enemy crowd control on allies (2026-12-14, user): CC that lands by chance (Strong Reverberation, Cocolia's Freeze, as the
+  Imprisonment) is in the drawn runs only (`--random-draw ally-cc`: Monte Carlo, down-risk, setting choice); the EV run that prices
+  teams leaves it out. Certain enemy effects (Archlotus Happiness / Puppet) are in EV (NouSR DESIGN.md "Ally crowd control").
+- Engine merge 2026-12-14 (user): "Merge, but not AS node 2": the Guide's Fragrance of Death build (NouSR 1c4a3eb, branch pf-dmg)
+  waits; when it lands, the AS n2 archer_hyacine anchor (-7.6% -> -10.8% with it, outside +-10%) becomes a known failure (user).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
