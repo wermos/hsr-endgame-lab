@@ -17,8 +17,8 @@ enemy's Weakness list, a buff icon, the Action Order) is done while the game wai
 items and the checks only its enemies could answer moved to `completed-tests.md` ("Closed at the MoC reset"); kit checks that any fight
 can answer stayed here.
 
-The PF and AS predictions come from the Starward runs of 2026-12-08 / 09 / 10 (ledger P45, P48, 152, 161); no relic changes are
-recommended in PF or AS.
+What to field: `playbook.md`. PF from Starward 2026-12-14 (ledger P51: one relic move for Archer on Node 2); AS from the runs of
+2026-12-08 / 09 / 10 (ledger P45, 152, 161; no relic changes; rerun pending).
 
 ---
 
@@ -98,21 +98,20 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 `review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually
 and just record: I step through the video for the moments named below.
 
-**H4, Herta (4-star) in Pure Fiction (HE9, HE1, HE2, HE3).** Needs Herta (4-star) fielded in PF (the 2026-12-12 I3 clip had Dan Heng PT); TH-D settled (`completed-tests.md`).
-The 2026-12-14 PF Node 1 recording (rec-0933, ledger 203) has her in it: the moments are at 0:50-0:53, 1:15, 2:09 and 2:17 and
-need a frame-by-frame pass (not done yet), so **no new recording is needed for HE1 / HE2** until that pass is made. Also open from
-it: **does an action's TOTAL DAMAGE counter include War Armor's 22,761 self-hit** (10% of a Furiae Warrior's Max HP once its
-layers are gone)? Watch one attack on a Warrior with no layers left: the counter vs the sum of the popups. It decides whether the
-sim is about 29% high or 8% low on Herta's Skill.
-1. I am looking for one moment: an ally **kills an enemy that was above 50% HP** while a **reinforcement spawns** at the
-   same time. **Expected:** Herta still makes her Follow-Up (HE9; if she doesn't, reinforcements cancel her triggers).
-2. From the same video: count Herta's Follow-Up hits when several enemies drop under 50% at once (HE1: one hit per enemy)
-   and note her Energy before and after one Follow-Up (HE2: +5 per hit).
-3. **HE3 (E6):** Herta's own Skill fills her Energy and she casts her Ultimate at once (before the next unit's turn): is the ATK
-   buff icon still there on her next turn? **Expected:** gone (NouSR).
-4. **TH-T / TH-R (fixed 2026-12-08, ledger 124):** when an enemy carrying Interpretation dies, its stacks move one at a time to
-   the highest-rank enemy below 42, ties by current HP (an elite already at 42 does not take them). Any PF frame of The Herta where a stacked
-   minion dies next to an elite shows it.
+**H4, Herta (4-star) in Pure Fiction (HE1, HE3, HE9 left).** The 2026-12-14 PF Node 1 recording (rec-0933, ledgers 203 / 205)
+settled HE2 (+5 Energy per Follow-Up loop, as the sim) and showed that an action's TOTAL DAMAGE counter includes War Armor's
+self-hit and the Concordant Truce hits inside the action. It also showed the sim overrates Herta (Skill ~+42% per hit, Follow-Ups
+~3x in wave 1); she is in no recommended team, so these are model checks, not advice. TH-D settled (`completed-tests.md`).
+1. **HE1 / HE9, the Follow-Up trigger (most useful):** one ally action that **kills two enemies that were both clearly above 50%
+   HP**, with no reinforcement arriving. Count Herta's Follow-Up hit sets and note her Energy (Ultimate button) before and after:
+   two loops (+10 Energy, two sets of hits) is the data reading the sim uses; one loop (+5) is what rec-0933 showed when The
+   Herta's Enhanced Skill killed both Furiae Warriors at once. (HE9's half is settled: a reinforcement spawning does not cancel the
+   Follow-Up.)
+2. **HE3 (E6):** Herta's own Skill fills her Energy and she casts her Ultimate at once (before the next unit's turn): is the ATK
+   buff icon still there on her next turn? **Expected:** gone (NouSR). Needs a tap on her buff list on her next turn.
+3. **TH-T / TH-R (fixed 2026-12-08, ledger 124):** when an enemy carrying Interpretation dies, its stacks move one at a time to
+   the highest-rank enemy below 42, ties by current HP (an elite already at 42 does not take them). The stacks show only on The
+   Herta's own turns, so this needs a single death between two of her turns with no other hit in between (rec-0933 had none).
 
 ## Session L: recordings that settle today's open points (2026-12-09; all optional, none blocks a decision)
 Each is one replay you can record whenever convenient; what to look at is listed so a plain recording is enough.

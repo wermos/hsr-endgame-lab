@@ -24,6 +24,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   6-10 unvalidated (no recording yet; test-plan Session M). Not built: Node 2 Titanic Corpus / Glory / Charge, Conquered, Devour; Node 1
   Gryphon Archers, Corrosion, Harbinger Stings; Node 3 Joy Ascendant's split. Candidate pool (decision 2026-12-09) done at this reset:
   Ruan Mei / Bronya teams added; original Silver Wolf not yet (light cone 22000 has no module, her Skill implant not built).
+- **PF 2028 (to 2027-01-11; prediction P51, supersedes P48):** Starward on NouSR 74da511 + export 12-13: The Herta / Anaxa / Tribbie /
+  DHPT 25,960, Archer / Rin / Sparkle / RMC n1_video 37,840 (Archer's Link Rope 20913; P(down) 25%), Elation 40,000 = 103,300. Banked in
+  game: Node 3 40,000, Node 1 25,800 (Herta (4-star) team, anchor ledger 203) -> Prismatic needs 33,200 on Node 2. The sim overrates
+  Herta (4-star) (Skill ~+42%, Follow-Ups ~3x; ledger 205): model check open, no advice changes. AS rerun still pending (user).
 - Engine: NouSR 74da511 (2026-12-14; ledger 204): merges reset-moc-1037 (MoC 1037 period module and stages; Node 2's The Giver /
   Savage God / Conquer or Be Conquered on new generic pieces: untargetable holder, turn link, paired / absorbed summons; the
   Distribute split on every stage, which moved two AS Node 2 non-anchor results). Suite 3,765 green. Before that: NouSR cde1bc3 (2026-12-14; ledger 184-199): merges pf-cc (Strong Reverberation + the Envoy's lock and Cocolia's Freeze
