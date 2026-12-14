@@ -29,74 +29,69 @@ Starward roster optimizer — MOC moc-1037-12, nodes moc-1037-12-node1, moc-1037
   not modelled: moc-1037-12-node1: juvenile-sting-8022012: death passive Monster_SW_Minion01_00_PassiveSkill_Insert_Phase01: not run: Monster_SW_Boss_00_DamageTakenUp on its side (behind a condition) (Config/ConfigAbility/Monster/Monster_SW_Minion01_00_Ability.json: Monster_SW_Minion01_00_Passive01 adds Monster_SW_Minion01_00_Deathrattle (OnDeathrattle) -> TurnInsertAbility Monster_SW_Minion01_00_PassiveSkill_Insert_Phase01)
   not modelled: moc-1037-12-node2: furiae-praetor-4013010: attack skill01 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
   not modelled: moc-1037-12-node2: furiae-praetor-4013010: attack skill02 ("sweep") runs as its fallback blast (sweep hits 3 consecutive allies at the same multiplier)
-  not modelled: moc-1037-12-node2: furiae-praetor-4013010: attack skill04 ("distribute") runs as its fallback aoe (total multiplier split evenly over all allies; /4 assumes 4 allies alive)
+  not modelled: moc-1037-12-node2: furiae-praetor-4013010: not run: a Weakness Break while it charges (Skill03) cancels Drowned in the Crimson Sea (Skill04); the sim always lands it (Config/ConfigAbility/Monster/Monster_W4_Claymore_00_Ability.json: MModifier_Monster_W4_Claymore_00_Skill03_Aim OnBeingBreak: AIFlag 1)
   not modelled: moc-1037-12-node2: furiae-warrior-4012010: mechanics not modelled: self-reverberation:at-0-war-armor
   not modelled: moc-1037-12-node2: god-devourer-offspring-5023020: mechanics not modelled: passive-not-decoded:Sacred Regurgitation (PassiveSkill01)
   not modelled: moc-1037-12-node2: god-devourer-offspring-5023020: death passive Monster_W5_Eater_00_Skill03_Phase03 behind a condition (ByTargetListIntersects): not run (Config/ConfigAbility/Monster/Monster_W5_Eater_00_Ability.json: Monster_W5_Eater_00_Skill02_Phase02 adds MMonster_W5_Eater_00_Skill02_Eater (OnDeathrattle))
-  not modelled: moc-1037-12-node2: the-giver-master-of-legions-lance-of-fury-4014020: summons savage-god-mad-king-incarnation-of-strife-4014012, conquer-or-be-conquered-4012060 but has no summon attack; they never appear
-  not modelled: moc-1037-12-node2: the-giver-master-of-legions-lance-of-fury-4014020: summons on skill01 not run: Monster_W4_Hearse_00_Skill01_Phase02: a SummonMonster behind ByCompareCharacterNumber (a branch the generator does not evaluate) (Config/ConfigAbility/Monster/Monster_W4_Hearse_00_Ability.json: Monster_W4_Hearse_00_Skill01_Phase02: SummonMonster  (tools/gamedata/stages/summons.mjs))
-  not modelled: moc-1037-12-node2: savage-god-mad-king-incarnation-of-strife-4014012: attack skill06 ("distribute") runs as its fallback aoe (total multiplier split evenly over all allies; /4 assumes 4 allies alive)
+  not modelled: moc-1037-12-node2: the-giver-master-of-legions-lance-of-fury-4014020: not run: Conquered (each paired character's Max Restorable HP -50% x its Conquer's HP ratio, DirtyHPRatio: the engine has no heal cap; IN-GAME CHECK E37-3) (Config/ConfigAbility/Monster/Monster_W4_HearsePart_00_Ability.json: Monster_W4_HearsePart_00_BlackBlood StackProperty DirtyHPRatio = MDF_DirtyHPRatio)
   not modelled: moc-1037-12-node2: savage-god-mad-king-incarnation-of-strife-4014012: mechanics not modelled: passive-not-decoded:Valorous Death Before Glorious Return (PassiveSkill02)
+  not modelled: moc-1037-12-node2: savage-god-mad-king-incarnation-of-strife-4014012: not run: Titanic Corpus (Skill05: 12 layers, DMG taken -30%, War Armor off meanwhile; a Glory holder's attack removes its Glory stacks from it; at 0: its action delayed 10%, every character +15% max Energy, 10% Max HP Imaginary DMG on itself), Glory (+30% DMG, +10% Energy Regeneration Rate a stack, max 2), Charge (Skill06 +20% DMG and a 60% Imprisonment, cancelled with Titanic Corpus); Skill05 deals only its Skill05[0] x ATK (Config/ConfigAbility/Monster/Monster_W4_Nikadory_00_Ability.json: Monster_W4_Nikadory_00_Skill05_Phase02 (Titanic Corpus, Glory), Skill06 Charge)
   not modelled: moc-1037-12-node2: savage-god-mad-king-incarnation-of-strife-4014012: War Armor variants not run: Monster_W4_Nikadory_00_EnhanceShield, Monster_W4_Nikadory_00_Passive (the controller's refill / layer rules change while they stand) (Config/ConfigAbility/Monster/Monster_W4_Nikadory_00_Ability.json: Monster_W4_Nikadory_00_Passive01 AddModifier MMonster_Heaven_StoneShieldController (tools/gamedata/stages/war-armor.mjs))
-  not modelled: moc-1037-12-node2: conquer-or-be-conquered-4012060: no attacks in the stage file; it uses the generic loop (single 250%, single 250%, AoE 300% ATK)
-  not modelled: moc-1037-12-node2: conquer-or-be-conquered-4012060: mechanics not modelled: passive-not-decoded:Tyrant of the Vanquished (Skill01), passive-not-decoded:Bearing All Wounds (PassiveSkill01)
   not modelled: moc-1037-12-node3: joy-ascendant-5023010: death passive Monster_XP_Elite02_03_Deathrattle_LV1 behind a condition (ByAnd): not run (Config/ConfigAbility/Monster/Monster_XP_Elite02_03_Ability.json: Monster_XP_Elite02_03_PassiveSkill01_Phase02 adds Modifier_Monster_XP_Elite02_03_Deathrattle (OnDeathrattle))
   not modelled: moc-1037-12-node3: joy-ascendant-5023010: death passive Monster_XP_Elite02_03_Deathrattle_LV2 behind a condition (ByAnd / ByAnd): not run (Config/ConfigAbility/Monster/Monster_XP_Elite02_03_Ability.json: Monster_XP_Elite02_03_PassiveSkill01_Phase02 adds Modifier_Monster_XP_Elite02_03_Deathrattle (OnDeathrattle))
   not modelled: moc-1037-12-node3: present-inebriated-in-revelry-3003050: mechanics not modelled: dot:carousal, dot-detonate
   error bars: elation MoC: game = sim -2..+0 (anchor node 2: misses -2..+0, random-target spread +0..+0; ledger 32, 42, 54, 84, 143), applied off its node (node 1); elation MoC: game = sim -2..+0 (anchor node 2: misses -2..+0, random-target spread +0..+0; ledger 32, 42, 54, 84, 143); elation MoC: game = sim -2..+0 (anchor node 2: misses -2..+0, random-target spread +0..+0; ledger 32, 42, 54, 84, 143), applied off its node (node 3); elation_emc MoC: no anchor, nominal -1..+1; herta_anaxa MoC: no anchor, nominal -1..+1; herta_dhpt MoC: game = sim -2..+1 (anchor node 3: misses -1..+1, random-target spread -2..+1; ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3), applied off its node (node 1); herta_dhpt MoC: game = sim -2..+1 (anchor node 3: misses -1..+1, random-target spread -2..+1; ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3), applied off its node (node 2); herta_dhpt MoC: game = sim -2..+1 (anchor node 3: misses -1..+1, random-target spread -2..+1; ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3); archer_fuxuan MoC: no anchor, nominal -1..+1; archer_hyacine MoC: no anchor, nominal -1..+1; archer_robin MoC: no anchor, nominal -1..+1; archer_rmc MoC: no anchor, nominal -1..+1; phainon_dhpt_sunday_sparkle MoC: game = sim -2..+1 (anchor node 3: misses +0..+1, random-target spread -2..+1; ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143, 176, 181), applied off its node (node 1); bar held (user 2026-12-13: known failure after PH-SD (ledger 176 / 181); bar held at its sim-10 values); phainon_dhpt_sunday_sparkle MoC: game = sim -2..+1 (anchor node 3: misses +0..+1, random-target spread -2..+1; ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143, 176, 181), applied off its node (node 2); bar held (user 2026-12-13: known failure after PH-SD (ledger 176 / 181); bar held at its sim-10 values); phainon_dhpt_sunday_sparkle MoC: game = sim -2..+1 (anchor node 3: misses +0..+1, random-target spread -2..+1; ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143, 176, 181); bar held (user 2026-12-13: known failure after PH-SD (ledger 176 / 181); bar held at its sim-10 values); herta_herta MoC: no anchor, nominal -1..+1; herta_herta_dhpt MoC: no anchor, nominal -1..+1; archer_ruanmei MoC: no anchor, nominal -1..+1; archer_bronya MoC: no anchor, nominal -1..+1; phainon_dhpt_sunday_bronya MoC: no anchor, nominal -1..+1; phainon_dhpt_sunday_ruanmei MoC: no anchor, nominal -1..+1; herta_ruanmei MoC: no anchor, nominal -1..+1
   Down risk (shown only: not used in pricing or ranking; --no-down-risk skips it): P(down) = share of 2,000 replays (seed 1) of each node's expected-value run with random enemy targets (EV crits, enemy hits do not crit) in which a character (not a memosprite) is downed; P(no down) = product over the nodes, taken as independent (band from the nodes' 95% intervals); n/a = negative HP allowed on the node (the replay downs no one there: not measured)
 
-(0) Settings on current builds (141 sims, 7 s so far); best per team x node kept (ties keep the first = the scenario's own):
+(0) Settings on current builds (141 sims, 3 s so far); best per team x node kept (ties keep the first = the scenario's own):
   elation                      n1: pearl.technique_target=sw AV 331.0 (C3, game 2) | pearl.technique_target=sparxie AV 329.7 (C2, game 1) | pearl.technique_target=yaoguang AV 317.9 (C2, game 1) <- x1
-  elation                      n2: pearl.technique_target=sw AV 436.3 (C4, game 3) | pearl.technique_target=sparxie AV 481.9 (C4, game 3) | pearl.technique_target=yaoguang AV 431.3 (C4, game 3) <- x1
+  elation                      n2: pearl.technique_target=sw AV 831.5 (C8, game 7) 1 DOWNED | pearl.technique_target=sparxie AV 386.9 (C3, game 2) | pearl.technique_target=yaoguang AV 318.9 (C3, game 2) <- x1
   elation                      n3: pearl.technique_target=sw AV 395.8 (C3, game 2) | pearl.technique_target=sparxie AV 329.3 (C3, game 2) <- x1 | pearl.technique_target=yaoguang AV 384.2 (C3, game 2)
   herta_anaxa                  n1: the_herta.aim=most-stacks + policy=base NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=most-stacks + policy=sp_reserve NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + policy=base NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + policy=sp_reserve NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED
-  herta_anaxa                  n2: the_herta.aim=most-stacks + policy=base NOT CLEARED (65% of reported HP dealt, waves 1/2) 2 DOWNED | the_herta.aim=most-stacks + policy=sp_reserve AV 2377.4 (C23, game 22) <- x1 | the_herta.aim=boss + policy=base NOT CLEARED (65% of reported HP dealt, waves 1/2) 2 DOWNED | the_herta.aim=boss + policy=sp_reserve AV 2377.4 (C23, game 22)
+  herta_anaxa                  n2: the_herta.aim=most-stacks + policy=base NOT CLEARED (71% of reported HP dealt, waves 1/2) 2 DOWNED <- x1 | the_herta.aim=most-stacks + policy=sp_reserve NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + policy=base NOT CLEARED (71% of reported HP dealt, waves 1/2) 2 DOWNED | the_herta.aim=boss + policy=sp_reserve NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED
   herta_anaxa                  n3: the_herta.aim=most-stacks + policy=base NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED | the_herta.aim=most-stacks + policy=sp_reserve AV 2574.6 (C24, game 23) 1 DOWNED <- x1 | the_herta.aim=boss + policy=base NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED | the_herta.aim=boss + policy=sp_reserve NOT CLEARED (93% of reported HP dealt, waves 1/2) 2 DOWNED
   herta_dhpt                   n1: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base AV 1580.4 (C15, game 14) | the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve AV 2108.6 (C21, game 20) 1 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base AV 1464.3 (C14, game 13) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve AV 1456.4 (C14, game 13) <- x1 | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base NOT CLEARED (65% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve NOT CLEARED (71% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base AV 1580.4 (C15, game 14) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve AV 2108.6 (C21, game 20) 1 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base AV 1464.3 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve AV 1456.4 (C14, game 13) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base NOT CLEARED (65% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve NOT CLEARED (71% of reported HP dealt, waves 0/2) 4 DOWNED
-  herta_dhpt                   n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base AV 2204.2 (C21, game 20) | the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve AV 2153.2 (C21, game 20) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base AV 2209.2 (C21, game 20) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve AV 2152.4 (C21, game 20) <- x1 | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base AV 2289.7 (C22, game 21) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve AV 2327.8 (C22, game 21) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base AV 2204.2 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve AV 2153.2 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base AV 2209.2 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve AV 2152.4 (C21, game 20) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base AV 2289.7 (C22, game 21) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve AV 2327.8 (C22, game 21)
+  herta_dhpt                   n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base NOT CLEARED (71% of reported HP dealt, waves 1/2) 4 DOWNED <- x1 | the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve NOT CLEARED (62% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base NOT CLEARED (66% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve NOT CLEARED (66% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base NOT CLEARED (64% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve NOT CLEARED (57% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base NOT CLEARED (71% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve NOT CLEARED (62% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base NOT CLEARED (66% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve NOT CLEARED (66% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base NOT CLEARED (64% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve NOT CLEARED (57% of reported HP dealt, waves 1/2) 4 DOWNED
   herta_dhpt                   n3: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base NOT CLEARED (82% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve AV 2144.3 (C20, game 19) | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=base NOT CLEARED (83% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve NOT CLEARED (88% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=base AV 2077.7 (C19, game 18) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve AV 1990.6 (C19, game 18) <- x1 | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=base AV 2045.3 (C19, game 18) | the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve NOT CLEARED (90% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=base AV 2062.2 (C19, game 18) | the_herta.aim=boss + dhpt.technique_bondmate=anaxa + policy=sp_reserve NOT CLEARED (88% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=base AV 2116.0 (C20, game 19) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie + policy=sp_reserve AV 2021.4 (C19, game 18)
   archer_robin                 n1: policy=base NOT CLEARED (29% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | policy=j1 NOT CLEARED (29% of reported HP dealt, waves 0/2) 4 DOWNED
-  archer_robin                 n2: policy=base AV 575.6 (C5, game 4) <- x1 | policy=j1 AV 579.8 (C5, game 4)
+  archer_robin                 n2: policy=base NOT CLEARED (42% of reported HP dealt, waves 1/2) 4 DOWNED <- x1 | policy=j1 NOT CLEARED (36% of reported HP dealt, waves 1/2) 4 DOWNED
   archer_robin                 n3: policy=base NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED | policy=j1 NOT CLEARED (55% of reported HP dealt, waves 1/2) 4 DOWNED <- x1
   archer_rmc                   n1: policy=base AV 390.4 (C3, game 2) | policy=n1_video AV 323.4 (C2, game 1) <- x1
-  archer_rmc                   n2: policy=base AV 627.1 (C5, game 4) | policy=n1_video AV 515.8 (C4, game 3) <- x1
+  archer_rmc                   n2: policy=base NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED | policy=n1_video AV 323.4 (C2, game 1) <- x1
   archer_rmc                   n3: policy=base NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED | policy=n1_video NOT CLEARED (77% of reported HP dealt, waves 1/2) 4 DOWNED <- x1
   phainon_dhpt_sunday_sparkle  n1: dhpt.technique_bondmate=phainon AV 731.7 (C6, game 5) <- x1 | dhpt.technique_bondmate=sunday AV 956.1 (C9, game 8) | dhpt.technique_bondmate=sparkle AV 956.1 (C9, game 8)
-  phainon_dhpt_sunday_sparkle  n2: dhpt.technique_bondmate=phainon AV 1336.9 (C13, game 12) <- x1 | dhpt.technique_bondmate=sunday AV 1600.6 (C16, game 15) | dhpt.technique_bondmate=sparkle AV 1600.6 (C16, game 15)
+  phainon_dhpt_sunday_sparkle  n2: dhpt.technique_bondmate=phainon AV 1446.1 (C13, game 12) <- x1 | dhpt.technique_bondmate=sunday NOT CLEARED (60% of reported HP dealt, waves 0/2) 4 DOWNED | dhpt.technique_bondmate=sparkle NOT CLEARED (74% of reported HP dealt, waves 0/2) 4 DOWNED
   phainon_dhpt_sunday_sparkle  n3: dhpt.technique_bondmate=phainon AV 2498.5 (C24, game 23) <- x1 | dhpt.technique_bondmate=sunday NOT CLEARED (89% of reported HP dealt, waves 1/2) 4 DOWNED | dhpt.technique_bondmate=sparkle NOT CLEARED (89% of reported HP dealt, waves 1/2) 4 DOWNED
   herta_herta                  n1: the_herta.aim=most-stacks NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=boss NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED
-  herta_herta                  n2: the_herta.aim=most-stacks NOT CLEARED (87% of reported HP dealt, waves 1/2) <- x1 | the_herta.aim=boss NOT CLEARED (87% of reported HP dealt, waves 1/2)
+  herta_herta                  n2: the_herta.aim=most-stacks NOT CLEARED (81% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=boss NOT CLEARED (81% of reported HP dealt, waves 0/2) 4 DOWNED
   herta_herta                  n3: the_herta.aim=most-stacks NOT CLEARED (83% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss NOT CLEARED (76% of reported HP dealt, waves 1/2) 2 DOWNED <- x1
   herta_herta_dhpt             n1: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta NOT CLEARED (78% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta NOT CLEARED (49% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=the_herta NOT CLEARED (78% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=herta NOT CLEARED (49% of reported HP dealt, waves 0/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED
-  herta_herta_dhpt             n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta NOT CLEARED (95% of reported HP dealt, waves 1/2) | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta NOT CLEARED (82% of reported HP dealt, waves 1/2) | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie NOT CLEARED (98% of reported HP dealt, waves 1/2) <- x1 | the_herta.aim=boss + dhpt.technique_bondmate=the_herta NOT CLEARED (95% of reported HP dealt, waves 1/2) | the_herta.aim=boss + dhpt.technique_bondmate=herta NOT CLEARED (82% of reported HP dealt, waves 1/2) | the_herta.aim=boss + dhpt.technique_bondmate=tribbie NOT CLEARED (98% of reported HP dealt, waves 1/2)
+  herta_herta_dhpt             n2: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta NOT CLEARED (63% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie NOT CLEARED (68% of reported HP dealt, waves 1/2) 4 DOWNED <- x1 | the_herta.aim=boss + dhpt.technique_bondmate=the_herta NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=herta NOT CLEARED (63% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie NOT CLEARED (68% of reported HP dealt, waves 1/2) 4 DOWNED
   herta_herta_dhpt             n3: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=most-stacks + dhpt.technique_bondmate=herta NOT CLEARED (93% of reported HP dealt, waves 1/2) 4 DOWNED <- x1 | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie NOT CLEARED (77% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=the_herta NOT CLEARED (55% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=herta NOT CLEARED (51% of reported HP dealt, waves 1/2) 4 DOWNED | the_herta.aim=boss + dhpt.technique_bondmate=tribbie NOT CLEARED (82% of reported HP dealt, waves 1/2) 4 DOWNED
   phainon_dhpt_sunday_bronya   n1: dhpt.technique_bondmate=phainon AV 1071.6 (C9, game 8) <- x1 | dhpt.technique_bondmate=sunday AV 1605.9 (C15, game 14) 1 DOWNED | dhpt.technique_bondmate=bronya AV 1221.0 (C11, game 10)
-  phainon_dhpt_sunday_bronya   n2: dhpt.technique_bondmate=phainon AV 1900.5 (C18, game 17) <- x1 | dhpt.technique_bondmate=sunday AV 2261.9 (C22, game 21) | dhpt.technique_bondmate=bronya AV 2211.3 (C22, game 21)
+  phainon_dhpt_sunday_bronya   n2: dhpt.technique_bondmate=phainon AV 2080.6 (C20, game 19) <- x1 | dhpt.technique_bondmate=sunday AV 2400.0 (C24, game 23) | dhpt.technique_bondmate=bronya AV 2400.0 (C24, game 23)
   phainon_dhpt_sunday_bronya   n3: dhpt.technique_bondmate=phainon NOT CLEARED (91% of reported HP dealt, waves 1/2) <- x1 | dhpt.technique_bondmate=sunday NOT CLEARED (94% of reported HP dealt, waves 1/2) 4 DOWNED | dhpt.technique_bondmate=bronya NOT CLEARED (58% of reported HP dealt, waves 1/2) 4 DOWNED
   phainon_dhpt_sunday_ruanmei  n1: dhpt.technique_bondmate=phainon AV 1122.5 (C10, game 9) <- x1 | dhpt.technique_bondmate=sunday NOT CLEARED (87% of reported HP dealt, waves 0/2) 4 DOWNED | dhpt.technique_bondmate=ruanmei NOT CLEARED (87% of reported HP dealt, waves 0/2) 4 DOWNED
-  phainon_dhpt_sunday_ruanmei  n2: dhpt.technique_bondmate=phainon AV 2139.7 (C21, game 20) <- x1 | dhpt.technique_bondmate=sunday AV 2514.5 (C24, game 23) | dhpt.technique_bondmate=ruanmei AV 2514.5 (C24, game 23)
+  phainon_dhpt_sunday_ruanmei  n2: dhpt.technique_bondmate=phainon AV 1574.7 (C15, game 14) <- x1 | dhpt.technique_bondmate=sunday NOT CLEARED (59% of reported HP dealt, waves 0/2) 4 DOWNED | dhpt.technique_bondmate=ruanmei NOT CLEARED (85% of reported HP dealt, waves 0/2) 4 DOWNED
   phainon_dhpt_sunday_ruanmei  n3: dhpt.technique_bondmate=phainon NOT CLEARED (77% of reported HP dealt, waves 1/2) <- x1 | dhpt.technique_bondmate=sunday NOT CLEARED (91% of reported HP dealt, waves 1/2) 4 DOWNED | dhpt.technique_bondmate=ruanmei NOT CLEARED (87% of reported HP dealt, waves 1/2) 4 DOWNED
   herta_ruanmei                n1: the_herta.aim=most-stacks NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=boss NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED
-  herta_ruanmei                n2: the_herta.aim=most-stacks NOT CLEARED (85% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=boss NOT CLEARED (85% of reported HP dealt, waves 0/2) 4 DOWNED
+  herta_ruanmei                n2: the_herta.aim=most-stacks NOT CLEARED (58% of reported HP dealt, waves 0/2) 4 DOWNED <- x1 | the_herta.aim=boss NOT CLEARED (58% of reported HP dealt, waves 0/2) 4 DOWNED
   herta_ruanmei                n3: the_herta.aim=most-stacks NOT CLEARED (33% of reported HP dealt, waves 1/2) 4 DOWNED <- x1 | the_herta.aim=boss NOT CLEARED (33% of reported HP dealt, waves 1/2) 4 DOWNED
 
-(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= 20.0% (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); 200 seeds (--mc-seeds) at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; current builds; the default stays the fallback (68 s)
+(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= 20.0% (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); 200 seeds (--mc-seeds) at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; current builds; the default stays the fallback (0 s)
   elation n1                       pearl.technique_target=yaoguang vs the default pearl.technique_target=sw: PASSES -> played; one attempt beats the default's 2 Cycles Used: pick 194/200 = 97.0% (95% 93.6%-98.6%; needs >= 20.0% at the low end), default 121/200 = 60.5%; pick - default 36.5% (95% 29.2% to 43.6%; needs > 0 at the low end); with 3 attempts 100.0% (default 93.8%), expected banked 1.00 cycles
                                    P(clear by game cycle k) per attempt: pick <=1: 97.0%, <=2: 100.0%; default <=1: 60.5%, <=2: 100.0%
-  elation n2                       pearl.technique_target=yaoguang vs the default pearl.technique_target=sw: does not pass -> the DEFAULT is played; one attempt beats the default's 3 Cycles Used: pick 1/200 = 0.5% (95% 0.1%-2.8%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.5% (95% -1.4% to 2.8%; needs > 0 at the low end); with 3 attempts 1.5% (default 0.0%), expected banked 2.99 cycles
-                                   P(clear by game cycle k) per attempt: pick <=2: 0.5%, <=3: 100.0%; default <=3: 100.0%
+  elation n2                       pearl.technique_target=yaoguang vs the default pearl.technique_target=sw: PASSES -> played; one attempt beats the default's 7 Cycles Used: pick 190/200 = 95.0% (95% 91.0%-97.3%; needs >= 20.0% at the low end), default 170/200 = 85.0%; pick - default 10.0% (95% 4.2% to 16.0%; needs > 0 at the low end); with 3 attempts 100.0% (default 99.7%), expected banked 1.58 cycles
+                                   P(clear by game cycle k) per attempt: pick <=1: 45.0%, <=2: 92.0%, <=3: 93.0%, <=4: 94.5%, <=5: 95.0%, ... <=11: 99.5%; default <=1: 53.0%, <=2: 82.5%, <=3: 84.5%, <=5: 85.0%, <=8: 88.0%, ... <=13: 97.5%
   elation n3                       pearl.technique_target=sparxie vs the default pearl.technique_target=sw: does not pass -> the DEFAULT is played; one attempt beats the default's 2 Cycles Used: pick 4/200 = 2.0% (95% 0.8%-5.0%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 2.0% (95% -0.2% to 5.0%; needs > 0 at the low end); with 3 attempts 5.9% (default 0.0%), expected banked 1.94 cycles
                                    P(clear by game cycle k) per attempt: pick <=1: 2.0%, <=2: 99.5%, <=3: 100.0%; default <=2: 81.5%, <=3: 100.0%
   herta_anaxa n1                   x1 pick = the default the_herta.aim=most-stacks + policy=base
-  herta_anaxa n2                   the_herta.aim=most-stacks + policy=sp_reserve vs the default the_herta.aim=most-stacks + policy=base: PASSES -> played; one attempt beats the default (no clear): pick 111/200 = 55.5% (95% 48.6%-62.2%; needs >= 20.0% at the low end), default 26/200 = 13.0%; pick - default 42.5% (95% 33.7% to 50.3%; needs > 0 at the low end); with 3 attempts 91.2% (default 34.1%)
-                                   P(clear by game cycle k) per attempt: pick <=21: 4.0%, <=22: 46.5%, <=23: 55.0%, <=24: 55.5%; default <=21: 1.5%, <=22: 9.5%, <=23: 13.0%
+  herta_anaxa n2                   x1 pick = the default the_herta.aim=most-stacks + policy=base
   herta_anaxa n3                   the_herta.aim=most-stacks + policy=sp_reserve vs the default the_herta.aim=most-stacks + policy=base: does not pass -> the DEFAULT is played; one attempt beats the default (no clear): pick 5/200 = 2.5% (95% 1.1%-5.7%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 2.5% (95% 0.1% to 5.7%; needs > 0 at the low end); with 3 attempts 7.3% (default 0.0%)
                                    P(clear by game cycle k) per attempt: pick <=21: 0.5%, <=23: 1.0%, <=25: 2.0%, <=29: 2.5%; default never clears
   herta_dhpt n1                    the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: does not pass -> the DEFAULT is played; one attempt beats the default's 14 Cycles Used: pick 37/200 = 18.5% (95% 13.7%-24.5%; needs >= 20.0% at the low end), default 80/200 = 40.0%; pick - default -21.5% (95% -29.9% to -12.7%; needs > 0 at the low end); with 3 attempts 45.9% (default 78.4%), expected banked 13.52 cycles
                                    P(clear by game cycle k) per attempt: pick <=12: 1.0%, <=13: 18.5%, <=14: 32.0%, <=18: 33.0%, <=19: 46.0%, ... <=21: 63.0%; default <=12: 17.0%, <=13: 40.0%, <=14: 56.0%, <=18: 57.5%, <=19: 69.0%, ... <=21: 83.0%
-  herta_dhpt n2                    the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: does not pass -> the DEFAULT is played; one attempt beats the default's 20 Cycles Used: pick 6/200 = 3.0% (95% 1.4%-6.4%; needs >= 20.0% at the low end), default 30/200 = 15.0%; pick - default -12.0% (95% -17.8% to -6.5%; needs > 0 at the low end); with 3 attempts 8.7% (default 38.6%), expected banked 19.90 cycles
-                                   P(clear by game cycle k) per attempt: pick <=18: 0.5%, <=19: 3.0%, <=20: 58.0%, <=21: 92.5%, <=22: 98.5%, <=23: 100.0%; default <=18: 1.5%, <=19: 15.0%, <=20: 82.0%, <=21: 100.0%
+  herta_dhpt n2                    x1 pick = the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base
   herta_dhpt n3                    the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base: PASSES -> played; one attempt beats the default (no clear): pick 109/200 = 54.5% (95% 47.6%-61.3%; needs >= 20.0% at the low end), default 5/200 = 2.5%; pick - default 52.0% (95% 44.4% to 58.9%; needs > 0 at the low end); with 3 attempts 90.6% (default 7.3%)
                                    P(clear by game cycle k) per attempt: pick <=18: 1.5%, <=19: 19.5%, <=20: 48.5%, <=21: 54.0%, <=23: 54.5%; default <=17: 0.5%, <=18: 1.0%, <=19: 2.0%, <=20: 2.5%
   archer_robin n1                  x1 pick = the default policy=base
@@ -105,8 +100,8 @@ Starward roster optimizer — MOC moc-1037-12, nodes moc-1037-12-node1, moc-1037
                                    P(clear by game cycle k) per attempt: pick never clears; default never clears
   archer_rmc n1                    policy=n1_video vs the default policy=base: PASSES -> played; one attempt beats the default's 2 Cycles Used: pick 123/200 = 61.5% (95% 54.6%-68.0%; needs >= 20.0% at the low end), default 1/200 = 0.5%; pick - default 61.0% (95% 53.7% to 67.5%; needs > 0 at the low end); with 3 attempts 94.3% (default 1.5%), expected banked 1.06 cycles
                                    P(clear by game cycle k) per attempt: pick <=1: 61.5%, <=2: 66.0%; default <=1: 0.5%, <=2: 56.5%, <=3: 73.5%, <=4: 75.0%
-  archer_rmc n2                    policy=n1_video vs the default policy=base: PASSES -> played; one attempt beats the default's 4 Cycles Used: pick 200/200 = 100.0% (95% 98.1%-100.0%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 100.0% (95% 97.3% to 100.0%; needs > 0 at the low end); with 3 attempts 100.0% (default 0.0%), expected banked 2.90 cycles
-                                   P(clear by game cycle k) per attempt: pick <=2: 10.5%, <=3: 100.0%; default <=4: 97.0%, <=5: 100.0%
+  archer_rmc n2                    policy=n1_video vs the default policy=base: PASSES -> played; one attempt beats the default (no clear): pick 105/200 = 52.5% (95% 45.6%-59.3%; needs >= 20.0% at the low end), default 45/200 = 22.5%; pick - default 30.0% (95% 20.7% to 38.6%; needs > 0 at the low end); with 3 attempts 89.3% (default 53.5%)
+                                   P(clear by game cycle k) per attempt: pick <=1: 52.5%; default <=1: 3.0%, <=2: 22.5%
   archer_rmc n3                    policy=n1_video vs the default policy=base: does not pass -> the DEFAULT is played; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%)
                                    P(clear by game cycle k) per attempt: pick never clears; default never clears
   phainon_dhpt_sunday_sparkle n1   x1 pick = the default dhpt.technique_bondmate=phainon
@@ -117,8 +112,8 @@ Starward roster optimizer — MOC moc-1037-12, nodes moc-1037-12-node1, moc-1037
   herta_herta n3                   the_herta.aim=boss vs the default the_herta.aim=most-stacks: does not pass -> the DEFAULT is played; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%)
                                    P(clear by game cycle k) per attempt: pick never clears; default never clears
   herta_herta_dhpt n1              x1 pick = the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta
-  herta_herta_dhpt n2              the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: does not pass -> the DEFAULT is played; one attempt beats the default (no clear): pick 1/200 = 0.5% (95% 0.1%-2.8%; needs >= 20.0% at the low end), default 44/200 = 22.0%; pick - default -21.5% (95% -27.8% to -15.8%; needs > 0 at the low end); with 3 attempts 1.5% (default 52.5%)
-                                   P(clear by game cycle k) per attempt: pick <=29: 0.5%; default <=28: 0.5%, <=29: 22.0%
+  herta_herta_dhpt n2              the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: does not pass -> the DEFAULT is played; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 1/200 = 0.5%; pick - default -0.5% (95% -2.8% to 1.4%; needs > 0 at the low end); with 3 attempts 0.0% (default 1.5%)
+                                   P(clear by game cycle k) per attempt: pick never clears; default <=11: 0.5%
   herta_herta_dhpt n3              the_herta.aim=most-stacks + dhpt.technique_bondmate=herta vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta: does not pass -> the DEFAULT is played; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%)
                                    P(clear by game cycle k) per attempt: pick never clears; default never clears
   phainon_dhpt_sunday_bronya n1    x1 pick = the default dhpt.technique_bondmate=phainon
@@ -132,48 +127,48 @@ Starward roster optimizer — MOC moc-1037-12, nodes moc-1037-12-node1, moc-1037
   herta_ruanmei n3                 x1 pick = the default the_herta.aim=most-stacks
 
 (1) Current builds, each team on each node (best setting):
-  elation                      n1: AV 317.9 (C2, game 1) [pearl.technique_target=yaoguang] | n2: AV 436.3 (C4, game 3) [pearl.technique_target=sw] | n3: AV 395.8 (C3, game 2) [pearl.technique_target=sw]
-  elation_emc                  n1: AV 357.2 (C3, game 2) | n2: AV 554.8 (C5, game 4) | n3: AV 417.8 (C4, game 3)
-  herta_anaxa                  n1: NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks + policy=base] | n2: AV 2377.4 (C23, game 22) [the_herta.aim=most-stacks + policy=sp_reserve] | n3: NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED [the_herta.aim=most-stacks + policy=base]
-  herta_dhpt                   n1: AV 1580.4 (C15, game 14) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n2: AV 2204.2 (C21, game 20) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n3: AV 1990.6 (C19, game 18) [the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve]
-  archer_fuxuan                n1: AV 677.9 (C6, game 5) | n2: AV 1097.4 (C10, game 9) | n3: NOT CLEARED (52% of reported HP dealt, waves 1/2) 4 DOWNED
-  archer_hyacine               n1: NOT CLEARED (33% of reported HP dealt, waves 0/2) 4 DOWNED | n2: AV 1021.6 (C10, game 9) | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED
-  archer_robin                 n1: NOT CLEARED (29% of reported HP dealt, waves 0/2) 4 DOWNED [policy=base] | n2: AV 575.6 (C5, game 4) [policy=base] | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
-  archer_rmc                   n1: AV 323.4 (C2, game 1) [policy=n1_video] | n2: AV 515.8 (C4, game 3) [policy=n1_video] | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
-  phainon_dhpt_sunday_sparkle  n1: AV 731.7 (C6, game 5) [dhpt.technique_bondmate=phainon] | n2: AV 1336.9 (C13, game 12) [dhpt.technique_bondmate=phainon] | n3: AV 2498.5 (C24, game 23) [dhpt.technique_bondmate=phainon]
-  herta_herta                  n1: NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n2: NOT CLEARED (87% of reported HP dealt, waves 1/2) [the_herta.aim=most-stacks] | n3: NOT CLEARED (83% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks]
-  herta_herta_dhpt             n1: NOT CLEARED (78% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: NOT CLEARED (95% of reported HP dealt, waves 1/2) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
-  archer_ruanmei               n1: NOT CLEARED (76% of reported HP dealt, waves 1/2) 4 DOWNED | n2: AV 842.1 (C7, game 6) | n3: NOT CLEARED (47% of reported HP dealt, waves 1/2) 4 DOWNED
-  archer_bronya                n1: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED | n2: AV 888.9 (C8, game 7) | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED
-  phainon_dhpt_sunday_bronya   n1: AV 1071.6 (C9, game 8) [dhpt.technique_bondmate=phainon] | n2: AV 1900.5 (C18, game 17) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (91% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
-  phainon_dhpt_sunday_ruanmei  n1: AV 1122.5 (C10, game 9) [dhpt.technique_bondmate=phainon] | n2: AV 2139.7 (C21, game 20) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (77% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
-  herta_ruanmei                n1: NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n2: NOT CLEARED (85% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n3: NOT CLEARED (33% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks]
+  elation                      n1: AV 317.9 (C2, game 1) [pearl.technique_target=yaoguang] | n2: AV 318.9 (C3, game 2) [pearl.technique_target=yaoguang] | n3: AV 395.8 (C3, game 2) [pearl.technique_target=sw]
+  elation_emc                  n1: AV 357.2 (C3, game 2) | n2: AV 395.5 (C3, game 2) | n3: AV 417.8 (C4, game 3)
+  herta_anaxa                  n1: NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks + policy=base] | n2: NOT CLEARED (71% of reported HP dealt, waves 1/2) 2 DOWNED [the_herta.aim=most-stacks + policy=base] | n3: NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED [the_herta.aim=most-stacks + policy=base]
+  herta_dhpt                   n1: AV 1580.4 (C15, game 14) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n2: NOT CLEARED (71% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n3: AV 1990.6 (C19, game 18) [the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve]
+  archer_fuxuan                n1: AV 677.9 (C6, game 5) | n2: NOT CLEARED (70% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (52% of reported HP dealt, waves 1/2) 4 DOWNED
+  archer_hyacine               n1: NOT CLEARED (33% of reported HP dealt, waves 0/2) 4 DOWNED | n2: NOT CLEARED (52% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED
+  archer_robin                 n1: NOT CLEARED (29% of reported HP dealt, waves 0/2) 4 DOWNED [policy=base] | n2: NOT CLEARED (42% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base] | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
+  archer_rmc                   n1: AV 323.4 (C2, game 1) [policy=n1_video] | n2: AV 323.4 (C2, game 1) [policy=n1_video] | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
+  phainon_dhpt_sunday_sparkle  n1: AV 731.7 (C6, game 5) [dhpt.technique_bondmate=phainon] | n2: AV 1446.1 (C13, game 12) [dhpt.technique_bondmate=phainon] | n3: AV 2498.5 (C24, game 23) [dhpt.technique_bondmate=phainon]
+  herta_herta                  n1: NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n2: NOT CLEARED (81% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n3: NOT CLEARED (83% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: NOT CLEARED (78% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+  archer_ruanmei               n1: NOT CLEARED (76% of reported HP dealt, waves 1/2) 4 DOWNED | n2: NOT CLEARED (46% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (47% of reported HP dealt, waves 1/2) 4 DOWNED
+  archer_bronya                n1: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED | n2: NOT CLEARED (47% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED
+  phainon_dhpt_sunday_bronya   n1: AV 1071.6 (C9, game 8) [dhpt.technique_bondmate=phainon] | n2: AV 2080.6 (C20, game 19) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (91% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
+  phainon_dhpt_sunday_ruanmei  n1: AV 1122.5 (C10, game 9) [dhpt.technique_bondmate=phainon] | n2: AV 1574.7 (C15, game 14) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (77% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
+  herta_ruanmei                n1: NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n2: NOT CLEARED (58% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n3: NOT CLEARED (33% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks]
 
 Rosters on current builds (best assignment of each roster):
-  13 cycles (cleared, 1 cycle(s) over 12; 36.0 AV short of 12)   (8+3+2; game 10-14 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation
+  11 cycles (full stars (<=12 cycles))                           (8+1+2; game 8-12 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation
+      P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+  12 cycles (full stars (<=12 cycles))                           (8+1+3; game 10-14 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation_emc
+      P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+  12 cycles (full stars (<=12 cycles))                           (9+1+2; game 9-13 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation
+      P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+  13 cycles (cleared, 1 cycle(s) over 12; 3.8 AV short of 12)    (9+1+3; game 11-15 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation_emc
+      P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+  17 cycles (cleared, 5 cycle(s) over 12; 305.8 AV short of 12)  (14+1+2; game 13-18 cycles)   n1 herta_dhpt, n2 archer_rmc, n3 elation
+      P(down) n1 34.4% | n2 20.0% | n3 0% -> P(no down) 52.5% (49.6%-55.3%)
+  18 cycles (cleared, 6 cycle(s) over 12; 327.8 AV short of 12)  (14+1+3; game 15-20 cycles)   n1 herta_dhpt, n2 archer_rmc, n3 elation_emc
+      P(down) n1 34.4% | n2 20.0% | n3 0% -> P(no down) 52.5% (49.6%-55.3%)
+  21 cycles (cleared, 9 cycle(s) over 12; 634.4 AV short of 12)  (5+14+2; game 18-22 cycles)   n1 archer_fuxuan, n2 phainon_dhpt_sunday_ruanmei, n3 elation
       P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  14 cycles (cleared, 2 cycle(s) over 12; 39.7 AV short of 12)   (8+3+3; game 12-16 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation_emc
+  22 cycles (cleared, 10 cycle(s) over 12; 656.4 AV short of 12) (5+14+3; game 20-24 cycles)   n1 archer_fuxuan, n2 phainon_dhpt_sunday_ruanmei, n3 elation_emc
       P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  14 cycles (cleared, 2 cycle(s) over 12; 78.0 AV short of 12)   (9+3+2; game 11-15 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  14 cycles (cleared, 2 cycle(s) over 12; 132.5 AV short of 12)  (8+4+2; game 11-15 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_robin, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  15 cycles (cleared, 3 cycle(s) over 12; 81.7 AV short of 12)   (9+3+3; game 13-17 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  15 cycles (cleared, 3 cycle(s) over 12; 136.9 AV short of 12)  (8+4+3; game 13-17 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_robin, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  15 cycles (cleared, 3 cycle(s) over 12; 173.2 AV short of 12)  (9+4+2; game 12-16 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_robin, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  16 cycles (cleared, 4 cycle(s) over 12; 177.0 AV short of 12)  (9+4+3; game 14-18 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_robin, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  16 cycles (cleared, 4 cycle(s) over 12; 322.4 AV short of 12)  (8+6+2; game 13-17 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_ruanmei, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  17 cycles (cleared, 5 cycle(s) over 12; 344.4 AV short of 12)  (8+6+3; game 15-19 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_ruanmei, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  18 cycles (cleared, 6 cycle(s) over 12; 413.3 AV short of 12)  (9+7+2; game 15-19 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_bronya, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  19 cycles (cleared, 7 cycle(s) over 12; 474.9 AV short of 12)  (8+9+2; game 16-20 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_hyacine, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
+  25 cycles (cleared, 13 cycle(s) over 12; 968.5 AV short of 12) (5+2+18; game 21-26 cycles)   n1 archer_fuxuan, n2 elation, n3 herta_dhpt
+      P(down) n1 0% | n2 0% | n3 0.1% -> P(no down) 100.0% (99.3%-100.0%)
+  25 cycles (cleared, 13 cycle(s) over 12; 982.2 AV short of 12) (5+2+18; game 22-27 cycles)   n1 archer_fuxuan, n2 elation_emc, n3 herta_dhpt
+      P(down) n1 0% | n2 0% | n3 0.1% -> P(no down) 100.0% (99.3%-100.0%)
+  26 cycles (cleared, 14 cycle(s) over 12; 1140.2 AV short of 12) (5+19+2; game 23-27 cycles)   n1 archer_fuxuan, n2 phainon_dhpt_sunday_bronya, n3 elation
+      P(down) n1 0% | n2 100% | n3 0% -> P(no down) 0% (0%-0.2%)
+  27 cycles (cleared, 15 cycle(s) over 12; 1162.3 AV short of 12) (5+19+3; game 25-29 cycles)   n1 archer_fuxuan, n2 phainon_dhpt_sunday_bronya, n3 elation_emc
+      P(down) n1 0% | n2 100% | n3 0% -> P(no down) 0% (0%-0.2%)
   not fieldable: elation + elation_emc + herta_anaxa: Yao Guang is in 2 teams of the roster (elation, elation_emc): a character can be fielded once
   not fieldable: elation + herta_anaxa + herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_dhpt): a character can be fielded once
   not fieldable: elation + herta_anaxa + archer_hyacine: Hyacine is in 2 teams of the roster (herta_anaxa, archer_hyacine): a character can be fielded once
@@ -181,26 +176,20 @@ Rosters on current builds (best assignment of each roster):
   not fieldable: elation + herta_anaxa + herta_herta_dhpt: The Herta is in 2 teams of the roster (herta_anaxa, herta_herta_dhpt): a character can be fielded once
   not fieldable: elation + herta_anaxa + herta_ruanmei: The Herta is in 2 teams of the roster (herta_anaxa, herta_ruanmei): a character can be fielded once
 
-(2) Proxy weights: 3267 probe builds in 57 s
-  chance search elation@n3 [pearl.technique_target=sparxie]: 4/100 -> 12/100 search seeds beat the default's 2 Cycles Used; 60 + 8 builds (search + revert, 1 reverted), 505 s
+(2) Proxy weights: 3163 probe builds in 196 s
+  chance search elation@n3 [pearl.technique_target=sparxie]: 4/100 -> 12/100 search seeds beat the default's 2 Cycles Used; 60 + 8 builds (search + revert, 1 reverted), 947 s
     elation/sparxie: Hands 22500→18423   [SPD 149.03 → 148.73]
     elation/pearl: Planar Sphere 23353→24372   [SPD 168.87 → 170.57]
-  chance search herta_anaxa@n2 [the_herta.aim=most-stacks + policy=sp_reserve]: 7/100 -> 7/100 search seeds beat the default's 22 Cycles Used; 60 + 6 builds (search + revert, 0 reverted), 150 s; step 2 build kept
-  chance search herta_dhpt@n3 [the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve]: 20/100 -> 31/100 search seeds beat the default's 20 Cycles Used; 60 + 2 builds (search + revert, 0 reverted), 254 s
+  chance search herta_dhpt@n3 [the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve]: 20/100 -> 31/100 search seeds beat the default's 20 Cycles Used; 60 + 2 builds (search + revert, 0 reverted), 613 s
     herta_dhpt/anaxa: Planar Sphere 6008→23353   [SPD 147.03 → 147.63]
-  chance search archer_rmc@n1 [policy=n1_video]: 95/100 -> 95/100 search seeds beat the default's 2 Cycles Used; 60 + 3 builds (search + revert, 0 reverted), 9 s; step 2 build kept
-  chance search archer_rmc@n2 [policy=n1_video]: 100/100 -> 100/100 search seeds beat the default's 4 Cycles Used; 60 + 4 builds (search + revert, 2 reverted), 10 s
-    archer_rmc/sparkle: Hands 24113→18809; Link Rope 31885→3279   [SPD 177.85 → 166.65]
+  chance search archer_rmc@n1 [policy=n1_video]: 95/100 -> 95/100 search seeds beat the default's 2 Cycles Used; 60 + 3 builds (search + revert, 0 reverted), 27 s; step 2 build kept
+  chance search archer_rmc@n2 [policy=n1_video]: 52/100 -> 52/100 search seeds beat the default's 2 Cycles Used; 60 + 1 builds (search + revert, 0 reverted), 28 s; step 2 build kept
   setting changed on the optimized builds: elation@n1 pearl.technique_target=yaoguang -> pearl.technique_target=sw
-  setting check on the optimized builds: elation@n2 x1 pick pearl.technique_target=yaoguang (relics searched for pearl.technique_target=yaoguang; AV 420.6 (C4, game 3)) vs the default pearl.technique_target=sw (relics searched for pearl.technique_target=sw; AV 431.0 (C4, game 3)): kept default; one attempt beats the default's 3 Cycles Used: pick 2/200 = 1.0% (95% 0.3%-3.6%; needs >= 20.0% at the low end), default 38/200 = 19.0%; pick - default -18.0% (95% -24.0% to -12.5%; needs > 0 at the low end); with 3 attempts 3.0% (default 46.9%), expected banked 2.97 cycles
-                                                    P(clear by game cycle k) per attempt: pick <=2: 1.0%, <=3: 100.0%; default <=2: 19.0%, <=3: 100.0%
+  setting check on the optimized builds: elation@n2 x1 pick pearl.technique_target=yaoguang (relics searched for pearl.technique_target=yaoguang; AV 288.3 (C2, game 1)) vs the default pearl.technique_target=sw (relics searched for pearl.technique_target=sw; AV 324.1 (C2, game 1)): kept default; one attempt beats the default's 1 Cycles Used: pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%), expected banked 1.00 cycles
+                                                    P(clear by game cycle k) per attempt: pick <=1: 50.0%, <=2: 91.0%, <=3: 92.5%, <=4: 93.0%, <=5: 93.5%, ... <=11: 99.5%; default <=1: 54.0%, <=2: 88.5%, <=3: 92.5%, <=7: 94.0%, <=8: 95.5%, ... <=11: 98.0%
+  setting changed on the optimized builds: elation@n2 pearl.technique_target=yaoguang -> pearl.technique_target=sw
   setting check on the optimized builds: elation@n3 x1 pick pearl.technique_target=sparxie (relics searched for pearl.technique_target=sparxie; AV 325.2 (C2, game 1)) vs the default pearl.technique_target=sw (relics searched for pearl.technique_target=sw; AV 380.0 (C3, game 2)): kept default; one attempt beats the default's 2 Cycles Used: pick 19/200 = 9.5% (95% 6.2%-14.4%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 9.5% (95% 5.7% to 14.4%; needs > 0 at the low end); with 3 attempts 25.9% (default 0.0%), expected banked 1.74 cycles
                                                     P(clear by game cycle k) per attempt: pick <=1: 9.5%, <=2: 99.5%, <=3: 100.0%; default <=2: 64.0%, <=3: 100.0%
-  setting check on the optimized builds: herta_anaxa@n2 x1 pick the_herta.aim=most-stacks + policy=sp_reserve (relics searched for the_herta.aim=most-stacks + policy=sp_reserve; AV 2290.8 (C22, game 21)) vs the default the_herta.aim=most-stacks + policy=base (relics searched for the_herta.aim=most-stacks + policy=base; AV 2321.5 (C23, game 22)): kept default; one attempt beats the default's 22 Cycles Used: pick 13/200 = 6.5% (95% 3.8%-10.8%; needs >= 20.0% at the low end), default 40/200 = 20.0%; pick - default -13.5% (95% -20.1% to -6.9%; needs > 0 at the low end); with 3 attempts 18.3% (default 48.8%), expected banked 21.82 cycles
-                                                        P(clear by game cycle k) per attempt: pick <=21: 6.5%, <=22: 56.0%, <=23: 84.5%, <=24: 86.5%; default <=20: 2.5%, <=21: 20.0%, <=22: 44.0%, <=23: 45.0%
-  setting changed on the optimized builds: herta_anaxa@n2 the_herta.aim=most-stacks + policy=sp_reserve -> the_herta.aim=most-stacks + policy=base
-  setting check on the optimized builds: herta_dhpt@n2 x1 pick the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve; AV 2000.0 (C20, game 19)) vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base; AV 2087.4 (C20, game 19)): kept default; one attempt beats the default's 19 Cycles Used: pick 24/200 = 12.0% (95% 8.2%-17.2%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 12.0% (95% 7.8% to 17.2%; needs > 0 at the low end); with 3 attempts 31.9% (default 0.0%), expected banked 18.55 cycles
-                                                       P(clear by game cycle k) per attempt: pick <=17: 5.0%, <=18: 12.0%, <=19: 86.5%, <=20: 97.0%, <=21: 100.0%; default <=19: 10.5%, <=20: 56.5%, <=21: 93.0%, <=22: 100.0%
   setting check on the optimized builds: herta_dhpt@n3 x1 pick the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve; AV 2040.4 (C19, game 18)) vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve; AV 2085.4 (C20, game 19)): kept default; one attempt beats the default's 19 Cycles Used: pick 29/200 = 14.5% (95% 10.3%-20.0%; needs >= 20.0% at the low end), default 4/200 = 2.0%; pick - default 12.5% (95% 7.3% to 18.2%; needs > 0 at the low end); with 3 attempts 37.5% (default 5.9%), expected banked 18.55 cycles
                                                        P(clear by game cycle k) per attempt: pick <=17: 3.0%, <=18: 14.5%, <=19: 24.0%, <=20: 26.5%; default <=18: 2.0%, <=19: 10.0%, <=20: 15.0%, <=21: 16.0%
   setting changed on the optimized builds: herta_dhpt@n3 the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve -> the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base
@@ -208,103 +197,111 @@ Rosters on current builds (best assignment of each roster):
                                                          P(clear by game cycle k) per attempt: pick <=2: 2.0%, <=3: 3.0%, <=4: 4.0%; default <=2: 0.5%, <=3: 23.5%, <=4: 29.5%, <=5: 31.5%, <=6: 32.0%
   setting check on the optimized builds: archer_rmc@n1 x1 pick policy=n1_video (relics searched for policy=n1_video; AV 304.7 (C2, game 1)) vs the default policy=base (relics searched for policy=base; AV 358.5 (C3, game 2)): passed; one attempt beats the default's 2 Cycles Used: pick 183/200 = 91.5% (95% 86.8%-94.6%; needs >= 20.0% at the low end), default 1/200 = 0.5%; pick - default 91.0% (95% 85.8% to 94.2%; needs > 0 at the low end); with 3 attempts 99.9% (default 1.5%), expected banked 1.00 cycles
                                                        P(clear by game cycle k) per attempt: pick <=1: 91.5%, <=2: 96.5%, <=3: 97.0%; default <=1: 0.5%, <=2: 85.5%, <=3: 97.0%, <=4: 98.5%, <=5: 99.5%, <=6: 100.0%
-  setting check on the optimized builds: archer_rmc@n2 x1 pick policy=n1_video (relics searched for policy=n1_video; AV 515.8 (C4, game 3)) vs the default policy=base (relics searched for policy=base; AV 551.3 (C5, game 4)): passed; one attempt beats the default's 4 Cycles Used: pick 200/200 = 100.0% (95% 98.1%-100.0%; needs >= 20.0% at the low end), default 26/200 = 13.0%; pick - default 87.0% (95% 81.3% to 91.0%; needs > 0 at the low end); with 3 attempts 100.0% (default 34.1%), expected banked 2.90 cycles
-                                                       P(clear by game cycle k) per attempt: pick <=2: 10.5%, <=3: 100.0%; default <=3: 13.0%, <=4: 100.0%
+  setting check on the optimized builds: archer_rmc@n2 x1 pick policy=n1_video (relics searched for policy=base; AV 323.4 (C2, game 1)) vs the default policy=base (relics searched for policy=base; AV 420.2 (C3, game 2)): passed; one attempt beats the default's 2 Cycles Used: pick 113/200 = 56.5% (95% 49.6%-63.2%; needs >= 20.0% at the low end), default 7/200 = 3.5%; pick - default 53.0% (95% 45.2% to 59.9%; needs > 0 at the low end); with 3 attempts 91.8% (default 10.1%), expected banked 1.08 cycles
+                                                       P(clear by game cycle k) per attempt: pick <=1: 56.5%; default <=1: 3.5%, <=2: 23.0%
   setting check on the optimized builds: archer_rmc@n3 x1 pick policy=n1_video (relics searched for policy=n1_video; NOT CLEARED (89% of reported HP dealt, waves 1/2) 4 DOWNED) vs the default policy=base (relics searched for policy=base; NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED): kept default; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%)
                                                        P(clear by game cycle k) per attempt: pick never clears; default never clears
+  setting check on the optimized builds: herta_herta_dhpt@n2 x1 pick the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta; NOT CLEARED (72% of reported HP dealt, waves 1/2) 4 DOWNED) vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta; NOT CLEARED (71% of reported HP dealt, waves 1/2) 4 DOWNED): kept default; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%)
+                                                             P(clear by game cycle k) per attempt: pick never clears; default never clears
   setting check on the optimized builds: herta_herta_dhpt@n3 x1 pick the_herta.aim=most-stacks + dhpt.technique_bondmate=herta (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=herta; NOT CLEARED (95% of reported HP dealt, waves 1/2) 4 DOWNED) vs the default the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta (relics searched for the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta; NOT CLEARED (88% of reported HP dealt, waves 1/2) 4 DOWNED): kept default; one attempt beats the default (no clear): pick 0/200 = 0.0% (95% 0.0%-1.9%; needs >= 20.0% at the low end), default 0/200 = 0.0%; pick - default 0.0% (95% -1.9% to 1.9%; needs > 0 at the low end); with 3 attempts 0.0% (default 0.0%)
                                                              P(clear by game cycle k) per attempt: pick never clears; default never clears
-    searched 63 team x node entries in 1314 s (9914 team builds simulated so far, SPD floor on)
+    searched 61 team x node entries in 2353 s (8892 team builds simulated so far, SPD floor on)
 
 Each team x node optimized on its own (whole account available; a current-roster team leaves its roster-mates' relics; current -> optimized [setting]):
-  elation                      n1: AV 331.0 (C3, game 2) -> AV 263.8 (C2, game 1) [pearl.technique_target=sw] | n2: AV 436.3 (C4, game 3) -> AV 431.0 (C4, game 3) [pearl.technique_target=sw] | n3: AV 395.8 (C3, game 2) -> AV 380.0 (C3, game 2) [pearl.technique_target=sw]
-  elation_emc                  n1: AV 357.2 (C3, game 2) -> AV 350.5 (C3, game 2) | n2: AV 554.8 (C5, game 4) -> AV 523.1 (C4, game 3) | n3: AV 417.8 (C4, game 3) -> AV 397.8 (C3, game 2)
-  herta_anaxa                  n1: NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 2683.4 (C26, game 25) 1 DOWNED [the_herta.aim=most-stacks + policy=base] | n2: NOT CLEARED (65% of reported HP dealt, waves 1/2) 2 DOWNED -> AV 2321.5 (C23, game 22) [the_herta.aim=most-stacks + policy=base] | n3: NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED -> AV 2005.0 (C19, game 18) [the_herta.aim=most-stacks + policy=base]
-  herta_dhpt                   n1: AV 1580.4 (C15, game 14) -> AV 1365.7 (C13, game 12) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n2: AV 2204.2 (C21, game 20) -> AV 2087.4 (C20, game 19) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n3: NOT CLEARED (82% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 2085.4 (C20, game 19) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base]
-  archer_fuxuan                n1: AV 677.9 (C6, game 5) -> AV 595.6 (C5, game 4) | n2: AV 1097.4 (C10, game 9) -> AV 972.5 (C9, game 8) | n3: NOT CLEARED (52% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (85% of reported HP dealt, waves 1/2) 3 DOWNED
-  archer_hyacine               n1: NOT CLEARED (33% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 629.6 (C6, game 5) | n2: AV 1021.6 (C10, game 9) -> AV 930.7 (C9, game 8) | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 1397.1 (C13, game 12)
-  archer_robin                 n1: NOT CLEARED (29% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base] | n2: AV 575.6 (C5, game 4) -> AV 512.3 (C4, game 3) [policy=base] | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
-  archer_rmc                   n1: AV 323.4 (C2, game 1) -> AV 304.7 (C2, game 1) [policy=n1_video] | n2: AV 515.8 (C4, game 3) -> AV 515.8 (C4, game 3) [policy=n1_video] | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
-  phainon_dhpt_sunday_sparkle  n1: AV 731.7 (C6, game 5) -> AV 693.5 (C5, game 4) [dhpt.technique_bondmate=phainon] | n2: AV 1336.9 (C13, game 12) -> AV 1229.0 (C11, game 10) [dhpt.technique_bondmate=phainon] | n3: AV 2498.5 (C24, game 23) -> AV 2323.2 (C22, game 21) [dhpt.technique_bondmate=phainon]
-  herta_herta                  n1: NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 1957.9 (C19, game 18) [the_herta.aim=most-stacks] | n2: NOT CLEARED (87% of reported HP dealt, waves 1/2) -> AV 2990.7 (C29, game 28) [the_herta.aim=most-stacks] | n3: NOT CLEARED (83% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 2444.0 (C24, game 23) [the_herta.aim=most-stacks]
-  herta_herta_dhpt             n1: NOT CLEARED (78% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 1861.7 (C18, game 17) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: NOT CLEARED (95% of reported HP dealt, waves 1/2) -> AV 2758.3 (C27, game 26) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (88% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
-  archer_ruanmei               n1: NOT CLEARED (76% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (99% of reported HP dealt, waves 1/2) 4 DOWNED | n2: AV 842.1 (C7, game 6) -> AV 671.9 (C5, game 4) | n3: NOT CLEARED (47% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (48% of reported HP dealt, waves 1/2) 4 DOWNED
-  archer_bronya                n1: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (90% of reported HP dealt, waves 1/2) 4 DOWNED | n2: AV 888.9 (C8, game 7) -> AV 801.9 (C7, game 6) | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED
-  phainon_dhpt_sunday_bronya   n1: AV 1071.6 (C9, game 8) -> AV 840.6 (C7, game 6) [dhpt.technique_bondmate=phainon] | n2: AV 1900.5 (C18, game 17) -> AV 1733.8 (C17, game 16) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (91% of reported HP dealt, waves 1/2) -> NOT CLEARED (98% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
-  phainon_dhpt_sunday_ruanmei  n1: AV 1122.5 (C10, game 9) -> AV 1097.2 (C10, game 9) [dhpt.technique_bondmate=phainon] | n2: AV 2139.7 (C21, game 20) -> AV 1986.1 (C18, game 17) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (77% of reported HP dealt, waves 1/2) -> NOT CLEARED (99% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
-  herta_ruanmei                n1: NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n2: NOT CLEARED (85% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (99% of reported HP dealt, waves 1/2) 1 DOWNED [the_herta.aim=most-stacks] | n3: NOT CLEARED (33% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (42% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks]
+  elation                      n1: AV 331.0 (C3, game 2) -> AV 263.8 (C2, game 1) [pearl.technique_target=sw] | n2: AV 831.5 (C8, game 7) 1 DOWNED -> AV 324.1 (C2, game 1) [pearl.technique_target=sw] | n3: AV 395.8 (C3, game 2) -> AV 380.0 (C3, game 2) [pearl.technique_target=sw]
+  elation_emc                  n1: AV 357.2 (C3, game 2) -> AV 350.5 (C3, game 2) | n2: AV 395.5 (C3, game 2) -> AV 328.6 (C2, game 1) | n3: AV 417.8 (C4, game 3) -> AV 397.8 (C3, game 2)
+  herta_anaxa                  n1: NOT CLEARED (48% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 2683.4 (C26, game 25) 1 DOWNED [the_herta.aim=most-stacks + policy=base] | n2: NOT CLEARED (71% of reported HP dealt, waves 1/2) 2 DOWNED -> NOT CLEARED (75% of reported HP dealt, waves 1/2) 2 DOWNED [the_herta.aim=most-stacks + policy=base] | n3: NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED -> AV 2005.0 (C19, game 18) [the_herta.aim=most-stacks + policy=base]
+  herta_dhpt                   n1: AV 1580.4 (C15, game 14) -> AV 1365.7 (C13, game 12) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n2: NOT CLEARED (71% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 1078.8 (C10, game 9) 2 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] | n3: NOT CLEARED (82% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 2085.4 (C20, game 19) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base]
+  archer_fuxuan                n1: AV 677.9 (C6, game 5) -> AV 595.6 (C5, game 4) | n2: NOT CLEARED (70% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 807.5 (C7, game 6) 1 DOWNED | n3: NOT CLEARED (52% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (85% of reported HP dealt, waves 1/2) 3 DOWNED
+  archer_hyacine               n1: NOT CLEARED (33% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 629.6 (C6, game 5) | n2: NOT CLEARED (52% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (64% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 1397.1 (C13, game 12)
+  archer_robin                 n1: NOT CLEARED (29% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base] | n2: NOT CLEARED (42% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (66% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base] | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
+  archer_rmc                   n1: AV 323.4 (C2, game 1) -> AV 304.7 (C2, game 1) [policy=n1_video] | n2: AV 323.4 (C2, game 1) -> AV 323.4 (C2, game 1) [policy=n1_video] | n3: NOT CLEARED (59% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED [policy=base]
+  phainon_dhpt_sunday_sparkle  n1: AV 731.7 (C6, game 5) -> AV 693.5 (C5, game 4) [dhpt.technique_bondmate=phainon] | n2: AV 1446.1 (C13, game 12) -> AV 1285.1 (C12, game 11) [dhpt.technique_bondmate=phainon] | n3: AV 2498.5 (C24, game 23) -> AV 2323.2 (C22, game 21) [dhpt.technique_bondmate=phainon]
+  herta_herta                  n1: NOT CLEARED (53% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 1957.9 (C19, game 18) [the_herta.aim=most-stacks] | n2: NOT CLEARED (81% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (81% of reported HP dealt, waves 1/2) 2 DOWNED [the_herta.aim=most-stacks] | n3: NOT CLEARED (83% of reported HP dealt, waves 1/2) 4 DOWNED -> AV 2444.0 (C24, game 23) [the_herta.aim=most-stacks]
+  herta_herta_dhpt             n1: NOT CLEARED (78% of reported HP dealt, waves 0/2) 4 DOWNED -> AV 1861.7 (C18, game 17) [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n2: NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (71% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta] | n3: NOT CLEARED (53% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (88% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta]
+  archer_ruanmei               n1: NOT CLEARED (76% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (99% of reported HP dealt, waves 1/2) 4 DOWNED | n2: NOT CLEARED (46% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (69% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (47% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (48% of reported HP dealt, waves 1/2) 4 DOWNED
+  archer_bronya                n1: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (90% of reported HP dealt, waves 1/2) 4 DOWNED | n2: NOT CLEARED (47% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (65% of reported HP dealt, waves 1/2) 4 DOWNED | n3: NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (49% of reported HP dealt, waves 1/2) 4 DOWNED
+  phainon_dhpt_sunday_bronya   n1: AV 1071.6 (C9, game 8) -> AV 840.6 (C7, game 6) [dhpt.technique_bondmate=phainon] | n2: AV 2080.6 (C20, game 19) -> AV 1558.0 (C15, game 14) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (91% of reported HP dealt, waves 1/2) -> NOT CLEARED (98% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
+  phainon_dhpt_sunday_ruanmei  n1: AV 1122.5 (C10, game 9) -> AV 1097.2 (C10, game 9) [dhpt.technique_bondmate=phainon] | n2: AV 1574.7 (C15, game 14) -> AV 1569.8 (C14, game 13) [dhpt.technique_bondmate=phainon] | n3: NOT CLEARED (77% of reported HP dealt, waves 1/2) -> NOT CLEARED (99% of reported HP dealt, waves 1/2) [dhpt.technique_bondmate=phainon]
+  herta_ruanmei                n1: NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (50% of reported HP dealt, waves 0/2) 4 DOWNED [the_herta.aim=most-stacks] | n2: NOT CLEARED (58% of reported HP dealt, waves 0/2) 4 DOWNED -> NOT CLEARED (37% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks] | n3: NOT CLEARED (33% of reported HP dealt, waves 1/2) 4 DOWNED -> NOT CLEARED (42% of reported HP dealt, waves 1/2) 4 DOWNED [the_herta.aim=most-stacks]
 
 Rosters on team-by-team optimized builds (optimistic: two teams may want the same relic; best assignment of each):
-  11 cycles (full stars (<=12 cycles))                           (6+3+2; game 8-12 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_robin, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  11 cycles (full stars (<=12 cycles))                           (6+3+2; game 8-12 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  11 cycles (full stars (<=12 cycles))                           (6+3+2; game 9-13 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_robin, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  11 cycles (full stars (<=12 cycles))                           (6+3+2; game 9-13 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  12 cycles (full stars (<=12 cycles))                           (6+4+2; game 9-13 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_ruanmei, n3 elation
-      P(down) n1 0% | n2 39.6% | n3 0% -> P(no down) 60.3% (58.0%-62.5%)
-  12 cycles (full stars (<=12 cycles))                           (6+4+2; game 10-14 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_ruanmei, n3 elation_emc
-      P(down) n1 0% | n2 39.6% | n3 0% -> P(no down) 60.3% (58.0%-62.5%)
-  14 cycles (cleared, 2 cycle(s) over 12; 80.3 AV short of 12)   (9+3+2; game 11-15 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_robin, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  14 cycles (cleared, 2 cycle(s) over 12; 49.6 AV short of 12)   (9+3+2; game 11-15 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  14 cycles (cleared, 2 cycle(s) over 12; 86.6 AV short of 12)   (9+3+2; game 12-16 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_robin, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  14 cycles (cleared, 2 cycle(s) over 12; 49.6 AV short of 12)   (9+3+2; game 12-16 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  16 cycles (cleared, 4 cycle(s) over 12; 161.4 AV short of 12)  (6+8+2; game 13-17 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_hyacine, n3 elation
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  16 cycles (cleared, 4 cycle(s) over 12; 167.7 AV short of 12)  (6+8+2; game 14-18 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_hyacine, n3 elation_emc
-      P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
+  9 cycles (full stars (<=12 cycles))                            (6+1+2; game 6-10 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation
+      P(down) n1 0% | n2 31.0% | n3 0% -> P(no down) 69.0% (66.7%-71.0%)
+  9 cycles (full stars (<=12 cycles))                            (6+1+2; game 7-11 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_rmc, n3 elation_emc
+      P(down) n1 0% | n2 31.0% | n3 0% -> P(no down) 69.0% (66.7%-71.0%)
+  12 cycles (full stars (<=12 cycles))                           (9+1+2; game 9-13 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation
+      P(down) n1 0% | n2 31.0% | n3 0% -> P(no down) 69.0% (66.7%-71.0%)
+  12 cycles (full stars (<=12 cycles))                           (9+1+2; game 10-14 cycles)   n1 phainon_dhpt_sunday_ruanmei, n2 archer_rmc, n3 elation_emc
+      P(down) n1 0% | n2 31.0% | n3 0% -> P(no down) 69.0% (66.7%-71.0%)
+  12 cycles (full stars (<=12 cycles), 2 downed)                 (1+9+2; game 8-13 cycles)   n1 archer_rmc, n2 herta_dhpt, n3 elation
+      P(down) n1 4.2% | n2 100% (EV 2 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  12 cycles (full stars (<=12 cycles), 2 downed)                 (1+9+2; game 9-14 cycles)   n1 archer_rmc, n2 herta_dhpt, n3 elation_emc
+      P(down) n1 4.2% | n2 100% (EV 2 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  14 cycles (cleared, 2 cycle(s) over 12, 1 downed; 94.9 AV short of 12) (6+6+2; game 11-15 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_fuxuan, n3 elation
+      P(down) n1 0% | n2 100% (EV 1 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  14 cycles (cleared, 2 cycle(s) over 12, 1 downed; 94.9 AV short of 12) (6+6+2; game 12-16 cycles)   n1 phainon_dhpt_sunday_bronya, n2 archer_fuxuan, n3 elation_emc
+      P(down) n1 0% | n2 100% (EV 1 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  15 cycles (cleared, 3 cycle(s) over 12, 2 downed; 84.3 AV short of 12) (4+9+2; game 11-16 cycles)   n1 archer_fuxuan, n2 herta_dhpt, n3 elation
+      P(down) n1 0% | n2 100% (EV 2 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  15 cycles (cleared, 3 cycle(s) over 12, 2 downed; 84.3 AV short of 12) (4+9+2; game 12-17 cycles)   n1 archer_fuxuan, n2 herta_dhpt, n3 elation_emc
+      P(down) n1 0% | n2 100% (EV 2 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  16 cycles (cleared, 4 cycle(s) over 12, 2 downed; 108.5 AV short of 12) (5+9+2; game 12-17 cycles)   n1 archer_hyacine, n2 herta_dhpt, n3 elation
+      P(down) n1 6.8% | n2 100% (EV 2 down) | n3 0% -> P(no down) 0% (0%-0.2%)
+  16 cycles (cleared, 4 cycle(s) over 12, 2 downed; 108.5 AV short of 12) (5+9+2; game 13-18 cycles)   n1 archer_hyacine, n2 herta_dhpt, n3 elation_emc
+      P(down) n1 6.8% | n2 100% (EV 2 down) | n3 0% -> P(no down) 0% (0%-0.2%)
 
 (3) Joint re-optimization of 4 rosters (relics exclusive inside each roster), SPD floor, then phase B without it
-  WARNING phainon_dhpt_sunday_bronya / archer_robin / elation: archer_robin/sparkle starts the joint search below the account's SPD (166.65 -> 165.49); its floor is the start's
-  WARNING phainon_dhpt_sunday_bronya / archer_robin / elation: elation/yaoguang starts the joint search below the account's SPD (199.87 -> 198.47); its floor is the start's
-  WARNING phainon_dhpt_sunday_bronya / archer_robin / elation_emc: archer_robin/sparkle starts the joint search below the account's SPD (166.65 -> 165.49); its floor is the start's
-  WARNING phainon_dhpt_sunday_bronya / archer_robin / elation_emc: elation_emc/yaoguang starts the joint search below the account's SPD (199.87 -> 196.17); its floor is the start's
-    69 s
-sim cache: 0 hits (0 re-checked), 915 simulated
+  WARNING phainon_dhpt_sunday_bronya / archer_rmc / elation: archer_rmc/sparkle starts the joint search below the account's SPD (166.65 -> 163.79); its floor is the start's
+  WARNING phainon_dhpt_sunday_bronya / archer_rmc / elation_emc: archer_rmc/sparkle starts the joint search below the account's SPD (166.65 -> 163.79); its floor is the start's
+  WARNING phainon_dhpt_sunday_ruanmei / archer_rmc / elation: archer_rmc/sparkle starts the joint search below the account's SPD (166.65 -> 163.79); its floor is the start's
+    122 s
+sim cache: 0 hits (0 re-checked), 545 simulated
 
-(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (32 s)
+(5) Benefit check: enemy Max HP x 0.96 / 0.98 / 1 / 1.02 / 1.04; a move stays only if its mean gain > 2 x SE over the paired scales (--noise-k, user 2026-12-06) and >= 1.0% on average (51 s)
 
 ==============================================================================================================
 Roster node 1: archer_fuxuan, node 2: elation [pearl.technique_target=sw], node 3: herta_anaxa [the_herta.aim=most-stacks + policy=base]
 ==============================================================================================================
                                  node 1: archer_fuxuan    node 2: elation          node 3: herta_anaxa     
-  current builds                 AV 677.9 (C6, game 5)    AV 436.3 (C4, game 3)    NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED total X cycles (failed)
-  merged team-by-team optima     AV 595.6 (C5, game 4)    AV 431.0 (C4, game 3)    AV 2005.0 (C19, game 18) total 25 cycles (cleared, 13 cycle(s) over 12; 1010.5 AV short of 12)
-  joint, SPD floor (recommended) AV 677.9 (C6, game 5)    AV 436.3 (C4, game 3)    NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED total X cycles (failed)
-  + SPD-lowering moves           AV 595.6 (C5, game 4)    AV 431.0 (C4, game 3)    AV 2005.0 (C19, game 18) total 25 cycles (cleared, 13 cycle(s) over 12; 1010.5 AV short of 12)
+  current builds                 AV 677.9 (C6, game 5)    AV 831.5 (C8, game 7) 1 DOWNED NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED total X cycles (failed)
+  merged team-by-team optima     AV 595.6 (C5, game 4)    AV 324.1 (C2, game 1)    AV 2005.0 (C19, game 18) total 23 cycles (cleared, 11 cycle(s) over 12; 905.4 AV short of 12)
+  joint, SPD floor (recommended) AV 677.9 (C6, game 5)    AV 831.5 (C8, game 7) 1 DOWNED NOT CLEARED (92% of reported HP dealt, waves 1/2) 2 DOWNED total X cycles (failed)
+  + SPD-lowering moves           AV 595.6 (C5, game 4)    AV 282.3 (C2, game 1)    AV 2005.0 (C19, game 18) total 23 cycles (cleared, 11 cycle(s) over 12; 862.8 AV short of 12)
   error bars: current game Infinity-Infinity cycles; recommended game Infinity-Infinity cycles
   build verdict: no change (teams changed: none); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
-  down risk, recommended build (not priced): P(down) n1 0% | n2 0% | n3 100% (EV 2 down) -> P(no down) 0% (0%-0.2%)
+  down risk, recommended build (not priced): P(down) n1 0% | n2 16.6% (EV 1 down) | n3 100% (EV 2 down) -> P(no down) 0% (0%-0.2%)
     n1 0% (0/2000, 95% 0.0%-0.2%)
-    n2 0% (0/2000, 95% 0.0%-0.2%)
+    n2 16.6% (332/2000, 95% 15.0%-18.3%); top cause yaoguang: the-giver-master-of-legions-lance-of-fury-4014020 skill03 (cycle 6, wave 2: 4.6% of replays); the EV run itself ends with 1 downed
     n3 100% (2000/2000, 95% 99.8%-100%); top cause anaxa: alloy-mechatron-king-pom-pom-5014020 skill06 (cycle 10, wave 2: 12.8% of replays); the EV run itself ends with 2 downed
-  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=4: 32.0%, <=5: 77.5%, <=6: 100.0% | n2 <=3: 100.0% | n3 never clears
+  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=4: 32.0%, <=5: 77.5%, <=6: 100.0% | n2 <=1: 53.0%, <=2: 82.5%, <=3: 84.5%, <=5: 85.0%, <=8: 88.0%, ... <=13: 97.5% | n3 never clears
   search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster minus cost lost per HP scale; 45 builds):
-  DROPPED  herta_anaxa/anaxa Body 22875→14360: mean -5.11%, per scale -10,129 / 62.3 / 16.1 / -20,128 / -40,118
-  DROPPED  archer_fuxuan/rin Feet 8139→18471: mean -0.55%, per scale -10,033 / -10,088 / 10,082 / 0.0 / -0.0
-  DROPPED  archer_fuxuan/rin Body 22906→25122: mean 1.11%, per scale 10,033 / 9,971 / 0.0 / -0.0 / 0.0
-  DROPPED  elation/pearl Planar Sphere 23353→27295: mean 1.13%, per scale 9,950 / 10,009 / 111 / 111 / 8.4
-  DROPPED  herta_anaxa/hyacine Hands 16447→16534: mean 16.84%, per scale 221,760 / 10,104 / 30,163 / 10,117 / 20,029
-  DROPPED  herta_anaxa/anaxa Hands 14577→31653: mean -1.41%, per scale -211,707 / 30.8 / -10,024 / -89.5 / 193,292
-  DROPPED  herta_anaxa/hyacine Feet 25752→12191: mean 24.99%, per scale 20,245 / 10,142 / 96.7 / 205,580 / -2,196
-  DROPPED  herta_anaxa/hyacine Link Rope 27793→25705: mean 11.81%, per scale 197,304 / 197,879 / 191,169 / -183,332 / 313
+Benefit check (each move undone; roster minus cost lost per HP scale; 78 builds):
+  DROPPED  herta_anaxa/anaxa Body 22875→14360: mean -5.33%, per scale -10,129 / 62.3 / 16.1 / -19,514 / -40,309
+  DROPPED  elation/sparxie Feet 18689→24723: mean -1.29%, per scale -13.2 / 15.0 / 56.8 / -10,095 / 0.1
+  DROPPED  archer_fuxuan/rin Feet 8139→18471: mean -0.51%, per scale -10,033 / -10,088 / 10,588 / 0.0 / -0.0
+  DROPPED  elation/sparxie Link Rope 25608→28399: mean 0.00%, per scale -0.0 / 0.0 / 28.7 / 0.0 / 0.0
+  DROPPED  elation/sparxie Head 21401→21586: mean -0.01%, per scale 21.2 / -15.0 / -43.7 / -40.3 / -0.0
+  DROPPED  archer_fuxuan/rin Body 22906→25122: mean 1.10%, per scale 10,033 / 9,971 / 0.0 / -0.0 / 0.0
+  DROPPED  herta_anaxa/hyacine Hands 16447→16534: mean 17.96%, per scale 241,701 / 10,104 / 29,654 / 10,117 / 20,162
+  DROPPED  herta_anaxa/anaxa Hands 14577→31653: mean -1.87%, per scale -231,648 / 30.8 / -9,923 / -176 / 203,359
+  DROPPED  herta_anaxa/hyacine Feet 25752→12191: mean 30.45%, per scale 20,245 / 10,142 / 503 / 225,158 / -2,196
+  DROPPED  herta_anaxa/hyacine Link Rope 27793→25705: mean 9.76%, per scale 217,244 / 217,879 / 210,661 / -202,824 / 313
+  DROPPED  elation/sw Hands 19296→22154: mean 0.42%, per scale 2,507 / 2,507 / 2,507 / 10.0 / 0.9
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
    +0.00%  archer_fuxuan/fuxuan: Body: 13045 -> 13072 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
            archer_fuxuan/fuxuan Body 13045→13072   [archer_fuxuan/fuxuan SPD 137.9→138.5]
-   +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sparxie Feet 18689→18578
-   +0.00%  elation/sw: Hands: 19296 -> 22154 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sw Hands 19296→22154   [elation/sw SPD 196.0→203.2]
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_fuxuan/fuxuan Body 13072→13045; elation/sparxie Feet 18578→18689; elation/sw Hands 22154→19296
+   +0.00%  elation/sparxie: Head: 21401 -> 26967 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Head 21401→26967
+   +0.00%  elation/sparxie: Feet: 18689 -> 24723 (Diviner of Distant Reach)   [below 0.5%]
+           elation/sparxie Feet 18689→24723
+   +0.00%  elation/sparxie: Link Rope: 25608 -> 28399 (Tengoku@Livestream)   [below 0.5%]
+           elation/sparxie Link Rope 25608→28399
+   +0.03%  elation/sparxie: Head: 26967 -> 21586 (Diviner of Distant Reach)   [below 0.5%]
+           elation/sparxie Head 26967→21586   [elation/sparxie SPD 146.1→150.6]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): archer_fuxuan/fuxuan Body 13072→13045
 
 Recommended relics (* = changed from the account now):
   archer_fuxuan/archer (Archer) — unchanged
@@ -324,7 +321,8 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
   archer_fuxuan/rin: Body 22906→25122; Feet 8139→18471   [SPD 150.33 → 156.45]
-  elation/pearl: Planar Sphere 23353→27295   [SPD 168.87 → 173.47]
+  elation/sparxie: Head 21401→21586; Feet 18689→24723; Link Rope 25608→28399   [SPD 146.13 → 150.55]
+  elation/sw: Hands 19296→22154   [SPD 196.03 → 203.23]
   herta_anaxa/anaxa: Hands 14577→31653; Body 22875→14360   [SPD 147.03 → 149.93]
   herta_anaxa/hyacine: Hands 16447→16534; Feet 25752→12191; Link Rope 27793→25705   [SPD 166.53 → 189.53]
 
@@ -332,74 +330,74 @@ Flags:
   - (none)
 
 ==============================================================================================================
-Roster node 1: phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon], node 2: archer_robin [policy=base], node 3: elation [pearl.technique_target=sw]
+Roster node 1: phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon], node 2: archer_rmc [policy=n1_video], node 3: elation [pearl.technique_target=sw]
 ==============================================================================================================
-                                 node 1: phainon_dhpt_sunday_bronya node 2: archer_robin     node 3: elation         
-  current builds                 AV 1071.6 (C9, game 8)   AV 575.6 (C5, game 4)    AV 395.8 (C3, game 2)    total 14 cycles (cleared, 2 cycle(s) over 12; 132.5 AV short of 12)
-  merged team-by-team optima     AV 840.6 (C7, game 6)    AV 525.3 (C5, game 4)    AV 476.8 (C4, game 3)    total 13 cycles (cleared, 1 cycle(s) over 12; 0.0 AV short of 12)
-  joint, SPD floor (recommended) AV 840.6 (C7, game 6)    AV 583.8 (C5, game 4)    AV 395.8 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
-  + SPD-lowering moves           AV 840.6 (C7, game 6)    AV 520.4 (C4, game 3)    AV 381.1 (C3, game 2)    total 11 cycles (full stars (<=12 cycles))
-  error bars: current game 11-15 cycles; recommended game 9-13 cycles
-  build verdict: RECOMMEND: gain 2 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: phainon_dhpt_sunday_bronya, archer_robin, elation)
-  down risk, recommended build (not priced): P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
+  node 2 plays policy n1_video: Rin Basic only; one Sparkle Ultimate in wave 1 inside Archer's circuit, the other Ultimates held for wave 2 (RMC's at Mem's Charge >= 60); Archer ends his chain when Mem is ready
+                                 node 1: phainon_dhpt_sunday_bronya node 2: archer_rmc       node 3: elation         
+  current builds                 AV 1071.6 (C9, game 8)   AV 323.4 (C2, game 1)    AV 395.8 (C3, game 2)    total 11 cycles (full stars (<=12 cycles))
+  merged team-by-team optima     AV 840.6 (C7, game 6)    AV 328.6 (C2, game 1)    AV 380.0 (C3, game 2)    total 9 cycles (full stars (<=12 cycles))
+  joint, SPD floor (recommended) AV 840.6 (C7, game 6)    AV 328.6 (C2, game 1)    AV 395.8 (C3, game 2)    total 9 cycles (full stars (<=12 cycles))
+  + SPD-lowering moves           AV 840.6 (C7, game 6)    AV 321.4 (C2, game 1)    AV 380.4 (C3, game 2)    total 9 cycles (full stars (<=12 cycles))
+  error bars: current game 8-12 cycles; recommended game 6-10 cycles
+  build verdict: RECOMMEND: gain 2 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: phainon_dhpt_sunday_bronya, archer_rmc); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
+  down risk, recommended build (not priced): P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
     n1 0% (0/2000, 95% 0.0%-0.2%)
-    n2 0% (0/2000, 95% 0.0%-0.2%)
+    n2 20.0% (399/2000, 95% 18.3%-21.8%); top cause archer: savage-god-mad-king-incarnation-of-strife-4014012 skill05 (cycle 1, wave 2: 4.2% of replays)
     n3 0% (0/2000, 95% 0.0%-0.2%)
-  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=6: 18.0%, <=7: 57.0%, <=8: 94.0%, <=9: 100.0% | n2 <=3: 4.0%, <=4: 76.0%, <=5: 100.0% | n3 <=2: 81.5%, <=3: 100.0%
-  relic conflicts resolved at the joint start: archer_robin/rin Planar Sphere wanted 15171, got 23413; archer_robin/sparkle Head wanted 3342, got 13235; elation/sparxie Body wanted 18977, got 4911; elation/sparxie Link Rope wanted 9891, got 3655; elation/sparxie Planar Sphere wanted 10697, got 23653; elation/yaoguang Hands wanted 24113, got 31653
-  search: 287 builds (converged, 3 passes), phase B 150 builds (budget)
+  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=6: 18.0%, <=7: 57.0%, <=8: 94.0%, <=9: 100.0% | n2 <=1: 41.5% | n3 <=2: 81.5%, <=3: 100.0%
+  relic conflicts resolved at the joint start: elation/sparxie Link Rope wanted 9891, got 4537; elation/sparxie Planar Sphere wanted 10697, got 23653; archer_rmc/sparkle Head wanted 3342, got 13235
+  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster minus cost lost per HP scale; 134 builds):
-  KEPT     phainon_dhpt_sunday_bronya/bronya Link Rope -→20913: mean 38.36%, per scale 33.1 / 71.5 / 11,272 / 18,843 / 20,117
-  KEPT     phainon_dhpt_sunday_bronya/sunday Head 11740→3342 + archer_robin/sparkle Head 3342→13235: mean 47.07%, per scale 103 / 10,121 / 20,291 / 8,912 / 20,129
-  DROPPED  elation/yaoguang Hands 24113→31653 + archer_robin/sparkle Hands 18809→24113: mean -23.52%, per scale -10,117 / 9,610 / 10.9 / -10,798 / -11,092
-  DROPPED  archer_robin/archer Hands 28979→28181: mean -2.44%, per scale -12.6 / -9,598 / 57.6 / 14.5 / 10,038
-  DROPPED  archer_robin/sparkle Planar Sphere 8321→8888: mean -6.29%, per scale -6.8 / -6.8 / 6.6 / -20.4 / -10,044
-  DROPPED  elation/sw Hands 19296→22154: mean 0.06%, per scale 32.8 / 2.0 / 2.0 / 2.0 / 2.0
-  DROPPED  elation/sparxie Link Rope 25608→3655: mean 0.02%, per scale 0.6 / 0.6 / 0.6 / 0.6 / 20.8
-  DROPPED  archer_robin/rin Head 8183→22056: mean 9.25%, per scale 0.0 / 10,142 / -13.4 / 0.0 / 40.8
-  DROPPED  archer_robin/archer Head 28959→28631: mean -9.73%, per scale 19.3 / -10,638 / -56.9 / 0.9 / -39.9
-  DROPPED  archer_robin/rin Feet 8139→18471: mean 6.99%, per scale -76.2 / 0.0 / 0.0 / 0.0 / 11,406
-  DROPPED  elation/sparxie Body 18977→22906 + archer_robin/rin Body 22906→18977: mean 0.70%, per scale -10,001 / -0.0 / 57.7 / 20,517 / -988
-  DROPPED  elation/sparxie Hands 22500→14577: mean -7.72%, per scale -0.0 / -0.0 / -0.0 / -9,109 / -48.7
-  DROPPED  elation/sparxie Head 21401→6192: mean -0.22%, per scale 0.3 / 0.3 / 0.3 / 0.3 / -358
-  DROPPED  elation/sparxie Feet 18689→8307: mean -0.00%, per scale -0.0 / -0.0 / -0.0 / 0.0 / -0.0
-  DROPPED  elation/yaoguang Planar Sphere 23653→27295: mean 0.05%, per scale 12.7 / 12.7 / 12.7 / 12.7 / 0.2
+Benefit check (each move undone; roster minus cost lost per HP scale; 64 builds):
+  KEPT     phainon_dhpt_sunday_bronya/bronya Link Rope -→20913: mean 3.79%, per scale 33.1 / 71.5 / 116 / 123 / 117
+  KEPT     phainon_dhpt_sunday_bronya/sunday Head 11740→3342 + archer_rmc/sparkle Head 3342→13235: mean 5.71%, per scale 108 / 117 / 151 / 109 / 132
+  DROPPED  elation/yaoguang Link Rope 23393→7871 + archer_rmc/rin Link Rope 7871→5993: mean -3980.66%, per scale -1.1 / 0.6 / 0.6 / 1.1 / -360,132
+  DROPPED  archer_rmc/rin Head 8183→6192: mean -0.09%, per scale 0.8 / 0.0 / 0.0 / 0.4 / -9.2
+  DROPPED  archer_rmc/rin Planar Sphere 23413→30108: mean 0.02%, per scale 1.4 / 0.0 / 0.0 / 0.8 / 0.0
+  DROPPED  elation/yaoguang Hands 24113→18809 + archer_rmc/sparkle Hands 18809→24113: mean 0.26%, per scale 4.6 / 4.8 / 6.2 / 46.0 / 7.0
+  DROPPED  elation/sw Hands 19296→22154: mean 0.07%, per scale 2.0 / 2.0 / 2.0 / 33.6 / 0.3
+  DROPPED  elation/sparxie Planar Sphere 27111→1189: mean 0.20%, per scale 0.4 / 0.4 / 0.4 / 0.1 / 16.9
+  DROPPED  elation/sparxie Link Rope 25608→4537: mean -0.17%, per scale 0.6 / 0.6 / 0.6 / -30.7 / -16.7
+  DROPPED  elation/yaoguang Planar Sphere 23653→27295: mean 0.43%, per scale 12.7 / 12.7 / 12.7 / 12.7 / 0.2
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +0.02%  phainon_dhpt_sunday_bronya/sunday: Hands: 5242 -> 10980 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/sunday Hands 5242→10980   [phainon_dhpt_sunday_bronya/sunday SPD 142.3→144.6]
+   +0.17%  phainon_dhpt_sunday_bronya/sunday: Hands: 5242 -> 31653 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           phainon_dhpt_sunday_bronya/sunday Hands 5242→31653   [phainon_dhpt_sunday_bronya/sunday SPD 142.3→145.5]
    +0.00%  phainon_dhpt_sunday_bronya/bronya: Head: 10972 -> 11740 (Sacerdos' Relived Ordeal)   [below 0.5%]
            phainon_dhpt_sunday_bronya/bronya Head 10972→11740
    +0.00%  phainon_dhpt_sunday_bronya/bronya: Hands: 10287 -> 11699 (Sacerdos' Relived Ordeal)   [below 0.5%]
            phainon_dhpt_sunday_bronya/bronya Hands 10287→11699
-   +0.13%  phainon_dhpt_sunday_bronya/bronya: Feet: 13379 -> 17911 (Diviner of Distant Reach)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/bronya Feet 13379→17911; elation/yaoguang Feet 17911→13379   [elation/yaoguang SPD 198.5→204.5]
    +0.00%  phainon_dhpt_sunday_bronya/bronya: Planar Sphere: 15171 -> 19606 (Giant Tree of Rapt Brooding)   [below 0.5%]
            phainon_dhpt_sunday_bronya/bronya Planar Sphere 15171→19606
-  +549.75%  archer_robin/rin: Head: 8183 -> 22056 (Diviner of Distant Reach)
-           archer_robin/rin Head 8183→22056   [archer_robin/rin SPD 150.6→151.9]
-   +1.04%  archer_robin/sparkle: Feet: 17245 -> 17911 (Diviner of Distant Reach)
-           archer_robin/sparkle Feet 17245→17911; phainon_dhpt_sunday_bronya/bronya Feet 17911→17245
-   +1.64%  elation/sparxie: Head: 21401 -> 2543 (Messenger Traversing Hackerspace)
-           elation/sparxie Head 21401→2543   [elation/sparxie SPD 165.1→170.3]
-   +0.00%  elation/sparxie: Hands: 22500 -> 18809 (Diviner of Distant Reach)   [below 0.5%]
-           elation/sparxie Hands 22500→18809   [elation/sparxie SPD 170.3→170.6]
-   +0.57%  elation/sparxie: Feet: 18689 -> 24723 (Diviner of Distant Reach)
-           elation/sparxie Feet 18689→24723   [elation/sparxie SPD 170.6→177.1]
-   +0.47%  elation/sparxie: 4-pc Eagle of Twilight Line   [below 0.5%]
-           elation/sparxie Head 2543→6192; elation/sparxie Hands 18809→14577; elation/sparxie Body 4911→22906; elation/sparxie Feet 24723→8307   [elation/sparxie SPD 177.1→166.8]
-   +0.81%  elation/yaoguang: Feet: 13379 -> 24723 (Diviner of Distant Reach)
-           elation/yaoguang Feet 13379→24723   [elation/yaoguang SPD 204.5→198.5]
-   +0.00%  phainon_dhpt_sunday_bronya/sunday: Feet: 10084 -> 17245 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/sunday Feet 10084→17245; phainon_dhpt_sunday_bronya/bronya Feet 17245→10084
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): phainon_dhpt_sunday_bronya/sunday Hands 10980→5242; phainon_dhpt_sunday_bronya/sunday Feet 17245→10084; phainon_dhpt_sunday_bronya/bronya Feet 10084→17245; phainon_dhpt_sunday_bronya/bronya Head 11740→10972; phainon_dhpt_sunday_bronya/bronya Hands 11699→10287; phainon_dhpt_sunday_bronya/bronya Feet 17245→13379; phainon_dhpt_sunday_bronya/bronya Planar Sphere 19606→15171; archer_robin/sparkle Feet 17911→17245; elation/sparxie Planar Sphere 23653→27111; elation/yaoguang Feet 24723→17911
+   +0.02%  elation/sparxie: Head: 21401 -> 2543 (Messenger Traversing Hackerspace)   [below 0.5%]
+           elation/sparxie Head 21401→2543   [elation/sparxie SPD 163.4→168.6]
+   +0.00%  elation/sparxie: Hands: 22500 -> 26104 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
+           elation/sparxie Hands 22500→26104   [elation/sparxie SPD 168.6→168.9]
+   +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Feet 18689→18578
+   +0.00%  elation/yaoguang: Feet: 17911 -> 24723 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Feet 17911→24723
+   +0.06%  elation/yaoguang: Link Rope: 23393 -> 7871 (Giant Tree of Rapt Brooding)   [below 0.5%]
+           elation/yaoguang Link Rope 23393→7871   [elation/yaoguang SPD 202.2→204.8]
+   +0.00%  elation/yaoguang: 4-pc Diviner of Distant Reach (unworn pieces)   [below 0.5%]
+           elation/yaoguang Feet 24723→18471
+   +0.01%  elation/pearl: Planar Sphere: 23353 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           elation/pearl Planar Sphere 23353→23653; elation/sparxie Planar Sphere 23653→23353   [elation/pearl SPD 168.9→171.2, elation/sparxie SPD 168.9→166.6]
+   +0.00%  elation/pearl: Link Rope: 24358 -> 23393 (Sprightly Vonwacq)   [below 0.5%]
+           elation/pearl Link Rope 24358→23393   [elation/pearl SPD 171.2→171.5]
+   +0.38%  archer_rmc/sparkle: Hands: 18809 -> 24113 (Diviner of Distant Reach)   [below 0.5%]
+           archer_rmc/sparkle Hands 18809→24113; elation/yaoguang Hands 24113→18809   [archer_rmc/sparkle SPD 163.8→167.8, elation/yaoguang SPD 204.8→200.8]
+   +0.00%  archer_rmc/sparkle: Planar Sphere: 8321 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           archer_rmc/sparkle Planar Sphere 8321→23653; elation/pearl Planar Sphere 23653→8321
+   +0.01%  elation/sparxie: Planar Sphere: 23353 -> 1189 (Duran, Dynasty of Running Wolves)   [below 0.5%]
+           elation/sparxie Planar Sphere 23353→1189   [elation/sparxie SPD 166.6→168.3]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): phainon_dhpt_sunday_bronya/sunday Hands 31653→5242; phainon_dhpt_sunday_bronya/bronya Head 11740→10972; phainon_dhpt_sunday_bronya/bronya Hands 11699→10287; phainon_dhpt_sunday_bronya/bronya Planar Sphere 19606→15171; archer_rmc/sparkle Planar Sphere 23653→8321; elation/pearl Planar Sphere 8321→23653; elation/sparxie Hands 26104→22500; elation/sparxie Feet 18578→18689; elation/yaoguang Feet 18471→17911; elation/pearl Planar Sphere 23653→23353; elation/pearl Link Rope 23393→24358; elation/sparxie Head 2543→21401
 
 Recommended relics (* = changed from the account now):
   phainon_dhpt_sunday_bronya/phainon (Phainon) — unchanged
   phainon_dhpt_sunday_bronya/dhpt (Dan Heng • Permansor Terrae) — unchanged
   phainon_dhpt_sunday_bronya/sunday (Sunday)
-    * Head            3342  Sacerdos' Relived Ordeal · HP 705.6 · +15 · DEF 57.2, ATK% 4.3, DEF% 4.9, SPD 6.3   (from archer_robin/sparkle)
+    * Head            3342  Sacerdos' Relived Ordeal · HP 705.6 · +15 · DEF 57.2, ATK% 4.3, DEF% 4.9, SPD 6.3   (from archer_rmc/sparkle)
       Hands           5242  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · DEF% 9.7, SPD 4.6, CD 11.0, BE 12.3
       Body           10888  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP% 3.5, DEF% 21.6, SPD 4.6, CR 5.8
       Feet           10084  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · HP 42.3, ATK% 15.1, EHR 8.6, RES 3.9
@@ -412,16 +410,16 @@ Recommended relics (* = changed from the account now):
       Feet           13379  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · HP 84.7, HP% 11.7, ATK% 6.9, RES 4.3
       Planar Sphere  15171  Broken Keel · Quantum DMG Boost 38.9 · +15 · DEF% 9.2, CR 11.0, CD 12.3, EHR 4.3
     * Link Rope      20913  City of Converging Stars · Energy Regeneration Rate 19.4 · +15 · HP% 3.9, CD 30.5, RES 4.3, BE 13.0   (unequipped)
-  archer_robin/archer (Archer) — unchanged
-  archer_robin/rin (Rin Tohsaka) — unchanged
-  archer_robin/sparkle (Sparkle)
+  archer_rmc/archer (Archer) — unchanged
+  archer_rmc/rin (Rin Tohsaka) — unchanged
+  archer_rmc/sparkle (Sparkle)
     * Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1   (worn by Hyacine now)
       Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9
       Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6
       Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
       Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5
       Link Rope       3279  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · DEF 42.3, ATK% 4.3, RES 7.3, BE 18.1
-  archer_robin/robin (Robin) — unchanged
+  archer_rmc/rmc (Trailblazer) — unchanged
   elation/sparxie (Sparxie) — unchanged
   elation/yaoguang (Yao Guang) — unchanged
   elation/pearl (Pearl) — unchanged
@@ -450,80 +448,66 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
     CRIT Rate             16.3%  (exact 16.340)  →  25.4%  (exact 25.412)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  archer_robin/archer: Head 28959→28631; Hands 28979→28181   [SPD 130.03 → 134.63]
-  archer_robin/rin: Head 8183→22056; Body 22906→18977; Feet 8139→18471   [SPD 150.33 → 151.85]
-  archer_robin/sparkle: Hands 18809→24113; Planar Sphere 8321→8888   [SPD 163.79 → 165.49]
-  elation/sparxie: Head 21401→6192; Hands 22500→14577; Body 18977→22906; Feet 18689→8307; Link Rope 25608→3655   [SPD 146.13 → 159.33]
-  elation/yaoguang: Hands 24113→31653; Planar Sphere 23653→27295   [SPD 199.87 → 198.47]
+  archer_rmc/rin: Head 8183→6192; Planar Sphere 23413→30108; Link Rope 7871→5993   [SPD 150.33 → 151.13]
+  archer_rmc/sparkle: Hands 18809→24113   [SPD 163.79 → 167.79]
+  elation/sparxie: Planar Sphere 27111→1189; Link Rope 25608→4537   [SPD 146.13 → 162.83]
+  elation/yaoguang: Hands 24113→18809; Planar Sphere 23653→27295; Link Rope 23393→7871   [SPD 199.87 → 200.77]
   elation/sw: Hands 19296→22154   [SPD 196.03 → 203.23]
 
 Flags:
-  - archer_robin/sparkle: SPD drops 166.65 → 163.79
+  - archer_rmc/sparkle: SPD drops 166.65 → 163.79
   - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
 
 ==============================================================================================================
-Roster node 1: phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon], node 2: archer_rmc [policy=n1_video], node 3: elation [pearl.technique_target=sw]
+Roster node 1: phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon], node 2: archer_rmc [policy=n1_video], node 3: elation_emc
 ==============================================================================================================
   node 2 plays policy n1_video: Rin Basic only; one Sparkle Ultimate in wave 1 inside Archer's circuit, the other Ultimates held for wave 2 (RMC's at Mem's Charge >= 60); Archer ends his chain when Mem is ready
-                                 node 1: phainon_dhpt_sunday_bronya node 2: archer_rmc       node 3: elation         
-  current builds                 AV 1071.6 (C9, game 8)   AV 515.8 (C4, game 3)    AV 395.8 (C3, game 2)    total 13 cycles (cleared, 1 cycle(s) over 12; 36.0 AV short of 12)
-  merged team-by-team optima     AV 880.9 (C8, game 7)    AV 515.8 (C4, game 3)    AV 380.0 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
-  joint, SPD floor (recommended) AV 880.9 (C8, game 7)    AV 515.8 (C4, game 3)    AV 395.8 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
-  + SPD-lowering moves           AV 837.9 (C7, game 6)    AV 515.8 (C4, game 3)    AV 381.0 (C3, game 2)    total 11 cycles (full stars (<=12 cycles))
-  error bars: current game 10-14 cycles; recommended game 9-13 cycles
-  chance-searched in step 2 (held in the joint search, not EV benefit-checked; the setting check by chance judged them): archer_rmc/archer, archer_rmc/rin, archer_rmc/sparkle, archer_rmc/rmc
-  build verdict: RECOMMEND: gain 1 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: phainon_dhpt_sunday_bronya)
-  down risk, recommended build (not priced): P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
+                                 node 1: phainon_dhpt_sunday_bronya node 2: archer_rmc       node 3: elation_emc     
+  current builds                 AV 1071.6 (C9, game 8)   AV 323.4 (C2, game 1)    AV 417.8 (C4, game 3)    total 12 cycles (full stars (<=12 cycles))
+  merged team-by-team optima     AV 840.6 (C7, game 6)    AV 328.6 (C2, game 1)    AV 397.8 (C3, game 2)    total 9 cycles (full stars (<=12 cycles))
+  joint, SPD floor (recommended) AV 840.6 (C7, game 6)    AV 328.6 (C2, game 1)    AV 417.8 (C4, game 3)    total 10 cycles (full stars (<=12 cycles))
+  + SPD-lowering moves           AV 840.6 (C7, game 6)    AV 328.6 (C2, game 1)    AV 398.3 (C3, game 2)    total 9 cycles (full stars (<=12 cycles))
+  error bars: current game 10-14 cycles; recommended game 8-12 cycles
+  build verdict: RECOMMEND: gain 2 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: phainon_dhpt_sunday_bronya, archer_rmc); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
+  down risk, recommended build (not priced): P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
     n1 0% (0/2000, 95% 0.0%-0.2%)
-    n2 0% (0/2000, 95% 0.0%-0.2%)
+    n2 20.0% (399/2000, 95% 18.3%-21.8%); top cause archer: savage-god-mad-king-incarnation-of-strife-4014012 skill05 (cycle 1, wave 2: 4.2% of replays)
     n3 0% (0/2000, 95% 0.0%-0.2%)
-  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=6: 18.5%, <=7: 47.5%, <=8: 85.5%, <=9: 97.5%, <=10: 99.5%, <=11: 100.0% | n2 <=2: 10.5%, <=3: 100.0% | n3 <=2: 81.5%, <=3: 100.0%
-  relic conflicts resolved at the joint start: phainon_dhpt_sunday_bronya/sunday Head wanted 3342, got 13235; elation/sparxie Link Rope wanted 9891, got 4537; elation/sparxie Planar Sphere wanted 10697, got 23653
-  search: 224 builds (converged, 3 passes), phase B 150 builds (budget)
+  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=6: 18.0%, <=7: 57.0%, <=8: 94.0%, <=9: 100.0% | n2 <=1: 41.5% | n3 <=2: 13.0%, <=3: 100.0%
+  relic conflicts resolved at the joint start: elation_emc/emc Link Rope wanted 12236, got 8198; archer_rmc/sparkle Head wanted 3342, got 13235
+  search: 300 builds (budget, 3 passes), phase B 150 builds (budget)
 
-Benefit check (each move undone; roster minus cost lost per HP scale; 34 builds):
-  KEPT     phainon_dhpt_sunday_bronya/bronya Link Rope -→20913: mean 60.56%, per scale 111 / 10,132 / 10,865 / 10,838 / 10,119
-  KEPT     phainon_dhpt_sunday_bronya/sunday Head 11740→13235: mean 58.55%, per scale 99.1 / 10,133 / 10,259 / 10,213 / 10,070
-  DROPPED  elation/yaoguang Planar Sphere 23653→27295: mean -0.05%, per scale -34.2 / -3.7 / 0.5 / 0.6 / 14.3
-  DROPPED  phainon_dhpt_sunday_bronya/bronya Planar Sphere 15171→19606: mean 0.07%, per scale 0.0 / 0.0 / 18.7 / 0.4 / 45.6
-  DROPPED  phainon_dhpt_sunday_bronya/sunday Feet 10084→17911 + elation/yaoguang Feet 17911→24723: mean 0.05%, per scale 0.0 / 0.0 / 0.0 / 28.9 / -0.0
-  DROPPED  phainon_dhpt_sunday_bronya/phainon Hands 12430→20196: mean 0.14%, per scale 0.0 / 18.7 / 24.2 / 45.6 / 0.0
-  DROPPED  elation/sw Hands 19296→22154: mean 9.25%, per scale 49.0 / 18.4 / 14.1 / 9.1 / 10,019
+Benefit check (each move undone; roster minus cost lost per HP scale; 19 builds):
+  KEPT     phainon_dhpt_sunday_bronya/bronya Link Rope -→20913: mean 3.74%, per scale 33.1 / 71.5 / 116 / 123 / 117
+  KEPT     phainon_dhpt_sunday_bronya/sunday Head 11740→3342 + archer_rmc/sparkle Head 3342→13235: mean 5.64%, per scale 108 / 117 / 151 / 109 / 132
+  DROPPED  elation_emc/sw Hands 19296→22154: mean -0.22%, per scale 0.4 / 0.4 / 18.9 / 54.8 / -40.8
+  DROPPED  elation_emc/emc Link Rope -→8198: mean -0.00%, per scale 0.0 / 0.0 / 0.0 / -5.6 / 0.0
+  DROPPED  elation_emc/pearl Planar Sphere 23353→27295: mean 0.17%, per scale 8.3 / 0.1 / 0.6 / 6.5 / 6.5
 
 Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +1.38%  phainon_dhpt_sunday_bronya/phainon: Hands: 12430 -> 20196 (Wavestrider Captain)
-           phainon_dhpt_sunday_bronya/phainon Hands 12430→20196
+   +0.17%  phainon_dhpt_sunday_bronya/sunday: Hands: 5242 -> 31653 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           phainon_dhpt_sunday_bronya/sunday Hands 5242→31653   [phainon_dhpt_sunday_bronya/sunday SPD 142.3→145.5]
    +0.00%  phainon_dhpt_sunday_bronya/bronya: Head: 10972 -> 11740 (Sacerdos' Relived Ordeal)   [below 0.5%]
            phainon_dhpt_sunday_bronya/bronya Head 10972→11740
    +0.00%  phainon_dhpt_sunday_bronya/bronya: Hands: 10287 -> 11699 (Sacerdos' Relived Ordeal)   [below 0.5%]
            phainon_dhpt_sunday_bronya/bronya Hands 10287→11699
-   +0.00%  phainon_dhpt_sunday_bronya/bronya: Feet: 13379 -> 10084 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/bronya Feet 13379→10084; phainon_dhpt_sunday_bronya/sunday Feet 10084→13379
    +0.00%  phainon_dhpt_sunday_bronya/bronya: Planar Sphere: 15171 -> 19606 (Giant Tree of Rapt Brooding)   [below 0.5%]
            phainon_dhpt_sunday_bronya/bronya Planar Sphere 15171→19606
-   +0.02%  elation/sparxie: Head: 21401 -> 2543 (Messenger Traversing Hackerspace)   [below 0.5%]
-           elation/sparxie Head 21401→2543   [elation/sparxie SPD 163.4→168.6]
-   +0.00%  elation/sparxie: Hands: 22500 -> 31653 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           elation/sparxie Hands 22500→31653   [elation/sparxie SPD 168.6→169.2]
-   +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
-           elation/sparxie Feet 18689→18578
-   +0.00%  elation/yaoguang: Feet: 17911 -> 24723 (Diviner of Distant Reach)   [below 0.5%]
-           elation/yaoguang Feet 17911→24723
-   +0.01%  elation/pearl: Planar Sphere: 23353 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
-           elation/pearl Planar Sphere 23353→23653; elation/sparxie Planar Sphere 23653→23353   [elation/pearl SPD 168.9→171.2, elation/sparxie SPD 169.2→166.9]
-   +1.08%  phainon_dhpt_sunday_bronya/sunday: Feet: 13379 -> 17911 (Diviner of Distant Reach)
-           phainon_dhpt_sunday_bronya/sunday Feet 13379→17911
-   +0.00%  elation/sparxie: Feet: 18578 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
-           elation/sparxie Feet 18578→18471
-   +0.01%  elation/sparxie: Planar Sphere: 23353 -> 1189 (Duran, Dynasty of Running Wolves)   [below 0.5%]
-           elation/sparxie Planar Sphere 23353→1189   [elation/sparxie SPD 166.9→168.6]
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): phainon_dhpt_sunday_bronya/bronya Head 11740→10972; phainon_dhpt_sunday_bronya/bronya Hands 11699→10287; phainon_dhpt_sunday_bronya/bronya Feet 10084→13379; elation/sparxie Hands 31653→22500; elation/sparxie Feet 18471→18689; elation/pearl Planar Sphere 23653→23353; elation/sparxie Head 2543→21401; elation/sparxie Planar Sphere 1189→27111; elation/sparxie Link Rope 4537→25608
+   +0.00%  elation_emc/yaoguang: Feet: 17911 -> 24723 (Diviner of Distant Reach)   [below 0.5%]
+           elation_emc/yaoguang Feet 17911→24723
+   +0.07%  elation_emc/pearl: Hands: 29611 -> 26104 (Warrior Goddess of Sun and Thunder)   [below 0.5%]
+           elation_emc/pearl Hands 29611→26104   [elation_emc/pearl SPD 173.8→174.4]
+   +0.00%  elation_emc/yaoguang: Feet: 24723 -> 18471 (Diviner of Distant Reach)   [below 0.5%]
+           elation_emc/yaoguang Feet 24723→18471; elation_emc/emc Feet 18471→24723
+   +0.00%  elation_emc/pearl: Hands: 26104 -> 18809 (Diviner of Distant Reach)   [below 0.5%]
+           elation_emc/pearl Hands 26104→18809; archer_rmc/sparkle Hands 18809→26104
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): phainon_dhpt_sunday_bronya/sunday Hands 31653→5242; phainon_dhpt_sunday_bronya/bronya Head 11740→10972; phainon_dhpt_sunday_bronya/bronya Hands 11699→10287; phainon_dhpt_sunday_bronya/bronya Planar Sphere 19606→15171; archer_rmc/rin Link Rope 5993→7871; archer_rmc/sparkle Hands 26104→18809; elation_emc/pearl Hands 18809→26104; elation_emc/emc Head 25265→22056; elation_emc/emc Body 21792→25122; elation_emc/emc Feet 24723→18471; elation_emc/yaoguang Feet 18471→24723; elation_emc/yaoguang Feet 24723→17911; elation_emc/pearl Hands 26104→29611; elation_emc/pearl Body 4911→29639; archer_rmc/rin Head 6192→8183; archer_rmc/rin Planar Sphere 30108→23413; elation_emc/emc Hands 18697→18859
 
 Recommended relics (* = changed from the account now):
   phainon_dhpt_sunday_bronya/phainon (Phainon) — unchanged
   phainon_dhpt_sunday_bronya/dhpt (Dan Heng • Permansor Terrae) — unchanged
   phainon_dhpt_sunday_bronya/sunday (Sunday)
-    * Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1   (worn by Hyacine now)
+    * Head            3342  Sacerdos' Relived Ordeal · HP 705.6 · +15 · DEF 57.2, ATK% 4.3, DEF% 4.9, SPD 6.3   (from archer_rmc/sparkle)
       Hands           5242  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · DEF% 9.7, SPD 4.6, CD 11.0, BE 12.3
       Body           10888  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP% 3.5, DEF% 21.6, SPD 4.6, CR 5.8
       Feet           10084  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · HP 42.3, ATK% 15.1, EHR 8.6, RES 3.9
@@ -538,125 +522,14 @@ Recommended relics (* = changed from the account now):
     * Link Rope      20913  City of Converging Stars · Energy Regeneration Rate 19.4 · +15 · HP% 3.9, CD 30.5, RES 4.3, BE 13.0   (unequipped)
   archer_rmc/archer (Archer) — unchanged
   archer_rmc/rin (Rin Tohsaka) — unchanged
-  archer_rmc/sparkle (Sparkle) — unchanged
-  archer_rmc/rmc (Trailblazer) — unchanged
-  elation/sparxie (Sparxie) — unchanged
-  elation/yaoguang (Yao Guang) — unchanged
-  elation/pearl (Pearl) — unchanged
-  elation/sw (Silver Wolf LV.999) — unchanged
-Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
-  Sunday — re-run: node ../relics/dist/predict.js --char "1313" --equip 13235
-    HP                                     3413  →  3341
-    DEF                                    2180  →  2238
-    SPD                     135  (exact 135.99)  →  145  (exact 145.49)
-    CRIT Rate             16.3%  (exact 16.340)  →  22.4%  (exact 22.496)
-    CRIT DMG            215.6%  (exact 215.604)  →  198.1%  (exact 198.108)
-    Effect Hit Rate       28.0%  (exact 28.080)  →  20.3%  (exact 20.304)
-  Bronya — re-run: node ../relics/dist/predict.js --char "1101" --equip 20913
-    HP                                     4076  →  4169
-    SPD                     129  (exact 129.97)  →  129  (exact 129.97)
-    CRIT DMG            180.9%  (exact 180.920)  →  211.3%  (exact 211.376)
-    Break Effect            0.0%  (exact 0.000)  →  12.9%  (exact 12.960)
-    Effect RES            14.3%  (exact 14.320)  →  18.6%  (exact 18.640)
-    Energy Regen          10.0%  (exact 10.000)  →  29.4%  (exact 29.439)
-
-SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  phainon_dhpt_sunday_bronya/phainon: Hands 12430→20196   [SPD 113.60 → 113.60]
-  phainon_dhpt_sunday_bronya/sunday: Feet 10084→17911   [SPD 145.49 → 145.49]
-  phainon_dhpt_sunday_bronya/bronya: Planar Sphere 15171→19606   [SPD 129.97 → 129.97]
-  elation/yaoguang: Feet 17911→24723; Planar Sphere 23653→27295   [SPD 199.87 → 202.17]
-  elation/sw: Hands 19296→22154   [SPD 196.03 → 203.23]
-
-Flags:
-  - (none)
-
-==============================================================================================================
-Roster node 1: phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon], node 2: archer_robin [policy=base], node 3: elation_emc
-==============================================================================================================
-                                 node 1: phainon_dhpt_sunday_bronya node 2: archer_robin     node 3: elation_emc     
-  current builds                 AV 1071.6 (C9, game 8)   AV 575.6 (C5, game 4)    AV 417.8 (C4, game 3)    total 15 cycles (cleared, 3 cycle(s) over 12; 136.9 AV short of 12)
-  merged team-by-team optima     AV 840.6 (C7, game 6)    AV 525.3 (C5, game 4)    AV 509.2 (C4, game 3)    total 13 cycles (cleared, 1 cycle(s) over 12; 0.0 AV short of 12)
-  joint, SPD floor (recommended) AV 840.6 (C7, game 6)    AV 583.8 (C5, game 4)    AV 417.8 (C4, game 3)    total 13 cycles (cleared, 1 cycle(s) over 12; 3.8 AV short of 12)
-  + SPD-lowering moves           AV 840.6 (C7, game 6)    AV 520.4 (C4, game 3)    AV 397.6 (C3, game 2)    total 11 cycles (full stars (<=12 cycles))
-  error bars: current game 13-17 cycles; recommended game 11-15 cycles
-  build verdict: RECOMMEND: gain 2 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: phainon_dhpt_sunday_bronya, archer_robin, elation_emc); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
-  down risk, recommended build (not priced): P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-    n1 0% (0/2000, 95% 0.0%-0.2%)
-    n2 0% (0/2000, 95% 0.0%-0.2%)
-    n3 0% (0/2000, 95% 0.0%-0.2%)
-  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=6: 18.0%, <=7: 57.0%, <=8: 94.0%, <=9: 100.0% | n2 <=3: 4.0%, <=4: 76.0%, <=5: 100.0% | n3 <=2: 13.0%, <=3: 100.0%
-  relic conflicts resolved at the joint start: archer_robin/rin Planar Sphere wanted 15171, got 23413; archer_robin/sparkle Head wanted 3342, got 13235; elation_emc/emc Feet wanted 18471, got 2979; elation_emc/emc Link Rope wanted 12236, got 8198; elation_emc/yaoguang Hands wanted 24113, got 31653
-  search: 300 builds (budget, 3 passes), phase B 150 builds (budget)
-
-Benefit check (each move undone; roster minus cost lost per HP scale; 103 builds):
-  KEPT     phainon_dhpt_sunday_bronya/bronya Link Rope -→20913: mean 30.50%, per scale 33.1 / 71.5 / 10,116 / 19,572 / 19,800
-  KEPT     phainon_dhpt_sunday_bronya/sunday Head 11740→3342 + archer_robin/sparkle Head 3342→13235: mean 37.01%, per scale 103 / 10,121 / 20,148 / 9,641 / 19,721
-  DROPPED  elation_emc/yaoguang Hands 24113→10980 + archer_robin/sparkle Hands 18809→24113: mean -10.16%, per scale -10,085 / 9,614 / 12.0 / 13.2 / 13.2
-  DROPPED  archer_robin/archer Head 28959→28631: mean 6.33%, per scale -13.6 / -9,598 / 57.3 / 20,138 / 0.7
-  DROPPED  archer_robin/sparkle Planar Sphere 8321→8888: mean -12.43%, per scale -62.8 / -6.8 / -6.8 / -20,131 / -6.8
-  DROPPED  archer_robin/rin Body 22906→18977: mean 0.09%, per scale 56.6 / 0.0 / 13.4 / -13.4 / 0.0
-  DROPPED  archer_robin/archer Hands 28979→28181: mean -0.44%, per scale -56.6 / -496 / -70.0 / 1.1 / 1.1
-  DROPPED  elation_emc/pearl Body 29639→4911: mean 6.81%, per scale -22.2 / -74.8 / 0.5 / 0.5 / 11,246
-  DROPPED  elation_emc/emc Link Rope -→8198: mean 0.00%, per scale -0.0 / 0.0 / 0.0 / 0.0 / 0.0
-  DROPPED  elation_emc/pearl Planar Sphere 23353→27295: mean 0.03%, per scale 8.3 / 15.0 / 8.2 / 8.2 / 0.1
-  DROPPED  elation_emc/emc Feet 18471→17911 + elation_emc/yaoguang Feet 17911→17245 + archer_robin/rin Feet 8139→18471 + archer_robin/sparkle Feet 17245→2979: mean 6.37%, per scale 55.2 / 0.0 / 0.0 / 0.0 / 10,251
-  DROPPED  elation_emc/emc Head 22056→25265 + archer_robin/rin Head 8183→22056: mean -15.41%, per scale -10,056 / -0.0 / 57.8 / 11,408 / -10,251
-  DROPPED  elation_emc/sw Hands 19296→22154: mean 11.58%, per scale 0.4 / -14.5 / 10,087 / 9,319 / -638
-
-Moves of the joint search from the merged start (gain = relative change in the roster objective):
-   +0.02%  phainon_dhpt_sunday_bronya/sunday: Hands: 5242 -> 10980 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/sunday Hands 5242→10980   [phainon_dhpt_sunday_bronya/sunday SPD 142.3→144.6]
-   +0.00%  phainon_dhpt_sunday_bronya/bronya: Head: 10972 -> 11740 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/bronya Head 10972→11740
-   +0.00%  phainon_dhpt_sunday_bronya/bronya: Hands: 10287 -> 11699 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/bronya Hands 10287→11699
-   +0.00%  phainon_dhpt_sunday_bronya/bronya: Planar Sphere: 15171 -> 19606 (Giant Tree of Rapt Brooding)   [below 0.5%]
-           phainon_dhpt_sunday_bronya/bronya Planar Sphere 15171→19606
-  +535.55%  archer_robin/rin: Head: 8183 -> 22056 (Diviner of Distant Reach)
-           archer_robin/rin Head 8183→22056   [archer_robin/rin SPD 150.6→151.9]
-   +1.02%  archer_robin/sparkle: Feet: 17245 -> 17911 (Diviner of Distant Reach)
-           archer_robin/sparkle Feet 17245→17911; elation_emc/yaoguang Feet 17911→17245   [elation_emc/yaoguang SPD 196.2→202.2]
-   +5.28%  elation_emc/emc: Feet: 2979 -> 17911 (Diviner of Distant Reach)
-           elation_emc/emc Feet 2979→17911; archer_robin/sparkle Feet 17911→2979
-   +0.04%  elation_emc/yaoguang: Hands: 31653 -> 10980 (Sacerdos' Relived Ordeal)   [below 0.5%]
-           elation_emc/yaoguang Hands 31653→10980; phainon_dhpt_sunday_bronya/sunday Hands 10980→31653   [elation_emc/yaoguang SPD 202.2→201.3, phainon_dhpt_sunday_bronya/sunday SPD 144.6→145.5]
-   +0.03%  elation_emc/yaoguang: Link Rope: 23393 -> 24358 (Sprightly Vonwacq)   [below 0.5%]
-           elation_emc/yaoguang Link Rope 23393→24358; elation_emc/pearl Link Rope 24358→23393   [elation_emc/yaoguang SPD 201.3→201.0, elation_emc/pearl SPD 173.8→174.1]
-   +0.06%  elation_emc/pearl: Hands: 29611 -> 18809 (Diviner of Distant Reach)   [below 0.5%]
-           elation_emc/pearl Hands 29611→18809   [elation_emc/pearl SPD 174.1→174.7]
-   +0.00%  archer_robin/robin: Hands: 2193 -> 18080 (Ever-Glorious Magical Girl)   [below 0.5%]
-           archer_robin/robin Hands 2193→18080   [archer_robin/robin SPD 135.5→136.4]
-   +0.00%  archer_robin/robin: Planar Sphere: 2054 -> 4499 (Duran, Dynasty of Running Wolves)   [below 0.5%]
-           archer_robin/robin Planar Sphere 2054→4499
-  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): phainon_dhpt_sunday_bronya/sunday Hands 31653→5242; phainon_dhpt_sunday_bronya/bronya Head 11740→10972; phainon_dhpt_sunday_bronya/bronya Hands 11699→10287; phainon_dhpt_sunday_bronya/bronya Planar Sphere 19606→15171; archer_robin/robin Hands 18080→2193; archer_robin/robin Planar Sphere 4499→2054; elation_emc/emc Hands 18697→18859; elation_emc/emc Body 21792→25122; elation_emc/yaoguang Link Rope 24358→23393; elation_emc/pearl Link Rope 23393→24358; elation_emc/pearl Hands 18809→29611
-
-Recommended relics (* = changed from the account now):
-  phainon_dhpt_sunday_bronya/phainon (Phainon) — unchanged
-  phainon_dhpt_sunday_bronya/dhpt (Dan Heng • Permansor Terrae) — unchanged
-  phainon_dhpt_sunday_bronya/sunday (Sunday)
-    * Head            3342  Sacerdos' Relived Ordeal · HP 705.6 · +15 · DEF 57.2, ATK% 4.3, DEF% 4.9, SPD 6.3   (from archer_robin/sparkle)
-      Hands           5242  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · DEF% 9.7, SPD 4.6, CD 11.0, BE 12.3
-      Body           10888  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP% 3.5, DEF% 21.6, SPD 4.6, CR 5.8
-      Feet           10084  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · HP 42.3, ATK% 15.1, EHR 8.6, RES 3.9
-      Planar Sphere   9789  Lushaka, the Sunken Seas · DEF% 54.0 · +15 · ATK 19.1, DEF 57.2, CD 18.1, BE 11.7
-      Link Rope      15862  Lushaka, the Sunken Seas · Energy Regeneration Rate 19.4 · +15 · DEF 21.2, CR 2.6, CD 16.8, EHR 11.7
-  phainon_dhpt_sunday_bronya/bronya (Bronya)
-      Head           10972  Sacerdos' Relived Ordeal · HP 705.6 · +15 · DEF 59.3, HP% 3.5, ATK% 7.8, CD 11.0
-      Hands          10287  Sacerdos' Relived Ordeal · ATK 352.8 · +15 · HP 76.2, HP% 6.9, CD 18.8, EHR 3.5
-      Body            3371  Sacerdos' Relived Ordeal · CRIT DMG 64.8 · +15 · HP 76.2, ATK 38.1, HP% 8.2, EHR 13.0
-      Feet           13379  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · HP 84.7, HP% 11.7, ATK% 6.9, RES 4.3
-      Planar Sphere  15171  Broken Keel · Quantum DMG Boost 38.9 · +15 · DEF% 9.2, CR 11.0, CD 12.3, EHR 4.3
-    * Link Rope      20913  City of Converging Stars · Energy Regeneration Rate 19.4 · +15 · HP% 3.9, CD 30.5, RES 4.3, BE 13.0   (unequipped)
-  archer_robin/archer (Archer) — unchanged
-  archer_robin/rin (Rin Tohsaka) — unchanged
-  archer_robin/sparkle (Sparkle)
+  archer_rmc/sparkle (Sparkle)
     * Head           13235  Warrior Goddess of Sun and Thunder · HP 705.6 · +15 · HP% 4.3, DEF% 5.4, SPD 9.5, CR 9.1   (worn by Hyacine now)
       Hands          18809  Diviner of Distant Reach · ATK 352.8 · +15 · DEF 40.2, SPD 7.5, CR 3.2, RES 6.9
       Body           19223  Diviner of Distant Reach · CRIT DMG 64.8 · +15 · DEF 16.9, HP% 7.8, SPD 7.2, DEF% 8.6
       Feet           17245  Sacerdos' Relived Ordeal · SPD 25.0 · +15 · DEF 19.1, CR 8.1, BE 5.8, CD 18.1
       Planar Sphere   8321  Sprightly Vonwacq · HP% 43.2 · +15 · HP 67.7, ATK 16.9, DEF% 9.2, SPD 7.5
       Link Rope       3279  Sprightly Vonwacq · Energy Regeneration Rate 19.4 · +15 · DEF 42.3, ATK% 4.3, RES 7.3, BE 18.1
-  archer_robin/robin (Robin) — unchanged
+  archer_rmc/rmc (Trailblazer) — unchanged
   elation_emc/emc (Trailblazer) — unchanged
   elation_emc/yaoguang (Yao Guang) — unchanged
   elation_emc/pearl (Pearl) — unchanged
@@ -685,39 +558,128 @@ Predicted character-screen stats after equipping (falsifiable; same pipeline as 
     CRIT Rate             16.3%  (exact 16.340)  →  25.4%  (exact 25.412)
 
 SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
-  archer_robin/archer: Head 28959→28631; Hands 28979→28181   [SPD 130.03 → 134.63]
-  archer_robin/rin: Head 8183→22056; Body 22906→18977; Feet 8139→18471   [SPD 150.33 → 151.85]
-  archer_robin/sparkle: Hands 18809→24113; Feet 17245→2979; Planar Sphere 8321→8888   [SPD 163.79 → 165.49]
-  elation_emc/emc: Head 22056→25265; Feet 18471→17911; Link Rope undefined→8198   [SPD 146.89 → 146.89]
-  elation_emc/yaoguang: Hands 24113→10980; Feet 17911→17245   [SPD 199.87 → 201.33]
-  elation_emc/pearl: Body 29639→4911; Planar Sphere 23353→27295   [SPD 168.87 → 173.77]
+  elation_emc/emc: Link Rope undefined→8198   [SPD 146.89 → 146.89]
+  elation_emc/pearl: Planar Sphere 23353→27295   [SPD 168.87 → 173.47]
   elation_emc/sw: Hands 19296→22154   [SPD 196.03 → 203.23]
 
 Flags:
-  - archer_robin/sparkle: SPD drops 166.65 → 163.79
+  - archer_rmc/sparkle: SPD drops 166.65 → 163.79
   - Sparkle is in teams.json teams phainon and archer: with loadouts each team can keep its own build, but those teams cannot share one endgame roster as they stand
 
 ==============================================================================================================
+Roster node 1: phainon_dhpt_sunday_ruanmei [dhpt.technique_bondmate=phainon], node 2: archer_rmc [policy=n1_video], node 3: elation [pearl.technique_target=sw]
+==============================================================================================================
+  node 2 plays policy n1_video: Rin Basic only; one Sparkle Ultimate in wave 1 inside Archer's circuit, the other Ultimates held for wave 2 (RMC's at Mem's Charge >= 60); Archer ends his chain when Mem is ready
+                                 node 1: phainon_dhpt_sunday_ruanmei node 2: archer_rmc       node 3: elation         
+  current builds                 AV 1122.5 (C10, game 9)  AV 323.4 (C2, game 1)    AV 395.8 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
+  merged team-by-team optima     AV 1097.2 (C10, game 9)  AV 328.6 (C2, game 1)    AV 380.0 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
+  joint, SPD floor (recommended) AV 1122.5 (C10, game 9)  AV 323.4 (C2, game 1)    AV 395.8 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
+  + SPD-lowering moves           AV 1089.8 (C10, game 9)  AV 321.4 (C2, game 1)    AV 380.4 (C3, game 2)    total 12 cycles (full stars (<=12 cycles))
+  error bars: current game 9-13 cycles; recommended game 9-13 cycles
+  build verdict: no gain (no recommendation): gain 0 cycle(s); relic moves inside unchanged teams, judged by the HP-scale noise rule (benefit check), no level-bias bar (teams changed: archer_rmc); search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)
+  down risk, recommended build (not priced): P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+    n1 0% (0/2000, 95% 0.0%-0.2%)
+    n2 20.0% (399/2000, 95% 18.3%-21.8%); top cause archer: savage-god-mad-king-incarnation-of-strife-4014012 skill05 (cycle 1, wave 2: 4.2% of replays)
+    n3 0% (0/2000, 95% 0.0%-0.2%)
+  chance per attempt, recommended build (not priced; 200 seeds, crits and targets drawn): n1 <=8: 20.0%, <=9: 57.5%, <=10: 97.5%, <=11: 99.5%, <=12: 100.0% | n2 <=1: 52.5% | n3 <=2: 81.5%, <=3: 100.0%
+  relic conflicts resolved at the joint start: elation/sparxie Link Rope wanted 9891, got 4537; elation/sparxie Planar Sphere wanted 10697, got 23653; archer_rmc/sparkle Head wanted 3342, got 13235; archer_rmc/sparkle Feet wanted 17245, got 2979
+  search: 300 builds (budget, 2 passes), phase B 150 builds (budget)
+
+Benefit check (each move undone; roster minus cost lost per HP scale; 91 builds):
+  DROPPED  elation/yaoguang Link Rope 23393→7871 + archer_rmc/rin Link Rope 7871→5993: mean -310.63%, per scale -1.1 / 0.6 / 0.6 / 1.1 / -340,122
+  DROPPED  elation/yaoguang Planar Sphere 23653→27295: mean -8.69%, per scale 14.3 / 14.3 / 14.3 / 14.3 / -10,018
+  DROPPED  phainon_dhpt_sunday_ruanmei/ruanmei Feet 5857→11932: mean -8.54%, per scale 18.7 / 25.9 / 7.1 / 9.4 / -9,967
+  DROPPED  phainon_dhpt_sunday_ruanmei/sunday Feet 10084→17245 + archer_rmc/sparkle Feet 17245→2979: mean -0.01%, per scale 0.0 / -0.0 / -0.0 / 3.4 / -10.7
+  DROPPED  archer_rmc/rin Head 8183→6192: mean 0.00%, per scale 0.8 / 0.0 / 0.0 / 0.4 / -9.2
+  DROPPED  elation/sparxie Planar Sphere 27111→1189: mean 0.00%, per scale 0.1 / 0.1 / 0.1 / 0.1 / 0.1
+  DROPPED  elation/sparxie Link Rope 25608→4537: mean -0.30%, per scale -15.4 / -12.8 / 0.1 / 0.1 / 0.1
+  DROPPED  elation/sw Hands 19296→22154: mean -0.38%, per scale -29.2 / 3.5 / -9.4 / 0.6 / 0.6
+  DROPPED  archer_rmc/rin Planar Sphere 23413→30108: mean 0.01%, per scale 1.4 / 0.0 / 0.0 / 0.8 / 0.0
+  DROPPED  phainon_dhpt_sunday_ruanmei/ruanmei Body 4314→3286: mean 9.24%, per scale 2.8 / 2.8 / 2.8 / 21.4 / 10,015
+  DROPPED  phainon_dhpt_sunday_ruanmei/sunday Head 11740→3342 + archer_rmc/sparkle Head 3342→13235: mean 0.41%, per scale 11.5 / 13.3 / 10.4 / -27.3 / 36.0
+  DROPPED  elation/yaoguang Hands 24113→18809 + archer_rmc/sparkle Hands 18809→24113: mean 9.97%, per scale 50.4 / 12.4 / 16.6 / 4.0 / 9,984
+
+Moves of the joint search from the merged start (gain = relative change in the roster objective):
+   +0.12%  phainon_dhpt_sunday_ruanmei/sunday: Link Rope: 15862 -> 17790 (Lushaka, the Sunken Seas)   [below 0.5%]
+           phainon_dhpt_sunday_ruanmei/sunday Link Rope 15862→17790   [phainon_dhpt_sunday_ruanmei/sunday SPD 142.3→151.2]
+   +0.01%  phainon_dhpt_sunday_ruanmei/ruanmei: Head: 4297 -> 3197 (Passerby of Wandering Cloud)   [below 0.5%]
+           phainon_dhpt_sunday_ruanmei/ruanmei Head 4297→3197
+   +0.00%  archer_rmc/rin: Feet: 8139 -> 8307 (Eagle of Twilight Line)   [below 0.5%]
+           archer_rmc/rin Feet 8139→8307
+   +0.02%  elation/sparxie: Head: 21401 -> 2543 (Messenger Traversing Hackerspace)   [below 0.5%]
+           elation/sparxie Head 21401→2543   [elation/sparxie SPD 163.4→168.6]
+   +0.00%  elation/sparxie: Hands: 22500 -> 31653 (Sacerdos' Relived Ordeal)   [below 0.5%]
+           elation/sparxie Hands 22500→31653   [elation/sparxie SPD 168.6→169.2]
+   +0.00%  elation/sparxie: Feet: 18689 -> 18578 (Ever-Glorious Magical Girl)   [below 0.5%]
+           elation/sparxie Feet 18689→18578
+   +0.00%  elation/yaoguang: Feet: 17911 -> 24723 (Diviner of Distant Reach)   [below 0.5%]
+           elation/yaoguang Feet 17911→24723
+   +0.05%  elation/yaoguang: Link Rope: 23393 -> 7871 (Giant Tree of Rapt Brooding)   [below 0.5%]
+           elation/yaoguang Link Rope 23393→7871   [elation/yaoguang SPD 202.2→204.8]
+   +0.00%  elation/yaoguang: 4-pc Diviner of Distant Reach (unworn pieces)   [below 0.5%]
+           elation/yaoguang Feet 24723→18471
+   +0.01%  elation/pearl: Planar Sphere: 23353 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           elation/pearl Planar Sphere 23353→23653; elation/sparxie Planar Sphere 23653→23353   [elation/pearl SPD 168.9→171.2, elation/sparxie SPD 169.2→166.9]
+   +0.00%  elation/pearl: Link Rope: 24358 -> 23393 (Sprightly Vonwacq)   [below 0.5%]
+           elation/pearl Link Rope 24358→23393   [elation/pearl SPD 171.2→171.5]
+   +0.33%  archer_rmc/sparkle: Hands: 18809 -> 24113 (Diviner of Distant Reach)   [below 0.5%]
+           archer_rmc/sparkle Hands 18809→24113; elation/yaoguang Hands 24113→18809   [archer_rmc/sparkle SPD 163.8→167.8, elation/yaoguang SPD 204.8→200.8]
+   +0.00%  archer_rmc/sparkle: Planar Sphere: 8321 -> 23653 (Sprightly Vonwacq)   [below 0.5%]
+           archer_rmc/sparkle Planar Sphere 8321→23653; elation/pearl Planar Sphere 23653→8321
+   +0.01%  elation/sparxie: Planar Sphere: 23353 -> 1189 (Duran, Dynasty of Running Wolves)   [below 0.5%]
+           elation/sparxie Planar Sphere 23353→1189   [elation/sparxie SPD 166.9→168.6]
+  pruned (put back to the account's piece: within --prune-tol per node, roster target not worse): phainon_dhpt_sunday_ruanmei/sunday Link Rope 17790→15862; phainon_dhpt_sunday_ruanmei/ruanmei Head 3197→4297; archer_rmc/rin Feet 8307→8139; archer_rmc/sparkle Planar Sphere 23653→8321; elation/pearl Planar Sphere 8321→23653; elation/sparxie Hands 31653→22500; elation/sparxie Feet 18578→18689; elation/yaoguang Feet 18471→17911; elation/pearl Planar Sphere 23653→23353; elation/pearl Link Rope 23393→24358; elation/sparxie Head 2543→21401
+
+Recommended relics (* = changed from the account now):
+  phainon_dhpt_sunday_ruanmei/phainon (Phainon) — unchanged
+  phainon_dhpt_sunday_ruanmei/dhpt (Dan Heng • Permansor Terrae) — unchanged
+  phainon_dhpt_sunday_ruanmei/sunday (Sunday) — unchanged
+  phainon_dhpt_sunday_ruanmei/ruanmei (Ruan Mei) — unchanged
+  archer_rmc/archer (Archer) — unchanged
+  archer_rmc/rin (Rin Tohsaka) — unchanged
+  archer_rmc/sparkle (Sparkle) — unchanged
+  archer_rmc/rmc (Trailblazer) — unchanged
+  elation/sparxie (Sparxie) — unchanged
+  elation/yaoguang (Yao Guang) — unchanged
+  elation/pearl (Pearl) — unchanged
+  elation/sw (Silver Wolf LV.999) — unchanged
+Predicted character-screen stats after equipping (falsifiable; same pipeline as framework/relics/predict.ts):
+  (nothing changes)
+
+SPD-LOWERING changes (phase B from the recommended build, no-ops pruned; NOT recommended until the SPD question is settled):
+  phainon_dhpt_sunday_ruanmei/dhpt: Planar Sphere 10697→27318   [SPD 153.53 → 146.33]
+  phainon_dhpt_sunday_ruanmei/sunday: Head 11740→3342; Hands 5242→31653; Feet 10084→17245   [SPD 135.99 → 145.49]
+  phainon_dhpt_sunday_ruanmei/ruanmei: Body 4314→3286; Feet 5857→11932   [SPD 144.93 → 144.93]
+  archer_rmc/rin: Head 8183→6192; Planar Sphere 23413→30108; Link Rope 7871→5993   [SPD 150.33 → 151.13]
+  archer_rmc/sparkle: Head 3342→13235; Hands 18809→24113; Feet 17245→2979   [SPD 166.65 → 167.79]
+  elation/sparxie: Planar Sphere 27111→1189; Link Rope 25608→4537   [SPD 146.13 → 162.83]
+  elation/yaoguang: Hands 24113→18809; Planar Sphere 23653→27295; Link Rope 23393→7871   [SPD 199.87 → 200.77]
+  elation/sw: Hands 19296→22154   [SPD 196.03 → 203.23]
+
+Flags:
+  - (none)
+
+==============================================================================================================
 Summary (recommended = joint, SPD floor; per node and total; game cycles, full stars at <= 12)
-  phainon_dhpt_sunday_bronya / archer_rmc / elation                now 8+3+2 = 13             recommended 7+3+2 = 12             +SPD-lowering 6+3+2 = 11
-      recommended: P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-  phainon_dhpt_sunday_bronya / archer_robin / elation              now 8+4+2 = 14             recommended 6+4+2 = 12             +SPD-lowering 6+3+2 = 11
-      recommended: P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-      recommended build lowers SPD vs the account for: archer_robin/sparkle 166.7->163.8
-  phainon_dhpt_sunday_bronya / archer_robin / elation_emc          now 8+4+3 = 15             recommended 6+4+3 = 13             +SPD-lowering 6+3+2 = 11
-      recommended: P(down) n1 0% | n2 0% | n3 0% -> P(no down) 100% (99.4%-100.0%)
-      recommended build lowers SPD vs the account for: archer_robin/sparkle 166.7->163.8
-  archer_fuxuan / elation / herta_anaxa                            now 5+3+X = X              recommended 5+3+X = X              +SPD-lowering 4+3+18 = 25   <- current roster
-      recommended: P(down) n1 0% | n2 0% | n3 100% (EV 2 down) -> P(no down) 0% (0%-0.2%)
+  phainon_dhpt_sunday_bronya / archer_rmc / elation                now 8+1+2 = 11             recommended 6+1+2 = 9              +SPD-lowering 6+1+2 = 9
+      recommended: P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+      recommended build lowers SPD vs the account for: archer_rmc/sparkle 166.7->163.8
+  phainon_dhpt_sunday_bronya / archer_rmc / elation_emc            now 8+1+3 = 12             recommended 6+1+3 = 10             +SPD-lowering 6+1+2 = 9
+      recommended: P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+      recommended build lowers SPD vs the account for: archer_rmc/sparkle 166.7->163.8
+  phainon_dhpt_sunday_ruanmei / archer_rmc / elation               now 9+1+2 = 12             recommended 9+1+2 = 12             +SPD-lowering 9+1+2 = 12
+      recommended: P(down) n1 0% | n2 20.0% | n3 0% -> P(no down) 80.0% (77.9%-81.7%)
+  archer_fuxuan / elation / herta_anaxa                            now 5+7+X = X              recommended 5+7+X = X              +SPD-lowering 4+1+18 = 23   <- current roster
+      recommended: P(down) n1 0% | n2 16.6% (EV 1 down) | n3 100% (EV 2 down) -> P(no down) 0% (0%-0.2%)
 
-Against the current roster on current builds (29 cycles (cleared, 17 cycle(s) over 12; 1437.1 AV short of 12)):
-  phainon_dhpt_sunday_bronya / archer_rmc / elation                12 cycles (full stars (<=12 cycles)): RECOMMEND: gain 17 cycle(s) vs bar 2 cycle(s) (2 node(s) swapped: n1 archer_fuxuan->phainon_dhpt_sunday_bronya, n2 herta_anaxa->archer_rmc, bars in quadrature) [unvalidated bar]
-  phainon_dhpt_sunday_bronya / archer_robin / elation              12 cycles (full stars (<=12 cycles)): RECOMMEND: gain 17 cycle(s) vs bar 2 cycle(s) (2 node(s) swapped: n1 archer_fuxuan->phainon_dhpt_sunday_bronya, n2 herta_anaxa->archer_robin, bars in quadrature) [unvalidated bar]
-  phainon_dhpt_sunday_bronya / archer_robin / elation_emc          13 cycles (cleared, 1 cycle(s) over 12; 3.8 AV short of 12): RECOMMEND: gain 16 cycle(s) vs bar 3 cycle(s) (3 node(s) swapped: n1 archer_fuxuan->phainon_dhpt_sunday_bronya, n2 herta_anaxa->archer_robin, n3 elation->elation_emc, bars in quadrature) [unvalidated bar]
-  archer_fuxuan / elation / herta_anaxa                            X cycles (failed): within error bars (no recommendation): gain -Infinity cycle(s) vs bar 3.16 cycle(s) (2 node(s) swapped: n2 herta_anaxa->elation, n3 elation->herta_anaxa, bars in quadrature) [unvalidated bar]
+Against the current roster on current builds (X cycles (failed)):
+  phainon_dhpt_sunday_bronya / archer_rmc / elation                9 cycles (full stars (<=12 cycles)): RECOMMEND: gain Infinity cycle(s) vs bar 3.46 cycle(s) (3 node(s) swapped: n1 archer_fuxuan->phainon_dhpt_sunday_bronya, n2 elation->archer_rmc, n3 herta_anaxa->elation, bars in quadrature) [unvalidated bar]
+  phainon_dhpt_sunday_bronya / archer_rmc / elation_emc            10 cycles (full stars (<=12 cycles)): RECOMMEND: gain Infinity cycle(s) vs bar 3 cycle(s) (3 node(s) swapped: n1 archer_fuxuan->phainon_dhpt_sunday_bronya, n2 elation->archer_rmc, n3 herta_anaxa->elation_emc, bars in quadrature) [unvalidated bar]
+  phainon_dhpt_sunday_ruanmei / archer_rmc / elation               12 cycles (full stars (<=12 cycles)): RECOMMEND: gain Infinity cycle(s) vs bar 3.46 cycle(s) (3 node(s) swapped: n1 archer_fuxuan->phainon_dhpt_sunday_ruanmei, n2 elation->archer_rmc, n3 herta_anaxa->elation, bars in quadrature) [unvalidated bar]
+  archer_fuxuan / elation / herta_anaxa                            X cycles (failed): within error bars (no recommendation): gain NaN cycle(s) vs bar 2 cycle(s) (1 node(s) swapped: n2 elation (setting))
 
-15424 sims, 1584 s wall, 10.0 sims/s on 8 workers
-sim cache: 67 hits (0 re-checked), 15357 simulated
-setting check by chance: 369 runs with 200 seeds each, 1137 s wall (in the total above)
-down risk: 23 runs with 2,000 replays each, 2 s wall (in the total above)
+14173 sims, 2804 s wall, 5.2 sims/s on 8 workers
+sim cache: 243 hits (0 re-checked), 13930 simulated
+setting check by chance: 297 runs with 200 seeds each, 1890 s wall (in the total above)
+down risk: 26 runs with 2,000 replays each, 3 s wall (in the total above)
 wrote runs/starward-moc-1037-12.json
