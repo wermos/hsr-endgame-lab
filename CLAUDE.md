@@ -5,6 +5,7 @@ advice, reporting, git, parallel work, this machine (Node via fnm, editing pitfa
 project's state, the user's decisions and the account. Layout and how to run everything: [`framework/README.md`](framework/README.md)
 (incl. the datamine folders). Engine rulings from the user's recordings: `tools/nousr/DESIGN.md` "Engine rulings". Before a commit:
 `node framework/check.mjs`. New MoC / PF / AS period: `framework/endgame/new-reset.md`.
+What to field per live mode (teams, settings, relic moves): [`playbook.md`](playbook.md); keep it current after every Starward run.
 **In-flight work (read after every compaction / new session): `.work/STATUS.md`** (local, git-ignored; AGENTS.md W7).
 
 ## Goal

@@ -1,6 +1,7 @@
 # In-game test plan: what's left to do
 
-Only open items. Finished sessions and settled questions are in `completed-tests.md`; results are in `ledger.md`.
+Only open items. Finished sessions and settled questions are in `completed-tests.md`; results are in `ledger.md`. What to field
+in each mode (teams, settings, relic moves) is in `playbook.md` at the top of the project.
 
 Every item is a **falsifiable prediction** written down before you look, or a **recording** that settles an open
 assumption (IDs refer to `assumptions.md` and `tools/nousr/docs/in-game-checks.md`). Any miss is investigated before
