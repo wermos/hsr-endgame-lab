@@ -1,0 +1,355 @@
+{
+  "$schema": "../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "Phainon / Dan Heng PT / Sunday with Bronya or Ruan Mei in place of Sparkle, on the account's own builds",
+  "notes": "Optimizer candidates (framework job reset-moc-1037): phainon-team.scenario.json with Sparkle replaced, so a Phainon team no longer shares Sparkle with the Archer team. Bronya (1101, E3, But the Battle Isn't Over S1) Skills Phainon at 3+ Skill Points (Sparkle's rule); Ruan Mei (1303, E0, Past and Future S5) keeps Overtone up (ruanmei-team.scenario.json). Their Ultimates are held while Phainon is transformed, as the other teammates'.",
+  "account": "../../archive_output-*.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 5,
+    "period": null,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    }
+  },
+  "enemies": {
+    "profile": "generic-moc",
+    "counts": [
+      1,
+      3,
+      5
+    ],
+    "weaknesses": "all"
+  },
+  "teams": [
+    {
+      "id": "phainon_dhpt_sunday_bronya",
+      "members": [
+        {
+          "key": "phainon",
+          "character": "1408",
+          "levels": "max"
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "levels": "max"
+        },
+        {
+          "key": "sunday",
+          "character": "1313",
+          "levels": "max"
+        },
+        {
+          "key": "bronya",
+          "character": "1101",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "phainon",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sunday",
+          "use": "ultimate",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "bronya",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "stardeath_verdict",
+          "when": [
+            {
+              "what": "phainon.scourge",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "stardeath_verdict",
+          "when": [
+            {
+              "what": "phainon.khaslana_turns_left",
+              "max": 0
+            },
+            {
+              "what": "phainon.scourge",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "soulscorch_edict",
+          "when": [
+            {
+              "what": "phainon.enemy_count",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "bloodthorn_ferry"
+        },
+        {
+          "unit": "phainon",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "basic"
+        },
+        {
+          "unit": "dhpt",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "dhpt.has_bondmate",
+              "is": false
+            },
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "basic"
+        },
+        {
+          "unit": "sunday",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "sunday",
+          "use": "basic"
+        },
+        {
+          "unit": "bronya",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "bronya",
+          "use": "basic"
+        }
+      ]
+    },
+    {
+      "id": "phainon_dhpt_sunday_ruanmei",
+      "members": [
+        {
+          "key": "phainon",
+          "character": "1408",
+          "levels": "max"
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "levels": "max"
+        },
+        {
+          "key": "sunday",
+          "character": "1313",
+          "levels": "max"
+        },
+        {
+          "key": "ruanmei",
+          "character": "1303",
+          "levels": "max"
+        }
+      ],
+      "policy": [
+        {
+          "unit": "phainon",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sunday",
+          "use": "ultimate",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "ruanmei",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "stardeath_verdict",
+          "when": [
+            {
+              "what": "phainon.scourge",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "stardeath_verdict",
+          "when": [
+            {
+              "what": "phainon.khaslana_turns_left",
+              "max": 0
+            },
+            {
+              "what": "phainon.scourge",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "soulscorch_edict",
+          "when": [
+            {
+              "what": "phainon.enemy_count",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "bloodthorn_ferry"
+        },
+        {
+          "unit": "phainon",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "basic"
+        },
+        {
+          "unit": "dhpt",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "dhpt.has_bondmate",
+              "is": false
+            },
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "basic"
+        },
+        {
+          "unit": "sunday",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "sunday",
+          "use": "basic"
+        },
+        {
+          "unit": "ruanmei",
+          "use": "skill",
+          "when": [
+            {
+              "what": "ruanmei.overtone_turns",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "unit": "ruanmei",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}

@@ -364,7 +364,9 @@ export function printBuilds(ctx: Ctx, keys: string[], from: Build, to: Build, la
     if (!changed.includes(k)) continue
     for (const s of SLOTS) {
       const uid = to[k][s]
-      const r = ctx.relicByUid.get(uid)!
+      const r = ctx.relicByUid.get(uid)
+      // A slot the account leaves empty (Bronya has no Link Rope) and the build keeps empty.
+      if (!r) { print(`    ${uid !== from[k][s] ? '*' : ' '} ${s.padEnd(13)} ${'-'.padStart(6)}  (empty)`); continue }
       const p = parseRelic(ctx.source, r as unknown as ScanRelic)
       const isNew = uid !== from[k][s]
       print(`    ${isNew ? '*' : ' '} ${s.padEnd(13)} ${uid.padStart(6)}  ${p.set} · ${p.main.stat} ${p.main.value.toFixed(1)} · +${r.level} · ${fmtSubs(r)}${isNew ? `   (${where(uid)})` : ''}`)
@@ -378,7 +380,9 @@ export function printBuilds(ctx: Ctx, keys: string[], from: Build, to: Build, la
   for (const k of changed) {
     const m = ctx.memberOf.get(k)!.m
     const o = makeOracle(ctx.exp, m.character, [])
-    const now = o.panel(SLOTS.map(s => ctx.relicByUid.get(from[k][s])!)), aft = o.panel(SLOTS.map(s => ctx.relicByUid.get(to[k][s])!))
+    // An empty slot has no relic: the panel takes the pieces there are ("six or fewer", relics/oracle.ts).
+    const worn = (b: Build) => SLOTS.map(s => ctx.relicByUid.get(b[k][s])).filter((r): r is ExportRelic => r !== undefined)
+    const now = o.panel(worn(from)), aft = o.panel(worn(to))
     const equip = SLOTS.filter(s => from[k][s] !== to[k][s]).map(s => to[k][s])
     predictions.push({ member: label(k), character: ctx.charName(m.character), equip, now, after: aft })
     print(`  ${ctx.charName(m.character)} — re-run: node ../relics/dist/predict.js --char "${m.character}" --equip ${equip.join(',')}`)

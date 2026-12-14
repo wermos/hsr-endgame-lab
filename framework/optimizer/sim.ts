@@ -20,6 +20,7 @@ import { repoPath } from '../../tools/nousr/src/paths'
 import { STAGE_DIR } from '../../tools/nousr/src/stage/stage'
 import { openSimCache, type SimCache } from './simcache'
 import { applyPolicyEdits, type PolicyOverride, type Rule } from './policy-variants'
+import { leaderOf } from './leader'
 import { optionsRead } from './cli'
 import { provenance, stageFilesOf, type Provenance } from './provenance'
 import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/types'
@@ -44,7 +45,10 @@ export interface ScenarioOverrides {
   bigHelp?: boolean
   /** With `stage`: the node's Cacophony / Finality's Axiom (`enemies.stage_buff`: MazeBuff id or name). */
   stageBuff?: string | number
-  /** Kit options merged into members' `kit_options` by member key (e.g. `{ pearl: { technique_target: 'sw' } }`). */
+  /**
+   * Kit options merged into members' `kit_options` by member key (e.g. `{ pearl: { technique_target: 'sw' } }`). A
+   * `technique_bondmate` among them also makes that member the run team's leader (leader.ts).
+   */
   kitOptions?: Record<string, Record<string, unknown>>
   /**
    * With `stage`: a policy variant (policy-variants.ts): its rule edits applied to team `team`'s `policy` array (the edits
@@ -79,7 +83,7 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
   let sc: Scenario
   if (ov.stage) {
     const file = resolve(path)
-    const raw = JSON.parse(readText(file)) as { battle: Record<string, unknown>, enemies: Record<string, unknown>, teams: Array<{ id?: string, policy?: Rule[], members: Array<{ key: string, kit_options?: Record<string, unknown>, eidolon?: number }> }> }
+    const raw = JSON.parse(readText(file)) as { battle: Record<string, unknown>, enemies: Record<string, unknown>, teams: Array<{ id?: string, leader?: string, policy?: Rule[], members: Array<{ key: string, kit_options?: Record<string, unknown>, eidolon?: number }> }> }
     raw.enemies = {
       stage: ov.stage, ...(ov.targeting && { targeting: ov.targeting }), ...(ov.bigHelp !== undefined && { big_help: ov.bigHelp }),
       ...(ov.stageBuff !== undefined && { stage_buff: ov.stageBuff }),
@@ -89,6 +93,9 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
       if (!ms.length) throw new Error(`kitOptions: no member "${key}" in ${path}`)
       for (const m of ms) m.kit_options = { ...m.kit_options, ...opts }
     }
+    // A Technique Bondmate override is the overworld leader too (leader.ts: Anaxa's Technique Type follows it, AN-R2).
+    const lead = leaderOf(ov.kitOptions)
+    if (lead !== undefined) for (const t of raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0))) t.leader = lead
     if (ov.policy) {
       const t = ov.policy.team ? raw.teams.find(x => x.id === ov.policy!.team) : raw.teams[0]
       if (!t) throw new Error(`policy: no team "${ov.policy.team}" in ${path}`)

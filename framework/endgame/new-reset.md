@@ -81,9 +81,13 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
   node dist/optimize.js --starward <mode>-<group>-<floor> --json runs/starward-<id>.json                      # full search, long
   node dist/optimize.js --recon runs/a.json,runs/b.json,runs/c.json --json runs/recon-<month>.json               # Relic Recon
   ```
-  Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. **Next reset (user, 2026-12-09):** before
-  the first Starward run, add candidate teams with Ruan Mei, Bronya and original Silver Wolf (1006). Their kits exist; SW's is
-  upstream-only, so it gets an independent review first (kit-review skill). Write the advice into
+  Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. **Ruan Mei / Bronya / original Silver Wolf
+  (user, 2026-12-09):** added at MoC 1037 (job reset-moc-1037): Ruan Mei and Bronya each in Robin's slot of the Archer team and
+  Sparkle's slot of the Phainon team, Ruan Mei in DHPT's slot of the Herta team. Silver Wolf (1006, reviewed 2026-12-09) is still
+  out: her light cone (Before the Tutorial Mission Starts, 22000) has no equipment module, and her Skill's Weakness implant is not
+  modelled (the kit stops the run on a stage whose enemies lack a team element); both first, then `silverwolf-team` and a review
+  of the module. A new team with Dan Heng PT gets a `dhpt.technique_bondmate` kit variant (its values = the other members; a
+  variant is also the run's leader, `leader.ts`). Write the advice into
   CLAUDE.md "Current state" and the ledger's open predictions (with the command), and mark the previous period's advice SUPERSEDED
   in the same commit (review F-02); a change is only a recommendation when its gain exceeds the error bar (`objective.ts`).
 
