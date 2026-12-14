@@ -1,0 +1,5110 @@
+{
+  "format": "nousr-result",
+  "version": 1,
+  "game_version": "4.7",
+  "generator": {
+    "nousr": "0.0.0",
+    "nousr_commit": "7e257307f81647779e1973de6d8a493d2939d5d2",
+    "kernel": "fribbels/hsr-optimizer@d782c9b"
+  },
+  "scenario": {
+    "path": "..\\..\\framework\\nousr\\phainon-supports.scenario.json",
+    "sha256": "4f0ffe061c5a948b64c11e20c9590c558a49b56d53b9bd14f8576a43143b89ff",
+    "account_sha256": "f023c3e92310eef58645aaaecf461d099e8959f3f2172fea4dc5000f5b891f34",
+    "content": {
+      "$schema": "../../tools/nousr/schema/scenario.schema.json",
+      "format": "nousr-scenario",
+      "version": 1,
+      "game_version": "4.7",
+      "name": "Phainon / Dan Heng PT / Sunday with Bronya or Ruan Mei in place of Sparkle, on the account's own builds",
+      "notes": "Optimizer candidates (framework job reset-moc-1037): phainon-team.scenario.json with Sparkle replaced, so a Phainon team no longer shares Sparkle with the Archer team. Bronya (1101, E3, But the Battle Isn't Over S1) Skills Phainon at 3+ Skill Points (Sparkle's rule); Ruan Mei (1303, E0, Past and Future S5) keeps Overtone up (ruanmei-team.scenario.json). Their Ultimates are held while Phainon is transformed, as the other teammates'.",
+      "account": "../../archive_output-*.json",
+      "battle": {
+        "mode": "moc",
+        "cycles": 5,
+        "period": null,
+        "start": {
+          "energy": 0.5,
+          "skill_points": 3,
+          "techniques": true
+        }
+      },
+      "enemies": {
+        "profile": "generic-moc",
+        "counts": [
+          1,
+          3,
+          5
+        ],
+        "weaknesses": "all"
+      },
+      "teams": [
+        {
+          "id": "phainon_dhpt_sunday_bronya",
+          "members": [
+            {
+              "key": "phainon",
+              "character": "1408",
+              "levels": "max"
+            },
+            {
+              "key": "dhpt",
+              "character": "1414",
+              "levels": "max"
+            },
+            {
+              "key": "sunday",
+              "character": "1313",
+              "levels": "max"
+            },
+            {
+              "key": "bronya",
+              "character": "1101",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "phainon",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sunday",
+              "use": "ultimate",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "bronya",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "stardeath_verdict",
+              "when": [
+                {
+                  "what": "phainon.scourge",
+                  "min": 4
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "stardeath_verdict",
+              "when": [
+                {
+                  "what": "phainon.khaslana_turns_left",
+                  "max": 0
+                },
+                {
+                  "what": "phainon.scourge",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "soulscorch_edict",
+              "when": [
+                {
+                  "what": "phainon.enemy_count",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "bloodthorn_ferry"
+            },
+            {
+              "unit": "phainon",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "basic"
+            },
+            {
+              "unit": "dhpt",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "dhpt.has_bondmate",
+                  "is": false
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "basic"
+            },
+            {
+              "unit": "sunday",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "sunday",
+              "use": "basic"
+            },
+            {
+              "unit": "bronya",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "bronya",
+              "use": "basic"
+            }
+          ]
+        },
+        {
+          "id": "phainon_dhpt_sunday_ruanmei",
+          "members": [
+            {
+              "key": "phainon",
+              "character": "1408",
+              "levels": "max"
+            },
+            {
+              "key": "dhpt",
+              "character": "1414",
+              "levels": "max"
+            },
+            {
+              "key": "sunday",
+              "character": "1313",
+              "levels": "max"
+            },
+            {
+              "key": "ruanmei",
+              "character": "1303",
+              "levels": "max"
+            }
+          ],
+          "policy": [
+            {
+              "unit": "phainon",
+              "use": "ultimate"
+            },
+            {
+              "unit": "sunday",
+              "use": "ultimate",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "ruanmei",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "ultimate",
+              "when": [
+                {
+                  "what": "phainon.transformed",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "stardeath_verdict",
+              "when": [
+                {
+                  "what": "phainon.scourge",
+                  "min": 4
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "stardeath_verdict",
+              "when": [
+                {
+                  "what": "phainon.khaslana_turns_left",
+                  "max": 0
+                },
+                {
+                  "what": "phainon.scourge",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "soulscorch_edict",
+              "when": [
+                {
+                  "what": "phainon.enemy_count",
+                  "min": 3
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "bloodthorn_ferry"
+            },
+            {
+              "unit": "phainon",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "phainon",
+              "use": "basic"
+            },
+            {
+              "unit": "dhpt",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "dhpt.has_bondmate",
+                  "is": false
+                },
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "dhpt",
+              "use": "basic"
+            },
+            {
+              "unit": "sunday",
+              "use": "skill",
+              "target": "phainon",
+              "when": [
+                {
+                  "what": "team.skill_points",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "unit": "sunday",
+              "use": "basic"
+            },
+            {
+              "unit": "ruanmei",
+              "use": "skill",
+              "when": [
+                {
+                  "what": "ruanmei.overtone_turns",
+                  "max": 0
+                }
+              ]
+            },
+            {
+              "unit": "ruanmei",
+              "use": "basic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "phainon_dhpt_sunday_bronya",
+      "members": [
+        {
+          "key": "phainon",
+          "character": "1408",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23044",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 113.5999984741211,
+            "hp": 3461.021728515625,
+            "def": 1229.9769287109375,
+            "err": 0,
+            "effect_res": 0.0777600035071373
+          }
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23004",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 153.53199768066406,
+            "hp": 3056.66796875,
+            "def": 1684.713623046875,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1857599914073944
+          }
+        },
+        {
+          "key": "sunday",
+          "character": "1313",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23034",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 135.99200439453125,
+            "hp": 3413.891845703125,
+            "def": 2180.775146484375,
+            "err": 0.24439400434494019,
+            "effect_res": 0.21887999773025513
+          }
+        },
+        {
+          "key": "bronya",
+          "character": "1101",
+          "ability_version": 0,
+          "eidolon": 3,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23003",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 129.9720001220703,
+            "hp": 4076.3896484375,
+            "def": 1147.4259033203125,
+            "err": 0.10000000149011612,
+            "effect_res": 0.14319999516010284
+          }
+        }
+      ],
+      "kit_options": [
+        {
+          "member": "dhpt",
+          "options": {},
+          "defaulted": [
+            "technique_bondmate"
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "member": "dhpt",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "sunday",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phainon_dhpt_sunday_ruanmei",
+      "members": [
+        {
+          "key": "phainon",
+          "character": "1408",
+          "ability_version": 0,
+          "eidolon": 1,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23044",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 113.5999984741211,
+            "hp": 3461.021728515625,
+            "def": 1229.9769287109375,
+            "err": 0,
+            "effect_res": 0.0777600035071373
+          }
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23004",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 153.53199768066406,
+            "hp": 3056.66796875,
+            "def": 1684.713623046875,
+            "err": 0.05000000074505806,
+            "effect_res": 0.1857599914073944
+          }
+        },
+        {
+          "key": "sunday",
+          "character": "1313",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "23034",
+            "superimposition": 1
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 135.99200439453125,
+            "hp": 3413.891845703125,
+            "def": 2180.775146484375,
+            "err": 0.24439400434494019,
+            "effect_res": 0.21887999773025513
+          }
+        },
+        {
+          "key": "ruanmei",
+          "character": "1303",
+          "ability_version": 0,
+          "eidolon": 0,
+          "affinitive_eidolon": false,
+          "light_cone": {
+            "id": "21025",
+            "superimposition": 5
+          },
+          "relics": "equipped",
+          "technique": true,
+          "stats": {
+            "spd": 144.9320068359375,
+            "hp": 4556.4189453125,
+            "def": 1239.743408203125,
+            "err": 0.24439400434494019,
+            "effect_res": 0.5400000214576721
+          }
+        }
+      ],
+      "kit_options": [
+        {
+          "member": "dhpt",
+          "options": {},
+          "defaulted": [
+            "technique_bondmate"
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "member": "dhpt",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "member": "sunday",
+          "source": "max",
+          "abilities": {
+            "basic": {
+              "level": 6,
+              "max": 6
+            },
+            "skill": {
+              "level": 10,
+              "max": 10
+            },
+            "ult": {
+              "level": 10,
+              "max": 10
+            },
+            "talent": {
+              "level": 10,
+              "max": 10
+            }
+          },
+          "major_traces": [
+            true,
+            true,
+            true
+          ],
+          "minor_traces": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "team": "phainon_dhpt_sunday_bronya",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 8042158.500685585,
+      "per_cycle": [
+        1128370.0963232361,
+        1841030.3461979972,
+        1072427.853401054,
+        2433651.5492424015,
+        1566678.6555208964
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 7975600.2292072885,
+          "share": 0.9917238299304071,
+          "actions": {
+            "basic": 8,
+            "skill": 12,
+            "ultimate": 4,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "EXTRA": 177242.2268594035,
+            "SKILL": 5320229.657971668,
+            "BREAK": 40330.7760584497,
+            "BASIC": 1269185.8250225699,
+            "ULT": 1168611.7432952
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 61717.71616307364,
+          "share": 0.007674272542354428,
+          "actions": {
+            "basic": 4,
+            "skill": 1,
+            "ultimate": 2,
+            "follow_up": 4
+          },
+          "by_ability": {
+            "BASIC": 9449.829884556335,
+            "ULT": 12450.278091014872,
+            "FUA": 6640.148315207932,
+            "BREAK": 33177.4598722945
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 3,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "bronya",
+          "damage": 4840.555315220775,
+          "share": 0.0006018975272382561,
+          "actions": {
+            "basic": 1,
+            "skill": 2,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 4840.555315220775
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 39.07980154390738,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2120.2856967523617,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 39.07980154390738,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 6360.857090257085,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 16447.1815830039,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 104710.94072863889,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 43580.604848857445,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "bronya",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "bronya",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 185872.40129223556,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 104.21280411708635,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2699.133484937042,
+          "sp_before": 3.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 145.71544011077643,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 83188.89216101875,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 145.71544011077643,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 145.71544011077643,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 683389.7994375351,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 166.1352718513629,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 157460.68646920947,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 186.55510359194935,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 736916.0126759004,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 206.9749353325358,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 141714.61782228854,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 227.39476707312227,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 141714.61782228854,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 247.81459881370873,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 663224.4114083103,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 268.2344305542952,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 161880.0058515134,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 288.6542622948816,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 544184.132437588,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 289.8768354552333,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 289.8768354552333,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 165184.76886218227,
+          "sp_before": 3.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 295.9809999399926,
+          "cycle": 3,
+          "actor": "bronya",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4840.555315220775,
+          "sp_before": 2.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 310.23906874017473,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2600.603702614336,
+          "sp_before": 3.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 347.53056441316636,
+          "cycle": 3,
+          "actor": "bronya",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 347.53056441316636,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 152143.68015218654,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 347.53056441316636,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 6089.421000757787,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 347.53056441316636,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 35504.686078990795,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 363.4105703576813,
+          "cycle": 4,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 363.4105703576813,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 113584.87581080441,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 363.4105703576813,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 363.4105703576813,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 104938.63259990656,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 363.4105703576813,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 845579.0563696829,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 383.83040209826777,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 180679.28554907755,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 404.25023383885423,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 845579.0563696829,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 424.6700655794407,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 180679.28554907755,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 445.08989732002715,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 162611.35699416982,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 465.5097290606136,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 761021.1507327146,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 485.92956080120007,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 162611.35699416982,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 506.34939254178653,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 624427.610857612,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 517.2754474573917,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 18618.536936399847,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "phainon_dhpt_sunday_bronya",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 10572516.418754041,
+      "per_cycle": [
+        1617551.1382086969,
+        2236340.4938326324,
+        2153260.1811671047,
+        3162093.5550070317,
+        1403271.0505385748
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 10445645.432805844,
+          "share": 0.9879999253798133,
+          "actions": {
+            "basic": 0,
+            "skill": 20,
+            "ultimate": 4,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "EXTRA": 590958.6492866643,
+            "SKILL": 6744126.908634193,
+            "FUA": 1740579.8875476262,
+            "BREAK": 80661.5521168994,
+            "ULT": 1289318.4352204634
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 122030.43063297271,
+          "share": 0.011542231366650727,
+          "actions": {
+            "basic": 4,
+            "skill": 1,
+            "ultimate": 2,
+            "follow_up": 4
+          },
+          "by_ability": {
+            "BASIC": 9675.363995695512,
+            "ULT": 42488.00459430028,
+            "FUA": 20100.872234535134,
+            "BREAK": 49766.18980844175
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 3,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "bronya",
+          "damage": 4840.555315220775,
+          "share": 0.00045784325353558813,
+          "actions": {
+            "basic": 1,
+            "skill": 2,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 4840.555315220775
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 39.07980154390738,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2120.2856967523617,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 39.07980154390738,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 19082.571270771252,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 39507.576065277026,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 188479.69331154999,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 102818.8970189353,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "bronya",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "bronya",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 334570.322326024,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 104.21280411708635,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2699.133484937042,
+          "sp_before": 3.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 126.26262626262627,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 126.26262626262627,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 663224.4114083103,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 146.68245800321273,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 146.68245800321273,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 265048.24762613943,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 167.1022897437992,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 687788.278497507,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 187.52212148438565,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 187.52212148438565,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 285213.63565536425,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 207.9419532249721,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 712352.1455867037,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 228.36178496555857,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 228.36178496555857,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 244882.8595969146,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 248.78161670614503,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 306103.5744961432,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 2.976877960112223,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 269.2014484467315,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 544184.1324375878,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 286.73671894019145,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 202445.787804602,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 288.01423298151065,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 288.01423298151065,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 188145.77853653516,
+          "sp_before": 3.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 291.49309809687173,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 23405.43332352902,
+          "sp_before": 2.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 293.986314841033,
+          "cycle": 3,
+          "actor": "bronya",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4840.555315220775,
+          "sp_before": 2.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 308.5551380075788,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 19189.333638761585,
+          "sp_before": 3.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 345.5358793142066,
+          "cycle": 3,
+          "actor": "bronya",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 345.5358793142066,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 345.5358793142066,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 941766.9660172455,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 345.5358793142066,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 229282.19409362366,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 365.9557110547931,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 365.9557110547931,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 335310.436252294,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 386.37554279537954,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 386.37554279537954,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 335310.436252294,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 387.96012173844906,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 272628.3142156579,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 406.795374535966,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 975401.5005178616,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 427.21520627655246,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 427.21520627655246,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 335310.436252294,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 447.6350380171389,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 908132.4315166296,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 468.0548697577254,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 139712.68177178915,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 2.407407407407407,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 488.47470149831184,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 745134.3027828756,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 488.47470149831184,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 284583.8989348178,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 502.9536362522563,
+          "cycle": 5,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 502.9536362522563,
+          "cycle": 5,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 502.9536362522563,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 231584.82593770052,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 514.1899653048106,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2255.3411113917728,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "phainon_dhpt_sunday_bronya",
+      "enemy_count": 5,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 17563181.38476605,
+      "per_cycle": [
+        4773854.411646329,
+        4454637.163258601,
+        3344543.366830631,
+        3333373.0029691174,
+        1656773.4400613718
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 17368566.750503756,
+          "share": 0.9889191695969674,
+          "actions": {
+            "basic": 0,
+            "skill": 21,
+            "ultimate": 5,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "EXTRA": 974119.062169327,
+            "SKILL": 10820438.151410785,
+            "FUA": 3648071.2483882685,
+            "BREAK": 181488.49226302365,
+            "ULT": 1744449.7962723363
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 189774.0789470841,
+          "share": 0.010805222288012714,
+          "actions": {
+            "basic": 4,
+            "skill": 1,
+            "ultimate": 3,
+            "follow_up": 5
+          },
+          "by_ability": {
+            "BASIC": 9449.829884556335,
+            "ULT": 101260.44599428943,
+            "FUA": 45886.343195943955,
+            "BREAK": 33177.4598722945
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 3,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "bronya",
+          "damage": 4840.555315220775,
+          "share": 0.0002756081150206292,
+          "actions": {
+            "basic": 1,
+            "skill": 2,
+            "ultimate": 1,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 4840.555315220775
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 39.07980154390738,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2120.2856967523617,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 39.07980154390738,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 31804.285451285425,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 62567.970547550154,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 63.131313131313135,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 188479.69331154999,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 73.53373490244797,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 162057.18918901315,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "bronya",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "bronya",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 334570.322326024,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 76.9396484674234,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1239953.162807115,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 97.35948020800986,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 97.35948020800986,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 746091.4757403494,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 117.77931194859632,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1239953.162807115,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 138.19914368918276,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 138.19914368918276,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 766256.8637695742,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 158.61897542976922,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1267507.677536162,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 179.03880717035568,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 179.03880717035568,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 786422.251798799,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 199.45863891094214,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1295062.1922652088,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 219.8784706515286,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 1102945.9081734929,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 244.79072852404522,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2699.133484937042,
+          "sp_before": 3.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 281.8747514611927,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 444739.0173891182,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 283.29156914635297,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 283.29156914635297,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 269621.4598635397,
+          "sp_before": 3.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 283.29156914635297,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 39009.055539215035,
+          "sp_before": 2.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 283.29156914635297,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 179626.88322149715,
+          "sp_before": 2.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 288.9287530089813,
+          "cycle": 3,
+          "actor": "bronya",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4840.555315220775,
+          "sp_before": 2.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 305.301433432982,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 305.301433432982,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 305.301433432982,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 795624.8906888622,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 325.72126517356844,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 325.72126517356844,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 465530.9221028592,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 325.72126517356844,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 332245.13889503793,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 346.1410969141549,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 813305.4438152813,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 366.56092865474136,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 366.56092865474136,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 478734.97696150356,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 386.9807603953278,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 795624.8906888622,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 407.4005921359143,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 407.4005921359143,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 505861.69816130894,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 427.82042387650074,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 830985.9969417005,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 448.2402556170872,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 722165.4402157422,
+          "sp_before": 4.5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 452.4624245825827,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2600.603702614336,
+          "sp_before": 4.5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 479.81011360882485,
+          "cycle": 5,
+          "actor": "bronya",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 479.81011360882485,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 332569.6523290589,
+          "sp_before": 4.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 494.8307274139011,
+          "cycle": 5,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 494.8307274139011,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 211419.43790847567,
+          "sp_before": 3.5,
+          "sp_after": 2.5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 517.5954271557616,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2029.8070002525956,
+          "sp_before": 2.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 517.5954271557616,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 30447.105003788933,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 549.4460466813688,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 549.4460466813688,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 761021.1507327146,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 549.4460466813688,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 316685.68338446703,
+          "sp_before": 3.5,
+          "sp_after": 3.5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "phainon_dhpt_sunday_ruanmei",
+      "enemy_count": 1,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 8036761.449641917,
+      "unattributed": 30415.221262554784,
+      "per_cycle": [
+        411896.7280942179,
+        2116750.4754304173,
+        2620988.0434080116,
+        320318.5052598839,
+        2566807.6974493866
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 7816472.695357045,
+          "share": 0.9725898602732962,
+          "actions": {
+            "basic": 6,
+            "skill": 9,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "EXTRA": 171243.9573543684,
+            "SKILL": 5522603.644281536,
+            "BASIC": 1300776.0655897628,
+            "BREAK": 59139.14678433335,
+            "ULT": 762709.8813470436
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 86453.4285012659,
+          "share": 0.010757247063133607,
+          "actions": {
+            "basic": 5,
+            "skill": 1,
+            "ultimate": 2,
+            "follow_up": 4
+          },
+          "by_ability": {
+            "BASIC": 15863.249253489226,
+            "ULT": 18157.546256805035,
+            "FUA": 8010.971627663577,
+            "BREAK": 44421.661363308056
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 5,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "ruanmei",
+          "damage": 133835.32578360708,
+          "share": 0.016652892663570375,
+          "actions": {
+            "basic": 3,
+            "skill": 2,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 4353.383837302445,
+            "TALENT_BREAK": 99066.72068374985,
+            "THANATOPLUM_BREAK": 30415.221262554784
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 0,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 36.75749905198116,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3026.257709467506,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 36.75749905198116,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 9078.773128402518,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 18146.52532168707,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 109684.39075595791,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 45822.37102262566,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 68.99787161106494,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 68.99787161106494,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1451.1279457674816,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 98.01999747194978,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 53793.60091139063,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 158418.73789239206,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 137.99574322212987,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1612.3643841860905,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 159.2824958919184,
+          "cycle": 2,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3383.0116670876587,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 206.05527154296712,
+          "cycle": 2,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 206.05527154296712,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 206.05527154296712,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 929552.6678917094,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 226.47510328355358,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 198622.36493412597,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 246.89493502414004,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 985192.4309374944,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 267.31476676472647,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 220691.51659347324,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 287.73459850531293,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 220691.51659347324,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 308.1544302458994,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1032836.2976574545,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 328.57426198648585,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 198622.36493412597,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 348.9940937270723,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 762709.8813470436,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 348.9940937270723,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 174573.88726010054,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 349.8412517414409,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 362.2979513969484,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3026.257709467506,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 362.2979513969484,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 9078.773128402518,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 374.1676622968673,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 98133.87227432223,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 411.4972171665448,
+          "cycle": 4,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 411.4972171665448,
+          "cycle": 4,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 411.4972171665448,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 138965.36306317584,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 411.4972171665448,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 57751.27269220644,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 418.83912335250585,
+          "cycle": 4,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1289.8915073488724,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 418.83912335250585,
+          "cycle": 4,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 423.560449816917,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3383.0116670876587,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 480.18230768086715,
+          "cycle": 5,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 480.18230768086715,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 480.18230768086715,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1024509.8159345185,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 500.6021394214536,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 218912.3538321621,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 521.02197116204,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1080149.5789803036,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 541.4418029026265,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "bloodthorn_ferry",
+          "kind": "basic",
+          "damage": 243235.9487024023,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "phainon_dhpt_sunday_ruanmei",
+      "enemy_count": 3,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 13009926.840178842,
+      "unattributed": 73865.53735191876,
+      "per_cycle": [
+        1868859.4107379974,
+        3442890.3766098535,
+        2135912.782678448,
+        1900163.462003348,
+        3662100.8081491943
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 12557360.322485289,
+          "share": 0.965213753831737,
+          "actions": {
+            "basic": 0,
+            "skill": 17,
+            "ultimate": 4,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "EXTRA": 469640.05188001075,
+            "SKILL": 7936127.467940238,
+            "FUA": 2189801.657556582,
+            "BREAK": 177417.44035300004,
+            "ULT": 1784373.7047554567
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 151756.32986739566,
+          "share": 0.011664656668070051,
+          "actions": {
+            "basic": 4,
+            "skill": 1,
+            "ultimate": 2,
+            "follow_up": 4
+          },
+          "by_ability": {
+            "BASIC": 12560.19968035091,
+            "ULT": 49970.15778803662,
+            "FUA": 25061.350429785372,
+            "BREAK": 64164.621969222746
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 3,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "ruanmei",
+          "damage": 300810.18782615324,
+          "share": 0.023121589500192618,
+          "actions": {
+            "basic": 2,
+            "skill": 2,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 2741.0194531163543,
+            "TALENT_BREAK": 224203.63102111808,
+            "THANATOPLUM_BREAK": 73865.53735191876
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 0,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 36.75749905198116,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3026.257709467506,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 36.75749905198116,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 27236.319385207553,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 43640.9688974315,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 63.131313131313135,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 246789.87920090527,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 135272.42774952692,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 68.99787161106494,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1451.1279457674816,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 98.01999747194978,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 53793.60091139063,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 272480.22917491436,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1074306.0207410455,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 157.7900127692312,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 157.7900127692312,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 493779.6917180522,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 178.20984450981766,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1112674.0929103685,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 198.62967625040412,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 198.62967625040412,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 319537.17539990053,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 219.04950799099058,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1112674.0929103685,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 239.46933973157704,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 239.46933973157704,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 382500.16562648205,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 259.88917147216347,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 533764.9700788877,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 2.976877960112223,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 280.30900321274993,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 881481.8631721394,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 280.87377522232896,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1289.8915073488724,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 300.42797462494303,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 2706.409333670127,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 302.6006528628901,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 22733.838402829067,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 314.573480873454,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 183946.89899149747,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 288259.5166452432,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 213039.33132895903,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 349.8716468333939,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 349.8716468333939,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 3,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 361.69047304491164,
+          "cycle": 4,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3782.822136834383,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 403.0304508783305,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 403.0304508783305,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1062454.6239320934,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 423.45028261891696,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 423.45028261891696,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 378280.5474219762,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 443.8701143595034,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 443.8701143595034,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 433920.31046776124,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 464.2899461000899,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1062454.6239320934,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 484.70977784067634,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 484.70977784067634,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 348703.05605976406,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 505.1296095812628,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1118094.3869778784,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 525.5494413218493,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 219094.32057379943,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 2.407407407407407,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 545.9692730624357,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 902891.8415833174,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        }
+      ]
+    },
+    {
+      "team": "phainon_dhpt_sunday_ruanmei",
+      "enemy_count": 5,
+      "window": {
+        "cycles": 5,
+        "action_value": 550
+      },
+      "total": 18894802.781478684,
+      "unattributed": 117315.85344128276,
+      "per_cycle": [
+        1975158.635674062,
+        4164677.7231024243,
+        3891901.531720978,
+        4509570.774335979,
+        4353494.11664524
+      ],
+      "by_member": [
+        {
+          "member": "phainon",
+          "damage": 18250518.254388742,
+          "share": 0.9659014950014989,
+          "actions": {
+            "basic": 0,
+            "skill": 19,
+            "ultimate": 5,
+            "follow_up": 6
+          },
+          "by_ability": {
+            "EXTRA": 1351552.2007282805,
+            "SKILL": 11294859.8694228,
+            "FUA": 3530330.227240311,
+            "BREAK": 266126.16052950005,
+            "ULT": 1807649.796467854
+          }
+        },
+        {
+          "member": "dhpt",
+          "damage": 242798.59508718664,
+          "share": 0.01285002007669463,
+          "actions": {
+            "basic": 4,
+            "skill": 1,
+            "ultimate": 3,
+            "follow_up": 5
+          },
+          "by_ability": {
+            "BASIC": 12709.872317743273,
+            "ULT": 129427.87545247005,
+            "FUA": 56239.18595366526,
+            "BREAK": 44421.661363308056
+          }
+        },
+        {
+          "member": "sunday",
+          "damage": 0,
+          "share": 0,
+          "actions": {
+            "basic": 0,
+            "skill": 4,
+            "ultimate": 3,
+            "follow_up": 0
+          },
+          "by_ability": {}
+        },
+        {
+          "member": "ruanmei",
+          "damage": 401485.9320027428,
+          "share": 0.02124848492180573,
+          "actions": {
+            "basic": 2,
+            "skill": 2,
+            "ultimate": 2,
+            "follow_up": 0
+          },
+          "by_ability": {
+            "BASIC": 2612.0303023814668,
+            "TALENT_BREAK": 281558.0482590785,
+            "THANATOPLUM_BREAK": 117315.85344128276
+          }
+        }
+      ],
+      "downed": [],
+      "objectives": {
+        "no_downed": true
+      },
+      "actions": [
+        {
+          "serial": 1,
+          "at": 0,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 2,
+          "at": 0,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 3,
+          "at": 36.75749905198116,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 3026.257709467506,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 4,
+          "at": 36.75749905198116,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 45393.86564201259,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 5,
+          "at": 60.60606060606061,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 69135.41247317592,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 6,
+          "at": 63.131313131313135,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 7,
+          "at": 63.131313131313135,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 8,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 9,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 246789.87920090527,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 10,
+          "at": 68.68509051432237,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 213266.8917207718,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 11,
+          "at": 68.99787161106494,
+          "cycle": 1,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1451.1279457674816,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 12,
+          "at": 98.01999747194978,
+          "cycle": 1,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 53793.60091139063,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 13,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 14,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 272480.22917491436,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 15,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 16,
+          "at": 137.37018102864474,
+          "cycle": 1,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1058958.7918733158,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 17,
+          "at": 157.7900127692312,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 18,
+          "at": 157.7900127692312,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 734613.1293347261,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 19,
+          "at": 178.20984450981766,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1081979.6351749096,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 20,
+          "at": 198.62967625040412,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 21,
+          "at": 198.62967625040412,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 643946.4234084488,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 22,
+          "at": 219.04950799099058,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1128021.3217780972,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 23,
+          "at": 239.46933973157704,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 24,
+          "at": 239.46933973157704,
+          "cycle": 2,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 532666.8973168788,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 25,
+          "at": 259.88917147216347,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1081979.6351749096,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 26,
+          "at": 280.30900321274993,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 850000.3680588489,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 27,
+          "at": 280.87377522232896,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 1160.9023566139851,
+          "sp_before": 4,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 28,
+          "at": 300.42797462494303,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 43034.88072911251,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 29,
+          "at": 300.42797462494303,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 37348.448804647756,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 30,
+          "at": 302.6006528628901,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 31,
+          "at": 314.573480873454,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 286364.7978939325,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 32,
+          "at": 324.11630946418904,
+          "cycle": 3,
+          "actor": "ruanmei",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 33,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 34,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 35,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 441559.6998479444,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 36,
+          "at": 342.81212665222233,
+          "cycle": 3,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1141762.7356370948,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 37,
+          "at": 363.2319583928088,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 38,
+          "at": 363.2319583928088,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 778780.8823621871,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 39,
+          "at": 383.65179013339525,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1158645.8201174631,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 40,
+          "at": 404.0716218739817,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 41,
+          "at": 404.0716218739817,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 698360.26263796,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 42,
+          "at": 424.4914536145682,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1243252.756582614,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 43,
+          "at": 444.91128535515463,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "soulscorch_edict",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 44,
+          "at": 444.91128535515463,
+          "cycle": 4,
+          "actor": "phainon",
+          "action": "counter",
+          "kind": "follow_up",
+          "damage": 587080.7365463899,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 45,
+          "at": 465.3311170957411,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1248147.5091556394,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 46,
+          "at": 485.75094883632755,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "final_hit",
+          "kind": "ultimate",
+          "damage": 957649.4284090048,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 47,
+          "at": 485.75094883632755,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 382566.6424612795,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 48,
+          "at": 492.1244468528424,
+          "cycle": 5,
+          "actor": "ruanmei",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 3,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 49,
+          "at": 503.0842572409355,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "basic",
+          "kind": "basic",
+          "damage": 4203.1357075937585,
+          "sp_before": 3,
+          "sp_after": 4,
+          "expected_enemies_hit": 1,
+          "debuffed": {}
+        },
+        {
+          "serial": 50,
+          "at": 529.5582550877667,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 46685.5610058097,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 51,
+          "at": 548.2540722758,
+          "cycle": 5,
+          "actor": "sunday",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 52,
+          "at": 548.2540722758,
+          "cycle": 5,
+          "actor": "sunday",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 5,
+          "sp_after": 5,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 53,
+          "at": 548.2540722758,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "skill",
+          "kind": "skill",
+          "damage": 281404.8602029311,
+          "sp_before": 5,
+          "sp_after": 4,
+          "expected_enemies_hit": 3,
+          "debuffed": {}
+        },
+        {
+          "serial": 54,
+          "at": 548.2540722758,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "ultimate",
+          "kind": "ultimate",
+          "damage": 0,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 0,
+          "debuffed": {}
+        },
+        {
+          "serial": 55,
+          "at": 548.2540722758,
+          "cycle": 5,
+          "actor": "dhpt",
+          "action": "souldragon",
+          "kind": "follow_up",
+          "damage": 397464.5847461209,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        },
+        {
+          "serial": 56,
+          "at": 548.2540722758,
+          "cycle": 5,
+          "actor": "phainon",
+          "action": "stardeath_verdict",
+          "kind": "skill",
+          "damage": 1024509.8159345187,
+          "sp_before": 4,
+          "sp_after": 4,
+          "expected_enemies_hit": 5,
+          "debuffed": {}
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "phainon_dhpt_sunday_bronya",
+    "ratios": [
+      {
+        "team": "phainon_dhpt_sunday_ruanmei",
+        "enemy_count": 1,
+        "ratio": 0.9993289051635568
+      },
+      {
+        "team": "phainon_dhpt_sunday_ruanmei",
+        "enemy_count": 3,
+        "ratio": 1.2305421268583896
+      },
+      {
+        "team": "phainon_dhpt_sunday_ruanmei",
+        "enemy_count": 5,
+        "ratio": 1.075818917287255
+      }
+    ]
+  },
+  "warnings": []
+}

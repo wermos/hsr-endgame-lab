@@ -93,6 +93,15 @@ const DEFAULT_CANDIDATES = [
   '../nousr/phainon-team.scenario.json:phainon_dhpt_sunday_sparkle',
   '../nousr/herta-herta.scenario.json:herta_herta',
   '../nousr/herta-herta.scenario.json:herta_herta_dhpt',
+  // Ruan Mei / Bronya candidates (user 2026-12-09, added at MoC 1037, job reset-moc-1037): each in Robin's slot of the Archer team, in
+  // Sparkle's slot of the Phainon team (so Phainon no longer shares Sparkle with Archer), and Ruan Mei in DHPT's slot of the Herta team
+  // (so it leaves DHPT to Phainon). The original Silver Wolf (1006) is not a candidate yet: her light cone (Before the Tutorial
+  // Mission Starts, 22000) has no equipment module and her Skill's Weakness implant is not modelled (the kit stops on a stage).
+  '../nousr/ruanmei-team.scenario.json:archer_ruanmei',
+  '../nousr/bronya-team.scenario.json:archer_bronya',
+  '../nousr/phainon-supports.scenario.json:phainon_dhpt_sunday_bronya',
+  '../nousr/phainon-supports.scenario.json:phainon_dhpt_sunday_ruanmei',
+  'teams/herta-ruanmei.scenario.json:herta_ruanmei',
 ]
 /** The default candidates as absolute paths (recon.ts finds a team's scenario here). */
 export const DEFAULT_CANDIDATES_ABS = DEFAULT_CANDIDATES.map(c => resolve(HERE, c))
@@ -100,14 +109,17 @@ const NODES = 3
 /**
  * Play choices searched per team x node by default (kit options with a finite domain): Pearl's Technique target (user's
  * recording, ledger 41), The Herta's Enhanced Skill aim (user, 2026-12-06: most stacks vs the boss) and Dan Heng PT's
- * Technique Bondmate (the overworld leader at battle start; every other member, ledger 64).
+ * Technique Bondmate (the overworld leader at battle start; every other member, ledger 64). A Bondmate variant also makes that member
+ * the run's leader (leader.ts, applied in sim.ts `loadScenario`), so Anaxa's Technique Type follows the same choice (AN-R2).
  */
 const DEFAULT_KIT_VARIANTS = [
   'elation:pearl.technique_target=sw|sparxie|yaoguang',
-  ...['herta_anaxa', 'herta_dhpt', 'herta_herta', 'herta_herta_dhpt'].map(t => `${t}:the_herta.aim=most-stacks|boss`),
+  ...['herta_anaxa', 'herta_dhpt', 'herta_herta', 'herta_herta_dhpt', 'herta_ruanmei'].map(t => `${t}:the_herta.aim=most-stacks|boss`),
   'herta_dhpt:dhpt.technique_bondmate=the_herta|anaxa|tribbie',
   'herta_herta_dhpt:dhpt.technique_bondmate=the_herta|herta|tribbie',
   'phainon_dhpt_sunday_sparkle:dhpt.technique_bondmate=phainon|sunday|sparkle',
+  'phainon_dhpt_sunday_bronya:dhpt.technique_bondmate=phainon|sunday|bronya',
+  'phainon_dhpt_sunday_ruanmei:dhpt.technique_bondmate=phainon|sunday|ruanmei',
 ].join(';')
 /** Policy variants searched per team x node by default (policy-variants.ts; ledger 80: Archer + Robin on MoC n1, 82 / 84: an SP reserve for The Herta). */
 const DEFAULT_POLICY_VARIANTS = resolve(HERE, 'policy-variants.json')
