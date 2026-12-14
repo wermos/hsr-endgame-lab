@@ -89,6 +89,11 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 and just record: I step through the video for the moments named below.
 
 **H4, Herta (4-star) in Pure Fiction (HE9, HE1, HE2, HE3).** Needs Herta (4-star) fielded in PF (the 2026-12-12 I3 clip had Dan Heng PT); TH-D settled (`completed-tests.md`).
+The 2026-12-14 PF Node 1 recording (rec-0933, ledger 203) has her in it: the moments are at 0:50-0:53, 1:15, 2:09 and 2:17 and
+need a frame-by-frame pass (not done yet), so **no new recording is needed for HE1 / HE2** until that pass is made. Also open from
+it: **does an action's TOTAL DAMAGE counter include War Armor's 22,761 self-hit** (10% of a Furiae Warrior's Max HP once its
+layers are gone)? Watch one attack on a Warrior with no layers left: the counter vs the sum of the popups. It decides whether the
+sim is about 29% high or 8% low on Herta's Skill.
 1. I am looking for one moment: an ally **kills an enemy that was above 50% HP** while a **reinforcement spawns** at the
    same time. **Expected:** Herta still makes her Follow-Up (HE9; if she doesn't, reinforcements cancel her triggers).
 2. From the same video: count Herta's Follow-Up hits when several enemies drop under 50% at once (HE1: one hit per enemy)
@@ -128,7 +133,9 @@ Action Order tap on your turn right after Pearl's Ultimate. Record through the s
   that wave, does that ally lose a whole turn on top of the 70% push-back (rec-2038 showed the push-back, kept after Firewall's
   dispel), and does the Envoy's Heaven's Fall land before that ally's turn? Modelled since ledger 184 (NouSR pf-cc), drawn runs
   only (user 2026-12-14); RV2-RV4 / RV-PF in `tools/nousr/docs/in-game-checks.md`.
-- **PF 2028 enemy readings (ledgers 184-189; ids in `tools/nousr/docs/in-game-checks.md`), from any PF run of this period:**
+- **PF 2028 enemy readings (ledgers 184-189; ids in `tools/nousr/docs/in-game-checks.md`), from any PF run of this period**
+  (rec-0933, ledger 203: BKS1 supports, a Reading Material took half a Furiae Warrior's hit; RV-PF one supporting sample, the
+  Envoy locked onto Dan Heng PT 6 s after his Strong Reverberation; ED1 seen, its value and turns not read):
   Node 1: a Reading Material's Book-Smart icon across an Elation character's multi-hit attack and after a Truce (BKS1-BKS3), the
   DEF-down icon and its turn count after a Dragonfish's Nightly Luminosity (ED1), the Envoy's Lock On after a Warrior's Strong
   Reverberation (RV-PF). Node 2: after Cocolia's Freeze, how many turns the ally loses and where it lands in the Action Order

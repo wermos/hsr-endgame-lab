@@ -1,0 +1,139 @@
+{
+    "$schema":  "../../../../tools/nousr/schema/scenario.schema.json",
+    "format":  "nousr-scenario",
+    "version":  1,
+    "game_version":  "4.7",
+    "name":  "Anchor rec-0933 (user recording 2026-12-14 09.33.56.18): Herta (4-star) / The Herta / Tribbie / Dan Heng PT on Pure Fiction 2028 node 1, Delirium, The Herta entering (Dan Heng PT\u0027s Technique Bondmate: The Herta). In game: 25,800 points (wave 1 in cycle 2, the Envoy in cycle 3, Gepard left at 88.75%).",
+    "account":  "../../../../archive_output-2026-12-13T00-45-54.json",
+    "battle":  {
+                   "mode":  "moc",
+                   "cycles":  5,
+                   "start":  {
+                                 "energy":  0.5,
+                                 "skill_points":  3,
+                                 "techniques":  true
+                             }
+               },
+    "enemies":  {
+                    "stage":  "pf-2028-4-node1",
+                    "targeting":  "highest-hp",
+                    "stage_buff":  "Delirium"
+                },
+    "teams":  [
+                  {
+                      "id":  "herta_herta_dhpt",
+                      "members":  [
+                                      {
+                                          "key":  "the_herta",
+                                          "character":  "1401",
+                                          "levels":  "max",
+                                          "kit_options":  {
+                                                              "aim":  "most-stacks"
+                                                          }
+                                      },
+                                      {
+                                          "key":  "herta",
+                                          "character":  "1013",
+                                          "levels":  "max",
+                                          "light_cone":  {
+                                                             "id":  "21006",
+                                                             "superimposition":  5
+                                                         }
+                                      },
+                                      {
+                                          "key":  "tribbie",
+                                          "character":  "1403",
+                                          "levels":  "max"
+                                      },
+                                      {
+                                          "key":  "dhpt",
+                                          "character":  "1414",
+                                          "levels":  "max",
+                                          "kit_options":  {
+                                                              "technique_bondmate":  "the_herta"
+                                                          }
+                                      }
+                                  ],
+                      "policy":  [
+                                     {
+                                         "unit":  "tribbie",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "dhpt",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "the_herta",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "herta",
+                                         "use":  "ultimate"
+                                     },
+                                     {
+                                         "unit":  "the_herta",
+                                         "use":  "skill",
+                                         "when":  [
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  1
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "the_herta",
+                                         "use":  "basic"
+                                     },
+                                     {
+                                         "unit":  "herta",
+                                         "use":  "skill",
+                                         "when":  [
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  2
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "herta",
+                                         "use":  "basic"
+                                     },
+                                     {
+                                         "unit":  "tribbie",
+                                         "use":  "skill",
+                                         "when":  [
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  2
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "tribbie",
+                                         "use":  "basic"
+                                     },
+                                     {
+                                         "unit":  "dhpt",
+                                         "use":  "skill",
+                                         "target":  "the_herta",
+                                         "when":  [
+                                                      {
+                                                          "what":  "dhpt.has_bondmate",
+                                                          "is":  false
+                                                      },
+                                                      {
+                                                          "what":  "team.skill_points",
+                                                          "min":  1
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "unit":  "dhpt",
+                                         "use":  "basic"
+                                     }
+                                 ]
+                  }
+              ],
+    "notes":  "Copy of framework/nousr/herta-herta.scenario.json team herta_herta_dhpt (Starward\u0027s default play and setting) pinned to the export the recording was played on (2026-12-13T00-45-54; Herta\u0027s worn relics as in the export). The recording\u0027s own play differs in two choices (Dan Heng PT\u0027s first turn a Skill on The Herta, Tribbie never using her Skill): that play scores 25,600 in the sim, inside the bar (decode .work/runs-out/rec-0933-pf-herta-decode.md, local)."
+}

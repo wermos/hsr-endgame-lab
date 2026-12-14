@@ -56,7 +56,9 @@ Predicted **101,817** (Prismatic 99,000; error bar 94,759 to 112,938). Your curr
 | 3 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | Euphoria; Pearl's Technique on Sparxie | 38,760 | 0% |
 
 Chance of nobody going down: 81%. The gain over your current roster was inside the error bars, so this was never a firm
-recommendation. Node 1 is a near tie: Herta (4-star) in Anaxa's place scores about the same (26,120 with Dan Heng PT).
+recommendation. Node 1 is a near tie: Herta (4-star) in Anaxa's place scores about the same (26,120 with Dan Heng PT on the old
+engine). Your 2026-12-14 run with Herta (4-star) / The Herta / Tribbie / Dan Heng PT (Delirium, The Herta entering) scored **25,800**;
+the current engine gives 25,760 (now an anchor, ledger 203). Herta's own relics are worth at most +0.6% there: no move for her.
 
 Relic moves: **none** (on the 12-10 export).
 

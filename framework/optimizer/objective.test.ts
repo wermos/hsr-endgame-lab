@@ -554,13 +554,17 @@ test('bars from the stored random-target spread: literals match the newest sprea
   }
   for (const a of PF_ANCHORS) {
     const e = entry(a.anchor)
-    assert.ok(Math.abs(e.ev - a.simAV) < 1e-9, `${a.anchor}: the spread's EV clear AV ${e.ev} is not PF_ANCHORS simAV ${a.simAV}`)
-    assert.deepEqual(e.observed, [...a.gameAV], `${a.anchor}: game values`)
-    same(spreadInBarUnits('pf-clear-av', e.ev, e.seeds), a.spread, `PF_ANCHORS ${a.team}`)
+    assert.ok(Math.abs(e.ev - a.sim) < 1e-9, `${a.anchor}: the spread's EV ${a.quantity} ${e.ev} is not PF_ANCHORS sim ${a.sim}`)
+    assert.deepEqual(e.observed, [...a.game], `${a.anchor}: game values`)
+    same(spreadInBarUnits(a.quantity === 'points' ? 'relative' : 'pf-clear-av', e.ev, e.seeds), a.spread, `PF_ANCHORS ${a.team}`)
     const b = errorBar('pf', a.team, a.node)
     assert.deepEqual(loHi(b), roundOut(hull(a.fromMisses, a.spread), 'relative'))
-    // Misses on uncapped points: sim AV / game AV - 1 (342.16 / 300 - 1 = +14.1%, 342.16 / 290 - 1 = +18.0%), inside fromMisses.
-    for (const g of a.gameAV) holds({ lo: a.fromMisses[0], hi: a.fromMisses[1] }, [a.simAV / g - 1, a.simAV / g - 1], `${a.team} PF miss vs ${g} AV`)
+    // Misses on uncapped points (game = sim x (1 + e)): a clear AV gives sim AV / game AV - 1 (342.16 / 300 - 1 = +14.1%,
+    // 342.16 / 290 - 1 = +18.0%); a points anchor game / sim - 1 (25,800 / 25,760 - 1 = +0.16%); inside fromMisses.
+    for (const g of a.game) {
+      const miss = a.quantity === 'points' ? g / a.sim - 1 : a.sim / g - 1
+      holds({ lo: a.fromMisses[0], hi: a.fromMisses[1] }, [miss, miss], `${a.team} PF miss vs ${g}`)
+    }
     holds(b, a.spread, `${a.team} PF spread`)
   }
 })
