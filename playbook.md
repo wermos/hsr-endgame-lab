@@ -74,9 +74,8 @@ Relic move (PF loadout only; gain +1.4% on Node 2, 36,280 -> 37,840):
 Runner-up: Archer / Rin / Sparkle / Robin on Node 2, 35,440 (P(down) 31%). Your current PF roster (Archer + Fu Xuan / The Herta +
 Anaxa / Elation) prices at ~92,000.
 
-**Herta (4-star) is overrated in the sim** (frame-by-frame pass of your 12-14 recording, ledger 205): her Skill by ~42% per hit
-and her Follow-Ups ~3x in wave 1 (the game gave one Follow-Up loop for two kills from above 50%). The team score still matched
-because The Herta does ~70% of the damage; Herta teams are not recommended anywhere, so no advice changes.
+**Herta (4-star) in the sim:** re-checked hit by hit against your 12-14 recording (ledger 206): her hits are ~10% under the game's (the
+game's were all crits), not overrated; one Follow-Up loop count is still open (test plan H4). Her build is worth +0.6% at most here.
 
 ---
 

@@ -534,6 +534,20 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   the Judge's toughness bar. Sim: 60 off the bar per death; a Voracity revive (+537,703) is not a death. J3's deaths at 355.8 s did
   not break the Judge where the sim's do.
 
+- **EL-L1 / EL-L2, "Let There Be Laughter" Energy (ledger 136; assumptions EL-L1 / EL-L2):** the cycle-start Aha turn for a team
+  with no Elation character was MoC 1036's period buff; with it gone no fight shows it. Removed from the test plan 2026-12-14.
+
+## Removed from the test plan, 2026-12-14 (answered or outdated)
+- **H4 (Herta (4-star)), from rec-0933 (ledgers 205 / 206):** HE2 settled (+5 Energy per Follow-Up loop = NouSR); HE9's half settled
+  (a respawn arriving does not cancel the Follow-Up); the TOTAL DAMAGE counter includes War Armor's self-hit and the Concordant
+  Truce hits inside the action. The "sim overrates Herta" note (Skill ~+42%, Follow-Ups ~3x) is withdrawn: her own hits are ~10%
+  under the game's (ledger 206). HE1 (loops after kills) and HE3 stay in the plan.
+- **L1's settled sentences (ledger 144 / 148):** the "Punchline 4 -> 24" is Welcome to the Cosmic City's +20 after Silver Wolf
+  LV.999's Ultimate (I1 3:36-3:37); her Technique box at the wave-2 / wave-3 entries is built (always a Bean in the data; I1 1:50
+  525,546 and 2:49 129,411, +3 Punchline each), only the box's on-screen name was never read.
+- **Robin E2 (prediction P39, ledger 95):** dropped; only relevant if the account takes Robin's E2 (the prediction stays in the ledger).
+- **Session K note:** DH-IG2 and PH-SD were answered from the 2026-12-07 Phainon clip (already listed above).
+
 ## Settled along the way
 - **Which mode the first Phainon recording was:** MoC 12 Starward Node 3, "Survival of the Fittest" (ledger row 13).
   Its "Aha's Big Help" is the 4.6 event buff that applies in Voracity-Corroded stages; modelling it is open (EG1–EG3).

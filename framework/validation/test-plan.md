@@ -13,9 +13,7 @@ enemy's Weakness list, a buff icon, the Action Order) is done while the game wai
 
 **Live periods (2026-12-14):** Memory of Chaos 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25, Session M), Apocalyptic Shadow
 "Navigator's Netherveil" (to 2026-12-28, Session K), Pure Fiction 2028 "Fiction Made Truth" (to 2027-01-11, L1 and the PF items in
-"Not urgent"). MoC 1036 "Survival of the Fittest" ended at the reset (banked 0 + 1 + 10 = 11, full stars): its Session J / L2 / L3
-items and the checks only its enemies could answer moved to `completed-tests.md` ("Closed at the MoC reset"); kit checks that any fight
-can answer stayed here.
+"Not urgent").
 
 What to field: `playbook.md`. PF from Starward 2026-12-14 (ledger P51: one relic move for Archer on Node 2); AS from the runs of
 2026-12-08 / 09 / 10 (ledger P45, 152, 161; no relic changes; rerun pending).
@@ -23,8 +21,8 @@ What to field: `playbook.md`. PF from Starward 2026-12-14 (ledger P51: one relic
 ---
 
 ## Session M: Memory of Chaos 1037 "Echo of Darkness" (new period, 2026-12-14)
-**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-14 with Node 2's The Giver / Savage God built (branch reset-moc-1037,
-not merged yet): **9 Cycles Used** (Phainon / Dan Heng PT / Sunday / Bronya 6, Archer / Rin / Sparkle / Trailblazer (Remembrance) 1,
+**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-14 with Node 2's The Giver / Savage God built (NouSR 74da511, ledger
+P50): **9 Cycles Used** (Phainon / Dan Heng PT / Sunday / Bronya 6, Archer / Rin / Sparkle / Trailblazer (Remembrance) 1,
 Elation 2) after three relic moves; Node 2 carries a 20% chance of someone going down. The error bar (6 to 10) is not validated: no
 recording of this period exists yet.
 
@@ -88,8 +86,7 @@ Steadfast fix (ledger 105: ~18% of damage missing; investigation `as-n2-gap.md`)
    Guide's out-of-turn actions (AN-C6).
 
 **K2, Node 3 (Silver Knight): no anchor yet.** Phainon / Dan Heng PT / Sunday / Sparkle, **"Land of Fertility"**, Dan Heng
-PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11) and PH-C / PH-E. (DH-IG2 and PH-SD
-were answered from the 2026-12-07 Phainon clip: `completed-tests.md`.)
+PT's Technique with **Phainon leading**. I read the Knight's first turns and statues (AS11) and PH-C / PH-E.
 **P49 / PH-H (Phainon's countdown, ledger P49):** right after his Ultimate (E1, Thus Burns the Dawn, no kill during the
 transformation) the final-hit entry in the action order should read **142.9 AV** (0.66 x 106 SPD; 161.2 would mean base SPD 94).
 
@@ -98,15 +95,15 @@ Why each check matters and what each outcome means: `review-finitehsr-2026-12.md
 `review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually
 and just record: I step through the video for the moments named below.
 
-**H4, Herta (4-star) in Pure Fiction (HE1, HE3, HE9 left).** The 2026-12-14 PF Node 1 recording (rec-0933, ledgers 203 / 205)
-settled HE2 (+5 Energy per Follow-Up loop, as the sim) and showed that an action's TOTAL DAMAGE counter includes War Armor's
-self-hit and the Concordant Truce hits inside the action. It also showed the sim overrates Herta (Skill ~+42% per hit, Follow-Ups
-~3x in wave 1); she is in no recommended team, so these are model checks, not advice. TH-D settled (`completed-tests.md`).
-1. **HE1 / HE9, the Follow-Up trigger (most useful):** one ally action that **kills two enemies that were both clearly above 50%
-   HP**, with no reinforcement arriving. Count Herta's Follow-Up hit sets and note her Energy (Ultimate button) before and after:
-   two loops (+10 Energy, two sets of hits) is the data reading the sim uses; one loop (+5) is what rec-0933 showed when The
-   Herta's Enhanced Skill killed both Furiae Warriors at once. (HE9's half is settled: a reinforcement spawning does not cancel the
-   Follow-Up.)
+**H4, Herta (4-star) (HE1, HE3 left) and The Herta (TH-T / TH-R).** The 2026-12-14 PF Node 1 recording (rec-0933, ledgers 203 / 205 / 206) settled HE2 (+5
+Energy per Follow-Up loop, as the sim). Hit by hit her damage is ~10% under the game's in the sim (ledger 206), not overrated. She
+is in no recommended team, so these are model checks, not advice.
+1. **HE1, how many Follow-Up loops after kills (most useful; a Memory of Chaos fight is best, no respawns there):** one ally action
+   that **kills two enemies that were both clearly above 50% HP**, and leaves no other enemy at 50% or below. Count Herta's
+   Follow-Up hit sets and note her Energy (Ultimate button) before and after. Two loops (+10 Energy) is the data reading the sim
+   uses. **No Follow-Up at all** would mean a kill does not count. rec-0933 showed one loop when The Herta's Enhanced Skill killed
+   both Furiae Warriors at once while a Pure Fiction respawn arrived mid-Follow-Up, which fits both "kills don't count" and "a respawn
+   clears her count". Both were tried in the sim and neither fits the whole run (ledger 206).
 2. **HE3 (E6):** Herta's own Skill fills her Energy and she casts her Ultimate at once (before the next unit's turn): is the ATK
    buff icon still there on her next turn? **Expected:** gone (NouSR). Needs a tap on her buff list on her next turn.
 3. **TH-T / TH-R (fixed 2026-12-08, ledger 124):** when an enemy carrying Interpretation dies, its stacks move one at a time to
@@ -116,29 +113,20 @@ self-hit and the Concordant Truce hits inside the action. It also showed the sim
 ## Session L: recordings that settle today's open points (2026-12-09; all optional, none blocks a decision)
 Each is one replay you can record whenever convenient; what to look at is listed so a plain recording is enough.
 
-**L1, PF 2028 Node 1, Elation (the I1 line-up and play).** Bullets 1-3 of the old list were answered from I1 itself (2026-12-13:
-`completed-tests.md`, "Answered from existing recordings"); a new recording is only needed for the two below, and only with an
-Action Order tap on your turn right after Pearl's Ultimate. Record through the score screen (ledger 140, 144; job elation-pf-n1): the sim is
-~55-80 AV slower than your I1 run (sim 370 AV, cycle 4; your ~290-300, cycle 3; faster than every random-target run). The
-"Punchline 4 -> 24" of row 144 is settled: it is Welcome to the Cosmic City's +20 after Silver Wolf LV.999's Ultimate (I1 3:36-3:37).
-- **Silver Wolf LV.999's Technique box at the wave-2 and wave-3 entries** (built: ledger 148; always a Bean in the data): only the
-  box's name is missing. I1 showed the damage (1:50: 525,546; 2:49: 129,411) and +3 Punchline each time (a Bean, inferred).
+**L1, PF 2028 Node 1, Elation (the I1 line-up and play).** The sim clears in cycle 3 like your I1 run, but ~45-50 AV later (342 AV
+vs ~290-300; ledger 198). One open point, needing an Action Order tap on your turn right after Pearl's Ultimate:
 - **Pearl's Ultimate:** where Silver Wolf LV.999 sits in the Action Order right after it (does she also get pushed forward 30%,
   on top of her extra turn? `in-game-checks.md`).
 
 ## Not urgent
-- **EL-W1b, Aha after a late wave 1:** an Elation MoC run where wave 1 ends at least 15 AV after Aha's turn (e.g. Silver Wolf
-  LV.999 finishes it at ~83 AV): Aha's first place in the wave-2 Action Order. The sim (Aha keeps its gauge) puts Aha before
-  everyone at ~50 AV into wave 2. Settles EL-W1 (recording 21.56's wave 1 ended too early to tell).
-- **EL-W1 / EL-L1 / EL-L2, Aha (job hoolay-gaps):** in any MoC run with a wave change while Aha is on the bar: Aha's place in the
-  Action Order just before and just after the change (kept, or back to a full turn?). In a team with no Elation character, a
-  "Let There Be Laughter" turn: one ally's Energy before and after (count the hits on them), and the Trailblazer (Remembrance)'s
-  Energy when Mem is hit and she is not.
+- **EL-W1, Aha at a MoC wave change (Node 3's Elation team this period):** a run where wave 1 ends at least 15 AV after Aha's turn
+  (e.g. Silver Wolf LV.999 finishes it at ~83 AV): Aha's place in the Action Order just before and just after the change. The sim
+  (Aha keeps its gauge) puts Aha before everyone at ~50 AV into wave 2 (recording 21.56's wave 1 ended too early to tell).
 - **IG-AHA1 Aha Instant vs a boss phase change (ledger 114):** in any Elation run where an Aha Instant empties a boss's HP bar BEFORE its last Elation Skill: after the bar refills, do the remaining Elation Skills fire before the boss's Phase II entrance (banner, buffs, actions)? K3 showed the case where the last Skill emptied it (the boss waited for the Instant).
 - **TH-A, a clean confirmation (optional; ledger 99 already supports it):** in any Hear Me Out on 4-5 enemies aimed at an
   edge, one where the far enemies (3+ places from the target) also took at least one bounce hit, so their final hit can be
   compared with their own bounce. Any recording of The Herta in PF / MoC may contain one; just mention it.
-- **RV1, Strong Reverberation** (MoC 1036 Node 3's Envoy is gone; PF 2028 Node 1's Furiae Warriors also inflict it): next time an ally gets it with no Firewall
+- **RV1, Strong Reverberation** (PF 2028 Node 1's Furiae Warriors inflict it): next time an ally gets it with no Firewall
   that wave, does that ally lose a whole turn on top of the 70% push-back (rec-2038 showed the push-back, kept after Firewall's
   dispel), and does the Envoy's Heaven's Fall land before that ally's turn? Modelled since ledger 184 (NouSR pf-cc), drawn runs
   only (user 2026-12-14); RV2-RV4 / RV-PF in `tools/nousr/docs/in-game-checks.md`.
@@ -159,7 +147,6 @@ Action Order tap on your turn right after Pearl's Ultimate. Record through the s
 - **AN-IMP, Anaxa's implanted Weaknesses (modelled since ledger 149; AN-R2 settled, ledger 191):** in any Anaxa fight, after each
   Anaxa Skill, the target's Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to; at the
   battle start, the Type his Technique implanted (the character you entered with, AN-R2).
-- **Robin E2 (P39):** only if you take E2 some day. Not worth the tokens this period (ledger 95).
 - **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip; the I4 clip had none legible).
 - **PF-T1, Concordant Truce on a dying enemy (ledger 177):** in any Elation PF clip at 60 fps, an Aha Instant where a Truce hit kills
@@ -169,7 +156,7 @@ Action Order tap on your turn right after Pearl's Ultimate. Record through the s
   reaches Phainon without picking him, his Coreflame before and after it (+0 or +1?).
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
-  a Sword or Kaboom box +0. The fix (not merged yet) counts Grit per Bean chance.
+  a Sword or Kaboom box +0 (the engine counts Grit per Bean chance since ledger 153).
 - **TG1-U, does an Ultimate restart Tengoku's count? (optional; assumptions AR7b, ledger 159):** an Archer turn that starts with
   Tengoku off (the fight's first chain, or after a one-Skill turn), with an Ultimate (Sparkle's is easiest) cast between his Skill 1
   and Skill 2 and no Joint ATK between them; damage popups on one target. Skill 2 / Skill 1 about x1.62: no restart (as NouSR);
