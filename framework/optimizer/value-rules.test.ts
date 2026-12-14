@@ -2,6 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { attemptMatches, AV_PER_CYCLE, chanceChange, chanceDeltas, chanceFallback, chancePairing, expectedBankedCycles, gainPaired, gainPasses, parseBankedResult } from './value-rules.ts'
+import { cannotReach, interimVerdict, LOOK_Z, looksOf } from './value-rules.ts'
 import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, chanceScore, chanceSearchApplies, newcombe, chanceToBeat, clearByCycle, expectedBanked, median, wilson, withAttempts, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
@@ -486,4 +487,54 @@ test('levelling gain with a chance-priced best placement: per seed against the a
   const g2 = levellingGain(at15, nowOther, [BASE], 0.01)
   assert.deepEqual(g2.perMode[0], [170])
   assert.equal(g2.worth, true)
+})
+
+test('early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones, the last look is today\'s rule', () => {
+  assert.equal(LOOK_Z, 3)
+  assert.deepEqual(looksOf(200), [50, 100, 150, 200])
+  assert.deepEqual(looksOf(100), [25, 50, 75, 100])
+  assert.deepEqual(looksOf(6), [2, 3, 5, 6])
+  assert.deepEqual(looksOf(3), [1, 2, 3])
+  assert.deepEqual(looksOf(1), [1])
+  assert.throws(() => looksOf(0))
+  // newcombe at another z: wider at 3 than at 1.96 (45/50 vs 22/50: low 0.1796 at z = 3).
+  assert.ok(Math.abs(newcombe(45, 50, 22, 50, 3).low - 0.1796) < 1e-4)
+  assert.ok(newcombe(45, 50, 22, 50, 3).low < newcombe(45, 50, 22, 50).low)
+  // A clear pass at 50 seeds: 90% vs 44% (Wilson low 0.707 at z = 3, difference low 0.180 > 0).
+  assert.equal(interimVerdict({ k: 45, n: 50 }, { k: 22, n: 50 }, 0.2), 'pass')
+  assert.equal(interimVerdict({ k: 35, n: 100 }, { k: 8, n: 100 }, 0.2), 'pass')
+  // Not yet clear: 4% vs 6% (Wilson high 0.214 >= 0.2 at z = 3), 34% vs 10% (Wilson low 0.178 < 0.2), 30% vs 4% (low 0.149).
+  assert.equal(interimVerdict({ k: 2, n: 50 }, { k: 3, n: 50 }, 0.2), undefined)
+  assert.equal(interimVerdict({ k: 17, n: 50 }, { k: 5, n: 50 }, 0.2), undefined)
+  assert.equal(interimVerdict({ k: 15, n: 50 }, { k: 2, n: 50 }, 0.2), undefined)
+  // A clear fail: the pick's upper bound under the bar (1/100: high 0.0835), or the difference's upper bound <= 0 (5/100 vs 60/100).
+  assert.equal(interimVerdict({ k: 1, n: 100 }, { k: 3, n: 100 }, 0.2), 'fail')
+  assert.equal(interimVerdict({ k: 40, n: 100 }, { k: 90, n: 100 }, 0.2), 'fail')
+  assert.equal(interimVerdict({ k: 40, n: 100 }, { k: 90, n: 100 }, 0.2, 1.96), 'fail')
+  // The bar exactly at the Wilson bound passes (>=), as chancePreferred does; without the default's seeds only the first bound counts.
+  assert.equal(interimVerdict({ k: 30, n: 50 }, undefined, 0.2), 'pass')
+  assert.equal(interimVerdict({ k: 30, n: 50 }, undefined, wilson(30, 50, 3).low), 'pass') // exactly at the bar
+  assert.equal(interimVerdict({ k: 12, n: 50 }, undefined, 0.2), undefined)
+  assert.equal(interimVerdict({ k: 1, n: 100 }, undefined, 0.2), 'fail')
+  // At z = 1.96 the interim rule is chancePreferred's own (stricter z: never a pass chancePreferred would not give).
+  for (const [k, n, kd, nd] of [[45, 50, 22, 50], [17, 50, 5, 50], [35, 100, 8, 100], [70, 200, 16, 200], [58, 200, 47, 200]]) {
+    const w = wilson(k, n)
+    assert.equal(interimVerdict({ k, n }, { k: kd, n: nd }, 0.2, 1.96) === 'pass', chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred)
+    if (interimVerdict({ k, n }, { k: kd, n: nd }, 0.2) === 'pass') assert.ok(chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred)
+  }
+})
+
+test('chance search early stop: a build is dropped only when even its upper-bound chance cannot reach the bar', () => {
+  // 0 of 75 beat, bar 2.5: 0 + 25 x 0.1071 + 1 = 3.68 > 2.5 -> look again; bar 4 -> dropped (3.68 <= 4).
+  assert.equal(cannotReach(0, 75, 100, 2.5), false)
+  assert.equal(cannotReach(0, 75, 100, 4), true)
+  // The score is k + 1: 0 + 2.68 alone is under a bar of 3, but the score 3.68 is not, so it plays on.
+  assert.equal(cannotReach(0, 75, 100, 3), false)
+  // 1 of 25 vs a bar of 11 (projected 25.99): look again; 1 of 25 vs a bar of 27: dropped.
+  assert.equal(cannotReach(1, 25, 100, 11), false)
+  assert.equal(cannotReach(1, 25, 100, 27), true)
+  // The last look never drops (n = total: today's full score decides).
+  assert.equal(cannotReach(0, 100, 100, 50), false)
+  // A dropped build's score so far (k + 1) is at most the bar, so the search (score > bar) never takes it.
+  for (const [k, n, bar] of [[0, 75, 4], [1, 25, 27], [3, 50, 60]]) if (cannotReach(k, n, 100, bar)) assert.ok(k + 1 <= bar)
 })

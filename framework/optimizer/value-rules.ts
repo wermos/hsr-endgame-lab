@@ -157,9 +157,47 @@ export function chanceToBeat(seeds: SeedOutcome[], ref: BeatRef, minRel: number)
  * Newcombe's hybrid score interval (method 10) for p1 - p2 of two independent binomials, from each one's Wilson interval:
  * low = d - sqrt((p1 - l1)^2 + (u2 - p2)^2), high = d + sqrt((u1 - p1)^2 + (p2 - l2)^2), d = p1 - p2.
  */
-export function newcombe(k1: number, n1: number, k2: number, n2: number): { diff: number, low: number, high: number } {
-  const a = wilson(k1, n1), b = wilson(k2, n2), p1 = k1 / n1, p2 = k2 / n2
+export function newcombe(k1: number, n1: number, k2: number, n2: number, z = 1.96): { diff: number, low: number, high: number } {
+  const a = wilson(k1, n1, z), b = wilson(k2, n2, z), p1 = k1 / n1, p2 = k2 / n2
   return { diff: p1 - p2, low: p1 - p2 - Math.hypot(p1 - a.low, b.high - p2), high: p1 - p2 + Math.hypot(a.high - p1, p2 - b.low) }
+}
+
+/**
+ * Early stopping (user 2026-12-14, perf-2026-12.md 6.6: "B", group sequential). The setting check and the chance search look at their
+ * seeds in four looks (`looksOf`: a quarter of the seeds each); at an interim look a comparison stops once it is clear at
+ * LOOK_Z = 3.0 (Haybittle-Peto: the interim bound is strict enough that the last look keeps today's 95% rule unchanged); the last
+ * look is today's rule on every seed. Seed i is the same battle however the looks cut the seeds (sim.ts seed parts), so a comparison
+ * that reaches the last look gives exactly today's result. `--no-early-stop` plays every seed.
+ */
+export const LOOK_Z = 3.0
+
+/** The looks over `seeds` seeds: a quarter each, rounded, ascending, the last = all (one look when there are fewer than 4 seeds). */
+export function looksOf(seeds: number): number[] {
+  if (!(Number.isInteger(seeds) && seeds >= 1)) throw new Error(`looksOf: needs a whole number of seeds >= 1, got ${seeds}`)
+  return [...new Set([1, 2, 3, 4].map(j => Math.max(1, Math.round((seeds * j) / 4))))]
+}
+
+/**
+ * The setting check at an interim look (`chancePreferred`'s rule at `z`): 'pass' when the pick clears both bounds, 'fail' when it
+ * cannot (its chance's upper bound below `minChance`, or the difference's upper bound at or below 0), else undefined (look again).
+ * Without the default's seeds (they failed to run) only the first bound applies, as in the caller's fallback.
+ */
+export function interimVerdict(pick: { k: number, n: number }, def: { k: number, n: number } | undefined, minChance: number, z = LOOK_Z): 'pass' | 'fail' | undefined {
+  const w = wilson(pick.k, pick.n, z)
+  const d = def ? newcombe(pick.k, pick.n, def.k, def.n, z) : undefined
+  if (w.low >= minChance && (!d || d.low > 0)) return 'pass'
+  if (w.high < minChance || (d && d.high <= 0)) return 'fail'
+  return undefined
+}
+
+/**
+ * The chance search at an interim look: true when a build with k beating seeds of n cannot reach the search's bar (its score k + 1
+ * must exceed `bar`) even if its remaining `total - n` seeds beat at its chance's upper bound at `z`. Its score so far, k + 1, is then
+ * at most `bar`, so the search never takes it.
+ */
+export function cannotReach(k: number, n: number, total: number, bar: number, z = LOOK_Z): boolean {
+  if (!(n < total)) return false
+  return k + (total - n) * wilson(k, n, z).high + 1 <= bar
 }
 
 /**

@@ -16,6 +16,8 @@
  *        replaces the default when one attempt beats the default's result with a chance whose 95% lower bound >= min-chance; Monte
  *        Carlo at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; user
  *        2026-12-10)
+ *        [--no-early-stop]   (plays every seed: by default the setting check and the chance search look at their seeds in four looks
+ *        and stop a comparison at a look where it is clear at z = 3, value-rules.ts LOOK_Z; user 2026-12-14)
  *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
  *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
@@ -42,7 +44,8 @@
  * Chance search (MoC, user 2026-12-10; value-rules.ts `chanceSearchApplies`): where the x1 pick's EV build already clears in fewer
  * cycles than the default's, EV cannot rank builds that keep that clear, so step 2 searches the pick's relics once more, scored by how
  * many seeded attempts (--chance-seeds 100, seeds apart from the check's) beat the default's result; a move must keep the EV clear and
- * gain over --chance-min-gain (0.1, relative). The found build is held through the joint search and exempt from the EV benefit check
+ * gain over --chance-min-gain (0.1, relative); a candidate stops at a look once it clearly cannot get there, and a build that loses the
+ * EV clear plays no seeds (it scores 0). The found build is held through the joint search and exempt from the EV benefit check
  * (the setting check by chance judges it). --chance-budget 60 builds; --no-chance-search skips it. Every result carries its margin to the Starward lines
  * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
  * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
@@ -68,7 +71,7 @@ import { encode } from './simcache'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
 import { scaledJudge } from './value'
 import {
-  adoptSetting, chancePreferred, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
+  adoptSetting, cannotReach, chancePreferred, interimVerdict, looksOf, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
   median, withAttempts, type BeatRef, type SeedOutcome,
 } from './value-rules'
 import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
@@ -361,26 +364,41 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   if (!(Number.isInteger(attempts) && attempts >= 1)) throw new Error(`--attempts takes a whole number >= 1, got ${attempts}`)
   const mcTask: MonteCarloTask = { seeds: num('mc-seeds', DEFAULT_MC_SEEDS), baseSeed: num('mc-seed', 1), crits: true, allyTargets: true, allyCc: true }
   if (!(Number.isInteger(mcTask.seeds) && mcTask.seeds >= 1 && Number.isInteger(mcTask.baseSeed))) throw new Error(`--mc-seeds takes a whole number >= 1 and --mc-seed a whole number; got ${mcTask.seeds} / ${mcTask.baseSeed}`)
-  const mcCache = new Map<string, SeedOutcome[] | { error: string }>()
-  const mcStats = { runs: 0, ms: 0 }
-  /** Seeded runs of team x node entries on the given builds (sim.ts `SimTask.monteCarlo`), through the pool and the sim cache. */
-  const mcOf = async (items: Array<{ idx: number, build: Build }>, task: MonteCarloTask = mcTask): Promise<Array<SeedOutcome[] | { error: string }>> => {
-    const keyOf = (x: { idx: number, build: Build }) => `${task.seeds}|${task.baseSeed}|${x.idx}|${JSON.stringify(keysOf(ctx, x.idx).map(k => x.build[k]))}`
-    const todo = new Map<string, typeof items[number]>()
-    for (const x of items) if (!mcCache.has(keyOf(x))) todo.set(keyOf(x), x)
+  // Early stopping (user 2026-12-14, value-rules.ts LOOK_Z): the setting check and the chance search look at their seeds in four looks.
+  const earlyStop = !flag('no-early-stop')
+  /** Each build's seeds played so far, by base seed, entry and build (seed i is the same battle whichever look plays it). */
+  const mcStore = new Map<string, SeedOutcome[] | { error: string }>()
+  const mcStats = { runs: 0, ms: 0, seeds: 0 }
+  /**
+   * The first `n` seeds of `task` for team x node entries on the given builds (sim.ts `SimTask.monteCarlo`), through the pool and the
+   * sim cache: only the seeds not yet played run, as one task per build from the next seed on.
+   */
+  const mcPrefix = async (items: Array<{ idx: number, build: Build }>, n: number, task: MonteCarloTask = mcTask): Promise<Array<SeedOutcome[] | { error: string }>> => {
+    const keyOf = (x: { idx: number, build: Build }) => `${task.baseSeed}|${x.idx}|${JSON.stringify(keysOf(ctx, x.idx).map(k => x.build[k]))}`
+    const todo = new Map<string, { x: typeof items[number], from: number }>()
+    for (const x of items) {
+      const k = keyOf(x), have = mcStore.get(k)
+      if (have === undefined || (Array.isArray(have) && have.length < n)) todo.set(k, { x, from: have === undefined ? 0 : (have as SeedOutcome[]).length })
+    }
     if (todo.size) {
       const t = performance.now()
       const list = [...todo]
-      const res = await pool.run(list.map(([, x], id) => {
+      const res = await pool.run(list.map(([, { x, from }], id) => {
         if (counts[x.idx].length !== 1) throw new Error(`setting check: ${tag(x.idx)} runs ${counts[x.idx].length} enemy counts, a stage node runs one`)
-        return { id, team: x.idx, relics: relicsFor(ctx, x.build, x.idx), count: counts[x.idx][0], monteCarlo: task }
+        return { id, team: x.idx, relics: relicsFor(ctx, x.build, x.idx), count: counts[x.idx][0], monteCarlo: { ...task, seeds: n - from, baseSeed: task.baseSeed + from } }
       }))
-      list.forEach(([k], i) => mcCache.set(k, res[i].error !== undefined ? { error: res[i].error! } : res[i].monteCarlo!))
+      list.forEach(([k, { from }], i) => {
+        const r = res[i]
+        mcStore.set(k, r.error !== undefined ? { error: r.error } : [...((mcStore.get(k) as SeedOutcome[] | undefined) ?? []), ...r.monteCarlo!])
+        mcStats.seeds += n - from
+      })
       mcStats.runs += list.length
       mcStats.ms += performance.now() - t
     }
-    return items.map(x => mcCache.get(keyOf(x))!)
+    return items.map(x => { const v = mcStore.get(keyOf(x))!; return Array.isArray(v) ? v.slice(0, n) : v })
   }
+  /** Every seed of `task` (the reports and the joint search's chances: no early stop). */
+  const mcOf = (items: Array<{ idx: number, build: Build }>, task: MonteCarloTask = mcTask) => mcPrefix(items, task.seeds, task)
   type Played = { idx: number, build: Build, ev: TeamEval | undefined }
   /**
    * V2: the pick's chance that one attempt beats the default's result (MoC: fewer cycles than the default's EV clear; PF / AS: >= gate-min
@@ -391,29 +409,57 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     chance?: ReturnType<typeof chanceToBeat>, defChance?: ReturnType<typeof chanceToBeat>, diff?: { diff: number, low: number, high: number }
     preferred?: boolean, pR?: number, banked?: number
     pickByCycle?: Array<{ cycles: number, p: number }>, defByCycle?: Array<{ cycles: number, p: number }>, pickMedian?: number, defMedian?: number
+    /** Early stopping: the seeds per play the verdict was decided on (fewer than --mc-seeds when an interim look was clear). */
+    seeds?: number, interim?: 'pass' | 'fail'
   }
-  const chanceCheck = async (pick: Played, def: Played): Promise<Chance> => {
-    const [ps, ds] = await mcOf([pick, def])
+  /** The check on the first `n` seeds of each play (`n` = --mc-seeds: today's check); `interim`: the early-stop verdict at that look. */
+  const chanceAt = async (pick: Played, def: Played, n: number): Promise<Chance & { decided: boolean }> => {
+    const [ps, ds] = await mcPrefix([pick, def], n)
     const defStage = def.ev && !def.ev.error ? def.ev.stages?.[0] : undefined
     const ref: BeatRef = mode === 'moc'
       ? { mode, ...(defStage?.cleared && defStage.cycle !== undefined && { cycle: defStage.cycle }) }
       : { mode, points: Array.isArray(ds) ? median(ds.map(x => x.points ?? NaN)) : NaN }
     const pickFails = !!pick.ev?.error || !Array.isArray(ps) || ps.some(x => x.error !== undefined)
     const defFails = !!def.ev?.error || !Array.isArray(ds)
-    if (!Array.isArray(ps)) return { ref, pickFails, defFails, error: ps.error }
+    if (!Array.isArray(ps)) return { ref, pickFails, defFails, error: ps.error, decided: true }
     const chance = chanceToBeat(ps, ref, minRel)
     // The fair version (user 2026-12-10): the default's own seeds on the same event; the pick must beat that chance too.
     const defChance = Array.isArray(ds) ? chanceToBeat(ds, ref, minRel) : undefined
     const verdict = defChance ? chancePreferred(chance, defChance, minChance) : undefined
     const defaultValue = ref.mode === 'moc' ? (ref.cycle !== undefined ? gameCycles(ref.cycle) : NaN) : ref.points
+    // An interim look decides only when clear at LOOK_Z; its verdict then agrees with today's rule on the same seeds (stricter bounds).
+    const last = n >= mcTask.seeds
+    const interim = last ? undefined : interimVerdict(chance, defChance, minChance)
     return {
-      ref, pickFails, defFails, chance, ...(defChance && { defChance }), ...(verdict && { diff: verdict.diff }),
-      preferred: verdict ? verdict.preferred : chance.low >= minChance, pR: withAttempts(chance.p, attempts),
+      ref, pickFails, defFails, chance, ...(defChance && { defChance }), ...(verdict && { diff: verdict.diff }), seeds: n, ...(interim && { interim }),
+      decided: last || interim !== undefined,
+      preferred: interim !== undefined ? interim === 'pass' : verdict ? verdict.preferred : chance.low >= minChance, pR: withAttempts(chance.p, attempts),
       ...(Number.isFinite(defaultValue) && { banked: expectedBanked(ps, ref, minRel, attempts, defaultValue) }),
       ...(mode === 'moc' && { pickByCycle: clearByCycle(ps), ...(Array.isArray(ds) && { defByCycle: clearByCycle(ds) }) }),
       ...(mode !== 'moc' && Array.isArray(ds) && { pickMedian: median(ps.map(x => x.points ?? NaN)), defMedian: median(ds.map(x => x.points ?? NaN)) }),
     }
   }
+  /**
+   * Setting checks, all looks at once (one pool call per look for every check still open): each stops at the first clear interim look
+   * (value-rules.ts `interimVerdict`) or at the last look, today's check on every seed. `--no-early-stop`: the last look only.
+   */
+  const chanceChecks = async (list: Array<[Played, Played]>): Promise<Chance[]> => {
+    const out = new Array<Chance>(list.length)
+    let open = list.map((_, i) => i)
+    for (const n of earlyStop ? looksOf(mcTask.seeds) : [mcTask.seeds]) {
+      await mcPrefix(open.flatMap(i => list[i]), n)
+      const next: number[] = []
+      for (const i of open) {
+        const { decided, ...r } = await chanceAt(list[i][0], list[i][1], n)
+        if (decided) out[i] = r
+        else next.push(i)
+      }
+      open = next
+      if (!open.length) break
+    }
+    return out
+  }
+  const chanceCheck = async (pick: Played, def: Played): Promise<Chance> => (await chanceChecks([[pick, def]]))[0]
   const pct = (x: number) => `${(100 * x).toFixed(1)}%`
   /** Only the cycles where the chance rises (cumulative), so a long tail of single seeds stays short. */
   const byCycleText = (xs: Array<{ cycles: number, p: number }> | undefined) => {
@@ -430,6 +476,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       + (dc && df ? `, default ${dc.k}/${dc.n} = ${pct(dc.p)}; pick - default ${pct(df.diff)} (95% ${pct(df.low)} to ${pct(df.high)}; needs > 0 at the low end)` : ', default seeds failed to run')
       + `; with ${attempts} attempts ${pct(r.pR!)}${dc ? ` (default ${pct(withAttempts(dc.p, attempts))})` : ''}`
       + (r.banked !== undefined ? `, expected banked ${r.ref.mode === 'moc' ? `${r.banked.toFixed(2)} cycles` : `${Math.round(r.banked).toLocaleString('en-US')} pts`}` : '')
+      + (r.interim ? `; stopped early: a clear ${r.interim} after ${r.seeds} of ${mcTask.seeds} seeds each` : '')
   }
   const chanceDetail = (r: Chance): string | undefined => (r.chance === undefined ? undefined : mode === 'moc'
     ? `P(clear by game cycle k) per attempt: pick ${byCycleText(r.pickByCycle)}; default ${byCycleText(r.defByCycle)}`
@@ -445,7 +492,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     return pts.length ? `median ${Math.round(median(pts)).toLocaleString('en-US')} pts (5-95% ${Math.round(q(0.05)).toLocaleString('en-US')}-${Math.round(q(0.95)).toLocaleString('en-US')})${tail}` : `no points${tail}`
   }
   const chanceJson = (r: Chance) => ({
-    ref: r.ref, ...(r.chance && { chance: r.chance, preferred: r.preferred, withAttempts: r.pR, attempts, minChance }), ...(r.defChance && { defaultChance: r.defChance, difference: r.diff }), ...(r.banked !== undefined && { expectedBanked: r.banked }),
+    ref: r.ref, ...(r.chance && { chance: r.chance, preferred: r.preferred, withAttempts: r.pR, attempts, minChance }), ...(r.interim && { stoppedEarly: { verdict: r.interim, seeds: r.seeds } }), ...(r.defChance && { defaultChance: r.defChance, difference: r.diff }), ...(r.banked !== undefined && { expectedBanked: r.banked }),
     ...(r.pickByCycle && { pickByCycle: r.pickByCycle }), ...(r.defByCycle && { defaultByCycle: r.defByCycle }), ...(r.error && { error: r.error }),
   })
   const better = (a: TeamEval | undefined, b: TeamEval | undefined) => (a && !a.error ? a.sum : -Infinity) > (b && !b.error ? b.sum : -Infinity) + 1e-9
@@ -495,13 +542,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const tC = performance.now()
       const own = (i: number): Played => ({ idx: i, build: subBuild(ctx.original, keysOf(ctx, i)), ev: base.get(i) })
       const checks = pairs.filter(p => p.best !== p.def)
-      await mcOf(checks.flatMap(p => [own(p.best), own(p.def)]))
+      const checked = new Map(checks.map((p, k) => [p, k]))
+      const results = await chanceChecks(checks.map(p => [own(p.best), own(p.def)]))
       console.log(`
-(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= ${pct(minChance)} (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); ${mcTask.seeds} seeds (--mc-seeds) at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; current builds; the default stays the fallback (${((performance.now() - tC) / 1000).toFixed(0)} s)`)
+(0b) Setting check by chance (user 2026-12-10): a pick other than the default replaces it only when ONE attempt beats the default's result with a chance whose 95% lower bound is >= ${pct(minChance)} (--min-chance) AND above the default's own chance of the same (Newcombe 95% lower bound of the difference > 0); ${mcTask.seeds} seeds (--mc-seeds)${earlyStop ? ` in looks of ${looksOf(mcTask.seeds).join(' / ')}, stopping at a look where the verdict is clear at z = 3 (user 2026-12-14; --no-early-stop plays every seed)` : ', every seed (--no-early-stop)'} at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; current builds; the default stays the fallback (${((performance.now() - tC) / 1000).toFixed(0)} s)`)
       for (const p of pairs) {
         const head = `  ${p.label.padEnd(32)} `
         if (p.best === p.def) { console.log(`${head}x1 pick = the default ${settingTag(p.def) || '(default)'}`); continue }
-        const r = await chanceCheck(own(p.best), own(p.def))
+        const r = results[checked.get(p)!]
         const d = adoptSetting({ pick: p.best, def: p.def, ...(r.chance && { preferred: r.preferred }), pickFails: r.pickFails, defFails: r.defFails })
         chosen[p.c][p.n] = d.chosen
         ;(p.row.settings as Array<{ chosen: boolean }>).forEach((x, k) => { x.chosen = p.ss[k] === d.chosen })
@@ -607,15 +655,31 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         if (!ps || !chanceSearchApplies(mode, ps, ds)) continue
         const ref: BeatRef = { mode: 'moc', ...(ds?.cleared && ds.cycle !== undefined && { cycle: ds.cycle }) }
         const tC = performance.now()
-        const score = async (builds: Build[]): Promise<Evaluation[]> => {
+        /**
+         * Seeds that beat the default, look by look (user 2026-12-14): a build whose EV run loses the start's clear scores 0 whatever
+         * its seeds do (chanceScore), so its seeds are not played (exact); with a `bar` (a search step's), a build stops at the first
+         * look where even its upper-bound chance cannot get its score above the bar (value-rules.ts `cannotReach`; its score so far
+         * is <= bar, so the search does not take it); the others play every seed.
+         */
+        const score = async (builds: Build[], bar?: number): Promise<Evaluation[]> => {
           const evs = await judge.evaluate(builds)
-          const seeds = await mcOf(builds.map(b => ({ idx: i, build: b })), searchTask)
-          return builds.map((b, k) => {
-            const sk = seeds[k]
-            const beat = Array.isArray(sk) ? chanceToBeat(sk, ref, minRel).k : 0
-            const err = !Array.isArray(sk) ? sk.error : evs[k].error
-            return { score: Array.isArray(sk) ? chanceScore(beat, stageOf(i, b), ps) : 0, parts: [beat], downed: evs[k].downed, ...(err !== undefined && { error: err }) }
-          })
+          const out = builds.map((b, k): Evaluation => ({ score: 0, parts: [0], downed: evs[k].downed, ...(evs[k].error !== undefined && { error: evs[k].error }) }))
+          let open = builds.map((_, k) => k).filter(k => evs[k].error === undefined && chanceScore(0, stageOf(i, builds[k]), ps) > 0)
+          const N = searchTask.seeds
+          for (const n of earlyStop && bar !== undefined ? looksOf(N) : [N]) {
+            const seeds = await mcPrefix(open.map(k => ({ idx: i, build: builds[k] })), n, searchTask)
+            const next: number[] = []
+            open.forEach((k, j) => {
+              const sk = seeds[j]
+              if (!Array.isArray(sk)) { out[k] = { ...out[k], error: sk.error }; return }
+              const beat = chanceToBeat(sk, ref, minRel).k
+              if (n < N && !cannotReach(beat, n, N, bar!)) { next.push(k); return }
+              out[k] = { ...out[k], score: chanceScore(beat, stageOf(i, builds[k]), ps), parts: [beat] }
+            })
+            open = next
+            if (!open.length) break
+          }
+          return out
         }
         const r = await searchTwoPhase(ctx, {
           keys, start, weights: w.weights, setPlans, evaluate: score, budget: num('chance-budget', 60), freeBudget: 0, spdFloor: floorOf(keys, start), spd,
@@ -948,8 +1012,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   } finally {
     await pool.close()
     if (mcStats.runs) {
-      console.log(`setting check by chance: ${mcStats.runs} runs with ${mcTask.seeds} seeds each, ${(mcStats.ms / 1000).toFixed(0)} s wall (in the total above)`)
-      out.settingCheck = { ...mcTask, minChance, attempts, minRel, runs: mcStats.runs, wallSeconds: mcStats.ms / 1000 }
+      console.log(`setting check by chance: ${mcStats.runs} runs, ${mcStats.seeds.toLocaleString('en-US')} seeds played (${mcTask.seeds} per check${earlyStop ? ', early stop on' : ''}), ${(mcStats.ms / 1000).toFixed(0)} s wall (in the total above)`)
+      out.settingCheck = { ...mcTask, minChance, attempts, minRel, earlyStop, runs: mcStats.runs, seedsPlayed: mcStats.seeds, wallSeconds: mcStats.ms / 1000 }
     }
     if (drOpts) {
       console.log(`down risk: ${downStats.runs} runs with ${drOpts.trials.toLocaleString('en-US')} replays each, ${(downStats.ms / 1000).toFixed(0)} s wall (in the total above)`)

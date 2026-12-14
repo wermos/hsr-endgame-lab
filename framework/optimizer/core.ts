@@ -228,7 +228,8 @@ export interface SearchOpts {
   start: Build
   weights: Record<string, StatVec>
   setPlans: Record<string, SetPlan[]>
-  evaluate: (builds: Build[]) => Promise<import('./search').Evaluation[]>
+  /** search.ts `SearchInput.evaluate` (`bar`: the chance search's early stop). */
+  evaluate: (builds: Build[], bar?: number) => Promise<import('./search').Evaluation[]>
   budget: number
   /** Phase B budget (no SPD floor, from phase A's result); 0 = skip. Used only with `spdFloor`. */
   freeBudget: number

@@ -64,8 +64,12 @@ export interface SearchInput {
   /** Only try a slot candidate whose proxy beats the current piece's (default true). */
   requireProxyGain?: boolean
   setPlans?: Record<string, SetPlan[]>
-  /** Scores builds; must return one evaluation per build, in order. */
-  evaluate: (builds: Build[]) => Promise<Evaluation[]>
+  /**
+   * Scores builds; must return one evaluation per build, in order. `bar` (a candidate step's): a build is taken only with a score
+   * above it, and the bar only rises within a search, so an evaluator may stop early on a build it can show stays at or below it and
+   * return any score <= bar for it (the chance search's early stop, user 2026-12-14). Undefined: score every build in full.
+   */
+  evaluate: (builds: Build[], bar?: number) => Promise<Evaluation[]>
   /** Most builds to evaluate, the start included. */
   maxEvaluations: number
   /** Accept a move only when its gain is above this (relative, default 0). */
@@ -155,7 +159,7 @@ export async function search(input: SearchInput): Promise<SearchResult> {
   let evaluations = 0
   let outOfBudget = false
   /** Evaluates what is not cached yet, within the budget. Returns undefined for builds the budget did not reach. */
-  async function evalAll(builds: Build[]): Promise<(Evaluation | undefined)[]> {
+  async function evalAll(builds: Build[], bar?: number): Promise<(Evaluation | undefined)[]> {
     const keys = builds.map(buildKey)
     const todo: number[] = []
     const seen = new Set<string>()
@@ -166,7 +170,7 @@ export async function search(input: SearchInput): Promise<SearchResult> {
       todo.push(i)
     }
     if (todo.length) {
-      const res = await input.evaluate(todo.map(i => builds[i]))
+      const res = await input.evaluate(todo.map(i => builds[i]), bar)
       if (res.length !== todo.length) throw new Error(`evaluate returned ${res.length} results for ${todo.length} builds`)
       todo.forEach((i, j) => cache.set(keys[i], res[j]))
       evaluations += todo.length
@@ -257,7 +261,8 @@ export async function search(input: SearchInput): Promise<SearchResult> {
         const all = coord === 'sets' ? setCandidates(member) : slotCandidates(member, coord)
         const cands = input.accept ? all.filter(c => input.accept!(c.build)) : all
         if (!cands.length) continue
-        const res = await evalAll(cands.map(c => c.build))
+        // The bar a candidate must beat (below): curEval only rises, so a build scored below one bar stays below every later one.
+        const res = await evalAll(cands.map(c => c.build), curEval.score * (1 + minGain))
         let pick = -1
         for (let i = 0; i < cands.length; i++) {
           const e = res[i]
