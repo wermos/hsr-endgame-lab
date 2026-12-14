@@ -172,9 +172,9 @@ export function pickOrdered(comps: Composition[], k: number, rnd: () => number):
 /**
  * Early stop A1 (user 2026-12-14, perf-2026-12.md 6.7): of a relic's simulated compositions in draw order (`pickOrdered`), the first
  * `after` are valued; when none of them is worth levelling the relic stops there (the rest take the nearest simulated value, as the
- * unsimulated ones always have), else every one is valued (today's result). `after` >= the sample: no stop.
+ * unsimulated ones always have), else every one is valued (today's result). `after` >= the sample: no stop. Opt-in (`--stop-after n`,
+ * user 2026-12-15); measured at n = 12.
  */
-export const DEFAULT_STOP_AFTER = 12
 export function firstLook(ordered: number[], after: number): { first: number[], rest: number[] } {
   if (!(Number.isInteger(after) && after >= 1)) throw new Error(`--stop-after takes a whole number >= 1, got ${after}`)
   return ordered.length > after ? { first: ordered.slice(0, after), rest: ordered.slice(after) } : { first: ordered, rest: [] }

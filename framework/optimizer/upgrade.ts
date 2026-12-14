@@ -20,8 +20,9 @@
  *    (`preview_substats`); every other roll goes into one of the 4 lines (1/4 each), priced at the MID tier. The line-count
  *    compositions (<= 56) with multinomial probabilities; at most `--samples` are simulated (all of them when there are fewer;
  *    else the 4 extremes + a probability-weighted sample), the others take the nearest simulated composition's result. Early stop
- *    A1 (user 2026-12-14): the sample is valued in draw order, first `--stop-after` (12) of them; a relic none of those is worth
- *    levelling stops there (printed "stopped early"); `--no-early-stop` values the whole sample.
+ *    A1 (user 2026-12-14; opt-in, user 2026-12-15): with `--stop-after n` (12 measured) the sample is valued in draw order, first n
+ *    of them; a relic none of those is worth levelling stops there (printed "stopped early"). It can lose a "level" instruction at
+ *    P(worth levelling) 5-20% (perf-2026-12.md 6.7), the long shots `--stop-p 0.05` keeps, so the default values the whole sample.
  * 4. Each simulated composition = a +15 copy of the relic, valued by value.ts on the relic's placements: per mode the top-1
  *    placement of each composition by the proxy screen, pooled over the compositions, the `--placements` most likely per mode
  *    (plus the member wearing the relic in that build, if any). Value = sum over modes of the best placement's mean gain over the
@@ -56,7 +57,7 @@ import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
 import { runProvenance, setMocScore, setPfScore } from './sim'
 import { levellingGain } from './value-rules'
-import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, DEFAULT_STOP_AFTER, describeTree, farmFlags, fillNearest, firstLook, rollSpreadOf, finalLines, lineName, pickOrdered, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
+import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, firstLook, rollSpreadOf, finalLines, lineName, pickOrdered, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
 import { relicLine, setOf, type DisplayRelic } from '../relics/display'
 import { loadEngine, type Placement, type PlacementValue, type RelicValue } from './value'
 import type { ExportRelic } from '../relics/oracle'
@@ -112,8 +113,9 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   // MoC value as plain AV to clear (objective.ts MocScore; 2026-12-06, the PF-cap principle): relics outlive this period's cycle boundary.
   setMocScore(mocScoreOf(arg('moc-score'), 'av'))
   const K = num('top', 40), S = num('samples', 24), P = num('placements', 2), pStop = num('stop-p', 0.05), spot = num('spot', 0)
-  // Early stop A1 (user 2026-12-14): a relic none of whose first --stop-after simulated compositions is worth levelling stops there.
-  const stopAfter = flag('no-early-stop') ? Infinity : num('stop-after', DEFAULT_STOP_AFTER)
+  // Early stop A1 (user 2026-12-14; opt-in, user 2026-12-15): with --stop-after n, a relic none of whose first n simulated
+  // compositions is worth levelling stops there. Off by default: it loses long shots (P(worth levelling) 5-20%) that --stop-p keeps.
+  const stopAfter = arg('stop-after') === undefined ? Infinity : num('stop-after', NaN)
   console.log(`Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; noise rule mean > ${num('noise-k', 2)} x SE; inputs ${files.join(', ')}`)
   const eng = await loadEngine(entryUrl, files, { weights: !flag('self-test') })
   const { ctx, modes } = eng

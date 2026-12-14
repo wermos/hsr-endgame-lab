@@ -1,7 +1,7 @@
 // node --test upgrade-plan.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_STOP_AFTER, firstLook, pickOrdered } from './upgrade-plan.ts'
+import { firstLook, pickOrdered } from './upgrade-plan.ts'
 import { compositions, condProb, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, rollSpreadOf, finalLines, multinomial, pickCompositions, planOf, showSub, type PlanRelic } from './upgrade-plan.ts'
 import { outcomes, subValue } from '../relics/outcomes.ts'
 
@@ -142,7 +142,6 @@ test('early stop A1 (user 2026-12-14): the sample in draw order, extremes first;
   assert.ok(top > 5 * Math.max(1, bottom), `${top} vs ${bottom}`)
   // Few compositions: all of them, in index order (nothing to stop).
   assert.deepEqual(pickOrdered(compositions(1), 24, gen(1)), [0, 1, 2, 3])
-  assert.equal(DEFAULT_STOP_AFTER, 12)
   assert.deepEqual(firstLook([5, 1, 9, 3, 7], 3), { first: [5, 1, 9], rest: [3, 7] })
   assert.deepEqual(firstLook([5, 1, 9], 3), { first: [5, 1, 9], rest: [] })
   assert.deepEqual(firstLook([5, 1], 12), { first: [5, 1], rest: [] })

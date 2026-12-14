@@ -143,8 +143,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   waits; when it lands, the AS n2 archer_hyacine anchor (-7.6% -> -10.8% with it, outside +-10%) becomes a known failure (user).
 - Speed-ups that change printed numbers (2026-12-14, user; `framework/optimizer/perf-2026-12.md` 6.5-6.7): early stopping "B" in the
   setting check and the chance search (quarter looks, interim stop at z = 3.0, the last look today's rule; no decision changed on
-  MoC 1037 / PF 2028; `--no-early-stop`); `--upgrade` stops a relic after 12 sampled outcomes none of which is worth levelling
-  (research note A1; it lost two "level" instructions at P(worth levelling) 6% / 12% of eight; `--no-early-stop` / `--stop-after`).
+  MoC 1037 / PF 2028; `--no-early-stop`); `--upgrade` stopping a relic after 12 sampled outcomes none of which is worth levelling
+  (research note A1) is opt-in, `--stop-after n` (2026-12-15: it lost two "level" instructions at P(worth levelling) 6% / 12% of
+  eight, the long shots `--stop-p 0.05` keeps).
   Approved, to do after these: Fribbels combo-state patches (D1, moves the vendor pin) and kit-level `combatStats` caching for Dan
   Heng PT / Sunday (D4, after a kit review), each its own commit. Not wanted: `--random` on threads (D5), more workers (D6). The
   per-scale early exit (D7 / research E2) is not valid under the noise rule (mean > 2 SE, 2026-12-06).

@@ -231,9 +231,9 @@ banked nodes" above); downed-ally changes are reported as notes, not value.
 
 **Upgrade planner (`--upgrade`, `optimizer/upgrade.ts`):** which relics to level and when to stop. Prefilters the export's
 5-star relics below +15 by a proxy screen (`--top 40`; a linear proxy, not an upper bound: `--spot` checks below the cut), enumerates the line-count compositions of the rolls left (a
-3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest; a relic none of whose first
-`--stop-after 12` sampled outcomes is worth levelling stops there, user 2026-12-14, perf-2026-12.md 6.7: it can lose a "level"
-instruction at P(worth levelling) 5-20%; `--no-early-stop` values every outcome), and gives per relic
+3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest; opt-in `--stop-after n`, user
+2026-12-15, perf-2026-12.md 6.7: a relic none of whose first n sampled outcomes is worth levelling stops there, ~30% faster at n = 12
+but it can lose a "level" instruction at P(worth levelling) 5-20%, so it is off by default), and gives per relic
 the value of the relic AS IT IS NOW (* = already worth equipping: an optimizer move, "equip as is"), E[value at +15],
 E[levelling gain] = the difference, P(worth levelling) (the +15 relic's per-scale gain over the as-is relic passes the benefit
 check; review F-13: the share of +15 roll outcomes whose gain passes the noise rule over enemy-HP scales x0.96-1.04 only, with no
