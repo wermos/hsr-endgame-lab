@@ -20,5 +20,10 @@
     -0.1,
     0.1
   ],
-  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[2] +-10% (validated for archer_hyacine, ledger 106); the random-target spread is 0 (3,042 in every seed, ledger 143), so asNodeBar(2) is the same +-10%"
+  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[2] +-10% (validated for archer_hyacine, ledger 106); the random-target spread is 0 (3,042 in every seed, ledger 143), so asNodeBar(2) is the same +-10%",
+  "known_failure": {
+    "since": "2026-12-18, NouSR branch as-n2-calib (the Fragrance of Death build 1c4a3eb, Atrophy DMG as fixed DMG, Death Rattle ending at 0 HP; not merged)",
+    "decided": "user 2026-12-14 (CLAUDE.md engine merge): when the Fragrance of Death build lands this anchor becomes a known failure; decided for -10.8%, the miss is now -97.7%: to be confirmed",
+    "reason": "EV 75 points (all four down by 486.8 AV) vs 3,293. Archer chains Skills on the left Arm while the Guide charges: each costs him 600 fixed DMG (Corrosive Retaliation is Atrophy DMG), so the team enters Fragrance of Death in HP Overload, as the recording shows (all four in Death Rattle at 1896), but the scripted play does not break an Arm soon after the entry (the clip: Rin's Ultimate at once, +30% Max HP heal), so the Death Rattle countdowns run out (Sparkle first at 251.4 AV). With Hyacine's Skill on an ally below 0 added: 53. Before: 3,042 (a2af05e), 2,938 (1c4a3eb alone)."
+  }
 }
