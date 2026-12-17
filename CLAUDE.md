@@ -17,7 +17,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
    CLAUDE.md "Maintainer: Smitty" rules are for that maintainer's sessions, not ours; its engineering rules do apply.
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
-## Current state (2026-12-17)
+## Current state (2026-12-18)
 - **MoC 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25; ledger 207 / 208, prediction P53; supersedes P52):** every enemy mechanic
   built (not run, warnings: Meiotic Division H37-5, Revelry); the Nemesis pick is a searched setting (`nemesis=<member>`, MoC 1037
   Node 1). Starward finds no trusted full-stars plan: Archer / Rin / Sparkle / RMC (Archer as Nemesis) n1_video 1, Phainon / Dan Heng
@@ -31,10 +31,14 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   overrated; her Follow-Up loop count stays the data reading until the HE1 clip.
 - **AS "Navigator's Netherveil" (to 2026-12-28; prediction P55, supersedes P45):** Sparxie team (Demon City's Collapse; banked 3,747) /
   The Herta / Anaxa / Tribbie / Hyacine 3,241 with The Herta's Head 11000 / Phainon / DHPT / Sunday / Sparkle 3,392 = 10,440 (10,380
-  with Node 1 banked; Prismatic 10,200).
+  with Node 1 banked; Prismatic 10,200). **Banked 2026-12-18: 3,747 + 3,247 + 3,249 = 10,243, Prismatic** (ledger 210; The Herta wore Head 11649).
+  Node 3 calibrated from rec-0023 and merged (ledger 211: sim 3,324 vs game 3,249). Node 2 calibration (branch `as-n2-calib`, NouSR ff93511 on
+  c4ff9c0 = 1c4a3eb; main 8d4a212) put off by the user 2026-12-18, not merged: Atrophy DMG is fixed damage (data), which fixes the gauge /
+  entry, but every scripted Node 2 play then wipes (needs survival-aware play; archer_hyacine 75 = -97.7%). Starward AS not rerun.
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
-- Engine: NouSR a2af05e (2026-12-17; ledger 208): merges perf-pass (Fribbels pin 96abed7, patch F7; optimizer early stopping B, A1 opt-in,
+- Engine: NouSR fdd960b (2026-12-18; ledger 211): merges as-n3-calib (AS Node 3: the Knight's per-turn extra action, statue Weakness by place,
+  taunt-summons, enemy self-shields; `--enemy-log`). Suite 3,843 green. Before that: NouSR a2af05e (2026-12-17; ledger 208): merges perf-pass (Fribbels pin 96abed7, patch F7; optimizer early stopping B, A1 opt-in,
   parallel checks) and nemesis-pick (player picks, `teams[].picks`). Suite 3,833 green. Before that: NouSR f097dd5 (2026-12-14; ledger 207): merges moc1037-gaps (every MoC 1037 enemy mechanic; the Rocking Rebel also moved
   MoC 1036 Node 1). Suite 3,816 green. Before that: NouSR 74da511 (2026-12-14; ledger 204): merges reset-moc-1037 (MoC 1037 period module and stages; Node 2's The Giver /
   Savage God / Conquer or Be Conquered on new generic pieces: untargetable holder, turn link, paired / absorbed summons; the
