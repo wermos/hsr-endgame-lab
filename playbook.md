@@ -109,6 +109,18 @@ Relic move (AS loadout only; kept by the benefit check, +2.3%):
 Runner-up: Archer / Rin / Sparkle / Hyacine on Node 2 with Phainon / Dan Heng PT / Sunday / Bronya on Node 3, 10,393. Your current
 AS roster (Archer + Fu Xuan on Node 3) prices at 9,592 on current builds.
 
+**Banked 2026-12-18 (recordings rec-0030 / rec-0041 / rec-0023): 3,747 + 3,247 + 3,249 = 10,243, Prismatic (12/12).** Both nodes were
+played with the settings above; The Herta still wore Head 11649 (the move above was not made). The sim is being recalibrated from these
+clips (Node 3: the Knight acts twice per turn, the statues live longer; Node 2: the Fragrance of Death gauge fills ~1.5x faster, its
+entry hit ignores DEF, "Death Wishes For More Death" kills allies in Death Rattle); the numbers above are pre-calibration. A replay only
+adds points, not stars. If you replay:
+- **Node 3:** never cast Phainon's Ultimate in an enemy's turn or after his own turn has ended. At 9+ Coreflame: Sunday's Skill on
+  Phainon, Phainon's Skill, then the Ultimate in that same turn; Sparkle's Skill in the turn just before (Dreamdiver ends with his next
+  turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order.
+- **Node 2:** equip Head 11000 on The Herta (sim +261 pre-calibration). Before each Fragrance of Death, top everyone up with Hyacine
+  (Tribbie first: in rec-0030 she entered phase 2's Fragrance on 1,198 HP, fell, and the run was lost). In Death Rattle, break the Arms
+  (each break heals allies below 0) and heal the ally with the lowest countdown. Tribbie's Skill whenever SP >= 1 (sim +112).
+
 ---
 
 ## Relic Recon and levelling (runs 2026-12-17)
