@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { anchorProblems, classify, loadAnchors, missInterval, quantile, readQuantity, seedResults, spreadLine, spreadOf, spreadStaleness } from './anchors.mjs'
+import { anchorProblems, classify, line, loadAnchors, missInterval, quantile, readQuantity, seedResults, SPREAD_KINDS, spreadLine, spreadOf, spreadStaleness } from './anchors.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..', '..', '..')
@@ -131,6 +131,60 @@ test('readQuantity: stats as the character screen shows them (flat floored, perc
 test('readQuantity: a team or member not in the result is a broken anchor (throws), not a sim outcome', () => {
   assert.throws(() => q({ kind: 'clear_cycle' }, 'nobody'), /team nobody not in the result/)
   assert.throws(() => q({ kind: 'stat', member: 'pearl', stat: 'spd' }), /member pearl not in team elation/)
+})
+
+const logged = {
+  runs: [{
+    team: 't4', stage: { cleared: true },
+    actions: [
+      { at: 0, cycle: 1, actor: 'dhpt', action: 'skill', kind: 'skill' },
+      { at: 14.4, cycle: 1, actor: 'dhpt', action: 'ultimate', kind: 'ultimate' },
+      { at: 19.8, cycle: 1, actor: 'sparkle', action: 'skill', kind: 'skill' },
+      { at: 23.4, cycle: 1, actor: 'dhpt', action: 'basic', kind: 'basic' },
+      { at: 55.9, cycle: 1, actor: 'phainon', action: 'stardeath_verdict', kind: 'skill' },
+    ],
+    enemy_actions: [
+      { at: 14.4, enemy: 'enemy1', name: 'knight', attack: 'skill11' },
+      { at: 14.4, enemy: 'enemy1', name: 'knight', attack: 'skill14' },
+      { at: 33.4, enemy: 'enemy2', name: 'speartip', attack: 'skill01' },
+      { at: 191.7, enemy: 'enemy1', name: 'knight', attack: 'skill11' },
+    ],
+  }, { team: 'nolog', stage: { cleared: true } }],
+}
+const qa = (quantity, team = 't4') => readQuantity({ id: 't', team, quantity }, logged)
+
+test('readQuantity: action_av = the AV of the nth matching ally action (kind / name / from an AV); none -> null', () => {
+  assert.equal(qa({ kind: 'action_av', member: 'dhpt', nth: 1 }).value, 0)
+  assert.equal(qa({ kind: 'action_av', member: 'dhpt', nth: 3 }).value, 23.4)
+  assert.equal(qa({ kind: 'action_av', member: 'dhpt', action_kind: ['basic', 'skill'], nth: 2 }).value, 23.4)
+  assert.equal(qa({ kind: 'action_av', member: 'dhpt', action_kind: ['basic', 'skill'], min_av: 1, nth: 1 }).value, 23.4)
+  assert.equal(qa({ kind: 'action_av', member: 'dhpt', action_kind: 'ultimate', nth: 1 }).value, 14.4)
+  assert.equal(qa({ kind: 'action_av', member: 'phainon', action: 'stardeath_verdict', nth: 1 }).value, 55.9)
+  assert.equal(qa({ kind: 'action_av', member: 'phainon', action_kind: 'basic', nth: 1 }).value, null)
+  assert.throws(() => qa({ kind: 'action_av', member: 'dhpt', nth: 1 }, 'nolog'), /no actions/)
+})
+
+test('readQuantity: enemy_action_av = the AV of the nth action of that attack by that stage enemy; a chain part counts', () => {
+  assert.equal(qa({ kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 2 }).value, 191.7)
+  const r = qa({ kind: 'enemy_action_av', enemy: 'knight', attack: 'skill14', nth: 1 })
+  assert.equal(r.value, 14.4)
+  assert.match(r.note, /with skill11/)
+  assert.equal(qa({ kind: 'enemy_action_av', enemy: 'knight', attack: 'skill14', nth: 2 }).value, null)
+  assert.equal(qa({ kind: 'enemy_action_av', enemy: 'speartip', attack: 'skill11', nth: 1 }).value, null)
+  assert.throws(() => qa({ kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 }, 'nolog'), /run with --enemy-log/)
+})
+
+test('anchorProblems: action timings need their fields; they have no random-target spread', () => {
+  const base = { ...asN1, unit: 'abs', observed: 15, tolerance: [-2, 2] }
+  assert.deepEqual(anchorProblems({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 } }), [])
+  assert.deepEqual(anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', action_kind: ['basic', 'skill'], min_av: 1, nth: 1 } }), [])
+  assert.match(anchorProblems({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', nth: 1 } }).join(), /quantity\.attack/)
+  assert.match(anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', nth: 0 } }).join(), /quantity\.nth/)
+  assert.match(anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', nth: 1, action_kind: 'turn' } }).join(), /quantity\.action_kind/)
+  assert.ok(!SPREAD_KINDS.includes('action_av') && !SPREAD_KINDS.includes('enemy_action_av'))
+  const v = classify({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 }, status: 'pass' }, 14.4)
+  assert.equal(v.status, 'PASS')
+  assert.match(line({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 }, status: 'pass' }, 14.4, 'n', v), /skill11 #1 AV: sim 14\.4 vs game 15\.0 \(miss -0\.6/)
 })
 
 test('every committed anchor file is valid, has a unique id and names a scenario that exists', () => {

@@ -1,0 +1,27 @@
+{
+  "id": "as3022-n3-knight-skill01-1-av",
+  "ledger": "ledger 210 (rec-0023); job as-n3-calib (its row: to be added by the lead)",
+  "source": "user recording rec-0023 (2026-12-18, AS \"Navigator's Netherveil\" Node 3; decode rec-1218-n3); game AV = 2000 - the HUD's Remaining Action Value",
+  "scenario": "framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json",
+  "team": "phainon_dhpt_sunday_sparkle",
+  "quantity": {
+    "kind": "enemy_action_av",
+    "enemy": "silver-knight-of-virtuous-gallantry-302401304",
+    "attack": "skill01",
+    "nth": 1
+  },
+  "observed": 130,
+  "observed_note": "Piety in the Knight's second turn (\"DMG Boost\", Piety + Extra Action) at ~130 AV (t=83-86 s)",
+  "unit": "abs",
+  "tolerance": [
+    -2,
+    2
+  ],
+  "status": "gap",
+  "gap_reason": "Play: P55's policy casts Soulscorch Edict at 76.3 AV in Transformation 1, which makes every enemy act at once, so the sim's second Knight turn (Sweeping Lance + Piety) comes at 76.3 instead of 122.6 (14.4 + Lance's Summon's DelayRatio 1.5 x 72.2); the user's T1 forced no enemy turn there. Open reading: the game's ~130 and 203 fit the turn's LAST action setting the delay (Sweeping Lance 1.6: 15 + 115 = 130) rather than the first (the sim's rule: 123); IN-GAME CHECK in the job report.",
+  "gap_bound": [
+    -55,
+    2
+  ],
+  "gap_bound_source": "today's miss (NouSR b004518) rounded outward to the next 5 AV; objective.ts has no bar for action timings"
+}

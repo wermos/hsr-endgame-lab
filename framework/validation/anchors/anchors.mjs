@@ -3,13 +3,18 @@
 // Tested by anchors.test.mjs.
 //
 // Sign convention: miss = sim - observed (unit "abs") or sim / observed - 1 (unit "rel"); positive = the sim's number is the
-// higher one (for a clear cycle or a clear AV: the sim is slower; for points or a stat: the sim is higher).
+// higher one (for a clear cycle or a clear AV: the sim is slower; for points or a stat: the sim is higher; for an action's AV: the
+// sim's action comes later).
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { showFlat, showPct } from '../../relics/display.ts'
 
-export const KINDS = ['clear_cycle', 'clear_av', 'wave_av', 'wave_cycle', 'points', 'stat']
+export const KINDS = ['clear_cycle', 'clear_av', 'wave_av', 'wave_cycle', 'points', 'stat', 'action_av', 'enemy_action_av']
+/** Ally action kinds in the result's `runs[].actions[].kind` (an `action_av` anchor may filter on one or several). */
+export const ACTION_KINDS = ['basic', 'skill', 'ultimate', 'follow_up', 'elation_skill']
+/** Kinds that read when something happened (AV of the battle), shown to 0.1 AV. */
+const AV_KINDS = ['clear_av', 'wave_av', 'action_av', 'enemy_action_av']
 /** Result stats the NouSR result echoes per member (`teams[].members[].stats`), and how the character screen shows each. */
 export const STATS = { spd: 'flat', hp: 'flat', def: 'flat', err: 'pct', effect_res: 'pct' }
 
@@ -33,6 +38,22 @@ export function anchorProblems(a, file) {
   if (q.kind === 'stat') {
     if (!str(q.member)) p.push('quantity.member: the member key')
     if (!(q.stat in STATS)) p.push(`quantity.stat: one of ${Object.keys(STATS).join(', ')}`)
+  }
+  // Action timings (job as-n3-calib, 2026-12-18): the AV at which the nth matching action started. `action_av` reads the ally log
+  // (`runs[].actions`, on unless --no-log); `enemy_action_av` reads the stage enemies' log (`runs[].enemy_actions`, run.mjs passes
+  // --enemy-log). Matching by the enemy's stage name (its key in data/stages) and the attack id: one entry per part of a chain.
+  const nth = x => Number.isInteger(x) && x >= 1
+  if (q.kind === 'action_av') {
+    if (!str(q.member)) p.push('quantity.member: the member key (or a memosprite\'s unit id)')
+    if (!nth(q.nth)) p.push('quantity.nth: which matching action, from 1')
+    if (q.action_kind !== undefined && ![q.action_kind].flat().every(k => ACTION_KINDS.includes(k))) p.push(`quantity.action_kind: one or a list of ${ACTION_KINDS.join(', ')}`)
+    if (q.action !== undefined && !str(q.action)) p.push('quantity.action: the action name')
+    if (q.min_av !== undefined && !isNum(q.min_av)) p.push('quantity.min_av: a number (AV)')
+  }
+  if (q.kind === 'enemy_action_av') {
+    if (!str(q.enemy)) p.push('quantity.enemy: the enemy\'s stage name (its key in data/stages)')
+    if (!str(q.attack)) p.push('quantity.attack: the attack id')
+    if (!nth(q.nth)) p.push('quantity.nth: which matching action, from 1')
   }
   need('observed', x => isNum(x) || (Array.isArray(x) && x.length >= 1 && x.every(isNum)), 'a number, or a list of numbers (several recordings)')
   need('unit', x => x === 'abs' || x === 'rel', '"abs" or "rel"')
@@ -92,6 +113,20 @@ export function readQuantity(anchor, result) {
   }
   const run = result.runs?.find(r => r.team === anchor.team)
   if (!run) throw new Error(`${anchor.id}: team ${anchor.team} not in the result`)
+  if (q.kind === 'action_av') {
+    if (!Array.isArray(run.actions)) throw new Error(`${anchor.id}: the run has no actions (run without --no-log)`)
+    const kinds = q.action_kind === undefined ? undefined : [q.action_kind].flat()
+    const hits = run.actions.filter(a => a.actor === q.member && (kinds === undefined || kinds.includes(a.kind))
+      && (q.action === undefined || a.action === q.action) && (q.min_av === undefined || a.at >= q.min_av))
+    const a = hits[q.nth - 1]
+    return a ? { value: a.at, note: `${a.action}, cycle ${a.cycle}` } : { value: null, note: `${hits.length} matching action(s)` }
+  }
+  if (q.kind === 'enemy_action_av') {
+    if (!Array.isArray(run.enemy_actions)) throw new Error(`${anchor.id}: the run has no enemy_actions (run with --enemy-log)`)
+    const hits = run.enemy_actions.filter(a => a.name === q.enemy && a.attack === q.attack)
+    const a = hits[q.nth - 1]
+    return a ? { value: a.at, note: `${a.enemy}; with ${run.enemy_actions.filter(b => b.enemy === a.enemy && b.at === a.at && b.attack !== a.attack).map(b => b.attack).join(' + ') || 'nothing else'} at that AV` } : { value: null, note: `${hits.length} matching action(s)` }
+  }
   const s = run.stage
   if (!s) throw new Error(`${anchor.id}: the run has no stage (not a real-stage scenario)`)
   if (q.kind === 'points') {
@@ -147,8 +182,11 @@ function classifyBare(anchor, value) {
 // NouSR's Monte Carlo over random enemy targets (`cli.js run --random <n>`, DESIGN.md "Random targets on crowds"); the
 // expected-value (EV) run stays the sim's number, and the seeds show how far target luck alone moves the anchored quantity.
 
-/** Kinds a Monte Carlo seed can move: every kind but `stat` (a character screen does not depend on targets). */
-export const SPREAD_KINDS = KINDS.filter(k => k !== 'stat')
+/**
+ * Kinds a Monte Carlo seed can move: every kind but `stat` (a character screen does not depend on targets) and the action timings
+ * (a seed's summary has no action log).
+ */
+export const SPREAD_KINDS = KINDS.filter(k => !['stat', 'action_av', 'enemy_action_av'].includes(k))
 
 /**
  * Each seed of a Monte Carlo run (`runs[].monte_carlo.per_seed`) as a result `readQuantity` can read: the seed's clear, clear
@@ -242,16 +280,18 @@ export function spreadStaleness(stored, nousr, anchors) {
 /** A number as a line shows it: relative misses in percent, AVs to 0.1, counts whole. */
 export function fmt(x, unit, kind) {
   if (unit === 'rel') return `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1)}%`
-  const digits = kind === 'clear_av' || kind === 'wave_av' ? 1 : (Number.isInteger(x) ? 0 : 1)
+  const digits = AV_KINDS.includes(kind) ? 1 : (Number.isInteger(x) ? 0 : 1)
   return `${x >= 0 ? '+' : ''}${x.toFixed(digits)}`
 }
 
-const plain = (v, kind) => (kind === 'clear_av' || kind === 'wave_av' ? v.toFixed(1) : Number.isInteger(v) ? v.toLocaleString('en-US') : String(v))
+const plain = (v, kind) => (AV_KINDS.includes(kind) ? v.toFixed(1) : Number.isInteger(v) ? v.toLocaleString('en-US') : String(v))
+
+const actionWhat = q => `${q.member} ${q.action ?? [q.action_kind ?? 'action'].flat().join('/')} #${q.nth} AV${q.min_av === undefined ? '' : ` (counted from ${q.min_av} AV)`}`
 
 /** One report line for an anchor. */
 export function line(anchor, value, note, verdict) {
   const k = anchor.quantity.kind
-  const what = { clear_cycle: 'clear cycle', clear_av: 'clear AV', points: 'points', wave_av: `wave ${anchor.quantity.wave} AV`, wave_cycle: `wave ${anchor.quantity.wave} cycle`, stat: `${anchor.quantity.member} ${anchor.quantity.stat}` }[k]
+  const what = { clear_cycle: 'clear cycle', clear_av: 'clear AV', points: 'points', wave_av: `wave ${anchor.quantity.wave} AV`, wave_cycle: `wave ${anchor.quantity.wave} cycle`, stat: `${anchor.quantity.member} ${anchor.quantity.stat}`, action_av: actionWhat(anchor.quantity), enemy_action_av: `${anchor.quantity.attack} #${anchor.quantity.nth} AV` }[k]
   const obs = [anchor.observed].flat().map(v => plain(v, k)).join(' / ')
   const sim = value === null ? 'none' : plain(value, k)
   const range = m => (m[0] === m[1] ? fmt(m[0], anchor.unit, k) : `${fmt(m[0], anchor.unit, k)}..${fmt(m[1], anchor.unit, k)}`)
