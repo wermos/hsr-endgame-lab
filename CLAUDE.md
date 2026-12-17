@@ -148,7 +148,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   eight, the long shots `--stop-p 0.05` keeps).
   Approved, to do after these: Fribbels combo-state patches (D1, moves the vendor pin) and kit-level `combatStats` caching for Dan
   Heng PT / Sunday (D4, after a kit review), each its own commit. D1 built 2026-12-17 as Fribbels patch F7 (one conditional
-  controller per factory and arguments; perf-2026-12.md 6.8; kernel -23%, outputs identical); D4 not started. Not wanted: `--random` on threads (D5), more workers (D6). The
+  controller per factory and arguments; perf-2026-12.md 6.8; kernel -23%, outputs identical); D4 reviewed 2026-12-17: a kit-level cache cannot be exact (its key would be the whole request,
+  which the battle already caches; perf-2026-12.md 6.9), not built; D4a / D4b there change numbers. Not wanted: `--random` on threads (D5), more workers (D6). The
   per-scale early exit (D7 / research E2) is not valid under the noise rule (mean > 2 SE, 2026-12-06).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
