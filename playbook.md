@@ -117,9 +117,13 @@ adds points, not stars. If you replay:
 - **Node 3:** never cast Phainon's Ultimate in an enemy's turn or after his own turn has ended. At 9+ Coreflame: Sunday's Skill on
   Phainon, Phainon's Skill, then the Ultimate in that same turn; Sparkle's Skill in the turn just before (Dreamdiver ends with his next
   turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order.
-- **Node 2:** equip Head 11000 on The Herta (sim +261 pre-calibration). Before each Fragrance of Death, top everyone up with Hyacine
+- **Node 2:** keep The Herta's Head 11649 (the one you cleared with). The Head 11000 move was priced on damage alone; the game data
+  (2026-12-18 calibration, branch not merged) shows the Guide's Atrophy hits are fixed damage that ignore DEF and shields, so the fight
+  is decided by survival and 11000's lost HP% costs more than its damage gains (sim: 11000 wipes, 11649 clears in about a third to a
+  half of attempts). Before each Fragrance of Death, top everyone up with Hyacine
   (Tribbie first: in rec-0030 she entered phase 2's Fragrance on 1,198 HP, fell, and the run was lost). In Death Rattle, break the Arms
-  (each break heals allies below 0) and heal the ally with the lowest countdown. Tribbie's Skill whenever SP >= 1 (sim +112).
+  (each break heals allies below 0) and heal the ally with the lowest countdown. Keep a Skill Point for Hyacine's Skill when an ally is below 0 (the calibrated sim: that
+  rule clears 48% of attempts vs 33% without it; spending SP on Tribbie's Skill, worth +112 before calibration, now loses).
 
 ---
 
