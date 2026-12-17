@@ -1,0 +1,27 @@
+{
+  "id": "as3022-n3-knight-skill11-2-av",
+  "ledger": "ledger 210 (rec-0023); job as-n3-calib (its row: to be added by the lead)",
+  "source": "user recording rec-0023 (2026-12-18, AS \"Navigator's Netherveil\" Node 3; decode rec-1218-n3); game AV = 2000 - the HUD's Remaining Action Value",
+  "scenario": "framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json",
+  "team": "phainon_dhpt_sunday_sparkle",
+  "quantity": {
+    "kind": "enemy_action_av",
+    "enemy": "silver-knight-of-virtuous-gallantry-302401304",
+    "attack": "skill11",
+    "nth": 2
+  },
+  "observed": 203,
+  "observed_note": "Lance's Summon + Piety (t=120 s), read from the HUD (integer, +-1)",
+  "unit": "abs",
+  "tolerance": [
+    -2,
+    2
+  ],
+  "status": "gap",
+  "gap_reason": "Follows the second turn (see as3022-n3-knight-skill01-1-av): the sim's forced turn at 76.3 + 1.6 x 72.2 = 191.7; the game's ~130 + 72.2 = 203.",
+  "gap_bound": [
+    -15,
+    2
+  ],
+  "gap_bound_source": "today's miss (NouSR b004518) rounded outward to the next 5 AV; objective.ts has no bar for action timings"
+}

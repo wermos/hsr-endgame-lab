@@ -1,0 +1,27 @@
+{
+  "id": "as3022-n3-knight-skill15-1-av",
+  "ledger": "ledger 210 (rec-0023); job as-n3-calib (its row: to be added by the lead)",
+  "source": "user recording rec-0023 (2026-12-18, AS \"Navigator's Netherveil\" Node 3; decode rec-1218-n3); game AV = 2000 - the HUD's Remaining Action Value",
+  "scenario": "framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json",
+  "team": "phainon_dhpt_sunday_sparkle",
+  "quantity": {
+    "kind": "enemy_action_av",
+    "enemy": "silver-knight-of-virtuous-gallantry-302401304",
+    "attack": "skill15",
+    "nth": 1
+  },
+  "observed": 241,
+  "observed_note": "Soul Regained + Shield's Summon + Shield's Retribution (taunt) as one turn, forced by Soulscorch Edict, read from the HUD (integer, +-1)",
+  "unit": "abs",
+  "tolerance": [
+    -2,
+    2
+  ],
+  "status": "gap",
+  "gap_reason": "Forced by Soulscorch in both; the sim's Transformation 2 starts later (Ultimate 2 at 242.0 vs the game's 221: play and energy), so its Soulscorch, and this turn, come ~20 AV later.",
+  "gap_bound": [
+    -2,
+    25
+  ],
+  "gap_bound_source": "today's miss (NouSR b004518) rounded outward to the next 5 AV; objective.ts has no bar for action timings"
+}

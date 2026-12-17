@@ -139,7 +139,8 @@ async function gate() {
     let entry = prepare(s)
     if (entry.file) {
       const out = path.join(tmp, `${n}.result.json`)
-      const err = await new Promise(resolve => execFile(process.execPath, [cli, 'run', path.relative(nousr, entry.file), '-o', out, '--no-color'],
+      // --enemy-log: the stage enemies' actions for `enemy_action_av` anchors (ally-only results are unchanged by it).
+      const err = await new Promise(resolve => execFile(process.execPath, [cli, 'run', path.relative(nousr, entry.file), '-o', out, '--no-color', '--enemy-log'],
         { cwd: nousr, maxBuffer: 1 << 28 }, (e, _stdout, stderr) => resolve(e ? String(stderr) : undefined)))
       // The CLI exits non-zero on run warnings too; a written result counts as a run (run.cjs does the same).
       if (!fs.existsSync(out)) entry = { error: `run failed: ${String(err).slice(0, 300)}` }

@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../../tools/nousr/schema/scenario.schema.json",
+  "format": "nousr-scenario",
+  "version": 1,
+  "game_version": "4.7",
+  "name": "rec-0023: AS \"Navigator's Netherveil\" Node 3 (Silver Knight), Phainon / Sunday / Sparkle / Dan Heng PT in the recording's line-up, P55 play",
+  "notes": "Anchor scenario for recording rec-0023 (2026-12-18, game 3,249, boss down at ~751 AV). Line-up as in the recording: Phainon 1, Sunday 2, Sparkle 3, Dan Heng PT 4 (party slot decides which Shield taunts whom, AS3-T). Finality's Axiom: Land of Fertility, Read (user, 2026-12-18: the playbook's pick). Gear: the pinned export 2026-12-13T00-45-54 (P55: no relic moves for AS). Play: P55's policy (framework/nousr/phainon-team-as-node3.scenario.json), not the recorded play (its turn-by-turn choices are not expressible as a policy today; job as-n3-calib). Phainon E1 (Thus Burns the Dawn S1, Wavestrider 4 + Arcadia). Teammates' Ultimates are held while Phainon is transformed (they depart; the kit stops the run otherwise). Khaslana: Stardeath Verdict at 4 Scourge (and on the last acting turn with any Scourge), Soulscorch Edict against 3+ enemies, else Bloodthorn Ferry. Sunday and Sparkle Skill Phainon; Dan Heng PT makes Phainon his Bondmate, then shields.",
+  "account": "../../../../archive_output-2026-12-13T00-45-54.json",
+  "battle": {
+    "mode": "moc",
+    "cycles": 20,
+    "start": {
+      "energy": 0.5,
+      "skill_points": 3,
+      "techniques": true
+    },
+    "notes": "Real stage (data/stages) with the Apocalyptic Shadow rules of src/modes/apocalypticShadow.ts: 2,000 AV timer (community value), Steadfast Safeguard, Ruinous Embers (+25% Skill / +15% Elation DMG taken), Boss phases at full HP, and the score (stage.score in the result). 20 cycles cover the 2,000 AV timer; the battle ends when it runs out."
+  },
+  "enemies": {
+    "stage": "as-3023-4-node3",
+    "targeting": "highest-hp",
+    "notes": "Primary target: highest rank, then highest current HP, kept until defeated. Land of Fertility: Read (user).",
+    "stage_buff": "Land of Fertility"
+  },
+  "teams": [
+    {
+      "id": "phainon_dhpt_sunday_sparkle",
+      "members": [
+        {
+          "key": "phainon",
+          "character": "1408",
+          "levels": "max"
+        },
+        {
+          "key": "sunday",
+          "character": "1313",
+          "levels": "max"
+        },
+        {
+          "key": "sparkle",
+          "character": "1306",
+          "levels": "max"
+        },
+        {
+          "key": "dhpt",
+          "character": "1414",
+          "levels": "max",
+          "kit_options": {
+            "technique_bondmate": "phainon"
+          }
+        }
+      ],
+      "policy": [
+        {
+          "unit": "phainon",
+          "use": "ultimate"
+        },
+        {
+          "unit": "sunday",
+          "use": "ultimate",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "ultimate",
+          "when": [
+            {
+              "what": "phainon.transformed",
+              "is": false
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "stardeath_verdict",
+          "when": [
+            {
+              "what": "phainon.scourge",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "stardeath_verdict",
+          "when": [
+            {
+              "what": "phainon.khaslana_turns_left",
+              "max": 0
+            },
+            {
+              "what": "phainon.scourge",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "soulscorch_edict",
+          "when": [
+            {
+              "what": "phainon.enemy_count",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "bloodthorn_ferry"
+        },
+        {
+          "unit": "phainon",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "phainon",
+          "use": "basic"
+        },
+        {
+          "unit": "dhpt",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "dhpt.has_bondmate",
+              "is": false
+            },
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "dhpt",
+          "use": "basic"
+        },
+        {
+          "unit": "sunday",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "sunday",
+          "use": "basic"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "sparkle.free_skill",
+              "is": true
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "phainon",
+          "when": [
+            {
+              "what": "team.skill_points",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic"
+        }
+      ]
+    }
+  ]
+}
