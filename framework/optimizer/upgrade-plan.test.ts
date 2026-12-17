@@ -1,6 +1,7 @@
 // node --test upgrade-plan.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { firstLook, pickOrdered } from './upgrade-plan.ts'
 import { compositions, condProb, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, rollSpreadOf, finalLines, multinomial, pickCompositions, planOf, showSub, type PlanRelic } from './upgrade-plan.ts'
 import { outcomes, subValue } from '../relics/outcomes.ts'
 
@@ -120,6 +121,32 @@ test('composition sampling: all when few; extremes always kept; nearest fill', (
   const filled = fillNearest(cs, new Map(k.map(i => [i, cs[i].add[0]])))
   for (const i of k) assert.equal(filled[i], cs[i].add[0])
   assert.ok(filled.every((v, i) => Math.abs(v - cs[i].add[0]) <= 2))
+})
+
+test('early stop A1 (user 2026-12-14): the sample in draw order, extremes first; the first look', () => {
+  const gen = (seed: number) => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647 }
+  const cs = compositions(5)
+  for (const seed of [1, 7, 20261206]) {
+    const o = pickOrdered(cs, 24, gen(seed))
+    // The same set and the same draws as pickCompositions (which sorts it), the extremes first.
+    assert.deepEqual([...o].sort((a, b) => a - b), pickCompositions(cs, 24, gen(seed)))
+    assert.equal(new Set(o).size, 24)
+    assert.ok(o.slice(0, 4).every(i => cs[i].add.some(x => x === 5)), 'extremes first')
+    assert.ok(o.slice(4).every(i => !cs[i].add.some(x => x === 5)))
+  }
+  // The weighted order: over many seeds the first sampled (after the extremes) is the likeliest composition far more often than the
+  // least likely one.
+  const likeliest = cs.map((c, i) => [c.p, i]).filter(([, i]) => !cs[i].add.some(x => x === 5)).sort((a, b) => b[0] - a[0])
+  let top = 0, bottom = 0
+  for (let seed = 1; seed <= 400; seed++) { const f = pickOrdered(cs, 24, gen(seed))[4]; if (f === likeliest[0][1]) top++; if (f === likeliest[likeliest.length - 1][1]) bottom++ }
+  assert.ok(top > 5 * Math.max(1, bottom), `${top} vs ${bottom}`)
+  // Few compositions: all of them, in index order (nothing to stop).
+  assert.deepEqual(pickOrdered(compositions(1), 24, gen(1)), [0, 1, 2, 3])
+  assert.deepEqual(firstLook([5, 1, 9, 3, 7], 3), { first: [5, 1, 9], rest: [3, 7] })
+  assert.deepEqual(firstLook([5, 1, 9], 3), { first: [5, 1, 9], rest: [] })
+  assert.deepEqual(firstLook([5, 1], 12), { first: [5, 1], rest: [] })
+  assert.throws(() => firstLook([1, 2], 0))
+  assert.throws(() => firstLook([1, 2], 2.5))
 })
 
 test('display rule as show.mjs: percent truncated, flat floored', () => {

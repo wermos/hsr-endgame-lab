@@ -13,7 +13,8 @@
 //
 //   node framework/validation/anchors/run.mjs [id-regex]
 //
-// Exit code 1 only on a FAIL or a FIXED (or a broken anchor file). Each scenario runs once, one at a time, however many anchors read it.
+// Exit code 1 only on a FAIL or a FIXED (or a broken anchor file). Each scenario runs once however many anchors read it, `--jobs`
+// (default 3) at a time; the lines print in anchor order.
 // Writes nothing in the repository. The summary line also says when the stored spread file (below) is stale (a warning only).
 //
 // Spread mode (opt-in, not part of the gate; user decision 2026-12-09 (a), ledger 140 / 143):
@@ -21,14 +22,15 @@
 //   node framework/validation/anchors/run.mjs --spread [n] [--seed s] [--jobs j] [--write] [id-regex]
 //
 // runs each scenario as NouSR's Monte Carlo over random enemy targets (`cli.js run --random n --random-seed s`; n = 200 and
-// s = 1 by default, at most 3 scenarios at a time) and prints, per anchor (all kinds but `stat`), the EV value (the gate's
+// s = 1 by default; each scenario's seeds in parts of 25 seeds, one NouSR process per part, `--jobs` (default 3) parts at a time,
+// merged back in seed order (perf-2026-12.md: every seed is its own battle, so the parts give the same seeds) and prints, per anchor (all kinds but `stat`), the EV value (the gate's
 // number), the game's, the seeds' mean and 5-95% range and where the game value falls among the seeds. `--write` stores the
 // result as spread/spread-<date>.json (provenance, every seed's value) and spread/spread-<date>.txt; objective.ts's error bars are set
 // from the newest stored file (objective.test.ts checks them against it). Exit code 1 only on a broken anchor or a failed run.
 
-import { execFile, execFileSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import fs from 'node:fs'
-import os from 'node:os'
+import os, { availableParallelism } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gitCommit } from '../../optimizer/provenance.ts'
@@ -57,7 +59,10 @@ const numFlag = (name, dflt) => {
 }
 const seeds = spreadMode && isCount(flagAt('--spread') + 1) ? Number(argv[flagAt('--spread') + 1]) : 200
 const baseSeed = numFlag('--seed', 1)
-const jobs = Math.min(3, Math.max(1, numFlag('--jobs', 3))) // CPU is shared (common rules): at most 3 workers
+// CPU is shared (common rules): 3 processes by default; a larger --jobs when the machine is free (at most one per core).
+const jobs = Math.min(availableParallelism(), Math.max(1, numFlag('--jobs', 3)))
+/** Seeds per NouSR process in spread mode (a scenario's seeds run as parts on several processes, merged in seed order). */
+const SEED_PART = 25
 if (spreadMode && !(seeds >= 1)) { console.log('--spread needs at least 1 seed'); process.exit(2) }
 
 const filter = new RegExp(positional[0] ?? '')
@@ -112,29 +117,37 @@ function spreadNote() {
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'anchors-'))
 try {
   if (spreadMode) await spread()
-  else gate()
+  else await gate()
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true })
 }
 
-function gate() {
+/** `todo` (async functions) with at most `jobs` running at a time; resolves when all are done. */
+async function inParallel(todo) {
+  const queue = [...todo]
+  await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => {
+    for (let f; (f = queue.shift()) !== undefined;) await f()
+  }))
+}
+
+async function gate() {
   const results = new Map() // scenario path -> { result } | { skip } | { error }
   const counts = { PASS: 0, GAP: 0, PROMOTE: 0, FAIL: 0, 'KNOWN-FAIL': 0, FIXED: 0, SKIP: 0 }
-  for (const a of anchors) {
-    if (!results.has(a.scenario)) {
-      let entry = prepare(a.scenario)
-      if (entry.file) {
-        const out = path.join(tmp, `${results.size}.result.json`)
-        try {
-          execFileSync(process.execPath, [cli, 'run', path.relative(nousr, entry.file), '-o', out, '--no-color'], { stdio: 'pipe', cwd: nousr })
-        } catch (e) {
-          // The CLI exits non-zero on run warnings too; a written result counts as a run (run.cjs does the same).
-          if (!fs.existsSync(out)) entry = { error: `run failed: ${String(e.stderr).slice(0, 300)}` }
-        }
-        if (entry.file) entry = { result: JSON.parse(fs.readFileSync(out, 'utf8')) }
-      }
-      results.set(a.scenario, entry)
+  // Every scenario first (`--jobs` at a time), then the anchors in order.
+  const scenarios = [...new Set(anchors.map(a => a.scenario))]
+  await inParallel(scenarios.map((s, n) => async () => {
+    let entry = prepare(s)
+    if (entry.file) {
+      const out = path.join(tmp, `${n}.result.json`)
+      const err = await new Promise(resolve => execFile(process.execPath, [cli, 'run', path.relative(nousr, entry.file), '-o', out, '--no-color'],
+        { cwd: nousr, maxBuffer: 1 << 28 }, (e, _stdout, stderr) => resolve(e ? String(stderr) : undefined)))
+      // The CLI exits non-zero on run warnings too; a written result counts as a run (run.cjs does the same).
+      if (!fs.existsSync(out)) entry = { error: `run failed: ${String(err).slice(0, 300)}` }
+      else entry = { result: JSON.parse(fs.readFileSync(out, 'utf8')) }
     }
+    results.set(s, entry)
+  }))
+  for (const a of anchors) {
     const r = results.get(a.scenario)
     if (r.skip) {
       counts.SKIP++
@@ -165,10 +178,10 @@ function gate() {
   process.exitCode = counts.FAIL || counts.FIXED ? 1 : 0
 }
 
-/** Runs `cli.js run` with the Monte Carlo; resolves to { result } or { error }. */
-function runRandom(file, out) {
+/** Runs `cli.js run` with the Monte Carlo over `n` seeds from `from`; resolves to { result } or { error }. */
+function runRandom(file, out, n = seeds, from = baseSeed) {
   return new Promise(resolve => {
-    execFile(process.execPath, [cli, 'run', path.relative(nousr, file), '-o', out, '--no-color', '--random', String(seeds), '--random-seed', String(baseSeed)],
+    execFile(process.execPath, [cli, 'run', path.relative(nousr, file), '-o', out, '--no-color', '--random', String(n), '--random-seed', String(from)],
       { cwd: nousr, maxBuffer: 1 << 28 }, (err, _stdout, stderr) => {
         // As in the gate: the CLI exits non-zero on run warnings too; a written result counts as a run.
         if (!fs.existsSync(out)) return resolve({ error: `run failed: ${String(err?.message ?? stderr).slice(0, 300)}` })
@@ -177,22 +190,57 @@ function runRandom(file, out) {
   })
 }
 
+/**
+ * The parts of one scenario's Monte Carlo as one result: the first part's, with each run's `monte_carlo.per_seed` the parts' seeds in
+ * order (the only Monte Carlo field read here: `seedResults`; the parts' own aggregates are dropped). Every part's expected-value
+ * runs must be the same (fail fast: the EV battle does not depend on the seeds).
+ */
+function mergeParts(results) {
+  const bad = results.find(r => r.error)
+  if (bad) return bad
+  const [first, ...rest] = results.map(r => r.result)
+  const evOf = res => JSON.stringify(res.runs.map(({ monte_carlo: _, ...run }) => run))
+  for (const r of rest) if (evOf(r) !== evOf(first)) return { error: 'the expected-value runs differ between the seed parts' }
+  return {
+    result: {
+      ...first,
+      runs: first.runs.map((run, i) => ({
+        ...run,
+        ...(run.monte_carlo && { monte_carlo: { per_seed: [run, ...rest.map(r => r.runs[i])].flatMap(x => x.monte_carlo.per_seed) } }),
+      })),
+    },
+  }
+}
+
 async function spread() {
   const list = anchors.filter(a => SPREAD_KINDS.includes(a.quantity.kind))
   const scenarios = [...new Set(list.map(a => a.scenario))]
   const entries = new Map(scenarios.map(s => [s, prepare(s)]))
   const t0 = Date.now()
   console.log(`spread: ${list.length} anchors over ${scenarios.length} scenarios, ${seeds} seeds from ${baseSeed}, ${jobs} at a time (minutes)`)
-  // At most `jobs` scenarios at a time.
-  const queue = scenarios.filter(s => entries.get(s).file)
-  await Promise.all(Array.from({ length: jobs }, async () => {
-    for (let s; (s = queue.shift()) !== undefined;) {
-      const t = Date.now()
-      const r = await runRandom(entries.get(s).file, path.join(tmp, `${scenarios.indexOf(s)}.result.json`))
-      entries.set(s, { ...entries.get(s), ...r })
-      console.log(`  ${s}: ${r.error ? 'FAILED' : 'done'} (${((Date.now() - t) / 1000).toFixed(0)} s)`)
+  // Each scenario's seeds in parts of SEED_PART (sizes differ by at most one, the larger first), `jobs` parts at a time.
+  const parts = new Map()
+  const todo = []
+  for (const s of scenarios.filter(x => entries.get(x).file)) {
+    const n = Math.ceil(seeds / SEED_PART), size = Math.floor(seeds / n), extra = seeds % n
+    const mine = { started: 0, results: new Array(n), left: n }
+    parts.set(s, mine)
+    let from = baseSeed
+    for (let p = 0; p < n; p++) {
+      const count = size + (p < extra ? 1 : 0), start = from
+      from += count
+      todo.push(async () => {
+        if (!mine.started) mine.started = Date.now()
+        mine.results[p] = await runRandom(entries.get(s).file, path.join(tmp, `${scenarios.indexOf(s)}-${p}.result.json`), count, start)
+        if (--mine.left === 0) {
+          const r = mergeParts(mine.results)
+          entries.set(s, { ...entries.get(s), ...r })
+          console.log(`  ${s}: ${r.error ? 'FAILED' : 'done'} (${((Date.now() - mine.started) / 1000).toFixed(0)} s)`)
+        }
+      })
     }
-  }))
+  }
+  await inParallel(todo)
   const rows = []
   let errors = 0, skips = 0
   for (const a of list) {

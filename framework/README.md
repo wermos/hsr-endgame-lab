@@ -49,6 +49,10 @@ node dist/cli.js run ..\..\framework\nousr\herta-anaxa.scenario.json --log herta
 node ..\..\framework\nousr\run.cjs "-pf-node"            # every matching scenario, one line per team run
 ```
 
+`run.cjs` runs `--jobs N` scenarios at once (default 3; output in file order either way); the anchors (`validation/anchors/run.mjs`)
+take `--jobs` too, and `--spread` runs each scenario's seeds as 25-seed parts, one process each, merged in seed order. On a free
+machine `--jobs 16` is about twice as fast again (perf-2026-12.md 6.3).
+
 ## Relic evaluator: is it worth levelling?
 
 `relics/outcomes.ts` enumerates every way a 5-star relic's remaining upgrades can land, with exact probabilities
@@ -104,7 +108,9 @@ step (2), where relics are searched for both the x1 pick and its default (1b) an
 best (setting, build) pair is played if it is the default's, else checked by chance against the default's best pair. Pricing stays
 expected value: rosters and the relic search use the chosen setting's EV run. Each joint roster also prints the chance per attempt
 of its recommended build per node (MoC: P(clear by game cycle k); PF / AS: median and 5-95% points), shown, never priced.
-`--no-setting-check` skips the check (picks kept unchecked; not for recommendations). Before 2026-12-10 the check compared the EV
+`--no-setting-check` skips the check (picks kept unchecked; not for recommendations). Early stopping (user 2026-12-14,
+`value-rules.ts` `looksOf` / `interimVerdict`; `optimizer/perf-2026-12.md` 6.6): the check looks at its seeds in quarters and stops
+at 50 / 100 / 150 when the verdict is already clear at z = 3.0; the last look is the rule above. `--no-early-stop` plays every seed. Before 2026-12-10 the check compared the EV
 runs at enemy HP x0.96 / 0.98 / 1.02 / 1.04 (`settingPreference`, review F-08 / PV-1); the HP scales stay in the relic benefit check.
 **Banked MoC nodes (`--banked team@node,...`, user 2026-12-10; `optimizer/banked.ts`):** relics worn by the characters of an
 already-cleared MoC node cannot be used on another node (moving them resets that node). A banked team is pinned to its node in every
@@ -122,7 +128,9 @@ Then a revert pass (`optimizer/revert.ts`) puts each moved slot back on the acco
 moves, e.g. SPD that ends wave 1 sooner without changing Cycles Used). The setting check then reads the found build on its own 200
 seeds. The joint search holds a chance-searched team (`frozen`: not searched, not pruned, merged first) and the EV benefit check
 takes its build as the reference (EV can't see its gain; the check by chance judged it); the roster report prints its chance on
-current vs recommended relics. Banked teams' other nodes are skipped. `--no-chance-search` skips it.
+current vs recommended relics. Banked teams' other nodes are skipped. `--no-chance-search` skips it. A build whose EV run loses
+the clear scores 0 without its seeds; with early stopping a build is dropped at a quarter look once even its z = 3.0 upper-bound
+chance could not beat the search's bar (`cannotReach`).
 **Chance-priced banked nodes (value engine, user 2026-12-12; `optimizer/chance-banked-design-2026-12.md`, `value-rules.ts`):** in
 `--recon` / `--upgrade` / `--farm` / `--set-ceiling`, a MoC node that the Starward run JSON lists as banked (`banked`) and whose EV
 baseline at enemy HP x1 downs allies is valued by its clear chance instead of being left NOT VALUED (F-09; every other downed node
@@ -223,7 +231,9 @@ banked nodes" above); downed-ally changes are reported as notes, not value.
 
 **Upgrade planner (`--upgrade`, `optimizer/upgrade.ts`):** which relics to level and when to stop. Prefilters the export's
 5-star relics below +15 by a proxy screen (`--top 40`; a linear proxy, not an upper bound: `--spot` checks below the cut), enumerates the line-count compositions of the rolls left (a
-3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest), and gives per relic
+3-liner's 4th line is known; mid tiers; at most `--samples 24` simulated, the rest take the nearest; opt-in `--stop-after n`, user
+2026-12-15, perf-2026-12.md 6.7: a relic none of whose first n sampled outcomes is worth levelling stops there, ~30% faster at n = 12
+but it can lose a "level" instruction at P(worth levelling) 5-20%, so it is off by default), and gives per relic
 the value of the relic AS IT IS NOW (* = already worth equipping: an optimizer move, "equip as is"), E[value at +15],
 E[levelling gain] = the difference, P(worth levelling) (the +15 relic's per-scale gain over the as-is relic passes the benefit
 check; review F-13: the share of +15 roll outcomes whose gain passes the noise rule over enemy-HP scales x0.96-1.04 only, with no

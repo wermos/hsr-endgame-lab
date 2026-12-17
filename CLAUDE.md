@@ -144,6 +144,16 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   teams leaves it out. Certain enemy effects (Archlotus Happiness / Puppet) are in EV (NouSR DESIGN.md "Ally crowd control").
 - Engine merge 2026-12-14 (user): "Merge, but not AS node 2": the Guide's Fragrance of Death build (NouSR 1c4a3eb, branch pf-dmg)
   waits; when it lands, the AS n2 archer_hyacine anchor (-7.6% -> -10.8% with it, outside +-10%) becomes a known failure (user).
+- Speed-ups that change printed numbers (2026-12-14, user; `framework/optimizer/perf-2026-12.md` 6.5-6.7): early stopping "B" in the
+  setting check and the chance search (quarter looks, interim stop at z = 3.0, the last look today's rule; no decision changed on
+  MoC 1037 / PF 2028; `--no-early-stop`); `--upgrade` stopping a relic after 12 sampled outcomes none of which is worth levelling
+  (research note A1) is opt-in, `--stop-after n` (2026-12-15: it lost two "level" instructions at P(worth levelling) 6% / 12% of
+  eight, the long shots `--stop-p 0.05` keeps).
+  Approved, to do after these: Fribbels combo-state patches (D1, moves the vendor pin) and kit-level `combatStats` caching for Dan
+  Heng PT / Sunday (D4, after a kit review), each its own commit. D1 built 2026-12-17 as Fribbels patch F7 (one conditional
+  controller per factory and arguments; perf-2026-12.md 6.8; kernel -23%, outputs identical); D4 reviewed 2026-12-17: a kit-level cache cannot be exact (its key would be the whole request,
+  which the battle already caches; perf-2026-12.md 6.9), not built; D4a / D4b there change numbers. Not wanted: `--random` on threads (D5), more workers (D6). The
+  per-scale early exit (D7 / research E2) is not valid under the noise rule (mean > 2 SE, 2026-12-06).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

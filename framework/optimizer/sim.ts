@@ -19,6 +19,7 @@ import { memoizeKernel } from '../../tools/nousr/src/kernel/memo'
 import { repoPath } from '../../tools/nousr/src/paths'
 import { STAGE_DIR } from '../../tools/nousr/src/stage/stage'
 import { openSimCache, type SimCache } from './simcache'
+import { mergeSeeds, partCount, splitSeeds } from './seedparts'
 import { applyPolicyEdits, type PolicyOverride, type Rule } from './policy-variants'
 import { leaderOf } from './leader'
 import { optionsRead } from './cli'
@@ -75,6 +76,27 @@ const readText = (p: string) => {
   return t
 }
 
+/** A deep-frozen copy of a parsed JSON value: nothing may change it (a change throws: ES modules are strict). */
+function deepFreeze<T>(v: T): T {
+  if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) {
+    Object.freeze(v)
+    for (const x of Object.values(v as object)) deepFreeze(x)
+  }
+  return v
+}
+
+/**
+ * The account export by path, parsed once per thread (perf-2026-12.md, 2026-12-14: re-parsing the 2 MB export was ~7% of a
+ * thread's time when a worker loads many teams). Shared by every scenario loaded here, so it is deep-frozen: a load or a battle
+ * that changed it would throw instead of leaking the change into the next scenario.
+ */
+const accountCache = new Map<string, unknown>()
+const readAccountOnce = (p: string): unknown => {
+  let a = accountCache.get(p)
+  if (a === undefined) { a = deepFreeze(JSON.parse(readText(p))); accountCache.set(p, a) }
+  return a
+}
+
 /**
  * `teamId` (the team the caller runs; empty or none = the first, as `findTeam`): kit options apply to that team's members only. A scenario file may hold several teams with
  * the same member key (elation / elation_emc both have `pearl`) whose option values name teammates the other team lacks.
@@ -107,7 +129,7 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
     }
     delete raw.battle.period // the stage's period applies
     raw.battle.cycles = ov.cycles ?? 30
-    sc = parseScenario(raw, { readAccount: (p) => JSON.parse(readText(resolveAccountPath(dirname(file), p))) })
+    sc = parseScenario(raw, { readAccount: (p) => readAccountOnce(resolveAccountPath(dirname(file), p)) })
   } else {
     if (ov.stageBuff !== undefined || ov.kitOptions || ov.eidolons || ov.policy) throw new Error('stageBuff / kitOptions / eidolons / policy overrides need a stage override')
     sc = loadScenarioFile(path)
@@ -195,6 +217,11 @@ export interface SimTask {
    * expected-value result is unchanged; part of the sim cache key.
    */
   monteCarlo?: MonteCarloTask
+  /**
+   * The pool's own split of a long `monteCarlo` task (`SimPool.simulate`, perf-2026-12.md): play only the seeded battles, not the
+   * expected-value run (the pool merges the parts in seed order). Never set by callers; not part of the sim cache key.
+   */
+  seedsOnly?: true
 }
 export interface MonteCarloTask { seeds: number, baseSeed: number, crits: boolean, allyTargets: boolean, allyCc?: boolean }
 export interface SimOut {
@@ -243,6 +270,14 @@ export function downRiskOf(trace: DeathRiskTrace, o: DownRiskOptions): RunDownRi
 /** One run: total damage, downed allies and, on a stage, the clear (objective.ts); with `task.deathRisk`, its replay too. */
 export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: SimTask): SimOut {
   const t: Team = { ...team, members: team.members.map(m => (task.relics[m.key] ? { ...m, relics: task.relics[m.key] } : m)) }
+  if (task.seedsOnly) {
+    try {
+      if (!task.monteCarlo) throw new Error('seedsOnly: a task without monteCarlo')
+      return { id: task.id, total: 0, rate: 0, downed: 0, monteCarlo: seededRuns(buildBattleSetup(sc, t, task.count, { kernel }), task.monteCarlo) }
+    } catch (e) {
+      return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
+    }
+  }
   try {
     // = NouSR's runTeam, with the death-risk recorder attached before the battle runs when asked (it only listens).
     const setup = buildBattleSetup(sc, t, task.count, { kernel })
@@ -379,9 +414,11 @@ export class SimPool {
   get size(): number { return Math.max(1, this.workers.length) }
 
   private done(w: Worker, settle: () => void): void {
+    // The parts of a split Monte Carlo task count once (`splitSeeds`): the part with the expected-value run is the sim.
+    const part = this.current.get(w)?.task.seedsOnly === true
     settle()
     this.current.delete(w)
-    this.sims++
+    if (!part) this.sims++
     this.idle.push(w)
     if (this.current.size === 0 && this.queue.length === 0 && this.activeSince >= 0) {
       this.busyMs += performance.now() - this.activeSince
@@ -419,12 +456,19 @@ export class SimPool {
       this.busyMs += performance.now() - t0
       return res
     }
-    // Longest runs first within a call (more enemies take longer). Results still return in task order.
-    const order = tasks.map((_, i) => i).sort((a, b) => tasks[b].count - tasks[a].count || a - b)
-    const out = new Array<Promise<SimOut>>(tasks.length)
-    for (const i of order) out[i] = new Promise<SimOut>((resolve, reject) => this.queue.push({ task: tasks[i], resolve, reject }))
+    // A Monte Carlo task runs as parts of its seeds on the workers that would otherwise wait (seedparts.ts `partCount`, `splitSeeds`),
+    // merged back in seed order. Longest runs first within a call (seeded parts, then more enemies). Results still return in task order.
+    const seeded = tasks.filter(t => t.monteCarlo).length
+    const free = this.workers.length - this.current.size - this.queue.length - (tasks.length - seeded)
+    const parts = tasks.map(t => splitSeeds(t, t.monteCarlo ? partCount(t.monteCarlo.seeds, seeded, free) : 1))
+    const flat = parts.flat()
+    const order = flat.map((_, i) => i).sort((a, b) => (flat[b].monteCarlo?.seeds ?? 0) - (flat[a].monteCarlo?.seeds ?? 0) || flat[b].count - flat[a].count || a - b)
+    const out = new Array<Promise<SimOut>>(flat.length)
+    for (const i of order) out[i] = new Promise<SimOut>((resolve, reject) => this.queue.push({ task: flat[i], resolve, reject }))
     this.pump()
-    return Promise.all(out)
+    const res = await Promise.all(out)
+    let k = 0
+    return parts.map(ps => mergeSeeds(res.slice(k, k += ps.length)))
   }
 
   async close(): Promise<void> {
