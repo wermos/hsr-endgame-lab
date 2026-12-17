@@ -153,22 +153,18 @@ vs ~290-300; ledger 198). One open point, needing an Action Order tap on your tu
   kill and after a break between the kill and its turn (BF1, BF3). Node 3: the Archlotus' Wicked Grin stacks and a Puppet's
   turns (HP1-HP5).
 - **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): FX-IG1 (any Fu Xuan fight; only
-  the +50 energy on the recast is left: a Fu Xuan Skill on the turn her Matrix ends; the Matrix half is settled); K1 AN-C1 (no extra Skill right
-  after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
-  stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (optional: two DIFFERENT allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up has fired: two follow-ups, as the text, the sim and the user's experience say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; not in J3 or PF 2028 n2, ledger 159); K2
-  SU-IG1 (The Beatified's source CRIT DMG: Sunday's CRIT DMG with and without a Dan Heng PT shield on him, which adds +15% through
+  the +50 energy on the recast is left: a Fu Xuan Skill on the turn her Matrix ends; the Matrix half is settled); HY-C1 (Little Ica's Talent stacks after Hyacine's first Skill,
+  with her **Technique off**: 3; the 2026-12-18 Node 2 runs used it); SU-IG1 (The Beatified's source CRIT DMG: Sunday's CRIT DMG with and without a Dan Heng PT shield on him, which adds +15% through
   Self-Enshrouded Recluse 4-pc; then his Ultimate on Phainon: does Phainon gain 30% of Sunday's CRIT DMG including the +15%, as NouSR,
   or excluding it? Needs Sunday's character details or buff list read with and without the shield).
-- **AN-IMP, Anaxa's implanted Weaknesses (modelled since ledger 149; AN-R2 settled, ledger 191):** in any Anaxa fight, after each
-  Anaxa Skill, the target's Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to; at the
-  battle start, the Type his Technique implanted (the character you entered with, AN-R2).
+- **AN-IMP, Anaxa's implanted Weaknesses (modelled since ledger 149; AN-R2 settled, ledger 191; the implants themselves seen as the sim
+  in the 2026-12-18 AS Node 2 runs, ledger 210):** only the break half is left: a break by an element the enemy is NOT innately weak to,
+  only implanted by Anaxa (the Guide's breaks in those runs all came from its counter).
 - **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
   Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip; the I4 clip had none legible).
 - **PF-T1, Concordant Truce on a dying enemy (ledger 177):** in any Elation PF clip at 60 fps, an Aha Instant where a Truce hit kills
   an enemy: does a later Truce hit still land on it (its bar at 0, a popup on it)? The data says no (each hit picks among enemies
   above 0 HP); I1 0:42 seemed to show 1-2 hits on the Furbo after its bar emptied.
-- **PH-SD2, Phainon targeted by a non-character action (assumptions PH-SD2):** if a memosprite's or a follow-up's buff / heal
-  reaches Phainon without picking him, his Coreflame before and after it (+0 or +1?).
 - **PF-GRIT, Grit per Top Loot Box (job elation-pf-n1):** in any PF fight with Silver Wolf LV.999 in Godmode, before Surging Grit,
   watch the Grit Value and its popups across a few Zone boxes: a Bean box should show "Punchline Acquisition +2" and Grit +2,
   a Sword or Kaboom box +0 (the engine counts Grit per Bean chance since ledger 153).
