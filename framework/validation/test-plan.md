@@ -15,14 +15,14 @@ enemy's Weakness list, a buff icon, the Action Order) is done while the game wai
 "Navigator's Netherveil" (to 2026-12-28, Session K), Pure Fiction 2028 "Fiction Made Truth" (to 2027-01-11, L1 and the PF items in
 "Not urgent").
 
-What to field: `playbook.md`. PF from Starward 2026-12-14 (ledger P51: one relic move for Archer on Node 2); AS from the runs of
-2026-12-08 / 09 / 10 (ledger P45, 152, 161; no relic changes; rerun pending).
+What to field: `playbook.md`. All three modes from the optimizer chain of 2026-12-17 on NouSR a2af05e (ledger 209): MoC P53, PF P54
+(same as P51: one relic move for Archer on Node 2), AS P55 (one relic move: The Herta's Head 11000 on Node 2).
 
 ---
 
 ## Session M: Memory of Chaos 1037 "Echo of Darkness" (new period, 2026-12-14)
-**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-14 with every enemy mechanic built (NouSR f097dd5, ledger P52,
-supersedes P50): **17 Cycles Used** on current gear (Archer / Rin / Sparkle / Trailblazer (Remembrance) 1, Phainon / Dan Heng PT /
+**What to field: `playbook.md` (MoC 1037).** Starward 2026-12-17 with every enemy mechanic built and the Nemesis pick searched (NouSR
+a2af05e, ledger P53, supersedes P52 / P50; pick **Archer** as Nemesis on Node 1): **17 Cycles Used** on current gear (Archer / Rin / Sparkle / Trailblazer (Remembrance) 1, Phainon / Dan Heng PT /
 Sunday / Ruan Mei 14, Elation 2), no full stars in the sim; Node 1's Harbinger swarm state downs P50's Phainon / Bronya team. The
 error bar is not validated: no recording of this period exists yet. IN-GAME CHECK ids: `tools/nousr/docs/in-game-checks.md` "MoC 1037".
 
@@ -85,9 +85,10 @@ Incarnation of Strife), **the most useful recording of the period** (its boss wa
   the children's first turns, Jubilation's assist with one of them broken, Paramount Bliss's Skill Point. **P37-1 / P37-2, the
   Present's Carousals:** the ticks and layers, and one detonation (Wash Away All Sins) that clears them.
 
-## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P45; ends 2026-12-28)
-Recommended roster: **10,424** (Prismatic 10,200; rerun 2026-12-09). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); the sim
-now slightly prefers **EMC in Sparxie's place with Demon City's Collapse (3,806 vs 3,760)**: inside the bar, either is fine.
+## Session K: Apocalyptic Shadow "Navigator's Netherveil" (prediction P55; ends 2026-12-28, 01:30 IST)
+Recommended roster: **10,440** (Prismatic 10,200; Starward 2026-12-17). Node 1 is done (K3: Sparxie team + Magic Time, 3,747); on
+Node 1 the sim now **ties** the Sparxie team (Demon City's Collapse) with Trailblazer (Elation) in Sparxie's place (Empire of Wealth):
+3,807 each (P55; the earlier 3,806 vs 3,760 for EMC was P45). Nothing to replay there: a replay is worth ~60 points at most.
 Record each node **from the start through the score screen**.
 
 **K1, Node 2 (Guide of Withering and Decay): now the most valuable clip.** The node 2 model is unsupported since the
@@ -155,7 +156,9 @@ vs ~290-300; ledger 198). One open point, needing an Action Order tap on your tu
   the +50 energy on the recast is left: a Fu Xuan Skill on the turn her Matrix ends; the Matrix half is settled); K1 AN-C1 (no extra Skill right
   after Anaxa's first Skill on an enemy with fewer than 5 Types), AN-C4 (energy +30 x ERR per Skill), HY-C1 (Little Ica's Talent
   stacks after Hyacine's first Skill, Technique off: 3), TB-C2 (optional: two DIFFERENT allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up has fired: two follow-ups, as the text, the sim and the user's experience say, or one, as a data pre-check `AbilityOwnerInsertUnusedCount 1` hints; not in J3 or PF 2028 n2, ledger 159); K2
-  SU-IG1.
+  SU-IG1 (The Beatified's source CRIT DMG: Sunday's CRIT DMG with and without a Dan Heng PT shield on him, which adds +15% through
+  Self-Enshrouded Recluse 4-pc; then his Ultimate on Phainon: does Phainon gain 30% of Sunday's CRIT DMG including the +15%, as NouSR,
+  or excluding it? Needs Sunday's character details or buff list read with and without the shield).
 - **AN-IMP, Anaxa's implanted Weaknesses (modelled since ledger 149; AN-R2 settled, ledger 191):** in any Anaxa fight, after each
   Anaxa Skill, the target's Weakness icons (tap the enemy), and any break by an element the enemy is not innately weak to; at the
   battle start, the Type his Technique implanted (the character you entered with, AN-R2).

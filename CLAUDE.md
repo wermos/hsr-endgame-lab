@@ -33,7 +33,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   The Herta / Anaxa / Tribbie / Hyacine 3,241 with The Herta's Head 11000 / Phainon / DHPT / Sunday / Sparkle 3,392 = 10,440 (10,380
   with Node 1 banked; Prismatic 10,200).
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
-  The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.- Engine: NouSR a2af05e (2026-12-17; ledger 208): merges perf-pass (Fribbels pin 96abed7, patch F7; optimizer early stopping B, A1 opt-in,
+  The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
+- Engine: NouSR a2af05e (2026-12-17; ledger 208): merges perf-pass (Fribbels pin 96abed7, patch F7; optimizer early stopping B, A1 opt-in,
   parallel checks) and nemesis-pick (player picks, `teams[].picks`). Suite 3,833 green. Before that: NouSR f097dd5 (2026-12-14; ledger 207): merges moc1037-gaps (every MoC 1037 enemy mechanic; the Rocking Rebel also moved
   MoC 1036 Node 1). Suite 3,816 green. Before that: NouSR 74da511 (2026-12-14; ledger 204): merges reset-moc-1037 (MoC 1037 period module and stages; Node 2's The Giver /
   Savage God / Conquer or Be Conquered on new generic pieces: untargetable holder, turn link, paired / absorbed summons; the
