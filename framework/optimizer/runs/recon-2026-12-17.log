@@ -1,0 +1,135 @@
+Relic Recon on the value engine — PF points uncapped; MoC counted av; noise rule mean > 2 x SE (a box's gain counts only when significant); inputs runs/starward-moc-1037-12.json, runs/starward-as-3023-4.json, runs/starward-pf-2028-4.json
+MOC moc-1037-12 (starward-moc-1037-12.json): n1 archer_fuxuan [nemesis=archer], n2 herta_anaxa [the_herta.aim=most-stacks + policy=base], n3 elation [pearl.technique_target=sw] on current builds; node values at scale 1: 663.9 AV, 6901.8 AV, 448.2 AV
+AS as-3023-4 (starward-as-3023-4.json): n1 elation [Demon City's Collapse + pearl.technique_target=sparxie], n2 herta_anaxa [Unstoppable Momentum + the_herta.aim=most-stacks + policy=base], n3 phainon_dhpt_sunday_sparkle [Land of Fertility + dhpt.technique_bondmate=phainon] on the recommended build; node values at scale 1: 3807 pts, 3241 pts, 3392 pts
+PF pf-2028-4 (starward-pf-2028-4.json): n1 archer_fuxuan [Delirium], n2 herta_anaxa [Delirium + the_herta.aim=most-stacks + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on current builds; node values at scale 1: 26440 pts, 24440 pts, 40000 pts
+  settings MOC n1 archer_fuxuan: nemesis=archer <- baseline | nemesis=rin | nemesis=fuxuan (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n2 herta_anaxa: the_herta.aim=most-stacks + policy=base <- baseline | the_herta.aim=most-stacks + policy=sp_reserve | the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n3 elation: pearl.technique_target=sw | pearl.technique_target=yaoguang <- baseline | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n1 elation: Demon City's Collapse + pearl.technique_target=sparxie <- baseline | Magic Time + pearl.technique_target=yaoguang | Magic Time + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 herta_anaxa: Unstoppable Momentum + the_herta.aim=most-stacks + policy=base <- baseline | Unstoppable Momentum + the_herta.aim=boss + policy=base | Unstoppable Momentum + the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n3 phainon_dhpt_sunday_sparkle: Land of Fertility + dhpt.technique_bondmate=phainon <- baseline | Literary Brilliance + dhpt.technique_bondmate=phainon | Beaming Bliss + dhpt.technique_bondmate=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 archer_fuxuan: Delirium <- baseline | Euphoria | Riddle Fanatic (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n2 herta_anaxa: Delirium + the_herta.aim=most-stacks + policy=base | Riddle Fanatic + the_herta.aim=most-stacks + policy=sp_reserve <- baseline | Riddle Fanatic + the_herta.aim=boss + policy=sp_reserve (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n3 elation: Euphoria + pearl.technique_target=sw | Euphoria + pearl.technique_target=sparxie | Euphoria + pearl.technique_target=yaoguang <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_fuxuan: jitter 22.5 AV; detectable gain 28.5 AV at 5 scales vs the 1% bar 80.1
+    MOC n2 herta_anaxa: jitter 161.2 AV; detectable gain 203.9 AV at 5 scales vs the 1% bar 80.1 -> NOISY: 9 scales, detectable 152.0 AV
+    MOC n3 elation: jitter 21.7 AV; detectable gain 27.5 AV at 5 scales vs the 1% bar 80.1
+    AS n1 elation: jitter 0.0 pts; detectable gain 0.0 pts at 5 scales vs the 1% bar 104.4
+    AS n2 herta_anaxa: jitter 19.0 pts; detectable gain 24.0 pts at 5 scales vs the 1% bar 104.4
+    AS n3 phainon_dhpt_sunday_sparkle: jitter 5.9 pts; detectable gain 7.4 pts at 5 scales vs the 1% bar 104.4
+    PF n1 archer_fuxuan: jitter 164.4 pts; detectable gain 208.0 pts at 5 scales vs the 1% bar 908.8
+    PF n2 herta_anaxa: jitter 14.6 pts; detectable gain 18.5 pts at 5 scales vs the 1% bar 908.8
+    PF n3 elation: jitter 102.2 pts; detectable gain 129.3 pts at 5 scales vs the 1% bar 908.8
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  NOT VALUED (downed allies, F-09): MOC n2 herta_anaxa (The Herta, Anaxa, Tribbie, Hyacine): 4 allies downed at enemy HP x1 on this build
+  baselines: 243 sims in 11 s on 10 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2340 probe sims in 99 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1134 sims in 82 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.86 bars, Tengoku@Livestream 2-piece worth 0.75 bars
+    Rin Tohsaka MOC: Eagle of Twilight Line 4-piece worth 1.18 bars
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.28 bars, Diviner of Distant Reach 2-piece worth 0.28 bars, Sprightly Vonwacq 2-piece worth 25.63 bars
+    Fu Xuan MOC: Warrior Goddess of Sun and Thunder 4-piece worth 1.11 bars, Broken Keel 2-piece worth 0.28 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth -0.94 bars (a gain from breaking that fails the noise rule: priced 0.00), Izumo Gensei and Takama Divine Realm 2-piece worth -1.01 bars
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth 0.71 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth -1.30 bars, Bone Collection's Serene Demesne 2-piece worth -0.56 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Hyacine MOC: Warrior Goddess of Sun and Thunder 4-piece worth -0.29 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Tengoku@Livestream 2-piece worth 0.08 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.09 bars, Sprightly Vonwacq 2-piece worth 0.12 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.08 bars, Sprightly Vonwacq 2-piece worth 0.01 bars
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.09 bars, Punklorde Stage Zero 2-piece worth 0.08 bars
+    Sparxie AS: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.06 bars, Sprightly Vonwacq 2-piece worth 0.04 bars
+    Pearl AS: Dreamlit Actor 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
+    Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.10 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.07 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.12 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.10 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.01 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.08 bars, Bone Collection's Serene Demesne 2-piece worth -0.00 bars
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth 0.03 bars
+    Phainon AS: Wavestrider Captain 4-piece worth 0.03 bars, Arcadia of Woven Dreams 2-piece worth -0.00 bars
+    Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.00 bars, Lushaka, the Sunken Seas 2-piece worth 0.00 bars
+    Sunday AS: Sacerdos' Relived Ordeal 4-piece worth -0.00 bars, Lushaka, the Sunken Seas 2-piece worth 0.00 bars
+    Sparkle AS: Sacerdos' Relived Ordeal 2-piece worth 0.00 bars, Diviner of Distant Reach 2-piece worth 0.00 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Archer PF: Genius of Brilliant Stars 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.04 bars
+    Rin Tohsaka PF: Eagle of Twilight Line 4-piece worth 0.00 bars
+    Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth 0.03 bars, Diviner of Distant Reach 2-piece worth 0.03 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Fu Xuan PF: Warrior Goddess of Sun and Thunder 4-piece worth 0.02 bars, Broken Keel 2-piece worth 0.01 bars
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.01 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.01 bars
+    Anaxa PF: Eagle of Twilight Line 4-piece worth -0.14 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.00 bars
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.02 bars, Bone Collection's Serene Demesne 2-piece worth 0.00 bars
+    Hyacine PF: Warrior Goddess of Sun and Thunder 4-piece worth -0.01 bars
+    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth 0.01 bars, Tengoku@Livestream 2-piece worth 0.00 bars
+    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Pearl PF: Dreamlit Actor 4-piece worth 0.01 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.04 bars, Punklorde Stage Zero 2-piece worth 0.01 bars
+
+15 targets, 62 distinct (set, slot) box kinds x 12 samples; at most 20088 sims
+  744 boxes valued in 935 s (27477 sims so far)
+
+Box kinds that help (value = sum over modes of the best placement, error-bar units; posShare = share of HP scales with a gain, best placement; on a chance-priced node the share of seeds it newly clears):
+  Body          Scholar Lost in Erudition          helps 12/12, worth 3/12, mean posShare 0.97, E[best | 20 boxes] 0.176 +- 0.022, 120: 0.233   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x12
+  Body          Poet of Mourning Collapse          helps 11/12, worth 1/12, mean posShare 0.87, E[best | 20 boxes] 0.175 +- 0.011, 120: 0.200   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x11
+  Body          Sacerdos' Relived Ordeal           helps 10/12, worth 2/12, mean posShare 0.82, E[best | 20 boxes] 0.169 +- 0.026, 120: 0.247   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x10
+  Body          Dreamlit Actor                     helps 11/12, worth 2/12, mean posShare 0.90, E[best | 20 boxes] 0.163 +- 0.028, 120: 0.246   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x11
+  Body          Diviner of Distant Reach           helps 11/12, worth 1/12, mean posShare 0.92, E[best | 20 boxes] 0.157 +- 0.027, 120: 0.236   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x11
+  Body          Genius of Brilliant Stars          helps 11/12, worth 1/12, mean posShare 0.88, E[best | 20 boxes] 0.154 +- 0.020, 120: 0.215   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x11
+  Body          Ever-Glorious Magical Girl         helps 12/12, worth 1/12, mean posShare 1.00, E[best | 20 boxes] 0.149 +- 0.026, 120: 0.235   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x12
+  Body          Self-Enshrouded Recluse            helps 9/12, worth 1/12, mean posShare 0.73, E[best | 20 boxes] 0.141 +- 0.019, 120: 0.202   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x9
+  Body          Warrior Goddess of Sun and Thunder helps 11/12, worth 0/12, mean posShare 0.93, E[best | 20 boxes] 0.139 +- 0.012, 120: 0.180   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x10; Hyacine in AS (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Body          Wavestrider Captain                helps 11/12, worth 0/12, mean posShare 0.92, E[best | 20 boxes] 0.133 +- 0.013, 120: 0.176   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x11
+  Planar Sphere Izumo Gensei and Takama Divine Rea helps 4/12, worth 1/12, mean posShare 0.35, E[best | 20 boxes] 0.126 +- 0.029, 120: 0.198   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x4; Rin Tohsaka in PF (team: Archer, Rin Tohsaka, Sparkle, Fu Xuan) x1
+  Link Rope     Bone Collection's Serene Demesne   helps 3/12, worth 0/12, mean posShare 0.58, E[best | 20 boxes] 0.094 +- 0.037, 120: 0.178   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x7; Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Head          Warrior Goddess of Sun and Thunder helps 2/12, worth 2/12, mean posShare 0.13, E[best | 20 boxes] 0.093 +- 0.050, 120: 0.212   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1; Fu Xuan in MOC (team: Archer, Rin Tohsaka, Sparkle, Fu Xuan) x1
+  Head          Scholar Lost in Erudition          helps 2/12, worth 1/12, mean posShare 0.22, E[best | 20 boxes] 0.087 +- 0.043, 120: 0.202   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2; Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x1
+  Link Rope     Punklorde Stage Zero               helps 2/12, worth 1/12, mean posShare 0.53, E[best | 20 boxes] 0.083 +- 0.036, 120: 0.215   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x8; Fu Xuan in PF (team: Archer, Rin Tohsaka, Sparkle, Fu Xuan) x2
+  Planar Sphere Giant Tree of Rapt Brooding        helps 2/12, worth 0/12, mean posShare 0.17, E[best | 20 boxes] 0.072 +- 0.038, 120: 0.168   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Link Rope     Broken Keel                        helps 2/12, worth 0/12, mean posShare 0.58, E[best | 20 boxes] 0.071 +- 0.040, 120: 0.167   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x7; The Herta in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x3
+  Head          Sacerdos' Relived Ordeal           helps 3/12, worth 1/12, mean posShare 0.25, E[best | 20 boxes] 0.064 +- 0.041, 120: 0.199   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x2; Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Head          Genius of Brilliant Stars          helps 1/12, worth 1/12, mean posShare 0.13, E[best | 20 boxes] 0.058 +- 0.047, 120: 0.192   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1; Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x1
+  Hands         Dreamlit Actor                     helps 1/12, worth 1/12, mean posShare 0.08, E[best | 20 boxes] 0.058 +- 0.046, 120: 0.192   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Feet          Eagle of Twilight Line             helps 3/12, worth 0/12, mean posShare 0.20, E[best | 20 boxes] 0.055 +- 0.018, 120: 0.104   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x3
+  Feet          Diviner of Distant Reach           helps 3/12, worth 0/12, mean posShare 0.20, E[best | 20 boxes] 0.055 +- 0.020, 120: 0.104   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x3
+  Link Rope     Lushaka, the Sunken Seas           helps 1/12, worth 0/12, mean posShare 0.47, E[best | 20 boxes] 0.055 +- 0.042, 120: 0.183   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x11; Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Planar Sphere Bone Collection's Serene Demesne   helps 1/12, worth 1/12, mean posShare 0.17, E[best | 20 boxes] 0.055 +- 0.042, 120: 0.182   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Hands         Poet of Mourning Collapse          helps 2/12, worth 1/12, mean posShare 0.18, E[best | 20 boxes] 0.053 +- 0.043, 120: 0.174   -> Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) x2; Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Hands         Self-Enshrouded Recluse            helps 1/12, worth 1/12, mean posShare 0.08, E[best | 20 boxes] 0.052 +- 0.038, 120: 0.173   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Link Rope     Giant Tree of Rapt Brooding        helps 1/12, worth 0/12, mean posShare 0.48, E[best | 20 boxes] 0.051 +- 0.041, 120: 0.169   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x9; Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Feet          Genius of Brilliant Stars          helps 3/12, worth 0/12, mean posShare 0.23, E[best | 20 boxes] 0.049 +- 0.017, 120: 0.086   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x3; Fu Xuan in MOC (team: Archer, Rin Tohsaka, Sparkle, Fu Xuan) x1
+  Head          Poet of Mourning Collapse          helps 1/12, worth 0/12, mean posShare 0.17, E[best | 20 boxes] 0.046 +- 0.037, 120: 0.155   -> Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1; Tribbie in AS (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Feet          Dreamlit Actor                     helps 3/12, worth 0/12, mean posShare 0.18, E[best | 20 boxes] 0.044 +- 0.022, 120: 0.102   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x3
+  Link Rope     Sprightly Vonwacq                  helps 1/12, worth 0/12, mean posShare 0.50, E[best | 20 boxes] 0.043 +- 0.036, 120: 0.145   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x10; Anaxa in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Planar Sphere Arcadia of Woven Dreams            helps 1/12, worth 0/12, mean posShare 0.25, E[best | 20 boxes] 0.043 +- 0.035, 120: 0.145   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x3
+  Feet          Self-Enshrouded Recluse            helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.043 +- 0.021, 120: 0.102   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Feet          Sacerdos' Relived Ordeal           helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.037 +- 0.020, 120: 0.083   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Feet          Scholar Lost in Erudition          helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.037 +- 0.016, 120: 0.083   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Feet          Poet of Mourning Collapse          helps 2/12, worth 0/12, mean posShare 0.13, E[best | 20 boxes] 0.037 +- 0.017, 120: 0.083   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+  Feet          Wavestrider Captain                helps 1/12, worth 0/12, mean posShare 0.27, E[best | 20 boxes] 0.027 +- 0.023, 120: 0.089   -> Phainon in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x4; Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Feet          Ever-Glorious Magical Girl         helps 1/12, worth 0/12, mean posShare 0.07, E[best | 20 boxes] 0.021 +- 0.018, 120: 0.070   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Body          Eagle of Twilight Line             helps 5/12, worth 0/12, mean posShare 0.40, E[best | 20 boxes] 0.004 +- 0.001, 120: 0.005   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x9; Anaxa in AS (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Planar Sphere Lushaka, the Sunken Seas           helps 2/12, worth 0/12, mean posShare 0.23, E[best | 20 boxes] 0.003 +- 0.002, 120: 0.008   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x2; Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x1
+  Hands         Sacerdos' Relived Ordeal           helps 1/12, worth 0/12, mean posShare 0.08, E[best | 20 boxes] 0.000 +- 0.000, 120: 0.002   -> Sunday in AS (team: Phainon, Dan Heng • Permansor Terrae, Sunday, Sparkle) x1
+  Planar Sphere Sprightly Vonwacq                  helps 1/12, worth 0/12, mean posShare 0.15, E[best | 20 boxes] 0.000 +- 0.000, 120: 0.000   -> Hyacine in PF (team: The Herta, Anaxa, Tribbie, Hyacine) x2
+
+Per target, all 120 boxes on it: expected gain to the account (best placement anywhere, summed over modes), error-bar units, +- bootstrap s.e.:
+  Tribbie                        0.972 +- 0.153   Head 0.155, Hands 0.174, Body 0.200, Feet 0.083, Sphere 0.182, Rope 0.178   [Poet of Mourning Collapse / Bone Collection's Serene Demesne]
+  Hyacine                        0.729 +- 0.122   Head 0.212, Hands 0.000, Body 0.180, Feet 0.000, Sphere 0.168, Rope 0.169   [Warrior Goddess of Sun and Thunder / Giant Tree of Rapt Brooding]
+  Sunday                         0.721 +- 0.142   Head 0.199, Hands 0.002, Body 0.247, Feet 0.083, Sphere 0.008, Rope 0.183   [Sacerdos' Relived Ordeal / Lushaka, the Sunken Seas]
+  The Herta                      0.716 +- 0.075   Head 0.202, Hands 0.000, Body 0.233, Feet 0.083, Sphere 0.198, Rope 0.000   [Scholar Lost in Erudition / Izumo Gensei and Takama Divine Realm]
+  Pearl                          0.684 +- 0.136   Head 0.000, Hands 0.192, Body 0.246, Feet 0.102, Sphere 0.000, Rope 0.145   [Dreamlit Actor / Sprightly Vonwacq]
+  Sparkle                        0.675 +- 0.127   Head 0.199, Hands 0.002, Body 0.247, Feet 0.083, Sphere 0.000, Rope 0.145   [Sacerdos' Relived Ordeal / Sprightly Vonwacq]
+  Dan Heng • Permansor Terrae    0.667 +- 0.140   Head 0.000, Hands 0.173, Body 0.202, Feet 0.102, Sphere 0.008, Rope 0.183   [Self-Enshrouded Recluse / Lushaka, the Sunken Seas]
+  Fu Xuan                        0.559 +- 0.078   Head 0.212, Hands 0.000, Body 0.180, Feet 0.000, Sphere 0.000, Rope 0.167   [Warrior Goddess of Sun and Thunder / Broken Keel]
+  Silver Wolf LV.999             0.520 +- 0.103   Head 0.000, Hands 0.000, Body 0.235, Feet 0.070, Sphere 0.000, Rope 0.215   [Ever-Glorious Magical Girl / Punklorde Stage Zero]
+  Archer                         0.493 +- 0.106   Head 0.192, Hands 0.000, Body 0.215, Feet 0.086, Sphere 0.000, Rope 0.000   [Genius of Brilliant Stars / Tengoku@Livestream]
+  Yao Guang                      0.485 +- 0.094   Head 0.000, Hands 0.000, Body 0.236, Feet 0.104, Sphere 0.000, Rope 0.145   [Diviner of Distant Reach / Sprightly Vonwacq]
+  Phainon                        0.409 +- 0.090   Head 0.000, Hands 0.000, Body 0.176, Feet 0.089, Sphere 0.145, Rope 0.000   [Wavestrider Captain / Arcadia of Woven Dreams]
+  Anaxa                          0.307 +- 0.033   Head 0.000, Hands 0.000, Body 0.005, Feet 0.104, Sphere 0.198, Rope 0.000   [Eagle of Twilight Line / Izumo Gensei and Takama Divine Realm]
+  Sparxie                        0.305 +- 0.068   Head 0.000, Hands 0.000, Body 0.235, Feet 0.070, Sphere 0.000, Rope 0.000   [Ever-Glorious Magical Girl / Tengoku@Livestream]
+  Rin Tohsaka                    0.254 +- 0.078   Head 0.000, Hands 0.000, Body 0.005, Feet 0.104, Sphere 0.000, Rope 0.145   [Eagle of Twilight Line / Sprightly Vonwacq]
+
+Best allocation of 120 boxes (one stored relic per slot type; up to 3 targets, boxes in steps of 10): 0.972 +- 0.153 error bars
+  Tribbie                         120 boxes -> keep its Head, Hands, Body, Feet, Planar Sphere, Link Rope (0.972)
+sim cache: 45 hits (0 re-checked), 27432 simulated
+
+27477 sims, 1128 s
+wrote runs/recon-2026-12-17.json
