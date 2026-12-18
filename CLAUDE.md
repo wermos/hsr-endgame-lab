@@ -29,13 +29,14 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   n1_video 37,840 (Archer's Link Rope 20913; P(down) 25%), Elation 39,500 = 103,300. Banked in game: Node 3 40,000, Node 1 25,800
   (Herta (4-star) team, anchor ledger 203) -> Prismatic needs 33,200 on Node 2. Herta (4-star) re-checked hit by hit (ledger 206): not
   overrated; her Follow-Up loop count stays the data reading until the HE1 clip.
-- **AS "Navigator's Netherveil" (to 2026-12-28; prediction P55, supersedes P45):** Sparxie team (Demon City's Collapse; banked 3,747) /
+- **AS "Navigator's Netherveil" (to 2026-12-28; prediction P56 on the calibrated engine, supersedes P55):** Sparxie team (Demon City's Collapse; banked 3,747) /
   The Herta / Anaxa / Tribbie / Hyacine 3,241 with The Herta's Head 11000 / Phainon / DHPT / Sunday / Sparkle 3,392 = 10,440 (10,380
   with Node 1 banked; Prismatic 10,200). **Banked 2026-12-18: 3,747 + 3,247 + 3,249 = 10,243, Prismatic** (ledger 210; The Herta wore Head 11649).
   Both calibrations merged 2026-12-18 (NouSR c09234f): Node 3 sim 3,274 vs game 3,249 (ledger 211 / 213: the Knight's extra action, an
   enemy turn's last action sets its next turn; statue field damage still high); Node 2 (ledger 214): Atrophy DMG is fixed damage, Glass
   Ball Max HP, survival-aware play (Starward default): The Herta team EV 3,018 vs game 3,247, clears 69% of drawn runs (P(down) ~31%).
-  **Starward AS not rerun (held by the user 2026-12-18): P55 and the playbook's AS points are pre-calibration.**
+  Starward AS rerun on c09234f (P56, supersedes P55): best 10,260 (Sparxie team / Archer / Rin / Sparkle / Hyacine / The Herta /
+  Anaxa / Tribbie / DHPT), runner-up 10,229 (the played teams): within the bars of the banked 10,243; nothing to replay, no relic moves.
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
 - Engine: NouSR c09234f (2026-12-18; ledger 213 / 214): merges as-n3-followups (an enemy's next turn follows its turn's last action's
@@ -173,7 +174,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   on 2026-12-14.
 - Clear-or-wipe bars (2026-12-18, user): AS Node 2 keeps +-10%; the rec-0041 anchor's seed spread (-65%..0, a clear-or-wipe split,
   not model error) is NOT added to the bar (an exception to "Error bars from the spread" (c)); the clear chance is reported next to
-  EV instead (Starward's down-risk column).
+  EV instead: today that is Starward's per-attempt line (median and 5-95% of 200 drawn runs); the down-risk column reads n/a on
+  negative-HP nodes.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

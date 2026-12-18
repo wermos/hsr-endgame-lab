@@ -85,11 +85,25 @@ game's were all crits), not overrated; one Follow-Up loop count is still open (t
 
 ## Apocalyptic Shadow "Navigator's Netherveil" (to 2026-12-28)
 
-**Status: current.** Starward 2026-12-17 on NouSR a2af05e, export 2026-12-13T00-45-54 (ledger P55, supersedes P45). The Guide's
-Fragrance of Death (Node 2) is still held back (your decision 2026-12-14), and the Node 2 sim lets HP go negative, so its down risk
-isn't measured. Node 1 is already done (3,747 with the Sparxie team and Magic Time).
+**Status: done in game (10,243, Prismatic, banked 2026-12-18). Nothing to replay.** Starward 2026-12-18 on the calibrated engine
+(NouSR c09234f, export 2026-12-13T00-45-54; ledger P56) finds at best **10,260**, 17 points above what you banked and well inside
+the error bars:
 
-Predicted **10,440** (Prismatic 10,200; error bar 10,028 to 10,852). With your banked Node 1: 3,747 + 3,241 + 3,392 = **10,380**.
+| Node | Best team (sim) | Points | Per attempt (median, 5-95%) | Banked |
+|---|---|---|---|---|
+| 1 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | 3,807 | 3,760 (3,743-3,807) | 3,747 |
+| 2 | Archer / Rin / Sparkle / Hyacine, Unstoppable Momentum | 3,344 | 3,332 (1,137-3,399: wipes in at least 5% of attempts) | 3,247 |
+| 3 | The Herta / Anaxa / Tribbie / Dan Heng PT, Land of Fertility, Bondmate The Herta | 3,109 | 3,029 (2,900-3,165) | 3,249 |
+
+Runner-up 10,229: your played Node 2 team (The Herta / Anaxa / Tribbie / Hyacine with a Skill Point reserve: 3,148, median 3,013)
+and your played Node 3 team (Phainon / Dan Heng PT / Sunday / Sparkle: 3,274, median 3,286). The only node where a replay might add
+anything is Node 2 with the Archer team (about +85 at the median, inside Node 2's +-10% bar, and Sparkle is already in your banked
+Node 3 team), so it is not worth an attempt. No relic moves. Node 2's down risk reads "n/a" (HP can go negative there); the
+per-attempt range above is its clear-or-wipe measure.
+
+The rest of this section is the 2026-12-17 plan you played (ledger P55, before the calibration), kept for reference.
+
+Predicted then **10,440** (Prismatic 10,200; error bar 10,028 to 10,852). With your banked Node 1: 3,747 + 3,241 + 3,392 = **10,380**.
 
 | Node | Team | Settings and play | Points | Chance per attempt |
 |---|---|---|---|---|
@@ -112,8 +126,8 @@ AS roster (Archer + Fu Xuan on Node 3) prices at 9,592 on current builds.
 **Banked 2026-12-18 (recordings rec-0030 / rec-0041 / rec-0023): 3,747 + 3,247 + 3,249 = 10,243, Prismatic (12/12).** Both nodes were
 played with the settings above; The Herta still wore Head 11649 (the move above was not made). The sim is now calibrated from these
 clips (merged 2026-12-18, ledgers 211, 213, 214: Node 3 the Knight acts twice per turn; Node 2 the Guide's Atrophy hits are fixed
-damage, and the sim plays for survival in Death Rattle), but Starward has not been rerun on it (held by you): the numbers above are
-pre-calibration. A replay only adds points, not stars. If you replay:
+damage, and the sim plays for survival in Death Rattle); the 2026-12-18 Starward run at the top of this section is on it. A replay
+only adds points, not stars. If you replay anyway:
 - **Node 3:** never cast Phainon's Ultimate in an enemy's turn or after his own turn has ended. At 9+ Coreflame: Sunday's Skill on
   Phainon, Phainon's Skill, then the Ultimate in that same turn; Sparkle's Skill in the turn just before (Dreamdiver ends with his next
   turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order.
