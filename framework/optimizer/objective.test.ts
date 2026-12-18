@@ -274,24 +274,28 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   // Bars = hull(misses, random-target 5-95% vs EV), rounded outwards (user 2026-12-09 (c), ledger 143): Phainon n3 misses [0, +1]
   // (sim 10, game 11 / 10) and seeds 8..11 around 10 -> [-2, +1]; Elation n2 misses [-2, 0], every seed 3 = EV -> [-2, 0];
   // The Herta + DHPT n3 (no longer held, user 2026-12-14, ledger 199): the one-recording [-1, +1] and seeds 10..13 around the EV 12
-  // (spread-2026-12-14) -> [-2, +1].
+  // (spread-2026-12-14) -> [-2, +1]; on NouSR b258a82 (job as-n3-followups) sim 13: miss -2, seeds 10..14 around the EV 13 -> [-3, +1].
   assert.deepEqual(loHi(errorBar('moc', 'phainon_dhpt_sunday_sparkle', 3)), [-2, 1])
   assert.deepEqual(loHi(errorBar('moc', 'elation', 2)), [-2, 0])
-  assert.deepEqual(loHi(errorBar('moc', 'herta_dhpt', 3)), [-2, 1])
+  assert.deepEqual(loHi(errorBar('moc', 'herta_dhpt', 3)), [-3, 1])
   assert.equal(errorBar('moc', 'archer_fuxuan').validated, false)
   // A team without an anchor keeps its own bar on every node (user 2026-12-09): nominal [-1, +1]. The agent's alternative rule
   // (opt-in `nodeSpread: true`, comparisons only) hulls it with the node's anchored spreads (Phainon -2..+1, The Herta + DHPT
-  // -2..+1 since spread-2026-12-14) -> [-2, +1] on node 3; node 2's only spread (Elation, 0..0) leaves the nominal bar.
+  // -3..+1 since spread-2026-12-18) -> [-3, +1] on node 3; node 2's only spread (Elation, 0..0) leaves the nominal bar.
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3)), [-1, 1])
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 1)), [-1, 1])
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 2, { nodeSpread: true })), [-1, 1])
-  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true })), [-2, 1], 'the opt-in alternative widens by the node spreads')
+  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true })), [-3, 1], 'the opt-in alternative widens by the node spreads')
   // An anchored team off its node: its own bar (Elation [-2, 0] on node 3), unvalidated.
   assert.deepEqual([...loHi(errorBar('moc', 'elation', 3)), errorBar('moc', 'elation', 3).validated], [-2, 0, false])
-  assert.match(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true }).note, /widened to -2\.\.\+1 by the random-target spread of phainon_dhpt_sunday_sparkle \/ herta_dhpt on node 3/)
+  assert.match(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true }).note, /widened to -3\.\.\+1 by the random-target spread of phainon_dhpt_sunday_sparkle \/ herta_dhpt on node 3/)
   assert.equal(barWidth(errorBar('as', 'elation', 1)), 0.05, 'AS node 1: +-5%')
   assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -7.6%, ledger 106)')
-  assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 unanchored')
+  // AS node 3 (rec-0023, ledger 211): +-5% validated on the anchor team (miss -0.8%, statue order B -1.8%; spread -0.8%..+1.2%).
+  assert.equal(barWidth(errorBar('as', 'phainon_dhpt_sunday_sparkle', 3)), 0.05, 'AS node 3: +-5%')
+  assert.equal(errorBar('as', 'phainon_dhpt_sunday_sparkle', 3).validated, true, 'AS node 3: Phainon / DHPT / Sunday / Sparkle is the anchor team')
+  assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 on another team: borrowed, not validated')
+  assert.match(errorBar('as', 'elation', 3).note, /applied to elation \(anchor team phainon_dhpt_sunday_sparkle\)/)
   assert.equal(barWidth(errorBar('as', 'elation')), 0.10, 'AS without a node: the widest node bar')
   // Review-harsh F-05: the width is the boss's, "validated" only for the team the anchor recorded.
   assert.equal(errorBar('as', 'elation', 1).validated, true, 'AS node 1: Elation is the anchor team')
