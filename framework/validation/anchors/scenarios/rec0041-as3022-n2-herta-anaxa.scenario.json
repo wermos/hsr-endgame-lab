@@ -3,7 +3,7 @@
   "format": "nousr-scenario",
   "version": 1,
   "game_version": "4.7",
-  "name": "Anchor rec-0041 (user recording 2026-12-18, AS \"Navigator's Netherveil\" node 2): The Herta / Anaxa / Tribbie / Hyacine on the Guide of Withering and Decay, Unstoppable Momentum, The Herta on Head 11649 (worn; HP 3,650 at battle start). In game: 3,247 points (Boss down at 753 AV, no ally down). Play: the playbook policy, with Hyacine using her Skill at 1 Skill Point or more while an ally is below 0 HP (Death Rattle).",
+  "name": "Anchor rec-0041 (user recording 2026-12-18, AS \"Navigator's Netherveil\" node 2): The Herta / Anaxa / Tribbie / Hyacine on the Guide of Withering and Decay, Unstoppable Momentum, The Herta on Head 11649 (worn; HP 3,650 at battle start). In game: 3,247 points (Boss down at 753 AV, no ally down). Play: the playbook policy with survival-aware play (framework optimizer/policy-variants.ts withSurvival, the Starward default; NouSR DESIGN.md \"Survival-aware play\"): while an ally is below 0 HP (Death Rattle) Hyacine's Skill first, the others aim their Skill / Basic ATK at the enemy closest to a Weakness Break (an Arm: its Break heals allies below 0), Basic ATK at 1 Skill Point or fewer. The recording's three Enhanced Skills moved on to the left Arm (decode rec-1218-n2 section 9 item 6) are this rule in the sim; they are not pinned to the recording's times (the sim's fight runs on its own clock).",
   "account": "../../../../archive_output-2026-12-13T00-45-54.json",
   "battle": {
     "mode": "moc",
@@ -70,8 +70,8 @@
           "use": "skill",
           "when": [
             {
-              "what": "hyacine.hp_share",
-              "max": 0
+              "what": "team.allies_below_zero",
+              "min": 1
             },
             {
               "what": "team.skill_points",
@@ -80,44 +80,32 @@
           ]
         },
         {
-          "unit": "hyacine",
+          "unit": "the_herta",
           "use": "skill",
+          "enemy_target": "lowest-toughness-first",
           "when": [
             {
-              "what": "tribbie.hp_share",
-              "max": 0
+              "what": "team.allies_below_zero",
+              "min": 1
             },
             {
               "what": "team.skill_points",
-              "min": 1
+              "min": 2
             }
           ]
         },
         {
-          "unit": "hyacine",
-          "use": "skill",
+          "unit": "the_herta",
+          "use": "basic",
+          "enemy_target": "lowest-toughness-first",
           "when": [
             {
-              "what": "anaxa.hp_share",
-              "max": 0
+              "what": "team.allies_below_zero",
+              "min": 1
             },
             {
               "what": "team.skill_points",
-              "min": 1
-            }
-          ]
-        },
-        {
-          "unit": "hyacine",
-          "use": "skill",
-          "when": [
-            {
-              "what": "the_herta.hp_share",
-              "max": 0
-            },
-            {
-              "what": "team.skill_points",
-              "min": 1
+              "max": 1
             }
           ]
         },
@@ -138,6 +126,36 @@
         {
           "unit": "anaxa",
           "use": "skill",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "anaxa",
+          "use": "basic",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "max": 1
+            }
+          ]
+        },
+        {
+          "unit": "anaxa",
+          "use": "skill",
           "when": [
             {
               "what": "team.skill_points",
@@ -148,6 +166,36 @@
         {
           "unit": "anaxa",
           "use": "basic"
+        },
+        {
+          "unit": "tribbie",
+          "use": "skill",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "tribbie",
+          "use": "basic",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "max": 1
+            }
+          ]
         },
         {
           "unit": "tribbie",

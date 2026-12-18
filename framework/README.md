@@ -166,6 +166,15 @@ the optimized builds (review PV-1); a policy condition can count a member's Ulti
 `optimizer/fixtures/policy-probes.json`. Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
 Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_dhpt` / `herta_anaxa` `sp_reserve` (Anaxa's Skill
 at SP >= 2, Tribbie's at SP >= 3). `--policy-variants <file>|none` swaps or turns them off.
+**Survival-aware play (job as-n2-calib round 2, 2026-12-18; proposed, not yet decided):** the edit `{ "op": "survival", "healers":
+[...] }` (`withSurvival`) adds rules that fire only while an ally stands below 0 HP (a `negative-hp` stage's Death Rattle): each
+healer's Skill first, the other characters' Skill / Basic ATK on the enemy closest to a Weakness Break (NouSR `enemy_target`
+`lowest-toughness-first`; on AS Node 2 an Arm's Break heals allies below 0), Basic ATK at SP <= 1 when there is a healer. The
+variants file's `"default": ["survival"]` makes it part of base, so every team plays it (applied after a variant's own edits; base
+stays the default setting; a team with base alone keeps its setting labels); the one-line alternative is `"teams": { "*":
+["survival"] }`, a searched variant for every team. Off negative-hp stages it changes nothing: every stored scenario but the five AS
+Node 2 ones runs identically with it (`.work` script `as-n2-r2-inert.mjs`, 38 of 43). With `default`, base has edits, so the run
+JSON keeps them under `policyVariants.<team>.base` and the value engine re-applies them.
 **Player picks (`optimizer/player-picks.ts`; job nemesis-pick, 2026-12-15):** a stage event that asks the player to pick a character
 (MoC 1037 n1: the Harbinger of Death's Gene Duplication, pick id `nemesis`; NouSR `stagePicks` reads it from the stage file) is a
 setting axis searched ONLY on such stages: one setting per member of the team (label part `nemesis=<member key>`, last in the

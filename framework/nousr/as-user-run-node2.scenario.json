@@ -3,7 +3,7 @@
   "format": "nousr-scenario",
   "version": 1,
   "game_version": "4.7",
-  "name": "Validation (user run 2026-12-05): AS Navigator's Netherveil Starward node 2, Archer / Rin Tohsaka / Sparkle / Hyacine + Innervation. In game: 3,293. Targeting as in the recording: Archer, Rin and Hyacine on the left Long Arm (framework as-n2-gap.md).",
+  "name": "Validation (user run 2026-12-05): AS Navigator's Netherveil Starward node 2, Archer / Rin Tohsaka / Sparkle / Hyacine + Innervation. In game: 3,293. Targeting as in the recording: Archer, Rin and Hyacine on the left Long Arm (framework as-n2-gap.md). Survival-aware play added (job as-n2-calib round 2, framework optimizer/policy-variants.ts withSurvival, the Starward default): while an ally is below 0 HP, Hyacine's Skill first, the others aim at the enemy closest to a Weakness Break, Basic ATK at 1 Skill Point or fewer.",
   "notes": "Flex variants: Fu Xuan, Hyacine, Robin. Policies from the kit writers' suggestions.",
   "account": "../../archive_output-2026-12-04T20-38-19.json",
   "battle": {
@@ -67,6 +67,50 @@
           "enemy_target": "the-long-arms-of-sorrow-401207604"
         },
         {
+          "unit": "hyacine",
+          "use": "skill",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "skill",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "archer",
+          "use": "basic",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "max": 1
+            }
+          ]
+        },
+        {
           "unit": "archer",
           "use": "skill",
           "enemy_target": "the-long-arms-of-sorrow-401207604"
@@ -79,12 +123,73 @@
         {
           "unit": "rin",
           "use": "skill",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "rin",
+          "use": "basic",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "max": 1
+            }
+          ]
+        },
+        {
+          "unit": "rin",
+          "use": "skill",
           "enemy_target": "the-long-arms-of-sorrow-401207604"
         },
         {
           "unit": "rin",
           "use": "basic",
           "enemy_target": "the-long-arms-of-sorrow-401207604"
+        },
+        {
+          "unit": "sparkle",
+          "use": "skill",
+          "target": "archer",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "unit": "sparkle",
+          "use": "basic",
+          "enemy_target": "lowest-toughness-first",
+          "when": [
+            {
+              "what": "team.allies_below_zero",
+              "min": 1
+            },
+            {
+              "what": "team.skill_points",
+              "max": 1
+            }
+          ]
         },
         {
           "unit": "sparkle",

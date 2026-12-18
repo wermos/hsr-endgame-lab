@@ -15,15 +15,10 @@
     0.01
   ],
   "status": "gap",
-  "gap_reason": "-7.6% after the re-anchor on the recording's targeting (ledger 106); open: TG1 (Tengoku from Skill 3), AS12 (lent Weakness RES), the rest of the missing node 2 damage (AS5 / AS9).",
+  "gap_reason": "-8.0% on NouSR as-n2-calib 8167c4c (job as-n2-calib round 2, proposed; not yet decided by the user) with survival-aware play in the scenario (heal / aim to break / Skill Point for Hyacine while an ally is below 0 HP): sim 3,029, clear at 971.0 AV vs the game ~707. Without it the scripted play wipes (75, all four down by 487 AV: the known failure of 2026-12-18, now lifted). History: -7.6% after the re-anchor on the recording's targeting (ledger 106); open: TG1 (Tengoku from Skill 3), AS12 (lent Weakness RES), the rest of the missing node 2 damage (AS5 / AS9). 100 drawn runs (crits, ally targets) clear in 40% (5-95% 115-3,109 points).",
   "gap_bound": [
     -0.1,
     0.1
   ],
-  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[2] +-10% (validated for archer_hyacine, ledger 106); the random-target spread is 0 (3,042 in every seed, ledger 143), so asNodeBar(2) is the same +-10%",
-  "known_failure": {
-    "since": "2026-12-18, NouSR branch as-n2-calib (the Fragrance of Death build 1c4a3eb, Atrophy DMG as fixed DMG, Death Rattle ending at 0 HP; not merged)",
-    "decided": "user 2026-12-14 (CLAUDE.md engine merge): when the Fragrance of Death build lands this anchor becomes a known failure; decided for -10.8%, the miss is now -97.7%: to be confirmed",
-    "reason": "EV 75 points (all four down by 486.8 AV) vs 3,293. Archer chains Skills on the left Arm while the Guide charges: each costs him 600 fixed DMG (Corrosive Retaliation is Atrophy DMG), so the team enters Fragrance of Death in HP Overload, as the recording shows (all four in Death Rattle at 1896), but the scripted play does not break an Arm soon after the entry (the clip: Rin's Ultimate at once, +30% Max HP heal), so the Death Rattle countdowns run out (Sparkle first at 251.4 AV). With Hyacine's Skill on an ally below 0 added: 53. Before: 3,042 (a2af05e), 2,938 (1c4a3eb alone)."
-  }
+  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[2] +-10% (validated for archer_hyacine, ledger 106); the random-target spread is 0 (3,042 in every seed, ledger 143), so asNodeBar(2) is the same +-10%"
 }
