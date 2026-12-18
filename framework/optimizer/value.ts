@@ -276,10 +276,12 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       const rows = (run.settingsBase?.find(x => x.team === team && x.node === n + 1)?.settings ?? []).map(x => ({ label: x.setting, score: x.result ? scoreOf(x.result) : NaN }))
       for (const label of topSettings(rows, s.label, settingsTop).slice(1)) {
         const p = parseSettingLabel(label)
-        // A policy variant by name: its edits as the run recorded them (base = the scenario's own policy, no override).
-        const edits = p.policy && p.policy !== BASE_VARIANT ? run.policyVariants?.[team]?.[p.policy] : undefined
-        if (p.policy && p.policy !== BASE_VARIANT && !edits?.length) throw new Error(`${file}: setting "${label}" of ${team}: no policy variant "${p.policy}" in the run's policyVariants`)
-        refs.push(parseRef(path, { ...runOv, stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits && { policy: { team, variant: p.policy!, edits } }), ...(p.picks && { picks: p.picks }) }))
+        // A policy variant by name (none named = base): its edits as the run recorded them. Base has edits only under the variants
+        // file's `default` (policy-variants.ts); a run made before that recorded none (the scenario's own policy, no override).
+        const variant = p.policy ?? BASE_VARIANT
+        const edits = run.policyVariants?.[team]?.[variant]
+        if (variant !== BASE_VARIANT && !edits?.length) throw new Error(`${file}: setting "${label}" of ${team}: no policy variant "${p.policy}" in the run's policyVariants`)
+        refs.push(parseRef(path, { ...runOv, stage, ...(p.stageBuff !== undefined && { stageBuff: p.stageBuff }), ...(p.kitOptions && { kitOptions: p.kitOptions }), ...(edits?.length && { policy: { team, variant, edits } }), ...(p.picks && { picks: p.picks }) }))
         alts.set(primary, [...(alts.get(primary) ?? []), refs.length - 1])
         settingLabel.set(refs.length - 1, label)
       }

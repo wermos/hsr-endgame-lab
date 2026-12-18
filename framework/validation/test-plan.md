@@ -92,15 +92,18 @@ Node 1 the sim now **ties** the Sparxie team (Demon City's Collapse) with Trailb
 Record each node **from the start through the score screen**.
 
 **K1 / K2 recorded 2026-12-18** (rec-0030 / rec-0041 Node 2, rec-0023 Node 3; ledgers 210-212, `completed-tests.md`). Banked
-3,747 + 3,247 + 3,249 = 10,243, Prismatic. Node 3 is calibrated and merged (ledger 211); Node 2's calibration is on branch `as-n2-calib`,
-put off by the user. Left from these nodes, all optional (a replay only adds points):
-- **Node 3 (Silver Knight):** AS3-W each statue's two Weakness icons and its place in the line (the data allows two orders, ~34 points
+3,747 + 3,247 + 3,249 = 10,243, Prismatic. Both nodes are calibrated and merged (ledgers 211, 213, 214). Left from these nodes, all
+optional (a replay only adds points):
+- **Node 3 (Silver Knight):** AS3-W each statue's two Weakness icons and its place in the line (the data allows two orders, ~33 points
   apart); AS3-T which Shield each character's Skill is forced onto and that Shield's Weakness icon; AS3-S the size of the Shields' own
-  Shield; the statues' Max HP (tap a statue: the likeliest cause of the sim's statues dying at ~96 AV vs ~155 in game).
+  Shield; the statues' Max HP (tap a statue); Khaslana's Stardeath Verdict damage numbers on each fresh statue, at 60 fps (the sim's
+  statues die at ~96 AV vs ~155 in game because its Stardeath Verdict on a statue field does 1.3-1.5M per cast vs the game's ~0.85M;
+  ledger 213).
 - **Node 2 (Guide):** AS8, what the Frenzy icon does (tap the Guide once it shows, ~400 AV into a phase); AN-C6's last half, an
   inserted Guide attack (e.g. an Extra Action) blocked by Anaxa's Sublimation: dropped or queued; HY-C1 needs Hyacine's Technique off.
 - **Rin with Archer (any fight with the Guide's Arms, or any Corrosive Retaliation):** does Rin's joint follow-up cost both Rin and
   Archer the 600 retaliation?
+
 ## Session H: kit checks from the FiniteHSR comparison and Herta's review
 Why each check matters and what each outcome means: `review-finitehsr-2026-12.md` section 5 (TH-*) and
 `review-herta-1013.md` (HE*). Any fight works unless stated: these settle how a kit works, not a stage score. Play manually

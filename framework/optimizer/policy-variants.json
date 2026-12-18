@@ -1,6 +1,12 @@
 {
-  "_doc": "Per-node policy variants searched by the Starward optimizer (policy-variants.ts has the edit language). base = the scenario's own policy, always searched first.",
+  "_doc": "Per-node policy variants searched by the Starward optimizer (policy-variants.ts has the edit language). base = the scenario's own policy (plus the \"default\" variants' edits), always searched first. One-line switch for survival-aware play: \"default\": [\"survival\"] plays it everywhere (its rules need an ally below 0 HP, so only negative-hp stages change); remove it from \"default\" and add \"*\": [\"survival\"] under \"teams\" to search it as an alternative for every team instead.",
+  "default": ["survival"],
   "variants": {
+    "survival": {
+      "source": "job as-n2-calib round 2 (2026-12-18): AS Node 2 recordings rec-0030 / rec-0041 (heals in Death Rattle, Skill Point kept for Hyacine, Enhanced Skills moved on to the left Arm); NouSR DESIGN.md Survival-aware play. The Herta / Anaxa / Tribbie / Hyacine on worn gear: drawn clear 24% -> 69% (100 seeds), EV 3,041 -> 3,018",
+      "note": "while an ally is below 0 HP: Hyacine's Skill first; the others aim Skill / Basic at the enemy closest to a Break, Basic at SP <= 1",
+      "edits": [{ "op": "survival", "healers": ["hyacine"] }]
+    },
     "j1": {
       "source": "ledger 80 (J1 wave 1, MoC 1036 node 1): probe P2, exact rules in fixtures/policy-probes.json (incl. archer.circuit false on Rin's Basic and archer.circuit_skills >= 1 on the re-target); wave 1 at 72 AV vs 95 AV on the default rules (same on NouSR 4e7b75d); hurts MoC n3 / PF / AS n1",
       "note": "Robin's Ultimate when not in Archer's circuit and SP >= 8; Rin's Basic when Robin's Ultimate is ready (outside the circuit); Archer's Skills re-target highest HP in Concerto",

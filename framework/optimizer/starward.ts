@@ -76,7 +76,7 @@ import {
   adoptSetting, cannotReach, chancePreferred, interimVerdict, looksOf, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
   median, withAttempts, type BeatRef, type SeedOutcome,
 } from './value-rules'
-import { loadPolicyVariants, policyOverride, type PolicyOverride } from './policy-variants'
+import { BASE_VARIANT, loadPolicyVariants, policyOverride, type PolicyOverride, variantsFor } from './policy-variants'
 import type { Build, Evaluation, SearchResult } from './search'
 import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type MonteCarloTask, type Objective, type SimTask, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
@@ -240,11 +240,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         kitOptions: { ...s.kitOptions, [v.member]: { ...s.kitOptions?.[v.member], [v.option]: val } },
       })))
     }
-    const pv = policyVariants.get(teamId)
+    // A file default (e.g. survival-aware play) is in base's edits: base is still the default setting. The label names the variant
+    // only when there is a choice (a team with base alone, under a default, keeps its labels: --banked items stay valid).
+    const pv = variantsFor(policyVariants, teamId)
     if (pv) {
       out = out.flatMap(s => pv.map((v) => {
         const p = policyOverride(teamId, v)
-        return { ...s, label: [s.label, `policy=${v.name}`].filter(Boolean).join(' + '), isDefault: s.isDefault && !p, ...(p && { policy: p }), ...(p && v.note && { policyNote: v.note }) }
+        const label = pv.length > 1 ? [s.label, `policy=${v.name}`].filter(Boolean).join(' + ') : s.label
+        return { ...s, label, isDefault: s.isDefault && v.name === BASE_VARIANT, ...(p && { policy: p }), ...(p && v.note && { policyNote: v.note }) }
       }))
     }
     // Player picks (player-picks.ts, job nemesis-pick): only where the stage asks for one (MoC 1037 n1: `nemesis`), every member.
@@ -331,7 +334,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   for (let n = 0; n < NODES; n++) {
     for (const id of picksOf[n]) console.log(`  player pick "${id}" searched on node ${n + 1} (every member of each team; default = the first member, NouSR H37-1): ${teamIds.map(t => `${t} {${membersOf(t).join(', ')}}`).join('; ')}`)
   }
-  const searchedPolicies = [...policyVariants].filter(([t]) => teamIds.includes(t))
+  const searchedPolicies = teamIds.flatMap(t => { const pv = variantsFor(policyVariants, t); return pv ? [[t, pv] as const] : [] })
   for (const [t, vs] of searchedPolicies) console.log(`  policy variants searched for ${t}: ${vs.map(v => `${v.name}${v.note ? ` (${v.note}; ${v.source ?? ''})` : ''}`).join('; ')}`)
   for (const n of ctx.notes) console.log(`  note: ${n}`)
   const warnings = new Set<string>()

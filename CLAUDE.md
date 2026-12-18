@@ -32,12 +32,15 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - **AS "Navigator's Netherveil" (to 2026-12-28; prediction P55, supersedes P45):** Sparxie team (Demon City's Collapse; banked 3,747) /
   The Herta / Anaxa / Tribbie / Hyacine 3,241 with The Herta's Head 11000 / Phainon / DHPT / Sunday / Sparkle 3,392 = 10,440 (10,380
   with Node 1 banked; Prismatic 10,200). **Banked 2026-12-18: 3,747 + 3,247 + 3,249 = 10,243, Prismatic** (ledger 210; The Herta wore Head 11649).
-  Node 3 calibrated from rec-0023 and merged (ledger 211: sim 3,324 vs game 3,249). Node 2 calibration (branch `as-n2-calib`, NouSR ff93511 on
-  c4ff9c0 = 1c4a3eb; main 8d4a212) put off by the user 2026-12-18, not merged: Atrophy DMG is fixed damage (data), which fixes the gauge /
-  entry, but every scripted Node 2 play then wipes (needs survival-aware play; archer_hyacine 75 = -97.7%). Starward AS not rerun.
+  Both calibrations merged 2026-12-18 (NouSR c09234f): Node 3 sim 3,274 vs game 3,249 (ledger 211 / 213: the Knight's extra action, an
+  enemy turn's last action sets its next turn; statue field damage still high); Node 2 (ledger 214): Atrophy DMG is fixed damage, Glass
+  Ball Max HP, survival-aware play (Starward default): The Herta team EV 3,018 vs game 3,247, clears 69% of drawn runs (P(down) ~31%).
+  **Starward AS not rerun (held by the user 2026-12-18): P55 and the playbook's AS points are pre-calibration.**
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
-- Engine: NouSR fdd960b (2026-12-18; ledger 211): merges as-n3-calib (AS Node 3: the Knight's per-turn extra action, statue Weakness by place,
+- Engine: NouSR c09234f (2026-12-18; ledger 213 / 214): merges as-n3-followups (an enemy's next turn follows its turn's last action's
+  DelayRatio) and as-n2-calib (the Guide's Fragrance of Death turns, fixed Atrophy DMG, Death Rattle ends at 0 HP, Tribbie's Glass Ball
+  battle Max HP, survival-aware policy pieces). Suite 3,869 green. Before that: NouSR fdd960b (2026-12-18; ledger 211): merges as-n3-calib (AS Node 3: the Knight's per-turn extra action, statue Weakness by place,
   taunt-summons, enemy self-shields; `--enemy-log`). Suite 3,843 green. Before that: NouSR a2af05e (2026-12-17; ledger 208): merges perf-pass (Fribbels pin 96abed7, patch F7; optimizer early stopping B, A1 opt-in,
   parallel checks) and nemesis-pick (player picks, `teams[].picks`). Suite 3,833 green. Before that: NouSR f097dd5 (2026-12-14; ledger 207): merges moc1037-gaps (every MoC 1037 enemy mechanic; the Rocking Rebel also moved
   MoC 1036 Node 1). Suite 3,816 green. Before that: NouSR 74da511 (2026-12-14; ledger 204): merges reset-moc-1037 (MoC 1037 period module and stages; Node 2's The Giver /
@@ -68,8 +71,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
-  +-10% (-7.6% with the recording's targeting, ledger 106); MoC Phainon n3 [-2, +1] cycles (sim 9 vs game 10 / 11 since PH-SD on 0faf314: known failure, user 2026-12-13, ledger 176 / 181; the user's runs may not be the best play), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-2, +1] (sim 12 vs game 11 on cde1bc3, no longer held: user 2026-12-14, ledger 199; its wave-1 sub-anchor stays a known failure); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 342.2 AV on cde1bc3 vs game ~290-300 still a gap; ledger 153 / 160 / 198); PF n1 Herta (4-star) / The Herta / Tribbie / DHPT (Delirium) +-5% (points: sim 25,760 vs game 25,800 on cde1bc3, recording rec-0933, ledger 203); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  +-10% (-8.0% with the recording's targeting and survival play, ledger 106 / 214; The Herta team rec-0041 -7.1%); AS n3 Phainon team +-5%
+  validated (-0.8%, ledger 213); MoC Phainon n3 [-2, +1] cycles (sim 9 vs game 10 / 11 since PH-SD on 0faf314: known failure, user 2026-12-13, ledger 176 / 181; the user's runs may not be the best play), Elation n2 [-2, 0], The Herta + DHPT
+  n3 [-3, +1] (sim 13 vs game 11 on c09234f, widened by the spread rule: user 2026-12-18, ledger 213; its wave 1 now = the recording); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 342.2 AV on cde1bc3 vs game ~290-300 still a gap; ledger 153 / 160 / 198); PF n1 Herta (4-star) / The Herta / Tribbie / DHPT (Delirium) +-5% (points: sim 25,760 vs game 25,800 on cde1bc3, recording rec-0933, ledger 203); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - (MoC 1036 ended 2026-12-14; history.) MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;
@@ -162,6 +166,14 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   controller per factory and arguments; perf-2026-12.md 6.8; kernel -23%, outputs identical); D4 reviewed 2026-12-17: a kit-level cache cannot be exact (its key would be the whole request,
   which the battle already caches; perf-2026-12.md 6.9), not built; D4a / D4b there change numbers. Not wanted: `--random` on threads (D5), more workers (D6). The
   per-scale early exit (D7 / research E2) is not valid under the noise rule (mean > 2 SE, 2026-12-06).
+- Survival-aware play (2026-12-18, user; ledger 214, assumption AS14): Starward plays it by default for every team (`"default":
+  ["survival"]` in `framework/optimizer/policy-variants.json`), not searched per team: while an ally is below 0 HP the healer's Skill
+  first, a Skill Point kept for it, the others aim at the enemy closest to a break. It changes nothing on stages without negative HP.
+  With it the Fragrance of Death build landed (user "Merge both"); archer_hyacine is a gap at -8.0%, not the known failure foreseen
+  on 2026-12-14.
+- Clear-or-wipe bars (2026-12-18, user): AS Node 2 keeps +-10%; the rec-0041 anchor's seed spread (-65%..0, a clear-or-wipe split,
+  not model error) is NOT added to the bar (an exception to "Error bars from the spread" (c)); the clear chance is reported next to
+  EV instead (Starward's down-risk column).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

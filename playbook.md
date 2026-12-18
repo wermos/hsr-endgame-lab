@@ -110,22 +110,23 @@ Runner-up: Archer / Rin / Sparkle / Hyacine on Node 2 with Phainon / Dan Heng PT
 AS roster (Archer + Fu Xuan on Node 3) prices at 9,592 on current builds.
 
 **Banked 2026-12-18 (recordings rec-0030 / rec-0041 / rec-0023): 3,747 + 3,247 + 3,249 = 10,243, Prismatic (12/12).** Both nodes were
-played with the settings above; The Herta still wore Head 11649 (the move above was not made). The sim is being recalibrated from these
-clips (Node 3: the Knight acts twice per turn, the statues live longer; Node 2: the Fragrance of Death gauge fills ~1.5x faster, its
-entry hit ignores DEF, "Death Wishes For More Death" kills allies in Death Rattle); the numbers above are pre-calibration. A replay only
-adds points, not stars. If you replay:
+played with the settings above; The Herta still wore Head 11649 (the move above was not made). The sim is now calibrated from these
+clips (merged 2026-12-18, ledgers 211, 213, 214: Node 3 the Knight acts twice per turn; Node 2 the Guide's Atrophy hits are fixed
+damage, and the sim plays for survival in Death Rattle), but Starward has not been rerun on it (held by you): the numbers above are
+pre-calibration. A replay only adds points, not stars. If you replay:
 - **Node 3:** never cast Phainon's Ultimate in an enemy's turn or after his own turn has ended. At 9+ Coreflame: Sunday's Skill on
   Phainon, Phainon's Skill, then the Ultimate in that same turn; Sparkle's Skill in the turn just before (Dreamdiver ends with his next
   turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order.
 - **Node 2:** keep The Herta's Head 11649 (the one you cleared with). The Head 11000 move was priced on damage alone; the game data
-  (2026-12-18 calibration, branch not merged) shows the Guide's Atrophy hits are fixed damage that ignore DEF and shields, so the fight
-  is decided by survival and 11000's lost HP% costs more than its damage gains (sim: 11000 wipes, 11649 clears in about a third to a
-  half of attempts). At the counter break, The Herta's Enhanced Skill FIRST, then her Ultimate: the Ultimate's immediate action gives
+  (2026-12-18 calibration) shows the Guide's Atrophy hits are fixed damage that ignore DEF and shields, so the fight is decided by
+  survival. With the survival play below the calibrated sim clears about 69% of attempts on 11649 and 75% on 11000, a difference 100
+  attempts cannot tell apart: no reason to move it. At the counter break, The Herta's Enhanced Skill FIRST, then her Ultimate: the Ultimate's immediate action gives
   a second Enhanced Skill inside the window (rec-0041 got two; rec-0030 cast the Ultimate first, got one, and Phase 1 ran 63 AV
   longer). Before each Fragrance of Death, top everyone up with Hyacine
   (Tribbie first: in rec-0030 she entered phase 2's Fragrance on 1,198 HP, fell, and the run was lost). In Death Rattle, break the Arms
-  (each break heals allies below 0) and heal the ally with the lowest countdown. Keep a Skill Point for Hyacine's Skill when an ally is below 0 (the calibrated sim: that
-  rule clears 48% of attempts vs 33% without it; spending SP on Tribbie's Skill, worth +112 before calibration, now loses).
+  (aim at the Arm closest to breaking: each break heals allies below 0) and heal the ally with the lowest countdown. Keep a Skill
+  Point for Hyacine's Skill when an ally is below 0. In the calibrated sim heal + keep a Skill Point + aim at the Arm clears 69% of
+  attempts vs 24% without them (the top-up before Fragrance of Death adds nothing on top in the sim, but costs nothing either).
 
 ---
 

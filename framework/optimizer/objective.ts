@@ -546,7 +546,10 @@ const fmtBar = (b: readonly [number, number], unit: ErrorBar['unit']): string =>
  * Apocalyptic Shadow bars per node (user, 2026-12-06: the bar reflects how far each boss's model is trusted; set from the anchors,
  * narrowed only by new recordings). AS 3022/3023: node 1 Conductor +0.7% (Elation run, ledger 56), node 2 Guide -9.8%
  * (Archer + Hyacine run, ledger 56; after the Steadfast fix, ledger 105, re-anchored on the recording's targeting: -7.6%,
- * ledger 106), node 3 Silver Knight anchored on recording rec-0023 (Phainon / Dan Heng PT / Sunday / Sparkle, game 3,249; job
+ * ledger 106; on NouSR c09234f, with the Fragrance of Death turns, fixed Atrophy DMG and the survival-aware play (job as-n2-calib, ledger 214):
+ * sim 3,029 -> -8.0%; the rec-0041 anchor The Herta / Anaxa / Tribbie / Hyacine -7.1%. That fight is clear-or-wipe (its seed 5-95% range
+ * -65%..0); user 2026-12-18: its spread is NOT added to the bar, the clear chance is reported instead (Starward's down-risk column)),
+ * node 3 Silver Knight anchored on recording rec-0023 (Phainon / Dan Heng PT / Sunday / Sparkle, game 3,249; job
  * as-n3-calib, ledger 211): on NouSR b258a82 (an enemy turn's last action sets its next turn, job as-n3-followups) sim 3,274 on the
  * stage's statue Weakness order A -> miss game / sim - 1 = -0.8%, order B (the other 50%) 3,307 -> -1.8%; inside the nominal +-5%,
  * which it keeps (bars only widen), now validated (on fdd960b: sim 3,324 / order B 3,358 -> -2.3% / -3.2%). These are the bars the
@@ -554,7 +557,7 @@ const fmtBar = (b: readonly [number, number], unit: ErrorBar['unit']): string =>
  */
 export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   1: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 1 +-5% (anchor +0.7%, ledger 56)' },
-  2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -7.6%: sim 3,042 vs game 3,293 with the targeting of the recording, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106)' },
+  2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -8.0%: sim 3,029 vs game 3,293 with the targeting of the recording and the survival-aware play, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106, 214)' },
   3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 3 +-5% (anchor -0.8%: sim 3,274 vs game 3,249, recording rec-0023; statue order B -1.8%; ledger 211)' },
 }
 /**
