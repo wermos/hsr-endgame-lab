@@ -579,3 +579,7 @@ Hyacine). **Ledger row 210.**
   fired): The Herta's Ultimate queued during Hyacine's; two Tribbie follow-ups, one after each Ultimate, as the text and the sim.
   Only two Ultimates were queued.
 - **AN-IMP**: the implants match the sim; the break-by-implanted-element half is still open (test plan "Not urgent").
+- **K1 brief items (ledger 212):** AS8 (the Frenzy icon at the Guide's first action 400+ AV into a phase, reset at the phase change;
+  its effect still open), AN-C6 (the Fragrance of Death entry runs while the Guide is Sublimated, as the data), AS9 (Tenacious Resolve
+  supported by Anaxa's first Skill on the Guide with both Arms up). The Herta's target per Enhanced Skill read from the target rings.
+- **PH-H / K2 (ledger 210 / 211):** Phainon's countdown at 106 base SPD; the Knight's first turns and statues decoded and built.
