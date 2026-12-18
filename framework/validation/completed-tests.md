@@ -561,3 +561,25 @@ Enhanced Basic ATK splits between Yabuli and the Seed Germs.
   Skill 1 x1.622, Skill 3 / Skill 2 x1.348 = NouSR's buff at the Skill Point change; the AS node 2 difference is Rin's Joint ATK
   restarting the count (fixed in NouSR). TH-E1: J3's Ultimate icon fill (+-4-6 Energy) shows every sim source at its size;
   the Judge's hits on her gave ~+20-25 that the sim spreads as an expected share.
+
+---
+
+## Kit checks from the AS "Navigator's Netherveil" recordings: done 2026-12-18
+Recordings rec-0023 (Node 3, Phainon / Dan Heng PT / Sunday / Sparkle) and rec-0030 / rec-0041 (Node 2, The Herta / Anaxa / Tribbie /
+Hyacine). **Ledger row 210.**
+
+- **PH-SD2** (Coreflame from an effect that reaches Phainon without picking him): +0 for Dan Heng PT's Souldragon shield, as the sim.
+- **PH-H** (Phainon's countdown at E1 with Thus Burns the Dawn): Ultimate 1 to final hit 141 AV, the 106 base SPD reading.
+- **AN-R2** (Technique implants the leader's Type): "Implant Ice Weakness" with The Herta leading, as the sim.
+- **AN-C1** (no extra Skill after Anaxa's first Skill on an enemy with fewer than 5 Types): Skill, then his Ultimate; as the sim.
+- **AN-C4** (energy +30 x ERR per Skill): read from his energy circle (level linear in height; the battle start's 50% as the scale):
+  Ultimate ready right after one Skill on turn 1, and +78 over turn 2 (Basic + the Talent's free Skill + one enemy hit) against
+  35.8 + 35.8 + the hit. The data's "+6" reading (7.2 per Skill) is ruled out.
+- **TB-C2** (two allies' Ultimates queued back to back, the second tapped during the first's animation, before Tribbie's follow-up
+  fired): The Herta's Ultimate queued during Hyacine's; two Tribbie follow-ups, one after each Ultimate, as the text and the sim.
+  Only two Ultimates were queued.
+- **AN-IMP**: the implants match the sim; the break-by-implanted-element half is still open (test plan "Not urgent").
+- **K1 brief items (ledger 212):** AS8 (the Frenzy icon at the Guide's first action 400+ AV into a phase, reset at the phase change;
+  its effect still open), AN-C6 (the Fragrance of Death entry runs while the Guide is Sublimated, as the data), AS9 (Tenacious Resolve
+  supported by Anaxa's first Skill on the Guide with both Arms up). The Herta's target per Enhanced Skill read from the target rings.
+- **PH-H / K2 (ledger 210 / 211):** Phainon's countdown at 106 base SPD; the Knight's first turns and statues decoded and built.

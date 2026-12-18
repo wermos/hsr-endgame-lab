@@ -25,7 +25,7 @@ node framework/validation/anchors/run.mjs --spread [n] [--seed s] [--jobs j] [--
 node framework/check.mjs --only anchors-spread                                                     # the same, opt-in step
 ```
 
-Per anchor (every kind but `stat`): the EV value, the seeds' mean and 5-95% range (also against the EV in the anchor's unit)
+Per anchor (every kind but `stat` and the action timings): the EV value, the seeds' mean and 5-95% range (also against the EV in the anchor's unit)
 and, per game value, the share of seeds at or beyond it (on its side of the EV; when it equals the EV, the seeds equal to it).
 A seed that does not clear counts as later than every clear. `--write` (whole set only, no skip) stores
 `spread/spread-<date>.json` (provenance: NouSR and framework commits, exports, seeds; every seed's value) and `.txt`.
@@ -59,7 +59,7 @@ A scenario whose account is a wildcard (`archive_output-*.json`, the newest expo
 | `source` | the recording / screenshot (file name, as in the ledger) or the showcase file |
 | `scenario` | path from the repository root; `framework/nousr/*.scenario.json` or `scenarios/` here (showcases and anchor-only scenarios, kept out of `run.cjs`'s sweep) |
 | `team` | the team id in the scenario |
-| `quantity` | `clear_cycle`, `clear_av`, `points` (PF / AS score), `wave_av` + `wave` (AV from the wave's start: a MoC wave change restarts the clock, EN2), `wave_cycle` + `wave`, or `stat` + `member` + `stat` (`spd`, `hp`, `def`, `err`, `effect_res`: the result's member stats, shown with the game's display rule, `framework/relics/display.ts`) |
+| `quantity` | `clear_cycle`, `clear_av`, `points` (PF / AS score), `wave_av` + `wave` (AV from the wave's start: a MoC wave change restarts the clock, EN2), `wave_cycle` + `wave`, `stat` + `member` + `stat` (`spd`, `hp`, `def`, `err`, `effect_res`: the result's member stats, shown with the game's display rule, `framework/relics/display.ts`), `action_av` + `member` + `nth` (the AV at which the member's nth matching action started, from the result's action log; optional `action_kind`: one or a list of `basic`, `skill`, `ultimate`, `follow_up`, `elation_skill`; `action`: the action name; `min_av`: count from this AV), or `enemy_action_av` + `enemy` + `attack` + `nth` (the AV of a stage enemy's nth use of an attack, matched by the enemy's stage name; each part of a chain counts; the runner passes `--enemy-log`). The two action timings have no random-target spread |
 | `observed` | the game's number in NouSR's units (MoC "Cycles Used" + 1 = clear cycle, ledger 42), or a list for several recordings |
 | `observed_note` | how it was read |
 | `unit` | `abs`: miss = sim − observed; `rel`: miss = sim / observed − 1. Positive = the sim's number is higher |

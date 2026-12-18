@@ -1,0 +1,24 @@
+{
+  "id": "as3022-n3-phainon-points",
+  "ledger": "ledger 210 (rec-0023); job as-n3-calib (its row: to be added by the lead)",
+  "source": "user recording rec-0023 (2026-12-18, AS \"Navigator's Netherveil\" Node 3; decode rec-1218-n3); game AV = 2000 - the HUD's Remaining Action Value",
+  "scenario": "framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json",
+  "team": "phainon_dhpt_sunday_sparkle",
+  "quantity": {
+    "kind": "points"
+  },
+  "observed": 3249,
+  "observed_note": "3,249 on the results screen (boss down at ~751 AV), Land of Fertility (Read, user 2026-12-18: the playbook's pick)",
+  "unit": "rel",
+  "tolerance": [
+    -0.01,
+    0.01
+  ],
+  "status": "gap",
+  "gap_reason": "Sim 3,324 (675.7 AV) on P55's play, not the recorded one (the user's turn-by-turn play is not expressible as a policy: Ultimate 1 in a speartip's turn before Sunday's Skill, held Ultimates; variants in the job report: all Ultimates in Phainon's turn 3,302, T1 without Sunday's Skill 3,271, hold while 5 stand 2,956). Model side still open: statues die by ~96 AV (game ~155) and Phase 1 breaks at 261 AV (game 410); candidates statue Max HP (IN-GAME CHECK), the statues' Weakness order (50/50, the stage takes order A; order B 3,358), SetResilience on the Shields, summon positions in the line (AS3-W / AS3-T / AS3-S).",
+  "gap_bound": [
+    -0.05,
+    0.05
+  ],
+  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[3] (nominal +-5%, unvalidated until the lead adopts this anchor; proposal in the job report)"
+}

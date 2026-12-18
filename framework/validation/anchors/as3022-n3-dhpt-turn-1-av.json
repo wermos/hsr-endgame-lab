@@ -1,0 +1,25 @@
+{
+  "id": "as3022-n3-dhpt-turn-1-av",
+  "ledger": "ledger 210 (rec-0023); job as-n3-calib (its row: to be added by the lead)",
+  "source": "user recording rec-0023 (2026-12-18, AS \"Navigator's Netherveil\" Node 3; decode rec-1218-n3); game AV = 2000 - the HUD's Remaining Action Value",
+  "scenario": "framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json",
+  "team": "phainon_dhpt_sunday_sparkle",
+  "quantity": {
+    "kind": "action_av",
+    "member": "dhpt",
+    "action_kind": [
+      "basic",
+      "skill"
+    ],
+    "min_av": 1,
+    "nth": 1
+  },
+  "observed": 24,
+  "observed_note": "Dan Heng PT's turn (Ultimate, then Skill on Phainon, t=37-46 s), read from the HUD (integer, +-1). min_av 1 skips the sim's 0 AV Skill (Bondmate at the start); in the sim this turn is a Basic ATK (Bondmate already set), in the game a Skill",
+  "unit": "abs",
+  "tolerance": [
+    -2,
+    2
+  ],
+  "status": "pass"
+}
