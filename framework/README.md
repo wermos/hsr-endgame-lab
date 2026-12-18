@@ -107,7 +107,9 @@ only; the verdict reads p_min and the difference. It runs in step (0b) on curren
 step (2), where relics are searched for both the x1 pick and its default (1b) and every setting is run on both searched builds: the
 best (setting, build) pair is played if it is the default's, else checked by chance against the default's best pair. Pricing stays
 expected value: rosters and the relic search use the chosen setting's EV run. Each joint roster also prints the chance per attempt
-of its recommended build per node (MoC: P(clear by game cycle k); PF / AS: median and 5-95% points), shown, never priced.
+of its recommended build per node (MoC: P(clear by game cycle k); PF / AS: the share of attempts that clear with its 95% interval, then
+median and 5-95% points), shown, never priced. The clear share is the clear-or-wipe measure where HP can go negative (AS 3023 node 2,
+whose down-risk column reads n/a; user 2026-12-18).
 `--no-setting-check` skips the check (picks kept unchecked; not for recommendations). Early stopping (user 2026-12-14,
 `value-rules.ts` `looksOf` / `interimVerdict`; `optimizer/perf-2026-12.md` 6.6): the check looks at its seeds in quarters and stops
 at 50 / 100 / 150 when the verdict is already clear at z = 3.0; the last look is the rule above. `--no-early-stop` plays every seed. Before 2026-12-10 the check compared the EV

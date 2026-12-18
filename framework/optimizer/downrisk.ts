@@ -160,5 +160,5 @@ export function downRiskHeader(o: DownRiskOptions): string {
   return `Down risk (shown only: not used in pricing or ranking; --no-down-risk skips it): P(down) = share of ${o.trials.toLocaleString('en-US')} replays `
     + `(seed ${o.seed}) of each node's expected-value run with random enemy targets (EV crits, enemy hits do not crit) in which a character `
     + '(not a memosprite) is downed; P(no down) = product over the nodes, taken as independent (band from the nodes\' 95% intervals); '
-    + 'n/a = negative HP allowed on the node (the replay downs no one there: not measured)'
+    + 'n/a = negative HP allowed on the node (the replay downs no one there: not measured; its clear-or-wipe measure is the "clears" share on the chance-per-attempt line)'
 }

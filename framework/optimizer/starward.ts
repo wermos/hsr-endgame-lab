@@ -74,7 +74,7 @@ import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './r
 import { scaledJudge } from './value'
 import {
   adoptSetting, cannotReach, chancePreferred, interimVerdict, looksOf, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
-  median, withAttempts, type BeatRef, type SeedOutcome,
+  median, withAttempts, clearShare, type BeatRef, type SeedOutcome,
 } from './value-rules'
 import { BASE_VARIANT, loadPolicyVariants, policyOverride, type PolicyOverride, variantsFor } from './policy-variants'
 import type { Build, Evaluation, SearchResult } from './search'
@@ -507,7 +507,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   const chanceDetail = (r: Chance): string | undefined => (r.chance === undefined ? undefined : mode === 'moc'
     ? `P(clear by game cycle k) per attempt: pick ${byCycleText(r.pickByCycle)}; default ${byCycleText(r.defByCycle)}`
     : r.pickMedian !== undefined ? `median seed points: pick ${Math.round(r.pickMedian).toLocaleString('en-US')}, default ${Math.round(r.defMedian!).toLocaleString('en-US')}` : undefined)
-  /** One node's seeded runs in words: MoC P(clear by game cycle k), PF / AS the median and 5-95% of the points. */
+  /** One node's seeded runs in words: MoC P(clear by game cycle k), PF / AS the share of attempts that clear and the median and 5-95% of the points. */
   const nodeChanceText = (x: SeedOutcome[] | { error: string }): string => {
     if (!Array.isArray(x)) return `error: ${x.error}`
     const failed = x.filter(s => s.error !== undefined).length
@@ -515,7 +515,9 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (mode === 'moc') return `${byCycleText(clearByCycle(x))}${tail}`
     const pts = x.map(s => s.points ?? NaN).filter(Number.isFinite).sort((a, b) => a - b)
     const q = (f: number) => pts[Math.min(pts.length - 1, Math.floor(f * pts.length))]
-    return pts.length ? `median ${Math.round(median(pts)).toLocaleString('en-US')} pts (5-95% ${Math.round(q(0.05)).toLocaleString('en-US')}-${Math.round(q(0.95)).toLocaleString('en-US')})${tail}` : `no points${tail}`
+    const c = clearShare(x)
+    const clears = c ? `clears ${pct(c.p)} (${c.k}/${c.n}, 95% ${pct(c.low)}-${pct(c.high)}), ` : ''
+    return pts.length ? `${clears}median ${Math.round(median(pts)).toLocaleString('en-US')} pts (5-95% ${Math.round(q(0.05)).toLocaleString('en-US')}-${Math.round(q(0.95)).toLocaleString('en-US')})${tail}` : `no points${tail}`
   }
   const chanceJson = (r: Chance) => ({
     ref: r.ref, ...(r.chance && { chance: r.chance, preferred: r.preferred, withAttempts: r.pR, attempts, minChance }), ...(r.interim && { stoppedEarly: { verdict: r.interim, seeds: r.seeds } }), ...(r.defChance && { defaultChance: r.defChance, difference: r.diff }), ...(r.banked !== undefined && { expectedBanked: r.banked }),
@@ -982,7 +984,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         predictions: preds as Prediction[], flags, conflictsResolved: j.merged.lost, ...(heldRows.length && { chanceMoves: heldRows }),
         benefitCheck: g && { kept: g.kept, dropped: g.dropped, evaluated: g.evaluated },
         ...(jd && { downRisk: { current: downJson(jd.current), recommended: downJson(jd.recommended) } }),
-        ...(jc && { chance: jc.map(x => (Array.isArray(x) ? (mode === 'moc' ? { byCycle: clearByCycle(x) } : { medianPoints: median(x.map(s => s.points ?? NaN)) }) : x)) }),
+        ...(jc && { chance: jc.map(x => (Array.isArray(x) ? (mode === 'moc' ? { byCycle: clearByCycle(x) } : { medianPoints: median(x.map(s => s.points ?? NaN)), clear: clearShare(x) }) : x)) }),
       })
     }
     out.joint = reports

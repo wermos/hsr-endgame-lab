@@ -174,8 +174,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   on 2026-12-14.
 - Clear-or-wipe bars (2026-12-18, user): AS Node 2 keeps +-10%; the rec-0041 anchor's seed spread (-65%..0, a clear-or-wipe split,
   not model error) is NOT added to the bar (an exception to "Error bars from the spread" (c)); the clear chance is reported next to
-  EV instead: today that is Starward's per-attempt line (median and 5-95% of 200 drawn runs); the down-risk column reads n/a on
-  negative-HP nodes.
+  EV instead: Starward's per-attempt line prints "clears p% (k/200, 95% ...)" per PF / AS node (built 2026-12-18); the down-risk
+  column reads n/a on negative-HP nodes.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

@@ -235,6 +235,19 @@ export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number, p: n
   return Array.from({ length: last + 1 }, (_, k) => ({ cycles: k, p: done.filter(c => c <= k).length / seeds.length }))
 }
 
+/**
+ * Share of seeded attempts that clear the node (user 2026-12-18: the clear chance shown next to EV, the measure on clear-or-wipe
+ * nodes such as AS 3023 node 2, where HP can go negative and the down-risk column reads n/a): k cleared of the n seeds that ran,
+ * p = k / n with its Wilson 95% interval. Seeds that failed to run are left out of n (they are reported separately). Undefined
+ * when no seed ran.
+ */
+export function clearShare(seeds: SeedOutcome[]): { k: number, n: number, p: number, low: number, high: number } | undefined {
+  const ran = seeds.filter(s => s.error === undefined)
+  if (!ran.length) return undefined
+  const k = ran.filter(s => s.cleared).length
+  return { k, n: ran.length, p: k / ran.length, ...wilson(k, ran.length) }
+}
+
 // ------------------------------------------------------------- chance-scored relic search (user 2026-12-10)
 
 /** A run's clear as the chance search reads it (NouSR cycle count; game Cycles Used = cycle - 1). */

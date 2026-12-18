@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { attemptMatches, AV_PER_CYCLE, chanceChange, chanceDeltas, chanceFallback, chancePairing, expectedBankedCycles, gainPaired, gainPasses, parseBankedResult } from './value-rules.ts'
 import { cannotReach, interimVerdict, LOOK_Z, looksOf } from './value-rules.ts'
-import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, chanceScore, chanceSearchApplies, newcombe, chanceToBeat, clearByCycle, expectedBanked, median, wilson, withAttempts, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
+import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, chanceScore, chanceSearchApplies, newcombe, chanceToBeat, clearByCycle, clearShare, expectedBanked, median, wilson, withAttempts, bestSettingIndex, checkScales, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, settingPreference, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -305,6 +305,18 @@ test('clearByCycle: cumulative per game cycle; median of finite values', () => {
   assert.equal(median([3, 1, 2]), 2)
   assert.equal(median([4, 1, NaN, 2, 3]), 2.5)
   assert.ok(Number.isNaN(median([NaN])))
+})
+
+test('clearShare: cleared seeds of those that ran, with the Wilson interval; failed seeds left out; none ran -> undefined', () => {
+  // AS node 2 style: 3 clears, 1 wipe, 1 seed that failed to run -> 3 / 4.
+  const seeds = [...seedsOf([5, 6, 7, undefined]), { cleared: false, downed: 0, error: 'boom' }]
+  const c = clearShare(seeds)!
+  assert.equal(c.k, 3)
+  assert.equal(c.n, 4)
+  assert.equal(c.p, 0.75)
+  assert.deepEqual({ low: c.low, high: c.high }, wilson(3, 4))
+  assert.equal(clearShare([{ cleared: true, downed: 0, error: 'x' }]), undefined)
+  assert.equal(clearShare([]), undefined)
 })
 
 test('the fair verdict: the pick must beat the default on the same event (Elation n1 0b: 63 / 200 vs the default 65 / 200 -> kept)', () => {
