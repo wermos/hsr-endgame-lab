@@ -546,27 +546,35 @@ const fmtBar = (b: readonly [number, number], unit: ErrorBar['unit']): string =>
  * Apocalyptic Shadow bars per node (user, 2026-12-06: the bar reflects how far each boss's model is trusted; set from the anchors,
  * narrowed only by new recordings). AS 3022/3023: node 1 Conductor +0.7% (Elation run, ledger 56), node 2 Guide -9.8%
  * (Archer + Hyacine run, ledger 56; after the Steadfast fix, ledger 105, re-anchored on the recording's targeting: -7.6%,
- * ledger 106), node 3 Silver Knight no anchor. These are the bars the misses set; `asNodeBar` adds the spread (`AS_SPREADS`).
+ * ledger 106), node 3 Silver Knight anchored on recording rec-0023 (Phainon / Dan Heng PT / Sunday / Sparkle, game 3,249; job
+ * as-n3-calib, ledger 211): on NouSR b258a82 (an enemy turn's last action sets its next turn, job as-n3-followups) sim 3,274 on the
+ * stage's statue Weakness order A -> miss game / sim - 1 = -0.8%, order B (the other 50%) 3,307 -> -1.8%; inside the nominal +-5%,
+ * which it keeps (bars only widen), now validated (on fdd960b: sim 3,324 / order B 3,358 -> -2.3% / -3.2%). These are the bars the
+ * misses set; `asNodeBar` adds the spread (`AS_SPREADS`).
  */
 export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   1: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 1 +-5% (anchor +0.7%, ledger 56)' },
   2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -7.6%: sim 3,042 vs game 3,293 with the targeting of the recording, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106)' },
-  3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: false, note: 'AS node 3 unanchored: nominal +-5%' },
+  3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 3 +-5% (anchor -0.8%: sim 3,274 vs game 3,249, recording rec-0023; statue order B -1.8%; ledger 211)' },
 }
 /**
- * The team each AS anchor recorded (framework/nousr/as-user-run-node<n>.scenario.json). The bar's width is the boss's (user decision);
+ * The team each AS anchor recorded (framework/nousr/as-user-run-node<n>.scenario.json; node 3:
+ * framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json). The bar's width is the boss's (user decision);
  * "validated" holds for the anchored team only (review-harsh F-05: another team on the node borrows the width, unvalidated).
  */
-export const AS_ANCHOR_TEAMS: Readonly<Record<number, string>> = { 1: 'elation', 2: 'archer_hyacine' }
+export const AS_ANCHOR_TEAMS: Readonly<Record<number, string>> = { 1: 'elation', 2: 'archer_hyacine', 3: 'phainon_dhpt_sunday_sparkle' }
 
 /**
  * The random-target spread of each AS node anchor (points, seed / EV - 1; spread/spread-2026-12-09.json, NouSR d6f7f13, 200
  * seeds): node 1 Elation EV 3,766, seeds 3,740-3,766 (5-95%: -0.69%..0); node 2 Archer + Hyacine EV 3,042 in every seed (one
- * boss, no random target the kits draw). Both inside today's bars: no AS bar moves (ledger 143).
+ * boss, no random target the kits draw). Both inside today's bars: no AS bar moves (ledger 143). Node 3 (spread/spread-2026-12-18.json,
+ * NouSR b258a82, 200 seeds): Phainon / Dan Heng PT / Sunday / Sparkle EV 3,274, seeds 3,247-3,314 (5-95%: -0.82%..+1.22%; Stardeath
+ * Verdict's bounces drawn), inside +-5%: the bar stays +-5%.
  */
 export const AS_SPREADS: Readonly<Record<number, { anchor: string, spread: readonly [number, number] }>> = {
   1: { anchor: 'as3022-n1-elation-points', spread: [-0.006903876792352603, 0] },
   2: { anchor: 'as3022-n2-archer-hyacine-points', spread: [0, 0] },
+  3: { anchor: 'as3022-n3-phainon-points', spread: [-0.008246792913866874, 0.012248014660965145] },
 }
 
 /** An AS node's bar: the misses' bar (`AS_NODE_BARS`) with the node anchor's spread, rounded outwards. */
@@ -646,7 +654,10 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // Sim 13 -> 12 on merged NouSR 8d566a2 (AN-R2: Anaxa's Technique implants the leader's Type, The Herta's hit counts; ledger 191,
   // 198): miss -1, inside fromMisses. User 2026-12-14 (ledger 199): known-failure mark removed, bar no longer held; spread from
   // spread-2026-12-14 (EV 12, seeds 10..13 = EV -2..+1).
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 12, game: [11], fromMisses: [-1, 1], spread: [-2, 1], ledger: 'ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3' },
+  // Sim 12 -> 13 on NouSR b258a82 (an enemy turn's last action sets its next turn: the Judge's / Envoy's extra actions; job
+  // as-n3-followups): miss -2 -> fromMisses [-2, +1]; spread-2026-12-18 EV 13, seeds 10..14 = EV -3..+1 -> the bar [-3, +1]
+  // (rule (c), bars only widen; the wave-1 sub-anchor now matches the recording, 4 vs 4). Lead / user: or hold as on 2026-12-09.
+  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 13, game: [11], fromMisses: [-2, 1], spread: [-3, 1], ledger: 'ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3; job as-n3-followups' },
 ]
 
 /**
