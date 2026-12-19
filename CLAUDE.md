@@ -46,12 +46,15 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   Armor's self-hit is fixed damage, Sparkle's Skill share leaves out Mem's buff (Archer ~2.3% high), Lushaka's +12% ATK follows the
   line-up's first slot (scenarios' order is a setting), Break DMG x0.9, the phase-2 unbroken Judge x10/9.
   Built the same day (user: build what the data and recordings support; NouSR addffec, ledger 221): F1, F3, F6-F8, F5's debuffs, F12
-  as the Starward setting `lead=<member>` (Lushaka wearers). Not built: the Truce's attacker level 85 (rec-0933 fits it, I1 A5 fits 80;
-  IN-GAME CHECK PF-T2, the user's decision). Moved: PF The Herta / Anaxa n3 18,320 -> 15,800 (Book-Smart), Phainon team PF n2
+  as the Starward setting `lead=<member>` (Lushaka wearers). The Truce's attacker level: built 2026-12-20 (ledger 224, below). Moved: PF The Herta / Anaxa n3 18,320 -> 15,800 (Book-Smart), Phainon team PF n2
   22,000 -> 24,080, Archer / Rin / Sparkle / RMC -2.2% damage (MoC 1036 n1 still C1); every anchor inside its bar.
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
-- Engine: NouSR addffec (2026-12-19; ledger 221): fixes backed by data and recordings: Sparkle's Skill share leaves out Convert-type
+- Engine: NouSR 3fabff3 (2026-12-20; ledger 224, user): the Concordant Truce at the stage's level (85; PF-T2 settled by rec-0151's 21
+  hits to the unit), cut by an unbroken Safeguard (x0.4) and raised by a broken one (+0.5) and by Juvenile Sting's Entomon Eulogy layers
+  (now also on PF Node 2's Sting 8022010); SFG1 settled by data (a DMG reduction). The Moonlit Pegasus has no DMG-taken passive (data).
+  PF stored results moved (Node 2 down: Heartbreakers x0.4); PF 2028 is banked, no decision moved. Suite 3,883 green.
+  Before that: NouSR addffec (2026-12-19; ledger 221): fixes backed by data and recordings: Sparkle's Skill share leaves out Convert-type
   CRIT DMG (Mem's buff; 978cc2e), Break DMG x0.9 (bc5c01c), Concordant Truce cut by War Armor / Book-Smart, taking a War Armor layer
   and the registered enemy debuffs (Tribbie's Zone, Woe's Whisper), War Armor's self-hit fixed damage (addffec). Suite 3,878 green.
   Starward MoC / PF rerun on it (P57 / P58). Before that: NouSR caf3d91 (2026-12-19; ledger 220): Tenacious Resolve counts Anaxa's applied Weaknesses (data `ByHasStanceWeak`).
@@ -91,7 +94,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
   +-10% (-8.0% with the recording's targeting and survival play, ledger 106 / 214; The Herta team rec-0041 -4.7% on caf3d91, ledger 220); AS n3 Phainon team +-5%
   validated (-0.8%, ledger 213; +0.5% on e36697a, ledger 215); MoC Phainon n3 [-2, +1] cycles (sim 9 vs game 10 / 11 since PH-SD on 0faf314: known failure, user 2026-12-13, ledger 176 / 181; the user's runs may not be the best play), Elation n2 [-2, 0], The Herta + DHPT
-  n3 [-3, +1] (sim 13 vs game 11 on c09234f, widened by the spread rule: user 2026-12-18, ledger 213; its wave 1 now = the recording); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 342.2 AV on cde1bc3 vs game ~290-300 still a gap; ledger 153 / 160 / 198); PF n1 Herta (4-star) / The Herta / Tribbie / DHPT (Delirium) +-5% (points: sim 25,680 vs game 25,800 on addffec (25,760 on cde1bc3), recording rec-0933, ledger 203); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
+  n3 [-3, +1] (sim 13 vs game 11 on c09234f, widened by the spread rule: user 2026-12-18, ledger 213; its wave 1 now = the recording); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 325.8 AV on 3fabff3 (342.2 before the Truce's level 85) vs game ~290-300 still a gap; ledger 153 / 160 / 198 / 224); PF n1 Herta (4-star) / The Herta / Tribbie / DHPT (Delirium) +-5% (points: sim 25,680 vs game 25,800 on addffec (25,760 on cde1bc3), recording rec-0933, ledger 203); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
   bar; roster unchanged).
 - (MoC 1036 ended 2026-12-14; history.) MoC 1036 Node 1: Archer / Rin / Sparkle / RMC clears in 0 Cycles Used with two relic moves and the creators' play order (P46;

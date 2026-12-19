@@ -50,6 +50,7 @@ Node 1, C = MoC 1036 Node 1, D = MoC 1036 Node 3).
 ## Pure Fiction mode hits and enemies
 
 ### F5. Concordant Truce hits are the sim x1.3135
+- **BUILT 2026-12-20 (ledger 224, user):** the rest is attacker level 85 (the stage's): rec-0151's 21 Truce hits are level 85 to the unit, so PF-T2 is settled; the Truce also takes the holder's Safeguard and Entomon Eulogy layers (data).
 - **PARTLY BUILT 2026-12-19 (NouSR addffec, ledger 221):** data: the Truce is `ByElationDamage`; Tribbie's Zone (x1.2 with Surging Grit's 0.5) and Yao Guang's Woe's Whisper are unfiltered DMG-taken, now registered as enemy debuffs the Truce reads (Zone explains x1.2 of x1.3135). The rest (x1.0947) would be attacker level 85 instead of 80, data-silent and against I1 A5 (+0.5% at 80 with Woe's Whisper, ~+9% at 85): NOT built, IN-GAME CHECK PF-T2, the user's decision.
 - **Game:** rec-0933, both Aha Instants (Punchline 20 on the Surging turn, 19 natural), the same factor. Ratios confirm the Punchline
   factor, the x0.5 turn scale and the broken multiplier, so the gap is a base term. Attacker level 94-95 would give 1.31-1.34;

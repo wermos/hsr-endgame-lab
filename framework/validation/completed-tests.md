@@ -586,3 +586,6 @@ Hyacine). **Ledger row 210.**
 - **Stardeath Verdict on the statue field (test plan K, ledger 215; 2026-12-19, from rec-0023's 60 fps TOTAL DAMAGE counter):** per
   crit hit Knight 22,843, unbroken Fire / Ice statue 41,532, broken Physical / Imaginary statue 56,401; the engine double-counted the
   statues' RES down (fixed, NouSR e36697a). With the game's play the first Stardeath is 826,683 in the sim vs 826,658 in game.
+- **PF-T2, the Concordant Truce's attacker level (ledger 224; 2026-12-20, from rec-0151, PF 2028 Node 2, Archer / Rin / Sparkle /
+  Trailblazer (Remembrance)):** 21 Truce hits over 7 Aha Instants are the stage's level 85 to the unit (x1.0947 off at 80); built, with
+  the holder's Safeguard (SFG1 settled by data: a DMG reduction) and Juvenile Sting's Entomon Eulogy layers, which the same hits show.

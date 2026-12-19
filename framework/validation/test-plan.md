@@ -110,9 +110,6 @@ optional (a replay only adds points):
   are both still shown with the lent Weakness icon; slot order: who stood first in your line-up in the J3 run
   (MoC 1036 Node 3, The Herta / Anaxa / Tribbie / Dan Heng PT; its video is on the external SSD), since Dan Heng PT's Lushaka, the
   Sunken Seas gives +12% ATK to the first character (SP-SNAP settled by data, ledger 221).
-- **PF-T2, Concordant Truce attacker level (ledger 221), from any Elation PF clip:** a legible Truce hit on a known enemy without
-  Tribbie's Zone (Elation team, or before Tribbie's Ultimate). The engine prices level 80 (I1 A5 fits it with Woe's Whisper); rec-0933's
-  hits fit level 85 (x1.0947 more). Settles which one; worth ~9% of every Truce hit.
 - **Video reads when the external SSD is plugged in** (the numbers each needs are listed in
   `.work/runs-out/price-hits/{A,B,C,D}/report.md`, local): rec-0824 (the follow-up crits read with an extra digit), rec-0755
   (RMC's 20,041, Mem's 5,267: which ability), rec-2104 (True DMG line). AS Node 2's V1-V7 reads are on this PC.
@@ -167,7 +164,7 @@ vs ~290-300; ledger 198). One open point, needing an Action Order tap on your tu
   Node 1: a Reading Material's Book-Smart icon across an Elation character's multi-hit attack (BKS1-BKS2; BKS3, the Truce, settled by data, ledger 221), the
   DEF-down icon and its turn count after a Dragonfish's Nightly Luminosity (ED1), the Envoy's Lock On after a Warrior's Strong
   Reverberation (RV-PF). Node 2: after Cocolia's Freeze, how many turns the ally loses and where it lands in the Action Order
-  (FZ1); one hit on the Heartbreaker before and after its break (SFG1, ~4.2x expected); a Corroded Axe's action right after a
+  (FZ1); a Corroded Axe's action right after a
   kill and after a break between the kill and its turn (BF1, BF3). Node 3: the Archlotus' Wicked Grin stacks and a Puppet's
   turns (HP1-HP5).
 - **Kit checks the planned recordings may answer for free** (ids in `tools/nousr/docs/in-game-checks.md`): FX-IG1 (any Fu Xuan fight; only
