@@ -190,6 +190,15 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
 - **V6. In-game requests** give exact steps, what to record, and which prediction or assumption they settle
   (`framework/validation/test-plan.md`); ask for short recordings, the user is happy to record. *Why: the check must
   measure the thing predicted.*
+- **V7. Score a recording before learning from it; a fix is validated only by a recording it was not fitted on** (user,
+  2026-12-19). Recordings are split whole, never into parts. (a) A new recording is first a test: before any model change
+  from it, score the current engine on it (anchors, hit-by-hit prices) and record that number as its held-out result in
+  `framework/validation/recordings.md`; only then may it feed fixes, and it joins the learning set. (b) Every fix cites the
+  recordings it was fitted on (its ledger row; the registry's "fed" column). (c) A fix is "fitted, not validated" until a
+  recording it was not fitted on agrees with it; hits from the same recording (a later cast, the other half) are a
+  consistency check, not validation. (d) Anchors on a recording that fed a fix to what the anchor measures are in-sample:
+  say so where their bar is quoted. *Why: a fix checked on the recording it came from grades its own homework; parts of
+  one recording share gear, buffs, play and enemy state, so they are not independent.*
 
 ## 8. Reporting to the user
 
@@ -308,6 +317,7 @@ as verified.
 |---|---|
 | In-game checks done, anchors, second-implementation checks | `framework/validation/ledger.md` (table) |
 | Predictions waiting for the user | `framework/validation/ledger.md` "Open predictions" |
+| Recordings: held-out result, the fixes each fed, validated vs fitted (V7) | `framework/validation/recordings.md` |
 | Open guesses and kit readings (ids S1, AR1, ...) | `framework/validation/assumptions.md` |
 | Engine readings the text does not settle | `tools/nousr/docs/in-game-checks.md` |
 | What the user still has to play / record | `framework/validation/test-plan.md` (done: `completed-tests.md`) |

@@ -100,6 +100,19 @@ optional (a replay only adds points):
   Shield's Weakness icon; AS3-S the size of the Shields' own Shield; the statues' Max HP (tap a statue). (Stardeath Verdict per statue:
   done 2026-12-19 from rec-0023's own 60 fps TOTAL DAMAGE counter, ledger 215: the statue-field gap was a double-counted RES down
   plus the play, now fixed.)
+- **Held-out replay (AGENTS.md V7; worth more than the items above):** the Node 3 fixes (ledgers 211, 213, 215: the Knight's extra
+  action, its next turn, the statues' RES down) and the Node 2 calibration (ledger 214) were all fitted on rec-0023 / rec-0030 /
+  rec-0041, so they are "fitted, not validated". One more recording of each node (any team; the Phainon team on Node 3 is best,
+  ideally with Sunday's Skill before Phainon's first Ultimate) is the held-out test: the sim is scored on it before anything is
+  changed. A worse replay keeps your banked score. Deadline: AS ends Mon 2026-12-28 01:30 IST.
+- **From the hit pricing (ledgers 216-219), in any fight:** AS-TR2 (Node 2): tap the Guide while Anaxa's implants are on and read
+  Tenacious Resolve's DMG-taken value (the data counts applied Weaknesses: 7 Types = +15%); AS12-B (Node 2): with both Arms broken,
+  are both still shown with the lent Weakness icon; SP-SNAP: Archer's CRIT DMG on his Ally Details before and after Sparkle's Skill,
+  once with Mem's Friends! Together! on, once without (does Sparkle copy Mem's buff); slot order: who stands first in your line-up
+  for each team (Dan Heng PT, Sunday and Ruan Mei wear Lushaka, the Sunken Seas, whose +12% ATK goes to the first character).
+- **Video reads when the external SSD is plugged in** (the numbers each needs are listed in
+  `.work/runs-out/price-hits/{A,B,C,D}/report.md`, local): rec-0824 (the follow-up crits read with an extra digit), rec-0755
+  (RMC's 20,041, Mem's 5,267: which ability), rec-2104 (True DMG line). AS Node 2's V1-V7 reads are on this PC.
 - **Node 2 (Guide):** AS8, what the Frenzy icon does (tap the Guide once it shows, ~400 AV into a phase); AN-C6's last half, an
   inserted Guide attack (e.g. an Extra Action) blocked by Anaxa's Sublimation: dropped or queued; HY-C1 needs Hyacine's Technique off.
 - **Rin with Archer (any fight with the Guide's Arms, or any Corrosive Retaliation):** does Rin's joint follow-up cost both Rin and

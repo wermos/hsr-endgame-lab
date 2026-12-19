@@ -137,7 +137,7 @@ only adds points, not stars. If you replay anyway:
 - **Node 3:** never cast Phainon's Ultimate in an enemy's turn or after his own turn has ended. At 9+ Coreflame: Sunday's Skill on
   Phainon, Phainon's Skill, then the Ultimate in that same turn; Sparkle's Skill in the turn just before (Dreamdiver ends with his next
   turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order. In rec-0023 the
-  first Ultimate went before Sunday's Skill, so her Talent's +20% CRIT Rate was missing and 5 of its 20 hits did not crit.
+  first Ultimate went before Sunday's Skill, so his Talent's +20% CRIT Rate was missing and 5 of its 20 hits did not crit.
 - **Node 2:** keep The Herta's Head 11649 (the one you cleared with). The Head 11000 move was priced on damage alone; the game data
   (2026-12-18 calibration) shows the Guide's Atrophy hits are fixed damage that ignore DEF and shields, so the fight is decided by
   survival. With the survival play below the calibrated sim clears about 69% of attempts on 11649 and 75% on 11000, a difference 100

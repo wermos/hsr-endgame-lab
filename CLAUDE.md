@@ -39,6 +39,11 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   Anaxa / Tribbie / DHPT), runner-up 10,229 (the played teams): within the bars of the banked 10,243; nothing to replay, no relic moves.
   Statue-field fix 2026-12-19 (NouSR e36697a, ledger 215): the statues' RES down was counted twice; The Herta / Anaxa on Node 3 now
   gets downed (2,789 -> 1,011), so P56's best roster no longer holds (its Node 3 team); the played teams stand (Phainon n3 anchor +0.5%).
+- Hit pricing 2026-12-19 (ledgers 216-219; registry `framework/validation/recordings.md`, AGENTS.md V7): every readable hit of the
+  AS n2, PF n1 and MoC 1036 n1 / n3 recordings priced on e36697a, tagged held-out / in-sample. Found, NOT built yet: Tenacious Resolve
+  counts applied Weaknesses (AS n2 -7.1% -> -4.7%), Concordant Truce x1.31 and Truce hits gated by War Armor / Book-Smart, War
+  Armor's self-hit is fixed damage, Sparkle's Skill share leaves out Mem's buff (Archer ~2.3% high), Lushaka's +12% ATK follows the
+  line-up's first slot (scenarios' order is a setting), Break DMG x0.9, the phase-2 unbroken Judge x10/9.
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
 - Engine: NouSR e36697a (2026-12-19; ledger 215): a set Weakness's RES down no longer stacks on the kernel's RES 0 for a weak enemy
@@ -179,6 +184,11 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   not model error) is NOT added to the bar (an exception to "Error bars from the spread" (c)); the clear chance is reported next to
   EV instead: Starward's per-attempt line prints "clears p% (k/200, 95% ...)" per PF / AS node (built 2026-12-18); the down-risk
   column reads n/a on negative-HP nodes.
+- Held-out recordings (2026-12-19, user asked for a learning / test split, choice left to me; AGENTS.md V7): split by whole
+  recording in time order: each new recording is scored on the current engine first (its held-out result, kept), then may feed
+  fixes; a fix is validated only by a recording it was not fitted on; parts of one recording never validate each other (same gear,
+  buffs, play). Not a fixed test set: most stages have one recording, and a stage's mechanics show only in its own recordings.
+  Registry: `framework/validation/recordings.md`.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
