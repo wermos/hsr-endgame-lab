@@ -94,11 +94,12 @@ Record each node **from the start through the score screen**.
 **K1 / K2 recorded 2026-12-18** (rec-0030 / rec-0041 Node 2, rec-0023 Node 3; ledgers 210-212, `completed-tests.md`). Banked
 3,747 + 3,247 + 3,249 = 10,243, Prismatic. Both nodes are calibrated and merged (ledgers 211, 213, 214). Left from these nodes, all
 optional (a replay only adds points):
-- **Node 3 (Silver Knight):** AS3-W each statue's two Weakness icons and its place in the line (the data allows two orders, ~33 points
-  apart); AS3-T which Shield each character's Skill is forced onto and that Shield's Weakness icon; AS3-S the size of the Shields' own
-  Shield; the statues' Max HP (tap a statue); Khaslana's Stardeath Verdict damage numbers on each fresh statue, at 60 fps (the sim's
-  statues die at ~96 AV vs ~155 in game because its Stardeath Verdict on a statue field does 1.3-1.5M per cast vs the game's ~0.85M;
-  ledger 213).
+- **Node 3 (Silver Knight):** AS3-W which statue (the one acting first, second, ...) stands where: rec-0023 at 59.6 s shows the line
+  left to right as Physical + Imaginary (broken), Fire + Ice, Fire + Ice, Physical + Imaginary (broken), so only the turn order per
+  place is left (the data allows two orders, ~33 points apart); AS3-T which Shield each character's Skill is forced onto and that
+  Shield's Weakness icon; AS3-S the size of the Shields' own Shield; the statues' Max HP (tap a statue). (Stardeath Verdict per statue:
+  done 2026-12-19 from rec-0023's own 60 fps TOTAL DAMAGE counter, ledger 215: the statue-field gap was a double-counted RES down
+  plus the play, now fixed.)
 - **Node 2 (Guide):** AS8, what the Frenzy icon does (tap the Guide once it shows, ~400 AV into a phase); AN-C6's last half, an
   inserted Guide attack (e.g. an Extra Action) blocked by Anaxa's Sublimation: dropped or queued; HY-C1 needs Hyacine's Technique off.
 - **Rin with Archer (any fight with the Guide's Arms, or any Corrosive Retaliation):** does Rin's joint follow-up cost both Rin and

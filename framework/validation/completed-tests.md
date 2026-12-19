@@ -583,3 +583,6 @@ Hyacine). **Ledger row 210.**
   its effect still open), AN-C6 (the Fragrance of Death entry runs while the Guide is Sublimated, as the data), AS9 (Tenacious Resolve
   supported by Anaxa's first Skill on the Guide with both Arms up). The Herta's target per Enhanced Skill read from the target rings.
 - **PH-H / K2 (ledger 210 / 211):** Phainon's countdown at 106 base SPD; the Knight's first turns and statues decoded and built.
+- **Stardeath Verdict on the statue field (test plan K, ledger 215; 2026-12-19, from rec-0023's 60 fps TOTAL DAMAGE counter):** per
+  crit hit Knight 22,843, unbroken Fire / Ice statue 41,532, broken Physical / Imaginary statue 56,401; the engine double-counted the
+  statues' RES down (fixed, NouSR e36697a). With the game's play the first Stardeath is 826,683 in the sim vs 826,658 in game.

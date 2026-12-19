@@ -577,7 +577,7 @@ export const AS_ANCHOR_TEAMS: Readonly<Record<number, string>> = { 1: 'elation',
 export const AS_SPREADS: Readonly<Record<number, { anchor: string, spread: readonly [number, number] }>> = {
   1: { anchor: 'as3022-n1-elation-points', spread: [-0.006903876792352603, 0] },
   2: { anchor: 'as3022-n2-archer-hyacine-points', spread: [0, 0] },
-  3: { anchor: 'as3022-n3-phainon-points', spread: [-0.008246792913866874, 0.012248014660965145] },
+  3: { anchor: 'as3022-n3-phainon-points', spread: [-0.007044410413476254, 0.007457886676875969] },
 }
 
 /** An AS node's bar: the misses' bar (`AS_NODE_BARS`) with the node anchor's spread, rounded outwards. */

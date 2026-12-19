@@ -101,6 +101,12 @@ anything is Node 2 with the Archer team (about +85 at the median, inside Node 2'
 Node 3 team), so it is not worth an attempt. No relic moves. Node 2's down risk reads "n/a" (HP can go negative there); the
 per-attempt range above is its clear-or-wipe measure.
 
+**Update 2026-12-19 (statue fix, NouSR e36697a, ledger 215):** the sim counted the Speartip statues' 20% RES down twice, so it
+overrated hits on them. Fixed from rec-0023's Stardeath Verdict hit by hit. Node 3 now: The Herta / Anaxa / Tribbie / Dan Heng PT
+gets downed (2,789 -> 1,011 in the scenario run), so the 10,260 roster above no longer holds; your played Phainon team prices
+3,265 vs the 3,249 you banked (+0.5%). The best roster is therefore your played teams (runner-up above). Banked 10,243 stands;
+nothing to replay.
+
 The rest of this section is the 2026-12-17 plan you played (ledger P55, before the calibration), kept for reference.
 
 Predicted then **10,440** (Prismatic 10,200; error bar 10,028 to 10,852). With your banked Node 1: 3,747 + 3,241 + 3,392 = **10,380**.
@@ -130,7 +136,8 @@ damage, and the sim plays for survival in Death Rattle); the 2026-12-18 Starward
 only adds points, not stars. If you replay anyway:
 - **Node 3:** never cast Phainon's Ultimate in an enemy's turn or after his own turn has ended. At 9+ Coreflame: Sunday's Skill on
   Phainon, Phainon's Skill, then the Ultimate in that same turn; Sparkle's Skill in the turn just before (Dreamdiver ends with his next
-  turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order.
+  turn). Do not hold the Ultimate for the break (holding costs points). Sim: about +44 over the recorded order. In rec-0023 the
+  first Ultimate went before Sunday's Skill, so her Talent's +20% CRIT Rate was missing and 5 of its 20 hits did not crit.
 - **Node 2:** keep The Herta's Head 11649 (the one you cleared with). The Head 11000 move was priced on damage alone; the game data
   (2026-12-18 calibration) shows the Guide's Atrophy hits are fixed damage that ignore DEF and shields, so the fight is decided by
   survival. With the survival play below the calibrated sim clears about 69% of attempts on 11649 and 75% on 11000, a difference 100
