@@ -17,18 +17,18 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
    CLAUDE.md "Maintainer: Smitty" rules are for that maintainer's sessions, not ours; its engineering rules do apply.
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
-## Current state (2026-12-18)
-- **MoC 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25; ledger 207 / 208, prediction P53; supersedes P52):** every enemy mechanic
-  built (not run, warnings: Meiotic Division H37-5, Revelry); the Nemesis pick is a searched setting (`nemesis=<member>`, MoC 1037
-  Node 1). Starward finds no trusted full-stars plan: Archer / Rin / Sparkle / RMC (Archer as Nemesis) n1_video 1, Phainon / Dan Heng
-  PT / Sunday / Ruan Mei 14, Elation 2 = 17 on current gear, no relic moves (`playbook.md`). Node 1's Harbinger swarm state downs P50's
-  Bronya team whatever the pick (off-field picks during Phainon's Transcendence fall back to him, H37-1); H37-6 aim is an assumption.
-  Error bar unvalidated (test-plan Session M). Candidate pool (decision 2026-12-09) done at this reset: Ruan Mei / Bronya teams added;
-  original Silver Wolf not yet (light cone 22000 has no module, her Skill implant not built).
-- **PF 2028 (to 2027-01-11; prediction P54, same as P51):** The Herta / Anaxa / Tribbie / DHPT 25,960, Archer / Rin / Sparkle / RMC
-  n1_video 37,840 (Archer's Link Rope 20913; P(down) 25%), Elation 39,500 = 103,300. Banked in game: Node 3 40,000, Node 1 25,800
-  (Herta (4-star) team, anchor ledger 203) -> Prismatic needs 33,200 on Node 2. Herta (4-star) re-checked hit by hit (ledger 206): not
-  overrated; her Follow-Up loop count stays the data reading until the HE1 clip.
+## Current state (2026-12-19)
+- **MoC 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25; prediction P57 on NouSR addffec, supersedes P53):** every enemy mechanic
+  built (not run, warnings: Meiotic Division H37-5, Revelry); Nemesis pick and line-up lead are searched settings. No trusted
+  full-stars plan: Archer / Rin / Sparkle / RMC (Archer as Nemesis, n1_video; 52% within 1 per attempt) 1, Phainon / Dan Heng PT /
+  Sunday / Bronya 14 (Bronya now ahead of Ruan Mei), Elation 2 = 17 on current gear, no relic moves (`playbook.md`). Starward's EV
+  pick (2 + 5 + 3 = 10 with moves) is not trusted: its Node 2 The Herta team clears within 7 in 6.5% of drawn attempts. Since
+  ledger 221 War Armor's fixed self-hit speeds Node 2 (Furiae Praetor / Warrior) and Break x0.9 downs Phainon / Ruan Mei on Node 1
+  (bisected, P57). Error bar unvalidated (test-plan Session M). Original Silver Wolf not a candidate yet (light cone 22000, Skill implant).
+- **PF 2028 (to 2027-01-11; prediction P58 on NouSR addffec, supersedes P54):** banked Node 3 40,000, Node 1 25,800 (Herta (4-star)
+  team, anchor ledger 203) -> Prismatic needs 33,200 on Node 2: Archer / Rin / Sparkle / RMC n1_video with Archer's Link Rope 20913
+  37,520 (median per attempt 34,360, P(down) 25%); Starward's EV pick Archer / Rin / Sparkle / Robin 38,400 (median 34,020, P(down)
+  97%), even per attempt. Herta (4-star) re-checked hit by hit (ledger 206): not overrated.
 - **AS "Navigator's Netherveil" (to 2026-12-28; prediction P56 on the calibrated engine, supersedes P55):** Sparxie team (Demon City's Collapse; banked 3,747) /
   The Herta / Anaxa / Tribbie / Hyacine 3,241 with The Herta's Head 11000 / Phainon / DHPT / Sunday / Sparkle 3,392 = 10,440 (10,380
   with Node 1 banked; Prismatic 10,200). **Banked 2026-12-18: 3,747 + 3,247 + 3,249 = 10,243, Prismatic** (ledger 210; The Herta wore Head 11649).
@@ -54,7 +54,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Engine: NouSR addffec (2026-12-19; ledger 221): fixes backed by data and recordings: Sparkle's Skill share leaves out Convert-type
   CRIT DMG (Mem's buff; 978cc2e), Break DMG x0.9 (bc5c01c), Concordant Truce cut by War Armor / Book-Smart, taking a War Armor layer
   and the registered enemy debuffs (Tribbie's Zone, Woe's Whisper), War Armor's self-hit fixed damage (addffec). Suite 3,878 green.
-  Starward not rerun on it. Before that: NouSR caf3d91 (2026-12-19; ledger 220): Tenacious Resolve counts Anaxa's applied Weaknesses (data `ByHasStanceWeak`).
+  Starward MoC / PF rerun on it (P57 / P58). Before that: NouSR caf3d91 (2026-12-19; ledger 220): Tenacious Resolve counts Anaxa's applied Weaknesses (data `ByHasStanceWeak`).
   Suite 3,871 green. Before that: NouSR e36697a (2026-12-19; ledger 215): a set Weakness's RES down no longer stacks on the kernel's RES 0 for a weak enemy
   (AS Node 3 statues; the per-hit Stardeath Verdict ratios now equal rec-0023's). Suite 3,870 green. Before that: NouSR c09234f (2026-12-18; ledger 213 / 214): merges as-n3-followups (an enemy's next turn follows its turn's last action's
   DelayRatio) and as-n2-calib (the Guide's Fragrance of Death turns, fixed Atrophy DMG, Death Rattle ends at 0 HP, Tribbie's Glass Ball

@@ -11,26 +11,31 @@ mode's loadout: other modes keep theirs.
 
 ## Memory of Chaos 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25)
 
-**Status: stale since 2026-12-19 (engine NouSR addffec, ledger 221: Sparkle's Skill share without Mem's buff, -2.2% for the
-Archer / Rin / Sparkle / RMC team; Break DMG x0.9; Starward not rerun).** Starward 2026-12-17 with every enemy mechanic of the period built and the Nemesis pick
-searched (NouSR a2af05e; ledger P53, supersedes P52), export 2026-12-13T00-45-54. No recording of this period yet, so the error bar is not
+**Status: current, not yet validated.** Starward 2026-12-19 on NouSR addffec (ledger P57, supersedes P53), export
+2026-12-13T00-45-54, with survival-aware play and the line-up search. No recording of this period yet, so the error bar is not
 validated. Not built, each a warning in every run: the Juvenile Stings' Meiotic Division (the data reads two ways) and the Rocking
 Rebel's Revelry.
 
-Full stars need 12 Cycles Used or fewer over the three nodes. Predicted: **17** (1 + 14 + 2) on your current gear: no full stars in
-the sim (unchanged by the Nemesis search). The earlier 9 (P50) came from a build that never summoned the Harbinger's Stings.
+Full stars need 12 Cycles Used or fewer over the three nodes. Predicted: **17** (1 + 14 + 2) on your current gear, no relic moves:
+still no full stars the sim trusts.
 
 | Node | Team | Settings and play | Cycles Used | Chance per attempt | P(down) |
 |---|---|---|---|---|---|
-| 1 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | Pick **Archer** as Nemesis; the MoC 1036 Node 1 video play (below) | 1 | ~66% within 1 (50 seeded attempts) | 0% |
-| 2 | Phainon / Dan Heng PT / Sunday / Ruan Mei | Dan Heng PT's Technique Bondmate: Phainon (enter with Phainon) | 14 | (not drawn) | **100%** (someone goes down in every replay; the expected-value run clears) |
+| 1 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | Pick **Archer** as Nemesis; the MoC 1036 Node 1 video play (below) | 1 | 52% within 1, 96% within 2 | 0% |
+| 2 | Phainon / Dan Heng PT / Sunday / **Bronya** | Dan Heng PT's Technique Bondmate: Phainon; Phainon first in the line-up | 14 | (not drawn) | 0% |
 | 3 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | Pearl's Technique on Silver Wolf LV.999 | 2 | 94.5% within 2 | 0% |
+
+Bronya now beats Ruan Mei on Node 2 (14 with nobody down vs 15 with downs). **Why not the sim's 10:** Starward's expected-value pick
+(Archer / Rin / Sparkle / Robin, The Herta / Anaxa / Tribbie / Dan Heng PT, Elation with the Trailblazer (Elation): 2 + 5 + 3 with
+relic moves) clears Node 2 within 7 in only 6.5% of 200 drawn attempts, and Node 1 downs someone in 67%. On your current gear
+Herta (4-star) / The Herta / Tribbie / Dan Heng PT clears Node 2 in 9 at expected value (one down) but in none of 200 drawn
+attempts. Worth a try in game only if you have attempts to spare: a retry that does worse costs nothing.
 
 Node 1's play: Rin uses only her Basic ATK; one Sparkle Ultimate in wave 1 inside Archer's Skill chain, the other Ultimates held
 for wave 2 (the Trailblazer's when Mem's Charge is 60% or more); Archer ends his chain when Mem is ready. A retry that does worse
 costs nothing (the game asks whether to keep the old result). No relic moves.
 
-**Why the Phainon team struggles on Node 1:** in wave 2 the Harbinger of Death summons 4 Juvenile Stings (1.74M HP each) and makes
+**Why the Phainon team struggles on Node 1** (numbers from the 2026-12-17 run; with Break DMG at x0.9 the Ruan Mei team now wipes there): in wave 2 the Harbinger of Death summons 4 Juvenile Stings (1.74M HP each) and makes
 one character the Nemesis (Break Effect +200%). Only the Nemesis can hit the Stings, and while any stands the Harbinger has SPD +50%,
 two actions a turn and an extra hit per Sting; the Stings' attacks bring Primordial Tide (after 4, then every 5; top cause of downs: on Sunday). The sim
 aims the Nemesis at the Sting with the least HP. The game lets you pick the Nemesis, and Starward now tries every member: for the
@@ -54,31 +59,27 @@ Node 2. The sim clears Node 1 in 9 only with SPD-lowering moves and wipes withou
 
 ## Pure Fiction 2028 "Fiction Made Truth" (to 2027-01-11)
 
-**Status: stale since 2026-12-19 (engine NouSR addffec, ledger 221: Concordant Truce cut by War Armor / Book-Smart and taking
-Tribbie's Zone, Break DMG x0.9, Sparkle's Skill share; Starward not rerun; Nodes 1 and 3 banked).** Starward 2026-12-17 on NouSR a2af05e, export 2026-12-13T00-45-54 (ledger P54, supersedes P51; the same
-roster, settings and relic move as the 2026-12-14 run). The bar is wide (98,427 to 114,690 for the recommended roster) and only Node 1 is anchored.
+**Status: current.** Starward 2026-12-19 on NouSR addffec, export 2026-12-13T00-45-54 (ledger P58, supersedes P54). Only Node 1 is
+anchored.
 
 **Already banked by you:** Node 3 **40,000** (the maximum) and Node 1 **25,800** (Herta (4-star) / The Herta / Tribbie / Dan Heng
-PT, Delirium), so **Prismatic (99,000) needs 33,200 on Node 2**. Replaying Node 1 with Anaxa in Herta's place is worth ~160
-points in the sim (25,960): not worth it.
+PT, Delirium), so **Prismatic (99,000) needs 33,200 on Node 2**. The best Node 1 replay prices at 26,880, inside the error bar: not
+worth it.
 
 | Node | Team | Settings and play | Points | P(down) |
 |---|---|---|---|---|
-| 1 | The Herta / Anaxa / Tribbie / Dan Heng PT | Delirium; The Herta aims at the enemy with the most Interpretation; Dan Heng PT's Technique Bondmate: The Herta; default play | 25,960 (banked 25,800 with Herta) | 0% |
-| 2 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | Delirium; the MoC 1036 Node 1 video play (as in MoC 1037 Node 1 above) | **37,840** (per attempt median 34,320, 5-95% 30,800-37,520) | **25%** |
-| 3 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | Euphoria; Pearl's Technique on Silver Wolf LV.999 | 40,000 (banked) | 0% |
+| 2 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | Delirium; the MoC 1036 Node 1 video play (as in MoC 1037 Node 1 above) | **37,520** (per attempt median 34,360, 5-95% 31,200-37,320) | **25%** |
+| 2, alternative | Archer / Rin / Sparkle / Robin | Delirium; default play; no relic moves | 38,400 (median 34,020, 5-95% 29,400-38,760) | 97% |
 
-Node 2's down risk comes mostly from the Corroded Axes in wave 3 (top cause: a Corroded Axe's attack on the Trailblazer in cycle 4).
-Its median attempt (34,320) clears the 33,200 you need; a worse retry costs nothing.
+Both medians clear the 33,200 you need; a worse retry costs nothing. Starward's expected-value pick is the Robin team (+2.3%, inside
+the bars), but per attempt the two are even and the Trailblazer team's spread is narrower, so the plan stays as before. Node 2's down
+risk with the Trailblazer comes mostly from the Corroded Axes in wave 3.
 
-Relic move (PF loadout only; gain +1.4% on Node 2, 36,280 -> 37,840):
+Relic move for the Trailblazer team (PF loadout only; 36,080 -> 37,520):
 
 | Who | Slot | Relic |
 |---|---|---|
 | Archer | Link Rope | 20913: +15 City of Converging Stars, main Energy Regeneration Rate; HP% 3.8%, CRIT DMG 30.4%, Effect RES 4.3%, Break Effect 12.9% (unequipped; the same rope goes to Bronya in the MoC loadout). Out: 27744, +15 Tengoku@Livestream, main ATK%; ATK 59, CRIT Rate 5.8%, CRIT DMG 11.6%, Break Effect 6.4%. Archer loses the 2-piece Tengoku@Livestream; predicted screen ATK 2626 -> 2024, CRIT Rate 93.8% -> 88.0%, Energy Regen 0% -> 19.4%. |
-
-Runner-up: Archer / Rin / Sparkle / Robin on Node 2, 35,440 (P(down) 31%). Your current PF roster (Archer + Fu Xuan / The Herta +
-Anaxa / Elation) prices at ~92,000.
 
 **Herta (4-star) in the sim:** re-checked hit by hit against your 12-14 recording (ledger 206): her hits are ~10% under the game's (the
 game's were all crits), not overrated; one Follow-Up loop count is still open (test plan H4). Her build is worth +0.6% at most here.
