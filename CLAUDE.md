@@ -5,7 +5,8 @@ advice, reporting, git, parallel work, this machine (Node via fnm, editing pitfa
 project's state, the user's decisions and the account. Layout and how to run everything: [`framework/README.md`](framework/README.md)
 (incl. the datamine folders). Engine rulings from the user's recordings: `tools/nousr/DESIGN.md` "Engine rulings". Before a commit:
 `node framework/check.mjs`. New MoC / PF / AS period: `framework/endgame/new-reset.md`.
-What to field per live mode (teams, settings, relic moves): [`playbook.md`](playbook.md); keep it current after every Starward run.
+What to field per live mode (teams, settings, relic moves): [`playbook.md`](playbook.md), only modes not yet at full stars / Prismatic
+(user 2026-12-20: a banked mode leaves it); keep it current after every Starward run.
 **In-flight work (read after every compaction / new session): `.work/STATUS.md`** (local, git-ignored; AGENTS.md W7).
 
 ## Goal
@@ -17,7 +18,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
    CLAUDE.md "Maintainer: Smitty" rules are for that maintainer's sessions, not ours; its engineering rules do apply.
 3. Decisions: Starward rosters per mode, relic upgrades / Relic Recon / farming (team-sim scored, `framework/optimizer`).
 
-## Current state (2026-12-19)
+## Current state (2026-12-20)
 - **MoC 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25; prediction P57 on NouSR addffec, supersedes P53):** every enemy mechanic
   built (not run, warnings: Meiotic Division H37-5, Revelry); Nemesis pick and line-up lead are searched settings. No trusted
   full-stars plan: Archer / Rin / Sparkle / RMC (Archer as Nemesis, n1_video; 52% within 1 per attempt) 1, Phainon / Dan Heng PT /
@@ -25,10 +26,9 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   pick (2 + 5 + 3 = 10 with moves) is not trusted: its Node 2 The Herta team clears within 7 in 6.5% of drawn attempts. Since
   ledger 221 War Armor's fixed self-hit speeds Node 2 (Furiae Praetor / Warrior) and Break x0.9 downs Phainon / Ruan Mei on Node 1
   (bisected, P57). Error bar unvalidated (test-plan Session M). Original Silver Wolf not a candidate yet (light cone 22000, Skill implant).
-- **PF 2028 (to 2027-01-11; prediction P58 on NouSR addffec, supersedes P54):** banked Node 3 40,000, Node 1 25,800 (Herta (4-star)
-  team, anchor ledger 203) -> Prismatic needs 33,200 on Node 2: Archer / Rin / Sparkle / RMC n1_video with Archer's Link Rope 20913
-  37,520 (median per attempt 34,360, P(down) 25%); Starward's EV pick Archer / Rin / Sparkle / Robin 38,400 (median 34,020, P(down)
-  97%), even per attempt. Herta (4-star) re-checked hit by hit (ledger 206): not overrated.
+- **PF 2028 (to 2027-01-11): banked 2026-12-20, 25,800 + 33,840 + 40,000 = 99,640, Prismatic** (ledger 223, P58 observed): Node 2
+  Archer / Rin / Sparkle / RMC, Delirium, n1_video, Archer on Link Rope 20913 (rec-0151): 33,840 vs EV 37,520, seed rank 81 / 200
+  (median 34,360, 5-95% 31,200-37,320): held-out pass. Nothing left to play; out of the playbook (user 2026-12-20).
 - **AS "Navigator's Netherveil" (to 2026-12-28; prediction P56 on the calibrated engine, supersedes P55):** Sparxie team (Demon City's Collapse; banked 3,747) /
   The Herta / Anaxa / Tribbie / Hyacine 3,241 with The Herta's Head 11000 / Phainon / DHPT / Sunday / Sparkle 3,392 = 10,440 (10,380
   with Node 1 banked; Prismatic 10,200). **Banked 2026-12-18: 3,747 + 3,247 + 3,249 = 10,243, Prismatic** (ledger 210; The Herta wore Head 11649).
@@ -203,6 +203,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   that one recording contradicts (the Truce's attacker level, PF-T2), goes to the user. Built fixes stay "fitted, not validated" (V7).
 - Line-up order (2026-12-19, ledger 221): a setting, searched by Starward (`lead=<member>`) for teams with a Lushaka, the Sunken Seas
   wearer, whose +12% ATK goes to the first slot; anchor scenarios use the recording's order.
+- Playbook scope (2026-12-20, user): `playbook.md` holds only what is still to play for full rewards (MoC full stars, PF / AS
+  Prismatic) plus Relic Recon / levelling; a mode leaves it once banked (PF 2028 and AS removed that day).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

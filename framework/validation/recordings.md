@@ -58,6 +58,7 @@ as fitted on ("same-pass support"). Sibling attempts of one session (same gear, 
 | rec-0023 | PC (Videos/NVIDIA) | 2026-12-18 | AS n3 (Silver Knight) | Phainon / Dan Heng PT / Sunday / Sparkle | L210: P55 sim 3,392 vs 3,249 (+4.4%) (-) | L211, L213 (ID2 refuted), L215; PH-E | `as3022-n3-*` x13 (in-sample for L211, L213, L215) | + L105 (Knight : statue 0.5500), + L124 (PH-SD2), + L176, + L116 PH-H (141 AV) |
 | rec-0030 | PC (Videos/NVIDIA) | 2026-12-18 | AS n2 (Guide), lost 1,944 | The Herta / Anaxa / Tribbie / Hyacine | L210: the sim ran neither the entry hit nor Skill06 (-) | L214 (gauge, Skill06, AS14), EP2 | none | + L191 (AN-R2, L210); kit checks AN-C1 / AN-C4 / TB-C2 (+) |
 | rec-0041 | PC (Videos/NVIDIA) | 2026-12-18 | AS n2 (Guide), 3,247 | The Herta / Anaxa / Tribbie / Hyacine | L210: sim 2,980 vs 3,247 (-8.2%), clear 1,019 vs 753 AV (-) | L212, L214 (Glass Ball, gauge, AS14); AS9 support | `as3022-n2-herta-anaxa-points` (in-sample for L214) | + L105 (Tribbie's Basic 0.86 / 1.09 with Steadfast), + L191, + L149 (AN-IMP) |
+| rec-0151 | PC (Videos/NVIDIA) | 2026-12-20 | PF 2028 n2, 33,840 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | L223: EV 37,520; game at seed rank 81 / 200 (+ inside 5-95%) | none | none | none decoded (PF-T2 Truce hits without Zone may be readable) |
 
 Not recordings, but cited as game results: the first MoC 1036 n3 Phainon run (results "10", L36; part of
 `moc1036-n3-phainon-clear`), the AS score screenshots of 2026-12-05 (L35; AS n1 3,747 is `as3022-n1-elation-points`), and the
