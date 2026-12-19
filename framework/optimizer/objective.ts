@@ -559,7 +559,7 @@ const fmtBar = (b: readonly [number, number], unit: ErrorBar['unit']): string =>
 export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   1: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 1 +-5% (anchor +0.7%, ledger 56)' },
   2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -8.0%: sim 3,029 vs game 3,293 with the targeting of the recording and the survival-aware play, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106, 214)' },
-  3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 3 +-5% (anchor -0.8%: sim 3,274 vs game 3,249, recording rec-0023; statue order B -1.8%; ledger 211)' },
+  3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 3 +-5% (anchor +0.5%: sim 3,265 vs game 3,249, recording rec-0023, a pass since ledger 225, in-sample: rec-0023 fed ledgers 211 / 213 / 215; statue order B -1.8% on fdd960b; ledger 211, 215)' },
 }
 /**
  * The team each AS anchor recorded (framework/nousr/as-user-run-node<n>.scenario.json; node 3:
@@ -685,16 +685,17 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * hits, ledgers 186, 195, 198; spread/spread-2026-12-14.json): EV 342.16 AV, cycle 3 = game, misses +14.1% / +18.0% (inside
  * fromMisses); seeds 319.4-386.2 AV (5-95%) -> -11.4%..+7.1% -> the bar [-11.5%, +28%] (the lower edge narrows from -17.5% with the
  * spread it came from, as on 07e96c2; lead to confirm, the PF price keeps PF_PRICE_BAR). NouSR addffec (spread-2026-12-19.json): seeds
- * 319.6-386.2 AV -> -11.4%..+7.1%, the same bar.
+ * 319.6-386.2 AV -> -11.4%..+7.1%, the same bar. NouSR 3fabff3 (the Truce at the stage level 85, ledger 224; spread-2026-12-20.json): EV
+ * 325.84 AV, misses +8.6% / +12.4% (inside fromMisses); seeds 308.7-386.2 AV -> -15.6%..+5.6% -> the bar [-16%, +28%] (ledger 225).
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, quantity: 'clear-av' | 'points', sim: number, game: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', quantity: 'clear-av', sim: 342.1563976762016, game: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.11395946727138362, 0.0706569898215607], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', quantity: 'clear-av', sim: 325.8405821430087, game: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.156210537206405, 0.05554101621285734], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198' },
   // PF 2028 node 1, Herta (4-star) / The Herta / Tribbie / Dan Heng PT, Delirium, The Herta entering (recording rec-0933,
   // 2026-12-14; anchors/pf2028-n1-herta-herta-dhpt-points.json, user 2026-12-14, ledger 203). The anchor is the score (the node is
   // not maxed: points = uncapped points): miss e = game / sim - 1 = 25,800 / 25,680 - 1 = +0.47% on NouSR addffec (ledger 221; 25,760 / +0.16% on cde1bc3),
   // inside the nominal +-5% (fromMisses keeps the nominal width: bars only widen). Spread (spread/spread-2026-12-19.json, NouSR
   // addffec): seeds 24,558-26,880 (5-95%) = EV -4.4%..+4.7% -> the bar [-5%, +5%].
-  { team: 'herta_herta_dhpt', node: 1, scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json', anchor: 'pf2028-n1-herta-herta-dhpt-points', quantity: 'points', sim: 25680, game: [25800], fromMisses: [-0.05, 0.05], spread: [-0.04369158878504675, 0.04672897196261672], ledger: 'ledger 203, 221' },
+  { team: 'herta_herta_dhpt', node: 1, scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json', anchor: 'pf2028-n1-herta-herta-dhpt-points', quantity: 'points', sim: 25680, game: [25800], fromMisses: [-0.05, 0.05], spread: [-0.04361370716510904, 0.04672897196261672], ledger: 'ledger 203, 221' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */

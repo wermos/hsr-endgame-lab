@@ -1,6 +1,6 @@
 {
   "id": "as3022-n3-phainon-points",
-  "ledger": "ledger 210 (rec-0023), 211 (job as-n3-calib); job as-n3-followups (its row: to be added by the lead)",
+  "ledger": "ledger 210 (rec-0023), 211 (job as-n3-calib), 213 (job as-n3-followups), 215, 225 (promoted)",
   "source": "user recording rec-0023 (2026-12-18, AS \"Navigator's Netherveil\" Node 3; decode rec-1218-n3); game AV = 2000 - the HUD's Remaining Action Value",
   "scenario": "framework/validation/anchors/scenarios/rec0023-as3022-n3-phainon.scenario.json",
   "team": "phainon_dhpt_sunday_sparkle",
@@ -14,11 +14,6 @@
     -0.01,
     0.01
   ],
-  "status": "gap",
-  "gap_reason": "On NouSR b258a82 (job as-n3-followups: an enemy turn's last action sets its next turn) sim 3,274 (725.7 AV) on P55's play, inside the +-1% tolerance (-0.8%), with statue Weakness order B 3,307 (-1.8%); status left \"gap\" for the lead / user to promote (the play is not the recorded one: Ultimate 1 in a speartip's turn before Sunday's Skill, held Ultimates; the statues still die by ~96 AV vs the game's ~155 and Phase 1 breaks earlier than the game's 410 AV; job report). Before (fdd960b): sim 3,324 (675.7 AV), order B 3,358; variants: all Ultimates in Phainon's turn 3,302, T1 without Sunday's Skill 3,271, hold while 5 stand 2,956. Model side still open: the per-target Stardeath Verdict damage on the statues (sim ~1.3-1.5M per cast on a statue field vs the game's 0.83-0.90M), statue Max HP (IN-GAME CHECK), the statues' Weakness order (50/50, the stage takes order A), summon positions in the line (AS3-W / AS3-T / AS3-S).",
-  "gap_bound": [
-    -0.05,
-    0.05
-  ],
-  "gap_bound_source": "framework/optimizer/objective.ts AS_NODE_BARS[3] (+-5%, validated on this anchor's team; spread -0.8%..+1.2%, spread-2026-12-18)"
+  "status": "pass",
+  "pass_note": "Promoted 2026-12-20 (user; ledger 225): sim 3,265 (cleared at 734.5 AV) vs game 3,249 (+0.5%), inside +-1%, unchanged on NouSR 3fabff3 (first inside on e36697a, ledger 215). IN-SAMPLE (AGENTS.md V7 (d)): rec-0023 fed the fixes this anchor measures (ledgers 211, 213, 215: the Knight's extra action, an enemy turn's last action setting its next turn, the statue RES fix), so this pass is a consistency check, not validation; a later AS Node 3 recording validates it. Still open on the model side: the statues die by ~170-214 AV vs the game's ~155 (ledger 215), the statues' Weakness order (50/50, the stage takes order A), summon positions in the line (AS3-W / AS3-T / AS3-S)."
 }

@@ -314,7 +314,9 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   // inside [-5%, +28%] (bars only widen); seeds 318.7-386.2 AV -> -17.2%..+0.3% -> [-17.5%, +28%].
   // On merged NouSR 8d566a2 (ledger 198): EV 342.16 AV, cycle 3 -> misses +14.1% / +18.0%, inside [-5%, +28%]; seeds 319.4-386.2 AV
   // -> -11.4%..+7.1% -> [-11.5%, +28%] (the -17.5% edge came from the d726e8d spread and goes with it, as on 07e96c2).
-  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.115, 0.28])
+  // On NouSR 3fabff3 (the Concordant Truce at the stage level 85, ledger 224; spread-2026-12-20): EV 325.84 AV -> misses +8.6% / +12.4%,
+  // inside; seeds 308.7-386.2 AV -> -15.6%..+5.6% -> [-16%, +28%] (ledger 225).
+  assert.deepEqual(loHi(errorBar('pf', 'elation', 1)), [-0.16, 0.28])
   assert.equal(errorBar('pf', 'elation', 1).validated, true, 'PF node 1: Elation is the anchor team')
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF without a node: not validated')
   assert.equal(errorBar('pf', 'elation', 3).validated, false, 'off its node')
