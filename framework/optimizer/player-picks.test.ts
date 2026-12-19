@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { pickLabel, teamMembers, withDefaultPicks, withPickSettings, type PickSetting } from './player-picks.ts'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { leadCandidates, LEAD_PICK, lushakaWearers, pickLabel, teamMembers, withDefaultPicks, withLead, withPickSettings, type PickSetting } from './player-picks.ts'
 import { parseSettingLabel } from './value-rules.ts'
 
 const HERE = import.meta.dirname
@@ -74,4 +75,42 @@ test('the stage data: MoC 1037 node 1 declares the pick "nemesis" (the Harbinger
   for (const id of ['moc-1037-12-node2', 'moc-1037-12-node3', 'pf-2028-4-node1', 'pf-2028-4-node2', 'pf-2028-4-node3', 'as-3023-4-node1', 'as-3023-4-node2', 'as-3023-4-node3']) {
     assert.deepEqual(picks(id), [], id)
   }
+})
+
+test('line-up order (F12): lead candidates = the first member + every non-wearer; none without a Lushaka wearer or with one candidate', () => {
+  const m = ['the_herta', 'anaxa', 'tribbie', 'dhpt']
+  assert.deepEqual(leadCandidates(m, ['dhpt']), ['the_herta', 'anaxa', 'tribbie'])
+  assert.deepEqual(leadCandidates(m, []), [])
+  assert.deepEqual(leadCandidates(['phainon', 'dhpt', 'sunday', 'ruan_mei'], ['dhpt', 'sunday', 'ruan_mei']), [])
+  // A wearer listed first stays the default (today's order), the non-wearers are the alternatives.
+  assert.deepEqual(leadCandidates(['dhpt', 'anaxa', 'the_herta'], ['dhpt']), ['dhpt', 'anaxa', 'the_herta'])
+  const out = withPickSettings([{ label: '', isDefault: true }], [LEAD_PICK], leadCandidates(m, ['dhpt']))
+  assert.deepEqual(out.map(s => s.label), ['lead=the_herta', 'lead=anaxa', 'lead=tribbie'])
+  assert.deepEqual(out.map(s => s.isDefault), [true, false, false])
+  assert.deepEqual(parseSettingLabel('lead=anaxa'), { picks: { lead: 'anaxa' } })
+})
+
+test('withLead moves the member to the front and keeps the others in order; an unknown key stops', () => {
+  const ms = [{ key: 'a' }, { key: 'b' }, { key: 'c' }, { key: 'd' }]
+  assert.deepEqual(withLead(ms, 'c').map(x => x.key), ['c', 'a', 'b', 'd'])
+  assert.deepEqual(withLead(ms, 'a').map(x => x.key), ['a', 'b', 'c', 'd'])
+  assert.throws(() => withLead(ms, 'z'), /no such member/)
+})
+
+test('lushakaWearers: 2 pieces of set 317 worn (equipped in the newest matching export, or a relic list); 1 piece is not a wearer', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lead-'))
+  try {
+    const r = (uid: string, set: string, slot: string, location = '') => ({ _uid: uid, set_id: set, slot, location })
+    writeFileSync(join(dir, 'archive_output-1.json'), JSON.stringify({ relics: [] }))
+    writeFileSync(join(dir, 'archive_output-2.json'), JSON.stringify({ relics: [
+      r('s1', '317', 'Planar Sphere', '1414'), r('l1', '317', 'Link Rope', '1414'),
+      r('s2', '317', 'Planar Sphere', '1401'), r('l2', '308', 'Link Rope', '1401'),
+      r('s3', '317', 'Planar Sphere'), r('l3', '317', 'Link Rope'),
+    ] }))
+    const sc = join(dir, 'x.scenario.json')
+    writeFileSync(sc, JSON.stringify({ account: './archive_output-*.json', teams: [{ id: 't', members: [
+      { key: 'the_herta', character: '1401' }, { key: 'dhpt', character: '1414' }, { key: 'tribbie', character: '1403', relics: ['s3', 'l3'] },
+    ] }] }))
+    assert.deepEqual(lushakaWearers(sc, 't'), ['dhpt', 'tribbie'])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })

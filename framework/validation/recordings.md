@@ -109,8 +109,12 @@ later checked are listed below the table).
 | L214 | survival-aware play, Starward default (AS14) | rec-0030 / rec-0041 | none | fitted, not validated |
 | L215 | statues' set-Weakness RES down not counted twice | rec-0023 (60 fps hits) | partial: AS12's RES-0 reading (`06.23.45.29`) kept the same rule | fitted, not validated |
 | L220 | Tenacious Resolve counts applied Weaknesses (data `ByHasStanceWeak`) | rec-0041 / rec-0030 (13 hits, ledger 216) | none yet (any Node 2 recording with Anaxa) | fitted, not validated |
+| L221 | Sparkle's Skill share leaves out Convert-type CRIT DMG (Mem's buff; data `CriticalDamageConvert`) | rec-2104 / rec-0755 / rec-0824 (ledger 218) | partial: J1 attempt 2 with Robin (L80) unaffected | fitted, not validated |
+| L221 | Break DMG x0.9 (dealt before the broken state lifts `MonsterAllDamageReduce`) | rec-2038 (two hits, ledger 219) | none | fitted, not validated |
+| L221 | Truce hits gated by War Armor / Book-Smart, a Truce attack takes a layer, War Armor's self-hit fixed damage (data) | rec-0933 (ledger 217) | none | fitted, not validated |
+| L221 | Truce takes Tribbie's Zone and Woe's Whisper (registered enemy debuffs; level kept 80, PF-T2) | rec-0933 (Zone: x1.2 of x1.3135) | partial: I1 A5 (L67) +0.5% at level 80 with Woe's Whisper | fitted, not validated |
 
-Count: 38 rows, 9 validated, 28 fitted, not validated, 1 contradicted (a proposal, not built).
+Count: 42 rows, 9 validated, 32 fitted, not validated, 1 contradicted (a proposal, not built).
 
 Data fixes (not fitted on a recording) that a recording later checked: L104 kill-continuation segments (+ KC3), L116 Phainon's
 countdown at BaseSpeed 106 (+ rec-0023 141 AV; rec-1825 leans), L119 Fu Xuan's restore timing (+ `20.54.45.18`), L186 Book-Smart

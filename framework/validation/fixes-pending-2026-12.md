@@ -1,8 +1,9 @@
-# Fixes found but not built (from the 2026-12-19 hit pricing)
+# Fixes found by the 2026-12-19 hit pricing (F1, F3, F6-F8, F12 built 2026-12-19; F5 in part)
 
 The hit-by-hit pricing of the recordings (ledgers 216-219; registry `recordings.md`) found these differences between the game and
 the sim. On 2026-12-19 the user had only the data-backed one built (Tenacious Resolve counting applied Weaknesses, ledger 220) and
-asked for the rest to be written down for later analysis. Each item: what the game does, the evidence and how strong it is, what it
+asked for the rest to be written down for later analysis. Later that day (user: "If the datamine and recordings support something then we should make those changes")
+the items both the data and the recordings back were built (ledger 221); each built item says so under its heading. Each item: what the game does, the evidence and how strong it is, what it
 moves, and what would settle it. "Held-out" / "in-sample" as in AGENTS.md V7: anything built from these is "fitted, not validated"
 until another recording agrees.
 
@@ -12,6 +13,7 @@ Node 1, C = MoC 1036 Node 1, D = MoC 1036 Node 3).
 ## Damage formula and kits
 
 ### F1. Sparkle's Skill share leaves out Mem's Friends! Together! (SP-SNAP)
+- **BUILT 2026-12-19 (NouSR 978cc2e, ledger 221):** data settles it: Mem's buff writes `CriticalDamageConvert` (`Servant_PlayerBoyServant_30_Ability.json`, `MServant_PlayerBoyServant_30_CritDmgUp`), like Bronya's and Hyacine's (the kernel's `UNCONVERTIBLE_CD_BUFF`); the snapshot is CRIT DMG minus those. Fitted on the MoC 1036 Node 1 recordings.
 - **Game:** Archer's hits with Sparkle's Skill and Mem's buff both on are 2.3-2.9% below the sim (8 hits, three recordings, two gear
   sets). Removing Mem's buff (59.25% CRIT DMG) from Sparkle's Skill snapshot (`sparkle.ts` `teammateCDValue`) makes all 19 hits of
   group C match within 1%. J1 attempt 2 matched with Robin instead of Mem (ledger 80), which fits.
@@ -30,6 +32,7 @@ Node 1, C = MoC 1036 Node 1, D = MoC 1036 Node 3).
 - **Settle:** Herta's ATK on Ally Details at her first turn (test plan); then a kit re-read.
 
 ### F3. Break DMG is dealt at x0.9 (the toughness multiplier)
+- **BUILT 2026-12-19 (NouSR bc5c01c, ledger 221):** data: every enemy holds `MonsterAllDamageReduce` (0.1); `OnBeingBreak` adds the broken state (whose creation deals the Break DMG) before removing it, so Break DMG is priced broken, then x0.9. Fitted on rec-2038.
 - **Game:** rec-2038: 3,198 = Tribbie's Quantum Break 3,554 x 0.9 (115.5 s); 2,665 vs the engine's 2,961 for The Herta's Pheasant
   Break (812 s). The engine deals Break DMG at x1.0 (its own open IN-GAME CHECK "Break DMG at x1.0").
 - **Evidence:** two held-out hits; no data read yet. Design question (an engine-wide formula change): every Break DMG in every mode.
@@ -47,6 +50,7 @@ Node 1, C = MoC 1036 Node 1, D = MoC 1036 Node 3).
 ## Pure Fiction mode hits and enemies
 
 ### F5. Concordant Truce hits are the sim x1.3135
+- **PARTLY BUILT 2026-12-19 (NouSR addffec, ledger 221):** data: the Truce is `ByElationDamage`; Tribbie's Zone (x1.2 with Surging Grit's 0.5) and Yao Guang's Woe's Whisper are unfiltered DMG-taken, now registered as enemy debuffs the Truce reads (Zone explains x1.2 of x1.3135). The rest (x1.0947) would be attacker level 85 instead of 80, data-silent and against I1 A5 (+0.5% at 80 with Woe's Whisper, ~+9% at 85): NOT built, IN-GAME CHECK PF-T2, the user's decision.
 - **Game:** rec-0933, both Aha Instants (Punchline 20 on the Surging turn, 19 natural), the same factor. Ratios confirm the Punchline
   factor, the x0.5 turn scale and the broken multiplier, so the gap is a base term. Attacker level 94-95 would give 1.31-1.34;
   Delirium's +50% would give 1.5. Cause not found.
@@ -54,15 +58,18 @@ Node 1, C = MoC 1036 Node 1, D = MoC 1036 Node 3).
 - **Settle:** the Truce's base and attacker level in the PF period data.
 
 ### F6. Book-Smart halves Truce hits on Reading Materials (contradicts BKS3, ledger 186)
+- **BUILT 2026-12-19 (NouSR addffec, ledger 221):** data: Book-Smart's AllDamageReduce is unfiltered (`Monster_W5_JK_00_Ability.json`); the Truce takes it (BKS3 settled: yes).
 - **Game:** rec-0933 Truce hits on the Reading Materials are half. The sim exempts Truce hits from Book-Smart.
 - **Evidence:** held-out. **Settle:** whether Book-Smart's modifier gates Elation / Truce hits (data).
 
 ### F7. War Armor's -10% applies to Truce hits, and a Truce attack takes a layer (contradicts WA-T1 / WA-T2)
+- **BUILT 2026-12-19 (NouSR addffec, ledger 221):** data: War Armor's AllDamageReduce and its after-attack layer loss are unfiltered (`Monster_W4_Claymore_00_Ability.json`); a Truce attack (its hit chance >= 0.5) takes a layer (WA-T1 / WA-T2 settled: yes).
 - **Game:** rec-0933 at 1:43 a Truce attack takes the Warrior from 3/3 to 2/3.
 - **Evidence:** held-out, one sample. **Moves:** PF 2028 Node 1 / Node 2 and MoC 1037 Node 2 (War Armor enemies).
 - **Settle:** the War Armor modifier's attack-type filter (data).
 
 ### F8. War Armor's self-hit is fixed damage
+- **BUILT 2026-12-19 (NouSR addffec, ledger 221):** data: the self-hit is `ByBaseDamage`, fixed damage (share x Max HP).
 - **Game:** rec-0933: the popups are exactly 10% / 30% of the Warrior's Max HP; the game's hit is 2.22x the sim's (the sim mitigates it
   to x0.45). Same pattern as AS Node 2's Atrophy DMG (ledger 214). The TOTAL DAMAGE counter leaves the self-hit out.
 - **Evidence:** held-out; the self-hit's damage type not read in the data. **Moves:** small (enemy HP).
@@ -89,6 +96,7 @@ Node 1, C = MoC 1036 Node 1, D = MoC 1036 Node 3).
 ## Line-up and play
 
 ### F12. Lushaka, the Sunken Seas' +12% ATK follows the line-up's first slot
+- **BUILT 2026-12-19 (main, ledger 221):** Starward setting axis `lead=<member>` for teams with a 2-piece Lushaka wearer (`player-picks.ts` `leadCandidates`: the default first member plus every non-wearer); `--no-lead-search` turns it off. Not run yet (Starward not rerun). Anchor orders checked from frames: rec-0933 and rec-0023 match their scenarios; J3's order unread (video on the external SSD).
 - **Game:** rec-2038: Anaxa was slot 1, so Dan Heng PT's Lushaka gave him +12% ATK (Ally Details: The Herta ATK 5,349). The engine
   already gives it to `members[0]`; the repo and J3 scenarios list The Herta first (her hits +2.5-3%, Anaxa -5% on that order).
 - **Who wears it (export 2026-12-13):** Dan Heng PT, Sunday, Ruan Mei (2 pieces each).

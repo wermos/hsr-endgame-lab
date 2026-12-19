@@ -11,7 +11,8 @@ mode's loadout: other modes keep theirs.
 
 ## Memory of Chaos 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25)
 
-**Status: current, not yet validated.** Starward 2026-12-17 with every enemy mechanic of the period built and the Nemesis pick
+**Status: stale since 2026-12-19 (engine NouSR addffec, ledger 221: Sparkle's Skill share without Mem's buff, -2.2% for the
+Archer / Rin / Sparkle / RMC team; Break DMG x0.9; Starward not rerun).** Starward 2026-12-17 with every enemy mechanic of the period built and the Nemesis pick
 searched (NouSR a2af05e; ledger P53, supersedes P52), export 2026-12-13T00-45-54. No recording of this period yet, so the error bar is not
 validated. Not built, each a warning in every run: the Juvenile Stings' Meiotic Division (the data reads two ways) and the Rocking
 Rebel's Revelry.
@@ -53,7 +54,8 @@ Node 2. The sim clears Node 1 in 9 only with SPD-lowering moves and wipes withou
 
 ## Pure Fiction 2028 "Fiction Made Truth" (to 2027-01-11)
 
-**Status: current.** Starward 2026-12-17 on NouSR a2af05e, export 2026-12-13T00-45-54 (ledger P54, supersedes P51; the same
+**Status: stale since 2026-12-19 (engine NouSR addffec, ledger 221: Concordant Truce cut by War Armor / Book-Smart and taking
+Tribbie's Zone, Break DMG x0.9, Sparkle's Skill share; Starward not rerun; Nodes 1 and 3 banked).** Starward 2026-12-17 on NouSR a2af05e, export 2026-12-13T00-45-54 (ledger P54, supersedes P51; the same
 roster, settings and relic move as the 2026-12-14 run). The bar is wide (98,427 to 114,690 for the recommended roster) and only Node 1 is anchored.
 
 **Already banked by you:** Node 3 **40,000** (the maximum) and Node 1 **25,800** (Herta (4-star) / The Herta / Tribbie / Dan Heng

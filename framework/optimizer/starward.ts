@@ -12,6 +12,7 @@
  *        [--no-optimize] [--entry-builds previous.json] [--workers N] [--json out.json] [--hp-scale f] [--eidolon key=n,...]
  *        (--entry-builds reuses builds by team@node, not by setting: a reused build may have been optimized under another setting)
  *        [--no-setting-check]   (keeps the x1 setting picks unchecked; not for recommendations)
+ *        [--no-lead-search]     (keeps every team in its scenario order; default: teams with a Lushaka, the Sunken Seas wearer search lead=<member>)
  *        [--min-chance 0.2] [--attempts 3] [--mc-seeds 200] [--mc-seed 1]   (the setting check by chance, value-rules.ts: a pick
  *        replaces the default when one attempt beats the default's result with a chance whose 95% lower bound >= min-chance; Monte
  *        Carlo at the stage's own HP, enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn; user
@@ -55,7 +56,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { loadStage, stagePicks } from '../../tools/nousr/src/stage/stage'
 import { stageBuffChoices } from '../../tools/nousr/src/modes/stageBuffs'
-import { teamMembers, withDefaultPicks, withPickSettings } from './player-picks'
+import { LEAD_PICK, leadCandidates, lushakaWearers, teamMembers, withDefaultPicks, withPickSettings } from './player-picks'
 import { arg, flag, num, parseRef } from './cli'
 import {
   conflictsOf, fmtEval, keysOf, loadCtx, makeSpd, memberWeights, printBuilds, printDiff, printMoves, relicsFor, searchTwoPhase,
@@ -251,9 +252,26 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       }))
     }
     // Player picks (player-picks.ts, job nemesis-pick): only where the stage asks for one (MoC 1037 n1: `nemesis`), every member.
-    return withPickSettings(out, picksOf[node], membersOf(teamId))
+    out = withPickSettings(out, picksOf[node], membersOf(teamId))
+    // The line-up order (player-picks.ts LEAD_PICK, F12): only for a team with a Lushaka wearer; default = the scenario's order.
+    return withPickSettings(out, leadsOf(teamId).length ? [LEAD_PICK] : [], leadsOf(teamId))
   }
   const picksOf = stages.map(s => stagePicks(s))
+  /** Every pick id of team x node: the stage's, then `lead` where the team searches its line-up order. */
+  const pickIdsOf = (teamId: string, node: number): string[] => [...picksOf[node], ...(leadsOf(teamId).length ? [LEAD_PICK] : [])]
+  const leadCache = new Map<string, string[]>()
+  const leadsOf = (teamId: string): string[] => {
+    let l = leadCache.get(teamId)
+    if (l === undefined) {
+      if (flag('no-lead-search')) l = []
+      else {
+        const ref = parseRef(cands.find(x => parseRef(x, {}).teamId === teamId)!, {})
+        l = leadCandidates(membersOf(teamId), lushakaWearers(ref.scenarioPath, ref.teamId))
+      }
+      leadCache.set(teamId, l)
+    }
+    return l
+  }
   const memberCache = new Map<string, string[]>()
   const membersOf = (teamId: string): string[] => {
     let m = memberCache.get(teamId)
@@ -308,7 +326,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     if (label === undefined) return undefined
     const ss = entryOf[teamIds.indexOf(banked[n]!)][n]
     // A label without the stage's player pick (e.g. written before the axis) means the default pick (player-picks.ts).
-    const full = withDefaultPicks(label, picksOf[n], membersOf(banked[n]!))
+    // (`lead` too: its default, the scenario's first member, is `leadsOf(..)[0]` = `membersOf(..)[0]`.)
+    const full = withDefaultPicks(label, pickIdsOf(banked[n]!, n), membersOf(banked[n]!))
     const hit = ss.find(i => settingTag(i) === label) ?? ss.find(i => settingTag(i) === full)
     if (hit !== undefined && settingTag(hit) !== label) console.log(`  note: --banked ${banked[n]}@${n + 1}:${label} names no player pick; replayed as "${full}" (the default pick)`)
     if (hit === undefined) throw new Error(`--banked: ${banked[n]}@${n + 1} has no setting "${label}" (${ss.map(settingTag).join(' | ')})`)
@@ -334,6 +353,8 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   for (let n = 0; n < NODES; n++) {
     for (const id of picksOf[n]) console.log(`  player pick "${id}" searched on node ${n + 1} (every member of each team; default = the first member, NouSR H37-1): ${teamIds.map(t => `${t} {${membersOf(t).join(', ')}}`).join('; ')}`)
   }
+  const leadTeams = teamIds.filter(t => leadsOf(t).length)
+  if (leadTeams.length) console.log(`  line-up order searched (Lushaka, the Sunken Seas gives slot 1 +12% ATK; lead=<member>, default = the scenario's first; --no-lead-search): ${leadTeams.map(t => `${t} {${leadsOf(t).join(', ')}}`).join('; ')}`)
   const searchedPolicies = teamIds.flatMap(t => { const pv = variantsFor(policyVariants, t); return pv ? [[t, pv] as const] : [] })
   for (const [t, vs] of searchedPolicies) console.log(`  policy variants searched for ${t}: ${vs.map(v => `${v.name}${v.note ? ` (${v.note}; ${v.source ?? ''})` : ''}`).join('; ')}`)
   for (const n of ctx.notes) console.log(`  note: ${n}`)

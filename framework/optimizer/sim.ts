@@ -22,6 +22,7 @@ import { openSimCache, type SimCache } from './simcache'
 import { mergeSeeds, partCount, splitSeeds } from './seedparts'
 import { applyPolicyEdits, type PolicyOverride, type Rule } from './policy-variants'
 import { leaderOf } from './leader'
+import { LEAD_PICK, withLead } from './player-picks'
 import { optionsRead } from './cli'
 import { provenance, stageFilesOf, type Provenance } from './provenance'
 import type { ScanRelic, Scenario, Team } from '../../tools/nousr/src/scenario/types'
@@ -124,10 +125,17 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
     const lead = leaderOf(ov.kitOptions)
     if (lead !== undefined) for (const t of raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0))) t.leader = lead
     // Player picks (NouSR checks the member keys and that the stage asks for each pick id).
-    if (ov.picks && Object.keys(ov.picks).length) {
+    // `lead` (player-picks.ts LEAD_PICK, the line-up order for Lushaka's first-slot buff) is not a stage pick: it reorders the team.
+    const { [LEAD_PICK]: leadPick, ...stagePickOv } = ov.picks ?? {}
+    if (leadPick !== undefined) {
       const ts = raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0))
       if (!ts.length) throw new Error(`picks: no team "${teamId}" in ${path}`)
-      for (const t of ts) t.picks = { ...t.picks, ...ov.picks }
+      for (const t of ts) t.members = withLead(t.members, leadPick)
+    }
+    if (Object.keys(stagePickOv).length) {
+      const ts = raw.teams.filter((t, n) => (teamId ? t.id === teamId : n === 0))
+      if (!ts.length) throw new Error(`picks: no team "${teamId}" in ${path}`)
+      for (const t of ts) t.picks = { ...t.picks, ...stagePickOv }
     }
     if (ov.policy) {
       const t = ov.policy.team ? raw.teams.find(x => x.id === ov.policy!.team) : raw.teams[0]

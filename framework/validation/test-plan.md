@@ -107,9 +107,12 @@ optional (a replay only adds points):
   changed. A worse replay keeps your banked score. Deadline: AS ends Mon 2026-12-28 01:30 IST.
 - **From the hit pricing (ledgers 216-219), in any fight:** AS-TR2 (Node 2): tap the Guide while Anaxa's implants are on and read
   Tenacious Resolve's DMG-taken value (the data counts applied Weaknesses: 7 Types = +15%); AS12-B (Node 2): with both Arms broken,
-  are both still shown with the lent Weakness icon; SP-SNAP: Archer's CRIT DMG on his Ally Details before and after Sparkle's Skill,
-  once with Mem's Friends! Together! on, once without (does Sparkle copy Mem's buff); slot order: who stands first in your line-up
-  for each team (Dan Heng PT, Sunday and Ruan Mei wear Lushaka, the Sunken Seas, whose +12% ATK goes to the first character).
+  are both still shown with the lent Weakness icon; slot order: who stood first in your line-up in the J3 run
+  (MoC 1036 Node 3, The Herta / Anaxa / Tribbie / Dan Heng PT; its video is on the external SSD), since Dan Heng PT's Lushaka, the
+  Sunken Seas gives +12% ATK to the first character (SP-SNAP settled by data, ledger 221).
+- **PF-T2, Concordant Truce attacker level (ledger 221), from any Elation PF clip:** a legible Truce hit on a known enemy without
+  Tribbie's Zone (Elation team, or before Tribbie's Ultimate). The engine prices level 80 (I1 A5 fits it with Woe's Whisper); rec-0933's
+  hits fit level 85 (x1.0947 more). Settles which one; worth ~9% of every Truce hit.
 - **Video reads when the external SSD is plugged in** (the numbers each needs are listed in
   `.work/runs-out/price-hits/{A,B,C,D}/report.md`, local): rec-0824 (the follow-up crits read with an extra digit), rec-0755
   (RMC's 20,041, Mem's 5,267: which ability), rec-2104 (True DMG line). AS Node 2's V1-V7 reads are on this PC.
@@ -161,7 +164,7 @@ vs ~290-300; ledger 198). One open point, needing an Action Order tap on your tu
 - **PF 2028 enemy readings (ledgers 184-189; ids in `tools/nousr/docs/in-game-checks.md`), from any PF run of this period**
   (rec-0933, ledger 203: BKS1 supports, a Reading Material took half a Furiae Warrior's hit; RV-PF one supporting sample, the
   Envoy locked onto Dan Heng PT 6 s after his Strong Reverberation; ED1 seen, its value and turns not read):
-  Node 1: a Reading Material's Book-Smart icon across an Elation character's multi-hit attack and after a Truce (BKS1-BKS3), the
+  Node 1: a Reading Material's Book-Smart icon across an Elation character's multi-hit attack (BKS1-BKS2; BKS3, the Truce, settled by data, ledger 221), the
   DEF-down icon and its turn count after a Dragonfish's Nightly Luminosity (ED1), the Envoy's Lock On after a Warrior's Strong
   Reverberation (RV-PF). Node 2: after Cocolia's Freeze, how many turns the ally loses and where it lands in the Action Order
   (FZ1); one hit on the Heartbreaker before and after its break (SFG1, ~4.2x expected); a Corroded Axe's action right after a
@@ -175,8 +178,8 @@ vs ~290-300; ledger 198). One open point, needing an Action Order tap on your tu
 - **AN-IMP, Anaxa's implanted Weaknesses (modelled since ledger 149; AN-R2 settled, ledger 191; the implants themselves seen as the sim
   in the 2026-12-18 AS Node 2 runs, ledger 210):** only the break half is left: a break by an element the enemy is NOT innately weak to,
   only implanted by Anaxa (the Guide's breaks in those runs all came from its counter).
-- **PF7, Concordant Truce (ledger 117):** which enemy debuffs its hit takes (Woe's Whisper, Ink Splash, Mushy Shroomy's Elation
-  Vulnerability): a legible Concordant Truce hit on a known enemy with and without Woe's Whisper (an Elation PF clip; the I4 clip had none legible).
+- **PF7, Concordant Truce (ledger 117 / 221):** Woe's Whisper and Tribbie's Zone now count (data, ledger 221); still open: Ink Splash and
+  Mushy Shroomy's Elation Vulnerability (not registered): a legible Truce hit on a known enemy with one of them on.
 - **PF-T1, Concordant Truce on a dying enemy (ledger 177):** in any Elation PF clip at 60 fps, an Aha Instant where a Truce hit kills
   an enemy: does a later Truce hit still land on it (its bar at 0, a popup on it)? The data says no (each hit picks among enemies
   above 0 HP); I1 0:42 seemed to show 1-2 hits on the Furbo after its bar emptied.

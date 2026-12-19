@@ -684,16 +684,17 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * On merged NouSR 8d566a2 (pf-cc, pf-dmg without the Fragrance of Death, loose-ends: Book-Smart + Sparxie's / SW LV.999's Technique
  * hits, ledgers 186, 195, 198; spread/spread-2026-12-14.json): EV 342.16 AV, cycle 3 = game, misses +14.1% / +18.0% (inside
  * fromMisses); seeds 319.4-386.2 AV (5-95%) -> -11.4%..+7.1% -> the bar [-11.5%, +28%] (the lower edge narrows from -17.5% with the
- * spread it came from, as on 07e96c2; lead to confirm, the PF price keeps PF_PRICE_BAR).
+ * spread it came from, as on 07e96c2; lead to confirm, the PF price keeps PF_PRICE_BAR). NouSR addffec (spread-2026-12-19.json): seeds
+ * 319.6-386.2 AV -> -11.4%..+7.1%, the same bar.
  */
 export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, quantity: 'clear-av' | 'points', sim: number, game: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', quantity: 'clear-av', sim: 342.1563976762016, game: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.11395946727138406, 0.0713204578808653], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198' },
+  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', quantity: 'clear-av', sim: 342.1563976762016, game: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.11395946727138362, 0.0706569898215607], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198' },
   // PF 2028 node 1, Herta (4-star) / The Herta / Tribbie / Dan Heng PT, Delirium, The Herta entering (recording rec-0933,
   // 2026-12-14; anchors/pf2028-n1-herta-herta-dhpt-points.json, user 2026-12-14, ledger 203). The anchor is the score (the node is
-  // not maxed: points = uncapped points): miss e = game / sim - 1 = 25,800 / 25,760 - 1 = +0.16%, inside the nominal +-5%
-  // (fromMisses keeps the nominal width: bars only widen). Spread (spread/spread-2026-12-14.json, NouSR cde1bc3): seeds
-  // 24,480-26,122 (5-95%) = EV -5.0%..+1.4% -> the bar [-5%, +5%].
-  { team: 'herta_herta_dhpt', node: 1, scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json', anchor: 'pf2028-n1-herta-herta-dhpt-points', quantity: 'points', sim: 25760, game: [25800], fromMisses: [-0.05, 0.05], spread: [-0.0496894409937888, 0.014052795031055871], ledger: 'ledger 203' },
+  // not maxed: points = uncapped points): miss e = game / sim - 1 = 25,800 / 25,680 - 1 = +0.47% on NouSR addffec (ledger 221; 25,760 / +0.16% on cde1bc3),
+  // inside the nominal +-5% (fromMisses keeps the nominal width: bars only widen). Spread (spread/spread-2026-12-19.json, NouSR
+  // addffec): seeds 24,558-26,880 (5-95%) = EV -4.4%..+4.7% -> the bar [-5%, +5%].
+  { team: 'herta_herta_dhpt', node: 1, scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json', anchor: 'pf2028-n1-herta-herta-dhpt-points', quantity: 'points', sim: 25680, game: [25800], fromMisses: [-0.05, 0.05], spread: [-0.04369158878504675, 0.04672897196261672], ledger: 'ledger 203, 221' },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */

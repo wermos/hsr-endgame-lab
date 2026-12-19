@@ -187,6 +187,10 @@ step, the run JSON (`settings[].picks`; `parseSettingLabel` reads a label back f
 `--banked team@node:setting` without a `nemesis=` part on such a node means the default pick (printed as a note). A picked member
 who is downed or off the field at a Gene Duplication start (e.g. during Phainon's Transcendence) is replaced by the default rule
 for that start (NouSR warning `player-pick-fallback`). Cost: MoC 1037 n1 runs 4x its other settings.
+**Line-up lead (`lead=<member>`, ledger 221, 2026-12-19):** the same machinery searches who stands first for a team with a
+2-piece Lushaka, the Sunken Seas (set 317) wearer, whose +12% ATK goes to the first character (`player-picks.ts` `lushakaWearers` /
+`leadCandidates`: the default first member plus each member not wearing it; on every stage). sim.ts reorders the team's members and
+keeps `lead` out of the NouSR stage picks. `--no-lead-search` turns it off.
 Every run JSON starts with `provenance` (framework / NouSR / kernel commits with a dirty flag, datamine commit, export file
 name, arguments, every option the run read with its default; `provenance.ts`).
 **Down risk (`optimizer/downrisk.ts`, user 2026-12-09):** under every roster Starward prints (the two rankings and each joint
