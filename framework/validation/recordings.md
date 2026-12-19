@@ -108,6 +108,7 @@ later checked are listed below the table).
 | L214 | Tribbie's battle Max HP with Glass Ball with Wings | rec-0041 (entry 11,957) | sibling rec-0030 floor -9,585 fits (same decode) | fitted, not validated |
 | L214 | survival-aware play, Starward default (AS14) | rec-0030 / rec-0041 | none | fitted, not validated |
 | L215 | statues' set-Weakness RES down not counted twice | rec-0023 (60 fps hits) | partial: AS12's RES-0 reading (`06.23.45.29`) kept the same rule | fitted, not validated |
+| L220 | Tenacious Resolve counts applied Weaknesses (data `ByHasStanceWeak`) | rec-0041 / rec-0030 (13 hits, ledger 216) | none yet (any Node 2 recording with Anaxa) | fitted, not validated |
 
 Count: 38 rows, 9 validated, 28 fitted, not validated, 1 contradicted (a proposal, not built).
 

@@ -547,7 +547,8 @@ const fmtBar = (b: readonly [number, number], unit: ErrorBar['unit']): string =>
  * narrowed only by new recordings). AS 3022/3023: node 1 Conductor +0.7% (Elation run, ledger 56), node 2 Guide -9.8%
  * (Archer + Hyacine run, ledger 56; after the Steadfast fix, ledger 105, re-anchored on the recording's targeting: -7.6%,
  * ledger 106; on NouSR c09234f, with the Fragrance of Death turns, fixed Atrophy DMG and the survival-aware play (job as-n2-calib, ledger 214):
- * sim 3,029 -> -8.0%; the rec-0041 anchor The Herta / Anaxa / Tribbie / Hyacine -7.1%. That fight is clear-or-wipe (its seed 5-95% range
+ * sim 3,029 -> -8.0%; the rec-0041 anchor The Herta / Anaxa / Tribbie / Hyacine -7.1% (-4.7% on NouSR caf3d91: Tenacious Resolve
+ * counts Anaxa's applied Weaknesses, ledger 220; in-sample, fitted on rec-0041 / rec-0030, AGENTS.md V7). That fight is clear-or-wipe (its seed 5-95% range
  * -65%..0); user 2026-12-18: its spread is NOT added to the bar, the clear chance is reported instead (Starward's down-risk column)),
  * node 3 Silver Knight anchored on recording rec-0023 (Phainon / Dan Heng PT / Sunday / Sparkle, game 3,249; job
  * as-n3-calib, ledger 211): on NouSR b258a82 (an enemy turn's last action sets its next turn, job as-n3-followups) sim 3,274 on the

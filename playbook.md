@@ -105,7 +105,8 @@ per-attempt range above is its clear-or-wipe measure.
 overrated hits on them. Fixed from rec-0023's Stardeath Verdict hit by hit. Node 3 now: The Herta / Anaxa / Tribbie / Dan Heng PT
 gets downed (2,789 -> 1,011 in the scenario run), so the 10,260 roster above no longer holds; your played Phainon team prices
 3,265 vs the 3,249 you banked (+0.5%). The best roster is therefore your played teams (runner-up above). Banked 10,243 stands;
-nothing to replay.
+nothing to replay. Also 2026-12-19 (NouSR caf3d91, ledger 220): the Guide's Tenacious Resolve now counts Anaxa's applied Weaknesses,
+so your Node 2 team prices 3,094 vs the 3,247 you banked (was 3,018); no change to what to field.
 
 The rest of this section is the 2026-12-17 plan you played (ledger P55, before the calibration), kept for reference.
 

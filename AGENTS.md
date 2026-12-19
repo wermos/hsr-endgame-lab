@@ -318,6 +318,7 @@ as verified.
 | In-game checks done, anchors, second-implementation checks | `framework/validation/ledger.md` (table) |
 | Predictions waiting for the user | `framework/validation/ledger.md` "Open predictions" |
 | Recordings: held-out result, the fixes each fed, validated vs fitted (V7) | `framework/validation/recordings.md` |
+| Game-vs-sim differences found but not built (for later analysis) | `framework/validation/fixes-pending-<yyyy-mm>.md` |
 | Open guesses and kit readings (ids S1, AR1, ...) | `framework/validation/assumptions.md` |
 | Engine readings the text does not settle | `tools/nousr/docs/in-game-checks.md` |
 | What the user still has to play / record | `framework/validation/test-plan.md` (done: `completed-tests.md`) |

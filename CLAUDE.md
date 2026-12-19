@@ -40,13 +40,15 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   Statue-field fix 2026-12-19 (NouSR e36697a, ledger 215): the statues' RES down was counted twice; The Herta / Anaxa on Node 3 now
   gets downed (2,789 -> 1,011), so P56's best roster no longer holds (its Node 3 team); the played teams stand (Phainon n3 anchor +0.5%).
 - Hit pricing 2026-12-19 (ledgers 216-219; registry `framework/validation/recordings.md`, AGENTS.md V7): every readable hit of the
-  AS n2, PF n1 and MoC 1036 n1 / n3 recordings priced on e36697a, tagged held-out / in-sample. Found, NOT built yet: Tenacious Resolve
-  counts applied Weaknesses (AS n2 -7.1% -> -4.7%), Concordant Truce x1.31 and Truce hits gated by War Armor / Book-Smart, War
+  AS n2, PF n1 and MoC 1036 n1 / n3 recordings priced on e36697a, tagged held-out / in-sample. Built (user: data-backed only, NouSR caf3d91,
+  ledger 220): Tenacious Resolve counts applied Weaknesses (AS n2 The Herta anchor -7.1% -> -4.7%). Not built, written up for later
+  in `framework/validation/fixes-pending-2026-12.md` (F1-F15): Concordant Truce x1.31 and Truce hits gated by War Armor / Book-Smart, War
   Armor's self-hit is fixed damage, Sparkle's Skill share leaves out Mem's buff (Archer ~2.3% high), Lushaka's +12% ATK follows the
   line-up's first slot (scenarios' order is a setting), Break DMG x0.9, the phase-2 unbroken Judge x10/9.
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
-- Engine: NouSR e36697a (2026-12-19; ledger 215): a set Weakness's RES down no longer stacks on the kernel's RES 0 for a weak enemy
+- Engine: NouSR caf3d91 (2026-12-19; ledger 220): Tenacious Resolve counts Anaxa's applied Weaknesses (data `ByHasStanceWeak`).
+  Suite 3,871 green. Before that: NouSR e36697a (2026-12-19; ledger 215): a set Weakness's RES down no longer stacks on the kernel's RES 0 for a weak enemy
   (AS Node 3 statues; the per-hit Stardeath Verdict ratios now equal rec-0023's). Suite 3,870 green. Before that: NouSR c09234f (2026-12-18; ledger 213 / 214): merges as-n3-followups (an enemy's next turn follows its turn's last action's
   DelayRatio) and as-n2-calib (the Guide's Fragrance of Death turns, fixed Atrophy DMG, Death Rattle ends at 0 HP, Tribbie's Glass Ball
   battle Max HP, survival-aware policy pieces). Suite 3,869 green. Before that: NouSR fdd960b (2026-12-18; ledger 211): merges as-n3-calib (AS Node 3: the Knight's per-turn extra action, statue Weakness by place,
@@ -80,7 +82,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   65 light cone / relic modules; which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
-  +-10% (-8.0% with the recording's targeting and survival play, ledger 106 / 214; The Herta team rec-0041 -7.1%); AS n3 Phainon team +-5%
+  +-10% (-8.0% with the recording's targeting and survival play, ledger 106 / 214; The Herta team rec-0041 -4.7% on caf3d91, ledger 220); AS n3 Phainon team +-5%
   validated (-0.8%, ledger 213; +0.5% on e36697a, ledger 215); MoC Phainon n3 [-2, +1] cycles (sim 9 vs game 10 / 11 since PH-SD on 0faf314: known failure, user 2026-12-13, ledger 176 / 181; the user's runs may not be the best play), Elation n2 [-2, 0], The Herta + DHPT
   n3 [-3, +1] (sim 13 vs game 11 on c09234f, widened by the spread rule: user 2026-12-18, ledger 213; its wave 1 now = the recording); PF n1 Elation [-11.5%, +28%] (EV clears in cycle 3 = game, clear anchor promoted, C3 342.2 AV on cde1bc3 vs game ~290-300 still a gap; ledger 153 / 160 / 198); PF n1 Herta (4-star) / The Herta / Tribbie / DHPT (Delirium) +-5% (points: sim 25,760 vs game 25,800 on cde1bc3, recording rec-0933, ledger 203); bars include the random-target spread (ledger 143 / 145); other teams nominal. Default targeting prices AS n2 on the Guide: Starward's AS n2
   values: the targeting search (ledger 132) found the default best or tied on every clearing team (Arm play within the
