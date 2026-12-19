@@ -47,8 +47,10 @@
  * cycles than the default's, EV cannot rank builds that keep that clear, so step 2 searches the pick's relics once more, scored by how
  * many seeded attempts (--chance-seeds 100, seeds apart from the check's) beat the default's result; a move must keep the EV clear and
  * gain over --chance-min-gain (0.1, relative); a candidate stops at a look once it clearly cannot get there, and a build that loses the
- * EV clear plays no seeds (it scores 0). The found build is held through the joint search and exempt from the EV benefit check
- * (the setting check by chance judges it). --chance-budget 60 builds; --no-chance-search skips it. Every result carries its margin to the Starward lines
+ * EV clear plays no seeds (it scores 0). A revert pass then puts moves back on the account's pieces while the count does not drop,
+ * one slot or the whole account build at once (revert.ts). The found build is held through the joint search and exempt from the EV
+ * benefit check (the setting check by chance judges it); the roster report recommends its moves only when they raise the chance
+ * (Newcombe lower bound > 0). --chance-budget 60 builds; --no-chance-search skips it. Every result carries its margin to the Starward lines
  * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
  * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
  */
@@ -958,9 +960,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         if (!Array.isArray(cur) || !Array.isArray(rec)) return { entry: tag(i), error: ((Array.isArray(cur) ? rec : cur) as { error: string }).error }
         const { ref, label } = chanceRef.get(i)!, c = chanceToBeat(cur, ref, minRel), b = chanceToBeat(rec, ref, minRel), d = newcombe(b.k, b.n, c.k, c.n)
         console.log(`  relic moves for the chance (EV sees none): ${tag(i)}: one attempt beats the default's ${label}: current relics ${c.k}/${c.n} = ${pct(c.p)} -> recommended ${b.k}/${b.n} = ${pct(b.p)} (difference ${pct(d.diff)}, 95% ${pct(d.low)} to ${pct(d.high)})`)
-        return { entry: tag(i), current: { k: c.k, n: c.n }, recommended: { k: b.k, n: b.n }, difference: d }
+        return { entry: tag(i), current: { k: c.k, n: c.n }, recommended: { k: b.k, n: b.n }, difference: d, raises: d.low > 0 }
       })
-      const forChance = heldRows.some(h => 'recommended' in h) ? `; EV verdict only: the relic moves of ${heldRows.map(h => h.entry).join(', ')} are recommended for the chance per attempt (line above)` : ''
+      // The moves are recommended for the chance only when they raise it (Newcombe lower bound of the difference > 0, the setting
+      // check's fair rule, user 2026-12-10); otherwise the team keeps its relics (MoC 1037 n1 2026-12-19: 52% -> 37%, ledger P57).
+      const raising = heldRows.filter(h => 'raises' in h && h.raises).map(h => h.entry)
+      const notRaising = heldRows.filter(h => !('raises' in h && h.raises)).map(h => h.entry)
+      const forChance = (raising.length ? `; EV verdict only: the relic moves of ${raising.join(', ')} are recommended for the chance per attempt (line above)` : '')
+        + (notRaising.length ? `; NOT recommended: the relic moves of ${notRaising.join(', ')} do not clearly raise the chance per attempt (line above): keep that team's current relics` : '')
       console.log(`  build verdict: ${v.text}${forChance} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`)
       if (jd) {
         console.log(`  down risk, recommended build (not priced): ${rosterLine(jd.recommended)}`)

@@ -1,34 +1,46 @@
 /**
  * Revert pass for Starward's chance search (user 2026-12-10): a build found by the expected-value search can carry moves that EV
  * values but the chance per attempt does not need (probe 6, MoC 1036 n1: Sparkle's SPD pieces, 35.7% with them vs 38.9% without on
- * 1,000 seeds). Each moved slot is tried back on the account's piece; the best revert that does not lower the score is kept, until
- * none is left. Pure helpers here; starward.ts scores the builds with the seeded runs.
+ * 1,000 seeds). Each moved slot is tried back on the account's piece, and so is the whole account build at once (a swap between two
+ * members can't go back one slot at a time; MoC 1037 n1 2026-12-19: Rin and the Trailblazer swapped Body and Feet, the account's
+ * relics scored 52% per attempt vs the held build's 37%, ledger P57); the best revert that does not lower the score is kept, until
+ * none is left (a tie goes to the first option, the whole revert: fewer moves). Pure helpers here; starward.ts scores the builds
+ * with the seeded runs.
  */
 
 import type { Build } from './search'
 
 export interface Revert { key: string, slot: string, from: string, to: string }
 
+/** One revert option: the slots it puts back and the build it gives. */
+export interface RevertOption { reverts: Revert[], build: Build }
+
 /**
- * Builds that put one moved slot back on the original piece. A slot is skipped when the original piece is excluded (locked or a
- * roster-mate's) or already worn by another slot of the build (taking it back would need a second move).
+ * The options, the whole revert first: every moved slot back on the account's piece at once (only when two or more slots moved and
+ * none of the account's pieces is excluded), then one moved slot each. A single slot is skipped when the original piece is excluded
+ * (locked or a roster-mate's) or already worn by another slot of the build (taking it back would need a second move: the whole
+ * revert covers that case).
  */
-export function revertOptions(build: Build, original: Build, keys: string[], exclude: Set<string> = new Set()): Array<{ revert: Revert, build: Build }> {
+export function revertOptions(build: Build, original: Build, keys: string[], exclude: Set<string> = new Set()): RevertOption[] {
   const worn = new Set(keys.flatMap(k => Object.values(build[k] ?? {})))
-  const out: Array<{ revert: Revert, build: Build }> = []
-  for (const key of keys) {
-    for (const [slot, to] of Object.entries(original[key] ?? {})) {
-      const from = build[key]?.[slot]
-      if (from === to || exclude.has(to) || worn.has(to)) continue
-      const b: Build = Object.fromEntries(keys.map(k => [k, { ...build[k] }]))
-      b[key][slot] = to
-      out.push({ revert: { key, slot, from: from ?? '', to }, build: b })
-    }
+  const moved: Revert[] = keys.flatMap(key => Object.entries(original[key] ?? {})
+    .filter(([slot, to]) => build[key]?.[slot] !== to).map(([slot, to]) => ({ key, slot, from: build[key]?.[slot] ?? '', to })))
+  const out: RevertOption[] = []
+  if (moved.length >= 2 && moved.every(r => !exclude.has(r.to))) {
+    const b: Build = Object.fromEntries(keys.map(k => [k, { ...build[k] }]))
+    for (const r of moved) b[r.key][r.slot] = r.to
+    out.push({ reverts: moved, build: b })
+  }
+  for (const r of moved) {
+    if (exclude.has(r.to) || worn.has(r.to)) continue
+    const b: Build = Object.fromEntries(keys.map(k => [k, { ...build[k] }]))
+    b[r.key][r.slot] = r.to
+    out.push({ reverts: [r], build: b })
   }
   return out
 }
 
-/** Greedy revert: each round scores every single revert in one batch and keeps the best one whose score is >= the current one. */
+/** Greedy revert: each round scores every option in one batch and keeps the best one whose score is >= the current one. */
 export async function revertWhileNotWorse(start: Build, original: Build, keys: string[], exclude: Set<string>,
   score: (builds: Build[]) => Promise<number[]>): Promise<{ build: Build, score: number, reverted: Revert[], evaluations: number }> {
   let build = start
@@ -45,7 +57,7 @@ export async function revertWhileNotWorse(start: Build, original: Build, keys: s
     if (best < 0) break
     build = opts[best].build
     cur = s[best]
-    reverted.push(opts[best].revert)
+    reverted.push(...opts[best].reverts)
   }
   return { build, score: cur, reverted, evaluations }
 }

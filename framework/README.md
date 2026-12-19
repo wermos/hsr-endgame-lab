@@ -127,10 +127,13 @@ the EV run, while the chance per attempt differs. Step (2) then searches the pic
 build by how many of `--chance-seeds` (100) seeded runs beat the default's EV result, seeds apart from the check's (base seed
 +1,000,000); a move must keep the EV clear and gain more than `--chance-min-gain` (0.1, relative), `--chance-budget` (60) builds.
 Then a revert pass (`optimizer/revert.ts`) puts each moved slot back on the account's piece while the count does not drop (EV-only
-moves, e.g. SPD that ends wave 1 sooner without changing Cycles Used). The setting check then reads the found build on its own 200
+moves, e.g. SPD that ends wave 1 sooner without changing Cycles Used); each round also tries the whole account build at once, first,
+so a swap between two members can go back (2026-12-19, ledger P57: Rin and the Trailblazer swapped Body / Feet on MoC 1037 n1 and the
+held build scored 37% per attempt vs the account's 52%). The setting check then reads the found build on its own 200
 seeds. The joint search holds a chance-searched team (`frozen`: not searched, not pruned, merged first) and the EV benefit check
 takes its build as the reference (EV can't see its gain; the check by chance judged it); the roster report prints its chance on
-current vs recommended relics. Banked teams' other nodes are skipped. `--no-chance-search` skips it. A build whose EV run loses
+current vs recommended relics, and calls the moves recommended only when the 95% (Newcombe) lower bound of the difference is
+above 0; otherwise "NOT recommended ... keep that team's current relics" (run JSON `chanceMoves[].raises`). Banked teams' other nodes are skipped. `--no-chance-search` skips it. A build whose EV run loses
 the clear scores 0 without its seeds; with early stopping a build is dropped at a quarter look once even its z = 3.0 upper-bound
 chance could not beat the search's bar (`cannotReach`).
 **Chance-priced banked nodes (value engine, user 2026-12-12; `optimizer/chance-banked-design-2026-12.md`, `value-rules.ts`):** in
