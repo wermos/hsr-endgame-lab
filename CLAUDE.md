@@ -210,6 +210,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   wearer, whose +12% ATK goes to the first slot; anchor scenarios use the recording's order.
 - Playbook scope (2026-12-20, user): `playbook.md` holds only what is still to play for full rewards (MoC full stars, PF / AS
   Prismatic) plus Relic Recon / levelling; a mode leaves it once banked (PF 2028 and AS removed that day).
+- Relic Recon 2026-12 lapsed unused (user 2026-12-23: forgot, the window closed 2026-12-23 01:29 IST). Keep the Recon code
+  (`optimize.js --recon`, `framework/optimizer/runs/recon-*`) for a future Recon; nothing to run now.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
@@ -229,8 +231,6 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   3023 (identical stages and buffs). Fix the label at the next reset (`new-reset.md`).
 
 ## Deadlines and open items
-- Relic Recon ends 2026-12-23 03:59 UTC+8 (01:29 IST): ~120 boxes unopened, 6 stored slots; decide around 2026-12-20 (`optimizer --recon`;
-  2026-12-17 run: Tribbie 0.97 +- 0.15, not clearly ahead of Hyacine / Sunday / The Herta).
 - Deferred decision (user, 2026-12-09): score Archer + Hyacine on AS n2 with the recorded left-Arm play (3,227, clears under
   every buff, anchored) instead of the default Guide play (3,361, clears only with Unstoppable Momentum, unrecorded)? Recommended:
   Arm play; needs a per-team targeting setting in Starward. No effect on today's roster (ledger 132).
