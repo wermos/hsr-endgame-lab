@@ -18,6 +18,25 @@ enemy's Weakness list, a buff icon, the Action Order) is done while the game wai
 What to field: `playbook.md`. All three modes from the optimizer chain of 2026-12-17 on NouSR a2af05e (ledger 209): MoC P53, PF P54
 (same as P51: one relic move for Archer on Node 2), AS P55 (one relic move: The Herta's Head 11000 on Node 2).
 
+## Highest impact (2026-12-23): record these first
+Ranked by what one recording does for the live decisions and for the sim. Each is also marked **[High impact]** in its session below.
+1. **MoC 1037 Node 2 with the playbook team (Phainon / Dan Heng PT / Sunday / Bronya), from the start through the score screen,
+   even a failed attempt.** No recording of this period exists, so the period's error bar is unvalidated. Node 2's bosses (The Giver,
+   the Conquers, the distribute attacks, War Armor) were built from the data alone. Its per-attempt chance hangs on one modelled
+   effect: the team clears in 82% of drawn attempts without the Imprisonment after All Bows to Strife (G37-7) and in 50% with it
+   (ledger 227), so whether that Imprisonment lands as built decides whether the playbook's 14 is a fair target. Look for: G37-1 to
+   G37-3 (The Giver's turns), G37-6 / G37-7 (damage taken, who gets Imprisoned), G37-8, and MT1-MT3 (free in any MoC run).
+2. **MoC 1037 Node 1 with the Archer team (Archer as Nemesis).** The swarm state is the period's key unknown (H37-1 / H37-6), and
+   Meiotic Division is not run at all (H37-5: the data allows two readings; a warning on every Node 1 result). The plan's 52% within
+   1 Cycle Used rests on both. Also E37-7 and A37-1.
+3. **AS held-out replay, Node 3 with the Phainon team (Sunday's Skill before Phainon's first Ultimate), or Node 2; by Mon 2026-12-28
+   01:30 IST.** The fixes fitted on rec-0023 / rec-0030 / rec-0041 are "fitted, not validated" (AGENTS.md V7). One of them, an enemy
+   turn's last action setting its next turn (ledger 213), applies to every stage, so a held-out score checks the whole engine's
+   enemy timing, not just this boss. Your banked score is kept if the replay does worse.
+
+Lower: MoC Node 3 (Elation already clears within 2 in 94.5% of drawn attempts; still worth recording for M0), then Sessions H and L
+and "Not urgent" (kit checks on teams you do not field, or points that move no decision).
+
 ---
 
 ## Session M: Memory of Chaos 1037 "Echo of Darkness" (new period, 2026-12-14)
@@ -26,7 +45,7 @@ a2af05e, ledger P53, supersedes P52 / P50; pick **Archer** as Nemesis on Node 1)
 Sunday / Ruan Mei 14, Elation 2), no full stars in the sim; Node 1's Harbinger swarm state downs P50's Phainon / Bronya team. The
 error bar is not validated: no recording of this period exists yet. IN-GAME CHECK ids: `tools/nousr/docs/in-game-checks.md` "MoC 1037".
 
-**M0, any attempt is useful.** Record each node's first attempt from the start through the score screen, even a failed one: the
+**[High impact] M0, any attempt is useful.** Record each node's first attempt from the start through the score screen, even a failed one: the
 first recordings anchor the period (the cycle count per node, who goes down, the turn order).
 
 **The period buff, Memory Turbulence** (all nodes; your team's Basic ATK DMG +50%, each Basic ATK adds a hit (max 15), and at each
@@ -37,7 +56,7 @@ cycle start every hit deals True DMG to a random enemy):
   cycle start? (sim: the next cycle start; the count carries over).
 - **MT3, cycle 1:** no hits at the battle start; cycle 1's Basic ATKs fire at the start of cycle 2.
 
-**Node 1** (Rocking Rebel, Dark Sun Gryphon with its Archers, Harbinger of Death: Swarm Nightmare):
+**[High impact] Node 1** (Rocking Rebel, Dark Sun Gryphon with its Archers, Harbinger of Death: Swarm Nightmare):
 - **E37-7:** the Harbinger's opening attack (the data reads 240% ATK): its number on one ally.
 - **A37-1, the Gryphon's Archers:** they attack right after each Gryphon attack (the sim, from the data), or recover if broken
   or frozen. The Action Order after a Gryphon turn shows it.
@@ -52,7 +71,7 @@ cycle start every hit deals True DMG to a random enemy):
 - **BR-CD (Bronya, now in the Node 1 candidate team):** her Ultimate's CRIT DMG buff counts in-battle CRIT DMG buffs (Broken Keel):
   her buff's size on an ally's buff list right after her Ultimate.
 
-**Node 2** (Furiae Praetor, God-Devourer Offspring, The Giver, Master of Legions, Lance of Fury and Savage God, Mad King,
+**[High impact] Node 2** (Furiae Praetor, God-Devourer Offspring, The Giver, Master of Legions, Lance of Fury and Savage God, Mad King,
 Incarnation of Strife), **the most useful recording of the period** (its boss was built from the data on 2026-12-14; ids in
 `tools/nousr/docs/in-game-checks.md` "MoC 1037"):
 - **G37-1 / G37-2 / G37-3, The Giver's turns:** it can never be targeted and is not on the Action Order (the sim). Its first action
@@ -100,7 +119,7 @@ optional (a replay only adds points):
   Shield's Weakness icon; AS3-S the size of the Shields' own Shield; the statues' Max HP (tap a statue). (Stardeath Verdict per statue:
   done 2026-12-19 from rec-0023's own 60 fps TOTAL DAMAGE counter, ledger 215: the statue-field gap was a double-counted RES down
   plus the play, now fixed.)
-- **Held-out replay (AGENTS.md V7; worth more than the items above):** the Node 3 fixes (ledgers 211, 213, 215: the Knight's extra
+- **[High impact] Held-out replay (AGENTS.md V7; worth more than the items above):** the Node 3 fixes (ledgers 211, 213, 215: the Knight's extra
   action, its next turn, the statues' RES down) and the Node 2 calibration (ledger 214) were all fitted on rec-0023 / rec-0030 /
   rec-0041, so they are "fitted, not validated". One more recording of each node (any team; the Phainon team on Node 3 is best,
   ideally with Sunday's Skill before Phainon's first Ultimate) is the held-out test: the sim is scored on it before anything is
