@@ -8,6 +8,7 @@
  *   Upgrade:   node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   (upgrade.ts)
  *   Recon:     node dist/optimize.js --recon <same files>   (recon.ts)
  *   Farm:      node dist/optimize.js --farm <same files>    (farm.ts: which cavern / planar domain per TP)
+ *   Farm plans: node dist/optimize.js --farm-plans <same files>   (farmplans.ts: "farm X for N weeks", prototype to replace --farm)
  *   Set ceiling: node dist/optimize.js --set-ceiling <character|all> [--starward-runs <same files>]   (setceiling.ts: is the best set one never farmed?)
  *   Options:   [--objective damage|av] [--stage <id>] [--targeting highest-hp|lowest-hp-first|lowest-max-hp-first]
  *              [--members sw,sparxie | elation/sw] [--enemies 1,3,5] [--profile generic-moc] [--cycles 5] [--budget 400]
@@ -37,6 +38,7 @@ import { evaluateTeams, makeRosterEvaluator, runProvenance, SimPool, splitKey, w
 import { starward } from './starward'
 import { recon } from './recon'
 import { farm } from './farm'
+import { farmPlans } from './farmplans'
 import { upgrade } from './upgrade'
 import { DEFAULT_STARWARD_RUNS, setCeiling } from './setceiling'
 
@@ -56,6 +58,7 @@ async function main(): Promise<void> {
   if (arg('upgrade')) { await upgrade(new URL(import.meta.url), arg('upgrade')!.split(',').map(s => s.trim())); return }
   if (arg('recon')) { await recon(new URL(import.meta.url), arg('recon')!.split(',').map(s => s.trim())); return }
   if (arg('set-ceiling')) { await setCeiling(new URL(import.meta.url), arg('set-ceiling')!, (arg('starward-runs')?.split(',') ?? DEFAULT_STARWARD_RUNS).map(s => s.trim())); return }
+  if (arg('farm-plans')) { await farmPlans(new URL(import.meta.url), arg('farm-plans')!.split(',').map(s => s.trim())); return }
   if (arg('farm')) { await farm(new URL(import.meta.url), arg('farm')!.split(',').map(s => s.trim())); return }
   if (arg('compare')) {
     await compareRosters(arg('compare')!.split(';').map(r => r.split(',').map(s => parseRef(s.trim(), ov))))

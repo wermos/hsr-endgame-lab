@@ -1,0 +1,86 @@
+Farm plans on the value engine — PF points uncapped; MoC counted av; inputs ../../.work/scripts/farmplans/starward-moc-1037-12.json, ../../.work/scripts/farmplans/starward-pf-2028-4.json, ../../.work/scripts/farmplans/starward-as-3023-4.json
+MOC moc-1037-12 (starward-moc-1037-12.json): n1 archer_robin [policy=base + nemesis=archer], n2 herta_dhpt [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base + lead=the_herta], n3 elation_emc on the recommended build; node values at scale 1: 417.7 AV, 883.2 AV, 510.3 AV
+PF pf-2028-4 (starward-pf-2028-4.json): n1 herta_herta [Delirium + the_herta.aim=most-stacks], n2 archer_robin [Delirium + policy=base], n3 elation [Euphoria + pearl.technique_target=sw] on the recommended build; node values at scale 1: 26040 pts, 38400 pts, 40000 pts
+AS as-3023-4 (starward-as-3023-4.json): n1 elation [Demon City's Collapse + pearl.technique_target=sparxie], n2 archer_hyacine [Unstoppable Momentum], n3 herta_dhpt [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] on the recommended build; node values at scale 1: 3807 pts, 3344 pts, 3116 pts
+  settings MOC n1 archer_robin: policy=base + nemesis=archer <- baseline | policy=base + nemesis=rin | policy=base + nemesis=sparkle (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n2 herta_dhpt: the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base + lead=the_herta | the_herta.aim=most-stacks + dhpt.technique_bondmate=anaxa + policy=sp_reserve + lead=the_herta <- baseline | the_herta.aim=most-stacks + dhpt.technique_bondmate=tribbie + policy=sp_reserve + lead=the_herta (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n1 herta_herta: Delirium + the_herta.aim=most-stacks <- baseline | Delirium + the_herta.aim=boss | Riddle Fanatic + the_herta.aim=most-stacks (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n2 archer_robin: Delirium + policy=base <- baseline | Euphoria + policy=base | Riddle Fanatic + policy=base (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings PF n3 elation: Euphoria + pearl.technique_target=sw | Euphoria + pearl.technique_target=sparxie | Euphoria + pearl.technique_target=yaoguang <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n1 elation: Demon City's Collapse + pearl.technique_target=sparxie <- baseline | Magic Time + pearl.technique_target=yaoguang | Magic Time + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n2 archer_hyacine: Unstoppable Momentum <- baseline | Unstoppable Force | Innervation (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS n3 herta_dhpt: Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_robin: jitter 12.6 AV; detectable gain 15.9 AV at 5 scales vs the 1% bar 18.1
+    MOC n2 herta_dhpt: jitter 54.3 AV; detectable gain 68.7 AV at 5 scales vs the 1% bar 18.1 -> NOISY: 9 scales, detectable 51.2 AV
+    MOC n3 elation_emc: jitter 20.8 AV; detectable gain 26.3 AV at 5 scales vs the 1% bar 18.1 -> NOISY: 9 scales, detectable 19.6 AV
+    PF n1 herta_herta: jitter 745.7 pts; detectable gain 943.3 pts at 5 scales vs the 1% bar 1044.4
+    PF n2 archer_robin: jitter 928.3 pts; detectable gain 1174.2 pts at 5 scales vs the 1% bar 1044.4 -> NOISY: 9 scales, detectable 875.2 pts
+    PF n3 elation: jitter 0.0 pts; detectable gain 0.0 pts at 5 scales vs the 1% bar 1044.4
+    AS n1 elation: jitter 0.0 pts; detectable gain 0.0 pts at 5 scales vs the 1% bar 102.7
+    AS n2 archer_hyacine: jitter 802.7 pts; detectable gain 1015.4 pts at 5 scales vs the 1% bar 102.7 -> NOISY: 9 scales, detectable 756.8 pts
+    AS n3 herta_dhpt: jitter 15.3 pts; detectable gain 19.4 pts at 5 scales vs the 1% bar 102.7
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  NOT VALUED (downed allies, F-09): MOC n2 herta_dhpt (The Herta, Anaxa, Tribbie, Dan Heng • Permansor Terrae): 1 allies downed at enemy HP x1 on this build
+  baselines: 225 sims in 2 s on 10 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2335 probe sims in 8 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1218 sims in 2 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth -0.27 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth 0.04 bars
+    Rin Tohsaka MOC: Eagle of Twilight Line 4-piece worth 32.70 bars
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.13 bars, Diviner of Distant Reach 2-piece worth 0.13 bars
+    Robin MOC: The Wind-Soaring Valorous 2-piece worth 0.00 bars, Musketeer of Wild Wheat 2-piece worth 0.00 bars
+    The Herta MOC: Scholar Lost in Erudition 4-piece worth 3.93 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 6.23 bars
+    Anaxa MOC: Eagle of Twilight Line 4-piece worth -0.03 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Tribbie MOC: Poet of Mourning Collapse 4-piece worth 11.47 bars, Bone Collection's Serene Demesne 2-piece worth 1.79 bars
+    Dan Heng • Permansor Terrae MOC: Self-Enshrouded Recluse 4-piece worth 3.74 bars, Lushaka, the Sunken Seas 2-piece worth 3.95 bars
+    Trailblazer MOC: Diviner of Distant Reach 4-piece worth 0.00 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.06 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.40 bars, Sprightly Vonwacq 2-piece worth 0.08 bars
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.73 bars, Punklorde Stage Zero 2-piece worth 0.59 bars
+    The Herta PF: Scholar Lost in Erudition 4-piece worth 0.08 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.09 bars
+    Herta PF: The Ashblazing Grand Duke 4-piece worth -0.01 bars (a gain from breaking that fails the noise rule: priced 0.00), Sigonia, the Unclaimed Desolation 2-piece worth 0.01 bars
+    Tribbie PF: Poet of Mourning Collapse 4-piece worth 0.19 bars, Bone Collection's Serene Demesne 2-piece worth 0.07 bars
+    Hyacine PF: Warrior Goddess of Sun and Thunder 4-piece worth 0.05 bars
+    Archer PF: Genius of Brilliant Stars 4-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth -0.04 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Rin Tohsaka PF: Eagle of Twilight Line 4-piece worth -0.03 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle PF: Sacerdos' Relived Ordeal 2-piece worth 0.44 bars, Diviner of Distant Reach 2-piece worth 0.44 bars, Sprightly Vonwacq 2-piece worth 0.01 bars
+    Robin PF: The Wind-Soaring Valorous 2-piece worth 0.01 bars, Musketeer of Wild Wheat 2-piece worth 0.01 bars
+    Sparxie PF: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Tengoku@Livestream 2-piece worth 0.00 bars
+    Yao Guang PF: Diviner of Distant Reach 4-piece worth 0.01 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Pearl PF: Dreamlit Actor 4-piece worth 0.00 bars, Sprightly Vonwacq 2-piece worth 0.00 bars
+    Silver Wolf LV.999 PF: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Punklorde Stage Zero 2-piece worth 0.01 bars
+    Sparxie AS: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang AS: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.04 bars
+    Pearl AS: Dreamlit Actor 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
+    Silver Wolf LV.999 AS: Ever-Glorious Magical Girl 4-piece worth 0.11 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+    Archer AS: Genius of Brilliant Stars 4-piece worth 0.30 bars, Tengoku@Livestream 2-piece worth 0.77 bars
+    Rin Tohsaka AS: Eagle of Twilight Line 4-piece worth -0.51 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle AS: Sacerdos' Relived Ordeal 2-piece worth 0.03 bars, Diviner of Distant Reach 2-piece worth 0.03 bars, Sprightly Vonwacq 2-piece worth -0.46 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Hyacine AS: Warrior Goddess of Sun and Thunder 4-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    The Herta AS: Scholar Lost in Erudition 4-piece worth 0.14 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.18 bars
+    Anaxa AS: Eagle of Twilight Line 4-piece worth 0.17 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.10 bars
+    Tribbie AS: Poet of Mourning Collapse 4-piece worth 0.14 bars, Bone Collection's Serene Demesne 2-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Dan Heng • Permansor Terrae AS: Self-Enshrouded Recluse 4-piece worth 0.11 bars, Lushaka, the Sunken Seas 2-piece worth 0.17 bars
+  export: archive_output-2026-12-20T02-01-15.json
+  left out: The Herta on MOC n2 (downed allies on this node)
+  left out: Anaxa on MOC n2 (downed allies on this node)
+  left out: Tribbie on MOC n2 (downed allies on this node)
+  left out: Dan Heng • Permansor Terrae on MOC n2 (downed allies on this node)
+  left out: Trailblazer on MOC n3 (an empty relic slot)
+  wearers: 31 (MOC 7, PF 12, AS 12); sets the sim can run: 23 relic, 16 planar; not modelled (no bonus priced): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
+
+Set tables: 2709 relabels over 31 wearers x ~18 sims (node settings x HP scales) = ~49665 sims (cached ones are not repeated)
+Monte Carlo: 32 domains x 200 trials x up to 706 drops (8 weeks); finalists: 3 plans x 3 trials
+  47943 sims in 1857 s
+  table entries: 638 significant, 1514 within noise (0), 557 not allowed (SPD-lowering / turn order / error)
+  drops drawn and valued in 8.5 s
+  Monte Carlo in 167.7 s
+  finalists: 203 end builds, 3717 sims in 191 s
+
+# Farm plans 2026-12-24 (PROTOTYPE: to be compared with the farm check before it replaces it)
+
+Made by `node dist/optimize.js --farm-plans ../../.work/scripts/farmplans/starward-moc-1037-12.json,../../.work/scripts/farmplans/starward-pf-2028-4.json,../../.work/scripts/farmplans/starward-as-3023-4.json --out runs/farm-plans-2026-12-24` (framework/optimizer/farmplans.ts; method in its header and farmplans-model.ts). Export: `archive_output-2026-12-20T02-01-15.json`. 200 trials per plan; drops per week 88 (cavern) / 88 (planar) at 240 TP a day.
+
+**Best plan: farm Path of Elixir Seekers (cavern) for 4 weeks: +49.81 +- 0.13 bars (model price).** Next cavern: Path of the Secret Actor +49.47 (difference +0.35 +- 0.03, paired: clear). Best planar: Unceasing Strife +41.36 (difference +8.45 +- 0.14: clear). Mostly from Rin Tohsaka MOC n1 +44.74 (stats +44.40, set +0.35); Rin Tohsaka AS n2 +0.80 (stats +0.80, set +0.00); Archer AS n2 +0.73 (stats +0.73, set +0.00).
+
+Wrote runs/farm-plans-2026-12-24.md, runs/farm-plans-2026-12-24.json, runs/farm-plans-2026-12-24.log (37.3 min)

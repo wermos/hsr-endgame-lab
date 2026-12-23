@@ -217,8 +217,9 @@ node dist/optimize.js --starward pf-2028-4 --no-optimize                        
 node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
 node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
 node dist/optimize.js --farm runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-<date>.md/.json
+node dist/optimize.js --farm-plans runs/starward-moc-1037-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-plans-<date>.md/.json/.log (prototype; replaces --farm)
 node dist/optimize.js --set-ceiling all   # (or Pearl,Archer) the three Starward runs by default -> runs/set-ceiling-<date>.md/.json/.log
-node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts policy-variants.test.ts setceiling-plan.test.ts downrisk.test.ts
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts farmplans-model.test.ts policy-variants.test.ts setceiling-plan.test.ts downrisk.test.ts
 ```
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.
@@ -292,6 +293,25 @@ beyond 2 standard errors; pure maths in `farm-plan.ts`), recomputed at planar 2.
 `--domains cavern-1211,planar-1012` (or `--kind`) runs a part; every run prints the full run's size, `--plan-only` stops there.
 The value is the first drop's against the current builds; levelling cost, multi-drop set bonuses and bonuses made with owned but
 unworn pieces are not counted (the set ceiling below covers them); nodes with downed allies are not valued (named in the verdict).
+
+**Farm plans (`--farm-plans`, `optimizer/farmplans.ts`; prototype 2026-12-24, to replace `--farm`):** what "farm domain X for N
+weeks" is worth, for every cavern and planar domain at 1-12 weeks (`--weeks 1,2,3,4,6,8,9,10,11,12`, `--horizon 12` for the
+verdict), and every split "a cavern for x weeks, then a planar domain for the rest" (caverns drop only relic slots and planar
+domains only planar slots, so a split is the sum of its two parts; `farmplans-model.ts` `splitPlans`). Reports name each domain with
+its sets. A longer horizon costs only Monte Carlo time (the relabels and probes do not grow). Per wearer
+(a fielded member in one mode): set tables measured by relabel (the set ceiling's lens 1: every modelled relic set as a 4-piece,
+a 2-piece and a 2+2 with each worn set; "no bonus"; every planar pair; noise rule two-sided; SPD-lowering or turn-order-breaking
+relabels not allowed) and stats priced by the engine's sim-measured proxy, with the SPD floor. A Monte Carlo (`--trials 200`)
+draws each plan's drops week by week (one stream per kind, shared by its domains), keeps each wearer's best farmed pieces per slot
+and set, and finds the best end build per wearer at each checkpoint (a farmed piece serves one wearer per mode; Archer's flat SPD
+gain stays below his headroom under Sparkle, the engine's turn order). Calibration (user 2026-12-24): a first pass (`--calib-trials
+40`) whose end builds at each wearer's median / 75th / 90th percentile / largest modelled gain are simulated; each wearer's model gain
+is scaled by sim / model, clipped to [0, 1] (the linear proxy reads breakpoint steps as slopes; refused builds count 0 and their
+reasons are listed; a farmed piece that would make a 2nd piece of a set NouSR has no module for gets a distinct unmodelled set id
+for the sim, the same no-bonus build the model prices). Then the full pass, and the `--finalists 3` best plans' 25th / 50th / 75th percentile trials simulated build
+by build (calibrated model vs sim). Pure model: `farmplans-model.ts`; design, run 1's failure and limits:
+`optimizer/farmplans-design-2026-12.md`. About 48,000 relabel sims (31 min) plus ~3,500 calibration and finalist sims;
+`--tables <earlier .json>` reuses the set tables of a run on the same export (minutes).
 
 **Set ceiling (`--set-ceiling <character|all>`, `optimizer/setceiling.ts`):** is a character's best relic or planar set one the
 account never farmed? Two lenses per character x mode node where the Starward runs field it. (1) Relabel: the character keeps its

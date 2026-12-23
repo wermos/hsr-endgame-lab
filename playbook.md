@@ -110,4 +110,11 @@ From the 2026-12-17 runs (`framework/optimizer/runs/upgrade-2026-12-17.md`).
 These values use each mode's current roster where Starward's pick doesn't beat it by more than the error bars. MoC Node 2's team
 (The Herta / Anaxa / Tribbie / Hyacine) is not valued because it goes down on current builds.
 
-**Farming:** not rerun (your call, 2026-12-17). The last farm check is from 2026-12-12.
+**Farming** (new plan-based check, 2026-12-24 export; `framework/optimizer/runs/farm-plans-2026-12-24.md`):
+
+- **Farm planar domains.** Which one barely matters: all are worth +0.86 to +0.89 bars over 12 weeks, from better Planar Sphere
+  and Link Rope stats, mostly for Archer on MoC Node 1.
+- **Tiebreak:** Unceasing Strife (Bone Collection's Serene Demesne / Giant Tree of Rapt Brooding) or Fruit of Evil (Rutilant Arena /
+  Broken Keel) come out on top, by a margin inside the error.
+- **Optional cavern start:** Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for the first 3 weeks adds
+  about +0.03. No other cavern is worth more than +0.12 over 12 weeks.
