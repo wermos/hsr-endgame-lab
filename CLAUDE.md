@@ -50,7 +50,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   22,000 -> 24,080, Archer / Rin / Sparkle / RMC -2.2% damage (MoC 1036 n1 still C1); every anchor inside its bar.
 - Optimizer chain 2026-12-17 (ledger 209; farm skipped by the user): Recon best Tribbie 120 boxes 0.97 +- 0.15 bars (Hyacine / Sunday /
   The Herta ~0.72); nothing clearly worth levelling (best 28100, E[gain] 0.03 bars). Resets at 04:00 CST = 01:30 IST.
-- Engine: NouSR fed7df3 (2026-12-23; ledger 226): adds Make the World Clamor (21013); no stored result moved. Before that: NouSR 3fabff3 (2026-12-20; ledger 224, user): the Concordant Truce at the stage's level (85; PF-T2 settled by rec-0151's 21
+- Engine: NouSR bd63626 (2026-12-23; ledger 227): adds Passkey (20013), Memories of the Past (21004), Meshing Cogs (20012); no stored
+  result moved; none beats the cone it would replace. Before that: NouSR fed7df3 (ledger 226): Make the World Clamor (21013). Before that: NouSR 3fabff3 (2026-12-20; ledger 224, user): the Concordant Truce at the stage's level (85; PF-T2 settled by rec-0151's 21
   hits to the unit), cut by an unbroken Safeguard (x0.4) and raised by a broken one (+0.5) and by Juvenile Sting's Entomon Eulogy layers
   (now also on PF Node 2's Sting 8022010); SFG1 settled by data (a DMG reduction). The Moonlit Pegasus has no DMG-taken passive (data).
   PF stored results moved (Node 2 down: Heartbreakers x0.4); PF 2028 is banked, no decision moved. Suite 3,883 green.
@@ -89,7 +90,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   cycle early, wave-1 anchor KNOWN-FAIL; causes decoded in ledger 142). In-flight: `.work/STATUS.md`.
 - Kits: 28 character kits registered (reviewed-current / reviewed-stale / upstream-only counts: kit-status.md; 5 went stale on
   2026-12-08 through the re-review fixes) and
-  66 light cone / relic modules (Make the World Clamor 21013 added 2026-12-23, ledger 226); which commit each review covered, what changed since, open checks and anchors:
+  69 light cone / relic modules (Make the World Clamor 21013, ledger 226; Passkey 20013, Memories of the Past 21004, Meshing Cogs 20012,
+  ledger 227; all 2026-12-23); which commit each review covered, what changed since, open checks and anchors:
   `framework/validation/kit-status.md` (S5). Elation path: `src/battle/elation.ts`, `docs/elation.md`, `elation-checklist.md`.
 - Anchors (error bars in `framework/optimizer/objective.ts`): AS n1 Elation +-5% (sim ~3,766 vs game 3,747); AS n2 archer_hyacine
   +-10% (-8.0% with the recording's targeting and survival play, ledger 106 / 214; The Herta team rec-0041 -4.7% on caf3d91, ledger 220); AS n3 Phainon team +-5%

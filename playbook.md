@@ -28,10 +28,11 @@ still no full stars the sim trusts.
 | Node | Team | Settings and play | Cycles Used | Chance per attempt | P(down) |
 |---|---|---|---|---|---|
 | 1 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | Pick **Archer** as Nemesis; the MoC 1036 Node 1 video play (below) | 1 | 52% within 1, 96% within 2 | 0% |
-| 2 | Phainon / Dan Heng PT / Sunday / **Bronya** | Dan Heng PT's Technique Bondmate: Phainon; Phainon first in the line-up | 14 | (not drawn) | 0% |
+| 2 | Phainon / Dan Heng PT / Sunday / **Bronya** | Dan Heng PT's Technique Bondmate: Phainon; Phainon first in the line-up | 14 | clears in 50% (median 19 when it does; none within 14) | 0% at expected value |
 | 3 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | Pearl's Technique on Silver Wolf LV.999 | 2 | 94.5% within 2 | 0% |
 
-Bronya now beats Ruan Mei on Node 2 (14 with nobody down vs 15 with downs). **Why not the sim's 10:** Starward's expected-value pick
+Bronya now beats Ruan Mei on Node 2 (14 with nobody down vs 15 with downs). Node 2's 14 is the expected-value run, its best case: with
+crits, enemy targets and Imprisonment drawn, half of 200 attempts fail and the rest take 15-24 (ledger 227); plan on retries. **Why not the sim's 10:** Starward's expected-value pick
 (Archer / Rin / Sparkle / Robin, The Herta / Anaxa / Tribbie / Dan Heng PT, Elation with the Trailblazer (Elation): 2 + 5 + 3 with
 relic moves) clears Node 2 within 7 in only 6.5% of 200 drawn attempts, and Node 1 downs someone in 67%. On your current gear
 Herta (4-star) / The Herta / Tribbie / Dan Heng PT clears Node 2 in 9 at expected value (one down) but in none of 200 drawn
