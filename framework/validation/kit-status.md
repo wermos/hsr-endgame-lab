@@ -21,7 +21,7 @@ brief `briefs/2026-12-08-kit-rereviews.md`). Every cell was checked against the 
 | unknown | (Equipment only.) Written upstream with a kit; the records do not say whether the module itself was reviewed. |
 
 **Counts.** Character kits (28): reviewed-current 13, reviewed-stale 9, upstream-only 6, triaged only 0, none 0. Light cone / relic
-set modules (67): reviewed-current 26, reviewed-stale 7, upstream-only 14, none 7, unknown 13.
+set modules (68): reviewed-current 27, reviewed-stale 7, upstream-only 14, none 7, unknown 13.
 
 ## How the columns were filled
 
@@ -169,6 +169,7 @@ Module files are in `tools/nousr/src/equipment/`. Three registered sets have no 
 | In the Name of the World (light cone 23004) | `inTheNameOfTheWorld.ts` | 30dbec2 (upstream) | unknown | none | 0 notes | unknown |
 | Pioneer Diver of Dead Waters (set 117) | `pioneerDiverOfDeadWaters.ts` | 7924c08 (upstream) | unknown | 30dbec2 (upstream) | 3 notes | unknown |
 | Eternal Calculus (light cone 24004) | `eternalCalculus.ts` | 44af281 (upstream) | unknown | 30dbec2 (upstream); 3898aca (4 code lines, fork) | 2 notes | unknown |
+| Make the World Clamor (light cone 21013) | `makeTheWorldClamor.ts` | fed7df3 (fork, 2026-12-23) | 2026-12-23 `review-lc-21013.md` (independent, K5; on the working tree that became fed7df3; findings resolved in it) | none | 0 notes (the energy scaling settled by data) | reviewed-current |
 | Today Is Another Peaceful Day (light cone 21034) | `todayIsAnotherPeacefulDay.ts` | 44af281 (upstream) | unknown | none | 0 notes | unknown |
 | Texture of Memories (light cone 24002) | `textureOfMemories.ts` | 30dbec2 (upstream) | unknown | 3898aca (10 code lines, fork) | 2 notes | unknown |
 | Memory's Curtain Never Falls (light cone 24005) | `memorysCurtainNeverFalls.ts` | 4ff33e1 (upstream) | unknown | none | 2 notes | unknown |
