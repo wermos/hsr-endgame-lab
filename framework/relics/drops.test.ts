@@ -7,8 +7,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
   FOUR_LINE_CHANCE, MAIN_ODDS, SLOTS, SUB_WEIGHT, domainOfSet, drawDomainDrop, drawSetDrop, drawStratumDrop, dropStrata, loadDomains, withFeetSpd,
-  randomRelic, rng, setShares,
+  randomRelic, rng, seedOf, setShares,
 } from './drops.ts'
+
+test('seedOf: deterministic 32-bit, differs between strata', () => {
+  assert.equal(seedOf('Body|CRIT DMG'), seedOf('Body|CRIT DMG'))
+  assert.notEqual(seedOf('Body|CRIT DMG'), seedOf('Body|CRIT Rate'))
+  const x = seedOf('x'); assert.ok(Number.isInteger(x) && x >= 0 && x < 2 ** 32)
+})
 
 const HSR = resolve(import.meta.dirname, '../..')
 const domains = loadDomains()

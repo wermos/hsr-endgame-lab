@@ -137,7 +137,7 @@ above 0; otherwise "NOT recommended ... keep that team's current relics" (run JS
 the clear scores 0 without its seeds; with early stopping a build is dropped at a quarter look once even its z = 3.0 upper-bound
 chance could not beat the search's bar (`cannotReach`).
 **Chance-priced banked nodes (value engine, user 2026-12-12; `optimizer/chance-banked-design-2026-12.md`, `value-rules.ts`):** in
-`--recon` / `--upgrade` / `--farm` / `--set-ceiling`, a MoC node that the Starward run JSON lists as banked (`banked`) and whose EV
+`--recon` / `--upgrade` / `--farm-plans` / `--set-ceiling`, a MoC node that the Starward run JSON lists as banked (`banked`) and whose EV
 baseline at enemy HP x1 downs allies is valued by its clear chance instead of being left NOT VALUED (F-09; every other downed node
 still is, and every other node keeps its EV price, byte-identical). The node's banked setting is played (no other setting) on
 `--chance-seeds` (200) seeded runs at the stage's own HP from `--chance-seed` (1), drawing what the setting check draws (enemy targets,
@@ -162,7 +162,7 @@ differently per node. A variant is a named list of edits to the team's scenario 
 `match` (unit + use, plus any other field or `nth`; a missing or ambiguous match is an error). `teams` lists which variants each
 team searches; `base` (the scenario as is) always comes first. They multiply the node's settings like kit options (label part
 `policy=<name>`), go through the setting check, the relic search and the joint step, and the run JSON keeps their edits
-(`policyVariants`) so `--upgrade` / `--recon` / `--farm` re-read them. The edits are part of the sim-cache key; base adds no
+(`policyVariants`) so `--upgrade` / `--recon` / `--farm-plans` re-read them. The edits are part of the sim-cache key; base adds no
 override, so editing the variants file keeps base entries valid (a rebuilt bundle starts a new cache file anyway). A variant replaces
 the default (the scenario's own kit options, base policy) only when it passes the setting check by chance, in step 0 and again on
 the optimized builds (review PV-1); a policy condition can count a member's Ultimates in the current wave
@@ -185,7 +185,7 @@ JSON keeps them under `policyVariants.<team>.base` and the value engine re-appli
 setting axis searched ONLY on such stages: one setting per member of the team (label part `nemesis=<member key>`, last in the
 label), the default (`isDefault`) the first member = today's rule (the first standing character; NouSR H37-1). It multiplies the
 node's settings like kit options and goes through everything they do: the setting check by chance, the chance search, the joint
-step, the run JSON (`settings[].picks`; `parseSettingLabel` reads a label back for `--upgrade` / `--recon` / `--farm`), and the
+step, the run JSON (`settings[].picks`; `parseSettingLabel` reads a label back for `--upgrade` / `--recon` / `--farm-plans`), and the
 "player pick ... searched" header line. Applied through the scenario override `picks` (sim.ts) -> NouSR `teams[].picks`. A
 `--banked team@node:setting` without a `nemesis=` part on such a node means the default pick (printed as a note). A picked member
 who is downed or off the field at a Gene Duplication start (e.g. during Phainon's Transcendence) is replaced by the default rule
@@ -216,10 +216,9 @@ node dist/optimize.js --starward moc-1036-12 --json runs/starward-moc-1036-12.js
 node dist/optimize.js --starward pf-2028-4 --no-optimize                                # current builds only (seconds)
 node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
 node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
-node dist/optimize.js --farm runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-<date>.md/.json
-node dist/optimize.js --farm-plans runs/starward-moc-1037-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-plans-<date>.md/.json/.log (prototype; replaces --farm)
+node dist/optimize.js --farm-plans runs/starward-moc-1037-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-plans-<date>.md/.json/.log
 node dist/optimize.js --set-ceiling all   # (or Pearl,Archer) the three Starward runs by default -> runs/set-ceiling-<date>.md/.json/.log
-node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farm-plan.test.ts farmplans-model.test.ts policy-variants.test.ts setceiling-plan.test.ts downrisk.test.ts
+node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farmplans-model.test.ts policy-variants.test.ts setceiling-plan.test.ts downrisk.test.ts
 ```
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.
@@ -232,7 +231,7 @@ with e uniform over the PF error bar. Defaults: `expected` for `--starward` (thi
 (default for `--starward`); `av` = plain AV to clear per node, summed (objective.ts `plainAvCost`: no cycle, over-limit or downed
 penalties; a node not cleared keeps its not-cleared penalty), the default for `--upgrade` / `--recon`.
 
-**Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade`, `--recon` and `--farm`: per mode the roster the Starward run
+**Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade`, `--recon`, `--farm-plans` and `--set-ceiling`: per mode the roster the Starward run
 recommends (else the current one; the run's `--eidolon` / `--targeting` / `--stage-cycles` re-applied from its provenance, runs made
 with `--hp-scale` / `--candidates` refused: review PV-6), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
 proxy screen, set-keeping first), each team simulated at every enemy-HP scale (0.96..1.04, as the benefit check), value =
@@ -275,26 +274,7 @@ taken as levelled and the others are re-valued against that build. Rows whose +1
 scales sims per relic (printed first; 25,185 sims / 45 min for the defaults on 14 workers). `--self-test` checks the engine's
 zero point (a copy of each worn Head put back must change nothing). Recon on the engine: 13,025 sims / 29 min (12 samples x 60 box kinds).
 
-**Farm check (`--farm`, `optimizer/farm.ts`):** which Cavern of Corrosion and which Planar Ornament Extraction gives the most
-value per Trailblaze Power, and "cavern or planar today?". A drop is valued exactly as a Relic Recon box (the value engine: the
-drop at +15, best placement across the three modes' rosters, every HP scale, noise rule, error-bar units summed over modes).
-Value per run = `FIVE_STARS_PER_RUN` x E[value of one drop]; per 40 TP from the domain's TP cost (`relics/domains.json`). The
-expectation is stratified over (slot, main stat) (`relics/drops.ts` `dropStrata` / `drawStratumDrop`; drop model and its
-guesses FD1-FD5 there), `--samples 8` draws per stratum, the domain's two sets combined per draw (they are valued on the same lines,
-review FA-1), with the stratified standard error; a stratum whose draws are all 0 gets a variance floor (Laplace, the largest value
-seen in its slot) and the table shows how much such strata may hide (FA-2); `--extra-samples N` adds N draw indexes by Neyman
-allocation. `--placements 2` per mode (FA-3). No screen: sets no fielded member wears are one "unworn" class per kind (one piece of
-such a set cannot make a bonus, so they are interchangeable; `--check-unworn 2` re-values drops with a second unworn set and requires
-identical results, else the verdict is INVALID), and every set is valued on the same drawn lines per slot and main stat (common
-random numbers; `--seed-salt` draws fresh ones, e.g. for the two winners against the winner's curse). Output: ranked table per 40 TP
-and per run, P(a drop helps), where the value comes from (character, mode, slot), the top strata, and the verdict (a winner only
-beyond 2 standard errors; pure maths in `farm-plan.ts`), recomputed at planar 2.0 / 2.2 five-stars per run and Feet SPD 10% / 14%
-("robust to FD1 / FD5" or "DEPENDS"), with the noise rule's expected false-positive rate and observed significant-loss share.
-`--domains cavern-1211,planar-1012` (or `--kind`) runs a part; every run prints the full run's size, `--plan-only` stops there.
-The value is the first drop's against the current builds; levelling cost, multi-drop set bonuses and bonuses made with owned but
-unworn pieces are not counted (the set ceiling below covers them); nodes with downed allies are not valued (named in the verdict).
-
-**Farm plans (`--farm-plans`, `optimizer/farmplans.ts`; prototype 2026-12-24, to replace `--farm`):** what "farm domain X for N
+**Farm plans (`--farm-plans`, `optimizer/farmplans.ts`; 2026-12-24, the farm check):** what "farm domain X for N
 weeks" is worth, for every cavern and planar domain at 1-12 weeks (`--weeks 1,2,3,4,6,8,9,10,11,12`, `--horizon 12` for the
 verdict), and every split "a cavern for x weeks, then a planar domain for the rest" (caverns drop only relic slots and planar
 domains only planar slots, so a split is the sum of its two parts; `farmplans-model.ts` `splitPlans`). Reports name each domain with
@@ -311,7 +291,8 @@ reasons are listed; a farmed piece that would make a 2nd piece of a set NouSR ha
 for the sim, the same no-bonus build the model prices). Then the full pass, and the `--finalists 3` best plans' 25th / 50th / 75th percentile trials simulated build
 by build (calibrated model vs sim). Pure model: `farmplans-model.ts`; design, run 1's failure and limits:
 `optimizer/farmplans-design-2026-12.md`. About 48,000 relabel sims (31 min) plus ~3,500 calibration and finalist sims;
-`--tables <earlier .json>` reuses the set tables of a run on the same export (minutes).
+`--tables <earlier .json>` reuses the set tables of a run on the same export (minutes). It replaced the one-drop farm check
+`--farm` (farm.ts, retired by the user on 2026-12-24 after the two were compared: design note "Run 4"; code in git history).
 
 **Set ceiling (`--set-ceiling <character|all>`, `optimizer/setceiling.ts`):** is a character's best relic or planar set one the
 account never farmed? Two lenses per character x mode node where the Starward runs field it. (1) Relabel: the character keeps its

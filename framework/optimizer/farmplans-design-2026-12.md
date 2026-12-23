@@ -1,7 +1,8 @@
 # Farm plans: design (2026-12-24)
 
 The user asked (2026-12-24) for a better way to choose what to farm, and approved this plan: build a prototype, then make it the
-main farm check and retire `--farm` (farm.ts) once the two are compared.
+main farm check and retire `--farm` (farm.ts) once the two are compared. Compared on 2026-12-24 (run 4 below); the user retired
+`--farm` the same day (its code is in git history before that commit).
 
 ## Why the old check falls short
 

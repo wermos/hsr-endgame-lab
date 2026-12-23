@@ -1,5 +1,5 @@
 /**
- * Farm plans (prototype, 2026-12-24; to replace `--farm`, farm.ts, once compared): what "farm domain X for N weeks" is worth to the
+ * Farm plans (2026-12-24; the farm check since the old one-drop `--farm` was retired that day, user): what "farm domain X for N weeks" is worth to the
  * account, for every Cavern of Corrosion and Planar Ornament Extraction, at several horizons. Pure model and its rules:
  * farmplans-model.ts (header). Design note: farmplans-design-2026-12.md.
  *
@@ -39,12 +39,11 @@ import { runProvenance, setMocScore, setPfScore, splitKey } from './sim'
 import { spdOrderPairs } from './core'
 import { loadEngine } from './value'
 import { sampleStats } from './value-rules'
-import { seedOf } from './farm-plan'
 import { fillersFor, fourPiece, modelledSets, noBonus, planarPair, relabelPieces, twoPiece, twoPlusTwo, PLANAR2, RELIC4, type SetOption, type SetRef } from './setceiling-plan'
 import {
   calibrationFactor, dropsAfter, meanSe, probeIndexes, splitPlans, type SplitRow, pairKey, planVerdict, quantileTrials, runTrial, type Build, type DropT, type PlanRow, type SetTable, type Vec, type Wearer,
 } from './farmplans-model'
-import { drawDomainDrop, FIVE_STARS_PER_RUN, loadDomains, rng, type Domain } from '../relics/drops'
+import { drawDomainDrop, FIVE_STARS_PER_RUN, loadDomains, rng, seedOf, type Domain } from '../relics/drops'
 import { EQUIPMENT } from '../../tools/nousr/src/equipment'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 

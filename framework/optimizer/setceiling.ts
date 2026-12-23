@@ -1,7 +1,7 @@
 /**
- * Set ceiling: is a character's best relic / planar set one the account never farmed? The optimizer and the farm check only
- * rearrange or add single owned pieces, so a set bonus that needs several new drops (a new 4-piece, a planar pair) is invisible to
- * them (farm.ts "Limits"). This mode shows it, per character x mode node where the Starward runs field the character.
+ * Set ceiling: is a character's best relic / planar set one the account never farmed? The optimizer and the old one-drop farm check
+ * rearranged or added single owned pieces, so a set bonus that needs several new drops (a new 4-piece, a planar pair) was invisible
+ * to them (the farm-plan check, farmplans.ts, now prices sets too). This mode shows it, per character x mode node where the Starward runs field the character.
  *
  *   node dist/optimize.js --set-ceiling <character|all> [--starward-runs runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json]
  *        [--pairs 3] [--top 3] [--draws 2000] [--max-tp 87600] [--no-2p2] [--plan-only] [--workers N] [--scales ...] [--pf-score uncapped] [--moc-score av]
@@ -53,12 +53,11 @@ import { SLOTS } from './search'
 import { runProvenance, setMocScore, setPfScore, splitKey } from './sim'
 import { loadEngine, type PlacementValue } from './value'
 import { sampleStats } from './value-rules'
-import { seedOf } from './farm-plan'
 import {
   assignments22, beats, countedIn, currentOption, expectedTp, fillersFor, fourPiece, modelledSets, noBonus, ownedChoice, perKiloTp, planarPair, qOf, relabelPieces,
   PLANAR2, RELIC4, setVerdict, topPairs, totalUnits, twoPiece, worthAny, type Candidate, type ModeScore, type Need, type OptionKind, type OwnedPiece, type SetOption, type SetRef, type Verdict,
 } from './setceiling-plan'
-import { domainOfSet, drawStratumDrop, FIVE_STARS_PER_RUN, loadDomains, MAIN_ODDS, rng, type Domain } from '../relics/drops'
+import { domainOfSet, drawStratumDrop, FIVE_STARS_PER_RUN, loadDomains, MAIN_ODDS, rng, seedOf, type Domain } from '../relics/drops'
 import { relicLine, type DisplayRelic } from '../relics/display'
 import { EQUIPMENT } from '../../tools/nousr/src/equipment'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'

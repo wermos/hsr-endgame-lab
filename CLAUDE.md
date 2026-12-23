@@ -214,8 +214,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   (`optimize.js --recon`, `framework/optimizer/runs/recon-*`) for a future Recon; nothing to run now.
 - Farm check by plans (2026-12-24, user: "get this new one up and running as our main driver and then sunset the old one"; ledger 228):
   `optimize.js --farm-plans` prices "farm X for N weeks" (and a cavern then a planar domain) over a 12-week horizon (user: endgame, farming
-  3 months for an upgrade is fine), calibrated per wearer against the sim (user), reports naming each domain's sets (user). `--farm` stays
-  until the user retires it. Run 4: any planar domain for 12 weeks +0.86..0.89 bars, Path of Possession 3 weeks first +0.92 (Archer MoC n1).
+  3 months for an upgrade is fine), calibrated per wearer against the sim (user), reports naming each domain's sets (user). The old one-drop
+  `--farm` (farm.ts) retired the same day (user, after the comparison; code in git history). Run 4: any planar domain for 12 weeks +0.86..0.89 bars, Path of Possession 3 weeks first +0.92 (Archer MoC n1).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

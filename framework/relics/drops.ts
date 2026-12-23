@@ -10,7 +10,7 @@
  * A drawn relic is returned at +15: 4 lines, 5 upgrades (a 4-liner) or 4 upgrades after its 4th line (a 3-liner), roll
  * tiers uniform low/mid/high, upgrades uniform over the 4 lines (outcomes.ts, checked on the account's relics).
  *
- * API for a farm check (`r` = a seeded rng from `rng(seed)`):
+ * API for the farm-plan and set-ceiling checks (`r` = a seeded rng from `rng(seed)`):
  *   loadDomains()                         every domain of domains.json
  *   domainOfSet(domains, setIdOrName)     the domain that drops a set
  *   setShares(domain), slotShares(domain) the per-set / per-slot split of a domain's drops (each sums to 1)
@@ -76,6 +76,16 @@ export function blockedSub(slot: string, main: string): string | undefined {
   const m: Record<string, string> = { HP: 'HP_', ATK: 'ATK_', DEF: 'DEF_', SPD: 'SPD', 'CRIT Rate': 'CRIT Rate_', 'CRIT DMG': 'CRIT DMG_',
     'Effect Hit Rate': 'Effect Hit Rate_', 'Break Effect': 'Break Effect_' }
   return m[main]
+}
+
+/**
+ * A 32-bit seed from a string (FNV-1a). The farm-plan and set-ceiling checks seed draws by a key (slot and main stat, or domain and
+ * trial), so every set is valued on the same drawn lines (common random numbers) and no draw depends on which domains a run selects.
+ */
+export function seedOf(s: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) }
+  return h >>> 0
 }
 
 /** Seeded uniform [0, 1) generator (mulberry32). */
