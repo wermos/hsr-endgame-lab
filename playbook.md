@@ -117,5 +117,9 @@ These values use each mode's current roster where Starward's pick doesn't beat i
 - **Which planar domain barely matters.** The value is Planar Sphere and Link Rope stats for Archer, mostly on MoC Node 1. For
   him a better piece has CRIT DMG, CRIT Rate, then ATK% lines.
 - **What Possession is for:**
-  - a better Ever-Glorious Magical Girl Head for Silver Wolf LV.999 (MoC Node 3): at least 7 SPD, plus CRIT DMG / CRIT Rate;
-  - a better Diviner of Distant Reach Hands for Sparkle (PF Node 2): more than 7 SPD, or 7 SPD plus CRIT DMG.
+  - a better Ever-Glorious Magical Girl Head for Silver Wolf LV.999 (MoC Node 3): at least 7.2 SPD (her Head's), plus CRIT Rate
+    or CRIT DMG rolls (worth the same per roll in the sim; it takes 2-3 extra rolls to show);
+  - a Diviner of Distant Reach Hands that takes Sparkle (PF Node 2) past a step between 168.65 and 169.65 SPD (she has 166.65;
+    170 on the character screen is safely past it). Her Hands has 7.5 SPD, so the new one needs about 10-10.5 (four or five SPD
+    rolls). Short of the step it does nothing; CRIT DMG does not show. This step belongs to
+    today's PF Node 2 stage (`framework/optimizer/runs/statsweep-2026-12-24.md`), so it may not carry to the next Pure Fiction.

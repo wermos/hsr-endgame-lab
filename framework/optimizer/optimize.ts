@@ -7,6 +7,7 @@
  *   Starward:  node dist/optimize.js --starward moc-1036-12 [--current elation,herta_anaxa,archer_fuxuan] [--top 3]   (starward.ts)
  *   Upgrade:   node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   (upgrade.ts)
  *   Recon:     node dist/optimize.js --recon <same files>   (recon.ts)
+ *   Stat sweep: node dist/optimize.js --stat-sweep <same files> --who "Sparkle@pf" --slot Hands --sweep "SPD:-3,0,3"   (statsweep.ts)
  *   Farm plans: node dist/optimize.js --farm-plans <same files>   (farmplans.ts: "farm X for N weeks"; replaced --farm 2026-12-24)
  *   Set ceiling: node dist/optimize.js --set-ceiling <character|all> [--starward-runs <same files>]   (setceiling.ts: is the best set one never farmed?)
  *   Options:   [--objective damage|av] [--stage <id>] [--targeting highest-hp|lowest-hp-first|lowest-max-hp-first]
@@ -37,6 +38,7 @@ import { evaluateTeams, makeRosterEvaluator, runProvenance, SimPool, splitKey, w
 import { starward } from './starward'
 import { recon } from './recon'
 import { farmPlans } from './farmplans'
+import { statSweep } from './statsweep'
 import { upgrade } from './upgrade'
 import { DEFAULT_STARWARD_RUNS, setCeiling } from './setceiling'
 
@@ -57,6 +59,7 @@ async function main(): Promise<void> {
   if (arg('recon')) { await recon(new URL(import.meta.url), arg('recon')!.split(',').map(s => s.trim())); return }
   if (arg('set-ceiling')) { await setCeiling(new URL(import.meta.url), arg('set-ceiling')!, (arg('starward-runs')?.split(',') ?? DEFAULT_STARWARD_RUNS).map(s => s.trim())); return }
   if (process.argv.includes('--farm')) throw new Error('--farm was retired on 2026-12-24 (user): use --farm-plans (farmplans.ts)')
+  if (arg('stat-sweep')) { await statSweep(new URL(import.meta.url), arg('stat-sweep')!.split(',').map(s => s.trim())); return }
   if (arg('farm-plans')) { await farmPlans(new URL(import.meta.url), arg('farm-plans')!.split(',').map(s => s.trim())); return }
   if (arg('compare')) {
     await compareRosters(arg('compare')!.split(';').map(r => r.split(',').map(s => parseRef(s.trim(), ov))))

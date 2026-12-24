@@ -274,6 +274,10 @@ taken as levelled and the others are re-valued against that build. Rows whose +1
 scales sims per relic (printed first; 25,185 sims / 45 min for the defaults on 14 workers). `--self-test` checks the engine's
 zero point (a copy of each worn Head put back must change nothing). Recon on the engine: 13,025 sims / 29 min (12 samples x 60 box kinds).
 
+**Stat sweep (`--stat-sweep <runs> --who "<character>[@mode]" --slot <slot> --sweep "<line>:<adds>|..."`, `optimizer/statsweep.ts`):**
+one wearer's sim result as one substat line of one worn piece changes (value engine, every HP scale, mean +- SE): the curve behind a
+proxy weight, which a finite difference reads as a slope (Sparkle's PF Node 2 SPD is a step at ~169.7, `runs/statsweep-2026-12-24.md`).
+
 **Farm plans (`--farm-plans`, `optimizer/farmplans.ts`; 2026-12-24, the farm check):** what "farm domain X for N
 weeks" is worth, for every cavern and planar domain at 1-12 weeks (`--weeks 1,2,3,4,6,8,9,10,11,12`, `--horizon 12` for the
 verdict), and every split "a cavern for x weeks, then a planar domain for the rest" (caverns drop only relic slots and planar
