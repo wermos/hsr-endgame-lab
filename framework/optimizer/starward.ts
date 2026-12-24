@@ -979,7 +979,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const jc = jointChances?.slice(joint.indexOf(j) * NODES, (joint.indexOf(j) + 1) * NODES)
       if (jc) console.log(`  chance per attempt, recommended build (not priced; ${mcTask.seeds} seeds, crits and targets drawn): ${jc.map((x, n) => `n${n + 1} ${nodeChanceText(x)}`).join(' | ')}`)
       if (j.merged.lost.length) console.log(`  relic conflicts resolved at the joint start: ${j.merged.lost.map(l => `${rosterLabel(l.member)} ${l.slot} wanted ${l.wanted}, got ${l.got}`).join('; ')}`)
-      console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes)${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
+      console.log(`  search: ${r.safe.evaluations} builds (${r.safe.stoppedBy}, ${r.safe.passes} passes${r.safe.emptySlotEvaluations ? `; ${r.safe.emptySlotEvaluations} of them every free piece in an empty slot, outside the budget` : ''})${r.free ? `, phase B ${r.free.evaluations} builds (${r.free.stoppedBy})` : ''}`)
       const g = gates.get(joint.indexOf(j))
       if (g) { console.log(''); printGate(g) }
       console.log('\nMoves of the joint search from the merged start (gain = relative change in the roster objective):')
@@ -1002,7 +1002,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         teams: a.teams, nodes: idxs.map(i => tag(i)), settings: idxs.map(i => settingOfEntry[i]), policies: idxs.map(i => policyText(i) || null),
         totals: { current: tb, merged: tm, recommended: ts, withSpdLowering: tf },
         // Review F-11: a search that stopped on its budget has not converged; the build is the best found, not the optimum.
-        search: { stoppedBy: r.safe.stoppedBy, evaluations: r.safe.evaluations, passes: r.safe.passes, converged: r.safe.stoppedBy === 'converged', ...(r.free && { phaseB: { stoppedBy: r.free.stoppedBy, evaluations: r.free.evaluations } }) },
+        search: { stoppedBy: r.safe.stoppedBy, evaluations: r.safe.evaluations, emptySlotEvaluations: r.safe.emptySlotEvaluations, passes: r.safe.passes, converged: r.safe.stoppedBy === 'converged', ...(r.free && { phaseB: { stoppedBy: r.free.stoppedBy, evaluations: r.free.evaluations } }) },
         ranges: { current: rosterRange(mode, a.teams, nodesOf(orig).map(spec.perNode)), recommended: rosterRange(mode, a.teams, nodesOf(r.safe.best).map(spec.perNode)) },
         verdict: v, changedTeams,
         stages: { current: idxs.map(i => jj.teamEval(orig, i)?.stages?.[0]), recommended: idxs.map(i => jj.teamEval(r.safe.best, i)?.stages?.[0]), withSpdLowering: r.free ? idxs.map(i => jj.teamEval(r.free!.best, i)?.stages?.[0]) : undefined },

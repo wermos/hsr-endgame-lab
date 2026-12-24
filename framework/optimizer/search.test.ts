@@ -176,6 +176,35 @@ test('budget: stops and reports it', async () => {
   assert.ok(r.evaluations <= 5)
 })
 
+test('an empty slot tries every free piece: one the proxy ranks last is still found (ledger 232)', async () => {
+  const inv = inventory()
+  inv.push({ uid: '997', slot: 'Link Rope', set: 'Plain', value: 40 })
+  const { input } = setup(inv, { members: ['b'], proxy: (_m, uid) => (uid === '997' ? -10 : new Map(inv.map(i => [i.uid, i])).get(uid)!.value) })
+  delete input.start.b['Link Rope']
+  const r = await search(input)
+  assert.equal(holderOf(r.best, '997'), 'b')
+  assert.ok(r.moves.some(m => m.description.startsWith('Link Rope: (empty) -> 997')))
+})
+
+test('empty-slot tries are outside the budget and counted apart', async () => {
+  const inv = inventory()
+  const { input } = setup(inv, { members: ['b'], maxEvaluations: 3 })
+  delete input.start.b.Head
+  const r = await search(input)
+  const freeHeads = inv.filter(i => i.slot === 'Head' && i.uid !== input.start.a.Head).length
+  assert.equal(r.emptySlotEvaluations, freeHeads)
+  assert.ok(r.evaluations - r.emptySlotEvaluations <= 3)
+  assert.equal(holderOf(r.best, inv.filter(i => i.slot === 'Head' && i.uid !== input.start.a.Head).sort((x, y) => y.value - x.value)[0].uid), 'b')
+})
+
+test('an empty slot never takes a teammate\'s piece (that would only move the empty slot)', async () => {
+  const inv = inventory()
+  const { input, calls } = setup(inv, { members: ['b', 'a'] })
+  delete input.start.b.Head
+  await search(input)
+  assert.ok(calls.flat().every(b => b.a.Head !== undefined))
+})
+
 test('minGain: moves below the threshold are not taken', async () => {
   const inv = inventory()
   const { input } = setup(inv, { minGain: 0.5 })

@@ -80,6 +80,8 @@ Other fields and `mechanics` become `stage-not-modelled` run warnings. Optional 
 - Search: candidate generation by a cheap per-character proxy (Fribbels kernel via `framework/relics/oracle.ts`),
   then coordinate descent over (member, slot) with the team sim as judge, including set-changing moves (4-pc / 2-pc
   planar swaps); parallel evaluation if needed. Deterministic, seeded. Must report how many sims it ran and the time.
+  An empty slot (the character wears no piece there) tries every free piece, outside the budget (user 2026-12-25, ledger
+  232: the top two by proxy missed Bronya's Link Rope).
 - Tests: the search finds the planted best relic in a small synthetic inventory; mutation-checked.
 
 ## Roster choice and play instructions (user, 2026-12-04)
