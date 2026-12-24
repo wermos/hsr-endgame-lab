@@ -22,9 +22,9 @@ AS as-3023-4 (starward-as-3023-4.json): n1 elation [Demon City's Collapse + pear
     AS n3 herta_dhpt: jitter 15.3 pts; detectable gain 19.4 pts at 5 scales vs the 1% bar 102.7
   MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
   NOT VALUED (downed allies, F-09): MOC n2 herta_dhpt (The Herta, Anaxa, Tribbie, Dan Heng • Permansor Terrae): 1 allies downed at enemy HP x1 on this build
-  baselines: 225 sims in 37 s on 10 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
-  proxy weights (placement screen; mean over the 5 standard HP scales): 2335 probe sims in 196 s
-  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1218 sims in 90 s
+  baselines: 225 sims in 19 s on 10 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2335 probe sims in 108 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 1218 sims in 66 s
     Archer MOC: Genius of Brilliant Stars 4-piece worth -0.27 bars (a gain from breaking that fails the noise rule: priced 0.00), Tengoku@Livestream 2-piece worth 0.04 bars
     Rin Tohsaka MOC: Eagle of Twilight Line 4-piece worth 32.70 bars
     Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 0.13 bars, Diviner of Distant Reach 2-piece worth 0.13 bars
@@ -71,48 +71,22 @@ AS as-3023-4 (starward-as-3023-4.json): n1 elation [Demon City's Collapse + pear
 
 Set tables: 2709 relabels over 31 wearers x ~18 sims (node settings x HP scales) = ~49665 sims (cached ones are not repeated)
 Monte Carlo: 32 domains x 200 trials x up to 1058 drops (12 weeks); finalists: 3 plans x 3 trials
-    set tables: 5708 of ~49665 sims, 1 min
-    set tables: 6419 of ~49665 sims, 2 min
-    set tables: 7343 of ~49665 sims, 3 min
-    set tables: 8022 of ~49665 sims, 4 min
-    set tables: 10384 of ~49665 sims, 5 min
-    set tables: 12838 of ~49665 sims, 6 min
-    set tables: 16363 of ~49665 sims, 7 min
-    set tables: 22140 of ~49665 sims, 8 min
-    set tables: 23512 of ~49665 sims, 9 min
-    set tables: 23943 of ~49665 sims, 10 min
-    set tables: 24376 of ~49665 sims, 11 min
-    set tables: 24770 of ~49665 sims, 12 min
-    set tables: 25145 of ~49665 sims, 13 min
-    set tables: 25414 of ~49665 sims, 14 min
-    set tables: 25772 of ~49665 sims, 15 min
-    set tables: 26276 of ~49665 sims, 16 min
-    set tables: 26717 of ~49665 sims, 17 min
-    set tables: 27072 of ~49665 sims, 18 min
-    set tables: 27424 of ~49665 sims, 19 min
-    set tables: 27790 of ~49665 sims, 20 min
-    set tables: 28143 of ~49665 sims, 21 min
-    set tables: 30340 of ~49665 sims, 22 min
-    set tables: 33586 of ~49665 sims, 23 min
-    set tables: 37571 of ~49665 sims, 24 min
-    set tables: 42553 of ~49665 sims, 25 min
-    set tables: 47729 of ~49665 sims, 26 min
-  47943 sims in 1566 s
+  set tables read from ../../.work/runs-out/fp-run4-tables.json (no relabel simulated)
   table entries: 638 significant, 1576 within noise or current (0), 557 not allowed (SPD lowered 555, turn order 0, other 2)
   most SPD refusals: Sparkle MOC n1 83, Yao Guang MOC n3 36, Pearl MOC n3 36, Hyacine PF n1 36, Sparkle PF n2 83, Yao Guang PF n3 36, Pearl PF n3 36, Yao Guang AS n1 36, Pearl AS n1 36, Sparkle AS n2 83, Hyacine AS n2 36 (leaving a set whose bonus gives SPD lowers SPD)
   SPD room: Archer on MOC n1 may gain < 29.12 flat SPD (turn order)
   SPD room: Archer on PF n2 may gain < 36.62 flat SPD (turn order)
   SPD room: Archer on AS n2 may gain < 36.62 flat SPD (turn order)
-  drops drawn and valued in 5.2 s
-  calibration pass (uncalibrated model, 40 trials): 58.6 s
-  calibration probes: 244 end builds, 4284 sims in 112 s; 80 farmed pieces of unmodelled sets given distinct unmodelled set ids (no bonus, as the model prices them)
-  Monte Carlo (calibrated, 200 trials) in 76.7 s
-  finalists: 60 end builds, 1053 sims in 19 s
+  drops drawn and valued in 10.0 s
+  calibration pass (uncalibrated model, 40 trials): 91.8 s
+  calibration probes: 259 end builds (15 in a second round for wearers with one confirmed probe), 4509 sims in 229 s; 81 farmed pieces of unmodelled sets given distinct unmodelled set ids (no bonus, as the model prices them)
+  Monte Carlo (calibrated, 200 trials) in 123.4 s
+  finalists: 39 end builds, 531 sims in 21 s
 
-# Farm plans 2026-12-24 (PROTOTYPE: to be compared with the farm check before it replaces it)
+# Farm plans 2026-12-24
 
-Made by `node dist/optimize.js --farm-plans ../../.work/scripts/farmplans/starward-moc-1037-12.json,../../.work/scripts/farmplans/starward-pf-2028-4.json,../../.work/scripts/farmplans/starward-as-3023-4.json --out runs/farm-plans-2026-12-24` (framework/optimizer/farmplans.ts; method in its header and farmplans-model.ts). Export: `archive_output-2026-12-24T01-34-35.json`. 200 trials per plan; 88 five-star drops a week at 240 TP a day. Values are bars (error-bar units) summed over the modes, after calibration against the sim.
+Made by `node dist/optimize.js --farm-plans ../../.work/scripts/farmplans/starward-moc-1037-12.json,../../.work/scripts/farmplans/starward-pf-2028-4.json,../../.work/scripts/farmplans/starward-as-3023-4.json --tables ../../.work/runs-out/fp-run4-tables.json --out runs/farm-plans-2026-12-24` (framework/optimizer/farmplans.ts; method in its header and farmplans-model.ts). Export: `archive_output-2026-12-24T01-34-35.json`. 200 trials per plan; 88 five-star drops a week at 240 TP a day. Values are bars (error-bar units) summed over the modes, after calibration against the sim.
 
-**Best plan over 12 weeks: farm Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 3 weeks, then Unceasing Strife (Bone Collection's Serene Demesne / Giant Tree of Rapt Brooding) for 9 weeks: +0.92 +- 0.01 bars.** Next: Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 4 weeks, then Unceasing Strife (Bone Collection's Serene Demesne / Giant Tree of Rapt Brooding) for 8 weeks +0.92 (too close to call: difference +0.00 +- 0.01). Mostly from Archer MOC n1 +0.61; Robin PF n2 +0.10; Archer PF n2 +0.09.
+**Best plan over 12 weeks: farm Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 6 weeks, then Untoppled Walls (Space Sealing Station / Fleet of the Ageless) for 6 weeks: +0.79 +- 0.01 bars.** Next: Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 6 weeks, then Gentle Words (Pan-Cosmic Commercial Enterprise / Celestial Differentiator) for 6 weeks +0.79 (too close to call: difference +0.00 +- 0.01). Mostly from Archer MOC n1 +0.59; Archer PF n2 +0.08; Silver Wolf LV.999 MOC n3 +0.07.
 
-Wrote runs/farm-plans-2026-12-24.md, runs/farm-plans-2026-12-24.json, runs/farm-plans-2026-12-24.log (36.0 min)
+Wrote runs/farm-plans-2026-12-24.md, runs/farm-plans-2026-12-24.json, runs/farm-plans-2026-12-24.log (11.2 min)

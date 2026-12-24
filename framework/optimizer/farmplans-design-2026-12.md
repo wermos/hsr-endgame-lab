@@ -25,7 +25,8 @@ main farm check and retire `--farm` (farm.ts) once the two are compared. Compare
    sets, so within a set the better piece always wins); a farmed piece serves one wearer per mode.
 4. **Calibration against the sim** (user 2026-12-24, after run 1). A first pass with 40 trials per plan; for each wearer and
    kind, its end builds at the median, 75th and 90th percentile and largest modelled gain are simulated. The wearer's modelled gain is then
-   scaled by sim / model, clipped to [0, 1]. Then the full pass with 200 trials.
+   scaled by sim / model, clipped to [0, 1]. A gain the sim confirms (sim > 0) in fewer than 2 probes counts 0; a wearer with
+   exactly one confirmed probe first gets up to 3 more (60th / 80th / 95th percentile). Then the full pass with 200 trials.
 5. **Finalists simulated.** The best plans' 25th / 50th / 75th percentile trials are simulated build by build, to check the
    model's price against the sim.
 
@@ -100,6 +101,21 @@ sims. The Monte Carlo takes about 3 minutes (two passes). `--tables` reuses an e
   0.063 +- 0.044 per run and Within the West Wind at 0.048 +- 0.020, too close to call. Its cavern value comes from Archer's Head
   and Hands breaking his Genius of Brilliant Stars 4-piece, a build the new check's probes sim at a loss (Archer's cavern factor 0).
   Its numbers are one drop's worth and cannot be added over weeks, so the two checks agree only on order of magnitude.
+
+## The calibration leak (2026-12-24, user "go ahead and fix the leak")
+
+A Path of Possession-only rerun credited Rin Tohsaka (MoC Node 1) with +0.33 bars that no finalist sim confirmed. Her model gain was
+182 against 1.33 in the sim, all from one of her four probes. A ratio that small times her inflated model gains still leaves about
+the size of that one probe. Each probe passes the noise rule with ~5% chance when nothing changed, so one positive probe among four
+is ~20% likely by chance alone. Fix: a factor needs at least 2 confirmed probes, and a wearer with exactly one gets a second round
+of probes, so a real gain seen once is checked rather than dropped.
+
+The report now also says what makes a farmed piece better: per wearer who gains in the best plan, the calibrated bars per middle
+substat roll of each line (`rollValues`), and the JSON keeps each wearer's stat weights (`barsPerPoint`) and every probe.
+
+Run 5 (the same set tables, `runs/farm-plans-2026-12-24.md`, superseding run 4's file): factors fell to 0 for five wearer-kinds
+confirmed in 1 of 7 probes (Robin PF n2 planar among them). Best plan now Path of Possession 6 weeks then any planar domain 6 weeks,
++0.79 (planar alone +0.72); the finalists' sims (+0.66 / +0.77 / +0.86) now match the model (+0.72 / +0.78 / +0.86).
 
 ## Known limits (prototype)
 

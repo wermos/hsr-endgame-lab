@@ -41,7 +41,7 @@ import { loadEngine } from './value'
 import { sampleStats } from './value-rules'
 import { fillersFor, fourPiece, modelledSets, noBonus, planarPair, relabelPieces, twoPiece, twoPlusTwo, PLANAR2, RELIC4, type SetOption, type SetRef } from './setceiling-plan'
 import {
-  calibrationFactor, dropsAfter, meanSe, probeIndexes, splitPlans, type SplitRow, pairKey, planVerdict, quantileTrials, runTrial, type Build, type DropT, type PlanRow, type SetTable, type Vec, type Wearer,
+  calibrationFactor, dropsAfter, EXTRA_PROBES, rollValues, meanSe, positives, probeIndexes, splitPlans, type SplitRow, pairKey, planVerdict, quantileTrials, runTrial, type Build, type DropT, type PlanRow, type SetTable, type Vec, type Wearer,
 } from './farmplans-model'
 import { drawDomainDrop, FIVE_STARS_PER_RUN, loadDomains, rng, seedOf, type Domain } from '../relics/drops'
 import { EQUIPMENT } from '../../tools/nousr/src/equipment'
@@ -301,20 +301,34 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     })
   }
 
-  let factor: Array<Record<string, { f: number, n: number, model: number, sim: number, blocked: number }>> | undefined
+  type Fac = { f: number, n: number, confirmed: number, model: number, sim: number, blocked: number, probes: Array<{ model: number, sim: number, round: number }> }
+  let factor: Array<Record<string, Fac>> | undefined
   const tM = performance.now()
   const calTrials = Math.min(trials, num('calib-trials', 40))
   const cal = monteCarlo(() => wearers, calTrials)
   log(`  calibration pass (uncalibrated model, ${calTrials} trials): ${((performance.now() - tM) / 1000).toFixed(1)} s`)
   // Probes per wearer and kind: its end builds over every domain of the kind, at the median / 75th / 90th percentile / largest modelled gain.
-  const probes: Array<{ w: number, kind: Domain['kind'], d: Domain, t: number, b: Build }> = []
+  const probes: Array<{ w: number, kind: Domain['kind'], d: Domain, t: number, b: Build, round: number }> = []
+  const pools = new Map<string, Array<{ d: Domain, t: number, b: Build }>>(), used = new Map<string, Set<number>>()
   wearers.forEach((_, w) => kinds.forEach(kind => {
     const pool = cal.filter(r => r.d.kind === kind).flatMap(r => r.ends.map((e, t) => ({ d: r.d, t, b: e[w] })))
-    for (const i of probeIndexes(pool.map(x => x.b.gain), [0.5, 0.75, 0.9, 1])) probes.push({ w, kind, ...pool[i] })
+    const idx = probeIndexes(pool.map(x => x.b.gain), [0.5, 0.75, 0.9, 1])
+    pools.set(`${w}|${kind}`, pool); used.set(`${w}|${kind}`, new Set(idx))
+    for (const i of idx) probes.push({ w, kind, ...pool[i], round: 1 })
   }))
   const tP = performance.now(), sP = judge.pool.sims
   const pSim = await simBuilds(probes.map(p => ({ w: p.w, pieces: piecesOf(p.d, p.t, p.b) })))
-  log(`  calibration probes: ${probes.length} end builds, ${judge.pool.sims - sP} sims in ${((performance.now() - tP) / 1000).toFixed(0)} s; ${renamed} farmed pieces of unmodelled sets given distinct unmodelled set ids (no bonus, as the model prices them)`)
+  // Second round (calibrationFactor's minimum of 2 confirmed probes): a wearer and kind with exactly one confirmed probe gets up to
+  // three more end builds, so one noise-rule false positive neither counts alone nor zeroes a real gain seen in one probe.
+  const simOf = (w: number, kind: string) => probes.map((p, n) => ({ p, s: pSim[n] })).filter(x => x.p.w === w && x.p.kind === kind).map(x => ({ sim: x.s.ok ? x.s.units : 0 }))
+  const extra: typeof probes = []
+  wearers.forEach((_, w) => kinds.forEach(kind => {
+    if (positives(simOf(w, kind)) !== 1) return
+    const k = `${w}|${kind}`, pool = pools.get(k)!, seen = used.get(k)!
+    for (const i of probeIndexes(pool.map(x => x.b.gain), EXTRA_PROBES)) if (!seen.has(i)) { seen.add(i); extra.push({ w, kind, ...pool[i], round: 2 }) }
+  }))
+  if (extra.length) { pSim.push(...await simBuilds(extra.map(p => ({ w: p.w, pieces: piecesOf(p.d, p.t, p.b) })))); probes.push(...extra) }
+  log(`  calibration probes: ${probes.length} end builds (${extra.length} in a second round for wearers with one confirmed probe), ${judge.pool.sims - sP} sims in ${((performance.now() - tP) / 1000).toFixed(0)} s; ${renamed} farmed pieces of unmodelled sets given distinct unmodelled set ids (no bonus, as the model prices them)`)
   const refusedProbes = pSim.map((x, n) => ({ x, p: probes[n] })).filter(y => !y.x.ok)
   const stopAfterProbes = flag('stop-after-probes')
   if (refusedProbes.length) {
@@ -326,10 +340,10 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   if (stopAfterProbes) { log('  --stop-after-probes: stopping here'); await eng.close(); return }
   factor = wearers.map((_, w) => Object.fromEntries(kinds.map(kind => {
     const xs = probes.map((p, n) => ({ p, s: pSim[n] })).filter(x => x.p.w === w && x.p.kind === kind)
-    const ps = xs.map(x => ({ model: x.p.b.gain, sim: x.s.ok ? x.s.units : 0 }))
+    const ps = xs.map(x => ({ model: x.p.b.gain, sim: x.s.ok ? x.s.units : 0, round: x.p.round }))
     // blocked: probe builds the engine refused (SPD lowered, a turn order broken, an error): their sim counts 0.
-    return [kind, { f: calibrationFactor(ps), n: ps.length, model: ps.reduce((a, x) => a + x.model, 0), sim: ps.reduce((a, x) => a + x.sim, 0), blocked: xs.filter(x => !x.s.ok).length }]
-  })) as Record<string, { f: number, n: number, model: number, sim: number, blocked: number }>)
+    return [kind, { f: calibrationFactor(ps), n: ps.length, confirmed: positives(ps), model: ps.reduce((a, x) => a + x.model, 0), sim: ps.reduce((a, x) => a + x.sim, 0), blocked: xs.filter(x => !x.s.ok).length, probes: ps }]
+  })) as Record<string, Fac>)
   const fac = factor
   const tM2 = performance.now()
   const res = monteCarlo(scaled, trials)
@@ -377,7 +391,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   const wall = (performance.now() - t0) / 1000
   const prov = runProvenance(ctx.exportPath, modes.map(m => m.prefix), { pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, inputs: files.join(','), weeks: weeks.join(','), horizon, trials, calibTrials: calTrials, finalists: nFinal, seedSalt: salt, tables: tablesFrom || null })
   const showWeeks = weeks.filter(w => [1, 2, 4, 8, 12].includes(w) || w === horizon)
-  const md: string[] = [`# Farm plans ${date} (PROTOTYPE: to be compared with the farm check before it replaces it)`, '',
+  const md: string[] = [`# Farm plans ${date}`, '',
     `Made by \`node dist/optimize.js ${prov.args.join(' ')}\` (framework/optimizer/farmplans.ts; method in its header and farmplans-model.ts). Export: \`${prov.export}\`. ${trials} trials per plan; ${dropsAfter(1, 40, FIVE_STARS_PER_RUN.cavern)} five-star drops a week at 240 TP a day. Values are bars (error-bar units) summed over the modes, after calibration against the sim.`, '']
   const best = plans[0]
   if (best) {
@@ -388,6 +402,19 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     md.push(`**Best plan over ${horizon} weeks: farm ${planText(best)}: ${f2(best.mean)} +- ${best.se.toFixed(2)} bars.** ` +
       (runner ? `Next: ${planText(runner)} ${f2(runner.mean)} (${d > 2 * se ? 'clearly behind' : 'too close to call'}: difference ${f2(d)} +- ${se.toFixed(2)}). ` : '') +
       (topW.length ? `Mostly from ${topW.map(y => `${name(wearers[y.w].key)} ${nodeOf(wearers[y.w].mode, wearers[y.w].key)} ${f2(y.g)}`).join('; ')}.` : 'No wearer gains more than 0.005 bars.'), '')
+    // What makes a farmed piece better, per wearer who gains in this plan and per part (cavern / planar): the lines it values.
+    const parts = ([['cavern', best.cavern, best.cw], ['planar', best.planar, best.pw]] as const).filter(x => x[2] > 0)
+    const why = parts.flatMap(([kind, id, wk]) => wearers.map((wr, w) => ({ wr, w, kind, g: resOf.get(id)!.byWeek[weeks.indexOf(wk)][w] })).filter(y => y.g > 0.005))
+    if (why.length) {
+      md.push('### What counts as a better piece', '',
+        'Calibrated bars per middle substat roll (farmplans-model.ts `MID_ROLL`, `rollValues`): the lines that make a farmed piece better for each wearer who gains in the best plan. A farmed piece must also carry at least the flat SPD of the piece it replaces, and keep the wearer in a set whose bonus is worth as much.', '',
+        '| Wearer | Part | Gain | Lines it values (bars per roll) |', '|---|---|---:|---|')
+      for (const y of why.sort((a, b) => b.g - a.g)) {
+        const rv = rollValues(y.wr.w, y.wr.unit, factor![y.w][y.kind].f).filter(x => x[1] >= 0.001)
+        md.push(`| ${name(y.wr.key)} ${nodeOf(y.wr.mode, y.wr.key)} | ${y.kind} | ${f2(y.g)} | ${rv.length ? rv.map(([k, v]) => `${k} ${v.toFixed(3)}`).join(', ') : 'none above 0.001 (the gain is from main stats)'} |`)
+      }
+      md.push('')
+    }
   }
   md.push(`## Best plans over ${horizon} weeks (one domain, or a cavern then a planar domain)`, '', '| Plan | Value | +- |', '|---|---:|---:|')
   for (const x of plans.slice(0, 12)) md.push(`| ${planText(x)} | ${f2(x.mean)} | ${x.se.toFixed(2)} |`)
@@ -409,11 +436,11 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     md.push('')
   }
   md.push('## Calibration (sim / model per wearer and kind)', '',
-    `The uncalibrated model was run with ${calTrials} trials per plan; per wearer and kind, its ${horizon}-week end builds at the median, 75th and 90th percentile and largest modelled gain were simulated. Factor = sim / model over those builds, clipped to [0, 1] (farmplans-model.ts \`calibrationFactor\`); a sim of 0 is a gain within the noise unless the build was refused (counted 0, shown as "refused"). Only wearers whose builds changed are listed.`, '',
-    `| Wearer | ${kinds.map(k => `${k}: model / sim / factor`).join(' | ')} |`, `|---|${kinds.map(() => '---').join('|')}|`)
+    `The uncalibrated model was run with ${calTrials} trials per plan; per wearer and kind, its ${horizon}-week end builds at the median, 75th and 90th percentile and largest modelled gain were simulated. Factor = sim / model over those builds, clipped to [0, 1] (farmplans-model.ts \`calibrationFactor\`); a gain the sim confirms (sim > 0) in fewer than 2 probes gives 0, and a wearer with exactly one confirmed probe gets up to 3 more at the 60th / 80th / 95th percentile first; a sim of 0 is a gain within the noise unless the build was refused (counted 0, shown as "refused"). Only wearers whose builds changed are listed.`, '',
+    `| Wearer | ${kinds.map(k => `${k}: model / sim / confirmed / factor`).join(' | ')} |`, `|---|${kinds.map(() => '---').join('|')}|`)
   wearers.forEach((wr, w) => {
     if (!kinds.some(k => fac[w][k].n)) return
-    md.push(`| ${name(wr.key)} ${nodeOf(wr.mode, wr.key)} | ${kinds.map(k => { const c = fac[w][k]; return c.n ? `${c.model.toFixed(2)} / ${c.sim.toFixed(2)} / **${c.f.toFixed(2)}**${c.blocked ? ` (${c.blocked} of ${c.n} refused)` : ''}` : '-' }).join(' | ')} |`)
+    md.push(`| ${name(wr.key)} ${nodeOf(wr.mode, wr.key)} | ${kinds.map(k => { const c = fac[w][k]; return c.n ? `${c.model.toFixed(2)} / ${c.sim.toFixed(2)} / ${c.confirmed} of ${c.n} / **${c.f.toFixed(2)}**${c.blocked ? ` (${c.blocked} of ${c.n} refused)` : ''}` : '-' }).join(' | ')} |`)
   })
   md.push('', `Set tables: ${tablesFrom ? `read from \`${tablesFrom.split(/[\\/]/).at(-1)}\`` : 'simulated in this run'}. Relabels not allowed: ${entries.filter(x => x === -Infinity).length} (${why()}; a relabel that leaves a set whose bonus gives SPD, or makes Poet of Mourning Collapse's 4-piece, lowers SPD: CLAUDE.md OP2).`, '')
   md.push('## Finalist check: calibrated model vs simulation', '',
@@ -426,7 +453,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   writeFileSync(`${out}.md`, md.join('\n') + '\n')
   writeFileSync(`${out}.json`, JSON.stringify({
     provenance: prov, date, files, export: ctx.exportPath.split(/[\\/]/).at(-1), weeks, horizon, trials, salt,
-    wearers: wearers.map((w, i) => ({ key: w.key, mode: modes[w.mode].mode, name: name(w.key), node: nodeOf(w.mode, w.key), unit: w.unit, ...(w.spdRoom !== undefined && { spdRoom: w.spdRoom }), relic: tables[i].relic, planar: tables[i].planar, ...(reasonsKnown && { refused: refused[i] }), calibration: fac[i] })),
+    wearers: wearers.map((w, i) => ({ key: w.key, mode: modes[w.mode].mode, name: name(w.key), node: nodeOf(w.mode, w.key), unit: w.unit, barsPerPoint: Object.fromEntries(Object.entries(w.w).map(([k, v]) => [k, v * w.unit])), ...(w.spdRoom !== undefined && { spdRoom: w.spdRoom }), relic: tables[i].relic, planar: tables[i].planar, ...(reasonsKnown && { refused: refused[i] }), calibration: fac[i] })),
     tablesFrom: tablesFrom || null, calibTrials: calTrials,
     domains: order.map(r => ({ domain: r.d.id, name: short(r.d), sets: r.d.sets.map(x => x.name), kind: r.d.kind, byWeek: weeks.map((w, i) => ({ weeks: w, drops: r.cps[i], ...meanSe(r.totals[i]) })) })),
     plans: plans.slice(0, 50).map(x => ({ ...x, text: planText(x) })),

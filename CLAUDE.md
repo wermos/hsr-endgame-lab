@@ -215,7 +215,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - Farm check by plans (2026-12-24, user: "get this new one up and running as our main driver and then sunset the old one"; ledger 228):
   `optimize.js --farm-plans` prices "farm X for N weeks" (and a cavern then a planar domain) over a 12-week horizon (user: endgame, farming
   3 months for an upgrade is fine), calibrated per wearer against the sim (user), reports naming each domain's sets (user). The old one-drop
-  `--farm` (farm.ts) retired the same day (user, after the comparison; code in git history). Run 4: any planar domain for 12 weeks +0.86..0.89 bars, Path of Possession 3 weeks first +0.92 (Archer MoC n1).
+  `--farm` (farm.ts) retired the same day (user, after the comparison; code in git history). Run 5 (calibration leak fixed: a gain needs 2 confirmed probes, ledger 229): Path of Possession 6 weeks then any planar domain
+  6 weeks +0.79 bars (planar alone +0.72; Archer MoC n1 planar stats +0.59).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

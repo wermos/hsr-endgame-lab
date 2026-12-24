@@ -1,7 +1,7 @@
 // node --test farmplans-model.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assign, bestBuild, calibrationFactor, probeIndexes, splitPlans, dropsAfter, Inventory, meanSe, pairedDiff, planarBonus, planVerdict, quantileTrials, relicBonus, runTrial, type DropT, type SetTable, type Wearer } from './farmplans-model.ts'
+import { assign, bestBuild, calibrationFactor, positives, rollValues, probeIndexes, splitPlans, dropsAfter, Inventory, meanSe, pairedDiff, planarBonus, planVerdict, quantileTrials, relicBonus, runTrial, type DropT, type SetTable, type Wearer } from './farmplans-model.ts'
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`)
 const table = (o: Partial<SetTable> = {}): SetTable => ({ four: {}, two: {}, twoTwo: {}, none: 0, ...o })
@@ -146,12 +146,25 @@ test('calibration: the scale multiplies stats and set gains; 0 freezes the weare
   assert.deepEqual(bestBuild(z), { gain: 0, stats: 0, bonus: 0, pick: {} })
 })
 
-test('calibrationFactor: sim / model clipped to [0, 1]; 1 without evidence', () => {
+test('calibrationFactor: sim / model clipped to [0, 1]; 1 without evidence; 0 when fewer than 2 probes are confirmed', () => {
   near(calibrationFactor([{ model: 10, sim: 2 }, { model: 30, sim: 6 }]), 0.2)
-  near(calibrationFactor([{ model: 1, sim: 5 }]), 1)
+  near(calibrationFactor([{ model: 1, sim: 5 }, { model: 1, sim: 1 }]), 1)
+  near(calibrationFactor([{ model: 1, sim: 5 }]), 0) // one confirmed probe: could be the noise rule's false positive
+  near(calibrationFactor([{ model: 1, sim: 5 }], 1), 1)
+  // the leak: one positive probe among four against a hugely inflated model gave 1.33 / 182; now 0
+  near(calibrationFactor([{ model: 30, sim: 0 }, { model: 40, sim: 0 }, { model: 50, sim: 0 }, { model: 62, sim: 1.33 }]), 0)
+  near(calibrationFactor([{ model: 30, sim: 0 }, { model: 40, sim: 0.5 }, { model: 50, sim: 0 }, { model: 62, sim: 1.33 }]), 1.83 / 182)
+  assert.equal(positives([{ sim: 0 }, { sim: 2 }, { sim: -1 }]), 1)
   near(calibrationFactor([{ model: 2, sim: -1 }, { model: 2, sim: 0.5 }]), 0)
   near(calibrationFactor([]), 1)
   near(calibrationFactor([{ model: 0, sim: 3 }]), 1)
+})
+
+test('rollValues: bars per middle roll, calibrated, positive only, best first', () => {
+  const r = rollValues({ SPD: 0.05, 'CRIT DMG': 0.004, 'ATK%': 0, 'Effect RES': -1 }, 1, 0.5)
+  assert.deepEqual(r.map(x => x[0]), ['SPD', 'CRIT DMG'])
+  near(r[0][1], 0.05 * 2.3 * 0.5); near(r[1][1], 0.004 * 5.832 * 0.5)
+  assert.deepEqual(rollValues({ SPD: 1 }, 1, 0), [])
 })
 
 test('probeIndexes: median, 90th percentile and largest of the positive gains, distinct', () => {

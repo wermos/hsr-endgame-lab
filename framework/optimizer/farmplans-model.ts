@@ -203,12 +203,34 @@ export function planVerdict(rows: PlanRow[], k = 2): { best?: PlanRow, sameKind?
  * Calibration (user 2026-12-24): the model's gain for a wearer is scaled by sim / model over a few of its end builds that were
  * simulated, clipped to [0, 1]: a wearer whose modelled gains the sim does not confirm (a linear proxy reading breakpoint steps,
  * a set table inside the noise) stops counting; the model is never scaled up. No probe, or no modelled gain: 1 (nothing to correct).
+ * A gain the sim confirms in fewer than `minPositive` probes gives 0 (2026-12-24, the "leak"): each probe passes the noise rule with
+ * ~5% chance when nothing changed, so one positive probe among four is ~20% likely by chance alone, and a tiny ratio times a badly
+ * inflated model gain leaves a phantom about the size of that one probe (Rin Tohsaka, MoC Node 1: model 182, sim 1.3 from one probe;
+ * calibrated +0.33 bars, every finalist sim 0). The driver adds probes for a wearer with exactly one positive (`EXTRA_PROBES`).
  */
-export function calibrationFactor(probes: Array<{ model: number, sim: number }>): number {
+export function calibrationFactor(probes: Array<{ model: number, sim: number }>, minPositive = 2): number {
   const m = probes.reduce((t, p) => t + p.model, 0), s = probes.reduce((t, p) => t + p.sim, 0)
   if (!probes.length || m <= 0) return 1
+  if (probes.filter(p => p.sim > 0).length < minPositive) return 0
   return Math.min(1, Math.max(0, s / m))
 }
+/**
+ * A 5-star substat's middle roll (the game's three tiers are 0.8 / 0.9 / 1.0 of the high roll; Fribbels' kernel uses the same
+ * values): what "one roll of X" adds, for explaining which lines make a farmed piece better.
+ */
+export const MID_ROLL: Record<string, number> = {
+  SPD: 2.3, HP: 38.1, ATK: 19.05, DEF: 19.05, 'HP%': 3.888, 'ATK%': 3.888, 'DEF%': 4.86, 'CRIT Rate': 2.916, 'CRIT DMG': 5.832,
+  'Break Effect': 5.832, 'Effect Hit Rate': 3.888, 'Effect RES': 3.888,
+}
+/** A wearer's substats ranked by calibrated bars per middle roll (weight x roll x bars per unit x factor), positive ones only. */
+export function rollValues(w: Vec, unit: number, factor: number): Array<[string, number]> {
+  return Object.entries(MID_ROLL).map(([k, r]) => [k, (w[k] ?? 0) * r * unit * factor] as [string, number])
+    .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+}
+/** Quantiles of the second probe round, for a wearer whose first round has exactly one positive sim (see `calibrationFactor`). */
+export const EXTRA_PROBES = [0.6, 0.8, 0.95]
+/** How many probes the sim confirmed (sim > 0): exactly 1 asks for the second round. */
+export const positives = (probes: Array<{ sim: number }>): number => probes.filter(p => p.sim > 0).length
 /** The probes for one wearer: indexes of its builds at the median, the 90th percentile and the largest modelled gain (gain > 0 only). */
 export function probeIndexes(gains: number[], qs = [0.5, 0.9, 1]): number[] {
   const pos = gains.map((g, i) => ({ g, i })).filter(x => x.g > 0).sort((a, b) => a.g - b.g || a.i - b.i)

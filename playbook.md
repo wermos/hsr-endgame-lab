@@ -110,11 +110,12 @@ From the 2026-12-17 runs (`framework/optimizer/runs/upgrade-2026-12-17.md`).
 These values use each mode's current roster where Starward's pick doesn't beat it by more than the error bars. MoC Node 2's team
 (The Herta / Anaxa / Tribbie / Hyacine) is not valued because it goes down on current builds.
 
-**Farming** (new plan-based check, 2026-12-24 export; `framework/optimizer/runs/farm-plans-2026-12-24.md`):
+**Farming** (plan-based check, 2026-12-24 export; `framework/optimizer/runs/farm-plans-2026-12-24.md`):
 
-- **Farm planar domains.** Which one barely matters: all are worth +0.86 to +0.89 bars over 12 weeks, from better Planar Sphere
-  and Link Rope stats, mostly for Archer on MoC Node 1.
-- **Tiebreak:** Unceasing Strife (Bone Collection's Serene Demesne / Giant Tree of Rapt Brooding) or Fruit of Evil (Rutilant Arena /
-  Broken Keel) come out on top, by a margin inside the error.
-- **Optional cavern start:** Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for the first 3 weeks adds
-  about +0.03. No other cavern is worth more than +0.12 over 12 weeks.
+- **Plan:** Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 6 weeks, then any planar domain for
+  6 weeks: +0.79 bars. Planar alone for 12 weeks is +0.72; Possession alone +0.19.
+- **Which planar domain barely matters.** The value is Planar Sphere and Link Rope stats for Archer, mostly on MoC Node 1. For
+  him a better piece has CRIT DMG, CRIT Rate, then ATK% lines.
+- **What Possession is for:**
+  - a better Ever-Glorious Magical Girl Head for Silver Wolf LV.999 (MoC Node 3): at least 7 SPD, plus CRIT DMG / CRIT Rate;
+  - a better Diviner of Distant Reach Hands for Sparkle (PF Node 2): more than 7 SPD, or 7 SPD plus CRIT DMG.

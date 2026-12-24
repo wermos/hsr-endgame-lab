@@ -286,7 +286,8 @@ draws each plan's drops week by week (one stream per kind, shared by its domains
 and set, and finds the best end build per wearer at each checkpoint (a farmed piece serves one wearer per mode; Archer's flat SPD
 gain stays below his headroom under Sparkle, the engine's turn order). Calibration (user 2026-12-24): a first pass (`--calib-trials
 40`) whose end builds at each wearer's median / 75th / 90th percentile / largest modelled gain are simulated; each wearer's model gain
-is scaled by sim / model, clipped to [0, 1] (the linear proxy reads breakpoint steps as slopes; refused builds count 0 and their
+is scaled by sim / model, clipped to [0, 1], and counts only when at least 2 probes confirm it (a wearer with one confirmed probe gets
+up to 3 more; the linear proxy reads breakpoint steps as slopes; refused builds count 0 and their
 reasons are listed; a farmed piece that would make a 2nd piece of a set NouSR has no module for gets a distinct unmodelled set id
 for the sim, the same no-bonus build the model prices). Then the full pass, and the `--finalists 3` best plans' 25th / 50th / 75th percentile trials simulated build
 by build (calibrated model vs sim). Pure model: `farmplans-model.ts`; design, run 1's failure and limits:
