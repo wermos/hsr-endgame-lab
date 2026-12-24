@@ -114,10 +114,11 @@ whose down-risk column reads n/a; user 2026-12-18).
 `value-rules.ts` `looksOf` / `interimVerdict`; `optimizer/perf-2026-12.md` 6.6): the check looks at its seeds in quarters and stops
 at 50 / 100 / 150 when the verdict is already clear at z = 3.0; the last look is the rule above. `--no-early-stop` plays every seed. Before 2026-12-10 the check compared the EV
 runs at enemy HP x0.96 / 0.98 / 1.02 / 1.04 (`settingPreference`, review F-08 / PV-1); the HP scales stay in the relic benefit check.
-**Empty slots (user 2026-12-25, `search.ts`):** where a character wears no piece in a slot, the relic search tries every free piece
-there (nobody else in the build wears it), outside the search budget (`--budget`; Starward `--budget-entry` / `--budget-joint` / `--chance-budget`), instead of the top `--other-set` by proxy: with no current piece
-there is nothing to rank against, and the linear proxy cannot see turn-order steps (ledger 232: Bronya's Link Rope). Starward's
-`search:` line counts these tries.
+**Empty slots (user 2026-12-25, `search.ts`):** where a character wears no piece in a slot, the search first puts the best free
+piece by proxy there (nobody else in the build wears it, the SPD floor accepts it) as a baseline ("you can just put any old piece
+and use it as a baseline") and searches the slot like any other. Before, every piece there ranked as another set's and only the top
+`--other-set` were tried (ledger 232: Bronya's Link Rope). With the proxy filter on (the default) only set moves can then replace the
+baseline, since nothing ranks above it by proxy. Starward's `search:` line names the baseline pieces.
 **Banked MoC nodes (`--banked team@node,...`, user 2026-12-10; `optimizer/banked.ts`):** relics worn by the characters of an
 already-cleared MoC node cannot be used on another node (moving them resets that node). A banked team is pinned to its node in every
 roster (`rankBy` `pinned`), keeps its default setting (no setting check) and its relics as the export shows them (export after the

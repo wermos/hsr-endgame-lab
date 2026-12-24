@@ -59,11 +59,7 @@ export interface SearchInput {
   items: Item[]
   /** Cheap pre-ranking score of one relic for one member (higher = better). */
   proxy: (member: string, uid: string) => number
-  /**
-   * Candidates per (member, slot): best `sameSet` of the current piece's set and best `otherSet` of any other set. An empty slot
-   * (the character wears no piece there) tries every free piece instead, outside `maxEvaluations`: there is no current piece to
-   * rank against, and a linear proxy cannot see turn-order steps (ledger 232: Bronya's Link Rope; the top two by proxy missed it).
-   */
+  /** Candidates per (member, slot): best `sameSet` of the current piece's set and best `otherSet` of any other set. */
   perSlot?: { sameSet: number, otherSet: number }
   /** Only try a slot candidate whose proxy beats the current piece's (default true). */
   requireProxyGain?: boolean
@@ -91,10 +87,13 @@ export interface SearchResult {
   best: Build
   final: Evaluation
   moves: Move[]
-  /** Builds evaluated (cache hits not counted), the empty-slot tries included. */
+  /** Builds evaluated (cache hits not counted). */
   evaluations: number
-  /** Of those, the tries of every free piece in an empty slot (outside the budget). */
-  emptySlotEvaluations: number
+  /**
+   * Empty slots of the start build given a baseline piece before the search: the best free piece by proxy (user 2026-12-25).
+   * `start` is evaluated with them on.
+   */
+  filled: Change[]
   passes: number
   stoppedBy: 'converged' | 'budget'
 }
@@ -163,19 +162,15 @@ export async function search(input: SearchInput): Promise<SearchResult> {
 
   const cache = new Map<string, Evaluation>()
   let evaluations = 0
-  let emptySlotEvaluations = 0
   let outOfBudget = false
-  /**
-   * Evaluates what is not cached yet, within the budget (`unbudgeted`: the empty-slot tries, counted apart and not against it).
-   * Returns undefined for builds the budget did not reach.
-   */
-  async function evalAll(builds: Build[], bar?: number, unbudgeted = false): Promise<(Evaluation | undefined)[]> {
+  /** Evaluates what is not cached yet, within the budget. Returns undefined for builds the budget did not reach. */
+  async function evalAll(builds: Build[], bar?: number): Promise<(Evaluation | undefined)[]> {
     const keys = builds.map(buildKey)
     const todo: number[] = []
     const seen = new Set<string>()
     for (let i = 0; i < builds.length; i++) {
       if (cache.has(keys[i]) || seen.has(keys[i])) continue
-      if (!unbudgeted && evaluations - emptySlotEvaluations + todo.length >= input.maxEvaluations) { outOfBudget = true; break }
+      if (evaluations + todo.length >= input.maxEvaluations) { outOfBudget = true; break }
       seen.add(keys[i])
       todo.push(i)
     }
@@ -184,12 +179,30 @@ export async function search(input: SearchInput): Promise<SearchResult> {
       if (res.length !== todo.length) throw new Error(`evaluate returned ${res.length} results for ${todo.length} builds`)
       todo.forEach((i, j) => cache.set(keys[i], res[j]))
       evaluations += todo.length
-      if (unbudgeted) emptySlotEvaluations += todo.length
     }
     return keys.map(k => cache.get(k))
   }
 
   let cur = clone(input.start)
+  // An empty slot (the character wears no piece there) gets a baseline: the best free piece by proxy that the constraint
+  // accepts (user 2026-12-25: "you can just put any old piece and use it as a baseline"). Without one, every candidate there
+  // ranked as another set's and only the top --other-set were tried (ledger 232: Bronya's Link Rope); with one, the slot is
+  // searched like any other.
+  const filled: Change[] = []
+  for (const member of input.members) {
+    for (const slot of SLOTS) {
+      if (cur[member][slot] !== undefined) continue
+      for (const i of rankedFor(member, slot)) {
+        if (holderOf(cur, i.uid)) continue // a teammate's piece would only move the empty slot
+        const { build, changes } = assign(cur, member, slot, i.uid)
+        if (input.accept && !input.accept(build)) continue
+        cur = build
+        filled.push(...changes)
+        log(`  ${member} ${slot} is empty: baseline ${i.uid} (${i.set}), the best free piece by proxy`)
+        break
+      }
+    }
+  }
   const [startEval] = await evalAll([cur])
   if (!startEval) throw new Error('budget too small to evaluate the start build')
   if (startEval.error) throw new Error(`the start build cannot be run: ${startEval.error}`)
@@ -199,17 +212,6 @@ export async function search(input: SearchInput): Promise<SearchResult> {
 
   const slotCandidates = (member: string, slot: string): Candidate[] => {
     const curUid = cur[member][slot]
-    if (curUid === undefined) {
-      // An empty slot: every piece nobody else in the build wears (a teammate's piece would leave that slot empty instead).
-      const out: Candidate[] = []
-      for (const i of rankedFor(member, slot)) {
-        if (holderOf(cur, i.uid)) continue
-        const { build, changes } = assign(cur, member, slot, i.uid)
-        if (input.accept && !input.accept(build)) continue
-        out.push({ build, changes, kind: 'slot' as const, description: `${slot}: (empty) -> ${i.uid} (${i.set})` })
-      }
-      return out
-    }
     const curItem = curUid === undefined ? undefined : items.get(curUid)
     const floor = curUid === undefined ? -Infinity : input.proxy(member, curUid)
     const same: Candidate[] = [], other: Candidate[] = []
@@ -283,10 +285,8 @@ export async function search(input: SearchInput): Promise<SearchResult> {
         const all = coord === 'sets' ? setCandidates(member) : slotCandidates(member, coord)
         const cands = input.accept ? all.filter(c => input.accept!(c.build)) : all
         if (!cands.length) continue
-        const empty = coord !== 'sets' && cur[member][coord] === undefined
-        if (empty) log(`  ${member} ${coord} is empty: trying all ${cands.length} free pieces (outside the budget)`)
         // The bar a candidate must beat (below): curEval only rises, so a build scored below one bar stays below every later one.
-        const res = await evalAll(cands.map(c => c.build), curEval.score * (1 + minGain), empty)
+        const res = await evalAll(cands.map(c => c.build), curEval.score * (1 + minGain))
         let pick = -1
         for (let i = 0; i < cands.length; i++) {
           const e = res[i]
@@ -303,11 +303,11 @@ export async function search(input: SearchInput): Promise<SearchResult> {
           curEval = after
           improved = true
         }
-        if (outOfBudget) return { start: startEval, best: cur, final: curEval, moves, evaluations, emptySlotEvaluations, passes, stoppedBy: 'budget' }
+        if (outOfBudget) return { start: startEval, best: cur, final: curEval, moves, evaluations, filled, passes, stoppedBy: 'budget' }
       }
     }
     log(`pass ${passes} done: ${fmt(curEval.score)}, ${evaluations} builds evaluated`)
-    if (!improved) return { start: startEval, best: cur, final: curEval, moves, evaluations, emptySlotEvaluations, passes, stoppedBy: 'converged' }
+    if (!improved) return { start: startEval, best: cur, final: curEval, moves, evaluations, filled, passes, stoppedBy: 'converged' }
   }
 }
 

@@ -176,33 +176,39 @@ test('budget: stops and reports it', async () => {
   assert.ok(r.evaluations <= 5)
 })
 
-test('an empty slot tries every free piece: one the proxy ranks last is still found (ledger 232)', async () => {
+test('an empty slot starts from a baseline: the best free piece by proxy, evaluated in the start build (user 2026-12-25)', async () => {
   const inv = inventory()
-  inv.push({ uid: '997', slot: 'Link Rope', set: 'Plain', value: 40 })
-  const { input } = setup(inv, { members: ['b'], proxy: (_m, uid) => (uid === '997' ? -10 : new Map(inv.map(i => [i.uid, i])).get(uid)!.value) })
+  const { input, calls } = setup(inv, { members: ['b'] })
   delete input.start.b['Link Rope']
   const r = await search(input)
-  assert.equal(holderOf(r.best, '997'), 'b')
-  assert.ok(r.moves.some(m => m.description.startsWith('Link Rope: (empty) -> 997')))
+  const best = inv.filter(i => i.slot === 'Link Rope' && i.uid !== input.start.a['Link Rope']).sort((x, y) => y.value - x.value || (x.uid < y.uid ? -1 : 1))[0]
+  assert.deepEqual(r.filled, [{ member: 'b', slot: 'Link Rope', from: '', to: best.uid }])
+  assert.equal(calls[0][0].b['Link Rope'], best.uid, 'the start evaluation has the baseline on')
+  assert.ok(calls.flat().every(b => b.b['Link Rope'] !== undefined), 'no build with the slot empty is evaluated')
 })
 
-test('empty-slot tries are outside the budget and counted apart', async () => {
+test('the baseline is searched like any other piece: a better one of another set replaces it', async () => {
   const inv = inventory()
-  const { input } = setup(inv, { members: ['b'], maxEvaluations: 3 })
-  delete input.start.b.Head
+  inv.push({ uid: '997', slot: 'Link Rope', set: 'Duo', value: 40 })
+  const items = new Map(inv.map(i => [i.uid, i]))
+  // The proxy ranks 997 below the baseline but inside the --other-set places; without the proxy filter (with it, only a piece
+  // the proxy ranks above the baseline is tried, and the baseline is the proxy's best).
+  const { input } = setup(inv, { members: ['b'], requireProxyGain: false, proxy: (_m, uid) => (uid === '997' ? 1.05 : items.get(uid)!.value) })
+  delete input.start.b['Link Rope']
   const r = await search(input)
-  const freeHeads = inv.filter(i => i.slot === 'Head' && i.uid !== input.start.a.Head).length
-  assert.equal(r.emptySlotEvaluations, freeHeads)
-  assert.ok(r.evaluations - r.emptySlotEvaluations <= 3)
-  assert.equal(holderOf(r.best, inv.filter(i => i.slot === 'Head' && i.uid !== input.start.a.Head).sort((x, y) => y.value - x.value)[0].uid), 'b')
+  assert.notEqual(r.filled[0].to, '997')
+  assert.equal(holderOf(r.best, '997'), 'b')
 })
 
-test('an empty slot never takes a teammate\'s piece (that would only move the empty slot)', async () => {
+test('the baseline never takes a teammate\'s piece, nor one the constraint rejects', async () => {
   const inv = inventory()
-  const { input, calls } = setup(inv, { members: ['b', 'a'] })
+  inv.push({ uid: '996', slot: 'Head', set: 'Old', value: 30 })
+  const { input } = setup(inv, { members: ['b', 'a'], accept: b => b.b.Head !== '996' })
   delete input.start.b.Head
-  await search(input)
-  assert.ok(calls.flat().every(b => b.a.Head !== undefined))
+  input.start.a.Head = inv.filter(i => i.slot === 'Head').sort((x, y) => y.value - x.value)[1].uid
+  const r = await search(input)
+  assert.notEqual(r.filled[0].to, input.start.a.Head)
+  assert.notEqual(r.filled[0].to, '996')
 })
 
 test('minGain: moves below the threshold are not taken', async () => {
