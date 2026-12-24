@@ -22,7 +22,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
 - **MoC 1037 "Echo of Darkness" (2026-12-14 to 2027-01-25; prediction P57 on NouSR addffec, supersedes P53):** every enemy mechanic
   built (not run, warnings: Meiotic Division H37-5, Revelry); Nemesis pick and line-up lead are searched settings. No trusted
   full-stars plan: Archer / Rin / Sparkle / RMC (Archer as Nemesis, n1_video; 52% within 1 per attempt) 1, Phainon / Dan Heng PT /
-  Sunday / Bronya 14 (Bronya now ahead of Ruan Mei), Elation 2 = 17 on current gear, no relic moves (`playbook.md`). Starward's EV
+  Sunday / Bronya 14 (Bronya now ahead of Ruan Mei), Elation 2 = 17 on current gear (`playbook.md`). **Node 1 banked 2026-12-24 at 1,
+  first attempt (rec-2346, ledger 231: held-out pass; MT1-MT3 / H37-1 settled; H37-5 no split seen, matching neither data reading).**
+  Bronya had no Link Rope: wear Broken Keel 14634, Node 2 clears 50% -> 63.5% per attempt; her signature cone is the best of 7 (ledger
+  232). Starward's EV
   pick (2 + 5 + 3 = 10 with moves) is not trusted: its Node 2 The Herta team clears within 7 in 6.5% of drawn attempts. Since
   ledger 221 War Armor's fixed self-hit speeds Node 2 (Furiae Praetor / Warrior) and Break x0.9 downs Phainon / Ruan Mei on Node 1
   (bisected, P57). Error bar unvalidated (test-plan Session M). Original Silver Wolf not a candidate yet (light cone 22000, Skill implant).

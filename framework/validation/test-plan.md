@@ -32,19 +32,13 @@ Ranked by what one recording does for the live decisions and for the sim. Each i
 **1. MoC 1037 Node 2 with the playbook team** (Phainon / Dan Heng PT / Sunday / Bronya), from the start through the score screen,
 even a failed attempt.
 
-No recording of this period exists, so its error bar is unchecked, and Node 2's bosses (The Giver, the Conquers, the distribute
-attacks, War Armor) were built from the data alone. Its per-attempt chance hangs on one effect: the team clears 82% of simulated
-attempts without the Imprisonment after All Bows to Strife (G37-7) and 50% with it (ledger 227). So this recording decides whether
-the playbook's 14 is a fair target.
+Node 2's bosses (The Giver, the Conquers, the distribute attacks, War Armor) were built from the data alone. Its per-attempt chance
+hangs on one effect: the team clears 82% of simulated attempts without the Imprisonment after All Bows to Strife (G37-7) and 50% with
+it (ledger 227). So this recording decides whether the playbook's target is fair.
 
-Look for: G37-1 to G37-3 (The Giver's turns), G37-6 / G37-7 (damage taken, who gets Imprisoned), G37-8, and MT1-MT3.
+Look for: G37-1 to G37-3 (The Giver's turns), G37-6 / G37-7 (damage taken, who gets Imprisoned), G37-8.
 
-**2. MoC 1037 Node 1 with the Archer team** (Archer as Nemesis).
-
-The swarm state is the period's key unknown (H37-1 / H37-6), and the Stings' Meiotic Division is not run at all (H37-5: the data
-allows two readings; a warning on every Node 1 result). The plan's 52% within 1 Cycle Used rests on both. Also E37-7 and A37-1.
-
-**3. AS held-out replay** by Mon 2026-12-28, 01:30 IST: Node 3 with the Phainon team (Sunday's Skill before Phainon's first
+**2. AS held-out replay** by Mon 2026-12-28, 01:30 IST: Node 3 with the Phainon team (Sunday's Skill before Phainon's first
 Ultimate), or Node 2.
 
 The fixes fitted on rec-0023 / rec-0030 / rec-0041 are "fitted, not validated" (AGENTS.md V7). One of them, an enemy turn's last
@@ -57,42 +51,15 @@ and "Not urgent" (kit checks on teams you don't field, or points that change no 
 
 ## Session M: Memory of Chaos 1037 "Echo of Darkness"
 
-What to field is in `playbook.md`. No recording of this period exists yet, so the sim's error bar here is unchecked. Check ids are
-under "MoC 1037" in `tools/nousr/docs/in-game-checks.md`.
+What to field is in `playbook.md`. Node 1 is banked (rec-2346, ledger 231; its checks are in `completed-tests.md`); Nodes 2 and 3
+have no recording yet, so their error bars are unchecked. Check ids are under "MoC 1037" in `tools/nousr/docs/in-game-checks.md`.
 
 ### Any node
 
 **[High impact] M0, any attempt is useful.** Record each node's first attempt from the start through the score screen, even a
 failed one. The first recordings anchor the period: the cycle count per node, who goes down, the turn order.
 
-**The period buff, Memory Turbulence.** Your team's Basic ATK DMG +50%; each Basic ATK adds a hit (max 15), and at each cycle start
-every hit deals True DMG to a random enemy.
-
-- **MT1, a hit's size:** the data reads 12% of a minion's Max HP, 2% of an elite's, 1.2% of a boss's. On Node 1 one hit on the
-  Harbinger of Death should read **237,985** (19,832,163 x 1.2%).
-- **MT2, the wave change:** use some Basic ATKs just before wave 1 ends. Do the hits land when wave 2 starts, or only at the next
-  cycle start? (Sim: the next cycle start; the count carries over.)
-- **MT3, cycle 1:** no hits at the battle start; cycle 1's Basic ATKs fire at the start of cycle 2.
-
-### [High impact] Node 1
-
-Rocking Rebel, Dark Sun Gryphon with its Archers, Harbinger of Death: Swarm Nightmare.
-
-- **H37-1 / H37-6, the swarm state (the period's key unknown):** who the game offers as Nemesis and whom you pick, and whether
-  killing the Stings with the Nemesis first is the way through. (Sim: the first-slot character, aiming at the Sting with the least
-  HP.)
-- **H37-5, Meiotic Division:** with no Sting defeated, do the Stings split? The Sting count on screen after their first turns.
-- **E37-7:** the Harbinger's opening attack (the data reads 240% ATK): its number on one ally.
-- **A37-1, the Gryphon's Archers:** they attack right after each Gryphon attack (sim, from the data), or recover if broken or
-  frozen. The Action Order after a Gryphon turn shows it.
-- **C37-1 to C37-4, Corrosion.** Half the HP a Corroded ally loses stays recoverable, and each of its attacks heals 20% of that per
-  enemy hit. Check that it survives the wave change (C37-1), that DoT ticks don't feed it (C37-2), that a memosprite's attack heals
-  its owner's (C37-3), and that Carol of Heat Death's flat part isn't split over its hits (C37-4).
-- **R37-1 / R37-2, the Rocking Rebel:** an Aha Instant cancels its charge (Punchline +10, its DMG taken +40%); the Frenzied blast's
-  Toughness damage.
-- **KE2 / RMC-EB (the Trailblazer (Remembrance), in the Archer team; ledger 125):** a Mem hit (Baddies! Trouble!, or Mem's half of
-  the Enhanced Basic) that defeats an enemy should raise her Energy by Mem's skill energy **plus 10 x (1 + ERR)** for the kill. Across
-  one Enhanced Basic ATK: **+30** once, not +60. Her Energy before and after is enough. (RMC-E4M only matters at E4.)
+The period buff, Memory Turbulence (MT1-MT3), was settled on Node 1 (ledger 231).
 
 ### [High impact] Node 2
 

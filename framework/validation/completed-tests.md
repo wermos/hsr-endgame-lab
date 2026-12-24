@@ -589,3 +589,21 @@ Hyacine). **Ledger row 210.**
 - **PF-T2, the Concordant Truce's attacker level (ledger 224; 2026-12-20, from rec-0151, PF 2028 Node 2, Archer / Rin / Sparkle /
   Trailblazer (Remembrance)):** 21 Truce hits over 7 Aha Instants are the stage's level 85 to the unit (x1.0947 off at 80); built, with
   the holder's Safeguard (SFG1 settled by data: a DMG reduction) and Juvenile Sting's Entomon Eulogy layers, which the same hits show.
+
+## Session M: Memory of Chaos 1037 Node 1 — ✅ banked 2026-12-24 (first attempt, 1 Cycle Used)
+Recording rec-2346 (`2026.12.24 - 23.46.40.20`), Archer / Rin / Sparkle / Trailblazer (Remembrance), Archer as Nemesis, the n1_video
+play, export 2026-12-24T01-34-35. **Ledger row 231** (held-out: the sim's 1 Cycle Used and 52% within 1 per attempt were written
+before the decode).
+
+| Check | Asked | Settled |
+|---|---|---|
+| M0 | The node's cycle count, downs, turn order | 1 Cycle Used (= sim); nobody downed |
+| MT1 | One Memory Turbulence hit on the Harbinger: 237,985 | 237,985 exactly; a Sting takes 208,237 |
+| MT2 | Do the hits fire at the wave change? | No: only at a cycle start |
+| MT3 | Cycle 1's Basic ATKs fire at the start of cycle 2 | Yes: 8 hits (Mem's Basics included), 1,784,894 in all |
+| H37-1 / H37-6 | Who gets Nemesis; how the swarm state ends | Picked by the player in battle (the "Rapid Evolution" prompt); Archer picked and advanced. Archer's Skill killed 3 Stings, Rin's Joint ATK the 4th; the 4th kill ended Gene Duplication |
+| H37-5 | Do the Stings split (Meiotic Division)? | No split: 4 Stings throughout, and 2 still after a Sting's turn with two dead. Neither data reading predicts this; the engine, which does not run it, matches |
+| E37-7 | The Harbinger's opener on one ally | 717 on Sparkle |
+
+Not tested here (the node is banked): R37-1 / R37-2 (the Rebel died before its charge resolved; no Aha Instant used), A37-1 (the
+Gryphon's Archers never attacked before it died), C37-1 to C37-4 (Corrosion), KE2 / RMC-EB (Energy not readable).
