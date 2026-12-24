@@ -8,13 +8,40 @@
  * export substat key (SPD, CRIT Rate_, CRIT DMG_, ATK_, ...) and the amounts added to the worn piece's line (a missing line is added).
  * Each variant is valued by the value engine (value.ts `value`: every HP scale, the mode's objective), printed as the mean change with
  * its standard error, in objective units and bars, with the wearer's SPD before / after. Read-only: writes nothing.
+ * `sweep` is shared with the farm-plan report (farmplans.ts "What counts as a better piece": its sim check).
  */
 import { arg } from './cli'
+import { SUB_TO_STAT } from './proxy'
 import { SLOTS } from './search'
 import { splitKey } from './sim'
 import { loadEngine } from './value'
 import { sampleStats } from './value-rules'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
+
+type Engine = Awaited<ReturnType<typeof loadEngine>>
+export interface SweepItem { mi: number, key: string, slot: string, line: string, add: number }
+export interface SweepRow extends SweepItem { mean: number, se: number, bars: number, spd?: { before: number, after: number }, problem?: string }
+
+/** Fribbels stat name (ATK%, CRIT Rate, SPD, ...) -> export substat key (ATK_, CRIT Rate_, SPD, ...). */
+export const STAT_TO_SUB: Record<string, string> = Object.fromEntries(Object.entries(SUB_TO_STAT).map(([k, v]) => [v, k]))
+
+/** Each item: the wearer's worn piece in `slot` with `add` added to its `line` (a missing line is added), valued on the engine. */
+export async function sweep(eng: Engine, items: SweepItem[]): Promise<SweepRow[]> {
+  if (!items.length) return []
+  const vals = await eng.value(items.map((it, i) => {
+    const base = eng.judge.relicOf(eng.build[it.key][it.slot])
+    if (!base) throw new Error(`no worn ${it.slot} on ${it.key}`)
+    const has = base.substats.some(s => s.key === it.line)
+    const substats = has ? base.substats.map(s => (s.key === it.line ? { ...s, value: s.value + it.add } : s)) : [...base.substats, { key: it.line, value: it.add }]
+    return { relic: { ...base, substats, _uid: `sweep:${it.key}:${i}` } as ScanRelic, placements: [{ m: it.mi, key: it.key }] }
+  }))
+  return vals.map((v, i) => {
+    const it = items[i], x = v.all[0], s = x.spd.find(y => y.key === it.key)
+    const { mean, se } = sampleStats(x.deltas)
+    const problem = x.error ?? x.infeasible
+    return { ...it, mean, se, bars: Number.isFinite(mean) ? eng.toUnits(eng.modes[it.mi], it.key, mean) : NaN, ...(s && { spd: { before: s.before, after: s.after } }), ...(problem && { problem }) }
+  })
+}
 
 export async function statSweep(entryUrl: URL, files: string[]): Promise<void> {
   const log = (s: string) => console.log(s)
@@ -25,26 +52,16 @@ export async function statSweep(entryUrl: URL, files: string[]): Promise<void> {
   const lines = spec.split('|').map(p => { const [k, v] = p.split(':'); return { key: k.trim(), adds: v.split(',').map(Number) } })
   if (lines.some(l => !l.key || l.adds.some(a => !Number.isFinite(a)))) throw new Error(`--sweep ${spec}: expected "<line>:<n>,<n>|..."`)
   const eng = await loadEngine(entryUrl, files, { log: () => {} })
-  const { ctx, modes, judge, build, sampleOf } = { ...eng, sampleOf: sampleStats }
+  const { ctx, modes, judge, build } = eng
   const name = (k: string) => ctx.charName(ctx.memberOf.get(k)!.m.character)
   const targets = modes.flatMap((m, mi) => m.keys.filter(k => name(k) === charName && (!modeName || m.mode === modeName) && build[k][slot]).map(k => ({ mi, k })))
   if (!targets.length) throw new Error(`no fielded placement of ${charName}${modeName ? ` in ${modeName}` : ''} with a ${slot}`)
   for (const { mi, k } of targets) {
     const m = modes[mi], base = judge.relicOf(build[k][slot])
     log(`${charName} ${m.mode.toUpperCase()} n${m.entries.indexOf(splitKey(k)[0]) + 1}, ${slot} ${base._uid}: ${base.substats.map(s => `${s.key} ${s.value}`).join(', ')}`)
-    const variants = lines.flatMap(l => l.adds.map(a => ({ l: l.key, a })))
-    const relicOf = (l: string, a: number, i: number): ScanRelic => {
-      const has = base.substats.some(s => s.key === l)
-      const substats = has ? base.substats.map(s => (s.key === l ? { ...s, value: s.value + a } : s)) : [...base.substats, { key: l, value: a }]
-      return { ...base, substats, _uid: `sweep:${k}:${i}` }
-    }
-    const vals = await eng.value(variants.map((v, i) => ({ relic: relicOf(v.l, v.a, i), placements: [{ m: mi, key: k }] })))
+    const rows = await sweep(eng, lines.flatMap(l => l.adds.map(a => ({ mi, key: k, slot, line: l.key, add: a }))))
     log(`  | Line | Added | Mean change (${m.mode === 'moc' ? 'AV, + = faster' : 'points'}) | +- SE | Bars | SPD before -> after |`)
-    vals.forEach((v, i) => {
-      const x = v.all[0], s = x.spd.find(y => y.key === k)
-      const { mean, se } = sampleOf(x.deltas)
-      log(`  | ${variants[i].l} | ${variants[i].a} | ${x.error ?? x.infeasible ?? mean.toFixed(1)} | ${se.toFixed(1)} | ${Number.isFinite(mean) ? eng.toUnits(m, k, mean).toFixed(3) : '-'} | ${s ? `${s.before.toFixed(2)} -> ${s.after.toFixed(2)}` : '-'} |`)
-    })
+    for (const r of rows) log(`  | ${r.line} | ${r.add} | ${r.problem ?? r.mean.toFixed(1)} | ${r.se.toFixed(1)} | ${Number.isFinite(r.bars) ? r.bars.toFixed(3) : '-'} | ${r.spd ? `${r.spd.before.toFixed(2)} -> ${r.spd.after.toFixed(2)}` : '-'} |`)
   }
   await eng.close()
 }

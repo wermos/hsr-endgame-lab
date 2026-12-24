@@ -33,15 +33,16 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
-import { parseRelic, statVec } from './proxy'
+import { parseRelic, statVec, SUB_TO_STAT } from './proxy'
 import { SLOTS } from './search'
 import { runProvenance, setMocScore, setPfScore, splitKey } from './sim'
 import { spdOrderPairs } from './core'
 import { loadEngine } from './value'
+import { STAT_TO_SUB, sweep, type SweepItem, type SweepRow } from './statsweep'
 import { sampleStats } from './value-rules'
 import { fillersFor, fourPiece, modelledSets, noBonus, planarPair, relabelPieces, twoPiece, twoPlusTwo, PLANAR2, RELIC4, type SetOption, type SetRef } from './setceiling-plan'
 import {
-  calibrationFactor, dropsAfter, EXTRA_PROBES, rollValues, meanSe, positives, probeIndexes, splitPlans, type SplitRow, pairKey, planVerdict, quantileTrials, runTrial, type Build, type DropT, type PlanRow, type SetTable, type Vec, type Wearer,
+  calibrationFactor, dropsAfter, EXTRA_PROBES, MID_ROLL, rollValues, meanSe, positives, probeIndexes, splitPlans, type SplitRow, pairKey, planVerdict, quantileTrials, runTrial, type Build, type DropT, type PlanRow, type SetTable, type Vec, type Wearer,
 } from './farmplans-model'
 import { drawDomainDrop, FIVE_STARS_PER_RUN, loadDomains, rng, seedOf, type Domain } from '../relics/drops'
 import { EQUIPMENT } from '../../tools/nousr/src/equipment'
@@ -409,11 +410,33 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
       md.push('### What counts as a better piece', '',
         'Calibrated bars per middle substat roll (farmplans-model.ts `MID_ROLL`, `rollValues`): the lines that make a farmed piece better for each wearer who gains in the best plan. A farmed piece must also carry at least the flat SPD of the piece it replaces, and keep the wearer in a set whose bonus is worth as much.', '',
         '| Wearer | Part | Gain | Lines it values (bars per roll) |', '|---|---|---:|---|')
+      const checks: Array<SweepItem & { model: number, who: string }> = []
       for (const y of why.sort((a, b) => b.g - a.g)) {
         const rv = rollValues(y.wr.w, y.wr.unit, factor![y.w][y.kind].f).filter(x => x[1] >= 0.001)
         md.push(`| ${name(y.wr.key)} ${nodeOf(y.wr.mode, y.wr.key)} | ${y.kind} | ${f2(y.g)} | ${rv.length ? rv.map(([k, v]) => `${k} ${v.toFixed(3)}`).join(', ') : 'none above 0.001 (the gain is from main stats)'} |`)
+        // The sim check: the slot this wearer most often changes, its top 3 lines at +1 / +2 / +3 middle rolls on the worn piece.
+        const id = y.kind === 'cavern' ? best.cavern : best.planar
+        const cfg = [...resOf.get(id)!.wearer[y.w].configs].sort((a, b) => b[1] - a[1])[0]
+        const slot = cfg?.[0].split(', ')[0].split(':')[0]
+        if (!slot) continue
+        for (const [stat, v] of rv.slice(0, 3)) for (const n of [1, 2, 3]) {
+          if (STAT_TO_SUB[stat]) checks.push({ mi: y.wr.mode, key: y.wr.key, slot, line: STAT_TO_SUB[stat], add: n * MID_ROLL[stat], model: n * v, who: `${name(y.wr.key)} ${nodeOf(y.wr.mode, y.wr.key)}` })
+        }
       }
       md.push('')
+      const tS = performance.now(), sS = judge.pool.sims
+      const rows = await sweep(eng, checks)
+      log(`  better-piece sim check: ${checks.length} variants, ${judge.pool.sims - sS} sims in ${((performance.now() - tS) / 1000).toFixed(0)} s`)
+      if (rows.length) {
+        md.push('**Sim check of those lines** (statsweep.ts `sweep`): the worn piece in the slot the wearer most often changes, with 1 / 2 / 3 middle rolls added to each line, simulated on the node at every HP scale (bars, mean +- SE; * = beyond 2 SE). The model column is the calibrated straight line. A row that jumps at one roll and then stays flat is a breakpoint step: what counts is crossing it, not more of the stat.', '',
+          '| Wearer | Slot | Line | +1 roll | +2 rolls | +3 rolls | Model (1 / 2 / 3) |', '|---|---|---|---:|---:|---:|---:|')
+        const cell = (r: SweepRow) => r.problem ? 'refused' : `${f2(r.bars)} +- ${Math.abs(eng.toUnits(modes[r.mi], r.key, r.se)).toFixed(2)}${Math.abs(r.mean) > 2 * r.se ? '*' : ''}`
+        for (let i = 0; i < rows.length; i += 3) {
+          const g = rows.slice(i, i + 3), c = checks.slice(i, i + 3)
+          md.push(`| ${c[0].who} | ${g[0].slot} | ${SUB_TO_STAT[g[0].line] ?? g[0].line} | ${g.map(cell).join(' | ')} | ${c.map(x => x.model.toFixed(2)).join(' / ')} |`)
+        }
+        md.push('')
+      }
     }
   }
   md.push(`## Best plans over ${horizon} weeks (one domain, or a cavern then a planar domain)`, '', '| Plan | Value | +- |', '|---|---:|---:|')

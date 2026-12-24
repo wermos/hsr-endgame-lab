@@ -111,7 +111,8 @@ is ~20% likely by chance alone. Fix: a factor needs at least 2 confirmed probes,
 of probes, so a real gain seen once is checked rather than dropped.
 
 The report now also says what makes a farmed piece better: per wearer who gains in the best plan, the calibrated bars per middle
-substat roll of each line (`rollValues`), and the JSON keeps each wearer's stat weights (`barsPerPoint`) and every probe.
+substat roll of each line (`rollValues`) with a sim check of +1 / +2 / +3 rolls on the worn piece (`statsweep.ts` `sweep`, about
+600 sims), and the JSON keeps each wearer's stat weights (`barsPerPoint`) and every probe.
 
 Run 5 (the same set tables, `runs/farm-plans-2026-12-24.md`, superseding run 4's file): factors fell to 0 for five wearer-kinds
 confirmed in 1 of 7 probes (Robin PF n2 planar among them). Best plan now Path of Possession 6 weeks then any planar domain 6 weeks,

@@ -15,6 +15,22 @@ Calibrated bars per middle substat roll (farmplans-model.ts `MID_ROLL`, `rollVal
 | Silver Wolf LV.999 MOC n3 | cavern | +0.07 | CRIT DMG 0.082, SPD 0.079, CRIT Rate 0.077 |
 | Sparkle PF n2 | cavern | +0.05 | SPD 0.070, CRIT DMG 0.012 |
 
+**Sim check of those lines** (statsweep.ts `sweep`): the worn piece in the slot the wearer most often changes, with 1 / 2 / 3 middle rolls added to each line, simulated on the node at every HP scale (bars, mean +- SE; * = beyond 2 SE). The model column is the calibrated straight line. A row that jumps at one roll and then stays flat is a breakpoint step: what counts is crossing it, not more of the stat.
+
+| Wearer | Slot | Line | +1 roll | +2 rolls | +3 rolls | Model (1 / 2 / 3) |
+|---|---|---|---:|---:|---:|---:|
+| Archer MOC n1 | Planar Sphere | CRIT DMG | +0.08 +- 0.08 | +0.08 +- 0.08 | +0.21 +- 0.09* | 0.05 / 0.09 / 0.14 |
+| Archer MOC n1 | Planar Sphere | CRIT Rate | +0.26 +- 0.14 | +0.39 +- 0.09* | +0.35 +- 0.03* | 0.04 / 0.08 / 0.12 |
+| Archer MOC n1 | Planar Sphere | ATK% | +0.14 +- 0.14 | +0.08 +- 0.08 | -14.29 +- 14.38 | 0.02 / 0.05 / 0.07 |
+| Archer PF n2 | Planar Sphere | CRIT Rate | +0.10 +- 0.05 | +0.14 +- 0.05* | +0.15 +- 0.05* | 0.01 / 0.02 / 0.03 |
+| Archer PF n2 | Planar Sphere | CRIT DMG | +0.07 +- 0.05 | +0.09 +- 0.05 | +0.10 +- 0.05 | 0.01 / 0.02 / 0.03 |
+| Archer PF n2 | Planar Sphere | ATK% | +0.06 +- 0.05 | +0.08 +- 0.05 | +0.09 +- 0.05 | 0.01 / 0.02 / 0.02 |
+| Silver Wolf LV.999 MOC n3 | Head | CRIT DMG | +0.09 +- 0.09 | +0.20 +- 0.11 | +0.41 +- 0.09* | 0.08 / 0.16 / 0.24 |
+| Silver Wolf LV.999 MOC n3 | Head | SPD | +0.14 +- 0.08 | +0.18 +- 0.11 | +0.09 +- 0.05 | 0.08 / 0.16 / 0.24 |
+| Silver Wolf LV.999 MOC n3 | Head | CRIT Rate | +0.10 +- 0.09 | +0.20 +- 0.11 | +0.41 +- 0.09* | 0.08 / 0.15 / 0.23 |
+| Sparkle PF n2 | Hands | SPD | +0.06 +- 0.06 | +0.22 +- 0.06* | +0.24 +- 0.06* | 0.07 / 0.14 / 0.21 |
+| Sparkle PF n2 | Hands | CRIT DMG | +0.06 +- 0.05 | +0.06 +- 0.05 | +0.07 +- 0.05 | 0.01 / 0.02 / 0.04 |
+
 ## Best plans over 12 weeks (one domain, or a cavern then a planar domain)
 
 | Plan | Value | +- |
@@ -164,4 +180,4 @@ The trials at the 25th / 50th / 75th percentile of each finalist plan; each chan
 | Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 6 weeks, then Fruit of Evil (Rutilant Arena / Broken Keel) for 6 weeks | 145 | +0.78 | +0.77 | Archer MOC n1 0.56 / 0.56; Sparkle PF n2 0.12 / 0.22; Archer PF n2 0.08 / 0.00; Silver Wolf LV.999 MOC n3 0.01 / 0.00 |
 | Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 6 weeks, then Fruit of Evil (Rutilant Arena / Broken Keel) for 6 weeks | 13 | +0.86 | +0.85 | Archer MOC n1 0.66 / 0.64; Archer PF n2 0.10 / 0.00; Sparkle PF n2 0.08 / 0.22; Silver Wolf LV.999 MOC n3 0.03 / 0.00 |
 
-Compute: 8818 sims, 11.2 min on 10 workers.
+Compute: 9439 sims, 11.9 min on 10 workers.

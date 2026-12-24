@@ -282,7 +282,8 @@ proxy weight, which a finite difference reads as a slope (Sparkle's PF Node 2 SP
 weeks" is worth, for every cavern and planar domain at 1-12 weeks (`--weeks 1,2,3,4,6,8,9,10,11,12`, `--horizon 12` for the
 verdict), and every split "a cavern for x weeks, then a planar domain for the rest" (caverns drop only relic slots and planar
 domains only planar slots, so a split is the sum of its two parts; `farmplans-model.ts` `splitPlans`). Reports name each domain with
-its sets. A longer horizon costs only Monte Carlo time (the relabels and probes do not grow). Per wearer
+its sets, and for each wearer who gains in the best plan, the lines that make a piece better: the calibrated straight-line value
+per roll and a sim check (`statsweep.ts` `sweep`: +1 / +2 / +3 rolls on the worn piece; a jump then flat row is a breakpoint step). A longer horizon costs only Monte Carlo time (the relabels and probes do not grow). Per wearer
 (a fielded member in one mode): set tables measured by relabel (the set ceiling's lens 1: every modelled relic set as a 4-piece,
 a 2-piece and a 2+2 with each worn set; "no bonus"; every planar pair; noise rule two-sided; SPD-lowering or turn-order-breaking
 relabels not allowed) and stats priced by the engine's sim-measured proxy, with the SPD floor. A Monte Carlo (`--trials 200`)
