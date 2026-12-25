@@ -116,6 +116,41 @@ export function holderOf(b: Build, uid: string): { member: string; slot: string 
   return undefined
 }
 
+export interface Filled {
+  key: string
+  slot: string
+  uid: string
+}
+
+/**
+ * Empty slots of `keys` in `at` given a baseline piece (maintenance plan 2.3: the proxy weights are measured on this build): per
+ * member and slot in order, the best piece by `proxy` that nobody in the build wears, ties by uid, as the search's own baseline.
+ */
+export function fillEmpty(
+  items: Item[],
+  at: Build,
+  keys: string[],
+  proxy: (key: string, uid: string) => number,
+): { build: Build; filled: Filled[] } {
+  const build = clone(at)
+  const filled: Filled[] = []
+  for (const key of keys) {
+    for (const slot of SLOTS) {
+      if (!build[key] || build[key][slot] !== undefined) continue
+      let best: { uid: string; v: number } | undefined
+      for (const it of items) {
+        if (it.slot !== slot || holderOf(build, it.uid)) continue
+        const v = proxy(key, it.uid)
+        if (!best || v > best.v || (v === best.v && it.uid < best.uid)) best = { uid: it.uid, v }
+      }
+      if (!best) continue
+      build[key][slot] = best.uid
+      filled.push({ key, slot, uid: best.uid })
+    }
+  }
+  return { build, filled }
+}
+
 /**
  * Puts `uid` on `member` in `slot`. If another member wears it, that member gets `member`'s previous piece (a swap), so a
  * relic is never on two characters.

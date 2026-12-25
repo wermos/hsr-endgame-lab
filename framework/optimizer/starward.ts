@@ -1089,6 +1089,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const tW = performance.now()
     const w = await memberWeights(ctx, pool, counts, spec.objective, liveKeys, ctx.original, base)
     console.log(`\n(2) Proxy weights: ${w.probes} probe builds in ${((performance.now() - tW) / 1000).toFixed(0)} s`)
+    if (w.filled.length)
+      console.log(
+        `    measured with a baseline piece in each empty slot (maintenance plan 2.3): ${w.filled.map(f => `${rosterLabel(f.key)} ${f.slot} ${f.uid}`).join(', ')}`,
+      )
     const setPlans = setPlansOf(ctx, liveKeys, num('set-plans', 4))
     const pruneTol = num('prune-tol', 0.005)
     const pruneFor = (roster: boolean) =>

@@ -1,7 +1,18 @@
 // node --test search.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assign, buildKey, pruneNoOps, search, SLOTS, type Build, type Evaluation, type Item, type SearchInput } from './search.ts'
+import {
+  assign,
+  buildKey,
+  fillEmpty,
+  pruneNoOps,
+  search,
+  SLOTS,
+  type Build,
+  type Evaluation,
+  type Item,
+  type SearchInput,
+} from './search.ts'
 import { poolReason, relicPool, rosterConflicts, type PoolRelic } from './pool.ts'
 
 /**
@@ -429,3 +440,23 @@ function holderOf(b: Build, uid: string): string | undefined {
   for (const [m, s] of Object.entries(b)) if (Object.values(s).includes(uid)) return m
   return undefined
 }
+
+test('fillEmpty puts the best piece by proxy nobody wears in each empty slot, ties by uid (maintenance plan 2.3)', () => {
+  const items: Item[] = [
+    { uid: 'r1', slot: 'Link Rope', set: 'A' },
+    { uid: 'r2', slot: 'Link Rope', set: 'A' },
+    { uid: 'r3', slot: 'Link Rope', set: 'B' },
+    { uid: 'b1', slot: 'Body', set: 'A' },
+  ]
+  const v: Record<string, number> = { r1: 1, r2: 5, r3: 5, b1: 2 }
+  const at: Build = { x: { Body: 'b1' }, y: {}, z: { 'Link Rope': 'r2' } }
+  const { build, filled } = fillEmpty(items, at, ['x', 'y'], (_k, u) => v[u])
+  // x: r2 is z's, so r3 (5, the only other 5); y: Body b1 is x's -> stays empty; rope: r1 left
+  assert.deepEqual(filled, [
+    { key: 'x', slot: 'Link Rope', uid: 'r3' },
+    { key: 'y', slot: 'Link Rope', uid: 'r1' },
+  ])
+  assert.equal(build.x['Link Rope'], 'r3')
+  assert.equal(at.x['Link Rope'], undefined) // the input is not changed
+  assert.equal(fillEmpty(items, { x: {} }, ['x'], () => 0).build.x['Link Rope'], 'r1') // a tie goes to the lower uid
+})

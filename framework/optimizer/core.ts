@@ -16,12 +16,14 @@ import { SUB_VALUES } from '../relics/outcomes'
 import { normName, poolReason, rosterConflicts, type PoolReason } from './pool'
 import { dot, elementOf, parseRelic, setPlansFor, simWeights, statVec, SUB_TO_STAT, type StatVec } from './proxy'
 import {
+  fillEmpty,
   holderOf,
   pruneNoOps,
   search,
   SLOTS,
   type Build,
   type Evaluation,
+  type Filled,
   type Item,
   type Move,
   type SearchResult,
@@ -265,9 +267,16 @@ export interface Weights {
   probes: number
   seconds: number
   zeroed: number
+  /** Empty slots measured with a baseline piece in them (maintenance plan 2.3). */
+  filled: Filled[]
 }
 
-/** Sim-derived proxy weights for `keys`, from each key's entry at build `at` (whose evaluations are `base`, by entry index). */
+/**
+ * Sim-derived proxy weights for `keys`, from each key's entry at build `at` (whose evaluations are `base`, by entry index).
+ * A member with an empty slot is measured again on the build with the search's baseline pieces in its team's empty slots
+ * (maintenance plan 2.3, user 2026-12-26): an empty slot has no main stat to swap, so ERR on a Link Rope, Outgoing Healing
+ * on a Body and element DMG on a Sphere would otherwise weigh 0 there (ledger 232: Bronya's Link Rope).
+ */
 export async function memberWeights(
   ctx: Ctx,
   pool: SimPool,
@@ -286,21 +295,45 @@ export async function memberWeights(
     all[i] = relicsFor(ctx, at, i)
     baseSum[i] = base.get(i)!.sum
   }
-  const { weights, probes } = await simWeights(
-    keys.map(k => ({
-      key: k,
-      member: splitKey(k)[1],
-      team: splitKey(k)[0],
-      worn: all[splitKey(k)[0]][splitKey(k)[1]],
-      element: elementOf(ctx.units.get(k)!.characterId),
-      unit: ctx.units.get(k)!,
-    })),
-    all,
-    baseSum,
-    ctx.source,
-    ctx.kernel,
-    b => evaluateTeams(pool, counts, b, objective),
-  )
+  const measure = (ks: string[], rel: Array<Record<string, ScanRelic[]>>, sums: number[]) =>
+    simWeights(
+      ks.map(k => ({
+        key: k,
+        member: splitKey(k)[1],
+        team: splitKey(k)[0],
+        worn: rel[splitKey(k)[0]][splitKey(k)[1]],
+        element: elementOf(ctx.units.get(k)!.characterId),
+        unit: ctx.units.get(k)!,
+      })),
+      rel,
+      sums,
+      ctx.source,
+      ctx.kernel,
+      b => evaluateTeams(pool, counts, b, objective),
+    )
+  const first = await measure(keys, all, baseSum)
+  const weights = first.weights
+  let probes = first.probes
+  const { build: filledAt, filled } = fillEmpty(ctx.items, at, keys, (k, u) => dot(weights[k] ?? {}, ctx.vec.get(u)!))
+  if (filled.length) {
+    const again = [...new Set(filled.map(f => f.key))]
+    const tIdx = [...new Set(again.map(k => splitKey(k)[0]))]
+    const allF: Array<Record<string, ScanRelic[]>> = []
+    for (const i of tIdx) allF[i] = relicsFor(ctx, filledAt, i)
+    const evs = await evaluateTeams(
+      pool,
+      counts,
+      tIdx.map(i => ({ team: i, relics: allF[i] })),
+      objective,
+    )
+    tIdx.forEach((i, j) => {
+      if (evs[j].error) throw new Error(`the build with baseline pieces in the empty slots cannot be run: ${evs[j].error}`)
+      baseSum[i] = evs[j].sum
+    })
+    const second = await measure(again, allF, baseSum)
+    for (const k of again) weights[k] = second.weights[k]
+    probes += second.probes + tIdx.length
+  }
   // Noise floor (coordinator's SPD investigation, 2026-12-05): a finite-difference weight on a step-function objective
   // has noise of ~1-1.5% per bump; substat weights below `minRel` of the base per mid roll are treated as zero.
   let zeroed = 0
@@ -317,7 +350,7 @@ export async function memberWeights(
         }
       }
     }
-  return { weights, probes, seconds: (performance.now() - t0) / 1000, zeroed }
+  return { weights, probes, seconds: (performance.now() - t0) / 1000, zeroed, filled }
 }
 
 /** One line per member: the objective's change per mid roll (per 1% for main-only stats), relative to |base|. */
