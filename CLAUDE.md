@@ -251,6 +251,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   3023 (identical stages and buffs). Fix the label at the next reset (`new-reset.md`).
 
 ## Deadlines and open items
+- Speed and maintainability plan (2026-12-25, ledger 236): `framework/maintenance-plan-2026-12.md`. Decisions 2.1-2.11 wait for
+  the user; the roadmap's exact items (3.x) need none. Engine plug-in mechanics (3.3) are due before MoC 1038 (~2027-01-25).
 - Deferred decision (user, 2026-12-09): score Archer + Hyacine on AS n2 with the recorded left-Arm play (3,227, clears under
   every buff, anchored) instead of the default Guide play (3,361, clears only with Unstoppable Momentum, unrecorded)? Recommended:
   Arm play; needs a per-team targeting setting in Starward. No effect on today's roster (ledger 132).
