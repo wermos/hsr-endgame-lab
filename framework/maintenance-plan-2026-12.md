@@ -75,6 +75,10 @@ The lesson: here, splitting work at the right moment matters more than overlap. 
 
 Each decision changes results or a standard (AGENTS.md G1). Options are listed with my recommendation first.
 
+**Answered 2026-12-26** (CLAUDE.md "Maintenance plan decisions"): the recommendation was taken for 2.1, 2.2 (plus a
+current-period-only switch), 2.3, 2.4, 2.7, 2.8, 2.9, 2.10 and 2.11. 2.5: 8 workers by default, 16 only when the machine is idle.
+2.6 is still open.
+
 ### 2.1 One pricing language (option A, deferred on 2026-12-25)
 
 Today five different rules answer "is B better than A?":

@@ -232,6 +232,20 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   those suggestions"): Starward and the value chain (`--upgrade`, `--farm-plans`, `--set-ceiling`) run only on modes not yet at full stars /
   Prismatic; future resets give enough runs to validate against. Pure Fiction is sunset in 5.0 (user, same day): its long-term relic
   value ends there.
+- Maintenance plan decisions (2026-12-26, user; `framework/maintenance-plan-2026-12.md` section 2, ledger 236):
+  - 2.1 one decision rule ("Yeah, one rule makes sense"): EV at x1 only screens; the paired best-of-k gain on the same seeds
+    decides everywhere (setting choice, chance search, banked-node pricing, value engine); reverses the 2026-12-25 deferral of option A.
+  - 2.2 long-term value over a basket ("pricing long-term relics also makes sense ... keep a 'optimize for the current shit only' mode
+    for emergency cases"): `--upgrade` / `--farm-plans` / `--set-ceiling` price over the live period plus recent periods of the modes
+    that remain (MoC, AS), with a current-period-only switch. Starward stays live and unfinished-only.
+  - 2.3 empty-slot weights measured on the build with the baseline piece filled in.
+  - 2.4 Dan Heng PT / Sunday read at use (D4a; "I am always for making the sim closer to the game").
+  - 2.5 workers (supersedes D6 2026-12-14): 8 by default; 16 only when the machine is idle ("when a 16 core run was running, I was
+    playing MC and it was lagging").
+  - 2.7 retire the unused optimizer paths; 2.8 a formatter on `framework/` (one whitespace commit, then a gate check); 2.9 the docs
+    revamp; 2.10 commit the reviews, delete the stray `objective.ts`, record parked branches and delete merged ones, free SSD space
+    ("I am always for saving SSD space"); 2.11 measure where the final pass spends its seeds, then decide.
+  - 2.6 Pure Fiction: freeze or delete, open (user asked what freezing means).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
