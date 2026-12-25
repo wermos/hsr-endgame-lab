@@ -527,14 +527,14 @@ export function parseSettingLabel(label: string): { stageBuff?: string, kitOptio
 /**
  * Review PV-6: the scenario options of a Starward run that the value engine must re-apply when it re-reads the run (its
  * `provenance.options`): `stage-cycles` (default the mode's), `targeting`, `eidolon` ("robin=2,key=n", priced eidolons). Options the
- * engine cannot honour are refused rather than silently dropped: `hp-scale` (the engine sets enemy HP per scale itself) and
- * `candidates` (the engine finds teams among the default candidates).
+ * engine cannot honour are refused rather than silently dropped: `hp-scale` (the engine sets enemy HP per scale itself).
+ * `candidates` (the run's own team list, as given on its command line) is returned: the engine finds each team there first, then
+ * among the default candidates (2026-12-25: a MoC-only run made with --candidates).
  */
-export function runOverrides(options: Record<string, unknown> | undefined, defaultCycles: number, file = 'run'): { cycles: number, targeting?: string, eidolons?: Record<string, number> } {
+export function runOverrides(options: Record<string, unknown> | undefined, defaultCycles: number, file = 'run'): { cycles: number, targeting?: string, eidolons?: Record<string, number>, candidates?: string[] } {
   const o = options ?? {}
   const given = (k: string) => o[k] !== undefined && o[k] !== null && o[k] !== false
   if (given('hp-scale') && Number(o['hp-scale']) !== 1) throw new Error(`${file}: made with --hp-scale ${String(o['hp-scale'])}; the value engine sets the enemy HP per scale itself and cannot re-read it`)
-  if (given('candidates')) throw new Error(`${file}: made with --candidates; the value engine finds teams among the default candidates and cannot re-read it`)
   const cycles = given('stage-cycles') ? Number(o['stage-cycles']) : defaultCycles
   if (!Number.isInteger(cycles) || cycles < 1) throw new Error(`${file}: stage-cycles ${String(o['stage-cycles'])}`)
   let eidolons: Record<string, number> | undefined
@@ -545,7 +545,9 @@ export function runOverrides(options: Record<string, unknown> | undefined, defau
       return [k.trim(), e]
     }))
   }
-  return { cycles, ...(given('targeting') && { targeting: String(o.targeting) }), ...(eidolons && { eidolons }) }
+  const candidates = given('candidates') ? String(o.candidates).split(',').map(s => s.trim()).filter(Boolean) : undefined
+  if (candidates && !candidates.length) throw new Error(`${file}: candidates "${String(o.candidates)}" names no team`)
+  return { cycles, ...(given('targeting') && { targeting: String(o.targeting) }), ...(eidolons && { eidolons }), ...(candidates && { candidates }) }
 }
 
 /** The labels to simulate for a node: the run's own setting first, then the best others by `score` (higher = better), `k` in all. */

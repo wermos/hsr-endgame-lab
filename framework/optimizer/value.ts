@@ -33,7 +33,8 @@
  *
  * `scaledJudge` (the pooled perturbed sims) is also starward.ts's benefit check.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { arg, flag, num, parseRef } from './cli'
 import { keysOf, loadCtx, memberWeights, spdOrderPairs, weightLines, type Ctx } from './core'
 import { barWidth, errorBar, rosterTotals, type Mode, type NodeResult } from './objective'
@@ -43,7 +44,7 @@ import { PLANAR_SLOTS, SLOTS, type Build } from './search'
 import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type MonteCarloTask, type Objective, type SimOut, type TeamEval, type TeamRef } from './sim'
 import { BASE_VARIANT, type PolicyEdit, type PolicyOverride } from './policy-variants'
 import { attemptMatches, AV_PER_CYCLE, bestPerMode, bestSettingIndex, chanceChange, chanceDeltas, chanceFallback, chancePairing, DEFAULT_ATTEMPTS, DEFAULT_CHANCE_SEEDS, DEFAULT_NOISE_K, evenScales, expectedBankedCycles, median, minDetectable, nodeJitter, parseBankedResult, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, wilson, withAttempts, type SeedOutcome } from './value-rules'
-import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
+import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf, OPTIMIZER_DIR } from './starward'
 import { attemptVerdict, expectedBestOf, lowerIsBetter, smoothValue } from './attempts'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -281,8 +282,11 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const j = rec ? run.joint.find(x => x.teams.join('|') === rec.teams.join('|')) : run.joint.find(x => [...x.teams].sort().join('|') === [...run.current].sort().join('|'))
     if (!j) throw new Error(`${file}: no joint result for ${rec ? 'the recommended' : 'the current'} roster`)
     const entries = j.teams.map((team, n) => {
-      const path = DEFAULT_CANDIDATES_ABS.find(c => parseRef(c, {}).teamId === team)
-      if (!path) throw new Error(`no candidate scenario for team ${team}`)
+      // The run's own --candidates first (resolved from the folder Starward runs in), then the defaults.
+      const own = runOv.candidates?.map(c => resolve(OPTIMIZER_DIR, c)).find(c => parseRef(c, {}).teamId === team)
+      const path = own ?? DEFAULT_CANDIDATES_ABS.find(c => parseRef(c, {}).teamId === team)
+      if (!path) throw new Error(`no candidate scenario for team ${team}${runOv.candidates ? ` in the run's --candidates or the defaults` : ''}`)
+      if (!existsSync(parseRef(path, {}).scenarioPath)) throw new Error(`${file}: team ${team}: scenario ${parseRef(path, {}).scenarioPath} not found`)
       const s = j.settings[n]
       const stage = `${run.prefix}-node${n + 1}`
       refs.push(parseRef(path, { ...runOv, stage, ...(s.stageBuff !== undefined && { stageBuff: s.stageBuff }), ...(s.kitOptions && { kitOptions: s.kitOptions }), ...(s.policy && { policy: s.policy }), ...(s.picks && { picks: s.picks }) }))
@@ -524,7 +528,8 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const b: Build = Object.fromEntries(m.keys.map(k => [k, { ...build[k] }]))
     const touched = new Set([splitKey(key)[0]])
     const holder = origUid ? m.keys.find(k => build[k][slot] === origUid) : undefined
-    if (holder && holder !== key) { b[holder][slot] = build[key][slot]; touched.add(splitKey(holder)[0]) }
+    // The swap rule: the holder takes the member's piece; a member with nothing in the slot leaves the holder's slot empty (the game).
+    if (holder && holder !== key) { if (build[key][slot] !== undefined) b[holder][slot] = build[key][slot]; else delete b[holder][slot]; touched.add(splitKey(holder)[0]) }
     b[key][slot] = relic._uid!
     const slotsUsed = [slot, ...also.map(r => r.slot)]
     if (new Set(slotsUsed).size !== slotsUsed.length) throw new Error(`placed: two pieces for one slot on ${key} (${slotsUsed.join(', ')})`)
@@ -704,11 +709,13 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const m = modes[mi], slot = relic.slot, old = build[key][slot], oldBase = m.rosterBase
     const holder = origUid ? m.keys.find(k => k !== key && build[k][slot] === origUid) : undefined
     judge.addRelic(relic)
-    if (holder) build[holder][slot] = old // one relic per member slot: the holder takes the replaced piece
+    // One relic per member slot: the holder takes the replaced piece (its slot goes empty when the member wore nothing there).
+    const put = (k: string, uid: string | undefined) => { if (uid !== undefined) build[k][slot] = uid; else delete build[k][slot] }
+    if (holder) put(holder, old)
     build[key][slot] = relic._uid!
     await judge.ensure(m.entries.map(i => ({ build, entry: i })))
     m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + judge.teamEval(build, si, i)!.sum, 0))))
-    return () => { build[key][slot] = old; if (holder) build[holder][slot] = origUid!; m.rosterBase = oldBase }
+    return () => { put(key, old); if (holder) build[holder][slot] = origUid!; m.rosterBase = oldBase }
   }
   // ---- By attempts (user 2026-12-25, option (a) of attempt-pricing-design-2026-12.md): the top candidates of a run compared on seeded
   // attempts (the chance task's seeds: crits, enemy targets, allies' targets and Imprisonment drawn) in the engine's smooth measure:

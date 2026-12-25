@@ -1,0 +1,70 @@
+Farm plans on the value engine — PF points uncapped; MoC counted av; inputs runs/starward-moc-1037-12.json
+MOC moc-1037-12 (starward-moc-1037-12.json): n1 archer_rmc [policy=n1_video + nemesis=archer], n2 phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon + lead=phainon], n3 elation [pearl.technique_target=sw] on current builds; node values at scale 1: 378.4 AV, 1495.0 AV, 448.2 AV
+  settings MOC n2 phainon_dhpt_sunday_bronya: dhpt.technique_bondmate=phainon + lead=phainon | dhpt.technique_bondmate=phainon + lead=bronya <- baseline | dhpt.technique_bondmate=bronya + lead=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n3 elation: pearl.technique_target=sw | pearl.technique_target=yaoguang <- baseline | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_rmc: jitter 20.1 AV; detectable gain 25.4 AV at 5 scales vs the 1% bar 23.2 -> NOISY: 9 scales, detectable 18.9 AV
+    MOC n2 phainon_dhpt_sunday_bronya: jitter 102.8 AV; detectable gain 130.0 AV at 5 scales vs the 1% bar 23.2 -> NOISY: 9 scales, detectable 96.9 AV
+    MOC n3 elation: jitter 21.7 AV; detectable gain 27.5 AV at 5 scales vs the 1% bar 23.2 -> NOISY: 9 scales, detectable 20.5 AV
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 63 sims in 16 s on 6 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 775 probe sims in 75 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 477 sims in 70 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.06 bars
+    Rin Tohsaka MOC: Eagle of Twilight Line 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 94.20 bars, Diviner of Distant Reach 2-piece worth 94.20 bars, Sprightly Vonwacq 2-piece worth 80.81 bars
+    Trailblazer MOC: Hero of Triumphant Song 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00), Sprightly Vonwacq 2-piece worth 0.17 bars
+    Phainon MOC: Wavestrider Captain 4-piece worth 2.13 bars, Arcadia of Woven Dreams 2-piece worth 1.99 bars
+    Dan Heng • Permansor Terrae MOC: Self-Enshrouded Recluse 4-piece worth 0.99 bars, Lushaka, the Sunken Seas 2-piece worth 1.44 bars
+    Sunday MOC: Sacerdos' Relived Ordeal 4-piece worth 1.35 bars, Lushaka, the Sunken Seas 2-piece worth 1.98 bars
+    Bronya MOC: Sacerdos' Relived Ordeal 4-piece worth 0.93 bars
+    Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.05 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.08 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.05 bars, Sprightly Vonwacq 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+  export: archive_output-2026-12-24T01-34-35.json
+  left out: Bronya on MOC n2 (an empty relic slot)
+  wearers: 11 (MOC 11); sets the sim can run: 23 relic, 16 planar; not modelled (no bonus priced): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
+
+Set tables: 945 relabels over 11 wearers x ~21 sims (node settings x HP scales) = ~19845 sims (cached ones are not repeated)
+Monte Carlo: 32 domains x 200 trials x up to 1058 drops (12 weeks); finalists: 3 plans x 3 trials
+    set tables: 3429 of ~19845 sims, 1 min
+    set tables: 4275 of ~19845 sims, 2 min
+    set tables: 5167 of ~19845 sims, 3 min
+    set tables: 6632 of ~19845 sims, 4 min
+    set tables: 8352 of ~19845 sims, 5 min
+    set tables: 10077 of ~19845 sims, 6 min
+    set tables: 11259 of ~19845 sims, 7 min
+    set tables: 12330 of ~19845 sims, 8 min
+    set tables: 13065 of ~19845 sims, 9 min
+    set tables: 13811 of ~19845 sims, 10 min
+    set tables: 14582 of ~19845 sims, 11 min
+    set tables: 15807 of ~19845 sims, 12 min
+    set tables: 16854 of ~19845 sims, 13 min
+    set tables: 17442 of ~19845 sims, 14 min
+    set tables: 18036 of ~19845 sims, 15 min
+    set tables: 18612 of ~19845 sims, 16 min
+  19089 sims in 998 s
+  table entries: 184 significant, 584 within noise or current (0), 199 not allowed (SPD lowered 198, turn order 0, other 1)
+  most SPD refusals: Sparkle MOC n1 83, Sunday MOC n2 36, Yao Guang MOC n3 36, Pearl MOC n3 36 (leaving a set whose bonus gives SPD lowers SPD)
+  SPD room: Archer on MOC n1 may gain < 36.62 flat SPD (turn order)
+  drops drawn and valued in 11.3 s
+  calibration pass (uncalibrated model, 40 trials): 38.2 s
+  calibration probes: 106 end builds (18 in a second round for wearers with one confirmed probe), 2124 sims in 118 s; 19 farmed pieces of unmodelled sets given distinct unmodelled set ids (no bonus, as the model prices them)
+  Monte Carlo (calibrated, 200 trials) in 48.6 s
+  finalists: 9 end builds, 45 sims in 0 s
+  by attempts: 5 end builds of the top 5 plans' median trials, 2 s
+    Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 12 weeks: model +0.18, by attempts +0.00 counted (all wearers +0.07 +- 0.02)
+    Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 11 weeks, then Untoppled Walls (Space Sealing Station / Fleet of the Ageless) for 1 weeks: model +0.18, by attempts +0.00 counted (all wearers +0.07 +- 0.02)
+    Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 11 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 1 weeks: model +0.18, by attempts +0.00 counted (all wearers +0.07 +- 0.02)
+    Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 11 weeks, then Gentle Words (Pan-Cosmic Commercial Enterprise / Celestial Differentiator) for 1 weeks: model +0.18, by attempts +0.00 counted (all wearers +0.07 +- 0.02)
+    Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 11 weeks, then Permafrost (Belobog of the Architects / Inert Salsotto) for 1 weeks: model +0.18, by attempts +0.00 counted (all wearers +0.07 +- 0.02)
+  better-piece sim check: 0 variants, 0 sims in 0 s
+
+# Farm plans 2026-12-25
+
+Made by `node dist/optimize.js --farm-plans runs/starward-moc-1037-12.json --workers 6 --out runs/farm-plans-2026-12-25` (framework/optimizer/farmplans.ts; method in its header and farmplans-model.ts). Export: `archive_output-2026-12-24T01-34-35.json`. 200 trials per plan; 88 five-star drops a week at 240 TP a day. Values are bars (error-bar units) summed over the modes, after calibration against the sim.
+
+**Best plan over 12 weeks: farm Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 12 weeks: +0.18 +- 0.00 bars.** Next: Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse) for 11 weeks, then Untoppled Walls (Space Sealing Station / Fleet of the Ageless) for 1 weeks +0.18 (too close to call: difference +0.00 +- 0.00). Mostly from Trailblazer MOC n1 +0.18.
+
+Wrote runs/farm-plans-2026-12-25.md, runs/farm-plans-2026-12-25.json, runs/farm-plans-2026-12-25.log (23.0 min)

@@ -228,6 +228,10 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   finalists' order (MoC by P(full stars)) use it. Option A (attempts everywhere) deferred to a later decision point (user).
   Value engine (same day, user "Yes, top 5 by attempts"): EV screens; each run's top 5 checked on attempts in the smooth measures
   (MoC AV to clear (a failed attempt counts the window), PF / AS uncapped points; `--attempt-top`), shown next to the EV verdict.
+- Unfinished modes only (2026-12-25, user: "Running it for already-finished modes is a waste of time because I'll most likely not act on
+  those suggestions"): Starward and the value chain (`--upgrade`, `--farm-plans`, `--set-ceiling`) run only on modes not yet at full stars /
+  Prismatic; future resets give enough runs to validate against. Pure Fiction is sunset in 5.0 (user, same day): its long-term relic
+  value ends there.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

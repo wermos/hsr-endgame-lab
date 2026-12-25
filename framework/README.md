@@ -267,7 +267,7 @@ penalties; a node not cleared keeps its not-cleared penalty), the default for `-
 
 **Relic value engine (`optimizer/value.ts`)**, shared by `--upgrade`, `--recon`, `--farm-plans` and `--set-ceiling`: per mode the roster the Starward run
 recommends (else the current one; the run's `--eidolon` / `--targeting` / `--stage-cycles` re-applied from its provenance, runs made
-with `--hp-scale` / `--candidates` refused: review PV-6), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
+with `--hp-scale` refused: review PV-6; a run made with `--candidates` finds its teams in that list first, then the defaults), a hypothetical relic is put on every fitting member (top `--placements` per mode by the
 proxy screen, set-keeping first), each team simulated at every enemy-HP scale (0.96..1.04, as the benefit check), value =
 the best placement's mean gain per mode in error-bar units, summed over modes. "Worth it" = the benefit check would keep it
 (gain > 0 at every scale, >= 1% of the roster's value on average). No SPD / ERR or main-stat refusal; only hard rules (one relic

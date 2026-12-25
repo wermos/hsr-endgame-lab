@@ -91,6 +91,8 @@ import type { Build, Evaluation, SearchResult } from './search'
 import { evaluateTeams, getMocScore, getPfScore, makeRosterEvaluator, rosterKey, runProvenance, setMocScore, setPfScore, SimPool, splitKey, stagePoints, type MonteCarloTask, type Objective, type SimTask, type TeamEval, type TeamRef, type WorkerConfig } from './sim'
 
 const HERE = resolve(import.meta.dirname, '..')
+/** The folder Starward runs from (framework/optimizer): a run's --candidates paths resolve against it. */
+export const OPTIMIZER_DIR = HERE
 /**
  * Candidate teams (framework/teams.json and its variants), all on the newest export (`archive_output-*.json`). The Elation
  * team is set up as the user plays it (lineup order, SW LV.999 as Pearl's technique target; recording 21.56.14.24, ledger 41).

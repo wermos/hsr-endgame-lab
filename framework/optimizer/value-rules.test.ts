@@ -232,7 +232,8 @@ test('runOverrides: stage cycles, targeting and eidolons from provenance.options
   assert.deepEqual(runOverrides(undefined, 5), { cycles: 5 }) // an old run without provenance: the mode's default
   assert.deepEqual(runOverrides({ 'hp-scale': 1 }, 21), { cycles: 21 })
   assert.throws(() => runOverrides({ 'hp-scale': 1.02 }, 30), /hp-scale/)
-  assert.throws(() => runOverrides({ candidates: 'a.json:t' }, 30), /candidates/)
+  assert.deepEqual(runOverrides({ candidates: 'a.json:t, b.json:u' }, 30), { cycles: 30, candidates: ['a.json:t', 'b.json:u'] })
+  assert.throws(() => runOverrides({ candidates: ' , ' }, 30), /names no team/)
   assert.throws(() => runOverrides({ eidolon: 'robin=7' }, 30), /eidolon/)
   assert.throws(() => runOverrides({ eidolon: 'robin' }, 30), /eidolon/)
 })

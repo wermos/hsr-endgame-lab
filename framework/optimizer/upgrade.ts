@@ -270,7 +270,9 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const full = plan.n > 0 ? decisionTree(plan.n, comps, worth, units, 0, startLevel, plan.previewFirst ? plan.levels.slice(1) : plan.levels) : undefined
     const nextRoll = full?.children ? `at +${full.children[0].level}: ${full.children.map((ch, i) => `${names[i]} ${Math.round(100 * ch.pWorth)}%`).join(', ')}` : ''
     const wp = top ? winPl.get(top[0]) : undefined
-    const wornSet = wp ? setOf(eng.judge.relicOf(eng.build[wp.key][r.slot]) as unknown as DisplayRelic) : ''
+    // An empty slot (nothing worn there: e.g. a character without a Link Rope) has no worn set.
+    const wornUid = wp ? eng.build[wp.key][r.slot] : undefined
+    const wornSet = wornUid ? setOf(eng.judge.relicOf(wornUid) as unknown as DisplayRelic) : ''
     // A representative +15 copy: the simulated composition at the probability-weighted median of the +15 value.
     const order = idx.map((i, n) => ({ n, p: comps[i].p, u: vals[n].units })).sort((a, b) => a.u - b.u)
     let acc = 0
@@ -286,7 +288,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const row: Row = {
       winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], nowRelic, rollSpread, decidedAt0, downedNote,
       uid: r._uid, slot: r.slot, set: r.name ?? r.set_id, main: r.mainstat, level: r.level, owner, lines, relic, nextRoll,
-      winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '', wornSet, offSet: !!wp && wornSet !== setOf(r as unknown as DisplayRelic),
+      winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '', wornSet, offSet: !!wp && !!wornSet && wornSet !== setOf(r as unknown as DisplayRelic),
       bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}${nowBest.chance ? ` (${eng.chanceNote(nowBest)})` : ''}` : '',
       eValue15, eValue, placement: top ? withBreak(top[0]) : '(none gains)', placementsTried: placements.map(eng.who), spdLowering,
       instruction: instr, tree: plan.previewFirst && tree.decision !== 'stop' ? [`level to +${plan.levels[0]} (adds the known 4th line ${names[3]})`, ...desc] : desc,

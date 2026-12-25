@@ -95,29 +95,29 @@ as good as Broken Keel 14634 within the noise; 14634 needs no swap, so it stays.
 
 ## Relic levelling and farming
 
-From the 2026-12-17 runs (`framework/optimizer/runs/upgrade-2026-12-17.md`).
+From the 2026-12-25 runs on MoC only (PF and AS are banked, so they are left out): `framework/optimizer/runs/upgrade-2026-12-25.md`,
+`farm-plans-2026-12-25.md`, `set-ceiling-2026-12-25.md`. Each run's top candidates were also checked on 200 drawn attempts.
 
-**Nothing is clearly worth levelling.**
+**Nothing to level or farm for MoC this period.**
 
-- Best candidate: 28100 (Body, +0 Guard of Wuthering Snow, main ATK%; HP% 3.4%, DEF% 5.4%, SPD 2, Effect Hit Rate 3.8%;
-  unequipped). A 72% chance of being worth it, but the expected gain is tiny (0.03 error bars), and it is valued on Anaxa in a PF
-  team you don't field.
-- Long shot: 8924 (Link Rope, +0 Forge of the Kalpagni Lantern, main Energy Regeneration Rate; HP% 4.3%, ATK% 3.8%, SPD 2, CRIT
-  Rate 2.5% at +3; unequipped), 6%.
+### Levelling
 
-These values use each mode's current roster where Starward's pick doesn't beat it by more than the error bars. MoC Node 2's team
-(The Herta / Anaxa / Tribbie / Hyacine) is not valued because it goes down on current builds.
+- **15212** (Link Rope, +0 Broken Keel, main ATK%; SPD 2, CRIT DMG 5.1%, Effect RES 3.4%, Break Effect 5.8%; unequipped) tops
+  the list for Bronya. That is only because her rope slot is empty in the export, so it was scored against no rope at all.
+  Wear 14634 as above; this is no reason to level 15212.
+- **Three Sprightly Vonwacq ropes for Sparkle** (23443, 31869, 30130; all +0, main ATK%, unequipped): the EV price says level
+  (25-35% chance of being worth it), but by attempts each is clearly worse than her current rope. Don't level them.
 
-**Farming** (plan-based check, 2026-12-24 export; `framework/optimizer/runs/farm-plans-2026-12-24.md`):
+### Farming
 
-- **Plan:** Path of Possession (Ever-Glorious Magical Girl / Diviner of Distant Reach) for 6 weeks, then any planar domain for
-  6 weeks: +0.79 bars. Planar alone for 12 weeks is +0.72; Possession alone +0.19.
-- **Which planar domain barely matters.** The value is Planar Sphere and Link Rope stats for Archer, mostly on MoC Node 1. For
-  him a better piece has CRIT DMG, CRIT Rate, then ATK% lines.
-- **What Possession is for:**
-  - a better Ever-Glorious Magical Girl Head for Silver Wolf LV.999 (MoC Node 3): at least 7.2 SPD (her Head's), plus CRIT Rate
-    or CRIT DMG rolls (worth the same per roll in the sim; it takes 2-3 extra rolls to show);
-  - a Diviner of Distant Reach Hands that takes Sparkle (PF Node 2) past a step between 168.65 and 169.65 SPD (she has 166.65;
-    170 on the character screen is safely past it). Her Hands has 7.5 SPD, so the new one needs about 10-10.5 (four or five SPD
-    rolls). Short of the step it does nothing; CRIT DMG does not show. This step belongs to
-    today's PF Node 2 stage (`framework/optimizer/runs/statsweep-2026-12-24.md`), so it may not carry to the next Pure Fiction.
+- **Best plan:** Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse), +0.18 bars, all from the
+  Trailblazer on Node 1. By attempts it is not clearly better. Skip it.
+- **Set checks:** Archer in As Navigator Isee Sees It (Path of Insight: As Navigator Isee Sees It / Divine-Querying Master Smith)
+  and the Trailblazer in World-Remaking Deliverer price at +0.41 / +0.48 bars, but neither is clearly better by attempts. Both
+  are on Node 1, which is banked.
+
+### What the checks can't see yet
+
+- Node 2's EV runs jitter by about 100 AV, so small relic gains there don't show.
+- Bronya was left out of the farming and set checks because of her empty rope slot. After you equip 14634, a new export lets
+  them include her.

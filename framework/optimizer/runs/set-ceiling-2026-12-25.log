@@ -1,0 +1,52 @@
+Set ceiling on the value engine — PF points uncapped; MoC counted av; inputs runs/starward-moc-1037-12.json; characters: all
+MOC moc-1037-12 (starward-moc-1037-12.json): n1 archer_rmc [policy=n1_video + nemesis=archer], n2 phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon + lead=phainon], n3 elation [pearl.technique_target=sw] on current builds; node values at scale 1: 378.4 AV, 1495.0 AV, 448.2 AV
+  settings MOC n2 phainon_dhpt_sunday_bronya: dhpt.technique_bondmate=phainon + lead=phainon | dhpt.technique_bondmate=phainon + lead=bronya <- baseline | dhpt.technique_bondmate=bronya + lead=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC n3 elation: pearl.technique_target=sw | pearl.technique_target=yaoguang <- baseline | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC n1 archer_rmc: jitter 20.1 AV; detectable gain 25.4 AV at 5 scales vs the 1% bar 23.2 -> NOISY: 9 scales, detectable 18.9 AV
+    MOC n2 phainon_dhpt_sunday_bronya: jitter 102.8 AV; detectable gain 130.0 AV at 5 scales vs the 1% bar 23.2 -> NOISY: 9 scales, detectable 96.9 AV
+    MOC n3 elation: jitter 21.7 AV; detectable gain 27.5 AV at 5 scales vs the 1% bar 23.2 -> NOISY: 9 scales, detectable 20.5 AV
+  MoC counted as: av (--moc-score cycles|av; objective.ts MocScore); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 63 sims in 19 s on 4 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 775 probe sims in 106 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 477 sims in 77 s
+    Archer MOC: Genius of Brilliant Stars 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.06 bars
+    Rin Tohsaka MOC: Eagle of Twilight Line 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle MOC: Sacerdos' Relived Ordeal 2-piece worth 94.20 bars, Diviner of Distant Reach 2-piece worth 94.20 bars, Sprightly Vonwacq 2-piece worth 80.81 bars
+    Trailblazer MOC: Hero of Triumphant Song 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00), Sprightly Vonwacq 2-piece worth 0.17 bars
+    Phainon MOC: Wavestrider Captain 4-piece worth 2.13 bars, Arcadia of Woven Dreams 2-piece worth 1.99 bars
+    Dan Heng • Permansor Terrae MOC: Self-Enshrouded Recluse 4-piece worth 0.99 bars, Lushaka, the Sunken Seas 2-piece worth 1.44 bars
+    Sunday MOC: Sacerdos' Relived Ordeal 4-piece worth 1.35 bars, Lushaka, the Sunken Seas 2-piece worth 1.98 bars
+    Bronya MOC: Sacerdos' Relived Ordeal 4-piece worth 0.93 bars
+    Sparxie MOC: Ever-Glorious Magical Girl 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.05 bars
+    Yao Guang MOC: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.08 bars
+    Pearl MOC: Dreamlit Actor 4-piece worth 0.05 bars, Sprightly Vonwacq 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Silver Wolf LV.999 MOC: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+  export: archive_output-2026-12-24T01-34-35.json
+  skipped Bronya: an empty relic slot (Link Rope): equip a piece there first
+  sets the sim can run: 23 relic, 16 planar; not modelled (cannot be simulated): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
+
+Relabels: 11 characters on 11 nodes, 706 options (~64 per character) = 706 builds x ~21 sims (node settings x HP scales) = ~14826 sims (cached ones are not repeated); then 2+2 pairs of the 3 best 2-piece probes
+  14418 sims in 945 s
+  self-test (current sets relabelled to themselves): largest change 0 (0 expected)
+  owned lens: 21 owned builds simulated (459 sims, 42 s); costs from 2000 random drops per (member, slot, main stat)
+  combined pairs simulated: 0
+
+Top 4 options by attempts (each on the mode where it counts most; relabelled pieces vs the current build):
+  Trailblazer World-Remaking Deliverer (4) (MOC): EV 0.48 bars; +0.09 +- 0.03 bars by attempts (best of 3, 200 seeds; archer_rmc 342 -> 333 AV): not clearly better
+  Archer As Navigator Isee Sees It (4) (MOC): EV 0.41 bars; +0.22 +- 0.04 bars by attempts (best of 3, 200 seeds; archer_rmc 342 -> 320 AV): not clearly better
+  Pearl Broken Keel (MOC): EV 0.09 bars; +0.03 +- 0.02 bars by attempts (best of 3, 200 seeds; elation 439 -> 432 AV): not clearly better
+  Rin Tohsaka Pan-Cosmic Commercial Enterprise (MOC): EV 0.00 bars; +0.00 +- 0.00 bars by attempts (best of 3, 200 seeds; archer_rmc 342 -> 342 AV): not clearly better
+  Archer: relic farm As Navigator Isee Sees It (4) at Path of Insight (~15,453 TP for +0.41 bars, 0.03 per 1,000 TP) | planar keep
+  Rin Tohsaka: relic keep | planar keep
+  Sparkle: relic keep | planar keep
+  Trailblazer: relic farm World-Remaking Deliverer (4) at Path of Hidden Salvation (~4,637 TP for +0.48 bars, 0.10 per 1,000 TP) | planar keep
+  Phainon: relic keep | planar keep
+  Dan Heng • Permansor Terrae: relic keep | planar keep
+  Sunday: relic keep | planar keep
+  Sparxie: relic keep | planar keep
+  Yao Guang: relic keep | planar keep
+  Pearl: relic keep | planar keep
+  Silver Wolf LV.999: relic keep | planar keep
+
+16198 sims, 21.5 min; wrote runs/set-ceiling-2026-12-25.md, runs/set-ceiling-2026-12-25.json and runs/set-ceiling-2026-12-25.log
