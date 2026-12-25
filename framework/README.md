@@ -248,12 +248,19 @@ node node_modules/vite/bin/vite.js build --config ../../framework/optimizer/vite
 cd ..\..\framework\optimizer
 node dist/optimize.js --starward moc-1036-12 --json runs/starward-moc-1036-12.json   # or pf-2028-4, as-3023-4
 node dist/optimize.js --starward pf-2028-4 --no-optimize                                # current builds only (seconds)
-node dist/optimize.js --recon runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json --json runs/recon-2026-12.json
-node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/upgrade-<date>.md/.json
-node dist/optimize.js --farm-plans runs/starward-moc-1037-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json   # -> runs/farm-plans-<date>.md/.json/.log
-node dist/optimize.js --set-ceiling all   # (or Pearl,Archer) the three Starward runs by default -> runs/set-ceiling-<date>.md/.json/.log
+node dist/optimize.js --upgrade basket      # -> runs/upgrade-<date>.md/.json (basket: optimizer/basket.json)
+node dist/optimize.js --farm-plans basket   # -> runs/farm-plans-<date>.md/.json/.log
+node dist/optimize.js --set-ceiling all     # (or Pearl,Archer) over the basket by default -> runs/set-ceiling-<date>.md/.json/.log
+node dist/optimize.js --upgrade current     # emergency: the live period only
 node --test objective.test.ts search.test.ts robust.test.ts upgrade-plan.test.ts value-rules.test.ts simcache.test.ts provenance.test.ts farmplans-model.test.ts policy-variants.test.ts setceiling-plan.test.ts downrisk.test.ts
 ```
+
+**The long-term basket (maintenance plan 2.2, user 2026-12-26):** `--upgrade`, `--recon`, `--farm-plans`, `--stat-sweep` and
+`--set-ceiling` take `basket` (default for `--set-ceiling`), `current` or a comma list of Starward runs. `basket` = `optimizer/basket.json`:
+the live period's unfinished modes (`live`) plus the last one or two periods of each mode that remains (`recent`: MoC, AS; no Pure
+Fiction, sunset in 5.0), each run counted once. A recent run is priced on its roster and settings with what each character wears
+now (`<file>@now`), because its own build is from an older export. `current` = `live` only, for when only this period matters.
+Update `basket.json` at every reset (`endgame/new-reset.md`). Starward itself stays on the live period.
 
 **PF points (`--pf-score capped|expected|uncapped`, user 2026-12-06):** a PF node caps at 40,000, which hides margin.
 `uncapped` = max x the node's cycle limit in AV / clear AV for a node cleared early; `expected` = E[min(max, uncapped x (1 + e))]

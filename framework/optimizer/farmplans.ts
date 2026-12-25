@@ -113,7 +113,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   const { ctx, modes, judge, build, weights } = eng
   log(`  export: ${ctx.exportPath.split(/[\\/]/).at(-1)}`)
   const name = (k: string) => ctx.charName(ctx.memberOf.get(k)!.m.character)
-  const nodeOf = (mi: number, k: string) => `${modes[mi].mode.toUpperCase()} n${modes[mi].entries.indexOf(splitKey(k)[0]) + 1}`
+  const nodeOf = (mi: number, k: string) => `${modes[mi].name} n${modes[mi].entries.indexOf(splitKey(k)[0]) + 1}`
 
   // ---- 1. wearers
   const domainsAll = loadDomains()
@@ -145,7 +145,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     }),
   )
   log(
-    `  wearers: ${ws.length} (${modes.map((m, mi) => `${m.mode.toUpperCase()} ${ws.filter(w => w.mi === mi).length}`).join(', ')}); sets the sim can run: ${sets.relic.length} relic, ${sets.planar.length} planar; not modelled (no bonus priced): ${sets.unmodelled.map(s => s.name).join(', ') || '(none)'}`,
+    `  wearers: ${ws.length} (${modes.map((m, mi) => `${m.name} ${ws.filter(w => w.mi === mi).length}`).join(', ')}); sets the sim can run: ${sets.relic.length} relic, ${sets.planar.length} planar; not modelled (no bonus priced): ${sets.unmodelled.map(s => s.name).join(', ') || '(none)'}`,
   )
 
   // ---- 2. set tables by relabel

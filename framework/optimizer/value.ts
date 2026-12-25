@@ -81,6 +81,7 @@ import {
 } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf, OPTIMIZER_DIR } from './starward'
 import { attemptVerdict, expectedBestOf, lowerIsBetter, smoothValue } from './attempts'
+import { splitWear } from './basket'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
 // ------------------------------------------------------------------------------------------------ pooled perturbed sims
@@ -241,11 +242,14 @@ interface RunJson {
 export interface ModeCtx {
   mode: Mode
   prefix: string
+  /** For reports: the mode and its period ("MOC 1037"), so two periods of one mode (the basket) stay apart. */
+  name: string
   file: string
   teams: string[]
   settings: string[]
-  /** 'recommended' (a roster whose verdict recommends it, post benefit check) or 'current' (current roster, current builds). */
-  build: 'recommended' | 'current'
+  /** 'recommended' (a roster whose verdict recommends it, post benefit check), 'current' (current roster, current builds) or 'worn now'
+   *  (a recent basket period: the run's roster on what each character wears now; basket.ts). */
+  build: 'recommended' | 'current' | 'worn now'
   /** ctx entry index per node. */
   entries: number[]
   keys: string[]
@@ -346,8 +350,10 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   const settingsTop = num('settings-top', 3)
   const alts = new Map<number, number[]>()
   const settingLabel = new Map<number, string>()
-  const pending: Array<Omit<ModeCtx, 'keys' | 'objective' | 'rosterBase'> & { best?: Record<string, Record<string, string>> }> = []
-  for (const file of files) {
+  const pending: Array<Omit<ModeCtx, 'keys' | 'objective' | 'rosterBase' | 'name'> & { best?: Record<string, Record<string, string>> }> = []
+  for (const spec of files) {
+    // `<file>@now` (basket.ts, a recent period): the run's roster and settings on what each character wears now, not the run's build.
+    const { file, wearNow } = splitWear(spec)
     const run = JSON.parse(readFileSync(file, 'utf8')) as RunJson
     const mode = run.mode ?? modeOf(run.prefix)
     // Review PV-6: the run's scenario options (e.g. --eidolon robin=2), so a relic is valued on the account the run optimized.
@@ -418,9 +424,9 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       file,
       teams: j.teams,
       settings: j.settings.map(s => s.label),
-      build: rec ? 'recommended' : 'current',
+      build: wearNow ? 'worn now' : rec ? 'recommended' : 'current',
       entries,
-      ...(rec && { best: j.best }),
+      ...(rec && !wearNow && { best: j.best }),
     })
   }
   const ctx = loadCtx(refs)
@@ -435,7 +441,8 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
           throw new Error(`${p.file}: ${label} wears relic ${uid}, not in ${ctx.exportPath} (re-run the Starward optimizer on this export)`)
     }
     const { best: _b, ...rest } = p
-    return { ...rest, keys, objective: p.mode === 'moc' ? 'av' : 'score', rosterBase: [] }
+    const name = `${p.mode.toUpperCase()} ${p.prefix.split('-')[1] ?? p.prefix}`
+    return { ...rest, name, keys, objective: p.mode === 'moc' ? 'av' : 'score', rosterBase: [] }
   })
   const modeOfEntry = new Map(modes.flatMap((m, mi) => m.entries.map(i => [i, mi] as const)))
   const all = ctx.entries.map(e => e.idx)
@@ -467,7 +474,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   for (const m of modes) {
     m.rosterBase = scales.map((_, si) => Math.abs(m.entries.reduce((t, i) => t + teamBase(i)[si], 0)))
     log(
-      `${m.mode.toUpperCase()} ${m.prefix} (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} on ${m.build === 'recommended' ? 'the recommended build' : 'current builds'}; node values at scale 1: ${m.entries.map(i => (m.objective === 'av' ? `${(-teamBase(i)[0]).toFixed(1)} AV` : `${Math.round(teamBase(i)[0])} pts`)).join(', ')}`,
+      `${m.name} ${m.prefix} (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} on ${m.build === 'recommended' ? 'the recommended build' : 'current builds'}; node values at scale 1: ${m.entries.map(i => (m.objective === 'av' ? `${(-teamBase(i)[0]).toFixed(1)} AV` : `${Math.round(teamBase(i)[0])} pts`)).join(', ')}`,
     )
   }
   // Node settings: what the baseline plays under this engine's scoring (a relic may switch it; reported per placement).
@@ -477,7 +484,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (!js.length) return
       const pick = judge.settingEntry(build, i)
       log(
-        `  settings ${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id}: ${[i, ...js].map(e => `${settingLabel.get(e) || '(default)'}${e === pick ? ' <- baseline' : ''}`).join(' | ')} (top ${settingsTop} under this run's scoring, --settings-top; the run's own first)`,
+        `  settings ${m.name} n${n + 1} ${ctx.entries[i].team.id}: ${[i, ...js].map(e => `${settingLabel.get(e) || '(default)'}${e === pick ? ' <- baseline' : ''}`).join(' | ')} (top ${settingsTop} under this run's scoring, --settings-top; the run's own first)`,
       )
     })
   // Per node: step jitter (value-rules.ts `nodeJitter` on the standard scales), the smallest gain the noise rule detects, and
@@ -493,7 +500,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (noisy) scaleIdxOf.set(i, allIdx)
       const unit = m.objective === 'av' ? 'AV' : 'pts'
       noiseRows.push(
-        `${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id}: jitter ${jit.toFixed(1)} ${unit}; detectable gain ${md5.toFixed(1)} ${unit} at ${std.length} scales vs the 1% bar ${bar.toFixed(1)}${noisy ? ` -> NOISY: ${scales.length} scales, detectable ${minDetectable(jit, scales.length, noiseK).toFixed(1)} ${unit}` : ''}`,
+        `${m.name} n${n + 1} ${ctx.entries[i].team.id}: jitter ${jit.toFixed(1)} ${unit}; detectable gain ${md5.toFixed(1)} ${unit} at ${std.length} scales vs the 1% bar ${bar.toFixed(1)}${noisy ? ` -> NOISY: ${scales.length} scales, detectable ${minDetectable(jit, scales.length, noiseK).toFixed(1)} ${unit}` : ''}`,
       )
     })
   // From here every build of a node (baseline, placements, set-bonus probes) picks its setting on the node's own scales, so a
@@ -516,7 +523,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       if (e.downed > 0)
         downedNodes.set(
           i,
-          `${m.mode.toUpperCase()} n${n + 1} ${ctx.entries[i].team.id} (${ctx.entries[i].team.members.map(x => ctx.charName(x.character)).join(', ')}): ${e.downed} allies downed at enemy HP x1 on this build`,
+          `${m.name} n${n + 1} ${ctx.entries[i].team.id} (${ctx.entries[i].team.members.map(x => ctx.charName(x.character)).join(', ')}): ${e.downed} allies downed at enemy HP x1 on this build`,
         )
     })
   for (const f of ['banked-result', 'chance-fallback', 'no-chance-pricing'])
@@ -728,7 +735,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
             ([, v]) =>
               `${v.label.replace(/ (\d)->(\d)$/, ' $1-piece')} worth ${v.units.toFixed(2)} bars${v.priced !== v.units && Math.abs(v.units) >= 0.005 ? ` (a gain from breaking that fails the noise rule: priced ${v.priced.toFixed(2)})` : ''}`,
           )
-        if (xs.length) log(`    ${ctx.charName(ctx.memberOf.get(k)!.m.character)} ${m.mode.toUpperCase()}: ${xs.join(', ')}`)
+        if (xs.length) log(`    ${ctx.charName(ctx.memberOf.get(k)!.m.character)} ${m.name}: ${xs.join(', ')}`)
       }),
     )
   }
@@ -1068,7 +1075,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   /** For people: "Sparkle in PF (team: Archer, Rin Tohsaka, Sparkle, Robin)"; `label` keeps the internal team/member id. */
   const who = (pl: Placement) => {
     const team = ctx.entries[splitKey(pl.key)[0]].team
-    return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].mode.toUpperCase()} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
+    return `${ctx.charName(ctx.memberOf.get(pl.key)!.m.character)} in ${modes[pl.m].name} (team: ${team.members.map(m => ctx.charName(m.character)).join(', ')})`
   }
   return {
     ctx,

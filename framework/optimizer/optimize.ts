@@ -2,11 +2,13 @@
  * Relic optimizer, judged by the NouSR team sim (framework/endgame/stage-sim-spec.md, "Optimizer"). Commands:
  *
  *   Starward:  node dist/optimize.js --starward moc-1037-12 [--current elation,herta_anaxa,archer_fuxuan] [--top 3]   (starward.ts)
- *   Upgrade:   node dist/optimize.js --upgrade runs/starward-moc-1037-12.json[,...]   (upgrade.ts)
- *   Recon:     node dist/optimize.js --recon <same files>   (recon.ts)
- *   Stat sweep: node dist/optimize.js --stat-sweep <same files> --who "Sparkle@moc" --slot Hands --sweep "SPD:-3,0,3"   (statsweep.ts)
- *   Farm plans: node dist/optimize.js --farm-plans <same files>   (farmplans.ts: "farm X for N weeks"; replaced --farm 2026-12-24)
- *   Set ceiling: node dist/optimize.js --set-ceiling <character|all> [--starward-runs <same files>]   (setceiling.ts)
+ *   Upgrade:   node dist/optimize.js --upgrade <runs>   (upgrade.ts)
+ *   Recon:     node dist/optimize.js --recon <runs>   (recon.ts)
+ *   Stat sweep: node dist/optimize.js --stat-sweep <runs> --who "Sparkle@moc" --slot Hands --sweep "SPD:-3,0,3"   (statsweep.ts)
+ *   Farm plans: node dist/optimize.js --farm-plans <runs>   (farmplans.ts: "farm X for N weeks"; replaced --farm 2026-12-24)
+ *   Set ceiling: node dist/optimize.js --set-ceiling <character|all> [--starward-runs <runs>]   (setceiling.ts; default basket)
+ *   <runs>:    basket (the long-term value basket, basket.json: live period + recent MoC / AS periods; maintenance plan 2.2),
+ *              current (the live period only: the emergency switch), or a comma list of Starward run files
  *   Common:    [--workers N] (default 8; user 2026-12-26)
  *
  * The single-team / roster optimizer (--scenario, --roster, --compare, --bench) and its damage / dpav objectives were retired on
@@ -21,7 +23,9 @@ import { recon } from './recon'
 import { farmPlans } from './farmplans'
 import { statSweep } from './statsweep'
 import { upgrade } from './upgrade'
-import { DEFAULT_STARWARD_RUNS, setCeiling } from './setceiling'
+import { setCeiling } from './setceiling'
+import { runFiles } from './basket'
+import { OPTIMIZER_DIR } from './starward'
 
 const RETIRED = ['scenario', 'roster', 'compare', 'bench']
 
@@ -31,48 +35,24 @@ async function main(): Promise<void> {
     return
   }
   if (arg('upgrade')) {
-    await upgrade(
-      new URL(import.meta.url),
-      arg('upgrade')!
-        .split(',')
-        .map(s => s.trim()),
-    )
+    await upgrade(new URL(import.meta.url), runFiles(arg('upgrade')!, OPTIMIZER_DIR))
     return
   }
   if (arg('recon')) {
-    await recon(
-      new URL(import.meta.url),
-      arg('recon')!
-        .split(',')
-        .map(s => s.trim()),
-    )
+    await recon(new URL(import.meta.url), runFiles(arg('recon')!, OPTIMIZER_DIR))
     return
   }
   if (arg('set-ceiling')) {
-    await setCeiling(
-      new URL(import.meta.url),
-      arg('set-ceiling')!,
-      (arg('starward-runs')?.split(',') ?? DEFAULT_STARWARD_RUNS).map(s => s.trim()),
-    )
+    await setCeiling(new URL(import.meta.url), arg('set-ceiling')!, runFiles(arg('starward-runs') ?? 'basket', OPTIMIZER_DIR))
     return
   }
   if (process.argv.includes('--farm')) throw new Error('--farm was retired on 2026-12-24 (user): use --farm-plans (farmplans.ts)')
   if (arg('stat-sweep')) {
-    await statSweep(
-      new URL(import.meta.url),
-      arg('stat-sweep')!
-        .split(',')
-        .map(s => s.trim()),
-    )
+    await statSweep(new URL(import.meta.url), runFiles(arg('stat-sweep')!, OPTIMIZER_DIR))
     return
   }
   if (arg('farm-plans')) {
-    await farmPlans(
-      new URL(import.meta.url),
-      arg('farm-plans')!
-        .split(',')
-        .map(s => s.trim()),
-    )
+    await farmPlans(new URL(import.meta.url), runFiles(arg('farm-plans')!, OPTIMIZER_DIR))
     return
   }
   const old = RETIRED.find(r => process.argv.includes(`--${r}`))

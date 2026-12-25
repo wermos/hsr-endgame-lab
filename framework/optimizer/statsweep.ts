@@ -98,7 +98,7 @@ export async function statSweep(entryUrl: URL, files: string[]): Promise<void> {
     const m = modes[mi],
       base = judge.relicOf(build[k][slot])
     log(
-      `${charName} ${m.mode.toUpperCase()} n${m.entries.indexOf(splitKey(k)[0]) + 1}, ${slot} ${base._uid}: ${base.substats.map(s => `${s.key} ${s.value}`).join(', ')}`,
+      `${charName} ${m.name} n${m.entries.indexOf(splitKey(k)[0]) + 1}, ${slot} ${base._uid}: ${base.substats.map(s => `${s.key} ${s.value}`).join(', ')}`,
     )
     const rows = await sweep(
       eng,

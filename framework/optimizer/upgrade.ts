@@ -636,7 +636,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   md.push('Rosters valued (value.ts; per mode the roster the Starward run recommends, else the current one on current builds):', '')
   for (const m of modes)
     md.push(
-      `- **${m.mode.toUpperCase()} ${m.prefix}** (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} — ${m.build === 'recommended' ? 'recommended build (after the benefit check)' : 'current builds'}`,
+      `- **${m.name}** (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} — ${m.build === 'recommended' ? 'recommended build (after the benefit check)' : m.build === 'worn now' ? 'what each character wears now (a recent period of the basket)' : 'current builds'}`,
     )
   md.push(
     '',

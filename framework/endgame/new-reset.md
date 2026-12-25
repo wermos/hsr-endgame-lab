@@ -79,8 +79,11 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
   ```
   node dist/optimize.js --starward <mode>-<group>-<floor> --no-optimize --json runs/starward-<id>-base.json   # current builds, seconds
   node dist/optimize.js --starward <mode>-<group>-<floor> --json runs/starward-<id>.json                      # full search, long
-  node dist/optimize.js --recon runs/a.json,runs/b.json,runs/c.json --json runs/recon-<month>.json               # Relic Recon
+  node dist/optimize.js --recon basket --json runs/recon-<month>.json                                            # Relic Recon (when live)
   ```
+- **Long-term basket (`optimizer/basket.json`, maintenance plan 2.2):** after the new period's Starward runs, put them in `live`
+  (unfinished modes only) and move the period that just ended to `recent`, keeping the last one or two periods of each mode that
+  remains (MoC, AS; no Pure Fiction). `--upgrade` / `--farm-plans` / `--set-ceiling` then price over it (`basket`; `current` = `live` only).
   Candidates: `DEFAULT_CANDIDATES` in `starward.ts` or `--candidates file:team,...`. **Ruan Mei / Bronya / original Silver Wolf
   (user, 2026-12-09):** added at MoC 1037 (job reset-moc-1037): Ruan Mei and Bronya each in Robin's slot of the Archer team and
   Sparkle's slot of the Phainon team, Ruan Mei in DHPT's slot of the Herta team. Silver Wolf (1006, reviewed 2026-12-09) is still

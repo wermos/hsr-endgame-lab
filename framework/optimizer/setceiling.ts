@@ -3,7 +3,7 @@
  * rearranged or added single owned pieces, so a set bonus that needs several new drops (a new 4-piece, a planar pair) was invisible
  * to them (the farm-plan check, farmplans.ts, now prices sets too). This mode shows it, per character x mode node where the Starward runs field the character.
  *
- *   node dist/optimize.js --set-ceiling <character|all> [--starward-runs runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json]
+ *   node dist/optimize.js --set-ceiling <character|all> [--starward-runs basket|current|<run files>]   (default basket: basket.json)
  *        [--pairs 3] [--top 3] [--draws 2000] [--max-tp 87600] [--no-2p2] [--plan-only] [--workers N] [--scales ...] [--pf-score uncapped]
  *        [--out runs/set-ceiling-<date>]   (writes <out>.md, <out>.json and <out>.log)
  *
@@ -94,8 +94,6 @@ import { relicLine, type DisplayRelic } from '../relics/display'
 import { EQUIPMENT } from '../../tools/nousr/src/equipment'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
-export const DEFAULT_STARWARD_RUNS = ['runs/starward-moc-1036-12.json', 'runs/starward-pf-2028-4.json', 'runs/starward-as-3023-4.json']
-
 /** One option of one character: per mode its result (undefined = not fielded there). */
 interface Row {
   option: SetOption
@@ -183,7 +181,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     log(
       `  skipped ${ctx.charName(c)}: an empty relic slot (${SLOTS.filter(sl => keysOf.get(c)!.some(x => !build[x.key][sl])).join(', ')}): equip a piece there first`,
     )
-  const nodeName = (mi: number, node: number) => `${modes[mi].mode.toUpperCase()} n${node}`
+  const nodeName = (mi: number, node: number) => `${modes[mi].name} n${node}`
 
   // ---- sets the sim can run
   const domains = loadDomains()
@@ -305,7 +303,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     for (const r of [cur.relic, cur.planar])
       r.ceiling.forEach((x, mi) => {
         const d = Math.max(0, ...(x?.deltas.filter(v => !Number.isNaN(v)).map(Math.abs) ?? []))
-        if (d > 1e-9) log(`  SELF-TEST FAILED: ${ctx.charName(c)} ${modes[mi].mode.toUpperCase()} ${r.option.kind}: largest change ${d}`)
+        if (d > 1e-9) log(`  SELF-TEST FAILED: ${ctx.charName(c)} ${modes[mi].name} ${r.option.kind}: largest change ${d}`)
       })
   log(
     `  self-test (current sets relabelled to themselves): largest change ${selfDev}${invalid ? ' -> INVALID: a relabel that changes nothing moved the result' : ' (0 expected)'}`,
@@ -613,7 +611,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     log(`\nTop ${topA.length} options by attempts (each on the mode where it counts most; relabelled pieces vs the current build):`)
     topA.forEach((x, n) =>
       log(
-        `  ${ctx.charName(x.c)} ${x.r.option.label} (${modes[x.mi].mode.toUpperCase()}): EV ${totalUnits(x.r.ceiling, allowSpd).toFixed(2)} bars; ${eng.attemptText(attRes[n])}`,
+        `  ${ctx.charName(x.c)} ${x.r.option.label} (${modes[x.mi].name}): EV ${totalUnits(x.r.ceiling, allowSpd).toFixed(2)} bars; ${eng.attemptText(attRes[n])}`,
       ),
     )
   }
@@ -750,7 +748,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     '',
   )
   md.push(
-    `Rosters: ${modes.map(m => `**${m.mode.toUpperCase()} ${m.prefix}** ${m.teams.map((t, n) => `n${n + 1} ${t}`).join(', ')} (${m.build} builds)`).join('; ')}.`,
+    `Rosters: ${modes.map(m => `**${m.name}** (${m.prefix}) ${m.teams.map((t, n) => `n${n + 1} ${t}`).join(', ')} (${m.build} builds)`).join('; ')}.`,
     '',
   )
   md.push(
@@ -825,8 +823,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       row.owned!.pieces.forEach((p, mi) => {
         if (!p) return
         const k = ks.find(x => x.mi === mi)!.key
-        for (const [slot, uid] of Object.entries(p))
-          if (build[k][slot] !== uid) md.push(`- ${modes[mi].mode.toUpperCase()}: ${describe(uid)}`)
+        for (const [slot, uid] of Object.entries(p)) if (build[k][slot] !== uid) md.push(`- ${modes[mi].name}: ${describe(uid)}`)
       })
       md.push('')
     }
@@ -835,7 +832,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       if (!f) continue
       const row = rows.get(c)!.find(r => r.option === f.option)!
       md.push(
-        `Farm plan for ${f.option.label} (reference build: ${modes[row.cost!.refMode].mode.toUpperCase()}; q = chance a drop of that set and slot is at least as good by the proxy with no less flat SPD, over its main stats): ${row.cost!.farm.map(x => `${x.slot} ${x.set} at ${x.domain}${x.ownedCovers ? ' (an owned piece is as good by the proxy but carries less SPD)' : ''}: q ${x.qSpd.toFixed(3)} (proxy only ${x.q.toFixed(3)}), mostly main ${x.main}`).join('; ') || 'nothing to farm'}`,
+        `Farm plan for ${f.option.label} (reference build: ${modes[row.cost!.refMode].name}; q = chance a drop of that set and slot is at least as good by the proxy with no less flat SPD, over its main stats): ${row.cost!.farm.map(x => `${x.slot} ${x.set} at ${x.domain}${x.ownedCovers ? ' (an owned piece is as good by the proxy but carries less SPD)' : ''}: q ${x.qSpd.toFixed(3)} (proxy only ${x.q.toFixed(3)}), mostly main ${x.main}`).join('; ') || 'nothing to farm'}`,
         '',
       )
     }
@@ -942,7 +939,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     )
     topA.forEach((x, n) =>
       md.push(
-        `| ${ctx.charName(x.c)} | ${x.r.option.label} | ${modes[x.mi].mode.toUpperCase()} | ${fmt(totalUnits(x.r.ceiling, allowSpd))} | ${eng.attemptText(attRes[n])} |`,
+        `| ${ctx.charName(x.c)} | ${x.r.option.label} | ${modes[x.mi].name} | ${fmt(totalUnits(x.r.ceiling, allowSpd))} | ${eng.attemptText(attRes[n])} |`,
       ),
     )
   }
