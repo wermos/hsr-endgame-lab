@@ -505,8 +505,9 @@ export class SimPool {
   }
 }
 
+/** 8 by default (user 2026-12-26: leaves the machine usable); pass --workers 16 only when it is otherwise idle. */
 export function defaultWorkers(): number {
-  return Math.max(1, Math.min(10, availableParallelism() - 2))
+  return Math.max(1, Math.min(8, availableParallelism() - 2))
 }
 
 /**
