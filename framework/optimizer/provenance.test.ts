@@ -46,8 +46,10 @@ test('provenance: commits, kernel, datamine, export file name, args and options,
 
 // Every writer of a run JSON puts the provenance in it (a static check: the writers need NouSR and the export to run).
 test('every run JSON writer records the provenance', () => {
-  for (const f of ['starward.ts', 'recon.ts', 'upgrade.ts', 'optimize.ts']) {
+  for (const f of ['starward.ts', 'recon.ts', 'upgrade.ts']) {
     const src = readFileSync(join(import.meta.dirname, f), 'utf8')
     assert.match(src, /provenance: runProvenance\(/, `${f} writes a run JSON without its provenance`)
   }
+  // The value engine's commands take theirs from the engine (value.ts `loadEngine`).
+  for (const f of ['farmplans.ts', 'setceiling.ts']) assert.match(readFileSync(join(import.meta.dirname, f), 'utf8'), /provenance: prov,/, `${f} writes a run JSON without its provenance`)
 })

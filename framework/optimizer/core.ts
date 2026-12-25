@@ -46,14 +46,10 @@ export interface Ctx {
   charName: (id: string) => string
 }
 
-export class ConflictError extends Error {}
-
-/** "AV 302.3 (C3)" per run for a stage eval, "12.34M" for damage. */
+/** "AV 302.3 (C3)" per run for a MoC stage eval, points for PF / AS. */
 export function fmtEval(objective: Objective, e: TeamEval | undefined): string {
   if (!e) return '-'
   if (e.error) return `error: ${e.error.slice(0, 80)}`
-  if (objective === 'damage') return M(e.sum)
-  if (objective === 'dpav') return `${(e.sum / 1e3).toFixed(2)}k/AV`
   if (objective === 'score') {
     // PF: the game's (capped) points, and the uncapped value when they differ (objective.ts `uncappedPoints`, user 2026-12-06).
     return (e.stages ?? []).map(s => {
@@ -65,16 +61,6 @@ export function fmtEval(objective: Objective, e: TeamEval | undefined): string {
   return (e.stages ?? []).map(s => !s ? '-' : s.cleared
     ? `AV ${s.clearedAt!.toFixed(1)} (C${s.cycle}, game ${s.cycle! - 1})${s.withinLimit ? '' : ' OVER LIMIT'}${s.downed ? ` ${s.downed} DOWNED` : ''}`
     : `NOT CLEARED (${(100 * (1 - s.waveHp.reduce((t, h) => t + h.left, 0) / Math.max(1, s.waveHp.reduce((t, h) => t + h.max, 0)))).toFixed(0)}% of reported HP dealt, waves ${s.wavesCleared}/${s.waves})${s.downed ? ` ${s.downed} DOWNED` : ''}`).join(', ')
-}
-
-/** The objective: as asked, else 'av' when every entry fights a stage, else 'damage'. */
-export function objectiveFor(ctx: Ctx, asked: string | undefined): Objective {
-  const allStage = ctx.entries.every(e => e.sc.enemies.stage)
-  const o = (asked ?? (allStage ? 'av' : 'damage')) as Objective
-  if (o !== 'damage' && o !== 'dpav' && o !== 'av' && o !== 'score') throw new Error(`--objective ${o}: use av, score, damage or dpav`)
-  if (o === 'score' && !allStage) throw new Error('--objective score needs every team on a Pure Fiction / Apocalyptic Shadow stage')
-  if (o === 'av' && !allStage) throw new Error('--objective av needs every team on a real stage (a stage scenario or --stage <id>)')
-  return o
 }
 
 export function loadCtx(refs: TeamRef[], o: { minLevel?: number, unequippedOnly?: boolean, startFrom?: Record<string, Record<string, string>>, labelOf?: (k: string) => string } = {}): Ctx {

@@ -62,31 +62,9 @@ export function passes(deltas: number[], base: number[], minRel: number, k = DEF
 }
 
 /**
- * Review F-08: a node setting (Cacophony / Finality's Axiom, a kit option such as Pearl's Technique target) is picked as the best
- * of several deterministic runs at enemy HP x1, which favours a lucky kill step (winner's curse). It counts as a preference only
- * when it beats the runner-up under the benefit check (`passes`) over the paired HP scales; else "within steps (no preference)".
- * `best` / `runner`: the node value per scale, higher is better (points, or minus the cost).
- */
-export function settingPreference(best: number[], runner: number[], minRel: number, k = DEFAULT_NOISE_K): { preferred: boolean, deltas: number[], meanRel: number } {
-  const deltas = best.map((v, s) => v - runner[s])
-  const meanRel = sampleStats(deltas.map((d, s) => d / Math.max(1e-9, Math.abs(runner[s])))).mean
-  return { preferred: passes(deltas, runner, minRel, k), deltas, meanRel }
-}
-
-/**
- * Review PV-1: the scales a setting check may use: the gate scales without the ones the pick was made on (enemy HP x1), so the test
- * does not reuse the selection data. Throws when fewer than 2 are left (no standard error).
- */
-export function checkScales(scales: number[], selectedOn: number[] = [1]): number[] {
-  const out = scales.filter(x => !selectedOn.some(y => Math.abs(x - y) < 1e-9))
-  if (out.length < 2) throw new Error(`setting check: ${out.length} scale(s) left after leaving out ${selectedOn.join(', ')} (needs >= 2; --gate-scales)`)
-  return out
-}
-
-/**
  * Review PV-1 / PV-7: a node setting other than the default (the scenario's own kit options and base policy, at the pick's stage buff)
- * replaces the default only when it beats THE DEFAULT under the setting check (since 2026-12-10 by chance, `chancePreferred`; before,
- * `settingPreference` on `checkScales`, kept for reference and tests): the question is
+ * replaces the default only when it beats THE DEFAULT under the setting check (since 2026-12-10 by chance, `chancePreferred`; the older HP-scale
+ * check was removed on 2026-12-26): the question is
  * "change how I play?", not "is the pick better than the runner-up?". `preferred` undefined = the check was not run (--no-setting-check:
  * the pick is kept, unchecked). A default that fails to run (a sim error) while the pick runs is replaced.
  */

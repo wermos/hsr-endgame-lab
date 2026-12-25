@@ -168,22 +168,10 @@ export function loadScenario(path: string, ov: ScenarioOverrides, teamId?: strin
 }
 
 /**
- * The objective: 'damage' = total damage in the scenario's cycles (higher is better); 'dpav' = damage per action value,
- * averaged over cut-offs at every cycle end from cycle 3 on (higher is better; smooths the step a single action landing
- * in or out of a short window makes — use long fights, --cycles 20..30); 'av' = penalised AV to clear a stage (objective.ts).
- * 'score' = a Pure Fiction / Apocalyptic Shadow node's points (NouSR `stage.score`; higher is better).
+ * The objective: 'av' = penalised AV to clear a MoC stage (objective.ts); 'score' = a Pure Fiction / Apocalyptic Shadow node's points
+ * (NouSR `stage.score`; higher is better). The damage / dpav objectives of the single-team optimizer were retired on 2026-12-26.
  */
-export type Objective = 'damage' | 'dpav' | 'av' | 'score'
-
-/** Mean over cut-offs c = 3..N (cycle ends) of damage by c / AV at c. Fewer than 3 cycles: the whole fight. */
-export function damagePerAv(damageByCycle: number[]): number {
-  let cum = 0, sum = 0, n = 0
-  damageByCycle.forEach((d, i) => {
-    cum += d
-    if (i + 1 >= Math.min(3, damageByCycle.length)) { sum += cum / cycleEndAV(i + 1); n++ }
-  })
-  return n ? sum / n : 0
-}
+export type Objective = 'av' | 'score'
 
 /** The plain numbers of a stage run (objective.ts). */
 export function stageOutcome(r: BattleResult): StageOutcome | undefined {
@@ -246,8 +234,6 @@ export interface MonteCarloTask { seeds: number, baseSeed: number, crits: boolea
 export interface SimOut {
   id: number
   total: number
-  /** damagePerAv of the run. */
-  rate: number
   downed: number
   /** A stage run's outcome and its penalised AV (objective.ts `stageCost`, capped at the scenario's cycles). */
   /**
@@ -301,9 +287,9 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
   if (task.seedsOnly) {
     try {
       if (!task.monteCarlo) throw new Error('seedsOnly: a task without monteCarlo')
-      return { id: task.id, total: 0, rate: 0, downed: 0, monteCarlo: seededRuns(buildBattleSetup(sc, t, task.count, { kernel }), task.monteCarlo, seedStageOf(sc)) }
+      return { id: task.id, total: 0, downed: 0, monteCarlo: seededRuns(buildBattleSetup(sc, t, task.count, { kernel }), task.monteCarlo, seedStageOf(sc)) }
     } catch (e) {
-      return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
+      return { id: task.id, total: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
     }
   }
   try {
@@ -316,7 +302,7 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
     const cyc = sc.enemies.stage?.stage.cycles
     const sc0 = r.stage?.score
     return {
-      id: task.id, total: r.totalDamage, rate: damagePerAv(r.damageByCycle), downed: r.downed.length,
+      id: task.id, total: r.totalDamage, downed: r.downed.length,
       ...(o && { stage: { ...o, cost: stageCost(o, cycleEndAV(sc.battle.cycles)), avCost: plainAvCost(o, cycleEndAV(sc.battle.cycles)), ...(sc0 && {
         points: sc0.points, stars: sc0.stars, max: sc0.max, mode: sc0.mode,
         ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }),
@@ -325,7 +311,7 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
       ...(task.monteCarlo && { monteCarlo: seededRuns(setup, task.monteCarlo, seedStageOf(sc)) }),
     }
   } catch (e) {
-    return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
+    return { id: task.id, total: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
   }
 }
 
@@ -341,13 +327,8 @@ function seededRuns(setup: ReturnType<typeof buildBattleSetup>, mc: MonteCarloTa
   })
 }
 
-/**
- * A run's value for the search, higher is better: damage, or minus the penalised AV to clear. A run without a stage under
- * the 'av' objective is an error (the caller checks scenarios up front).
- */
+/** A run's value for the search, higher is better: points, or minus the penalised AV to clear. A run without a stage is an error. */
 export function valueOf(objective: Objective, o: SimOut): number {
-  if (objective === 'damage') return o.total
-  if (objective === 'dpav') return o.rate
   if (!o.stage) throw new Error(`the ${objective} objective needs a stage run (enemies.stage or --stage)`)
   if (objective === 'score') {
     if (o.stage.points === undefined) throw new Error('the score objective needs a Pure Fiction / Apocalyptic Shadow stage')
@@ -520,7 +501,7 @@ export interface TeamEval { parts: number[], sum: number, downed: number, error?
  * Runs team builds (team index + member relics) at each of the team's enemy counts, all in one parallel batch.
  */
 export async function evaluateTeams(
-  pool: SimPool, counts: number[][], builds: Array<{ team: number, relics: Record<string, ScanRelic[]> }>, objective: Objective = 'damage',
+  pool: SimPool, counts: number[][], builds: Array<{ team: number, relics: Record<string, ScanRelic[]> }>, objective: Objective,
 ): Promise<TeamEval[]> {
   const tasks: SimTask[] = []
   let id = 0
@@ -564,7 +545,7 @@ export function rosterScore(objective: Objective, sums: number[], baseline: numb
  * are summed / kept over teams.
  */
 export function makeRosterEvaluator(
-  pool: SimPool, counts: number[][], relicOf: (uid: string) => ScanRelic, baseline: number[], objective: Objective = 'damage',
+  pool: SimPool, counts: number[][], relicOf: (uid: string) => ScanRelic, baseline: number[], objective: Objective,
   cache = new Map<string, TeamEval>(),
   /** Replaces `rosterScore` (higher is better): e.g. Starward's cycles-then-AV roster cost. Gets the teams' evals and indexes. */
   aggregate?: (evals: TeamEval[], teams: number[]) => number,
