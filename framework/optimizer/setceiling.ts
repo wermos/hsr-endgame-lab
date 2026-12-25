@@ -4,7 +4,7 @@
  * to them (the farm-plan check, farmplans.ts, now prices sets too). This mode shows it, per character x mode node where the Starward runs field the character.
  *
  *   node dist/optimize.js --set-ceiling <character|all> [--starward-runs runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json]
- *        [--pairs 3] [--top 3] [--draws 2000] [--max-tp 87600] [--no-2p2] [--plan-only] [--workers N] [--scales ...] [--pf-score uncapped] [--moc-score av]
+ *        [--pairs 3] [--top 3] [--draws 2000] [--max-tp 87600] [--no-2p2] [--plan-only] [--workers N] [--scales ...] [--pf-score uncapped]
  *        [--out runs/set-ceiling-<date>]   (writes <out>.md, <out>.json and <out>.log)
  *
  * Method (pure parts in setceiling-plan.ts; every value is a sim on the shared relic-value engine, value.ts):
@@ -42,6 +42,9 @@
  *    relic ceiling + best planar ceiling, each only if it passes) is simulated together and costed (TP added).
  * 5. By attempts (user 2026-12-25, attempt-pricing-design-2026-12.md option (a)): the run's `--attempt-top` (5) options by account value,
  *    each on the mode where it counts most, relabelled pieces against the current build on seeded attempts (value.ts `attemptCompare`).
+ * 6. The verdicts by attempts (maintenance plan 2.1, user 2026-12-26: one rule; step 4 only screens): each farm verdict's ceiling and each
+ *    re-equip option (the owned pieces) is checked the same way; a verdict the attempts do not confirm falls back (farm -> re-equip when
+ *    that passes, else keep; re-equip -> keep). A check that cannot run (a turn-order rule, a failed run) leaves the EV verdict, marked.
  * Limits: a relabel keeps the worn stats, so the ceiling of a set is "these stats with that bonus" (a set whose bonus wants other
  * stats, e.g. a Break Effect set on a CRIT build, is undervalued until the optimizer rebuilds around it); the best of ~70 options
  * is biased up (winner's curse; ~5% of no-effect options pass the noise rule by chance); the proxy only judges "at least as good"
@@ -197,8 +200,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   const worn = (k: string): Record<string, ScanRelic> => Object.fromEntries(SLOTS.map(s => [s, judge.relicOf(build[k][s])]))
   const toScore = (mi: number, k: string, v: PlacementValue): ModeScore => ({
     deltas: v.deltas,
-    base: v.base ?? modes[mi].rosterBase,
-    ...(v.pairing && { pairing: v.pairing }),
+    base: modes[mi].rosterBase,
     units: v.units,
     se: eng.toUnits(modes[mi], k, sampleStats(v.deltas).se),
     worth: v.worth,
@@ -616,6 +618,78 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     )
   }
 
+  // ---- (6) the verdicts by attempts (maintenance plan 2.1, user 2026-12-26: one rule; the EV verdict above only screens). Each farm
+  // verdict's ceiling (relabelled pieces) and each re-equip option (the owned pieces) is checked on seeded attempts on the mode where
+  // it counts most; a verdict the attempts do not confirm falls back: farm -> the re-equip when that passes, else keep; re-equip -> keep.
+  const bestMi = (pm: Array<ModeScore | undefined>) =>
+    pm.reduce((bi, v, i) => ((v?.units ?? -Infinity) > (pm[bi]?.units ?? -Infinity) ? i : bi), 0)
+  const rowOf = (c: string, cand: Candidate) => rows.get(c)!.find(r => r.option === cand.option)
+  type VCheck = { c: string; kind: OptionKind; what: 'farm' | 're-equip'; mi: number; key: string; rs: ScanRelic[]; at?: number }
+  const vChecks: VCheck[] = []
+  for (const c of want)
+    for (const kind of ['relic', 'planar'] as OptionKind[]) {
+      const v = verdicts.get(c)![kind]
+      const F = v.kind === 'farm' ? v.farm && rowOf(c, v.farm) : undefined
+      if (F) {
+        const mi = bestMi(F.ceiling),
+          key = keysOf.get(c)!.find(y => y.mi === mi)!.key
+        const rs = relabelPieces(worn(key), F.option, (slot, s) => `ceil:${mi}:${key}:${slot}:${s.id}`)
+        const reuse = topA.findIndex(x => x.c === c && x.r === F && x.mi === mi)
+        if (rs.length) vChecks.push({ c, kind, what: 'farm', mi, key, rs, ...(reuse >= 0 && { at: reuse }) })
+      }
+      const O = v.reequip && rowOf(c, v.reequip)
+      if (O?.owned?.perMode) {
+        const mi = bestMi(O.owned.perMode),
+          key = keysOf.get(c)!.find(y => y.mi === mi)!.key
+        const pieces = O.owned.pieces[mi] ?? {}
+        const rs = SLOTS.filter(s => pieces[s] && pieces[s] !== build[key][s]).map(s => judge.relicOf(pieces[s]))
+        if (rs.length) vChecks.push({ c, kind, what: 're-equip', mi, key, rs })
+      }
+    }
+  const fresh = vChecks.filter(x => x.at === undefined)
+  const vRes0 = fresh.length
+    ? await eng.attemptCompare(fresh.map(x => ({ pl: { m: x.mi, key: x.key }, to: { relic: x.rs[0], also: x.rs.slice(1) } })))
+    : []
+  const vRes = vChecks.map(x => (x.at !== undefined ? attRes[x.at] : vRes0[fresh.indexOf(x)]))
+  // undefined = no decision by attempts (nothing to compare, a turn-order rule, or a failed run): the EV verdict stands, marked.
+  const confirmed = (c: string, kind: OptionKind, what: VCheck['what']) => {
+    const n = vChecks.findIndex(x => x.c === c && x.kind === kind && x.what === what)
+    return n < 0 || vRes[n].skipped || vRes[n].error ? undefined : { ok: !!vRes[n].worth, text: eng.attemptText(vRes[n]) }
+  }
+  const evVerdicts = new Map([...verdicts].map(([c, v]) => [c, { ...v }]))
+  if (vChecks.length) log(`\nVerdicts by attempts (${vChecks.length} checks; the EV verdict only screens):`)
+  for (const c of want)
+    for (const kind of ['relic', 'planar'] as OptionKind[]) {
+      const v = verdicts.get(c)![kind]
+      if (v.kind === 'keep') continue
+      const f = v.kind === 'farm' ? confirmed(c, kind, 'farm') : undefined
+      const o = v.reequip ? confirmed(c, kind, 're-equip') : undefined
+      const why = (what: VCheck['what']) => {
+        const n = vChecks.findIndex(x => x.c === c && x.kind === kind && x.what === what)
+        return n < 0 ? 'nothing to compare' : eng.attemptText(vRes[n])
+      }
+      let next: Verdict
+      if ((v.kind === 'farm' && !f) || (v.kind === 're-equip' && !o))
+        next = { ...v, text: `${v.text} (EV only, not decided by attempts: ${why(v.kind)})` }
+      else if (v.kind === 'farm' && f?.ok)
+        next = { ...v, text: `${v.text}; by attempts: ${f.text}${o ? `; the re-equip by attempts: ${o.text}` : ''}` }
+      else if (o?.ok)
+        next = {
+          kind: 're-equip',
+          text: `re-equip owned ${v.reequip!.option.label} (by attempts: ${o.text})${v.kind === 'farm' ? `; EV said farm ${v.farm!.option.label}, by attempts ${f ? f.text : 'not checked'}` : ''}`,
+          reequip: v.reequip,
+          ...(v.unfarmable && { unfarmable: v.unfarmable }),
+        }
+      else
+        next = {
+          kind: 'keep',
+          text: `keep (EV said ${v.kind === 'farm' ? `farm ${v.farm!.option.label}` : `re-equip ${v.reequip!.option.label}`}; by attempts: ${(f ?? o)?.text ?? 'not checked'}${f && o ? `; the re-equip by attempts: ${o.text}` : ''})`,
+          ...(v.unfarmable && { unfarmable: v.unfarmable }),
+        }
+      verdicts.get(c)![kind] = next
+      log(`  ${ctx.charName(c)} ${kind}: ${next.text}`)
+    }
+
   // ---- report
   await eng.close()
   const fmt = (x: number) => (x >= 0 ? `+${x.toFixed(2)}` : x.toFixed(2))
@@ -684,12 +758,10 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     '',
   )
   md.push(
-    `**Limits:** a relabel keeps the worn stats, so a set whose bonus wants other stats is undervalued until a rebuild; the best of many options is biased up (winner's curse; ~5% of no-effect options pass by chance), so a farm verdict near the bar deserves a re-check; costs use the proxy only to judge "at least as good" (every gain is a sim); other members' pieces are not rearranged; nodes with downed allies are not valued (value.ts F-09).`,
+    `**Limits:** a relabel keeps the worn stats, so a set whose bonus wants other stats is undervalued until a rebuild; the best of many options is biased up (winner's curse; ~5% of no-effect options pass by chance), so the EV verdict only screens and each farm / re-equip verdict is decided on seeded attempts (maintenance plan 2.1; one that is not clearly better falls back to re-equip or keep); costs use the proxy only to judge "at least as good" (every gain is a sim); other members' pieces are not rearranged; the EV screen leaves out nodes with downed allies (value.ts F-09), the attempts draw the downs.`,
     '',
   )
   if (eng.downedNodes.size) md.push(...[...eng.downedNodes.values()].map(d => `- NOT VALUED (downed allies on this build): ${d}`), '')
-  if (eng.chanceLines.length)
-    md.push(...eng.chanceLines.map(l => `- CHANCE-PRICED (banked node; chance-banked-design-2026-12.md): ${l}`), '')
   md.push('## Summary', '', '| character | nodes | relic verdict | planar verdict | best combined ceiling |', '|---|---|---|---|---|')
   const jsonChars: unknown[] = []
   for (const c of want) {
@@ -816,6 +888,10 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       current: { relic: cur.relic.option.label, planar: cur.planar.option.label },
       noBonus: { relic: scoreJson(nones.get(c)!.relic.ceiling), planar: scoreJson(nones.get(c)!.planar.ceiling) },
       verdict: { relic: { kind: v.relic.kind, text: v.relic.text }, planar: { kind: v.planar.kind, text: v.planar.text } },
+      evVerdict: (({ relic, planar }) => ({
+        relic: { kind: relic.kind, text: relic.text },
+        planar: { kind: planar.kind, text: planar.text },
+      }))(evVerdicts.get(c)!),
       combined: (() => {
         const i = combos.findIndex(x => x.c === c)
         return i < 0
@@ -859,7 +935,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       '',
       `## Top ${topA.length} options by attempts (user 2026-12-25)`,
       '',
-      `The best-case (EV) price above plays every hit at its average and every target by aggro. Here the run's top ${topA.length} options by account value are checked on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn), each on the mode where it counts most: the relabelled pieces against the current build, the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points), in error-bar units with its paired SE; "worth it" = gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster.`,
+      `The best-case (EV) price above plays every hit at its average and every target by aggro. Here the run's top ${topA.length} options by account value are checked on ${eng.attemptTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn), each on the mode where it counts most: the relabelled pieces against the current build, the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points), in error-bar units with its paired SE; "worth it" = gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster.`,
       '',
       '| Character | Option | Mode | EV account value | By attempts |',
       '|---|---|---|---:|---|',
@@ -903,7 +979,6 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
         ...attRes[n],
       })),
       notValued: [...eng.downedNodes.values()],
-      chancePriced: eng.chanceLines,
       sims: judge.pool.sims,
       wallSeconds: wall,
     }),

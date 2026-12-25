@@ -28,11 +28,6 @@ export interface ScoredPlacement {
   worth?: boolean
   /** The mean gain passes the statistical test (`significantGain`); an insignificant gain counts as 0 in `relicUnits`. */
   significant?: boolean
-  /**
-   * What `deltas` are paired over: undefined = the enemy-HP scales (an EV node); else the seed set of a chance-priced banked node
-   * (`chancePairing`: one sample per seed, user 2026-12-12). Samples pair index by index only under the same pairing (`gainPasses`).
-   */
-  pairing?: string
   /** The value each sample is relative to for the 1% floor, aligned with `deltas` (default: the mode's roster value per scale). */
   base?: number[]
 }
@@ -133,13 +128,6 @@ export function looksOf(seeds: number): number[] {
   return [...new Set([1, 2, 3, 4].map(j => Math.max(1, Math.round((seeds * j) / 4))))]
 }
 
-/** P_R = 1 - (1 - p)^R: the chance that at least one of R attempts succeeds. */
-export function withAttempts(p: number, attempts: number): number {
-  if (!(p >= 0 && p <= 1) || !(Number.isInteger(attempts) && attempts >= 1))
-    throw new Error(`withAttempts: p in [0, 1] and a whole number of attempts >= 1; got ${p} / ${attempts}`)
-  return 1 - (1 - p) ** attempts
-}
-
 /** MoC: P(clear by game cycle k) per attempt, k = 0 .. the last cycle any seed cleared in (cumulative). */
 export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number; p: number }> {
   const done = seeds.filter(s => s.error === undefined && s.cleared && s.cycle !== undefined).map(s => s.cycle! - 1)
@@ -217,8 +205,7 @@ const equipped = (v: ScoredPlacement | undefined): ScoredPlacement | undefined =
 
 /**
  * Gain of levelling over equipping as is. `best15[m]` / `bestNow[m]`: the modes' best placements of the +15 relic and the relic
- * as it is now; `base[m]` = the mode's roster value per scale. Compared with `gainPaired` / `gainPasses` (paired per HP scale, or
- * per seed on a chance-priced node; unpaired when the two sit on differently paired nodes).
+ * as it is now; `base[m]` = the mode's roster value per scale. Compared with `gainPaired` / `gainPasses` (paired per HP scale).
  */
 export function levellingGain(
   best15: Array<ScoredPlacement | undefined>,
@@ -235,31 +222,14 @@ export function levellingGain(
   }
 }
 
-/** Paired samples of a gain (`ScoredPlacement.deltas` with its pairing and base). */
+/** Paired samples of a gain (`ScoredPlacement.deltas` with its base). */
 export interface Paired {
   deltas: number[]
-  pairing?: string
   base?: number[]
 }
 
-/**
- * `a` minus `b` (undefined = no change: zeros) as paired samples, with the base each is relative to. Same pairing (both per HP
- * scale, or both on one chance node's seeds), or one side absent: the index-wise difference (`d`), as before. Different pairings
- * (one on a chance node's seeds, one per HP scale) have no common pairing: `d` is undefined and the comparison is unpaired
- * (`unpaired`: difference of the means, SEs in quadrature, difference of the mean relative gains).
- */
-export function gainPaired(
-  a: Paired | undefined,
-  b: Paired | undefined,
-  modeBase: number[],
-): { d: number[]; base: number[]; unpaired?: { mean: number; se: number; rel: number } } {
-  if (a && b && (a.pairing ?? '') !== (b.pairing ?? '')) {
-    const sa = sampleStats(a.deltas),
-      sb = sampleStats(b.deltas)
-    const rel = (x: Paired) => sampleStats(x.deltas.map((d, s) => d / Math.max(1e-9, Math.abs((x.base ?? modeBase)[s])))).mean
-    const mean = sa.mean - sb.mean
-    return { d: [mean], base: [NaN], unpaired: { mean, se: Math.hypot(sa.se, sb.se), rel: rel(a) - rel(b) } }
-  }
+/** `a` minus `b` (undefined = no change: zeros) as samples paired per HP scale, with the base each is relative to. */
+export function gainPaired(a: Paired | undefined, b: Paired | undefined, modeBase: number[]): { d: number[]; base: number[] } {
   const ref = a ?? b
   const n = ref ? ref.deltas.length : modeBase.length
   const x = a?.deltas ?? Array(n).fill(0),
@@ -267,24 +237,13 @@ export function gainPaired(
   return { d: x.map((v, s) => v - z[s]), base: ref?.base ?? modeBase }
 }
 
-/** The benefit check (`passes`: mean > k x SE and >= minRel) on `a` over `b` (`gainPaired`); unpaired: the same two tests on the unpaired mean and SE. */
+/** The benefit check (`passes`: mean > k x SE and >= minRel) on `a` over `b` (`gainPaired`). */
 export function gainPasses(a: Paired | undefined, b: Paired | undefined, modeBase: number[], minRel: number, k = DEFAULT_NOISE_K): boolean {
   const g = gainPaired(a, b, modeBase)
-  if (g.unpaired) return g.unpaired.mean > k * g.unpaired.se && g.unpaired.rel >= minRel
   return passes(g.d, g.base, minRel, k)
 }
 
-// ---------------------------------------------- chance-priced banked MoC nodes (user 2026-12-12; chance-banked-design-2026-12.md)
-// A banked MoC node whose expected-value run downs allies is valued by its clear chance: seeded attempts at the stage's own HP
-// (common random numbers for the baseline and every placement), the event "clears in at most the banked game Cycles Used", priced
-// as expected banked cycles after R attempts with a fallback F, at the engine's 100 AV per MoC cycle.
-
-/** Default seeds per chance-priced run (`--chance-seeds`). */
-export const DEFAULT_CHANCE_SEEDS = 200
-/** The value engine's MoC price of one game cycle in AV (value.ts `toUnits`: MoC AV / 100 = cycles). */
-export const AV_PER_CYCLE = 100
-
-/** `--banked-result 1=0,3=10`: node (1-based) -> the game Cycles Used banked there. */
+/** Starward `--banked-result 1=0,3=10`: node (1-based) -> the game Cycles Used banked there (P(full stars) counts it). */
 export function parseBankedResult(s: string | undefined): Map<number, number> {
   const out = new Map<number, number>()
   if (s === undefined || s === '') return out
@@ -298,76 +257,8 @@ export function parseBankedResult(s: string | undefined): Map<number, number> {
   return out
 }
 
-/**
- * One attempt matches the banked result: it clears in at most `banked` game Cycles Used (NouSR cycle - 1); `banked` undefined = it
- * clears at all. A seed that failed to run, or a clear without a whole cycle count >= 1, is an error (fail fast).
- */
-export function attemptMatches(s: SeedOutcome, banked: number | undefined): boolean {
-  if (s.error !== undefined) throw new Error(`chance-priced node: a seeded run failed: ${s.error}`)
-  if (!s.cleared) return false
-  if (s.cycle === undefined || !Number.isInteger(s.cycle) || s.cycle < 1)
-    throw new Error(`chance-priced node: a clear without a valid cycle count (${String(s.cycle)})`)
-  return banked === undefined || s.cycle - 1 <= banked
-}
-
-/**
- * The fallback of a chance-priced node: F = the game Cycles Used banked when all R attempts fail (`--chance-fallback`; default
- * banked + 1), and gap = F - banked, the cycles one matching attempt saves. Without a banked result the gap is 1 cycle and no
- * fallback may be given.
- */
-export function chanceFallback(banked: number | undefined, fallback: number | undefined): { gap: number; fallback?: number } {
-  if (banked === undefined) {
-    if (fallback !== undefined)
-      throw new Error('--chance-fallback needs --banked-result for the node (the fallback is in game Cycles Used)')
-    return { gap: 1 }
-  }
-  if (!(Number.isInteger(banked) && banked >= 0)) throw new Error(`banked result ${banked}: a whole number of game cycles >= 0`)
-  const f = fallback ?? banked + 1
-  if (!(Number.isFinite(f) && f > banked)) throw new Error(`--chance-fallback ${f}: must be more cycles than the banked result ${banked}`)
-  return { gap: f - banked, fallback: f }
-}
-
-/** Expected banked game cycles after R attempts: P_R x banked + (1 - P_R) x fallback (`withAttempts`). */
-export function expectedBankedCycles(p: number, attempts: number, banked: number, fallback: number): number {
-  const pR = withAttempts(p, attempts)
-  return pR * banked + (1 - pR) * fallback
-}
-
-/** The paired change of the per-attempt chance: p0 -> p1 over the same seeds, its SE from the per-seed differences, and the seeds that moved. */
-export function chanceChange(
-  x0: boolean[],
-  x1: boolean[],
-): { n: number; p0: number; p1: number; diff: number; se: number; better: number; worse: number } {
-  const n = x0.length
-  if (!n || x1.length !== n) throw new Error(`chanceChange: needs the same seeds on both builds (${x0.length} / ${x1.length})`)
-  const d = x1.map((v, i) => Number(v) - Number(x0[i]))
-  const st = sampleStats(d)
-  return {
-    n,
-    p0: x0.filter(Boolean).length / n,
-    p1: x1.filter(Boolean).length / n,
-    diff: st.mean,
-    se: st.se,
-    better: d.filter(v => v > 0).length,
-    worse: d.filter(v => v < 0).length,
-  }
-}
-
-/**
- * Per-seed paired price samples in AV (higher = better): d_i = c x (x1_i - x0_i), c = AV_PER_CYCLE x gap x the secant slope of
- * P_R between p0 and p1 (the derivative R (1 - p)^(R - 1) when they are equal). mean(d) = AV_PER_CYCLE x gap x (P_R(p1) - P_R(p0))
- * exactly (the change in expected banked cycles, as AV), and the noise rule on d is the paired test on the chance itself.
- */
-export function chanceDeltas(x0: boolean[], x1: boolean[], attempts: number, gap: number): number[] {
-  if (!(gap > 0 && Number.isFinite(gap))) throw new Error(`chanceDeltas: gap ${gap} must be a positive number of cycles`)
-  const { p0, p1 } = chanceChange(x0, x1)
-  const slope = p1 !== p0 ? (withAttempts(p1, attempts) - withAttempts(p0, attempts)) / (p1 - p0) : attempts * (1 - p0) ** (attempts - 1)
-  const c = AV_PER_CYCLE * gap * slope
-  return x1.map((v, i) => c * (Number(v) - Number(x0[i])))
-}
-
-/** The pairing tag of a chance-priced node's samples: same node entry and seed set = paired per seed. */
-export const chancePairing = (entry: number, baseSeed: number, seeds: number): string => `chance:${entry}:${baseSeed}:${seeds}`
+/** Default seeded attempts per run of the value engine's check by attempts (`--chance-seeds`). */
+export const DEFAULT_CHANCE_SEEDS = 200
 
 // ------------------------------------------------------------------------------------------- set bonuses (user 2026-12-06)
 // Breaking a set is judged by the sim, not excluded: the stat proxy cannot see a set bonus, so each active bonus tier of each

@@ -298,8 +298,6 @@ export interface ModeScore {
   deltas: number[]
   /** The mode's roster value per scale (value.ts `rosterBase`), for the 1% bar. */
   base: number[]
-  /** value.ts `PlacementValue.pairing`: undefined = per HP scale; else a chance-priced node's seed set (`base` then per seed). */
-  pairing?: string
   units: number
   se: number
   worth: boolean
@@ -329,7 +327,7 @@ export function beats(a: PerMode, b: PerMode | undefined, minRel: number, k: num
   return a.some((x, m) => {
     if (!usable(x, allowSpd)) return false
     const y = b?.[m]
-    // Paired per HP scale, or per seed on a chance-priced node (value-rules.ts `gainPasses`; unpaired across the two kinds).
+    // Paired per HP scale (value-rules.ts `gainPasses`).
     return gainPasses(x, usable(y, allowSpd) ? y : undefined, x.base, minRel, k)
   })
 }

@@ -119,11 +119,7 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
     if (v.worth) p.worth++
     const b = v.best.filter(x => x && x.units > 0).sort((a, c) => c!.units - a!.units)[0]
     p.posShare.push(b?.posShare ?? 0)
-    if (b)
-      p.where.set(
-        `${eng.who(b)}${b.chance ? ' [chance-priced node]' : ''}`,
-        (p.where.get(`${eng.who(b)}${b.chance ? ' [chance-priced node]' : ''}`) ?? 0) + 1,
-      )
+    if (b) p.where.set(eng.who(b), (p.where.get(eng.who(b)) ?? 0) + 1)
   })
   console.log(`  ${items.length} boxes valued in ${((performance.now() - tV) / 1000).toFixed(0)} s (${eng.judge.pool.sims} sims so far)`)
 
@@ -148,7 +144,7 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
     exp.set(key, { e, se })
   }
   console.log(
-    '\nBox kinds that help (value = sum over modes of the best placement, error-bar units; posShare = share of HP scales with a gain, best placement; on a chance-priced node the share of seeds it newly clears):',
+    '\nBox kinds that help (value = sum over modes of the best placement, error-bar units; posShare = share of HP scales with a gain, best placement):',
   )
   for (const [key, p] of [...pairs].sort((a, b) => exp.get(b[0])!.e[1] - exp.get(a[0])!.e[1])) {
     const helps = p.units.filter(u => u > 0).length
@@ -274,13 +270,12 @@ export async function recon(entryUrl: URL, files: string[]): Promise<void> {
       se: exp.get(key)!.se,
     })),
     notValued: [...eng.downedNodes.values()],
-    chancePriced: eng.chanceLines,
-    chance: {
-      seeds: eng.chanceTask.seeds,
-      baseSeed: eng.chanceTask.baseSeed,
+    byAttemptsRuns: {
+      seeds: eng.attemptTask.seeds,
+      baseSeed: eng.attemptTask.baseSeed,
       attempts: eng.attempts,
-      runs: eng.chanceStats.runs,
-      seconds: eng.chanceStats.ms / 1000,
+      runs: eng.attemptStats.runs,
+      seconds: eng.attemptStats.ms / 1000,
     },
   }
   console.log(`\n${eng.judge.pool.sims} sims, ${wall.toFixed(0)} s`)

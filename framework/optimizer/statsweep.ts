@@ -118,7 +118,7 @@ export async function statSweep(entryUrl: URL, files: string[]): Promise<void> {
     if (topA.length) {
       const res = await eng.attemptCompare(topA.map(({ r, i }) => ({ pl: { m: mi, key: k }, to: { relic: sweepRelic(eng, r, 1000 + i) } })))
       log(
-        `  by attempts (top ${topA.length} by gain; expected best of ${eng.attempts} attempts on ${eng.chanceTask.seeds} seeds, crits / targets / ally CC drawn):`,
+        `  by attempts (top ${topA.length} by gain; expected best of ${eng.attempts} attempts on ${eng.attemptTask.seeds} seeds, crits / targets / ally CC drawn):`,
       )
       topA.forEach(({ r }, n) => log(`    ${r.line} ${r.add >= 0 ? '+' : ''}${r.add}: ${eng.attemptText(res[n])}`))
     }

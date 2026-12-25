@@ -5,12 +5,12 @@
  *
  *   node dist/optimize.js --farm-plans runs/starward-moc-1037-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json
  *        [--weeks 1,2,3,4,6,8,9,10,11,12] [--horizon 12] [--trials 200] [--domains cavern-1211,planar-1012] [--kind cavern|planar]
- *        [--finalists 3] [--calib-trials 40] [--tables <an earlier farm-plans .json>] [--seed-salt s] [--plan-only] [--workers N] [--scales ...] [--pf-score uncapped] [--moc-score av]
+ *        [--finalists 3] [--calib-trials 40] [--tables <an earlier farm-plans .json>] [--seed-salt s] [--plan-only] [--workers N] [--scales ...] [--pf-score uncapped]
  *        [--out runs/farm-plans-<date>]   (writes <out>.md, <out>.json and <out>.log)
  *
  * Steps:
  * 1. The value engine (value.ts) on the Starward runs: per wearer (a fielded member in one mode) its sim-measured proxy weights and
- *    the bars per objective unit (`toUnits`). Wearers on a node with downed allies or a chance-priced banked node are left out
+ *    the bars per objective unit (`toUnits`). Wearers on a node with downed allies are left out
  *    (named), as are wearers with an empty slot.
  * 2. Set tables (`--tables` reads them from an earlier run on the same export instead), measured by simulation (setceiling.ts lens 1: the wearer's own pieces with other set ids, every HP scale, the
  *    noise rule two-sided: a value counts when |mean| > 2 SE, else 0): every modelled relic set as a 4-piece, as a 2-piece probe,
@@ -139,13 +139,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   modes.forEach((m, mi) =>
     m.keys.forEach(key => {
       const e = splitKey(key)[0]
-      const why = eng.downedNodes.has(e)
-        ? 'downed allies on this node'
-        : eng.chanceNodes.has(e)
-          ? 'a chance-priced banked node'
-          : SLOTS.some(s => !build[key][s])
-            ? 'an empty relic slot'
-            : ''
+      const why = eng.downedNodes.has(e) ? 'downed allies on this node' : SLOTS.some(s => !build[key][s]) ? 'an empty relic slot' : ''
       if (why) log(`  left out: ${name(key)} on ${nodeOf(mi, key)} (${why})`)
       else ws.push({ mi, key })
     }),
@@ -955,7 +949,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
       '',
       `## Top ${attRows.length} plans by attempts (user 2026-12-25)`,
       '',
-      `Each plan's median trial (by the model's total); each changed wearer's end build against the current build on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn), the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points), one wearer at a time. "Counted" sums the wearers whose end build is clearly better (gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster); the others keep their pieces.`,
+      `Each plan's median trial (by the model's total); each changed wearer's end build against the current build on ${eng.attemptTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn), the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points), one wearer at a time. "Counted" sums the wearers whose end build is clearly better (gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster); the others keep their pieces.`,
       '',
       '| Plan | Median trial: model | By attempts: counted | All wearers +- SE | Wearers (model; by attempts) |',
       '|---|---:|---:|---:|---|',

@@ -966,8 +966,8 @@ export interface Verdict {
  *   sim estimates, each with its own bias); a setting change on the same team carries that team's bar once. All these bars
  *   combine in quadrature: MoC sqrt(sum w^2) cycles; PF / AS sqrt(sum (w x points)^2), the outgoing team's on its points before
  *   and the incoming team's on its points after, over the same denominator as the gain. The gain must exceed that bar.
- * - Relic moves inside an unchanged team are not judged by the level-bias bar: the benefit check (robust.ts `gateByAttempts`
- *   since 2026-12-25, or `gateMoves` at HP scales; the noise rule plus the minRel floor) already kept only moves that pass, so with no swapped node the
+ * - Relic moves inside an unchanged team are not judged by the level-bias bar: the benefit check (robust.ts `gateByAttempts`,
+ *   the one decision rule) already kept only moves that pass, so with no swapped node the
  *   change is recommended when its gain is positive; their gains still count in a change that also swaps a node.
  * Unvalidated bars still decide, but the text says so.
  */
