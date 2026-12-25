@@ -87,8 +87,8 @@ node's anchored spreads; PF has an anchored bar for Elation on PF 2028 n1, `PF_A
 setting changes must beat its error bars: both the outgoing and the incoming team's for a team swap (two biased sim estimates),
 the team's own once for a setting change; all of them combine in quadrature (sqrt of the sum of squares: MoC in cycles, PF / AS
 in points over the changed nodes). PF / AS gains are relative to the changed
-nodes' points, not the 3-node total. Relic moves inside an unchanged team are judged by the benefit check's HP-scale noise rule
-(mean gain > k x SE over the paired scales, `--noise-k`, plus the 1% floor), not by the level-bias bar. Ranges combine the node
+nodes' points, not the 3-node total. Relic moves inside an unchanged team are judged by the benefit check's noise rule
+(mean gain > k x SE, `--noise-k`, plus the 1% floor; by attempts since 2026-12-25, below), not by the level-bias bar. Ranges combine the node
 bars the same way (centred, half-widths in quadrature). Cycles are always NouSR's (`clear_cycle`); since a MoC wave change restarts the cycle as a fresh 150 AV, the "AV short
 of 12" gap is measured per wave from NouSR's wave clears (`cycleSegments`), never from the elapsed AV on one grid (review F-03).
 **Setting check by chance (user 2026-12-10; `optimizer/setting-choice-design-2026-12.md`, options 1b + 2b / V2):** a node setting
@@ -105,8 +105,9 @@ as the fallback, with the chance after `--attempts` (3) tries, P_R = 1 - (1 - p)
 P_R x pick + (1 - P_R) x default (`value-rules.ts` `chanceToBeat`, `chancePreferred`, `newcombe`, `expectedBanked`). R is reported
 only; the verdict reads p_min and the difference. It runs in step (0b) on current builds and in
 step (2), where relics are searched for both the x1 pick and its default (1b) and every setting is run on both searched builds: the
-best (setting, build) pair is played if it is the default's, else checked by chance against the default's best pair. Pricing stays
-expected value: rosters and the relic search use the chosen setting's EV run. Each joint roster also prints the chance per attempt
+best (setting, build) pair is played if it is the default's, else checked by chance against the default's best pair. The searches
+price by expected value (the chosen setting's EV run); since 2026-12-25 the final pass, the benefit check and the finalists' order
+are priced by attempts (below). Each joint roster also prints the chance per attempt
 of its recommended build per node (MoC: P(clear by game cycle k); PF / AS: the share of attempts that clear with its 95% interval, then
 median and 5-95% points), shown, never priced. The clear share is the clear-or-wipe measure where HP can go negative (AS 3023 node 2,
 whose down-risk column reads n/a; user 2026-12-18).
@@ -119,6 +120,28 @@ piece by proxy there (nobody else in the build wears it, the SPD floor accepts i
 and use it as a baseline") and searches the slot like any other. Before, every piece there ranked as another set's and only the top
 `--other-set` were tried (ledger 232: Bronya's Link Rope). With the proxy filter on (the default) only set moves can then replace the
 baseline, since nothing ranks above it by proxy. Starward's `search:` line names the baseline pieces.
+**Pricing by attempts (user 2026-12-25, option B of `optimizer/attempt-pricing-design-2026-12.md`; reverses "the EV run stays the
+optimizer's price", 2026-12-09 (a)):** the EV run plays every hit at its average and every target by aggro, close to the best case,
+so a piece that only helps the attempts that go wrong is worth nothing to it (ledger 232: Bronya's Link Rope, 50% -> 63.5% clears
+per attempt at the same EV 14). EV still proposes (step 2, the joint search); the steps that decide use seeded attempts (the setting
+check's `--gate-seeds` (200) seeds: crits, enemy targets, allies' targets and Imprisonment drawn, seed i the same draw stream for
+every build). The price (`attempts.ts`) is the **expected banked result after `--attempts` (3) tries**: per node the best of k
+attempts, exact for the sample's distribution (sorted worst to best, P(best of k <= the i-th) = (i/n)^k), summed over nodes. MoC
+counts game Cycles Used and a node not cleared as `--fail-cycles` (the simulated window, 30); PF / AS points. Two builds compare on
+the same seeds; the gain's SE is a paired bootstrap over seed indices (400 resamples, fixed seed: deterministic).
+- **(4) Final pass** (`finalpass.ts`): every slot of each joint roster's recommended build against its top `--final-per-slot` (3)
+  free pieces by proxy and the account's own piece (not banked members; turn-order rules and the SPD floor hold). Seeds in looks
+  (50 / 100 / 150 / 200; a candidate with mean + 3 SE <= 0 at an interim look stops); at the last look the candidate with the
+  highest gain among those with gain > `--noise-k` x SE and >= `--gate-min` of the roster total replaces the piece.
+  `--no-final-pass` skips it.
+- **(5) Benefit check** (`robust.ts` `gateByAttempts`): each move group undone, its gain the change in the roster's expected banked
+  result, kept when gain > k x SE and >= 1% of the current builds' total; the weakest failing group is undone and the rest measured
+  again. `--gate-by scales` keeps the older check at enemy HP x0.96..1.04 (`gateMoves`; `--check-moves` uses the same choice).
+- **Finalists by attempts:** each joint roster's recommended build with its expected banked result per node and, MoC, P(full stars)
+  = the chance the nodes' best-of-k results sum to <= 12 (independent nodes, `chanceOfTotal`); ranked by P(full stars), then the
+  expected total (PF / AS: the expected total). A banked node counts its `--banked-result` (else its EV result) on every seed.
+- The value engine (`--upgrade`, `--farm-plans`, set ceiling, `--stat-sweep`) still prices by EV at the HP scales (open, see the
+  design note).
 **Banked MoC nodes (`--banked team@node,...`, user 2026-12-10; `optimizer/banked.ts`):** relics worn by the characters of an
 already-cleared MoC node cannot be used on another node (moving them resets that node). A banked team is pinned to its node in every
 roster (`rankBy` `pinned`), keeps its default setting (no setting check) and its relics as the export shows them (export after the

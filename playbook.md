@@ -68,13 +68,28 @@ cone; most of the gaps are inside the noise of 200 attempts.
 The 14 is the sim's best case. With crits, enemy targets and the Imprisonment after All Bows to Strife all left to chance, 36.5% of
 200 simulated attempts fail even with the new rope, and the clears take 13 to 26 (median 18).
 
-On your current gear, Herta (4-star) / The Herta / Tribbie / Dan Heng PT clears Node 2 in 9 at expected value (one down), but in
-none of 200 attempts. Try it only if you have attempts to spare.
+The Phainon team never clears Node 2 in 9 or fewer, so it cannot reach full stars (1 + 9 + 2 = 12).
+
+### Node 2 for full stars: The Herta's team (long shot)
+
+Herta (4-star) / The Herta / Tribbie / Dan Heng PT can, with one relic move:
+
+| Who | Takes | Instead of |
+|---|---|---|
+| Herta (4-star) | Head 13235: Warrior Goddess of Sun and Thunder, HP main; HP% 4.3%, DEF% 5.4%, SPD 9, CRIT Rate 9.0% (Hyacine's; Hyacine is not in this MoC) | Head 5468: The Ashblazing Grand Duke, HP main; HP% 3.8%, CRIT Rate 8.4%, CRIT DMG 12.9%, Effect Hit Rate 8.2% |
+
+- Settings: The Herta aims at the most stacks; Dan Heng PT's Technique Bondmate is The Herta; The Herta first in the line-up.
+- Per attempt: clears within 9 in **3.5%** (7 of 200 simulated attempts, 95% about 1.7-7%); the other attempts fail.
+- On current gear it was 0 of 200.
+
+Node 3 stays Elation (2 in 94.5% of attempts).
 
 ### How fresh this is
 
 Node 1's prediction held on its first recording (sim 1 Cycle Used, 52% per attempt; game 1). Nodes 2 and 3 are unchecked: Starward
-ran on NouSR bd63626 with export 2026-12-24T01-34-35 (2026-12-25, Node 1 banked); the Bronya tests are in ledger 232.
+ran on NouSR bd63626 with export 2026-12-24T01-34-35 (2026-12-25, Node 1 banked); the Bronya tests are in ledger 232, the run
+priced by attempts in ledger 233. That run picked another Link Rope for Bronya on its own (Sprightly Vonwacq 23393, Yao Guang's),
+as good as Broken Keel 14634 within the noise; 14634 needs no swap, so it stays.
 
 ---
 

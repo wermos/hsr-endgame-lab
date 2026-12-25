@@ -1,0 +1,121 @@
+/**
+ * Pricing by attempts (user 2026-12-25, option B of attempt-pricing-design-2026-12.md): the expected banked result after k attempts,
+ * read off a sample of seeded attempts (crits, enemy targets, allies' targets and crowd control drawn; value-rules.ts `SeedOutcome`).
+ *
+ * One attempt's result is in the mode's own unit: MoC game Cycles Used (an attempt that does not clear counts as `failCycles`, the
+ * whole simulated window), PF / AS game points. The banked result of k attempts is the best of them, so its expectation over the
+ * empirical distribution of n seeds is exact (k draws with replacement): with the values sorted from worst to best,
+ * P(best of k <= the i-th) = (i / n)^k. A roster's value is the sum over its nodes (each node's attempts are its own).
+ *
+ * Decisions compare two rosters on the SAME seeds (seed i is the same battle draw stream for both builds), so the gain's standard
+ * error comes from a paired bootstrap over seed indices (deterministic). The rule is the noise rule (user 2026-12-06): a gain counts
+ * when mean > k x SE. Pure; no sims.
+ */
+import type { SeedOutcome } from './value-rules'
+
+export type AttemptMode = 'moc' | 'pf' | 'as'
+
+/** MoC: fewer cycles is better; PF / AS: more points. */
+export const lowerIsBetter = (mode: AttemptMode): boolean => mode === 'moc'
+
+/** One attempt's result: MoC game Cycles Used (`failCycles` when it does not clear), PF / AS points (0 when none). */
+export function attemptValue(s: SeedOutcome, mode: AttemptMode, failCycles: number): number {
+  if (s.error !== undefined) throw new Error(`attemptValue: a seed that failed to run (${s.error}) has no result`)
+  if (mode === 'moc') return s.cleared && s.cycle !== undefined ? Math.min(failCycles, s.cycle - 1) : failCycles
+  const p = s.points ?? 0
+  if (!Number.isFinite(p)) throw new Error(`attemptValue: points ${p} are not finite`)
+  return p
+}
+
+/**
+ * Expected best of k attempts drawn from `values` (with replacement): exact for the empirical distribution. `lowerIsBetter`: the best is
+ * the smallest value.
+ */
+export function expectedBestOf(values: readonly number[], k: number, lowerIsBetter: boolean): number {
+  const n = values.length
+  if (!n) throw new Error('expectedBestOf: no values')
+  if (!(Number.isInteger(k) && k >= 1)) throw new Error(`expectedBestOf: k must be a whole number >= 1, got ${k}`)
+  // Sorted worst to best; P(best of k is at most the i-th worst-to-best) = (i / n)^k.
+  const v = [...values].sort((a, b) => (lowerIsBetter ? b - a : a - b))
+  let e = 0
+  for (let i = 1; i <= n; i++) e += v[i - 1] * ((i / n) ** k - ((i - 1) / n) ** k)
+  return e
+}
+
+/** The distribution of the best of k attempts: value -> probability (for a roster's chance of reaching a total, `chanceOfTotal`). */
+export function bestOfDistribution(values: readonly number[], k: number, lowerIsBetter: boolean): Map<number, number> {
+  const n = values.length
+  if (!n) throw new Error('bestOfDistribution: no values')
+  const v = [...values].sort((a, b) => (lowerIsBetter ? b - a : a - b))
+  const out = new Map<number, number>()
+  for (let i = 1; i <= n; i++) out.set(v[i - 1], (out.get(v[i - 1]) ?? 0) + ((i / n) ** k - ((i - 1) / n) ** k))
+  return out
+}
+
+/** MoC: the chance that the nodes' banked results (independent, best of k each) sum to at most `target` (full stars: 12). */
+export function chanceOfTotal(nodes: ReadonlyArray<readonly number[]>, k: number, target: number): number {
+  let dist = new Map<number, number>([[0, 1]])
+  for (const vals of nodes) {
+    const d = bestOfDistribution(vals, k, true)
+    const next = new Map<number, number>()
+    for (const [a, pa] of dist) for (const [b, pb] of d) next.set(a + b, (next.get(a + b) ?? 0) + pa * pb)
+    dist = next
+  }
+  let p = 0
+  for (const [t, q] of dist) if (t <= target + 1e-9) p += q
+  return p
+}
+
+/** A roster's expected banked total: the sum over its nodes of the expected best of k (each node's values one per seed). */
+export function expectedBanked(nodes: ReadonlyArray<readonly number[]>, k: number, lowerIsBetter: boolean): number {
+  return nodes.reduce((t, vals) => t + expectedBestOf(vals, k, lowerIsBetter), 0)
+}
+
+/** Small deterministic generator (mulberry32) for the bootstrap: the same inputs always give the same SE. */
+function rng(seed: number): () => number {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export interface BankedGain {
+  /** Gain of `b` over `a` in the mode's unit, positive = `b` better (MoC: cycles saved; PF / AS: points gained). */
+  mean: number
+  /** Paired bootstrap standard error of `mean`. */
+  se: number
+  /** `a`'s expected banked total (the base for a relative gain). */
+  base: number
+}
+
+/**
+ * The gain of roster `b` over roster `a`, both node x seed values on the same seeds (seed i of node j is the same draw stream in both),
+ * with a paired bootstrap SE over the seed indices (`resamples` draws, deterministic). Every node must have the same number of seeds
+ * in `a` and `b`.
+ */
+export function pairedBankedGain(a: ReadonlyArray<readonly number[]>, b: ReadonlyArray<readonly number[]>, k: number, mode: AttemptMode, resamples = 400, seed = 1): BankedGain {
+  if (a.length !== b.length) throw new Error(`pairedBankedGain: ${a.length} vs ${b.length} nodes`)
+  a.forEach((x, j) => { if (x.length !== b[j].length || !x.length) throw new Error(`pairedBankedGain: node ${j + 1} has ${x.length} vs ${b[j].length} seeds`) })
+  const low = lowerIsBetter(mode)
+  const sign = low ? 1 : -1
+  const gainOf = (pa: ReadonlyArray<readonly number[]>, pb: ReadonlyArray<readonly number[]>) => sign * (expectedBanked(pa, k, low) - expectedBanked(pb, k, low))
+  const mean = gainOf(a, b)
+  const r = rng(seed)
+  const reps: number[] = []
+  for (let t = 0; t < resamples; t++) {
+    const ra: number[][] = [], rb: number[][] = []
+    a.forEach((x, j) => {
+      const n = x.length, xa: number[] = [], xb: number[] = []
+      for (let i = 0; i < n; i++) { const s = Math.floor(r() * n); xa.push(x[s]); xb.push(b[j][s]) }
+      ra.push(xa); rb.push(xb)
+    })
+    reps.push(gainOf(ra, rb))
+  }
+  const m = reps.reduce((t, x) => t + x, 0) / reps.length
+  const se = Math.sqrt(reps.reduce((t, x) => t + (x - m) ** 2, 0) / Math.max(1, reps.length - 1))
+  return { mean, se, base: expectedBanked(a, k, low) }
+}

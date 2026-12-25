@@ -25,7 +25,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   Sunday / Bronya 14 (Bronya now ahead of Ruan Mei), Elation 2 = 17 on current gear (`playbook.md`). **Node 1 banked 2026-12-24 at 1,
   first attempt (rec-2346, ledger 231: held-out pass; MT1-MT3 / H37-1 settled; H37-5 no split seen, matching neither data reading).**
   Bronya had no Link Rope: wear Broken Keel 14634, Node 2 clears 50% -> 63.5% per attempt; her signature cone is the best of 7 (ledger
-  232). Starward's EV
+  232). Priced by attempts (ledger 233): the run found a rope on its own; The Herta's team with Herta on Head 13235 clears Node 2
+  within 9 in 3.5% per attempt (the only full-stars path; playbook). Starward's EV
   pick (2 + 5 + 3 = 10 with moves) is not trusted: its Node 2 The Herta team clears within 7 in 6.5% of drawn attempts. Since
   ledger 221 War Armor's fixed self-hit speeds Node 2 (Furiae Praetor / Warrior) and Break x0.9 downs Phainon / Ruan Mei on Node 1
   (bisected, P57). Error bar unvalidated (test-plan Session M). Original Silver Wolf not a candidate yet (light cone 22000, Skill implant).
@@ -220,6 +221,11 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   3 months for an upgrade is fine), calibrated per wearer against the sim (user), reports naming each domain's sets (user). The old one-drop
   `--farm` (farm.ts) retired the same day (user, after the comparison; code in git history). Run 5 (calibration leak fixed: a gain needs 2 confirmed probes, ledger 229): Path of Possession 6 weeks then any planar domain
   6 weeks +0.79 bars (planar alone +0.72; Archer MoC n1 planar stats +0.59).
+- Pricing by attempts (2026-12-25, user: "Build option B and I guess we can defer option A for a later decision point"; reverses
+  2026-12-09 (a) "the EV run stays the optimizer's price"): EV proposes, seeded attempts decide (`framework/optimizer/attempt-pricing-design-2026-12.md`,
+  README "Pricing by attempts"): the price is the expected banked result after `--attempts` tries (best of k per node, summed; MoC a
+  node not cleared counts `--fail-cycles` 30). Starward's final pass per slot, benefit check (`--gate-by attempts`, default) and the
+  finalists' order (MoC by P(full stars)) use it. Option A (attempts everywhere) deferred to a later decision point (user).
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).

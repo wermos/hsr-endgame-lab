@@ -17,10 +17,12 @@
  *   - otherwise the weakest failing group is undone and every group is measured again (gains interact), until all pass.
  *
  * Leave-one-out keeps pieces that only work together (two pieces of a 2-piece set: undoing either loses the set).
- * Pure logic; the caller supplies `value` (starward.ts runs the sims).
+ * Since 2026-12-25 (user, option B) Starward judges by attempts instead of HP scales (`gateByAttempts`); `--gate-by scales` keeps
+ * the scales. Pure logic; the caller supplies `value` (starward.ts runs the sims).
  */
 import type { Build, Change } from './search'
 import { DEFAULT_NOISE_K, significantGain } from './value-rules.ts'
+import { expectedBanked, lowerIsBetter, pairedBankedGain, type AttemptMode } from './attempts.ts'
 
 export const DEFAULT_SCALES = [0.96, 0.98, 1, 1.02, 1.04] as const
 export const DEFAULT_MIN_REL = 0.01
@@ -65,6 +67,8 @@ export interface GroupCheck {
   /** gains / |account build value| per scale. */
   rel: number[]
   mean: number
+  /** By attempts: the paired bootstrap SE of the gain (gains[0]), in the mode's unit. */
+  se?: number
   pass: boolean
 }
 
@@ -75,6 +79,31 @@ export interface GateResult {
   dropped: GroupCheck[]
   /** Builds valued (each at every scale). */
   evaluated: number
+}
+
+/**
+ * Measures every move group of `cur` at once: `judge(cur, undone)` -> one check per group (gain of `cur` over `cur` with that group
+ * undone). Builds valued are counted by the judge's `evaluated` return.
+ */
+export type GroupJudge = (cur: Build, undone: Build[], groups: Change[][]) => Promise<{ checks: GroupCheck[], evaluated: number }>
+
+/** The benefit check's loop with any judge: drop the weakest failing group, measure again, until every group passes. */
+export async function gateBy(orig: Build, rec: Build, judge: GroupJudge, evaluated0 = 0): Promise<GateResult> {
+  let evaluated = evaluated0
+  let cur = rec
+  const dropped: GroupCheck[] = []
+  for (;;) {
+    const groups = moveGroups(orig, cur)
+    if (!groups.length) return { build: cur, kept: [], dropped, evaluated }
+    const r = await judge(cur, groups.map(g => undo(cur, g)), groups)
+    evaluated += r.evaluated
+    const checks = r.checks
+    const failing = checks.filter(c => !c.pass)
+    if (!failing.length) return { build: cur, kept: checks, dropped, evaluated }
+    const worst = failing.reduce((a, b) => (b.mean < a.mean ? b : a))
+    dropped.push(worst)
+    cur = undo(cur, worst.changes)
+  }
 }
 
 /**
@@ -90,24 +119,41 @@ export async function gateMoves(
   const nScales = (o.scales ?? DEFAULT_SCALES).length
   const [base] = await value([orig])
   if (base.length !== nScales) throw new Error(`value() returned ${base.length} scales, expected ${nScales}`)
-  let evaluated = 1
-  let cur = rec
-  const dropped: GroupCheck[] = []
-  for (;;) {
-    const groups = moveGroups(orig, cur)
-    if (!groups.length) return { build: cur, kept: [], dropped, evaluated }
-    const vals = await value([cur, ...groups.map(g => undo(cur, g))])
-    evaluated += vals.length
+  return gateBy(orig, rec, async (cur, undone, groups) => {
+    const vals = await value([cur, ...undone])
     const checks: GroupCheck[] = groups.map((g, i) => {
       const gains = vals[0].map((v, s) => v - vals[i + 1][s])
       const rel = gains.map((x, s) => x / Math.max(1e-12, Math.abs(base[s])))
       const mean = rel.reduce((t, x) => t + x, 0) / rel.length
       return { changes: g, gains, rel, mean, pass: significantGain(gains, k) && mean >= minRel }
     })
-    const failing = checks.filter(c => !c.pass)
-    if (!failing.length) return { build: cur, kept: checks, dropped, evaluated }
-    const worst = failing.reduce((a, b) => (b.mean < a.mean ? b : a))
-    dropped.push(worst)
-    cur = undo(cur, worst.changes)
-  }
+    return { checks, evaluated: vals.length }
+  }, 1)
+}
+
+/**
+ * The benefit check by attempts (user 2026-12-25, option B of attempt-pricing-design-2026-12.md): a group's gain is the change in the
+ * roster's expected banked result after `attempts` tries (attempts.ts; MoC game Cycles Used saved, PF / AS points gained), read off
+ * seeded attempts on the same seeds for both builds, with a paired bootstrap SE. Kept when mean > k x SE and mean >= `minRel` of
+ * the account build's expected banked total. Replaces the HP scales: the seeds draw the timing scatter (crits, targets) for real.
+ *
+ * `values(builds)` -> per build, node x seed attempt values (attempts.ts `attemptValue`).
+ */
+export async function gateByAttempts(
+  orig: Build, rec: Build, values: (builds: Build[]) => Promise<number[][][]>,
+  o: { attempts: number, mode: AttemptMode, minRel?: number, noiseK?: number, resamples?: number },
+): Promise<GateResult> {
+  const minRel = o.minRel ?? DEFAULT_MIN_REL
+  const k = o.noiseK ?? DEFAULT_NOISE_K
+  const [base] = await values([orig])
+  const baseTotal = expectedBanked(base, o.attempts, lowerIsBetter(o.mode))
+  return gateBy(orig, rec, async (cur, undone, groups) => {
+    const vals = await values([cur, ...undone])
+    const checks: GroupCheck[] = groups.map((g, i) => {
+      const gain = pairedBankedGain(vals[i + 1], vals[0], o.attempts, o.mode, o.resamples)
+      const rel = gain.mean / Math.max(1e-12, Math.abs(baseTotal))
+      return { changes: g, gains: [gain.mean], rel: [rel], mean: rel, se: gain.se, pass: gain.mean > k * gain.se && rel >= minRel }
+    })
+    return { checks, evaluated: vals.length }
+  }, 1)
 }

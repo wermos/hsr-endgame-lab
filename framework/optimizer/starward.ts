@@ -19,8 +19,12 @@
  *        2026-12-10)
  *        [--no-early-stop]   (plays every seed: by default the setting check and the chance search look at their seeds in four looks
  *        and stop a comparison at a look where it is clear at z = 3, value-rules.ts LOOK_Z; user 2026-12-14)
- *        [--no-gate] [--gate-scales 0.96,0.98,1,1.02,1.04] [--gate-min 0.01]   (robust.ts: every recommended move must help
- *        at every enemy-HP scale and by >= gate-min on average, or it is undone)
+ *        [--no-gate] [--gate-by attempts|scales] [--gate-seeds 200] [--fail-cycles 30] [--gate-min 0.01]   (robust.ts: every
+ *        recommended move must clearly raise the roster's expected banked result after --attempts tries, read off seeded attempts
+ *        (user 2026-12-25, attempt-pricing-design-2026-12.md option B), and by >= gate-min, or it is undone; --gate-by scales: the
+ *        older check at enemy HP scales [--gate-scales 0.96,0.98,1,1.02,1.04])
+ *        [--no-final-pass] [--final-per-slot 3]   (finalpass.ts, user 2026-12-25: before the benefit check, every slot of each
+ *        roster's recommended build against its top free pieces by proxy and the account's own piece, priced by the same attempts)
  *        [--rosters "t1,t2,t3" --check-moves "team/member=uid,uid;..."]   (check moves already made: the current
  *        build against that alternative, with the same benefit check)
  *        [--down-risk 2000 | --no-down-risk]   (downrisk.ts: P(down) per node and P(no down) per roster next to every printed roster,
@@ -39,7 +43,8 @@
  * every setting on both searched builds, the best (setting, build) pair checked by chance against the default's best pair;
  * (3) every conflict-free roster x assignment ranked on
  * the independent optima; (4) the current roster and the top others re-optimized jointly (relics exclusive inside the
- * roster), SPD floor first, then a phase B without it reported apart. --banked team@node (MoC, user 2026-12-10): a cleared node's
+ * roster), SPD floor first, then a phase B without it reported apart; then the final pass by attempts (each slot against a few
+ * pieces, finalpass.ts) and the benefit check by attempts (robust.ts), both on seeded attempts (user 2026-12-25, option B). --banked team@node (MoC, user 2026-12-10): a cleared node's
  * team is pinned to it in every roster, keeps its setting (`team@node:setting`, the one it cleared with, user 2026-12-12; none
  * given = the default) and relics, and its members' relics are out of every other team's pool
  * (steps 2-4: moving them would reset the node). In step 2 a team of the current roster also leaves its roster-mates' relics alone.
@@ -62,7 +67,7 @@ import { LEAD_PICK, leadCandidates, lushakaWearers, teamMembers, withDefaultPick
 import { arg, flag, num, parseRef } from './cli'
 import {
   conflictsOf, fmtEval, keysOf, loadCtx, makeSpd, memberWeights, printBuilds, printDiff, printMoves, relicsFor, searchTwoPhase,
-  setPlansOf, subBuild, type Prediction,
+  setPlansOf, spdOrderPairs, subBuild, type Prediction,
 } from './core'
 import {
   bestPerRoster, errorBar, gameCycles, mocScoreOf, pfScoreOf, keepScore, keepWithin, mergeBuilds, nodeChanges, pruneRuns, rankBy, rosterRange, rosterTotals, scoreTotals, STARWARD,
@@ -73,10 +78,12 @@ import { excludedFor, parseBanked, parseBankedSettings, relicsOf } from './banke
 import { revertWhileNotWorse } from './revert'
 import { downRiskHeader, downRiskOptions, nodeDetail, nodeDown, rosterDown, rosterLine, type NodeDown } from './downrisk'
 import { encode } from './simcache'
-import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateMoves, type GateResult } from './robust'
+import { DEFAULT_MIN_REL, DEFAULT_SCALES, gateByAttempts, gateMoves, type GateResult } from './robust'
+import { attemptValue, chanceOfTotal, expectedBestOf, lowerIsBetter } from './attempts'
+import { finalPass, type FinalMove } from './finalpass'
 import { scaledJudge } from './value'
 import {
-  adoptSetting, cannotReach, chancePreferred, interimVerdict, looksOf, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
+  adoptSetting, cannotReach, LOOK_Z, parseBankedResult, chancePreferred, interimVerdict, looksOf, newcombe, chanceScore, chanceSearchApplies, chanceToBeat, clearByCycle, DEFAULT_ATTEMPTS, DEFAULT_MC_SEEDS, DEFAULT_MIN_CHANCE, DEFAULT_NOISE_K, expectedBanked,
   median, withAttempts, clearShare, type BeatRef, type SeedOutcome,
 } from './value-rules'
 import { BASE_VARIANT, loadPolicyVariants, policyOverride, type PolicyOverride, variantsFor } from './policy-variants'
@@ -448,6 +455,40 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   }
   /** Every seed of `task` (the reports and the joint search's chances: no early stop). */
   const mcOf = (items: Array<{ idx: number, build: Build }>, task: MonteCarloTask = mcTask) => mcPrefix(items, task.seeds, task)
+  // The benefit check (robust.ts): by attempts since 2026-12-25 (user, option B of attempt-pricing-design-2026-12.md), each move's gain
+  // the change in the roster's expected banked result after --attempts tries on the setting check's seeds; --gate-by scales: the HP scales.
+  const gateBy = arg('gate-by') ?? 'attempts'
+  if (gateBy !== 'attempts' && gateBy !== 'scales') throw new Error(`--gate-by takes attempts or scales, got ${gateBy}`)
+  const gateSeeds = num('gate-seeds', mcTask.seeds), failCycles = num('fail-cycles', cycles)
+  if (!(Number.isInteger(gateSeeds) && gateSeeds >= 2)) throw new Error(`--gate-seeds takes a whole number >= 2, got ${gateSeeds}`)
+  if (!(failCycles > 0 && Number.isFinite(failCycles))) throw new Error(`--fail-cycles takes a positive number of cycles, got ${failCycles}`)
+  /** Per build, node x seed attempt values (attempts.ts: MoC game Cycles Used, a node not cleared counting --fail-cycles; PF / AS points). */
+  /** As `attemptValuesFor`, a build the sim refuses (or one of whose seeds fails) as `{ error }` instead of stopping the run. */
+  const attemptValuesOrError = (idxs: number[], n = gateSeeds) => async (builds: Build[]): Promise<Array<number[][] | { error: string }>> => {
+    const res = await mcPrefix(builds.flatMap(b => idxs.map(i => ({ idx: i, build: b }))), n)
+    return builds.map((_, bi) => {
+      const nodes: number[][] = []
+      for (const [k, i] of idxs.entries()) {
+        const r = res[bi * idxs.length + k]
+        if (!Array.isArray(r)) return { error: `${tag(i)} failed to run (${r.error})` }
+        const bad = r.find(x => x.error !== undefined)
+        if (bad) return { error: `a seeded attempt of ${tag(i)} failed (${bad.error})` }
+        nodes.push(r.map(x => attemptValue(x, mode, failCycles)))
+      }
+      return nodes
+    })
+  }
+  /** Per build, node x seed attempt values; fail fast when a build cannot be priced (the benefit check's builds all ran before). */
+  const attemptValuesFor = (idxs: number[], n = gateSeeds) => async (builds: Build[]): Promise<number[][][]> =>
+    (await attemptValuesOrError(idxs, n)(builds)).map(v => { if (!Array.isArray(v)) throw new Error(`benefit check by attempts: ${v.error}`); return v })
+  /** One benefit check of `rec` against `ref` on the roster entries `idxs` (by attempts, or with the scale judge `judgeB`). */
+  const gateOf = (ref: Build, rec: Build, idxs: number[], judgeB?: ReturnType<typeof benefitJudge>): Promise<GateResult> => (judgeB
+    ? gateMoves(ref, rec, judgeB.valueFor(idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
+    : gateByAttempts(ref, rec, attemptValuesFor(idxs), { attempts, mode, minRel, noiseK: num('noise-k', DEFAULT_NOISE_K) }))
+  const gateJudge = (idxs: number[]) => (gateBy === 'scales' ? benefitJudge(idxs) : undefined)
+  const gateRule = (judgeB?: ReturnType<typeof benefitJudge>) => (judgeB
+    ? `enemy Max HP x ${judgeB.scales.join(' / ')}; a move stays only if its mean gain > ${judgeB.noiseK} x SE over the paired scales (--noise-k, user 2026-12-06) and >= ${(100 * judgeB.minRel).toFixed(1)}% on average`
+    : `by attempts (user 2026-12-25): a move stays only if it raises the roster's expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} (best of ${attempts}; ${mode === 'moc' ? `game Cycles Used, a node not cleared counting ${failCycles}` : 'points'}) by > ${num('noise-k', DEFAULT_NOISE_K)} x SE (paired bootstrap over ${gateSeeds} seeds, crits / targets / ally CC drawn) and by >= ${(100 * minRel).toFixed(1)}% of the current builds' total`)
   type Played = { idx: number, build: Build, ev: TeamEval | undefined }
   /**
    * V2: the pick's chance that one attempt beats the default's result (MoC: fewer cycles than the default's EV clear; PF / AS: >= gate-min
@@ -638,14 +679,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         if (!k) throw new Error(`--check-moves: no member "${who}" in this roster (${keys.map(rosterLabel).join(', ')})`)
         for (const uid of list.split(',').map(x => x.trim())) alt[k][ctx.relicOf(uid).slot] = uid
       }
-      const judgeB = benefitJudge(idxs)
+      const judgeB = gateJudge(idxs)
       try {
-        const g = await gateMoves(alt, cur, judgeB.valueFor(idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
+        const g = await gateOf(alt, cur, idxs, judgeB)
         console.log('')
-        console.log(`Check of the current build against --check-moves (${teams.map((t, n) => `n${n + 1} ${t} [${settingTag(idxOf(t, n))}]`).join(', ')}):`)
+        console.log(`Check of the current build against --check-moves (${teams.map((t, n) => `n${n + 1} ${t} [${settingTag(idxOf(t, n))}]`).join(', ')}; ${gateRule(judgeB)}):`)
         printGate(g)
-        out.checkMoves = { teams, alternative: alt, kept: g.kept, dropped: g.dropped }
-      } finally { await judgeB.close() }
+        out.checkMoves = { teams, alternative: alt, gateBy, kept: g.kept, dropped: g.dropped }
+      } finally { await judgeB?.close() }
       return
     }
     if (flag('no-optimize')) return
@@ -893,26 +934,69 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     }))
     console.log(`    ${((performance.now() - tJ) / 1000).toFixed(0)} s`)
 
-    // (5) Benefit check (robust.ts): each move of each recommended build, undone, at several enemy Max HP scales.
+    // (4) Final pass by attempts (finalpass.ts; user 2026-12-25, option B): every slot of each roster's recommended build against the
+    // top --final-per-slot free pieces by proxy and the account's own piece, priced by the roster's expected banked result after
+    // --attempts tries on the benefit check's seeds (EV proposes, attempts decide: ledger 232, Bronya's Link Rope).
+    const finalRows: unknown[] = []
+    if (!flag('no-final-pass')) {
+      const tF = performance.now()
+      const perSlotF = num('final-per-slot', 3)
+      if (!(Number.isInteger(perSlotF) && perSlotF >= 1)) throw new Error(`--final-per-slot takes a whole number >= 1, got ${perSlotF}`)
+      const looks = earlyStop ? looksOf(gateSeeds) : [gateSeeds]
+      const noiseK = num('noise-k', DEFAULT_NOISE_K)
+      console.log('')
+      console.log(`(4) Final pass by attempts (user 2026-12-25): each slot against its top ${perSlotF} free pieces by proxy and the account's piece; a piece is taken when it raises the roster's expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} by > ${noiseK} x SE over ${gateSeeds} seeds (looks at ${looks.join(' / ')}) and by >= ${(100 * minRel).toFixed(1)}%`)
+      for (const j of joint) {
+        const start = j.r.safe.best
+        const order = spdOrderPairs(ctx, j.keys), floor = floorOf(j.keys, start)
+        const accept = (b: Build) => order.every(([slow, fast]) => spd(slow, b[slow]) < spd(fast, b[fast])) && j.keys.every(k => spd(k, b[k]) >= floor[k] - 1e-9)
+        const candidates = (key: string, slot: string, cur: Build): string[] => {
+          const worn = new Set(Object.values(cur).flatMap(x => Object.values(x)))
+          const free = (u: string | undefined) => u !== undefined && !worn.has(u) && !locked.has(u)
+          const ranked = ctx.items.filter(it => it.slot === slot && free(it.uid))
+            .map(it => ({ uid: it.uid, v: dot(w.weights[key] ?? {}, ctx.vec.get(it.uid)!) }))
+            .sort((a, b) => b.v - a.v || (a.uid < b.uid ? -1 : a.uid > b.uid ? 1 : 0))
+          const own = ctx.original[key]?.[slot]
+          return [...ranked.slice(0, perSlotF).map(x => x.uid), ...(free(own) ? [own!] : [])]
+        }
+        const fr = await finalPass({
+          keys: j.keys.filter(k => !bankedKeys.has(k)), start, candidates, values: (bs, n) => attemptValuesOrError(j.idxs, n)(bs),
+          looks, attempts, mode, minRel, noiseK, lookZ: LOOK_Z, accept,
+        })
+        const desc = (m: FinalMove) => `${rosterLabel(m.key)} ${m.slot} ${m.from || '-'} -> ${m.to}: expected banked ${m.gain.toFixed(2)} ${mode === 'moc' ? 'cycles' : 'pts'} better (SE ${m.se.toFixed(2)})`
+        console.log(`  ${j.a.teams.join(' / ')}: ${fr.tried} candidate pieces, ${fr.seeds.toLocaleString('en-US')} seeded attempts asked; ${fr.moves.length ? fr.moves.map(desc).join('; ') : 'no piece clearly better'}`)
+        if (fr.refused.length) console.log(`    skipped (the sim refused the build): ${fr.refused.map(x => `${rosterLabel(x.key)} ${x.slot} ${x.uid}: ${x.error.slice(0, 140)}`).join('; ')}`)
+        if (fr.moves.length) {
+          printDiff(j.keys, start, fr.build, rosterLabel, spd, l => console.log(`    ${l}`))
+          j.r.safe.best = fr.build
+          await j.jj.evaluate([fr.build])
+        }
+        finalRows.push({ roster: j.a.teams, tried: fr.tried, seeds: fr.seeds, refused: fr.refused.map(x => ({ ...x, key: rosterLabel(x.key) })), moves: fr.moves.map(m => ({ ...m, key: rosterLabel(m.key) })) })
+      }
+      console.log(`    ${((performance.now() - tF) / 1000).toFixed(0)} s`)
+      out.finalPass = finalRows
+    }
+
+    // (5) Benefit check (robust.ts): each move of each recommended build, undone, judged by attempts (or at enemy Max HP scales).
     const gates = new Map<number, GateResult>()
     if (!flag('no-gate')) {
       const tG = performance.now()
-      const judgeB = benefitJudge([...new Set(joint.flatMap(j => j.idxs))])
+      const judgeB = gateJudge([...new Set(joint.flatMap(j => j.idxs))])
       try {
         for (const [ji, j] of joint.entries()) {
           // A chance-searched member's moves are judged by the setting check by chance, not here: its build is the reference.
           const ref0 = subBuild(ctx.original, j.keys)
           for (const k of j.keys) if (chanceKeys.has(k)) ref0[k] = { ...j.r.safe.best[k] }
-          const g = await gateMoves(ref0, j.r.safe.best, judgeB.valueFor(j.idxs), { scales: judgeB.scales, minRel: judgeB.minRel, noiseK: judgeB.noiseK })
+          const g = await gateOf(ref0, j.r.safe.best, j.idxs, judgeB)
           gates.set(ji, g)
           if (JSON.stringify(g.build) !== JSON.stringify(j.r.safe.best)) {
             j.r.safe.best = g.build
             await j.jj.evaluate([g.build])
           }
         }
-      } finally { await judgeB.close() }
+      } finally { await judgeB?.close() }
       console.log('')
-      console.log(`(5) Benefit check: enemy Max HP x ${judgeB.scales.join(' / ')}; a move stays only if its mean gain > ${judgeB.noiseK} x SE over the paired scales (--noise-k, user 2026-12-06) and >= ${(100 * judgeB.minRel).toFixed(1)}% on average (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
+      console.log(`(5) Benefit check: ${gateRule(judgeB)} (${((performance.now() - tG) / 1000).toFixed(0)} s)`)
     }
 
     // Down risk of each joint roster on its current and recommended builds (one batch each; after the benefit check set the builds).
@@ -1031,6 +1115,35 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const slower = j.keys.filter(k => spd(k, j.r.safe.best[k]) < spd(k, ctx.original[k]) - 1e-9)
       if (slower.length) console.log(`      recommended build lowers SPD vs the account for: ${slower.map(k => `${rosterLabel(k)} ${spd(k, ctx.original[k]).toFixed(1)}->${spd(k, j.r.safe.best[k]).toFixed(1)}`).join(', ')}`)
     }
+    // Finalists by attempts (user 2026-12-25, option B): each roster's recommended build priced by its expected banked result after
+    // --attempts tries (best of k per node, attempts.ts) and, MoC, P(full stars) = the chance the nodes' banked results sum to <= the
+    // target, on the benefit check's seeds. A banked node counts its --banked-result (else its EV result) on every seed.
+    const bankedRes = parseBankedResult(arg('banked-result'))
+    const finalists: Array<{ j: typeof joint[number], perNode: number[], total: number, pFull?: number, error?: string }> = []
+    for (const j of sorted) {
+      try {
+        const [vals] = await attemptValuesFor(j.idxs)([j.r.safe.best])
+        const nodes = vals.map((v, n) => {
+          if (!banked[n]) return v
+          const ev = spec.node(j.jj.teamEval(j.r.safe.best, j.idxs[n]))
+          const fixed = bankedRes.get(n + 1) ?? (mode === 'moc' ? (ev.cleared && ev.cycle !== undefined ? gameCycles(ev.cycle) : failCycles) : ev.points)
+          return v.map(() => fixed)
+        })
+        const perNode = nodes.map(v => expectedBestOf(v, attempts, lowerIsBetter(mode)))
+        finalists.push({ j, perNode, total: perNode.reduce((t, x) => t + x, 0), ...(mode === 'moc' && { pFull: chanceOfTotal(nodes, attempts, STARWARD.target) }) })
+      } catch (e) { finalists.push({ j, perNode: [], total: NaN, error: (e as Error).message }) }
+    }
+    const rankF = (x: typeof finalists[number]) => (x.error ? Infinity : mode === 'moc' ? -(x.pFull ?? 0) * 1e6 + x.total : -x.total)
+    finalists.sort((x, y) => rankF(x) - rankF(y))
+    const fmtV = (v: number) => (mode === 'moc' ? v.toFixed(2) : Math.round(v).toLocaleString('en-US'))
+    console.log(`
+Finalists by attempts (user 2026-12-25): expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} per node (best of ${attempts}; ${mode === 'moc' ? `game Cycles Used, a node not cleared counting ${failCycles}; banked nodes at their result` : 'points'}), ${gateSeeds} seeds; ${mode === 'moc' ? `ranked by P(full stars: <= ${STARWARD.target} in total), then the expected total` : 'ranked by the expected total'}`)
+    for (const f of finalists) {
+      const tagC = [...f.j.a.teams].sort().join('|') === curKey ? '   <- current roster' : ''
+      if (f.error) { console.log(`  ${f.j.a.teams.join(' / ').padEnd(64)} not priced: ${f.error}${tagC}`); continue }
+      console.log(`  ${f.j.a.teams.join(' / ').padEnd(64)} ${f.perNode.map(fmtV).join(' + ')} = ${fmtV(f.total)}${f.pFull !== undefined ? `, P(full stars) ${(100 * f.pFull).toFixed(1)}%` : ''}${tagC}`)
+    }
+    out.finalists = finalists.map(f => ({ teams: f.j.a.teams, perNode: f.perNode, total: f.total, ...(f.pFull !== undefined && { pFullStars: f.pFull }), ...(f.error && { error: f.error }) }))
     // Roster verdicts against the current roster on its current builds (the user's baseline).
     // Baseline = the current roster in its best assignment ON CURRENT BUILDS (step 1), not the assignment its optimized
     // builds prefer (that one can be worse on current builds and would inflate every gain).
@@ -1096,9 +1209,13 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   }
   function printGate(g: GateResult): void {
     const desc = (c: { member: string, slot: string, from: string, to: string }) => `${rosterLabel(c.member)} ${c.slot} ${c.from || '-'}→${c.to || '-'}`
-    const line = (k: { changes: Array<Parameters<typeof desc>[0]>, gains: number[], mean: number }) =>
-      `${k.changes.map(desc).join(' + ')}: mean ${(100 * k.mean).toFixed(2)}%, per scale ${k.gains.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`
-    console.log(`Benefit check (each move undone; roster ${spec.objective === 'score' ? 'points' : 'minus cost'} lost per HP scale; ${g.evaluated} builds):`)
+    const unit = mode === 'moc' ? 'cycles' : 'pts'
+    const num1 = (x: number) => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(2))
+    const line = (k: { changes: Array<Parameters<typeof desc>[0]>, gains: number[], mean: number, se?: number }) => (k.se !== undefined
+      ? `${k.changes.map(desc).join(' + ')}: expected banked ${num1(k.gains[0])} ${unit} better (SE ${num1(k.se)}), ${(100 * k.mean).toFixed(2)}% of the total`
+      : `${k.changes.map(desc).join(' + ')}: mean ${(100 * k.mean).toFixed(2)}%, per scale ${k.gains.map(x => (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1))).join(' / ')}`)
+    const byAttempts = [...g.kept, ...g.dropped].some(k => k.se !== undefined)
+    console.log(`Benefit check (each move undone; ${byAttempts ? `the roster's expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} it buys` : `roster ${spec.objective === 'score' ? 'points' : 'minus cost'} lost per HP scale`}; ${g.evaluated} builds):`)
     for (const k of g.kept) console.log(`  KEPT     ${line(k)}`)
     for (const k of g.dropped) console.log(`  DROPPED  ${line(k)}`)
     if (!g.kept.length && !g.dropped.length) console.log('  (no moves)')
