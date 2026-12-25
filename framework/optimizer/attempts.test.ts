@@ -120,3 +120,33 @@ test('attemptVerdict: a steady AV saving passes, one under the floor or inside t
   const swap = [[1000, 900, 950, 1100, 980, 1050, 1010, 1020]]
   assert.equal(attemptVerdict(from, swap, 1, 'moc', 2, 0).worth, false)
 })
+
+// The bootstrap as first written (sort every resample): the reference the one-sort version must match bit for bit.
+function pairedBankedGainSlow(a: number[][], b: number[][], k: number, mode: 'moc' | 'pf' | 'as', resamples = 400, seed = 1) {
+  const low = mode === 'moc', sign = low ? 1 : -1
+  const gainOf = (pa: number[][], pb: number[][]) => sign * (expectedBanked(pa, k, low) - expectedBanked(pb, k, low))
+  let s0 = seed >>> 0
+  const r = () => { s0 = (s0 + 0x6d2b79f5) >>> 0; let t = s0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+  const reps: number[] = []
+  for (let t = 0; t < resamples; t++) {
+    const ra: number[][] = [], rb: number[][] = []
+    a.forEach((x, j) => { const xa: number[] = [], xb: number[] = []; for (let i = 0; i < x.length; i++) { const s = Math.floor(r() * x.length); xa.push(x[s]); xb.push(b[j][s]) } ra.push(xa); rb.push(xb) })
+    reps.push(gainOf(ra, rb))
+  }
+  const m = reps.reduce((t, x) => t + x, 0) / reps.length
+  return { mean: gainOf(a, b), se: Math.sqrt(reps.reduce((t, x) => t + (x - m) ** 2, 0) / Math.max(1, reps.length - 1)) }
+}
+
+test('pairedBankedGain (one sort per node) equals the sort-every-resample bootstrap bit for bit', () => {
+  let z = 12345
+  const rnd = () => { z = (Math.imul(z, 1103515245) + 12345) >>> 0; return z / 4294967296 }
+  for (let c = 0; c < 40; c++) {
+    const mode = (['moc', 'pf', 'as'] as const)[c % 3], nodes = 1 + (c % 3), n = [2, 7, 50, 200][c % 4], k = 1 + (c % 3)
+    // MoC: few distinct values (many ties, 30 = not cleared); PF / AS: points with fractions.
+    const val = () => (mode === 'moc' ? [1, 2, 3, 14, 30][Math.floor(rnd() * 5)] : 20000 + rnd() * 20000)
+    const a = Array.from({ length: nodes }, () => Array.from({ length: n }, val))
+    const b = a.map(x => x.map(v => (rnd() < 0.3 ? val() : v)))
+    const fast = pairedBankedGain(a, b, k, mode, 100 + c, c + 1), slow = pairedBankedGainSlow(a, b, k, mode, 100 + c, c + 1)
+    assert.ok(Object.is(fast.mean, slow.mean) && Object.is(fast.se, slow.se), `case ${c}: ${fast.mean}/${fast.se} vs ${slow.mean}/${slow.se}`)
+  }
+})

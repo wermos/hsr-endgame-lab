@@ -104,16 +104,31 @@ export function pairedBankedGain(a: ReadonlyArray<readonly number[]>, b: Readonl
   const sign = low ? 1 : -1
   const gainOf = (pa: ReadonlyArray<readonly number[]>, pb: ReadonlyArray<readonly number[]>) => sign * (expectedBanked(pa, k, low) - expectedBanked(pb, k, low))
   const mean = gainOf(a, b)
+  // Each node sorted once (worst to best, a stable index order); a resample counts how often it drew each seed and walks the sorted
+  // order with those counts, which is the sorted resample itself: the same draws, products and sums as sorting every resample
+  // (`pairedBankedGainSlow` in the tests), bit for bit, about 9x faster (the third speed pass, 2026-12-25: it ran on the main thread
+  // while workers waited).
+  const prep = a.map((x, j) => {
+    const n = x.length, w = new Float64Array(n)
+    for (let i = 1; i <= n; i++) w[i - 1] = (i / n) ** k - ((i - 1) / n) ** k
+    const order = (v: readonly number[]) => Array.from(v.keys()).sort((p, q) => (low ? v[q] - v[p] : v[p] - v[q]))
+    return { n, w, xa: x, xb: b[j], oa: order(x), ob: order(b[j]), c: new Uint32Array(n) }
+  })
+  const walk = (o: number[], v: readonly number[], c: Uint32Array, w: Float64Array) => {
+    let e = 0, pos = 0
+    for (const s of o) for (let m = c[s]; m > 0; m--) e += v[s] * w[pos++]
+    return e
+  }
   const r = rng(seed)
   const reps: number[] = []
   for (let t = 0; t < resamples; t++) {
-    const ra: number[][] = [], rb: number[][] = []
-    a.forEach((x, j) => {
-      const n = x.length, xa: number[] = [], xb: number[] = []
-      for (let i = 0; i < n; i++) { const s = Math.floor(r() * n); xa.push(x[s]); xb.push(b[j][s]) }
-      ra.push(xa); rb.push(xb)
-    })
-    reps.push(gainOf(ra, rb))
+    let ea = 0, eb = 0
+    for (const p of prep) {
+      p.c.fill(0)
+      for (let i = 0; i < p.n; i++) p.c[Math.floor(r() * p.n)]++
+    }
+    for (const p of prep) { ea += walk(p.oa, p.xa, p.c, p.w); eb += walk(p.ob, p.xb, p.c, p.w) }
+    reps.push(sign * (ea - eb))
   }
   const m = reps.reduce((t, x) => t + x, 0) / reps.length
   const se = Math.sqrt(reps.reduce((t, x) => t + (x - m) ** 2, 0) / Math.max(1, reps.length - 1))
