@@ -112,7 +112,12 @@ export const DEFAULT_ATTEMPTS = 3
 export const DEFAULT_MC_SEEDS = 200
 
 /** One seeded attempt (sim.ts `SimOut.monteCarlo`): NouSR's clear cycle (game Cycles Used = cycle - 1), PF / AS game points. */
-export interface SeedOutcome { cleared: boolean, cycle?: number, clearedAt?: number, points?: number, downed: number, error?: string }
+/**
+ * One seeded attempt. `av`: the AV to clear (MoC), a seed that does not clear counting the AV the run went to (no penalty terms:
+ * a failed attempt costs the window); `uncapped`: objective.ts `uncappedPoints` (PF / AS); both for the value engine's attempt price
+ * (user 2026-12-25).
+ */
+export interface SeedOutcome { cleared: boolean, cycle?: number, clearedAt?: number, points?: number, av?: number, uncapped?: number, downed: number, error?: string }
 
 /** Wilson score interval of k successes in n trials (z = 1.96: 95%). */
 export function wilson(k: number, n: number, z = 1.96): { low: number, high: number } {

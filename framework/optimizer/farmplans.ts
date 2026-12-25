@@ -26,6 +26,8 @@
  *    whose result jumps; the sim is the referee). Then the full pass (`--trials`) with the calibrated wearers.
  * 5. Finalists: the `--finalists` best plans at `--horizon`; their trials at the 25th / 50th / 75th percentile are simulated
  *    (each changed wearer's end build on its node at every HP scale), to check the proxy-plus-table price against the sim.
+ * 6. By attempts (user 2026-12-25, attempt-pricing-design-2026-12.md option (a)): the `--attempt-top` (5) best plans' median trial, each
+ *    changed wearer's end build against the current build on seeded attempts (value.ts `attemptCompare`), reported next to the model.
  * Limits: one domain per plan (no splits); levelling materials and Relic Remains not costed; every drop levelled to +15; stats are
  * priced by the linear proxy (SPD steps read as a slope; the SPD floor keeps a farmed piece from lowering flat SPD); set values are
  * relabels at the current stats; a mode's changed wearers are simulated one at a time in the finalist check; today's stages.
@@ -388,6 +390,39 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     }),
   }))
 
+  // ---- 6. by attempts (user 2026-12-25, attempt-pricing-design-2026-12.md option (a)): the --attempt-top best plans' median trial, each
+  // changed wearer's end build against the current build on seeded attempts (value.ts `attemptCompare`), one wearer at a time.
+  const attemptTop = num('attempt-top', 5)
+  const attJobs: Array<{ p: number, w: number, model: number }> = [], attItems: Parameters<typeof eng.attemptCompare>[0] = []
+  const attPlans = plans.slice(0, attemptTop).map(x => ({ x, t: quantileTrials(planTotals(x), [0.5])[0] }))
+  attPlans.forEach(({ x, t }, p) => {
+    const cb = x.cw ? replay(resOf.get(x.cavern)!.d, t, x.cw) : undefined, pb = x.pw ? replay(resOf.get(x.planar)!.d, t, x.pw) : undefined
+    wearers.forEach((wr, w) => {
+      const pieces = [...(cb ? piecesOf(resOf.get(x.cavern)!.d, t, cb[w]) : []), ...(pb ? piecesOf(resOf.get(x.planar)!.d, t, pb[w]) : [])]
+      if (!pieces.length) return
+      const rs = runnable(w, pieces.map(pp => relicOf(pp.d, pp.t, pp.ref)))
+      attJobs.push({ p, w, model: (cb?.[w].gain ?? 0) + (pb?.[w].gain ?? 0) })
+      attItems.push({ pl: { m: wr.mode, key: wr.key }, to: { relic: rs[0], also: rs.slice(1) } })
+    })
+  })
+  const tA = performance.now()
+  const attRes = attItems.length ? await eng.attemptCompare(attItems) : []
+  const attRows = attPlans.map(({ x, t }, p) => {
+    const parts = attJobs.map((j, n) => ({ j, r: attRes[n] })).filter(z => z.j.p === p)
+    const ok = parts.filter(z => z.r.units !== undefined)
+    return {
+      plan: planText(x), trial: t, model: planTotals(x)[t],
+      // Worn only where it clearly helps (a wearer whose end build is not clearly better keeps its pieces: 0).
+      counted: ok.reduce((a, z) => a + (z.r.worth ? z.r.units! : 0), 0),
+      raw: ok.reduce((a, z) => a + z.r.units!, 0), se: Math.sqrt(ok.reduce((a, z) => a + z.r.seUnits! ** 2, 0)),
+      parts: parts.map(({ j, r }) => ({ wearer: `${name(wearers[j.w].key)} ${nodeOf(wearers[j.w].mode, wearers[j.w].key)}`, model: j.model, text: eng.attemptText(r), ...r })),
+    }
+  })
+  if (attRows.length) {
+    log(`  by attempts: ${attItems.length} end builds of the top ${attRows.length} plans' median trials, ${((performance.now() - tA) / 1000).toFixed(0)} s`)
+    for (const r of attRows) log(`    ${r.plan}: model ${f2(r.model)}, by attempts ${f2(r.counted)} counted (all wearers ${f2(r.raw)} +- ${r.se.toFixed(2)})`)
+  }
+
   // ---- report
   const wall = (performance.now() - t0) / 1000
   const prov = runProvenance(ctx.exportPath, modes.map(m => m.prefix), { pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, inputs: files.join(','), weeks: weeks.join(','), horizon, trials, calibTrials: calTrials, finalists: nFinal, seedSalt: salt, tables: tablesFrom || null })
@@ -472,6 +507,12 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   for (const f of finalRows) for (const t of f.trials) {
     md.push(`| ${f.plan} | ${t.trial} | ${f2(t.model)} | ${f2(t.sim)} | ${[...t.parts].sort((a, b) => b.model - a.model).slice(0, 5).map(p => `${p.wearer} ${p.model.toFixed(2)} / ${p.ok ? p.sim.toFixed(2) : `refused (${p.refused})`}`).join('; ')} |`)
   }
+  if (attRows.length) {
+    md.push('', `## Top ${attRows.length} plans by attempts (user 2026-12-25)`, '',
+      `Each plan's median trial (by the model's total); each changed wearer's end build against the current build on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn), the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points), one wearer at a time. "Counted" sums the wearers whose end build is clearly better (gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster); the others keep their pieces.`, '',
+      '| Plan | Median trial: model | By attempts: counted | All wearers +- SE | Wearers (model; by attempts) |', '|---|---:|---:|---:|---|')
+    for (const r of attRows) md.push(`| ${r.plan} | ${f2(r.model)} | ${f2(r.counted)} | ${f2(r.raw)} +- ${r.se.toFixed(2)} | ${[...r.parts].sort((a, b) => b.model - a.model).slice(0, 5).map(z => `${z.wearer} ${z.model.toFixed(2)}; ${z.text}`).join(' / ')} |`)
+  }
   md.push('', `Compute: ${judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min on ${judge.pool.size} workers.`)
   writeFileSync(`${out}.md`, md.join('\n') + '\n')
   writeFileSync(`${out}.json`, JSON.stringify({
@@ -481,7 +522,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     domains: order.map(r => ({ domain: r.d.id, name: short(r.d), sets: r.d.sets.map(x => x.name), kind: r.d.kind, byWeek: weeks.map((w, i) => ({ weeks: w, drops: r.cps[i], ...meanSe(r.totals[i]) })) })),
     plans: plans.slice(0, 50).map(x => ({ ...x, text: planText(x) })),
     verdict: v.best ? { bestSingle: v.best.id, sameKind: v.sameKind && { id: v.sameKind.row.id, d: v.sameKind.d, se: v.sameKind.se, clear: v.sameKind.clear }, otherKind: v.otherKind && { id: v.otherKind.row.id, d: v.otherKind.d, se: v.otherKind.se, clear: v.otherKind.clear } } : undefined,
-    finalists: finalRows, sims: judge.pool.sims, wallSeconds: wall,
+    finalists: finalRows, byAttempts: attRows, sims: judge.pool.sims, wallSeconds: wall,
   }, (_, x) => (x === -Infinity ? '-Infinity' : x), 1) + '\n')
   log(`\n${md.slice(0, 6).join('\n')}\nWrote ${out}.md, ${out}.json, ${out}.log (${(wall / 60).toFixed(1)} min)`)
   await eng.close()

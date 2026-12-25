@@ -44,6 +44,7 @@ import { evaluateTeams, getMocScore, SimPool, splitKey, stagePoints, type MonteC
 import { BASE_VARIANT, type PolicyEdit, type PolicyOverride } from './policy-variants'
 import { attemptMatches, AV_PER_CYCLE, bestPerMode, bestSettingIndex, chanceChange, chanceDeltas, chanceFallback, chancePairing, DEFAULT_ATTEMPTS, DEFAULT_CHANCE_SEEDS, DEFAULT_NOISE_K, evenScales, expectedBankedCycles, median, minDetectable, nodeJitter, parseBankedResult, passes, pricedBonus, relabelSet, parseSettingLabel, relicUnits, runOverrides, sampleStats, setCounts, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, wilson, withAttempts, type SeedOutcome } from './value-rules'
 import { CYCLES, DEFAULT_CANDIDATES_ABS, modeOf } from './starward'
+import { attemptVerdict, expectedBestOf, lowerIsBetter, smoothValue } from './attempts'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
 // ------------------------------------------------------------------------------------------------ pooled perturbed sims
@@ -209,6 +210,22 @@ export interface PlacementValue extends Placement {
   pairing?: string
   base?: number[]
   chance?: ChanceValue
+}
+
+/** One comparison by attempts (`attemptCompare`; user 2026-12-25). Undefined numbers when `skipped` or `error`. */
+export interface AttemptResult extends Placement {
+  /** Gain in the mode's unit (MoC AV saved, PF / AS points) of the expected best of --attempts tries; positive = `to` better. */
+  gain?: number
+  se?: number
+  /** gain and its SE in error-bar units. */
+  units?: number
+  seUnits?: number
+  worth?: boolean
+  seeds?: number
+  /** Expected best of k per touched node, before -> after (MoC AV to clear, PF / AS uncapped points). */
+  perNode?: Array<{ entry: string, from: number, to: number }>
+  skipped?: string
+  error?: string
 }
 
 export interface RelicValue {
@@ -693,6 +710,81 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     m.rosterBase = scales.map((_, si) => (m.mode === 'moc' && mocCycles ? mocRosterCost(m, build, si) : Math.abs(m.entries.reduce((t, i) => t + judge.teamEval(build, si, i)!.sum, 0))))
     return () => { build[key][slot] = old; if (holder) build[holder][slot] = origUid!; m.rosterBase = oldBase }
   }
+  // ---- By attempts (user 2026-12-25, option (a) of attempt-pricing-design-2026-12.md): the top candidates of a run compared on seeded
+  // attempts (the chance task's seeds: crits, enemy targets, allies' targets and Imprisonment drawn) in the engine's smooth measure:
+  // MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points, expected best of --attempts tries (attempts.ts). Each attempt runs the node's own
+  // setting (the EV judge may pick another setting per build; noted per result).
+  const attemptCache = new Map<string, SeedOutcome[] | { error: string }>()
+  const attemptStats = { runs: 0, ms: 0 }
+  /** Seeded runs of entries on builds (scale-1 pool block, team index = entry), cached by the entry's relics. */
+  const attemptRuns = async (items: Array<{ b: Build, i: number }>): Promise<Array<SeedOutcome[] | { error: string }>> => {
+    const todo = new Map<string, { b: Build, i: number }>()
+    for (const it of items) { const k = chanceKey(it.b, it.i); if (!attemptCache.has(k)) todo.set(k, it) }
+    if (todo.size) {
+      const t = performance.now(), list = [...todo]
+      const res: SimOut[] = await judge.pool.run(list.map(([, x], id) => {
+        const cs = judge.countsP[x.i]
+        if (cs.length !== 1) throw new Error(`by attempts: ${ctx.entries[x.i].team.id} runs ${cs.length} enemy counts, a stage node runs one`)
+        return { id, team: x.i, relics: Object.fromEntries(keysOf(ctx, x.i).map(k => [splitKey(k)[1], Object.values(x.b[k]).map(judge.relicOf)])), count: cs[0], monteCarlo: mcTask }
+      }))
+      list.forEach(([k], n) => {
+        const r = res[n]
+        const err = r.error ?? r.monteCarlo?.find(x => x.error !== undefined)?.error ?? (r.monteCarlo?.length === mcTask.seeds ? undefined : `${r.monteCarlo?.length ?? 0} seeded runs back, ${mcTask.seeds} asked`)
+        attemptCache.set(k, err !== undefined ? { error: err } : r.monteCarlo!)
+      })
+      attemptStats.runs += list.length
+      attemptStats.ms += performance.now() - t
+    }
+    return items.map(it => attemptCache.get(chanceKey(it.b, it.i))!)
+  }
+  /** A piece to wear in a comparison: a relic (with the swap rule's `origUid` and set-relabel `also`), or undefined = the mode's build. */
+  type Wear = { relic: ScanRelic, origUid?: string, also?: ScanRelic[] } | undefined
+  /**
+   * `to` against `from` on member `pl.key` of mode `pl.m`, by attempts: the gain of the expected best of --attempts tries over the nodes
+   * either build touches, in the mode's unit (MoC AV saved, PF / AS points), with its paired bootstrap SE, in error-bar units, and the
+   * verdict (gain > --noise-k x SE and >= --min-rel of the roster's value at enemy HP x1). `skipped`: not comparable by attempts here.
+   */
+  const attemptCompare = async (items: Array<{ pl: Placement, from?: Wear, to: Wear }>): Promise<AttemptResult[]> => {
+    const plan = items.map(({ pl, from, to }) => {
+      const m = modes[pl.m]
+      const own = (w: Wear) => (w ? placed(m, pl.key, w.relic, w.origUid, w.also) : { b: build, touched: [splitKey(pl.key)[0]] })
+      for (const w of [from, to]) if (w) { judge.addRelic(w.relic); for (const r of w.also ?? []) judge.addRelic(r) }
+      const a = own(from), b = own(to)
+      const touched = [...new Set([...a.touched, ...b.touched])].sort((x, y) => x - y)
+      const skip = m.mode === 'moc' && mocCycles ? 'not by attempts under --moc-score cycles'
+        : touched.find(i => downedNodes.has(i)) !== undefined ? `a node with downed allies (F-09): ${downedNodes.get(touched.find(i => downedNodes.has(i))!)}`
+          : touched.find(i => chanceNodes.has(i)) !== undefined ? 'a chance-priced banked node (priced by its clear chance already)'
+            : orderPairs[pl.m].find(([slow, fast]) => touched.includes(splitKey(slow)[0]) && spdOf(slow, b.b[slow]) >= spdOf(fast, b.b[fast])) ? 'breaks a turn-order rule' : undefined
+      return { pl, m, a, b, touched, skip }
+    })
+    const runs = plan.filter(x => !x.skip).flatMap(x => x.touched.flatMap(i => [{ b: x.a.b, i }, { b: x.b.b, i }]))
+    const res = await attemptRuns(runs)
+    let at = 0
+    return plan.map(({ pl, m, touched, skip }): AttemptResult => {
+      if (skip) return { ...pl, skipped: skip }
+      const from: number[][] = [], to: number[][] = []
+      let error: string | undefined
+      for (const i of touched) {
+        const [ra, rb] = [res[at++], res[at++]]
+        for (const [r, dst] of [[ra, from], [rb, to]] as const) {
+          if (!Array.isArray(r)) { error ??= `${ctx.entries[i].team.id}: ${r.error}`; continue }
+          const v = r.map(x => smoothValue(x, m.mode))
+          if (v.some(x => x === undefined)) { error ??= `${ctx.entries[i].team.id}: a seed without a stage value`; continue }
+          dst.push(v as number[])
+        }
+      }
+      if (error) return { ...pl, error }
+      const v = attemptVerdict(from, to, attempts, m.mode, noiseK, minRel * Math.abs(m.rosterBase[0]))
+      const low = lowerIsBetter(m.mode)
+      return {
+        ...pl, gain: v.mean, se: v.se, units: toUnits(m, pl.key, v.mean), seUnits: Math.abs(toUnits(m, pl.key, v.se)), worth: v.worth, seeds: mcTask.seeds,
+        perNode: touched.map((i, n) => ({ entry: ctx.entries[i].team.id, from: expectedBestOf(from[n], attempts, low), to: expectedBestOf(to[n], attempts, low) })),
+      }
+    })
+  }
+  /** An attempt result in words: "+0.42 +- 0.15 bars by attempts (best of 3, 200 seeds): worth it" (or "clearly worse": a loss beyond --noise-k x SE). */
+  const attemptText = (r: AttemptResult): string => (r.skipped ? `not by attempts: ${r.skipped}` : r.error ? `by attempts: failed (${r.error})`
+    : `${r.units! >= 0 ? '+' : ''}${r.units!.toFixed(2)} +- ${r.seUnits!.toFixed(2)} bars by attempts (best of ${attempts}, ${r.seeds} seeds; ${r.perNode!.map(p => `${p.entry} ${modes[r.m].mode === 'moc' ? `${p.from.toFixed(0)} -> ${p.to.toFixed(0)} AV` : `${Math.round(p.from)} -> ${Math.round(p.to)} pts`}`).join(', ')}): ${r.worth ? 'worth it' : r.units! < -noiseK * r.seUnits! ? 'clearly worse' : 'not clearly better'}`)
   const label = (k: string) => `${ctx.entries[splitKey(k)[0]].team.id}/${splitKey(k)[1]}`
   /** For people: "Sparkle in PF (team: Archer, Rin Tohsaka, Sparkle, Robin)"; `label` keeps the internal team/member id. */
   const who = (pl: Placement) => {
@@ -706,6 +798,6 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     const pts = (x: number) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1)}`
     return `${c.node.split(' (')[0]} chance ${pct(c.p0)} -> ${pct(c.p1)} per attempt (${pts(c.diff)} +- ${(100 * c.se).toFixed(1)} points; ${c.better} seeds gained, ${c.worse} lost of ${c.n})`
   }
-  return { ctx, modes, scales, std, noiseK, settingLabel, alts, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, chanceNodes, chanceLines, chanceNote, chanceStats, chanceTask: mcTask, attempts, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
+  return { ctx, modes, scales, std, noiseK, settingLabel, alts, scaleIdxOf, noiseRows, minRel, allowSpd, mocScore: getMocScore(), judge, build, weights, screen, proxyGain, breakCost, bonus, downedNodes, chanceNodes, chanceLines, chanceNote, chanceStats, chanceTask: mcTask, attempts, attemptCompare, attemptText, attemptStats, setBase, value, selfTest, lowersSpd, screenLowering, toUnits, label, who, close: () => judge.close() }
 }
 export type Engine = Awaited<ReturnType<typeof loadEngine>>

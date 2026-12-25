@@ -119,3 +119,26 @@ export function pairedBankedGain(a: ReadonlyArray<readonly number[]>, b: Readonl
   const se = Math.sqrt(reps.reduce((t, x) => t + (x - m) ** 2, 0) / Math.max(1, reps.length - 1))
   return { mean, se, base: expectedBanked(a, k, low) }
 }
+
+/**
+ * One attempt's value in the value engine's smooth measure (user 2026-12-25, option (a) of attempt-pricing-design-2026-12.md: relics
+ * outlive the period, so not the banked Cycles Used): MoC AV to clear (`av`; a seed that does not clear counts the AV the run went to,
+ * the window; lower is better), PF / AS uncapped points (`uncapped`, objective.ts `uncappedPoints`). Undefined when the seed carries no
+ * such value (not a stage run).
+ */
+export function smoothValue(s: SeedOutcome, mode: AttemptMode): number | undefined {
+  if (s.error !== undefined) return undefined
+  const v = mode === 'moc' ? s.av : s.uncapped
+  return v !== undefined && Number.isFinite(v) ? v : undefined
+}
+
+export interface AttemptVerdict extends BankedGain {
+  /** mean > noiseK x SE and mean >= minGain (the 1% floor in the mode's unit). */
+  worth: boolean
+}
+
+/** The value engine's rule on attempts: the gain of `to` over `from` (node x seed, same seeds) passes the noise rule and the floor. */
+export function attemptVerdict(from: ReadonlyArray<readonly number[]>, to: ReadonlyArray<readonly number[]>, k: number, mode: AttemptMode, noiseK: number, minGain: number): AttemptVerdict {
+  const g = pairedBankedGain(from, to, k, mode)
+  return { ...g, worth: g.mean > noiseK * g.se && g.mean >= minGain }
+}

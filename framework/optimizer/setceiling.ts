@@ -40,6 +40,8 @@
  *    the best owned alternative, and its expected TP is within `--max-tp` (default a year of regenerated TP, 240 x 365 = 87,600; a
  *    farther one is named "out of reach"); re-equip owned X when its real build passes; else keep. The best combined pair (best
  *    relic ceiling + best planar ceiling, each only if it passes) is simulated together and costed (TP added).
+ * 5. By attempts (user 2026-12-25, attempt-pricing-design-2026-12.md option (a)): the run's `--attempt-top` (5) options by account value,
+ *    each on the mode where it counts most, relabelled pieces against the current build on seeded attempts (value.ts `attemptCompare`).
  * Limits: a relabel keeps the worn stats, so the ceiling of a set is "these stats with that bonus" (a set whose bonus wants other
  * stats, e.g. a Break Effect set on a CRIT build, is undervalued until the optimizer rebuilds around it); the best of ~70 options
  * is biased up (winner's curse; ~5% of no-effect options pass the noise rule by chance); the proxy only judges "at least as good"
@@ -327,6 +329,22 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   const comboRes = combos.length ? await simulate(combos.map(x => ({ c: x.c, option: x.option }))) : []
   log(`  combined pairs simulated: ${combos.length}`)
 
+  // ---- (5) by attempts (user 2026-12-25, attempt-pricing-design-2026-12.md option (a)): the --attempt-top options of the run by account
+  // value (every character, both kinds), each on the mode where it counts most, relabelled pieces against the current build.
+  const attemptTop = num('attempt-top', 5)
+  const topA = want.flatMap(c => rows.get(c)!.filter(r => !r.option.probe).map(r => ({ c, r })))
+    .filter(x => totalUnits(x.r.ceiling, allowSpd) > 0).sort((a, b) => totalUnits(b.r.ceiling, allowSpd) - totalUnits(a.r.ceiling, allowSpd)).slice(0, attemptTop)
+    .map(x => {
+      const mi = x.r.ceiling.reduce((bi, v, i) => ((v?.units ?? -Infinity) > (x.r.ceiling[bi]?.units ?? -Infinity) ? i : bi), 0)
+      const key = keysOf.get(x.c)!.find(y => y.mi === mi)!.key
+      return { ...x, mi, key, rs: relabelPieces(worn(key), x.r.option, (slot, s) => `ceil:${mi}:${key}:${slot}:${s.id}`) }
+    }).filter(x => x.rs.length)
+  const attRes = topA.length ? await eng.attemptCompare(topA.map(x => ({ pl: { m: x.mi, key: x.key }, to: { relic: x.rs[0], also: x.rs.slice(1) } }))) : []
+  if (topA.length) {
+    log(`\nTop ${topA.length} options by attempts (each on the mode where it counts most; relabelled pieces vs the current build):`)
+    topA.forEach((x, n) => log(`  ${ctx.charName(x.c)} ${x.r.option.label} (${modes[x.mi].mode.toUpperCase()}): EV ${totalUnits(x.r.ceiling, allowSpd).toFixed(2)} bars; ${eng.attemptText(attRes[n])}`))
+  }
+
   // ---- report
   await eng.close()
   const fmt = (x: number) => (x >= 0 ? `+${x.toFixed(2)}` : x.toFixed(2))
@@ -420,12 +438,18 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   }
   const wall = (performance.now() - t0) / 1000
   md.push('', `Compute: ${judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min on ${judge.pool.size} workers.`, '')
+  if (topA.length) {
+    md.push('', `## Top ${topA.length} options by attempts (user 2026-12-25)`, '',
+      `The best-case (EV) price above plays every hit at its average and every target by aggro. Here the run's top ${topA.length} options by account value are checked on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn), each on the mode where it counts most: the relabelled pieces against the current build, the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points), in error-bar units with its paired SE; "worth it" = gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster.`, '',
+      '| Character | Option | Mode | EV account value | By attempts |', '|---|---|---|---:|---|')
+    topA.forEach((x, n) => md.push(`| ${ctx.charName(x.c)} | ${x.r.option.label} | ${modes[x.mi].mode.toUpperCase()} | ${fmt(totalUnits(x.r.ceiling, allowSpd))} | ${eng.attemptText(attRes[n])} |`))
+  }
   writeFileSync(`${out}.md`, md.join('\n'))
   writeFileSync(`${out}.json`, JSON.stringify({
     provenance: prov, date, files, invalid, selfTestMaxChange: selfDev, pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: allowSpd, noiseK: eng.noiseK, minRel: eng.minRel,
     standardScales: eng.std, scales: eng.scales, noise: eng.noiseRows, fiveStarsPerRun: FIVE_STARS_PER_RUN, mainOdds: MAIN_ODDS, draws, pairs: nPairs, top: topN,
     sets: sets, modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build })),
-    characters: jsonChars, notValued: [...eng.downedNodes.values()], chancePriced: eng.chanceLines, sims: judge.pool.sims, wallSeconds: wall,
+    characters: jsonChars, byAttempts: topA.map((x, n) => ({ character: ctx.charName(x.c), option: x.r.option.label, mode: modes[x.mi].mode, ev: totalUnits(x.r.ceiling, allowSpd), ...attRes[n] })), notValued: [...eng.downedNodes.values()], chancePriced: eng.chanceLines, sims: judge.pool.sims, wallSeconds: wall,
   }))
   for (const c of want) { const v = verdicts.get(c)!; log(`  ${ctx.charName(c)}: relic ${v.relic.text} | planar ${v.planar.text}`) }
   log(`\n${judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min; wrote ${out}.md, ${out}.json and ${out}.log`)

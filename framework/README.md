@@ -140,8 +140,14 @@ the same seeds; the gain's SE is a paired bootstrap over seed indices (400 resam
 - **Finalists by attempts:** each joint roster's recommended build with its expected banked result per node and, MoC, P(full stars)
   = the chance the nodes' best-of-k results sum to <= 12 (independent nodes, `chanceOfTotal`); ranked by P(full stars), then the
   expected total (PF / AS: the expected total). A banked node counts its `--banked-result` (else its EV result) on every seed.
-- The value engine (`--upgrade`, `--farm-plans`, set ceiling, `--stat-sweep`) still prices by EV at the HP scales (open, see the
-  design note).
+- **Value engine** (user 2026-12-25, option (a) of the design note): `--upgrade`, `--farm-plans`, set ceiling and `--stat-sweep` still
+  screen and rank by EV at the HP scales; the run's top `--attempt-top` (5; 0 = off) candidates are then checked on seeded attempts
+  (value.ts `attemptCompare`, the chance task's `--chance-seeds` (200) seeds) in the engine's smooth measures, since relics outlive the
+  period: MoC AV to clear (a failed attempt counts the window it ran to, without `plainAvCost`'s penalty terms), PF / AS uncapped points, expected best of `--attempts` tries, in error-bar units with a
+  paired SE; "worth it" = gain > `--noise-k` x SE and >= `--min-rel` of the roster. Shown next to the EV verdict, which stands: `--upgrade`
+  the median +15 outcome against the relic as it is, on its best placement; `--farm-plans` the top plans' median trial, each changed
+  wearer alone; set ceiling the top options, each on the mode where it counts most; `--stat-sweep` the variants with the largest gain.
+  Not by attempts: nodes with downed allies (F-09), chance-priced banked nodes, `--moc-score cycles`.
 **Banked MoC nodes (`--banked team@node,...`, user 2026-12-10; `optimizer/banked.ts`):** relics worn by the characters of an
 already-cleared MoC node cannot be used on another node (moving them resets that node). A banked team is pinned to its node in every
 roster (`rankBy` `pinned`), keeps its default setting (no setting check) and its relics as the export shows them (export after the

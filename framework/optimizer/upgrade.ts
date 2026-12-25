@@ -5,7 +5,7 @@
  *
  *   node dist/optimize.js --upgrade runs/starward-moc-1036-12.json,runs/starward-pf-2028-4.json,runs/starward-as-3023-4.json
  *        [--top 40] [--samples 24] [--placements 2] [--stop-p 0.05] [--spot 0] [--workers N] [--scales 0.96,0.98,1,1.02,1.04]
- *        [--pf-score uncapped] [--moc-score av] [--allow-spd-lowering] [--relics uid,uid] [--out runs/upgrade-<date>]
+ *        [--pf-score uncapped] [--moc-score av] [--allow-spd-lowering] [--relics uid,uid] [--attempt-top 5] [--out runs/upgrade-<date>]
  *        (writes <out>.md and <out>.json; --relics values just those relics, for probes)
  *
  * 1. Candidates: the export's 5-star relics below +15 (equipped or not; the scenarios read the newest export).
@@ -48,6 +48,10 @@
  * 8. Every relic is printed as in game (framework/relics/display.ts `relicLine`, as show.mjs: uid, slot, +level, set, main,
  *    substats truncated / floored, wearer). "Farm instead?": a character whose top candidates are mostly off-set (a set other
  *    than the one it wears in that slot) is flagged in one line (no farming analysis).
+ * 9. By attempts (user 2026-12-25, attempt-pricing-design-2026-12.md option (a)): the top `--attempt-top` (5; 0 = off) relics by the
+ *    rank of 7: their median +15 outcome against the relic as it is (against the worn piece when the relic as it is does not
+ *    beat it: EV's "value now" floored at 0), on the placement it wins, on seeded attempts (value.ts
+ *    `attemptCompare`: expected best of --attempts tries, MoC AV to clear (a failed attempt counts the window), PF / AS uncapped points); shown next to the EV instruction.
  * Cost: sims = sum over relics of (simulated compositions x placements x HP scales), plus ~500 proxy probe sims and 45
  * baseline sims; printed before the run.
  */
@@ -59,7 +63,7 @@ import { runProvenance, setMocScore, setPfScore } from './sim'
 import { levellingGain } from './value-rules'
 import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, firstLook, rollSpreadOf, finalLines, lineName, pickOrdered, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
 import { relicLine, setOf, type DisplayRelic } from '../relics/display'
-import { loadEngine, type Placement, type PlacementValue, type RelicValue } from './value'
+import { loadEngine, type AttemptResult, type Placement, type PlacementValue, type RelicValue } from './value'
 import type { ExportRelic } from '../relics/oracle'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
@@ -94,6 +98,10 @@ interface Row {
   winner: string, wornSet: string, offSet: boolean
   /** Its winning placement (the group it competes in) and a representative +15 copy (the probability-weighted median value). */
   winPl?: Placement, repr: ScanRelic
+  /** The relic as it is now (the levelling baseline). */
+  nowRelic: ScanRelic
+  /** Top `--attempt-top` only: its median +15 outcome against the relic as it is, on `winPl`, by attempts (user 2026-12-25). */
+  byAttempts?: AttemptResult & { text: string }
   /** (P90 - P10) / E of the +15 value over the roll outcomes; "decided at +0" when the rolls barely matter (F-10). */
   rollSpread: number, decidedAt0: boolean
   /** Downed-ally changes of its best placements at enemy HP x1, reported apart from the value (F-09). */
@@ -276,7 +284,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const instr0 = decidedAt0 && tree.decision !== 'stop' ? `decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread ${Math.round(100 * rollSpread)}% of E): equip at +0 and check, then ${instruction}` : instruction
     const instr = stoppedEarly ? `${instr0} (stopped early: none of the first ${look.first.length} of ${ordered.length} sampled outcomes is worth levelling)` : instr0
     const row: Row = {
-      winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], rollSpread, decidedAt0, downedNote,
+      winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], nowRelic, rollSpread, decidedAt0, downedNote,
       uid: r._uid, slot: r.slot, set: r.name ?? r.set_id, main: r.mainstat, level: r.level, owner, lines, relic, nextRoll,
       winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '', wornSet, offSet: !!wp && wornSet !== setOf(r as unknown as DisplayRelic),
       bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}${nowBest.chance ? ` (${eng.chanceNote(nowBest)})` : ''}` : '',
@@ -318,6 +326,25 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
       reval++
     }
     restore()
+  }
+  // By attempts (user 2026-12-25, option (a) of attempt-pricing-design-2026-12.md): the top --attempt-top relics (rank above), their
+  // median +15 outcome against the relic as it is, on the placement it wins, on seeded attempts (value.ts `attemptCompare`), on the
+  // account's build (not after a substitute). The EV instruction stands; a disagreement is shown next to it.
+  const attemptTop = num('attempt-top', 5)
+  if (!(Number.isInteger(attemptTop) && attemptTop >= 0)) throw new Error(`--attempt-top takes a whole number >= 0, got ${attemptTop}`)
+  const byAtt = rows.filter(x => !x.spot && x.winPl).sort(rank).slice(0, attemptTop)
+  if (byAtt.length) {
+    const tA = performance.now()
+    // As the EV value floors "value now" at 0 (a piece worse than the worn one is not worn): the relic as it is against the worn piece
+    // first; levelling is then the median +15 outcome against the better of the two.
+    const nowVsWorn = await eng.attemptCompare(byAtt.map(x => ({ pl: x.winPl!, to: { relic: x.nowRelic, origUid: x.uid } })))
+    const res = await eng.attemptCompare(byAtt.map((x, n) => ({ pl: x.winPl!, ...(nowVsWorn[n].worth && { from: { relic: x.nowRelic, origUid: x.uid } }), to: { relic: x.repr, origUid: x.uid } })))
+    console.log(`\nTop ${byAtt.length} by attempts (median +15 outcome vs the relic as it is when that already beats the worn piece, else vs the worn piece; on its best placement; ${((performance.now() - tA) / 1000).toFixed(0)} s):`)
+    byAtt.forEach((x, n) => {
+      const against = nowVsWorn[n].worth ? 'vs the relic as it is' : 'vs the worn piece'
+      x.byAttempts = { ...res[n], text: `${against}: ${eng.attemptText(res[n])}` }
+      console.log(`  ${x.uid} ${x.set} ${x.slot} on ${x.winner}: ${x.byAttempts.text}`)
+    })
   }
   await eng.close()
 
@@ -362,6 +389,17 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     }
   }
   // "Farm instead?" (user 2026-12-06): a character whose top candidates (by P(worth levelling), up to 5) are mostly off-set.
+  if (byAtt.length) {
+    md.push('', `## Top ${byAtt.length} by attempts (user 2026-12-25)`, '')
+    md.push(`The best-case (EV) price above plays every hit at its average and every target by aggro. Here the top ${byAtt.length} relics (by P(worth levelling), then E[gain]) are checked on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn): the relic's median +15 outcome against the relic as it is when that already beats the worn piece (else against the worn piece, as the EV value floors \"value now\" at 0), on the placement it wins, as the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points; attempts.ts), in error-bar units with its paired SE. "Worth it" = gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster. Valued on the account's build (no substitute assumed levelled).`, '')
+    md.push('| relic | placement | EV: E[gain] / P(worth levelling) | by attempts: median +15 outcome | agree? |', '|---|---|---|---|---|')
+    for (const x of byAtt) {
+      const a = x.byAttempts!
+      const evYes = x.pWorth >= pStop
+      const agree = a.skipped || a.error ? '-' : a.worth === evYes ? 'yes' : evYes ? 'no: EV says level, attempts see no clear gain at the median outcome' : 'no: attempts see a gain EV does not'
+      md.push(`| ${x.relic} | ${x.placement} | ${x.eValue.toFixed(3)} / ${pc(x.pWorth)} | ${a.text} | ${agree} |`)
+    }
+  }
   const farm = farmFlags(main)
   md.push('', '## Farm instead? (a flag, not a farming analysis)', '')
   md.push(...(farm.length ? farm : ['(no character whose top candidates are mostly off-set)']))

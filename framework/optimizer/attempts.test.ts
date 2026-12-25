@@ -102,3 +102,21 @@ test('pairedBankedGain resamples the same seeds for both rosters: b = a - 1 on e
   close(g.mean, 1)
   close(g.se, 0, 1e-9)
 })
+
+test('smoothValue: MoC AV to clear, PF / AS uncapped points; nothing for a failed seed', async () => {
+  const { smoothValue } = await import('./attempts.ts')
+  assert.equal(smoothValue({ cleared: true, av: 812.5, uncapped: 1, downed: 0 }, 'moc'), 812.5)
+  assert.equal(smoothValue({ cleared: true, av: 1, uncapped: 41250, downed: 0 }, 'pf'), 41250)
+  assert.equal(smoothValue({ cleared: false, downed: 0, error: 'x', av: 3 }, 'moc'), undefined)
+  assert.equal(smoothValue({ cleared: true, downed: 0 }, 'as'), undefined)
+})
+
+test('attemptVerdict: a steady AV saving passes, one under the floor or inside the noise does not', async () => {
+  const { attemptVerdict } = await import('./attempts.ts')
+  const from = [[900, 1000, 1100, 950, 1050, 980, 1020, 1010]]
+  const to = [from[0].map(v => v - 40)]
+  assert.equal(attemptVerdict(from, to, 3, 'moc', 2, 10).worth, true)
+  assert.equal(attemptVerdict(from, to, 3, 'moc', 2, 50).worth, false)
+  const swap = [[1000, 900, 950, 1100, 980, 1050, 1010, 1020]]
+  assert.equal(attemptVerdict(from, swap, 1, 'moc', 2, 0).worth, false)
+})

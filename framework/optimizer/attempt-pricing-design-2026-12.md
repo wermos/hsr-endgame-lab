@@ -90,7 +90,7 @@ ledger row.
 | 2. Benefit check by attempts | `robust.ts` `gateByAttempts`, Starward step (5) | built, the default (`--gate-by scales` keeps the old one) |
 | 3. Final pass per slot | `finalpass.ts`, Starward step (4) | built for every node team (not merged with the MoC chance search yet) |
 | 4. Finalists by attempts | Starward, after the summary | built (MoC: P(full stars), then the expected total) |
-| 5. Value engine | `value.ts` and its users | **not built: open question below** |
+| 5. Value engine | `value.ts` `attemptCompare` and its users | built as option (a) below (user 2026-12-25: "Yes, top 5 by attempts") |
 
 The check (ledger 233): the MoC run of ledger 232 again. Bronya's Link Rope came out without help (Sprightly Vonwacq 23393, +1.69
 cycles expected banked, SE 0.49). The benefit check dropped 15 EV moves across the two rosters. Wall time 1,002 s on 16 workers
@@ -102,7 +102,7 @@ Seen in the check:
 - A build can win by attempts while its EV run wipes: The Herta's team with Herta on Head 13235 clears Node 2 within 9 in 7 of 200
   attempts (0 of 200 on current gear), yet its EV run goes down. The old price would have thrown it away.
 
-## Open: what the value engine should price
+## The value engine: what to price (decided 2026-12-25: (a), top 5)
 
 The value engine (`--upgrade`, `--farm-plans`, set ceiling, `--stat-sweep`) values relics that outlive this period, so it uses
 smooth measures on purpose: plain AV to clear per MoC node (`--moc-score av`) and uncapped PF points. The best of k banked

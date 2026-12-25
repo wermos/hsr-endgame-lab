@@ -31,7 +31,7 @@ import type { BattleResult } from '../../tools/nousr/src/battle/battle'
 import type { Build, Evaluation } from './search'
 import type { DownRiskOptions, RunDownRisk } from './downrisk'
 import type { SeedOutcome } from './value-rules'
-import { cycleEndAV, PF_PRICE_BAR, pfPoints, plainAvCost, stageCost, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
+import { cycleEndAV, PF_PRICE_BAR, pfPoints, plainAvCost, stageCost, uncappedPoints, type MocScore, type PfScore, type StageOutcome, waveClearsOf } from './objective'
 
 export interface ScenarioOverrides {
   /** Enemy counts to run (replaces `enemies.counts`). */
@@ -263,12 +263,21 @@ export interface SimOut {
 }
 
 /** One seeded battle's outcome (`SimTask.monteCarlo`). */
-function seedOutcome(r: BattleResult): SeedOutcome {
+function seedOutcome(r: BattleResult, st: SeedStage): SeedOutcome {
   const o = stageOutcome(r)
+  const sc = r.stage?.score
   return {
     cleared: o?.cleared ?? false, ...(o?.cycle !== undefined && { cycle: o.cycle }), ...(o?.clearedAt !== undefined && { clearedAt: o.clearedAt }),
-    ...(r.stage?.score && { points: r.stage.score.points }), downed: r.downed.length,
+    ...(sc && { points: sc.points, uncapped: uncappedPoints({ points: sc.points, max: sc.max, cleared: o?.cleared ?? false, ...(o?.clearedAt !== undefined && { clearedAt: o.clearedAt }), ...(st.limitAV !== undefined && { limitAV: st.limitAV }) }) }),
+    // The AV to clear; a seed that does not clear counts the window it ran to (attempt-pricing-design-2026-12.md (a): no penalties).
+    ...(o && { av: o.cleared && o.clearedAt !== undefined ? o.clearedAt : st.capAV }), downed: r.downed.length,
   }
+}
+/** What a seeded attempt's value needs from its scenario: the AV the run goes to and the PF / AS limit (as `runTask`'s stage). */
+interface SeedStage { capAV: number, limitAV?: number }
+const seedStageOf = (sc: Scenario): SeedStage => {
+  const cyc = sc.enemies.stage?.stage.cycles
+  return { capAV: cycleEndAV(sc.battle.cycles), ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }) }
 }
 
 /** The replay of a recorded run, summed up for downrisk.ts (NouSR deathRisk.ts `simulateDeathRisk`). */
@@ -292,7 +301,7 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
   if (task.seedsOnly) {
     try {
       if (!task.monteCarlo) throw new Error('seedsOnly: a task without monteCarlo')
-      return { id: task.id, total: 0, rate: 0, downed: 0, monteCarlo: seededRuns(buildBattleSetup(sc, t, task.count, { kernel }), task.monteCarlo) }
+      return { id: task.id, total: 0, rate: 0, downed: 0, monteCarlo: seededRuns(buildBattleSetup(sc, t, task.count, { kernel }), task.monteCarlo, seedStageOf(sc)) }
     } catch (e) {
       return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
     }
@@ -313,7 +322,7 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
         ...(cyc?.limit !== undefined && { limitAV: cycleEndAV(cyc.limit, cyc.first, cyc.later) }),
       }) } }),
       ...(recorder && { deathRisk: downRiskOf(recorder.trace(), task.deathRisk!) }),
-      ...(task.monteCarlo && { monteCarlo: seededRuns(setup, task.monteCarlo) }),
+      ...(task.monteCarlo && { monteCarlo: seededRuns(setup, task.monteCarlo, seedStageOf(sc)) }),
     }
   } catch (e) {
     return { id: task.id, total: 0, rate: 0, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 400) }
@@ -321,11 +330,11 @@ export function runTask(sc: Scenario, team: Team, kernel: ScenarioKernel, task: 
 }
 
 /** The seeded battles of `SimTask.monteCarlo` (NouSR `BattleSetup.random`; the setup is reused, as NouSR's runMonteCarlo does). */
-function seededRuns(setup: ReturnType<typeof buildBattleSetup>, mc: MonteCarloTask): SeedOutcome[] {
+function seededRuns(setup: ReturnType<typeof buildBattleSetup>, mc: MonteCarloTask, st: SeedStage): SeedOutcome[] {
   if (!(Number.isInteger(mc.seeds) && mc.seeds >= 1 && Number.isInteger(mc.baseSeed))) throw new Error(`monteCarlo: a whole number of seeds >= 1 and a whole base seed; got ${mc.seeds} / ${mc.baseSeed}`)
   return Array.from({ length: mc.seeds }, (_, i) => {
     try {
-      return seedOutcome(new Battle({ ...setup, random: { seed: mc.baseSeed + i, ...(mc.crits && { crits: true }), ...(mc.allyTargets && { allyTargets: true }), ...(mc.allyCc === true && { allyCc: true }) } }).run())
+      return seedOutcome(new Battle({ ...setup, random: { seed: mc.baseSeed + i, ...(mc.crits && { crits: true }), ...(mc.allyTargets && { allyTargets: true }), ...(mc.allyCc === true && { allyCc: true }) } }).run(), st)
     } catch (e) {
       return { cleared: false, downed: 0, error: (e as Error).message.replace(/\s+/g, ' ').slice(0, 200) }
     }

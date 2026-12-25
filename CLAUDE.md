@@ -226,6 +226,8 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger `framew
   README "Pricing by attempts"): the price is the expected banked result after `--attempts` tries (best of k per node, summed; MoC a
   node not cleared counts `--fail-cycles` 30). Starward's final pass per slot, benefit check (`--gate-by attempts`, default) and the
   finalists' order (MoC by P(full stars)) use it. Option A (attempts everywhere) deferred to a later decision point (user).
+  Value engine (same day, user "Yes, top 5 by attempts"): EV screens; each run's top 5 checked on attempts in the smooth measures
+  (MoC AV to clear (a failed attempt counts the window), PF / AS uncapped points; `--attempt-top`), shown next to the EV verdict.
 - Stage decisions: `[D]` items in `framework/endgame/stage-sim-spec.md`.
 - Durable state (2026-12-08): in-flight state, plans, agent ids, scripts and run outputs are kept on disk in `.work/`
   (storage is no issue), never only in the chat or the temp scratchpad, so they survive compactions (AGENTS.md W7).
