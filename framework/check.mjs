@@ -58,7 +58,9 @@ function frameworkTests() {
 
 const vite = path.join(nousr, 'node_modules', 'vite', 'bin', 'vite.js')
 const STEPS = [
-  { id: 'nousr-typecheck', group: 'fast', title: 'NouSR typecheck', cwd: nousr, cmd: [node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', 'tsconfig.json'], then: [[node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', 'tsconfig.fribbels.json']] },
+  { id: 'nousr-typecheck', group: 'fast', title: 'typecheck (NouSR, optimizer)', cwd: nousr, cmd: [node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', 'tsconfig.json'], then: [[node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', 'tsconfig.fribbels.json'],
+    // The optimizer (2026-12-25): vite strips its types without checking them.
+    [node, path.join(nousr, 'node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '-p', path.join(here, 'optimizer', 'tsconfig.json')]] },
   { id: 'nousr-test', group: 'fast', title: 'NouSR tests', cwd: nousr, cmd: [node, path.join(nousr, 'node_modules', 'vitest', 'vitest.mjs'), 'run', `--maxWorkers=${workers}`], summary: /Tests\s+(\d+ passed[^\n]*)/ },
   { id: 'framework-test', group: 'fast', title: 'framework node --test', multi: () => frameworkTests().map(({ dir, files }) => ({ cwd: dir, cmd: [node, '--test', ...files], label: path.relative(here, dir) })), summary: /ℹ pass (\d+)/ },
   { id: 'nousr-build', group: 'build', title: 'NouSR build', cwd: nousr, cmd: [node, vite, 'build', '--config', 'vite.config.cli.ts'] },

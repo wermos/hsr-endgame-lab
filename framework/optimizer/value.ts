@@ -482,13 +482,17 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   if (o.weights !== false) {
     const tw = performance.now(), s0 = judge.pool.sims
     const E = ctx.entries.length
-    for (const m of modes) {
+    // Every (mode, scale) at once (the third speed pass, 2026-12-25: one barrier instead of one per scale); averaged in scale order.
+    const all = await Promise.all(modes.map(m => Promise.all(std.map((_, si) => {
+      // The pool's block for scale si: team index si x E + entry (scaledJudge's layout with every entry, in order).
+      const view = { run: (tasks: Array<{ team: number }>) => judge.pool.run(tasks.map(t => ({ ...t, team: si * E + t.team })) as never) } as unknown as SimPool
+      const base = new Map(m.entries.map(i => [i, judge.rawEval(build, si, i)!])) // the probes run on the entry's own setting
+      return memberWeights(ctx, view, judge.countsP, m.objective, m.keys, build, base)
+    }))))
+    for (const [mi, m] of modes.entries()) {
       const per: Array<Record<string, StatVec>> = []
       for (let si = 0; si < std.length; si++) {
-        // The pool's block for scale si: team index si x E + entry (scaledJudge's layout with every entry, in order).
-        const view = { run: (tasks: Array<{ team: number }>) => judge.pool.run(tasks.map(t => ({ ...t, team: si * E + t.team })) as never) } as unknown as SimPool
-        const base = new Map(m.entries.map(i => [i, judge.rawEval(build, si, i)!])) // the probes run on the entry's own setting
-        const w = await memberWeights(ctx, view, judge.countsP, m.objective, m.keys, build, base)
+        const w = all[mi][si]
         per.push(w.weights)
         if (si === std.length - 1 && flag('show-weights')) {
           const avg = { ...w, weights: Object.fromEntries(m.keys.map(k => [k, meanVec(per.map(x => x[k]))])) }
@@ -541,7 +545,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
   // stats identical, only the tier drops 4->2, 2->0, planar 2->0), simulated at every HP scale; value = build - relabelled build.
   const setOfUid = (uid: string) => { const r = judge.relicOf(uid); return r.name ?? r.set_id }
   // An empty slot (e.g. a character wearing no Planar Sphere) is its own one-piece pseudo-set: it never forms or breaks a tier.
-  const setOfSlot = (uid: string | undefined, slot: string) => (uid ? setOfUid(uid) : ` empty:${slot}`)
+  const setOfSlot = (uid: string | undefined, slot: string) => (uid ? setOfUid(uid) : `\u0000empty:${slot}`)
   const kindSlots = (planar: boolean) => SLOTS.filter(s => (SLOT_SET(s) === 'planar') === planar)
   const setIds = { cavern: new Map<string, string>(), planar: new Map<string, string>() }
   for (const r of ctx.exp.relics) if (r.name) setIds[SLOT_SET(r.slot) as 'cavern' | 'planar'].set(r.name, r.set_id)
@@ -554,7 +558,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
       for (const planar of [false, true]) {
         const slots = kindSlots(planar), sets = slots.map(s => setOfSlot(build[k][s], s))
         for (const set of setCounts(sets).keys()) {
-          if (set.startsWith(' empty:')) continue
+          if (set.startsWith('\u0000empty:')) continue
           const lost = tiersLost(sets, sets.indexOf(set), '\u0000none', planar)
           if (!lost.length) continue
           const free = [...setIds[planar ? 'planar' : 'cavern']].filter(([name]) => !sets.includes(name)).sort((a, b) => Number(a[1]) - Number(b[1]))[0]
