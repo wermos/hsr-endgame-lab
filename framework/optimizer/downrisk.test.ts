@@ -1,15 +1,35 @@
 // node --test downrisk.test.ts
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_DOWN_TRIALS, DOWN_SEED, downRiskOptions, nodeCell, nodeDetail, nodeDown, pct, rosterDown, rosterLine, type RunDownRisk } from './downrisk.ts'
+import {
+  DEFAULT_DOWN_TRIALS,
+  DOWN_SEED,
+  downRiskOptions,
+  nodeCell,
+  nodeDetail,
+  nodeDown,
+  pct,
+  rosterDown,
+  rosterLine,
+  type RunDownRisk,
+} from './downrisk.ts'
 
 /** A replay result: `clean` of `trials` trials without a downed character, with an interval around it. */
 const run = (clean: number, trials = 2000, over: Partial<RunDownRisk> = {}): RunDownRisk => ({
-  trials, seed: 1, bounce: 'aggro', clean, cleanLow: Math.max(0, clean / trials - 0.02), cleanHigh: Math.min(1, clean / trials + 0.02),
-  negativeHp: false, units: [{ unit: 'archer', kind: 'character', pDowned: (trials - clean) / trials }], top: [], notes: [], ...over,
+  trials,
+  seed: 1,
+  bounce: 'aggro',
+  clean,
+  cleanLow: Math.max(0, clean / trials - 0.02),
+  cleanHigh: Math.min(1, clean / trials + 0.02),
+  negativeHp: false,
+  units: [{ unit: 'archer', kind: 'character', pDowned: (trials - clean) / trials }],
+  top: [],
+  notes: [],
+  ...over,
 })
 
-test('nodeDown: P(down) = downed trials / trials; the interval flips the clean share\'s', () => {
+test("nodeDown: P(down) = downed trials / trials; the interval flips the clean share's", () => {
   // 1,038 clean of 2,000 -> 962 downed: 48.1% (the gap-measure report's PF n2 archer_robin).
   const d = nodeDown(run(1038, 2000, { cleanLow: 0.497, cleanHigh: 0.541 }), 0)
   assert.equal(d.kind, 'measured')
@@ -68,10 +88,21 @@ test('formatting: cells, the roster line and the node detail', () => {
   const top = [{ unit: 'archer', enemyName: 'Boss', attack: 'Slam', cycle: 4, wave: 2, p: 0.312 }]
   const d = nodeDown(run(1038, 2000, { cleanLow: 0.497, cleanHigh: 0.541, top }), 2)
   assert.equal(nodeCell(d), '48.1% (EV 2 down)')
-  assert.equal(nodeDetail(d, 2), 'n2 48.1% (962/2000, 95% 45.9%-50.3%); top cause archer: Boss Slam (cycle 4, wave 2: 31.2% of replays); the EV run itself ends with 2 downed')
+  assert.equal(
+    nodeDetail(d, 2),
+    'n2 48.1% (962/2000, 95% 45.9%-50.3%); top cause archer: Boss Slam (cycle 4, wave 2: 31.2% of replays); the EV run itself ends with 2 downed',
+  )
   // A memosprite's down is not a cause of a character down: no top cause on a 0% node whose only downs are a memosprite's.
-  const memo = nodeDown(run(2000, 2000, { units: [{ unit: 'archer', kind: 'character', pDowned: 0 }, { unit: 'hyacine.little_ica', kind: 'memosprite', pDowned: 0.03 }],
-    top: [{ unit: 'hyacine.little_ica', enemyName: 'Boss', attack: 'Slam', cycle: 3, wave: 2, p: 0.028 }] }), 0)
+  const memo = nodeDown(
+    run(2000, 2000, {
+      units: [
+        { unit: 'archer', kind: 'character', pDowned: 0 },
+        { unit: 'hyacine.little_ica', kind: 'memosprite', pDowned: 0.03 },
+      ],
+      top: [{ unit: 'hyacine.little_ica', enemyName: 'Boss', attack: 'Slam', cycle: 3, wave: 2, p: 0.028 }],
+    }),
+    0,
+  )
   assert.equal(nodeDetail(memo, 1), 'n1 0% (0/2000, 95% 0%-2.0%)')
   // n1 clean 0.98-1, n3 clean 0.88-0.92: band 0.98 x 0.88 = 86.2% to 1 x 0.92 = 92.0%.
   const line = rosterLine([nodeDown(run(2000), 0), nodeDown(run(2000, 2000, { negativeHp: true }), 0), nodeDown(run(1800), 0)])
@@ -81,14 +112,23 @@ test('formatting: cells, the roster line and the node detail', () => {
 test('downRiskOptions: default 2,000 replays at the fixed seed; --down-risk n; --no-down-risk off; bad values fail', () => {
   const cl = (argv: string[]) => ({
     flag: (n: string) => argv.includes(`--${n}`),
-    arg: (n: string) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : undefined },
+    arg: (n: string) => {
+      const i = argv.indexOf(`--${n}`)
+      return i >= 0 ? argv[i + 1] : undefined
+    },
   })
   assert.deepEqual(downRiskOptions(cl([])), { trials: DEFAULT_DOWN_TRIALS, seed: DOWN_SEED, bounce: 'aggro' })
   assert.equal(DEFAULT_DOWN_TRIALS, 2000)
   assert.equal(DOWN_SEED, 1)
   assert.equal(downRiskOptions(cl(['--down-risk', '500']))!.trials, 500)
   assert.equal(downRiskOptions(cl(['--no-down-risk'])), undefined)
-  for (const bad of [['--down-risk', '0'], ['--down-risk', '1.5'], ['--down-risk', 'x'], ['--down-risk', '2000000'], ['--down-risk', '5', '--no-down-risk']]) {
+  for (const bad of [
+    ['--down-risk', '0'],
+    ['--down-risk', '1.5'],
+    ['--down-risk', 'x'],
+    ['--down-risk', '2000000'],
+    ['--down-risk', '5', '--no-down-risk'],
+  ]) {
     assert.throws(() => downRiskOptions(cl(bad)), /down-risk/, bad.join(' '))
   }
 })

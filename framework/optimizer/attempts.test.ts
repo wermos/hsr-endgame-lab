@@ -18,7 +18,7 @@ test('expectedBestOf: k = 1 is the mean; a coin flip best of 2 / 3 by hand', () 
   close(expectedBestOf([1, 2, 3, 6], 1, true), 3)
   // Values 10 (clear) and 30 (fail), half each: best of 2 is 30 only when both fail (1/4): 10 x 3/4 + 30 x 1/4 = 15.
   close(expectedBestOf([10, 30], 2, true), 15)
-  close(expectedBestOf([30, 10, 10, 30], 3, true), 10 * 7 / 8 + 30 / 8)
+  close(expectedBestOf([30, 10, 10, 30], 3, true), (10 * 7) / 8 + 30 / 8)
   // Higher is better: points 0 or 40,000: best of 3 is 40,000 x 7/8.
   close(expectedBestOf([0, 40000], 3, false), 35000)
 })
@@ -27,10 +27,15 @@ test('expectedBestOf matches a brute-force enumeration of every k-tuple', () => 
   const vals = [14, 13, 30, 18, 13, 26, 30]
   for (const low of [true, false]) {
     for (const k of [1, 2, 3]) {
-      let sum = 0, cnt = 0
+      let sum = 0,
+        cnt = 0
       const rec = (depth: number, best: number) => {
-        if (depth === k) { sum += best; cnt++; return }
-        for (const v of vals) rec(depth + 1, depth === 0 ? v : (low ? Math.min(best, v) : Math.max(best, v)))
+        if (depth === k) {
+          sum += best
+          cnt++
+          return
+        }
+        for (const v of vals) rec(depth + 1, depth === 0 ? v : low ? Math.min(best, v) : Math.max(best, v))
       }
       rec(0, NaN)
       close(expectedBestOf(vals, k, low), sum / cnt, 1e-9)
@@ -41,12 +46,48 @@ test('expectedBestOf matches a brute-force enumeration of every k-tuple', () => 
 test('bestOfDistribution sums to 1 and gives the same mean; chanceOfTotal convolves nodes', () => {
   const vals = [1, 1, 2, 30]
   const d = bestOfDistribution(vals, 3, true)
-  close([...d.values()].reduce((a, b) => a + b, 0), 1)
-  close([...d].reduce((t, [v, p]) => t + v * p, 0), expectedBestOf(vals, 3, true))
+  close(
+    [...d.values()].reduce((a, b) => a + b, 0),
+    1,
+  )
+  close(
+    [...d].reduce((t, [v, p]) => t + v * p, 0),
+    expectedBestOf(vals, 3, true),
+  )
   // Node A: 1 always; node B: 10 or 30 half each. Best of 2: B = 10 with 3/4. Total <= 12 with 3/4.
-  close(chanceOfTotal([[1, 1], [10, 30]], 2, 12), 0.75)
-  close(chanceOfTotal([[1, 1], [10, 30]], 2, 10), 0)
-  close(chanceOfTotal([[1, 1], [10, 30]], 1, 31), 1)
+  close(
+    chanceOfTotal(
+      [
+        [1, 1],
+        [10, 30],
+      ],
+      2,
+      12,
+    ),
+    0.75,
+  )
+  close(
+    chanceOfTotal(
+      [
+        [1, 1],
+        [10, 30],
+      ],
+      2,
+      10,
+    ),
+    0,
+  )
+  close(
+    chanceOfTotal(
+      [
+        [1, 1],
+        [10, 30],
+      ],
+      1,
+      31,
+    ),
+    1,
+  )
 })
 
 test('expectedBanked sums the nodes', () => {
@@ -78,17 +119,23 @@ test('pairedBankedGain: sign, deterministic, a pure-noise swap is not a gain', (
 test('pairedBankedGain: a real 13-point clear-rate gain on 200 seeds passes 2 SE, one on 20 seeds does not', () => {
   // Node 2 shape: a clears 50% (14 or the 30 fail), b clears 63.5%, with 36% of seeds flipping either way (the measured pairing).
   const make = (n: number) => {
-    const a: number[] = [], b: number[] = []
+    const a: number[] = [],
+      b: number[] = []
     let s = 7
-    const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648 }
+    const r = () => {
+      s = (s * 1103515245 + 12345) % 2147483648
+      return s / 2147483648
+    }
     for (let i = 0; i < n; i++) {
       const ca = r() < 0.5
       const cb = ca ? r() < 0.77 : r() < 0.5
-      a.push(ca ? 14 : 30); b.push(cb ? 14 : 30)
+      a.push(ca ? 14 : 30)
+      b.push(cb ? 14 : 30)
     }
     return { a: [a], b: [b] }
   }
-  const big = make(200), small = make(20)
+  const big = make(200),
+    small = make(20)
   const gb = pairedBankedGain(big.a, big.b, 1, 'moc')
   assert.ok(gb.mean > 2 * gb.se, `200 seeds: ${gb.mean} vs SE ${gb.se}`)
   const gs = pairedBankedGain(small.a, small.b, 1, 'moc')
@@ -123,14 +170,32 @@ test('attemptVerdict: a steady AV saving passes, one under the floor or inside t
 
 // The bootstrap as first written (sort every resample): the reference the one-sort version must match bit for bit.
 function pairedBankedGainSlow(a: number[][], b: number[][], k: number, mode: 'moc' | 'pf' | 'as', resamples = 400, seed = 1) {
-  const low = mode === 'moc', sign = low ? 1 : -1
+  const low = mode === 'moc',
+    sign = low ? 1 : -1
   const gainOf = (pa: number[][], pb: number[][]) => sign * (expectedBanked(pa, k, low) - expectedBanked(pb, k, low))
   let s0 = seed >>> 0
-  const r = () => { s0 = (s0 + 0x6d2b79f5) >>> 0; let t = s0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+  const r = () => {
+    s0 = (s0 + 0x6d2b79f5) >>> 0
+    let t = s0
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
   const reps: number[] = []
   for (let t = 0; t < resamples; t++) {
-    const ra: number[][] = [], rb: number[][] = []
-    a.forEach((x, j) => { const xa: number[] = [], xb: number[] = []; for (let i = 0; i < x.length; i++) { const s = Math.floor(r() * x.length); xa.push(x[s]); xb.push(b[j][s]) } ra.push(xa); rb.push(xb) })
+    const ra: number[][] = [],
+      rb: number[][] = []
+    a.forEach((x, j) => {
+      const xa: number[] = [],
+        xb: number[] = []
+      for (let i = 0; i < x.length; i++) {
+        const s = Math.floor(r() * x.length)
+        xa.push(x[s])
+        xb.push(b[j][s])
+      }
+      ra.push(xa)
+      rb.push(xb)
+    })
     reps.push(gainOf(ra, rb))
   }
   const m = reps.reduce((t, x) => t + x, 0) / reps.length
@@ -139,14 +204,24 @@ function pairedBankedGainSlow(a: number[][], b: number[][], k: number, mode: 'mo
 
 test('pairedBankedGain (one sort per node) equals the sort-every-resample bootstrap bit for bit', () => {
   let z = 12345
-  const rnd = () => { z = (Math.imul(z, 1103515245) + 12345) >>> 0; return z / 4294967296 }
+  const rnd = () => {
+    z = (Math.imul(z, 1103515245) + 12345) >>> 0
+    return z / 4294967296
+  }
   for (let c = 0; c < 40; c++) {
-    const mode = (['moc', 'pf', 'as'] as const)[c % 3], nodes = 1 + (c % 3), n = [2, 7, 50, 200][c % 4], k = 1 + (c % 3)
+    const mode = (['moc', 'pf', 'as'] as const)[c % 3],
+      nodes = 1 + (c % 3),
+      n = [2, 7, 50, 200][c % 4],
+      k = 1 + (c % 3)
     // MoC: few distinct values (many ties, 30 = not cleared); PF / AS: points with fractions.
     const val = () => (mode === 'moc' ? [1, 2, 3, 14, 30][Math.floor(rnd() * 5)] : 20000 + rnd() * 20000)
     const a = Array.from({ length: nodes }, () => Array.from({ length: n }, val))
     const b = a.map(x => x.map(v => (rnd() < 0.3 ? val() : v)))
-    const fast = pairedBankedGain(a, b, k, mode, 100 + c, c + 1), slow = pairedBankedGainSlow(a, b, k, mode, 100 + c, c + 1)
-    assert.ok(Object.is(fast.mean, slow.mean) && Object.is(fast.se, slow.se), `case ${c}: ${fast.mean}/${fast.se} vs ${slow.mean}/${slow.se}`)
+    const fast = pairedBankedGain(a, b, k, mode, 100 + c, c + 1),
+      slow = pairedBankedGainSlow(a, b, k, mode, 100 + c, c + 1)
+    assert.ok(
+      Object.is(fast.mean, slow.mean) && Object.is(fast.se, slow.se),
+      `case ${c}: ${fast.mean}/${fast.se} vs ${slow.mean}/${slow.se}`,
+    )
   }
 })

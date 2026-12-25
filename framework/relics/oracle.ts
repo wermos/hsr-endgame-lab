@@ -13,17 +13,39 @@ import type { KernelTeammate, KernelUnit, ScannedRelic } from '../../tools/nousr
 import { getCharacterConfig } from '../../tools/nousr/vendor/hsr-optimizer/src/lib/conditionals/resolver/characterConfigRegistry'
 import { getAbilityKind } from '../../tools/nousr/vendor/hsr-optimizer/src/lib/optimization/rotation/turnAbilityConfig'
 
-export interface ExportChar { id: string, name: string, path: string, eidolon: number, ability_version?: number }
-export interface ExportLc { id: string, superimposition: number, location: string }
-export interface ExportRelic extends ScannedRelic {
-  level: number, rarity: number, location: string, _uid: string
-  preview_substats?: Array<{ key: string, value: number, count: number, step: number }>
+export interface ExportChar {
+  id: string
+  name: string
+  path: string
+  eidolon: number
+  ability_version?: number
 }
-export interface ExportFile { source: string, characters: ExportChar[], light_cones: ExportLc[], relics: ExportRelic[] }
+export interface ExportLc {
+  id: string
+  superimposition: number
+  location: string
+}
+export interface ExportRelic extends ScannedRelic {
+  level: number
+  rarity: number
+  location: string
+  _uid: string
+  preview_substats?: Array<{ key: string; value: number; count: number; step: number }>
+}
+export interface ExportFile {
+  source: string
+  characters: ExportChar[]
+  light_cones: ExportLc[]
+  relics: ExportRelic[]
+}
 
 const kernel = new FribbelsKernel()
 
-const norm = (s: string) => s.replace(/<[^>]*>/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+const norm = (s: string) =>
+  s
+    .replace(/<[^>]*>/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
 
 export function findChar(exp: ExportFile, name: string): ExportChar {
   const hits = exp.characters.filter(c => norm(c.name) === norm(name) || c.id === name)
@@ -65,7 +87,7 @@ export interface Oracle {
   weights: Record<string, number>
   equipped: ExportRelic[]
   /** Combo damage and in-combat stats with these six (or fewer) relics. */
-  evaluate(relics: ScannedRelic[]): { damage: number, stats: Record<string, number> }
+  evaluate(relics: ScannedRelic[]): { damage: number; stats: Record<string, number> }
   /** Out-of-combat stats (what the in-game character screen shows) with these relics. */
   panel(relics: ScannedRelic[]): Record<string, number>
 }
@@ -81,7 +103,8 @@ export function makeOracle(exp: ExportFile, charName: string, teamNames: string[
     equipped: equippedRelics(exp, c),
     evaluate(relics) {
       const res = kernel.actionDamage({
-        attacker, teammates,
+        attacker,
+        teammates,
         build: { source: exp.source, relics },
         enemy: { count: enemyCount },
       })

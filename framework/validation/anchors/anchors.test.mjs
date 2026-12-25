@@ -9,15 +9,58 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { anchorProblems, classify, line, loadAnchors, missInterval, quantile, readQuantity, seedResults, SPREAD_KINDS, spreadLine, spreadOf, spreadStaleness } from './anchors.mjs'
+import {
+  anchorProblems,
+  classify,
+  line,
+  loadAnchors,
+  missInterval,
+  quantile,
+  readQuantity,
+  seedResults,
+  SPREAD_KINDS,
+  spreadLine,
+  spreadOf,
+  spreadStaleness,
+} from './anchors.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..', '..', '..')
 
-const asN1 = { id: 'as-n1', ledger: 'ledger 35', source: 'screenshot', scenario: 'framework/nousr/x.scenario.json', team: 'elation',
-  quantity: { kind: 'points' }, observed: 3747, unit: 'rel', tolerance: [-0.01, 0.01], status: 'pass' }
-const asN2 = { ...asN1, id: 'as-n2', team: 'archer_hyacine', observed: 3293, status: 'gap', gap_reason: 'targeting', gap_bound: [-0.10, 0.10], gap_bound_source: 'AS_NODE_BARS[2]' }
-const phainon = { ...asN1, id: 'ph', quantity: { kind: 'clear_cycle' }, observed: [11, 10], unit: 'abs', tolerance: [0, 0], status: 'gap', gap_reason: 'Judge phase 2', gap_bound: [-2, -1], gap_bound_source: 'MOC_ANCHORS' }
+const asN1 = {
+  id: 'as-n1',
+  ledger: 'ledger 35',
+  source: 'screenshot',
+  scenario: 'framework/nousr/x.scenario.json',
+  team: 'elation',
+  quantity: { kind: 'points' },
+  observed: 3747,
+  unit: 'rel',
+  tolerance: [-0.01, 0.01],
+  status: 'pass',
+}
+const asN2 = {
+  ...asN1,
+  id: 'as-n2',
+  team: 'archer_hyacine',
+  observed: 3293,
+  status: 'gap',
+  gap_reason: 'targeting',
+  gap_bound: [-0.1, 0.1],
+  gap_bound_source: 'AS_NODE_BARS[2]',
+}
+const phainon = {
+  ...asN1,
+  id: 'ph',
+  quantity: { kind: 'clear_cycle' },
+  observed: [11, 10],
+  unit: 'abs',
+  tolerance: [0, 0],
+  status: 'gap',
+  gap_reason: 'Judge phase 2',
+  gap_bound: [-2, -1],
+  gap_bound_source: 'MOC_ANCHORS',
+}
 const spd = { ...asN1, id: 'spd', quantity: { kind: 'stat', member: 'sw', stat: 'spd' }, observed: 196, unit: 'abs', tolerance: [0, 1] }
 
 test('anchorProblems: a complete pass and a complete gap are valid; the file name must be <id>.json', () => {
@@ -93,17 +136,40 @@ test('classify no value (the sim did not clear): FAIL, unless a gap declared no 
 
 // A result in the shape `cli.js run -o` writes (only the fields the readers use).
 const result = {
-  teams: [{ id: 'elation', members: [{ key: 'sw', stats: { spd: 196.03, hp: 4026.99, def: 1897.58, err: 0, effect_res: 0.07776 } },
-    { key: 'yaoguang', stats: { spd: 184.87, hp: 4170.91, def: 1277.2, err: 0.244394, effect_res: 0.31104 } }] }],
+  teams: [
+    {
+      id: 'elation',
+      members: [
+        { key: 'sw', stats: { spd: 196.03, hp: 4026.99, def: 1897.58, err: 0, effect_res: 0.07776 } },
+        { key: 'yaoguang', stats: { spd: 184.87, hp: 4170.91, def: 1277.2, err: 0.244394, effect_res: 0.31104 } },
+      ],
+    },
+  ],
   runs: [
-    { team: 'elation', downed: [], stage: { cleared: true, clear_cycle: 2, cleared_at: 234.8, waves: [{ wave: 1, cleared_at: 134.5, cycle: 1 }, { wave: 2, cleared_at: 234.8, cycle: 2 }],
-      score: { points: 3766, max: 4000 } } },
-    { team: 'wiped', downed: [{ member: 'a' }, { member: 'b' }], stage: { cleared: false, waves: [{ wave: 1, cleared_at: 133.4, cycle: 1 }, { wave: 2 }] } },
+    {
+      team: 'elation',
+      downed: [],
+      stage: {
+        cleared: true,
+        clear_cycle: 2,
+        cleared_at: 234.8,
+        waves: [
+          { wave: 1, cleared_at: 134.5, cycle: 1 },
+          { wave: 2, cleared_at: 234.8, cycle: 2 },
+        ],
+        score: { points: 3766, max: 4000 },
+      },
+    },
+    {
+      team: 'wiped',
+      downed: [{ member: 'a' }, { member: 'b' }],
+      stage: { cleared: false, waves: [{ wave: 1, cleared_at: 133.4, cycle: 1 }, { wave: 2 }] },
+    },
   ],
 }
 const q = (quantity, team = 'elation') => readQuantity({ id: 't', team, quantity }, result).value
 
-test('readQuantity: clear cycle / AV, points, a wave\'s AV from the wave start (EN2) and its cycle', () => {
+test("readQuantity: clear cycle / AV, points, a wave's AV from the wave start (EN2) and its cycle", () => {
   assert.equal(q({ kind: 'clear_cycle' }), 2)
   assert.equal(q({ kind: 'clear_av' }), 234.8)
   assert.equal(q({ kind: 'points' }), 3766)
@@ -134,22 +200,26 @@ test('readQuantity: a team or member not in the result is a broken anchor (throw
 })
 
 const logged = {
-  runs: [{
-    team: 't4', stage: { cleared: true },
-    actions: [
-      { at: 0, cycle: 1, actor: 'dhpt', action: 'skill', kind: 'skill' },
-      { at: 14.4, cycle: 1, actor: 'dhpt', action: 'ultimate', kind: 'ultimate' },
-      { at: 19.8, cycle: 1, actor: 'sparkle', action: 'skill', kind: 'skill' },
-      { at: 23.4, cycle: 1, actor: 'dhpt', action: 'basic', kind: 'basic' },
-      { at: 55.9, cycle: 1, actor: 'phainon', action: 'stardeath_verdict', kind: 'skill' },
-    ],
-    enemy_actions: [
-      { at: 14.4, enemy: 'enemy1', name: 'knight', attack: 'skill11' },
-      { at: 14.4, enemy: 'enemy1', name: 'knight', attack: 'skill14' },
-      { at: 33.4, enemy: 'enemy2', name: 'speartip', attack: 'skill01' },
-      { at: 191.7, enemy: 'enemy1', name: 'knight', attack: 'skill11' },
-    ],
-  }, { team: 'nolog', stage: { cleared: true } }],
+  runs: [
+    {
+      team: 't4',
+      stage: { cleared: true },
+      actions: [
+        { at: 0, cycle: 1, actor: 'dhpt', action: 'skill', kind: 'skill' },
+        { at: 14.4, cycle: 1, actor: 'dhpt', action: 'ultimate', kind: 'ultimate' },
+        { at: 19.8, cycle: 1, actor: 'sparkle', action: 'skill', kind: 'skill' },
+        { at: 23.4, cycle: 1, actor: 'dhpt', action: 'basic', kind: 'basic' },
+        { at: 55.9, cycle: 1, actor: 'phainon', action: 'stardeath_verdict', kind: 'skill' },
+      ],
+      enemy_actions: [
+        { at: 14.4, enemy: 'enemy1', name: 'knight', attack: 'skill11' },
+        { at: 14.4, enemy: 'enemy1', name: 'knight', attack: 'skill14' },
+        { at: 33.4, enemy: 'enemy2', name: 'speartip', attack: 'skill01' },
+        { at: 191.7, enemy: 'enemy1', name: 'knight', attack: 'skill11' },
+      ],
+    },
+    { team: 'nolog', stage: { cleared: true } },
+  ],
 }
 const qa = (quantity, team = 't4') => readQuantity({ id: 't', team, quantity }, logged)
 
@@ -177,14 +247,23 @@ test('readQuantity: enemy_action_av = the AV of the nth action of that attack by
 test('anchorProblems: action timings need their fields; they have no random-target spread', () => {
   const base = { ...asN1, unit: 'abs', observed: 15, tolerance: [-2, 2] }
   assert.deepEqual(anchorProblems({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 } }), [])
-  assert.deepEqual(anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', action_kind: ['basic', 'skill'], min_av: 1, nth: 1 } }), [])
+  assert.deepEqual(
+    anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', action_kind: ['basic', 'skill'], min_av: 1, nth: 1 } }),
+    [],
+  )
   assert.match(anchorProblems({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', nth: 1 } }).join(), /quantity\.attack/)
   assert.match(anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', nth: 0 } }).join(), /quantity\.nth/)
-  assert.match(anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', nth: 1, action_kind: 'turn' } }).join(), /quantity\.action_kind/)
+  assert.match(
+    anchorProblems({ ...base, quantity: { kind: 'action_av', member: 'dhpt', nth: 1, action_kind: 'turn' } }).join(),
+    /quantity\.action_kind/,
+  )
   assert.ok(!SPREAD_KINDS.includes('action_av') && !SPREAD_KINDS.includes('enemy_action_av'))
   const v = classify({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 }, status: 'pass' }, 14.4)
   assert.equal(v.status, 'PASS')
-  assert.match(line({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 }, status: 'pass' }, 14.4, 'n', v), /skill11 #1 AV: sim 14\.4 vs game 15\.0 \(miss -0\.6/)
+  assert.match(
+    line({ ...base, quantity: { kind: 'enemy_action_av', enemy: 'knight', attack: 'skill11', nth: 1 }, status: 'pass' }, 14.4, 'n', v),
+    /skill11 #1 AV: sim 14\.4 vs game 15\.0 \(miss -0\.6/,
+  )
 })
 
 test('every committed anchor file is valid, has a unique id and names a scenario that exists', () => {
@@ -205,19 +284,65 @@ test('quantile: linear interpolation between order statistics (NouSR src/run/mon
 })
 
 // A Monte Carlo block in the shape `cli.js run --random` writes (runs[].monte_carlo.per_seed, snake_case).
-const mcResult = { runs: [{ team: 'herta', stage: { cleared: true, clear_cycle: 11, cleared_at: 1192.6, waves: [{ wave: 1, cleared_at: 295.4, cycle: 3 }, { wave: 2, cleared_at: 1192.6, cycle: 11 }] },
-  monte_carlo: { seeds: 3, per_seed: [
-    { seed: 1, cleared: true, cleared_at: 1166.5, clear_cycle: 10, waves: [{ wave: 1, cleared_at: 330.1, cycle: 3 }, { wave: 2, cleared_at: 1166.5, cycle: 10 }] },
-    { seed: 2, cleared: true, cleared_at: 1257.5, clear_cycle: 12, waves: [{ wave: 1, cleared_at: 295.4, cycle: 3 }, { wave: 2, cleared_at: 1257.5, cycle: 12 }], points: 3740 },
-    { seed: 3, cleared: false, waves: [{ wave: 1, cleared_at: 379.3, cycle: 4 }, { wave: 2 }] },
-  ] } }] }
+const mcResult = {
+  runs: [
+    {
+      team: 'herta',
+      stage: {
+        cleared: true,
+        clear_cycle: 11,
+        cleared_at: 1192.6,
+        waves: [
+          { wave: 1, cleared_at: 295.4, cycle: 3 },
+          { wave: 2, cleared_at: 1192.6, cycle: 11 },
+        ],
+      },
+      monte_carlo: {
+        seeds: 3,
+        per_seed: [
+          {
+            seed: 1,
+            cleared: true,
+            cleared_at: 1166.5,
+            clear_cycle: 10,
+            waves: [
+              { wave: 1, cleared_at: 330.1, cycle: 3 },
+              { wave: 2, cleared_at: 1166.5, cycle: 10 },
+            ],
+          },
+          {
+            seed: 2,
+            cleared: true,
+            cleared_at: 1257.5,
+            clear_cycle: 12,
+            waves: [
+              { wave: 1, cleared_at: 295.4, cycle: 3 },
+              { wave: 2, cleared_at: 1257.5, cycle: 12 },
+            ],
+            points: 3740,
+          },
+          { seed: 3, cleared: false, waves: [{ wave: 1, cleared_at: 379.3, cycle: 4 }, { wave: 2 }] },
+        ],
+      },
+    },
+  ],
+}
 
 test('seedResults: each seed reads like the EV run (clear cycle, waves, points); a run without --random throws', () => {
   const a = { id: 'h', team: 'herta', quantity: { kind: 'clear_cycle' } }
   const seeds = seedResults(a, mcResult)
-  assert.deepEqual(seeds.map(s => s.seed), [1, 2, 3])
-  assert.deepEqual(seeds.map(s => readQuantity(a, s.result).value), [10, 12, null])
-  assert.deepEqual(seeds.map(s => readQuantity({ ...a, quantity: { kind: 'wave_cycle', wave: 1 } }, s.result).value), [3, 3, 4])
+  assert.deepEqual(
+    seeds.map(s => s.seed),
+    [1, 2, 3],
+  )
+  assert.deepEqual(
+    seeds.map(s => readQuantity(a, s.result).value),
+    [10, 12, null],
+  )
+  assert.deepEqual(
+    seeds.map(s => readQuantity({ ...a, quantity: { kind: 'wave_cycle', wave: 1 } }, s.result).value),
+    [3, 3, 4],
+  )
   assert.ok(Math.abs(readQuantity({ ...a, quantity: { kind: 'wave_av', wave: 2 } }, seeds[0].result).value - 836.4) < 1e-9) // 1166.5 - 330.1
   assert.equal(readQuantity({ ...a, quantity: { kind: 'points' } }, seeds[1].result).value, 3740)
   assert.throws(() => seedResults(a, { runs: [{ team: 'herta', stage: {} }] }), /no monte_carlo\.per_seed/)
@@ -238,7 +363,10 @@ test('spreadOf: mean / sd over the seeds with a value, percentiles over all (non
   assert.deepEqual(s.game, [{ value: 11, at_or_below: 0.6, at_or_above: 0.8, beyond: 0.4 }])
   // Phainon (game 11 and 10, EV 10): game 11 is above the EV -> beyond = at or above; game 10 = the EV -> the seeds equal to 10.
   const ph = spreadOf({ ...herta, observed: [11, 10] }, 10, [8, 8, 9, 10, 10, 10, 10, 11])
-  assert.deepEqual(ph.game.map(g => g.beyond), [1 / 8, 4 / 8])
+  assert.deepEqual(
+    ph.game.map(g => g.beyond),
+    [1 / 8, 4 / 8],
+  )
   // Game below the EV (Elation n2: game 2, EV 3): beyond = at or below; none of three seeds.
   assert.equal(spreadOf({ ...herta, observed: 2 }, 3, [3, 3, 3]).game[0].beyond, 0)
   // Relative unit (AS points): p5 / EV - 1. Seeds 3,740 x1 and 3,766 x3: p5 at x = 0.15 -> 3,740 + 0.15 x 26 = 3,743.9.
@@ -253,11 +381,17 @@ test('spreadOf: seeds that did not clear sit above every value; with no EV value
   assert.deepEqual([sc.ev, sc.none, sc.mean, sc.p5, sc.p95, sc.rel_to_ev.p5], [null, 3, 1, null, null, null])
   assert.equal(sc.game[0].beyond, 0.25) // at or below the game's 1
   assert.throws(() => spreadOf({ id: 'x', quantity: { kind: 'stat' }, observed: 1, unit: 'abs' }, 1, [1]), /no random-target spread/)
-  assert.match(spreadLine({ id: 's', quantity: { kind: 'clear_cycle' }, unit: 'abs' }, sc), /EV none .* 3\/4 without a value .* game 1: 25\.0% of seeds at or beyond it/)
+  assert.match(
+    spreadLine({ id: 's', quantity: { kind: 'clear_cycle' }, unit: 'abs' }, sc),
+    /EV none .* 3\/4 without a value .* game 1: 25\.0% of seeds at or beyond it/,
+  )
 })
 
 test('spreadStaleness: another NouSR commit, a dirty tree or an anchor without a spread is a warning', () => {
-  const anchors = [{ id: 'a', quantity: { kind: 'clear_cycle' } }, { id: 'b', quantity: { kind: 'stat' } }]
+  const anchors = [
+    { id: 'a', quantity: { kind: 'clear_cycle' } },
+    { id: 'b', quantity: { kind: 'stat' } },
+  ]
   const stored = { nousr: { commit: 'd6f7f13f', dirty: false }, anchors: [{ id: 'a' }] }
   assert.deepEqual(spreadStaleness(stored, 'd6f7f13f', anchors), [], 'stat anchors have no spread')
   assert.match(spreadStaleness(stored, 'abcdef12', anchors).join(), /made on NouSR d6f7f13, tools\/nousr is at abcdef1/)

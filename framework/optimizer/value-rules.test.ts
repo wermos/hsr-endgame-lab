@@ -1,9 +1,56 @@
 // node --test value-rules.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { attemptMatches, AV_PER_CYCLE, chanceChange, chanceDeltas, chanceFallback, chancePairing, expectedBankedCycles, gainPaired, gainPasses, parseBankedResult } from './value-rules.ts'
+import {
+  attemptMatches,
+  AV_PER_CYCLE,
+  chanceChange,
+  chanceDeltas,
+  chanceFallback,
+  chancePairing,
+  expectedBankedCycles,
+  gainPaired,
+  gainPasses,
+  parseBankedResult,
+} from './value-rules.ts'
 import { cannotReach, interimVerdict, LOOK_Z, looksOf } from './value-rules.ts'
-import { adoptSetting, beatsDefault, bestPerMode, chancePreferred, chanceScore, chanceSearchApplies, newcombe, chanceToBeat, clearByCycle, clearShare, expectedBanked, median, wilson, withAttempts, bestSettingIndex, countedUnits, evenScales, levellingGain, minDetectable, nodeJitter, parseSettingLabel, passes, pricedBonus, relabelSet, relicUnits, runOverrides, sampleStats, setCounts, setTier, significantGain, tierLabel, tiersLost, tiersLostMany, topSettings, type ScoredPlacement } from './value-rules.ts'
+import {
+  adoptSetting,
+  beatsDefault,
+  bestPerMode,
+  chancePreferred,
+  chanceScore,
+  chanceSearchApplies,
+  newcombe,
+  chanceToBeat,
+  clearByCycle,
+  clearShare,
+  expectedBanked,
+  median,
+  wilson,
+  withAttempts,
+  bestSettingIndex,
+  countedUnits,
+  evenScales,
+  levellingGain,
+  minDetectable,
+  nodeJitter,
+  parseSettingLabel,
+  passes,
+  pricedBonus,
+  relabelSet,
+  relicUnits,
+  runOverrides,
+  sampleStats,
+  setCounts,
+  setTier,
+  significantGain,
+  tierLabel,
+  tiersLost,
+  tiersLostMany,
+  topSettings,
+  type ScoredPlacement,
+} from './value-rules.ts'
 
 // MoC roster of ~1,930 AV (runs/upgrade-2026-12-06.json rosterBase, scale 1): 1% = 19.3 AV.
 const BASE = [1930, 1860, 1945, 2064, 2028]
@@ -57,7 +104,7 @@ test('adaptive scales: node jitter from the residual of a straight-line fit, det
   // Least-squares slope 1,579.5 AV per unit scale; residual sd with n - 2 = 3 degrees of freedom: 42.368 AV (checked by hand in Python).
   assert.ok(Math.abs(j - 42.36786) < 1e-4, `jitter ${j}`)
   assert.ok(Number.isNaN(nodeJitter([1, 0.96], [1, 2])))
-  assert.ok(Math.abs(minDetectable(10, 5) - 2 * Math.SQRT2 * 10 / Math.sqrt(5)) < 1e-12)
+  assert.ok(Math.abs(minDetectable(10, 5) - (2 * Math.SQRT2 * 10) / Math.sqrt(5)) < 1e-12)
   assert.ok(minDetectable(10, 9) < minDetectable(10, 5)) // more scales: smaller detectable gain
   assert.deepEqual(evenScales(0.96, 1.04, 9), [0.96, 0.97, 0.98, 0.99, 1, 1.01, 1.02, 1.03, 1.04])
   assert.deepEqual(evenScales(0.96, 1.04, 5), [0.96, 0.98, 1, 1.02, 1.04])
@@ -93,8 +140,14 @@ test('levelling gain: worth it when levelling adds a robust >= 1% over the relic
 })
 
 test('levelling gain counts each mode separately and is worth it if any mode passes', () => {
-  const now: ScoredPlacement[] = [{ m: 0, deltas: [50, 50, 50, 50, 50], units: 0.5 }, { m: 1, deltas: [0, 0, 0, 0, 0], units: 0 }]
-  const at15: ScoredPlacement[] = [{ m: 0, deltas: [50, 50, 50, 50, 50], units: 0.5 }, { m: 1, deltas: [3000, 3000, 3000, 3000, 3000], units: 0.6 }]
+  const now: ScoredPlacement[] = [
+    { m: 0, deltas: [50, 50, 50, 50, 50], units: 0.5 },
+    { m: 1, deltas: [0, 0, 0, 0, 0], units: 0 },
+  ]
+  const at15: ScoredPlacement[] = [
+    { m: 0, deltas: [50, 50, 50, 50, 50], units: 0.5 },
+    { m: 1, deltas: [3000, 3000, 3000, 3000, 3000], units: 0.6 },
+  ]
   const pf = [100000, 100000, 100000, 100000, 100000]
   const g = levellingGain(bestPerMode(at15, 2, false), bestPerMode(now, 2, false), [BASE, pf], 0.01)
   assert.equal(g.worth, true) // PF: +3% at every scale
@@ -110,7 +163,10 @@ test('SPD-lowering placements are left out of the best unless allowed (CLAUDE.md
   assert.equal(bestPerMode(all, 1, false)[0]!.units, 0.2)
   assert.equal(bestPerMode(all, 1, true)[0]!.units, 3)
   assert.equal(relicUnits(bestPerMode(all, 1, false)), 0.2)
-  assert.equal(bestPerMode([all[0]], 2, false).every(x => x === undefined), true)
+  assert.equal(
+    bestPerMode([all[0]], 2, false).every(x => x === undefined),
+    true,
+  )
 })
 
 test('set tiers: 4-piece -> 2-piece and 2-piece -> none when one piece leaves; planar 2 -> 0; 3 of a set loses nothing', () => {
@@ -125,19 +181,72 @@ test('set tiers: 4-piece -> 2-piece and 2-piece -> none when one piece leaves; p
   assert.deepEqual(tiersLost(['Lushaka', 'Lushaka'], 1, 'Giant Tree', true), [{ set: 'Lushaka', from: 1, to: 0 }])
   assert.equal(tierLabel({ from: 1, to: 0 }, true), '2->0')
   // Several pieces at once (a set relabel, setceiling.ts): the whole 4-piece moved to another set loses it; 4 -> 2+2 keeps a 2-piece.
-  assert.deepEqual(tiersLostMany([sac, sac, sac, sac], new Map([[0, 'X'], [1, 'X'], [2, 'X'], [3, 'X']]), false), [{ set: sac, from: 2, to: 0 }])
-  assert.deepEqual(tiersLostMany([sac, sac, sac, sac], new Map([[2, 'X'], [3, 'X']]), false), [{ set: sac, from: 2, to: 1 }])
-  assert.deepEqual(tiersLostMany(['A', 'A', 'B', 'B'], new Map([[0, 'B'], [1, 'B']]), false), [{ set: 'A', from: 1, to: 0 }])
-  assert.deepEqual(tiersLostMany(['P', 'Q'], new Map([[0, 'R'], [1, 'R']]), true), [])
+  assert.deepEqual(
+    tiersLostMany(
+      [sac, sac, sac, sac],
+      new Map([
+        [0, 'X'],
+        [1, 'X'],
+        [2, 'X'],
+        [3, 'X'],
+      ]),
+      false,
+    ),
+    [{ set: sac, from: 2, to: 0 }],
+  )
+  assert.deepEqual(
+    tiersLostMany(
+      [sac, sac, sac, sac],
+      new Map([
+        [2, 'X'],
+        [3, 'X'],
+      ]),
+      false,
+    ),
+    [{ set: sac, from: 2, to: 1 }],
+  )
+  assert.deepEqual(
+    tiersLostMany(
+      ['A', 'A', 'B', 'B'],
+      new Map([
+        [0, 'B'],
+        [1, 'B'],
+      ]),
+      false,
+    ),
+    [{ set: 'A', from: 1, to: 0 }],
+  )
+  assert.deepEqual(
+    tiersLostMany(
+      ['P', 'Q'],
+      new Map([
+        [0, 'R'],
+        [1, 'R'],
+      ]),
+      true,
+    ),
+    [],
+  )
   assert.deepEqual(tiersLostMany(['P', 'P'], new Map([[0, 'R']]), true), tiersLost(['P', 'P'], 0, 'R', true))
   assert.equal(setTier(4, false), 2)
   assert.equal(setTier(2, true), 1)
   assert.equal(setTier(1, true), 0)
 })
 
-test('the measuring clone: relabelling one piece changes only its set (stats identical) and drops the member\'s tier', () => {
-  const piece = { set_id: '119', name: "Sacerdos' Relived Ordeal", slot: 'Head', rarity: 5, level: 15, mainstat: 'HP', _uid: '13450',
-    substats: [{ key: 'ATK_', value: 8.2, count: 2, step: 1 }, { key: 'CRIT Rate_', value: 5.8, count: 2, step: 0 }] }
+test("the measuring clone: relabelling one piece changes only its set (stats identical) and drops the member's tier", () => {
+  const piece = {
+    set_id: '119',
+    name: "Sacerdos' Relived Ordeal",
+    slot: 'Head',
+    rarity: 5,
+    level: 15,
+    mainstat: 'HP',
+    _uid: '13450',
+    substats: [
+      { key: 'ATK_', value: 8.2, count: 2, step: 1 },
+      { key: 'CRIT Rate_', value: 5.8, count: 2, step: 0 },
+    ],
+  }
   const clone = relabelSet(piece, '101', 'Passerby of Wandering Cloud', 'setx:0:0/sparkle:Sacerdos')
   const { set_id: _a, name: _b, _uid: _c, ...stats } = piece
   const { set_id: a2, name: b2, _uid: c2, ...stats2 } = clone
@@ -165,28 +274,68 @@ test('set-bonus pricing: a loss from breaking is always charged, a gain from bre
   assert.equal(pricedBonus([], -0.5), 0)
 })
 
-test('node settings (ledger 66): labels parse, the run\'s setting is kept first, the best by mean wins', () => {
-  assert.deepEqual(parseSettingLabel('Euphoria + pearl.technique_target=sw'), { stageBuff: 'Euphoria', kitOptions: { pearl: { technique_target: 'sw' } } })
+test("node settings (ledger 66): labels parse, the run's setting is kept first, the best by mean wins", () => {
+  assert.deepEqual(parseSettingLabel('Euphoria + pearl.technique_target=sw'), {
+    stageBuff: 'Euphoria',
+    kitOptions: { pearl: { technique_target: 'sw' } },
+  })
   assert.deepEqual(parseSettingLabel("Demon City's Collapse"), { stageBuff: "Demon City's Collapse" })
-  assert.deepEqual(parseSettingLabel('the_herta.aim=boss + dhpt.technique_bondmate=anaxa'), { kitOptions: { the_herta: { aim: 'boss' }, dhpt: { technique_bondmate: 'anaxa' } } })
+  assert.deepEqual(parseSettingLabel('the_herta.aim=boss + dhpt.technique_bondmate=anaxa'), {
+    kitOptions: { the_herta: { aim: 'boss' }, dhpt: { technique_bondmate: 'anaxa' } },
+  })
   assert.deepEqual(parseSettingLabel(''), {})
   assert.throws(() => parseSettingLabel('Euphoria + Delirium'))
   // Policy variants (policy-variants.ts): the label part policy=<name>, in any position; base is a name like any other.
   assert.deepEqual(parseSettingLabel('policy=j1'), { policy: 'j1' })
-  assert.deepEqual(parseSettingLabel('Euphoria + the_herta.aim=boss + policy=sp_reserve'), { stageBuff: 'Euphoria', kitOptions: { the_herta: { aim: 'boss' } }, policy: 'sp_reserve' })
-  assert.deepEqual(parseSettingLabel('policy=base + dhpt.technique_bondmate=anaxa'), { kitOptions: { dhpt: { technique_bondmate: 'anaxa' } }, policy: 'base' })
+  assert.deepEqual(parseSettingLabel('Euphoria + the_herta.aim=boss + policy=sp_reserve'), {
+    stageBuff: 'Euphoria',
+    kitOptions: { the_herta: { aim: 'boss' } },
+    policy: 'sp_reserve',
+  })
+  assert.deepEqual(parseSettingLabel('policy=base + dhpt.technique_bondmate=anaxa'), {
+    kitOptions: { dhpt: { technique_bondmate: 'anaxa' } },
+    policy: 'base',
+  })
   assert.throws(() => parseSettingLabel('policy=j1 + policy=base'), /two policy/)
   // Player picks (player-picks.ts, job nemesis-pick): `<pick id>=<member key>`.
-  assert.deepEqual(parseSettingLabel('dhpt.technique_bondmate=sunday + nemesis=bronya'), { kitOptions: { dhpt: { technique_bondmate: 'sunday' } }, picks: { nemesis: 'bronya' } })
+  assert.deepEqual(parseSettingLabel('dhpt.technique_bondmate=sunday + nemesis=bronya'), {
+    kitOptions: { dhpt: { technique_bondmate: 'sunday' } },
+    picks: { nemesis: 'bronya' },
+  })
   assert.deepEqual(parseSettingLabel('policy=base + nemesis=phainon'), { policy: 'base', picks: { nemesis: 'phainon' } })
   // PF 2028 node 1, current builds, uncapped points at enemy HP x1 (ledger 66): Euphoria + YG is the best, not the run's Euphoria + SW.
-  const rows = [{ label: 'E+sw', score: 44902 }, { label: 'E+yg', score: 47469 }, { label: 'D+sw', score: 46379 }, { label: 'R+sp', score: 40287 }, { label: 'x', score: NaN }]
+  const rows = [
+    { label: 'E+sw', score: 44902 },
+    { label: 'E+yg', score: 47469 },
+    { label: 'D+sw', score: 46379 },
+    { label: 'R+sp', score: 40287 },
+    { label: 'x', score: NaN },
+  ]
   assert.deepEqual(topSettings(rows, 'E+sw', 3), ['E+sw', 'E+yg', 'D+sw'])
   assert.deepEqual(topSettings(rows, 'E+sw', 1), ['E+sw'])
   assert.deepEqual(topSettings([], '', 3), [''])
-  assert.equal(bestSettingIndex([[1, 2], [3, 0], [2, 2]]), 2) // means 1.5 / 1.5 / 2
-  assert.equal(bestSettingIndex([[1, 1], [1, 1]]), 0) // a tie keeps the run's own
-  assert.equal(bestSettingIndex([[1, 1], [9, NaN]]), 0) // a candidate missing a scale cannot win
+  assert.equal(
+    bestSettingIndex([
+      [1, 2],
+      [3, 0],
+      [2, 2],
+    ]),
+    2,
+  ) // means 1.5 / 1.5 / 2
+  assert.equal(
+    bestSettingIndex([
+      [1, 1],
+      [1, 1],
+    ]),
+    0,
+  ) // a tie keeps the run's own
+  assert.equal(
+    bestSettingIndex([
+      [1, 1],
+      [9, NaN],
+    ]),
+    0,
+  ) // a candidate missing a scale cannot win
   assert.equal(bestSettingIndex([[-400.9], [-379.2]]), 1) // MoC-style values (minus AV): less AV wins
 })
 
@@ -203,8 +352,15 @@ test('adoptSetting: the default kept unless the pick passes against it', () => {
 
 // Review PV-6: --upgrade / --recon / --farm re-read a run's scenario options (Robin at E2 in a robinE2 run).
 test('runOverrides: stage cycles, targeting and eidolons from provenance.options; unhonoured options refused', () => {
-  assert.deepEqual(runOverrides({ 'stage-cycles': 30, eidolon: 'robin=2', targeting: null, 'hp-scale': null, candidates: null }, 30), { cycles: 30, eidolons: { robin: 2 } })
-  assert.deepEqual(runOverrides({ 'stage-cycles': 12, targeting: 'lowest-hp', eidolon: 'robin=2, sparkle=1' }, 30), { cycles: 12, targeting: 'lowest-hp', eidolons: { robin: 2, sparkle: 1 } })
+  assert.deepEqual(runOverrides({ 'stage-cycles': 30, eidolon: 'robin=2', targeting: null, 'hp-scale': null, candidates: null }, 30), {
+    cycles: 30,
+    eidolons: { robin: 2 },
+  })
+  assert.deepEqual(runOverrides({ 'stage-cycles': 12, targeting: 'lowest-hp', eidolon: 'robin=2, sparkle=1' }, 30), {
+    cycles: 12,
+    targeting: 'lowest-hp',
+    eidolons: { robin: 2, sparkle: 1 },
+  })
   assert.deepEqual(runOverrides(undefined, 5), { cycles: 5 }) // an old run without provenance: the mode's default
   assert.deepEqual(runOverrides({ 'hp-scale': 1 }, 21), { cycles: 21 })
   assert.throws(() => runOverrides({ 'hp-scale': 1.02 }, 30), /hp-scale/)
@@ -215,12 +371,13 @@ test('runOverrides: stage cycles, targeting and eidolons from provenance.options
 })
 
 // Setting choice by chance (user 2026-12-10; setting-choice-design-2026-12.md, V2).
-const seedsOf = (cycles: Array<number | undefined>) => cycles.map(c => (c === undefined ? { cleared: false, downed: 0 } : { cleared: true, cycle: c, downed: 0 }))
+const seedsOf = (cycles: Array<number | undefined>) =>
+  cycles.map(c => (c === undefined ? { cleared: false, downed: 0 } : { cleared: true, cycle: c, downed: 0 }))
 
 test('wilson: the 95% interval of the Node 1 measurement (17 of 200 = 8.5%: 5.4-13.2%) and the edges', () => {
   const w = wilson(17, 200)
   assert.ok(Math.abs(w.low - 0.0538) < 5e-4, String(w.low))
-  assert.ok(Math.abs(w.high - 0.1320) < 5e-4, String(w.high))
+  assert.ok(Math.abs(w.high - 0.132) < 5e-4, String(w.high))
   // 0 of 10: [0, 27.8%]; 10 of 10: [72.2%, 1].
   assert.equal(wilson(0, 10).low, 0)
   assert.ok(Math.abs(wilson(0, 10).high - 0.2775) < 5e-4)
@@ -255,7 +412,14 @@ test('chanceToBeat and chancePreferred: P46-like 17 / 200 fails p_min 0.2, 160 /
   const high = chanceToBeat(seedsOf([...Array(160).fill(1), ...Array(40).fill(2)]), ref, 0.01)
   assert.equal(high.k, 160)
   assert.equal(chancePreferred(high, none, 0.2).preferred, true)
-  const err = chanceToBeat([{ cleared: true, cycle: 1, downed: 0, error: 'boom' }, { cleared: true, cycle: 1, downed: 0 }], ref, 0.01)
+  const err = chanceToBeat(
+    [
+      { cleared: true, cycle: 1, downed: 0, error: 'boom' },
+      { cleared: true, cycle: 1, downed: 0 },
+    ],
+    ref,
+    0.01,
+  )
   assert.deepEqual([err.k, err.errors], [1, 1])
   assert.throws(() => chanceToBeat([], ref, 0.01), /no seeds/)
 })
@@ -277,7 +441,10 @@ test('withAttempts and expectedBanked: P_3 at p = 0.8 is 99.2%; 0 cycles won, 1 
 
 test('clearByCycle: cumulative per game cycle; median of finite values', () => {
   // NouSR cycles 1, 1, 2, none: game 0, 0, 1 -> P(<= 0) = 2/4, P(<= 1) = 3/4.
-  assert.deepEqual(clearByCycle(seedsOf([1, 1, 2, undefined])), [{ cycles: 0, p: 0.5 }, { cycles: 1, p: 0.75 }])
+  assert.deepEqual(clearByCycle(seedsOf([1, 1, 2, undefined])), [
+    { cycles: 0, p: 0.5 },
+    { cycles: 1, p: 0.75 },
+  ])
   assert.deepEqual(clearByCycle(seedsOf([undefined])), [])
   assert.equal(median([3, 1, 2]), 2)
   assert.equal(median([4, 1, NaN, 2, 3]), 2.5)
@@ -356,7 +523,13 @@ test('chance score: seeds + 1 while the EV clear holds, 0 once it is lost', () =
 
 test('--banked-result: node=game Cycles Used, comma-separated; anything else refused', () => {
   assert.deepEqual([...parseBankedResult('1=0')], [[1, 0]])
-  assert.deepEqual([...parseBankedResult('1=0, 3=10')], [[1, 0], [3, 10]])
+  assert.deepEqual(
+    [...parseBankedResult('1=0, 3=10')],
+    [
+      [1, 0],
+      [3, 10],
+    ],
+  )
   assert.equal(parseBankedResult(undefined).size, 0)
   assert.equal(parseBankedResult('').size, 0)
   for (const bad of ['1', '0=1', '1=-1', '1=a', '1=0,1=2', '1=0.5']) assert.throws(() => parseBankedResult(bad), /--banked-result/, bad)
@@ -418,15 +591,24 @@ test('chance price samples: their mean is 100 AV x gap x the change in P_R, exac
   // P_3(0.1) = 1 - 0.9^3 = 0.271, P_3(0.3) = 1 - 0.7^3 = 0.657: +0.386 -> 38.6 AV (0.386 cycles) with gap 1.
   // Secant slope 0.386 / 0.2 = 1.93: each newly matching seed is worth 193 AV.
   const d = chanceDeltas(X0, X1, 3, 1)
-  assert.deepEqual(d.map(x => Math.round(x * 1e9) / 1e9), [0, 193, 193, 0, 0, 0, 0, 0, 0, 0])
+  assert.deepEqual(
+    d.map(x => Math.round(x * 1e9) / 1e9),
+    [0, 193, 193, 0, 0, 0, 0, 0, 0, 0],
+  )
   assert.ok(Math.abs(d.reduce((t, x) => t + x, 0) / d.length - AV_PER_CYCLE * 0.386) < 1e-9)
   // Gap 3 cycles (fallback banked + 3): three times the price.
   assert.ok(Math.abs(chanceDeltas(X0, X1, 3, 3)[1] - 579) < 1e-9)
   // R = 1: P_1 = p, slope 1: each newly matching seed is worth 100 AV (mean 20 AV = 0.2 cycles: the chance rose by 0.2).
-  assert.deepEqual(chanceDeltas(X0, X1, 1, 1).map(x => Math.round(x * 1e9) / 1e9), [0, 100, 100, 0, 0, 0, 0, 0, 0, 0])
+  assert.deepEqual(
+    chanceDeltas(X0, X1, 1, 1).map(x => Math.round(x * 1e9) / 1e9),
+    [0, 100, 100, 0, 0, 0, 0, 0, 0, 0],
+  )
   // Same p (one seed gained, one lost): the derivative 3 x 0.9^2 = 2.43 -> +-243 AV, mean 0.
   const swap = [false, true, false, false, false, false, false, false, false, false]
-  assert.deepEqual(chanceDeltas(X0, swap, 3, 1).map(x => Math.round(x * 1e9) / 1e9), [-243, 243, 0, 0, 0, 0, 0, 0, 0, 0])
+  assert.deepEqual(
+    chanceDeltas(X0, swap, 3, 1).map(x => Math.round(x * 1e9) / 1e9),
+    [-243, 243, 0, 0, 0, 0, 0, 0, 0, 0],
+  )
   assert.deepEqual(chanceDeltas(X0, X0, 3, 1), Array(10).fill(0))
   assert.throws(() => chanceDeltas(X0, X1, 3, 0), /positive/)
 })
@@ -454,12 +636,27 @@ test('gains compare paired per HP scale, paired per seed on one chance node, unp
   assert.equal(gainPasses(c30, { deltas: [5, 5, 5, 5, 5] }, SC, 0.01), true)
   assert.equal(gainPasses(c30, { deltas: [5, 5, 5, 5, 5] }, SC, 0.03), false) // +2% < 3%
   // Unpaired noise: [0, 100, 0, 100] has mean 50, SE 28.87; vs a zero scale vector: 2 x SE = 57.7 > 50 -> not a gain.
-  assert.equal(gainPasses({ deltas: [0, 100, 0, 100], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 0, 0, 0, 0] }, SC, 0.01), false)
+  assert.equal(
+    gainPasses({ deltas: [0, 100, 0, 100], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 0, 0, 0, 0] }, SC, 0.01),
+    false,
+  )
   // The other side's noise counts too: chance [150 x 4] (SE 0) vs scales [0, 200, 0, 200, 100] (mean 100, sd 100, SE 44.7) on a
   // 5,000 roster: +50, SE 44.7 (quadrature), 2 x SE = 89.4 > 50 -> not a gain (its rel +13% would pass).
   const big = [5000, 5000, 5000, 5000, 5000]
-  assert.equal(gainPasses({ deltas: [150, 150, 150, 150], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 200, 0, 200, 100] }, big, 0.01), false)
-  assert.equal(gainPasses({ deltas: [150, 150, 150, 150], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 200, 0, 200, 100] }, big, 0.01, 1), true) // k = 1: 44.7 < 50
+  assert.equal(
+    gainPasses({ deltas: [150, 150, 150, 150], pairing: ch, base: [1000, 1000, 1000, 1000] }, { deltas: [0, 200, 0, 200, 100] }, big, 0.01),
+    false,
+  )
+  assert.equal(
+    gainPasses(
+      { deltas: [150, 150, 150, 150], pairing: ch, base: [1000, 1000, 1000, 1000] },
+      { deltas: [0, 200, 0, 200, 100] },
+      big,
+      0.01,
+      1,
+    ),
+    true,
+  ) // k = 1: 44.7 < 50
   // Paired per seed against no change: [100 x 4] is a gain of 10% (SE 0).
   assert.equal(gainPasses({ deltas: [100, 100, 100, 100], pairing: ch, base: [1000, 1000, 1000, 1000] }, undefined, SC, 0.01), true)
   // Same pairing on both sides cancels exactly (CRN): a placement equal to the reference gains nothing.
@@ -467,7 +664,8 @@ test('gains compare paired per HP scale, paired per seed on one chance node, unp
 })
 
 test('levelling gain with a chance-priced best placement: per seed against the as-is relic on the same node, unpaired against another node', () => {
-  const ch = chancePairing(0, 1, 4), base = [1000, 1000, 1000, 1000]
+  const ch = chancePairing(0, 1, 4),
+    base = [1000, 1000, 1000, 1000]
   const at15: ScoredPlacement[] = [{ m: 0, deltas: [200, 200, 200, 200], units: 1, worth: true, pairing: ch, base }]
   const nowSame: ScoredPlacement[] = [{ m: 0, deltas: [200, 200, 0, 200], units: 0.75, worth: true, pairing: ch, base }]
   const g = levellingGain(at15, nowSame, [BASE], 0.01)
@@ -481,7 +679,7 @@ test('levelling gain with a chance-priced best placement: per seed against the a
   assert.equal(g2.worth, true)
 })
 
-test('early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones, the last look is today\'s rule', () => {
+test("early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones, the last look is today's rule", () => {
   assert.equal(LOOK_Z, 3)
   assert.deepEqual(looksOf(200), [50, 100, 150, 200])
   assert.deepEqual(looksOf(100), [25, 50, 75, 100])
@@ -509,10 +707,20 @@ test('early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones,
   assert.equal(interimVerdict({ k: 12, n: 50 }, undefined, 0.2), undefined)
   assert.equal(interimVerdict({ k: 1, n: 100 }, undefined, 0.2), 'fail')
   // At z = 1.96 the interim rule is chancePreferred's own (stricter z: never a pass chancePreferred would not give).
-  for (const [k, n, kd, nd] of [[45, 50, 22, 50], [17, 50, 5, 50], [35, 100, 8, 100], [70, 200, 16, 200], [58, 200, 47, 200]]) {
+  for (const [k, n, kd, nd] of [
+    [45, 50, 22, 50],
+    [17, 50, 5, 50],
+    [35, 100, 8, 100],
+    [70, 200, 16, 200],
+    [58, 200, 47, 200],
+  ]) {
     const w = wilson(k, n)
-    assert.equal(interimVerdict({ k, n }, { k: kd, n: nd }, 0.2, 1.96) === 'pass', chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred)
-    if (interimVerdict({ k, n }, { k: kd, n: nd }, 0.2) === 'pass') assert.ok(chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred)
+    assert.equal(
+      interimVerdict({ k, n }, { k: kd, n: nd }, 0.2, 1.96) === 'pass',
+      chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred,
+    )
+    if (interimVerdict({ k, n }, { k: kd, n: nd }, 0.2) === 'pass')
+      assert.ok(chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred)
   }
 })
 
@@ -528,5 +736,10 @@ test('chance search early stop: a build is dropped only when even its upper-boun
   // The last look never drops (n = total: today's full score decides).
   assert.equal(cannotReach(0, 100, 100, 50), false)
   // A dropped build's score so far (k + 1) is at most the bar, so the search (score > bar) never takes it.
-  for (const [k, n, bar] of [[0, 75, 4], [1, 25, 27], [3, 50, 60]]) if (cannotReach(k, n, 100, bar)) assert.ok(k + 1 <= bar)
+  for (const [k, n, bar] of [
+    [0, 75, 4],
+    [1, 25, 27],
+    [3, 50, 60],
+  ])
+    if (cannotReach(k, n, 100, bar)) assert.ok(k + 1 <= bar)
 })

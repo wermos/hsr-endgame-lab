@@ -10,10 +10,18 @@
 
 import type { Build } from './search'
 
-export interface Revert { key: string, slot: string, from: string, to: string }
+export interface Revert {
+  key: string
+  slot: string
+  from: string
+  to: string
+}
 
 /** One revert option: the slots it puts back and the build it gives. */
-export interface RevertOption { reverts: Revert[], build: Build }
+export interface RevertOption {
+  reverts: Revert[]
+  build: Build
+}
 
 /**
  * The options, the whole revert first: every moved slot back on the account's piece at once (only when two or more slots moved and
@@ -23,8 +31,11 @@ export interface RevertOption { reverts: Revert[], build: Build }
  */
 export function revertOptions(build: Build, original: Build, keys: string[], exclude: Set<string> = new Set()): RevertOption[] {
   const worn = new Set(keys.flatMap(k => Object.values(build[k] ?? {})))
-  const moved: Revert[] = keys.flatMap(key => Object.entries(original[key] ?? {})
-    .filter(([slot, to]) => build[key]?.[slot] !== to).map(([slot, to]) => ({ key, slot, from: build[key]?.[slot] ?? '', to })))
+  const moved: Revert[] = keys.flatMap(key =>
+    Object.entries(original[key] ?? {})
+      .filter(([slot, to]) => build[key]?.[slot] !== to)
+      .map(([slot, to]) => ({ key, slot, from: build[key]?.[slot] ?? '', to })),
+  )
   const out: RevertOption[] = []
   if (moved.length >= 2 && moved.every(r => !exclude.has(r.to))) {
     const b: Build = Object.fromEntries(keys.map(k => [k, { ...build[k] }]))
@@ -41,8 +52,13 @@ export function revertOptions(build: Build, original: Build, keys: string[], exc
 }
 
 /** Greedy revert: each round scores every option in one batch and keeps the best one whose score is >= the current one. */
-export async function revertWhileNotWorse(start: Build, original: Build, keys: string[], exclude: Set<string>,
-  score: (builds: Build[]) => Promise<number[]>): Promise<{ build: Build, score: number, reverted: Revert[], evaluations: number }> {
+export async function revertWhileNotWorse(
+  start: Build,
+  original: Build,
+  keys: string[],
+  exclude: Set<string>,
+  score: (builds: Build[]) => Promise<number[]>,
+): Promise<{ build: Build; score: number; reverted: Revert[]; evaluations: number }> {
   let build = start
   let [cur] = await score([start])
   let evaluations = 1

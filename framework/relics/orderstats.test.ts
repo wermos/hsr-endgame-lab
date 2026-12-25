@@ -3,7 +3,13 @@ import assert from 'node:assert/strict'
 import { expectedMaxOfK, expectedSlotGain } from './orderstats.ts'
 
 function rng(seed: number) {
-  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+  return () => {
+    seed |= 0
+    seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
 }
 
 test('max of k over a two-point distribution is exact', () => {
@@ -18,7 +24,11 @@ test('max of k matches brute force resampling from the same samples', () => {
   for (const k of [1, 3, 10]) {
     let acc = 0
     const T = 200000
-    for (let t = 0; t < T; t++) { let m = 0; for (let j = 0; j < k; j++) m = Math.max(m, s[Math.floor(r() * s.length)]); acc += m }
+    for (let t = 0; t < T; t++) {
+      let m = 0
+      for (let j = 0; j < k; j++) m = Math.max(m, s[Math.floor(r() * s.length)])
+      acc += m
+    }
     assert.ok(Math.abs(acc / T - expectedMaxOfK(s, k)) < 2e-3 * Math.max(1e-3, expectedMaxOfK(s, k)) + 2e-5, `k=${k}`)
   }
 })

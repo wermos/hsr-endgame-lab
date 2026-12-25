@@ -4,9 +4,17 @@
  */
 
 /** What splitSeeds reads of a task (sim.ts `SimTask`). */
-export interface SeedTask { id: number, monteCarlo?: { seeds: number, baseSeed: number }, seedsOnly?: true }
+export interface SeedTask {
+  id: number
+  monteCarlo?: { seeds: number; baseSeed: number }
+  seedsOnly?: true
+}
 /** What mergeSeeds reads of a part's result (sim.ts `SimOut`; `monteCarlo` = one entry per seed, in seed order). */
-export interface SeedOut { id: number, error?: string, monteCarlo?: unknown[] }
+export interface SeedOut {
+  id: number
+  error?: string
+  monteCarlo?: unknown[]
+}
 
 /** At least this many seeds per part (`partCount`): each part builds its own battle setup (~60 ms). */
 export const MC_PART_MIN = 5
@@ -33,7 +41,9 @@ export function partCount(seeds: number, tasks: number, free: number): number {
 export function splitSeeds<T extends SeedTask>(task: T, parts: number): T[] {
   const mc = task.monteCarlo
   if (!mc || task.seedsOnly || !(Number.isInteger(mc.seeds) && Number.isInteger(parts) && parts > 1 && mc.seeds >= parts)) return [task]
-  const n = parts, size = Math.floor(mc.seeds / n), extra = mc.seeds % n
+  const n = parts,
+    size = Math.floor(mc.seeds / n),
+    extra = mc.seeds % n
   const out: T[] = []
   let from = 0
   for (let p = 0; p < n; p++) {

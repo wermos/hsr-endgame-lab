@@ -4,19 +4,85 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  AS_NODE_BARS, AS_SPREADS, asNodeBar, hull, PF_ANCHORS, PF_PRICE_BAR, roundOut, spreadInBarUnits,
-  barWidth, bestPerRoster, cycleEndAV, cycleGap, cycleSegments, errorBar, gameCycles, keepScore, keepWithin, mergeBuilds, MOC_ANCHORS, nodeChanges, pruneRuns, waveClearsOf, OVER_TARGET, PENALTY, rankAssignments,
-  rankBy, remainingShare, plainAvCost, mocScoreOf, uncappedPoints, expectedPoints, pfPoints, pfScoreOf, rosterRange, rosterTotals, SCORE_STARWARD, scoreSteps, scoreTotals, stageCost, STARWARD, verdict, type NodeChange, type NodeResult, type StageOutcome,
+  AS_NODE_BARS,
+  AS_SPREADS,
+  asNodeBar,
+  hull,
+  PF_ANCHORS,
+  PF_PRICE_BAR,
+  roundOut,
+  spreadInBarUnits,
+  barWidth,
+  bestPerRoster,
+  cycleEndAV,
+  cycleGap,
+  cycleSegments,
+  errorBar,
+  gameCycles,
+  keepScore,
+  keepWithin,
+  mergeBuilds,
+  MOC_ANCHORS,
+  nodeChanges,
+  pruneRuns,
+  waveClearsOf,
+  OVER_TARGET,
+  PENALTY,
+  rankAssignments,
+  rankBy,
+  remainingShare,
+  plainAvCost,
+  mocScoreOf,
+  uncappedPoints,
+  expectedPoints,
+  pfPoints,
+  pfScoreOf,
+  rosterRange,
+  rosterTotals,
+  SCORE_STARWARD,
+  scoreSteps,
+  scoreTotals,
+  stageCost,
+  STARWARD,
+  verdict,
+  type NodeChange,
+  type NodeResult,
+  type StageOutcome,
 } from './objective.ts'
 
 const cleared = (at: number, extra: Partial<StageOutcome> = {}): StageOutcome => ({
-  cleared: true, clearedAt: at, cycle: at <= 150 ? 1 : Math.ceil((at - 150) / 100) + 1, withinLimit: true, overkill: 0,
-  waves: 2, wavesCleared: 2, waveHp: [{ left: 0, max: 1000 }, { left: 0, max: 1000 }], downed: 0, ...extra,
+  cleared: true,
+  clearedAt: at,
+  cycle: at <= 150 ? 1 : Math.ceil((at - 150) / 100) + 1,
+  withinLimit: true,
+  overkill: 0,
+  waves: 2,
+  wavesCleared: 2,
+  waveHp: [
+    { left: 0, max: 1000 },
+    { left: 0, max: 1000 },
+  ],
+  downed: 0,
+  ...extra,
 })
 const notCleared = (wavesCleared: number, leftInWave: number, extra: Partial<StageOutcome> = {}): StageOutcome => ({
-  cleared: false, withinLimit: false, overkill: 0, waves: 2, wavesCleared,
-  waveHp: wavesCleared === 0 ? [{ left: leftInWave, max: 1000 }, { left: 0, max: 0 }] : [{ left: 0, max: 1000 }, { left: leftInWave, max: 1000 }],
-  downed: 0, ...extra,
+  cleared: false,
+  withinLimit: false,
+  overkill: 0,
+  waves: 2,
+  wavesCleared,
+  waveHp:
+    wavesCleared === 0
+      ? [
+          { left: leftInWave, max: 1000 },
+          { left: 0, max: 0 },
+        ]
+      : [
+          { left: 0, max: 1000 },
+          { left: leftInWave, max: 1000 },
+        ],
+  downed: 0,
+  ...extra,
 })
 const CAP = cycleEndAV(30)
 
@@ -29,10 +95,14 @@ test('cycleEndAV: 150 then 100 per cycle', () => {
 
 test('stageCost: earlier clear is cheaper; the overkill tie-break is below 0.1 AV and only breaks ties', () => {
   assert.ok(stageCost(cleared(300), CAP) < stageCost(cleared(301), CAP))
-  const plain = stageCost(cleared(300), CAP), over = stageCost(cleared(300, { overkill: 500 }), CAP)
+  const plain = stageCost(cleared(300), CAP),
+    over = stageCost(cleared(300, { overkill: 500 }), CAP)
   assert.ok(over < plain, 'more overkill at the same clear AV is (slightly) better')
   assert.ok(plain - over <= PENALTY.TIE_BREAK_AV + 1e-12)
-  assert.ok(stageCost(cleared(300, { overkill: 1e9 }), CAP) > stageCost(cleared(299.85), CAP), 'tie-break never beats a clear 0.15 AV earlier')
+  assert.ok(
+    stageCost(cleared(300, { overkill: 1e9 }), CAP) > stageCost(cleared(299.85), CAP),
+    'tie-break never beats a clear 0.15 AV earlier',
+  )
 })
 
 test('stageCost: any clear beats any non-clear; among non-clears more progress is better', () => {
@@ -42,7 +112,16 @@ test('stageCost: any clear beats any non-clear; among non-clears more progress i
   assert.equal(remainingShare(notCleared(1, 500)), 0.25)
   assert.equal(remainingShare(notCleared(0, 1000)), 1, 'an unreached wave counts as all left')
   // A cleared wave counts 0 whatever HP its report shows (e.g. a summon left behind when the wave ended).
-  assert.equal(remainingShare({ ...notCleared(1, 500), waveHp: [{ left: 300, max: 1000 }, { left: 500, max: 1000 }] }), 0.25)
+  assert.equal(
+    remainingShare({
+      ...notCleared(1, 500),
+      waveHp: [
+        { left: 300, max: 1000 },
+        { left: 500, max: 1000 },
+      ],
+    }),
+    0.25,
+  )
 })
 
 test('stageCost: downed allies and an over-limit clear are penalised', () => {
@@ -57,7 +136,11 @@ const node = (at: number, extra: Partial<NodeResult> = {}): NodeResult => {
 
 test('cycleGap: least AV to cut to drop cycles, exact over nodes', () => {
   // Cycles 3 (AV 302: 52 AV to cycle 2), 4 (AV 369: 19 AV to cycle 3), 2 (AV 195: 45 to cycle 1).
-  const ns = [{ clearedAt: 302, cycle: 3 }, { clearedAt: 369, cycle: 4 }, { clearedAt: 195, cycle: 2 }]
+  const ns = [
+    { clearedAt: 302, cycle: 3 },
+    { clearedAt: 369, cycle: 4 },
+    { clearedAt: 195, cycle: 2 },
+  ]
   assert.equal(cycleGap(ns, 0), 0)
   assert.equal(cycleGap(ns, 1), 19)
   assert.equal(cycleGap(ns, 2), 19 + 45)
@@ -88,9 +171,12 @@ test('rosterTotals: the 12-cycle target comes first, then the gap, then AV', () 
   assert.match(thirteen.tier, /1 cycle\(s\) over 12/)
   assert.ok(thirteen.cost > at12.cost, 'any roster over the target costs more than one at it, whatever the AV')
   // Same cycles over the target: the smaller gap wins even with a larger AV sum.
-  const a = rosterTotals([node(351), node(549), node(749)]), b = rosterTotals([node(380), node(380), node(760)])
-  assert.equal(a.cycles, 13); assert.equal(b.cycles, 13)
-  assert.equal(a.gap, 1); assert.equal(b.gap, 10)
+  const a = rosterTotals([node(351), node(549), node(749)]),
+    b = rosterTotals([node(380), node(380), node(760)])
+  assert.equal(a.cycles, 13)
+  assert.equal(b.cycles, 13)
+  assert.equal(a.gap, 1)
+  assert.equal(b.gap, 10)
   assert.ok(a.cost < b.cost, 'nearer the target wins although its AV sum is 129 higher')
   // Two cycles over always costs more than one over.
   assert.ok(rosterTotals([node(351), node(550), node(850)]).cost > rosterTotals([node(449), node(549), node(749)]).cost)
@@ -123,18 +209,32 @@ test('rankAssignments: best permutation per roster, conflicts excluded, every as
   const bcd = best.find(a => [...a.teams].sort().join('') === 'BCD')!
   assert.deepEqual(bcd.teams, ['C', 'D', 'B'])
   assert.ok(bcd.totals.cost < abc.totals.cost)
-  assert.deepEqual(rankAssignments(['A', 'B', 'C', 'D'], 3, result, conflicts, { only: ['B', 'A', 'C'] }).ranked.map(a => [...a.teams].sort().join('')),
-    Array(6).fill('ABC'))
+  assert.deepEqual(
+    rankAssignments(['A', 'B', 'C', 'D'], 3, result, conflicts, { only: ['B', 'A', 'C'] }).ranked.map(a => [...a.teams].sort().join('')),
+    Array(6).fill('ABC'),
+  )
 })
 
 test('rankAssignments: the cycle target beats a lower AV sum', () => {
   // P: 351 + 450 + 550 = 1351 AV but 13 cycles; Q: 1050 + 150 + 150 = 1350... make Q 12 cycles with far more AV.
   const av: Record<string, number[]> = { P: [351, 351, 351], Q: [1050, 1050, 1050], R: [450, 150, 150], S: [550, 550, 550] }
-  const { ranked } = rankAssignments(['P', 'Q', 'R', 'S'], 3, (t, n) => node(av[t][n]), () => [], { only: ['P', 'R', 'S'] })
+  const { ranked } = rankAssignments(
+    ['P', 'Q', 'R', 'S'],
+    3,
+    (t, n) => node(av[t][n]),
+    () => [],
+    { only: ['P', 'R', 'S'] },
+  )
   // P(4) + R + S(5) in NouSR cycles: R on node 1 or 2 gives cycle 1 -> game 3 + 0 + 4 = 7.
   assert.equal(ranked[0].totals.cycles, 7)
   assert.notEqual(ranked[0].teams[0], 'R')
-  const withQ = rankAssignments(['P', 'Q', 'R', 'S'], 3, (t, n) => node(av[t][n]), () => [], { only: ['Q', 'R', 'S'] }).ranked[0]
+  const withQ = rankAssignments(
+    ['P', 'Q', 'R', 'S'],
+    3,
+    (t, n) => node(av[t][n]),
+    () => [],
+    { only: ['Q', 'R', 'S'] },
+  ).ranked[0]
   assert.equal(withQ.totals.cycles, 9 + 0 + 4)
   assert.ok(withQ.totals.cost - ranked[0].totals.cost > OVER_TARGET)
 })
@@ -163,19 +263,60 @@ test('keepWithin: relative tolerance per run, no later cycle, and the roster gap
 // cycle of a clear and the distance to a boundary cannot be read off the elapsed AV on one 150/100 grid.
 test('cycleSegments: one grid per wave, cycles from NouSR, AV from each wave start (F-03)', () => {
   // Wave 1 cleared at 100 AV in cycle 1 -> cycle 1 now ends at 250; the clear at 260 is in NouSR's cycle 2 (one grid: 3).
-  assert.deepEqual(cycleSegments({ clearedAt: 260, cycle: 2, waveClears: [{ at: 100, cycle: 1 }, { at: 260, cycle: 2 }] }), [{ clearedAt: 100, cycle: 1 }, { clearedAt: 160, cycle: 2 }])
+  assert.deepEqual(
+    cycleSegments({
+      clearedAt: 260,
+      cycle: 2,
+      waveClears: [
+        { at: 100, cycle: 1 },
+        { at: 260, cycle: 2 },
+      ],
+    }),
+    [
+      { clearedAt: 100, cycle: 1 },
+      { clearedAt: 160, cycle: 2 },
+    ],
+  )
   assert.deepEqual(cycleSegments({ clearedAt: 260, cycle: 3 }), [{ clearedAt: 260, cycle: 3 }], 'no waves given: one grid')
-  assert.throws(() => cycleSegments({ clearedAt: 260, cycle: 3, waveClears: [{ at: 100, cycle: 1 }, { at: 260, cycle: 2 }] }), /not the clear/)
+  assert.throws(
+    () =>
+      cycleSegments({
+        clearedAt: 260,
+        cycle: 3,
+        waveClears: [
+          { at: 100, cycle: 1 },
+          { at: 260, cycle: 2 },
+        ],
+      }),
+    /not the clear/,
+  )
   // The stored elation-team-moc12-node2 run: wave 1 at 66.9 AV (cycle 1), clear exactly 350 AV later, which NouSR put in cycle 4
   // (the kill came at the boundary, after cycle 3 ended). Its wave-2 grid spans 4 cycles and drops one for any cut.
-  const e = { clearedAt: 416.914, cycle: 4, waveClears: [{ at: 66.914, cycle: 1 }, { at: 416.914, cycle: 4 }] }
+  const e = {
+    clearedAt: 416.914,
+    cycle: 4,
+    waveClears: [
+      { at: 66.914, cycle: 1 },
+      { at: 416.914, cycle: 4 },
+    ],
+  }
   assert.ok(Math.abs(cycleGap(cycleSegments(e), 1)) < 1e-9)
   // Float noise in the wave subtraction (a hair under the boundary) still costs 0, never a negative AV.
   assert.equal(cycleGap([{ clearedAt: 350 - 1e-10, cycle: 4 }], 1), 0)
 })
 
 test('rosterTotals / cycleGap: the gap is measured from the wave change, not on the elapsed-AV grid (F-03)', () => {
-  const twoWave: NodeResult = { cost: 260, cleared: true, clearedAt: 260, cycle: 2, waveClears: [{ at: 100, cycle: 1 }, { at: 260, cycle: 2 }], downed: 0 }
+  const twoWave: NodeResult = {
+    cost: 260,
+    cleared: true,
+    clearedAt: 260,
+    cycle: 2,
+    waveClears: [
+      { at: 100, cycle: 1 },
+      { at: 260, cycle: 2 },
+    ],
+    downed: 0,
+  }
   const t = rosterTotals([twoWave], { target: 0 })
   assert.equal(t.cycles, 1, 'game cycles = NouSR cycle - 1, as reported')
   // Wave 2 lasts 160 AV: 10 AV short of its own 150 (one grid would say 260 - 150 = 110).
@@ -185,25 +326,63 @@ test('rosterTotals / cycleGap: the gap is measured from the wave change, not on 
 test('keepWithin: NouSR cycle decides "a later cycle", with a wave change shifting the boundaries (F-03)', () => {
   // Wave 1 at 920 AV (cycle 9, which ends at 950 on one grid) restarts the cycle: boundaries now at 1070, 1170, ...
   // 1168 AV is NouSR's cycle 10 and 1172 AV its cycle 11; one grid puts both in cycle 12 and would keep the put-back.
-  const ref = { cost: 1168, cleared: true, clearedAt: 1168, cycle: 10, waveClears: [{ at: 920, cycle: 9 }, { at: 1168, cycle: 10 }] }
-  const cand = { cost: 1172, cleared: true, clearedAt: 1172, cycle: 11, waveClears: [{ at: 920, cycle: 9 }, { at: 1172, cycle: 11 }] }
+  const ref = {
+    cost: 1168,
+    cleared: true,
+    clearedAt: 1168,
+    cycle: 10,
+    waveClears: [
+      { at: 920, cycle: 9 },
+      { at: 1168, cycle: 10 },
+    ],
+  }
+  const cand = {
+    cost: 1172,
+    cleared: true,
+    clearedAt: 1172,
+    cycle: 11,
+    waveClears: [
+      { at: 920, cycle: 9 },
+      { at: 1172, cycle: 11 },
+    ],
+  }
   assert.ok(!keepWithin([cand], [ref], 0.005), '4 AV is within 0.5% of 1168, but the clear moved to a later cycle')
   // Roster gap: node A's wave 2 (from 140 AV) ends 1 AV past its own boundary (291 vs 290), node B (one wave, 360 AV) is 10 AV
   // past 350. Losing 0.5 AV on A grows the true gap 1 -> 1.5: refused. (One grid read A as 41 AV short, B's 10 the nearest: kept.)
-  const a = (at: number) => ({ cost: at, cleared: true, clearedAt: at, cycle: 2, waveClears: [{ at: 140, cycle: 1 }, { at, cycle: 2 }] })
+  const a = (at: number) => ({
+    cost: at,
+    cleared: true,
+    clearedAt: at,
+    cycle: 2,
+    waveClears: [
+      { at: 140, cycle: 1 },
+      { at, cycle: 2 },
+    ],
+  })
   assert.ok(!keepWithin([a(291.5), oneGrid(360)], [a(291), oneGrid(360)], 0.005, 0))
   assert.ok(keepWithin([a(291), oneGrid(360.5)], [a(291), oneGrid(360)], 0.005, 0), 'losing on the farther node is fine')
 })
 
 test('waveClearsOf: NouSR waves of a plain MoC stage, none for a mode (PF / AS keep the cycle) or one wave (F-03)', () => {
   // NouSR StageResult of archer-team-moc12-node2 (framework/nousr): wave 1 at 184.6 AV in cycle 2, the clear at 1158.2 in cycle 11.
-  const waves = [{ wave: 1, clearedAt: 184.56, cycle: 2 }, { wave: 2, clearedAt: 1158.2, cycle: 11 }]
-  assert.deepEqual(waveClearsOf({ waves }), { waveClears: [{ at: 184.56, cycle: 2 }, { at: 1158.2, cycle: 11 }] })
+  const waves = [
+    { wave: 1, clearedAt: 184.56, cycle: 2 },
+    { wave: 2, clearedAt: 1158.2, cycle: 11 },
+  ]
+  assert.deepEqual(waveClearsOf({ waves }), {
+    waveClears: [
+      { at: 184.56, cycle: 2 },
+      { at: 1158.2, cycle: 11 },
+    ],
+  })
   assert.deepEqual(waveClearsOf({ waves, score: { points: 1 } }), {}, 'a mode module: no restart')
   assert.deepEqual(waveClearsOf({ waves: [waves[0]] }), {})
   assert.deepEqual(waveClearsOf({ waves: [waves[0], {}] }), { waveClears: [{ at: 184.56, cycle: 2 }] }, 'only cleared waves')
   // Segment cycles add up to NouSR's clear: 2 + 10 - 1 = 11 (one grid would say 12).
-  assert.deepEqual(cycleSegments({ clearedAt: 1158.2, cycle: 11, ...waveClearsOf({ waves }) }).map(x => x.cycle), [2, 10])
+  assert.deepEqual(
+    cycleSegments({ clearedAt: 1158.2, cycle: 11, ...waveClearsOf({ waves }) }).map(x => x.cycle),
+    [2, 10],
+  )
 })
 
 test('pruneRuns: cost = minus the part, the clear from the matching stage', () => {
@@ -214,7 +393,9 @@ test('pruneRuns: cost = minus the part, the clear from the matching stage', () =
 test('mergeBuilds: priority keeps its picks, others fall back to their original, then to a free piece', () => {
   const optimized = { a: { Head: 'h1', Hands: 'g1' }, b: { Head: 'h1', Hands: 'g2' }, c: { Head: 'h2', Hands: 'g1' } }
   const original = { a: { Head: 'h0', Hands: 'g0' }, b: { Head: 'h2', Hands: 'g3' }, c: { Head: 'h3', Hands: 'g4' } }
-  const { build, lost } = mergeBuilds(['a', 'b', 'c'], optimized, original, (_m, slot, taken) => [slot === 'Head' ? 'hx' : 'gx', 'hy', 'gy'].find(u => !taken.has(u)))
+  const { build, lost } = mergeBuilds(['a', 'b', 'c'], optimized, original, (_m, slot, taken) =>
+    [slot === 'Head' ? 'hx' : 'gx', 'hy', 'gy'].find(u => !taken.has(u)),
+  )
   assert.deepEqual(build.a, { Head: 'h1', Hands: 'g1' })
   // b wanted h1 (a has it); its original h2 is c's pick, taken first -> fallback hx.
   assert.deepEqual(build.b, { Head: 'hx', Hands: 'g2' })
@@ -228,34 +409,85 @@ test('mergeBuilds: priority keeps its picks, others fall back to their original,
 // ------------------------------------------------------------------------- Pure Fiction / Apocalyptic Shadow, error bars
 
 test('scoreTotals: points summed over the nodes against the Starward lines (PF 60k/75k/90k + 99k, AS 6k/7.8k/9.9k + 10.2k)', () => {
-  const pf = scoreTotals([{ points: 30000, downed: 0 }, { points: 30000, downed: 0 }, { points: 29999, downed: 0 }], 'pf')
+  const pf = scoreTotals(
+    [
+      { points: 30000, downed: 0 },
+      { points: 30000, downed: 0 },
+      { points: 29999, downed: 0 },
+    ],
+    'pf',
+  )
   assert.equal(pf.points, 89999)
   assert.equal(pf.stars, 2, '1 point short of 90,000')
   assert.equal(pf.prismatic, false)
   assert.deepEqual(pf.margins, [29999, 14999, -1, -9001])
   assert.match(pf.tier, /2 stars, 1 short of 90,000/)
   assert.equal(pf.cost, -89999)
-  const pf3 = scoreTotals([{ points: 33000, downed: 0 }, { points: 33000, downed: 0 }, { points: 33000, downed: 0 }], 'pf')
-  assert.equal(pf3.stars, 3); assert.equal(pf3.prismatic, true, '99,000 reaches the Prismatic Star')
+  const pf3 = scoreTotals(
+    [
+      { points: 33000, downed: 0 },
+      { points: 33000, downed: 0 },
+      { points: 33000, downed: 0 },
+    ],
+    'pf',
+  )
+  assert.equal(pf3.stars, 3)
+  assert.equal(pf3.prismatic, true, '99,000 reaches the Prismatic Star')
   assert.ok(pf3.cost < pf.cost, 'more points = lower cost')
-  const as = scoreTotals([{ points: 3400, downed: 0 }, { points: 3400, downed: 1 }, { points: 3400, downed: 0 }], 'as')
-  assert.equal(as.points, 10200); assert.equal(as.stars, 3); assert.equal(as.prismatic, true)
+  const as = scoreTotals(
+    [
+      { points: 3400, downed: 0 },
+      { points: 3400, downed: 1 },
+      { points: 3400, downed: 0 },
+    ],
+    'as',
+  )
+  assert.equal(as.points, 10200)
+  assert.equal(as.stars, 3)
+  assert.equal(as.prismatic, true)
   assert.match(as.tier, /1 downed/)
-  assert.equal(scoreTotals([{ points: 3299, downed: 0 }, { points: 3300, downed: 0 }, { points: 3300, downed: 0 }], 'as').stars, 2, '9,899 < 9,900')
-  const failed = scoreTotals([{ points: NaN, downed: 0 }, { points: 5000, downed: 0 }, { points: 5000, downed: 0 }], 'as')
+  assert.equal(
+    scoreTotals(
+      [
+        { points: 3299, downed: 0 },
+        { points: 3300, downed: 0 },
+        { points: 3300, downed: 0 },
+      ],
+      'as',
+    ).stars,
+    2,
+    '9,899 < 9,900',
+  )
+  const failed = scoreTotals(
+    [
+      { points: NaN, downed: 0 },
+      { points: 5000, downed: 0 },
+      { points: 5000, downed: 0 },
+    ],
+    'as',
+  )
   assert.equal(failed.cost, Infinity)
-  assert.equal(scoreSteps(7800, 'as'), 2); assert.equal(scoreSteps(5999, 'as'), 0)
+  assert.equal(scoreSteps(7800, 'as'), 2)
+  assert.equal(scoreSteps(5999, 'as'), 0)
 })
 
 test('rankBy with scoreTotals: best assignment maximises summed points, conflicts excluded', () => {
   // Team X scores best on node 0, Y on node 1, Z on node 2; W conflicts with X.
   const pts: Record<string, number[]> = { X: [9, 1, 1], Y: [1, 9, 1], Z: [1, 1, 9], W: [5, 5, 5] }
-  const { ranked, unfieldable } = rankBy(['X', 'Y', 'Z', 'W'], 3, (t, n) => ({ points: pts[t][n], downed: 0 }),
-    ts => (ts.includes('X') && ts.includes('W') ? ['X and W share a character'] : []), ns => scoreTotals(ns, 'pf'))
+  const { ranked, unfieldable } = rankBy(
+    ['X', 'Y', 'Z', 'W'],
+    3,
+    (t, n) => ({ points: pts[t][n], downed: 0 }),
+    ts => (ts.includes('X') && ts.includes('W') ? ['X and W share a character'] : []),
+    ns => scoreTotals(ns, 'pf'),
+  )
   assert.equal(unfieldable.length, 2)
   assert.deepEqual(ranked[0].teams, ['X', 'Y', 'Z'])
   assert.equal(ranked[0].totals.points, 27)
-  assert.ok(ranked.every((a, i) => i === 0 || a.totals.cost >= ranked[i - 1].totals.cost), 'sorted by cost')
+  assert.ok(
+    ranked.every((a, i) => i === 0 || a.totals.cost >= ranked[i - 1].totals.cost),
+    'sorted by cost',
+  )
 })
 
 test('keepScore: per-node tolerance, and the roster may not lose a Starward step', () => {
@@ -268,7 +500,7 @@ test('keepScore: per-node tolerance, and the roster may not lose a Starward step
   assert.ok(keepScore([29950, 30100, 30000], [30000, 30100, 30000], 0.005, 'pf'), 'still above 90,000')
 })
 
-const loHi = (b: { lo: number, hi: number }) => [b.lo, b.hi]
+const loHi = (b: { lo: number; hi: number }) => [b.lo, b.hi]
 
 test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendation rule', () => {
   // Bars = hull(misses, random-target 5-95% vs EV), rounded outwards (user 2026-12-09 (c), ledger 143): Phainon n3 misses [0, +1]
@@ -285,18 +517,29 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3)), [-1, 1])
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 1)), [-1, 1])
   assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 2, { nodeSpread: true })), [-1, 1])
-  assert.deepEqual(loHi(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true })), [-3, 1], 'the opt-in alternative widens by the node spreads')
+  assert.deepEqual(
+    loHi(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true })),
+    [-3, 1],
+    'the opt-in alternative widens by the node spreads',
+  )
   // An anchored team off its node: its own bar (Elation [-2, 0] on node 3), unvalidated.
   assert.deepEqual([...loHi(errorBar('moc', 'elation', 3)), errorBar('moc', 'elation', 3).validated], [-2, 0, false])
-  assert.match(errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true }).note, /widened to -3\.\.\+1 by the random-target spread of phainon_dhpt_sunday_sparkle \/ herta_dhpt on node 3/)
+  assert.match(
+    errorBar('moc', 'herta_anaxa', 3, { nodeSpread: true }).note,
+    /widened to -3\.\.\+1 by the random-target spread of phainon_dhpt_sunday_sparkle \/ herta_dhpt on node 3/,
+  )
   assert.equal(barWidth(errorBar('as', 'elation', 1)), 0.05, 'AS node 1: +-5%')
-  assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.10, 'AS node 2: +-10% (anchor -7.6%, ledger 106)')
+  assert.equal(barWidth(errorBar('as', 'elation', 2)), 0.1, 'AS node 2: +-10% (anchor -7.6%, ledger 106)')
   // AS node 3 (rec-0023, ledger 211): +-5% validated on the anchor team (miss -0.8%, statue order B -1.8%; spread -0.8%..+1.2%).
   assert.equal(barWidth(errorBar('as', 'phainon_dhpt_sunday_sparkle', 3)), 0.05, 'AS node 3: +-5%')
-  assert.equal(errorBar('as', 'phainon_dhpt_sunday_sparkle', 3).validated, true, 'AS node 3: Phainon / DHPT / Sunday / Sparkle is the anchor team')
+  assert.equal(
+    errorBar('as', 'phainon_dhpt_sunday_sparkle', 3).validated,
+    true,
+    'AS node 3: Phainon / DHPT / Sunday / Sparkle is the anchor team',
+  )
   assert.equal(errorBar('as', 'elation', 3).validated, false, 'AS node 3 on another team: borrowed, not validated')
   assert.match(errorBar('as', 'elation', 3).note, /applied to elation \(anchor team phainon_dhpt_sunday_sparkle\)/)
-  assert.equal(barWidth(errorBar('as', 'elation')), 0.10, 'AS without a node: the widest node bar')
+  assert.equal(barWidth(errorBar('as', 'elation')), 0.1, 'AS without a node: the widest node bar')
   // Review-harsh F-05: the width is the boss's, "validated" only for the team the anchor recorded.
   assert.equal(errorBar('as', 'elation', 1).validated, true, 'AS node 1: Elation is the anchor team')
   assert.equal(errorBar('as', 'herta_anaxa', 1).validated, false, 'AS node 1 on another team: borrowed, not validated')
@@ -321,11 +564,15 @@ test('error bars: the agreed values (CLAUDE.md "Error bars") and the recommendat
   assert.equal(errorBar('pf', 'elation').validated, false, 'PF without a node: not validated')
   assert.equal(errorBar('pf', 'elation', 3).validated, false, 'off its node')
   assert.deepEqual(loHi(errorBar('pf', 'herta_dhpt', 1)), [-0.05, 0.05], 'another team on PF node 1: its own nominal bar (user 2026-12-09)')
-  assert.deepEqual([...loHi(errorBar('pf', 'herta_dhpt', 2)), errorBar('pf', 'herta_dhpt', 2).validated], [-0.05, 0.05, false], 'PF node 2: nominal')
-  assert.equal(PF_PRICE_BAR, 0.05, 'the optimizer\'s PF price keeps the nominal width (user decision 2026-12-09 (a))')
+  assert.deepEqual(
+    [...loHi(errorBar('pf', 'herta_dhpt', 2)), errorBar('pf', 'herta_dhpt', 2).validated],
+    [-0.05, 0.05, false],
+    'PF node 2: nominal',
+  )
+  assert.equal(PF_PRICE_BAR, 0.05, "the optimizer's PF price keeps the nominal width (user decision 2026-12-09 (a))")
 })
 
-test('roundOut / hull / spreadInBarUnits: the spread rule\'s arithmetic', () => {
+test("roundOut / hull / spreadInBarUnits: the spread rule's arithmetic", () => {
   assert.deepEqual(roundOut([-1.2, 1.55], 'cycles'), [-2, 2])
   assert.deepEqual(roundOut([-1, 2], 'cycles'), [-1, 2], 'whole cycles stay')
   assert.deepEqual(roundOut([-0.0763, 0.1793], 'relative'), [-0.08, 0.18])
@@ -346,8 +593,14 @@ test('roundOut / hull / spreadInBarUnits: the spread rule\'s arithmetic', () => 
 })
 
 /** A node of a roster change (objective.ts NodeChange). */
-const nc = (node: number, fromTeam: string, toTeam: string, from: number, to: number, o: { swapped?: boolean, relics?: boolean } = {}): NodeChange =>
-  ({ node, fromTeam, toTeam, from, to, swapped: o.swapped ?? fromTeam !== toTeam, relics: o.relics ?? false })
+const nc = (
+  node: number,
+  fromTeam: string,
+  toTeam: string,
+  from: number,
+  to: number,
+  o: { swapped?: boolean; relics?: boolean } = {},
+): NodeChange => ({ node, fromTeam, toTeam, from, to, swapped: o.swapped ?? fromTeam !== toTeam, relics: o.relics ?? false })
 
 test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relative to that node)', () => {
   // AS node 1 (5%): a swap carries both teams' bars, sqrt((5% x 3,240)^2 + (5% x 3,000)^2) / 3,000 = 7.36%: +8% passes; on node 2
@@ -369,12 +622,15 @@ test('verdict: one swapped node must beat its own bar (MoC cycles; PF / AS relat
   // swap between two unanchored teams keeps 5% each: 7.6%.
   assert.ok(Math.abs(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).bar - Math.hypot(0.28 * 34000, 0.05 * 30000) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(1, 'a', 'elation', 30000, 34000)]).recommend, false)
-  assert.ok(Math.abs(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).bar - 0.05 * Math.hypot(34000, 30000) / 30000) < 1e-12)
+  assert.ok(Math.abs(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).bar - (0.05 * Math.hypot(34000, 30000)) / 30000) < 1e-12)
   assert.equal(verdict('pf', [nc(2, 'a', 'b', 30000, 34000)]).recommend, true)
   assert.equal(verdict('pf', [nc(1, 'elation', 'elation', 30000, 30000)]).rule, 'none', 'nothing changed')
   // A setting change on the same team is a swap (it carries the bar), not a relic move.
   assert.equal(verdict('as', [nc(1, 'elation', 'elation', 3000, 3100, { swapped: true })]).rule, 'bar')
-  assert.ok(Math.abs(verdict('as', [nc(1, 'elation', 'elation', 3000, 3100, { swapped: true })]).bar - 0.05 * 3100 / 3000) < 1e-12, 'one team: its bar once')
+  assert.ok(
+    Math.abs(verdict('as', [nc(1, 'elation', 'elation', 3000, 3100, { swapped: true })]).bar - (0.05 * 3100) / 3000) < 1e-12,
+    'one team: its bar once',
+  )
 })
 
 // User decision 2026-12-06 (F-06): the bars of several changed nodes combine in quadrature.
@@ -388,7 +644,9 @@ test('verdict: two and three swapped nodes combine their bars in quadrature (F-0
   assert.equal(verdict('moc', [nc(1, 'a', 'b', 4, 3), nc(2, 'c', 'd', 4, 3), nc(3, 'e', 'f', 4, 4)]).recommend, false)
   // MoC, two nodes: nominal -> Elation n2 (1, 2) and nominal -> Phainon n3 (1, 2): sqrt(1 + 4 + 1 + 4) = 3.16; 4 saved pass,
   // 3 do not.
-  assert.ok(Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(10)) < 1e-12)
+  assert.ok(
+    Math.abs(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).bar - Math.sqrt(10)) < 1e-12,
+  )
   assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 7)]).recommend, true)
   assert.equal(verdict('moc', [nc(2, 'a', 'elation', 4, 2), nc(3, 'b', 'phainon_dhpt_sunday_sparkle', 9, 8)]).recommend, false)
   // AS, two swapped nodes (5% and 10%), each 3,000 -> 3,300: gain 10% of the changed nodes; bar
@@ -412,7 +670,11 @@ test('verdict: node-relative gains; relic moves inside unchanged teams are judge
   const relics = verdict('moc', [nc(2, 'elation', 'elation', 3, 2, { relics: true })])
   assert.deepEqual([relics.rule, relics.bar, relics.recommend], ['noise', 0, true])
   assert.match(relics.text, /noise rule/)
-  assert.equal(verdict('as', [nc(1, 'elation', 'elation', 3000, 3010, { relics: true })]).recommend, true, '+0.3% kept by the noise rule counts')
+  assert.equal(
+    verdict('as', [nc(1, 'elation', 'elation', 3000, 3010, { relics: true })]).recommend,
+    true,
+    '+0.3% kept by the noise rule counts',
+  )
   assert.equal(verdict('moc', [nc(1, 'archer_robin', 'archer_robin', 2, 2, { relics: true })]).recommend, false, 'no cycle saved')
   // Mixed: the bar comes from the swapped node only; the relic node's gain counts in the gain.
   const mixed = verdict('moc', [nc(1, 'archer_robin', 'archer_robin', 3, 1, { relics: true }), nc(2, 'herta_anaxa', 'elation', 4, 3)])
@@ -449,10 +711,13 @@ test('PF expected points under the error bar: E over U[-b, b] of min(max, uncapp
     if (u * (1 + b) <= M) return u
     if (u * (1 - b) >= M) return M
     const e = M / u - 1
-    return ((u * ((e - -b) + (e * e - b * b) / 2)) + M * (b - e)) / (2 * b)
+    return (u * (e - -b + (e * e - b * b) / 2) + M * (b - e)) / (2 * b)
   }
   for (const u of [20000, 38000, 39500, 40000, 41000, 42000, 60000]) {
-    assert.ok(Math.abs(expectedPoints(u, 40000, 0.05) - closed(u, 40000, 0.05)) < 1e-3, `u=${u}: ${expectedPoints(u, 40000, 0.05)} vs ${closed(u, 40000, 0.05)}`)
+    assert.ok(
+      Math.abs(expectedPoints(u, 40000, 0.05) - closed(u, 40000, 0.05)) < 1e-3,
+      `u=${u}: ${expectedPoints(u, 40000, 0.05)} vs ${closed(u, 40000, 0.05)}`,
+    )
   }
   assert.ok(Math.abs(expectedPoints(30000, 40000, 0.05) - 30000) < 1e-6) // far below the cap: the points
   assert.ok(expectedPoints(40000, 40000, 0.05) < 40000 - 400) // at the cap: short half the time
@@ -491,20 +756,25 @@ test('MoC plain AV to clear (--moc-score av): no over-limit, downed or cycle pen
 // Review F-04 / F-05 / F-33: a MoC bar must contain its own anchor's miss, read from the stored anchor result (run.cjs output).
 test('MoC error bars contain every anchor miss; the stored anchor results still give the sim cycle the bar was set from', () => {
   for (const a of MOC_ANCHORS) {
-    const r = JSON.parse(readFileSync(join(import.meta.dirname, '../nousr', `${a.scenario}.result.json`), 'utf8').replace(/^﻿/, '')) as { runs: Array<{ team: string, stage: { clear_cycle?: number } }> }
+    const r = JSON.parse(readFileSync(join(import.meta.dirname, '../nousr', `${a.scenario}.result.json`), 'utf8').replace(/^﻿/, '')) as {
+      runs: Array<{ team: string; stage: { clear_cycle?: number } }>
+    }
     const run = r.runs.find(x => x.team === a.team)
     assert.ok(run, `${a.scenario}: no run of team ${a.team}`)
     assert.equal(run.stage.clear_cycle, a.sim, `${a.scenario}: the stored sim cycle moved; review the ${a.team} bar`)
     if (a.frozen) {
       // A held bar: the anchor must be a declared known failure (anchors/run.mjs), and the bar is not checked against the miss.
-      const f = JSON.parse(readFileSync(join(import.meta.dirname, '../validation/anchors', `${a.anchor}.json`), 'utf8')) as { known_failure?: unknown }
+      const f = JSON.parse(readFileSync(join(import.meta.dirname, '../validation/anchors', `${a.anchor}.json`), 'utf8')) as {
+        known_failure?: unknown
+      }
       assert.ok(f.known_failure, `${a.anchor}: MOC_ANCHORS ${a.team} is frozen but the anchor has no known_failure`)
       continue
     }
     const b = errorBar('moc', a.team, a.node)
     assert.ok(b.validated, `${a.team} is validated on its anchored node`)
     for (const g of a.game) assert.ok(b.lo <= g - a.sim && g - a.sim <= b.hi, `${a.team}: miss ${g - a.sim} outside [${b.lo}, ${b.hi}]`)
-    for (const g of a.game) assert.ok(a.fromMisses[0] <= g - a.sim && g - a.sim <= a.fromMisses[1], `${a.team}: miss ${g - a.sim} outside fromMisses`)
+    for (const g of a.game)
+      assert.ok(a.fromMisses[0] <= g - a.sim && g - a.sim <= a.fromMisses[1], `${a.team}: miss ${g - a.sim} outside fromMisses`)
     // Off its node (node 1: no anchor, no spread there) the same numbers, flagged unvalidated (one node's anchor does not
     // validate another boss).
     const other = errorBar('moc', a.team, a.node === 1 ? 2 : 1)
@@ -518,10 +788,15 @@ test('MoC error bars contain every anchor miss; the stored anchor results still 
 // User decision 2026-12-09 (c), ledger 143: every bar contains its anchor's random-target 5-95% range, and the `spread` literals
 // are the newest stored spread file's (framework/validation/anchors/spread/spread-<date>.json, run.mjs --spread --write). On a
 // mismatch the message gives the literal to paste (the file is the source; review the bar and add a ledger row).
-interface StoredSpread { nousr: { commit: string }, anchors: Array<{ id: string, observed: number | number[], spread: { ev: number | null }, seeds: Array<{ value: number | null }> }> }
-function newestSpread(): { file: string, doc: StoredSpread } {
+interface StoredSpread {
+  nousr: { commit: string }
+  anchors: Array<{ id: string; observed: number | number[]; spread: { ev: number | null }; seeds: Array<{ value: number | null }> }>
+}
+function newestSpread(): { file: string; doc: StoredSpread } {
   const dir = join(import.meta.dirname, '../validation/anchors/spread')
-  const files = readdirSync(dir).filter(f => /^spread-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
+  const files = readdirSync(dir)
+    .filter(f => /^spread-\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort()
   assert.ok(files.length, 'no stored spread file: run node framework/validation/anchors/run.mjs --spread --write')
   const file = files[files.length - 1]
   return { file, doc: JSON.parse(readFileSync(join(dir, file), 'utf8')) as StoredSpread }
@@ -536,8 +811,11 @@ test('bars from the stored random-target spread: literals match the newest sprea
     return { ev: e.spread.ev, seeds: e.seeds.map(s => s.value), observed: [e.observed].flat() }
   }
   const same = (got: readonly number[], want: readonly number[], what: string) =>
-    assert.ok(Math.abs(got[0] - want[0]) < 1e-12 && Math.abs(got[1] - want[1]) < 1e-12, `${what}: literal [${want.join(', ')}] but ${file} gives spread: [${got.join(', ')}]`)
-  const holds = (bar: { lo: number, hi: number }, x: readonly number[], what: string) =>
+    assert.ok(
+      Math.abs(got[0] - want[0]) < 1e-12 && Math.abs(got[1] - want[1]) < 1e-12,
+      `${what}: literal [${want.join(', ')}] but ${file} gives spread: [${got.join(', ')}]`,
+    )
+  const holds = (bar: { lo: number; hi: number }, x: readonly number[], what: string) =>
     assert.ok(bar.lo <= x[0] + 1e-12 && x[1] <= bar.hi + 1e-12, `${what}: [${x.join(', ')}] outside the bar [${bar.lo}, ${bar.hi}]`)
   for (const a of MOC_ANCHORS) {
     const e = entry(a.anchor)
@@ -578,31 +856,59 @@ test('bars from the stored random-target spread: literals match the newest sprea
 // AGENTS.md V4: a bar contains the gap_bound of every anchor it cites. The MoC anchors' bounds are sim - game; the bar is game - sim.
 test('MoC bars contain the gap_bound of the anchor files they cite (V4)', () => {
   for (const a of MOC_ANCHORS) {
-    const f = JSON.parse(readFileSync(join(import.meta.dirname, '../validation/anchors', `${a.anchor}.json`), 'utf8')) as { status: string, gap_bound?: [number, number] | null }
+    const f = JSON.parse(readFileSync(join(import.meta.dirname, '../validation/anchors', `${a.anchor}.json`), 'utf8')) as {
+      status: string
+      gap_bound?: [number, number] | null
+    }
     if (f.status !== 'gap' || !f.gap_bound) continue
     const b = errorBar('moc', a.team, a.node)
-    assert.ok(b.lo <= -f.gap_bound[1] && -f.gap_bound[0] <= b.hi, `${a.anchor}: gap_bound (sim - game) [${f.gap_bound.join(', ')}] not inside the bar [${b.lo}, ${b.hi}] (game - sim)`)
+    assert.ok(
+      b.lo <= -f.gap_bound[1] && -f.gap_bound[0] <= b.hi,
+      `${a.anchor}: gap_bound (sim - game) [${f.gap_bound.join(', ')}] not inside the bar [${b.lo}, ${b.hi}] (game - sim)`,
+    )
   }
 })
 
 // Review PV-2: a setting switched after the baseline was ranked (step 2) is a change that carries the bar, not a relic-only move.
 test('nodeChanges: settings compared with the step-1 settings of the baseline; a same-team setting switch is a swap', () => {
   const ch = nodeChanges({
-    fromTeams: ['archer_robin', 'elation', 'herta_dhpt'], toTeams: ['archer_robin', 'elation', 'herta_dhpt'],
-    fromSettings: ['policy=base', 'pearl.technique_target=sw', 'policy=base'], toSettings: ['policy=j1', 'pearl.technique_target=sw', 'policy=base'],
-    from: [4, 2, 11], to: [3, 2, 11], relics: [false, true, false],
+    fromTeams: ['archer_robin', 'elation', 'herta_dhpt'],
+    toTeams: ['archer_robin', 'elation', 'herta_dhpt'],
+    fromSettings: ['policy=base', 'pearl.technique_target=sw', 'policy=base'],
+    toSettings: ['policy=j1', 'pearl.technique_target=sw', 'policy=base'],
+    from: [4, 2, 11],
+    to: [3, 2, 11],
+    relics: [false, true, false],
   })
-  assert.deepEqual(ch.map(c => c.swapped), [true, false, false])
-  assert.deepEqual(ch.map(c => c.node), [1, 2, 3])
+  assert.deepEqual(
+    ch.map(c => c.swapped),
+    [true, false, false],
+  )
+  assert.deepEqual(
+    ch.map(c => c.node),
+    [1, 2, 3],
+  )
   // The setting switch is judged by the bar (rule 'bar'), the relic-only node by the noise rule.
   const v = verdict('moc', ch)
   assert.equal(v.rule, 'bar')
   assert.ok(v.bar > 0)
   // Without the switch only relics moved: the noise rule, no bar.
-  const same = nodeChanges({ fromTeams: ['a', 'b', 'c'], toTeams: ['a', 'b', 'c'], fromSettings: ['', '', ''], toSettings: ['', '', ''], from: [4, 2, 11], to: [3, 2, 11], relics: [true, false, false] })
+  const same = nodeChanges({
+    fromTeams: ['a', 'b', 'c'],
+    toTeams: ['a', 'b', 'c'],
+    fromSettings: ['', '', ''],
+    toSettings: ['', '', ''],
+    from: [4, 2, 11],
+    to: [3, 2, 11],
+    relics: [true, false, false],
+  })
   assert.equal(verdict('moc', same).rule, 'noise')
   // A team change is a swap whatever the settings.
-  assert.equal(nodeChanges({ fromTeams: ['a'], toTeams: ['b'], fromSettings: ['x'], toSettings: ['x'], from: [1], to: [1], relics: [false] })[0].swapped, true)
+  assert.equal(
+    nodeChanges({ fromTeams: ['a'], toTeams: ['b'], fromSettings: ['x'], toSettings: ['x'], from: [1], to: [1], relics: [false] })[0]
+      .swapped,
+    true,
+  )
 })
 
 // Review-harsh F-30: the Starward lines are copied here, in NouSR's mode.ts STARWARD and in the node-3 stage files; NouSR's
@@ -613,8 +919,19 @@ test('SCORE_STARWARD equals the node-3 stage files of NouSR (score_targets, scor
   assert.ok(files.some(f => f.startsWith('pf-')) && files.some(f => f.startsWith('as-')), 'node-3 files of both modes')
   for (const f of files) {
     const mode = f.slice(0, 2) as 'pf' | 'as'
-    const block = JSON.parse(readFileSync(join(dir, f), 'utf8').replace(/^﻿/, ''))[mode] as { score_targets: { value: number }[], score_targets_special: { value: number }[] }
-    assert.deepEqual(block.score_targets.map(t => t.value), [...SCORE_STARWARD[mode].lines], `${f}: lines`)
-    assert.deepEqual(block.score_targets_special.map(t => t.value), [SCORE_STARWARD[mode].prismatic], `${f}: Prismatic`)
+    const block = JSON.parse(readFileSync(join(dir, f), 'utf8').replace(/^﻿/, ''))[mode] as {
+      score_targets: { value: number }[]
+      score_targets_special: { value: number }[]
+    }
+    assert.deepEqual(
+      block.score_targets.map(t => t.value),
+      [...SCORE_STARWARD[mode].lines],
+      `${f}: lines`,
+    )
+    assert.deepEqual(
+      block.score_targets_special.map(t => t.value),
+      [SCORE_STARWARD[mode].prismatic],
+      `${f}: Prismatic`,
+    )
   }
 })

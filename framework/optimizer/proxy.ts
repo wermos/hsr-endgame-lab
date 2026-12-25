@@ -22,12 +22,25 @@ export type StatVec = Record<string, number>
 
 /** Export substat key -> Fribbels stat name. */
 export const SUB_TO_STAT: Record<string, string> = {
-  ATK_: 'ATK%', HP_: 'HP%', DEF_: 'DEF%', ATK: 'ATK', HP: 'HP', DEF: 'DEF', SPD: 'SPD',
-  'CRIT Rate_': 'CRIT Rate', 'CRIT DMG_': 'CRIT DMG', 'Break Effect_': 'Break Effect',
-  'Effect Hit Rate_': 'Effect Hit Rate', 'Effect RES_': 'Effect RES',
+  ATK_: 'ATK%',
+  HP_: 'HP%',
+  DEF_: 'DEF%',
+  ATK: 'ATK',
+  HP: 'HP',
+  DEF: 'DEF',
+  SPD: 'SPD',
+  'CRIT Rate_': 'CRIT Rate',
+  'CRIT DMG_': 'CRIT DMG',
+  'Break Effect_': 'Break Effect',
+  'Effect Hit Rate_': 'Effect Hit Rate',
+  'Effect RES_': 'Effect RES',
 }
 
-export interface ParsedRelic { set: string, main: { stat: string, value: number }, substats: Array<{ stat: string, value: number }> }
+export interface ParsedRelic {
+  set: string
+  main: { stat: string; value: number }
+  substats: Array<{ stat: string; value: number }>
+}
 
 /** The relic as Fribbels' importer reads it (main stat value at the relic's level, substats as in the file). */
 export function parseRelic(source: string, r: ScanRelic): ParsedRelic {
@@ -46,8 +59,16 @@ export function statVec(p: ParsedRelic): StatVec {
 export const dot = (w: StatVec, v: StatVec): number => Object.entries(v).reduce((t, [k, x]) => t + (w[k] ?? 0) * x, 0)
 
 const BUMPS: Array<[string, number]> = [
-  ['ATK_', 20], ['HP_', 20], ['DEF_', 25], ['CRIT Rate_', 15], ['CRIT DMG_', 30], ['Break Effect_', 30],
-  ['Effect Hit Rate_', 20], ['Effect RES_', 20], ['SPD', 6], ['SPD', -6],
+  ['ATK_', 20],
+  ['HP_', 20],
+  ['DEF_', 25],
+  ['CRIT Rate_', 15],
+  ['CRIT DMG_', 30],
+  ['Break Effect_', 30],
+  ['Effect Hit Rate_', 20],
+  ['Effect RES_', 20],
+  ['SPD', 6],
+  ['SPD', -6],
 ]
 
 export function elementOf(kernelCharId: string): string {
@@ -57,7 +78,12 @@ export function elementOf(kernelCharId: string): string {
 }
 
 /** A probe: one edited copy of a member's relics, and how its score difference turns into a weight. */
-interface Probe { member: string, relics: ScanRelic[], solve: (dScore: number, w: StatVec) => void, order: number }
+interface Probe {
+  member: string
+  relics: ScanRelic[]
+  solve: (dScore: number, w: StatVec) => void
+  order: number
+}
 
 /**
  * The probe builds for one member, and a solver turning their evaluations (relative to the unchanged build) into
@@ -66,12 +92,14 @@ interface Probe { member: string, relics: ScanRelic[], solve: (dScore: number, w
 export function memberProbes(source: string, member: string, worn: ScanRelic[], element: string): Probe[] {
   const probes: Probe[] = []
   const head = worn.find(r => r.slot === 'Head') ?? worn[0]
-  const withLine = (key: string, value: number) => worn.map(r => r === head ? { ...r, substats: [...r.substats, { key, value }] } : r)
+  const withLine = (key: string, value: number) => worn.map(r => (r === head ? { ...r, substats: [...r.substats, { key, value }] } : r))
   const plus = new Map<string, number>()
   for (const [key, d] of BUMPS) {
     const stat = SUB_TO_STAT[key]
     probes.push({
-      member, relics: withLine(key, d), order: 0,
+      member,
+      relics: withLine(key, d),
+      order: 0,
       solve: (ds, w) => {
         if (key === 'SPD') {
           if (d > 0) plus.set(key, ds)
@@ -81,15 +109,22 @@ export function memberProbes(source: string, member: string, worn: ScanRelic[], 
     })
   }
   // Main-stat-only stats: swap the worn piece's main stat to the stat (or, when it already is that stat, to ATK%).
-  for (const [slot, main] of [['Link Rope', 'Energy Regeneration Rate'], ['Body', 'Outgoing Healing Boost'], ['Planar Sphere', `${element} DMG Boost`]] as const) {
+  for (const [slot, main] of [
+    ['Link Rope', 'Energy Regeneration Rate'],
+    ['Body', 'Outgoing Healing Boost'],
+    ['Planar Sphere', `${element} DMG Boost`],
+  ] as const) {
     const piece = worn.find(r => r.slot === slot)
     if (!piece) continue
     const already = piece.mainstat === main
     const swapped: ScanRelic = { ...piece, mainstat: already ? 'ATK' : main }
-    const oldP = parseRelic(source, piece), newP = parseRelic(source, swapped)
+    const oldP = parseRelic(source, piece),
+      newP = parseRelic(source, swapped)
     const target = parseRelic(source, { ...piece, mainstat: main }).main.stat
     probes.push({
-      member, relics: worn.map(r => r === piece ? swapped : r), order: 1,
+      member,
+      relics: worn.map(r => (r === piece ? swapped : r)),
+      order: 1,
       solve: (ds, w) => {
         // ds = w[new]*v_new - w[old]*v_old, with the target stat's weight the one unknown.
         if (already) w[target] = ((w[newP.main.stat] ?? 0) * newP.main.value - ds) / oldP.main.value
@@ -103,18 +138,27 @@ export function memberProbes(source: string, member: string, worn: ScanRelic[], 
 /** Flat ATK/HP/DEF weights from the % weights: Fribbels' panel change per flat point vs per percent. */
 export function addFlatWeights(kernel: ScenarioKernel, unit: KernelUnit, source: string, worn: ScanRelic[], w: StatVec): void {
   const head = worn.find(r => r.slot === 'Head') ?? worn[0]
-  const panel = (key: string, value: number) => kernel.basicStats(unit, {
-    source, relics: worn.map(r => r === head ? { ...r, substats: [...r.substats, { key, value }] } : r),
-  } as never) as unknown as Record<string, number>
+  const panel = (key: string, value: number) =>
+    kernel.basicStats(unit, {
+      source,
+      relics: worn.map(r => (r === head ? { ...r, substats: [...r.substats, { key, value }] } : r)),
+    } as never) as unknown as Record<string, number>
   const base = panel('ATK', 0)
   for (const k of ['ATK', 'HP', 'DEF']) {
     const perFlat = (panel(k, 100)[k] - base[k]) / 100
     const perPct = (panel(`${k}_`, 10)[k] - base[k]) / 10
-    w[k] = perPct > 0 ? (w[`${k}%`] ?? 0) * perFlat / perPct : 0
+    w[k] = perPct > 0 ? ((w[`${k}%`] ?? 0) * perFlat) / perPct : 0
   }
 }
 
-export interface ProbeMember { key: string, member: string, team: number, worn: ScanRelic[], element: string, unit: KernelUnit }
+export interface ProbeMember {
+  key: string
+  member: string
+  team: number
+  worn: ScanRelic[]
+  element: string
+  unit: KernelUnit
+}
 
 /**
  * Runs every member's probes in one parallel batch and returns weights per member (key), in raw damage of the member's
@@ -126,8 +170,8 @@ export async function simWeights(
   base: number[],
   source: string,
   kernel: ScenarioKernel,
-  evaluate: (builds: Array<{ team: number, relics: Record<string, ScanRelic[]> }>) => Promise<Array<{ sum: number, error?: string }>>,
-): Promise<{ weights: Record<string, StatVec>, probes: number }> {
+  evaluate: (builds: Array<{ team: number; relics: Record<string, ScanRelic[]> }>) => Promise<Array<{ sum: number; error?: string }>>,
+): Promise<{ weights: Record<string, StatVec>; probes: number }> {
   const probes = members.flatMap(m => memberProbes(source, m.key, m.worn, m.element).map(p => ({ p, m })))
   const evals = await evaluate(probes.map(({ p, m }) => ({ team: m.team, relics: { ...all[m.team], [m.member]: p.relics } })))
   const weights: Record<string, StatVec> = Object.fromEntries(members.map(m => [m.key, {}]))
@@ -146,8 +190,10 @@ export async function simWeights(
  * Set moves to try for a character: Fribbels' recommended relic sets (4-pc and 2+2) and ornament sets for it
  * (`scoring.simulation`), in its order, keeping only sets NouSR has a module for (others cannot be run).
  */
-export function setPlansFor(kernelCharId: string, maxRelic: number, maxPlanar: number): { plans: SetPlan[], skipped: string[] } {
-  const sim = (getCharacterConfig(kernelCharId as never)?.scoring as { simulation?: { relicSets?: string[][], ornamentSets?: string[] } } | undefined)?.simulation
+export function setPlansFor(kernelCharId: string, maxRelic: number, maxPlanar: number): { plans: SetPlan[]; skipped: string[] } {
+  const sim = (
+    getCharacterConfig(kernelCharId as never)?.scoring as { simulation?: { relicSets?: string[][]; ornamentSets?: string[] } } | undefined
+  )?.simulation
   const known = (s: string) => EQUIPMENT.setsByName.has(s)
   const plans: SetPlan[] = []
   const skipped: string[] = []
@@ -156,13 +202,20 @@ export function setPlansFor(kernelCharId: string, maxRelic: number, maxPlanar: n
     const key = [a, b].sort().join('+')
     if (seen.has(key)) continue
     seen.add(key)
-    if (!known(a) || !known(b)) { skipped.push(a === b ? a : `${a} + ${b}`); continue }
-    if (plans.filter(p => p.kind !== 'planar').length < maxRelic) plans.push(a === b ? { kind: 'relic4', sets: [a] } : { kind: 'relic22', sets: [a, b] })
+    if (!known(a) || !known(b)) {
+      skipped.push(a === b ? a : `${a} + ${b}`)
+      continue
+    }
+    if (plans.filter(p => p.kind !== 'planar').length < maxRelic)
+      plans.push(a === b ? { kind: 'relic4', sets: [a] } : { kind: 'relic22', sets: [a, b] })
   }
   for (const o of sim?.ornamentSets ?? []) {
     if (seen.has(o)) continue
     seen.add(o)
-    if (!known(o)) { skipped.push(o); continue }
+    if (!known(o)) {
+      skipped.push(o)
+      continue
+    }
     if (plans.filter(p => p.kind === 'planar').length < maxPlanar) plans.push({ kind: 'planar', sets: [o] })
   }
   return { plans, skipped }

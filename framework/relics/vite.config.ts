@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 const nousr = resolve(import.meta.dirname, '../../tools/nousr')
 const fribbelsRoot = resolve(nousr, 'vendor/hsr-optimizer')
 
-export default ({
+export default {
   root: nousr,
   resolve: {
     tsconfigPaths: true,
@@ -19,11 +19,15 @@ export default ({
     emptyOutDir: false,
     target: 'node24',
     rollupOptions: {
-      input: Object.fromEntries(['evaluate', 'predict']
-        .filter(n => existsSync(resolve(import.meta.dirname, `${n}.ts`)))
-        .map(n => [n, resolve(import.meta.dirname, `${n}.ts`)])),
+      input: Object.fromEntries(
+        ['evaluate', 'predict']
+          .filter(n => existsSync(resolve(import.meta.dirname, `${n}.ts`)))
+          .map(n => [n, resolve(import.meta.dirname, `${n}.ts`)]),
+      ),
       output: { entryFileNames: '[name].js', format: 'es' },
-      onwarn(warning, warn) { if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning) },
+      onwarn(warning, warn) {
+        if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning)
+      },
     },
   },
-})
+}

@@ -36,9 +36,14 @@ export interface Evaluation {
 }
 
 /** A set-changing move: 4-piece relic set, 2+2 relic sets, or a 2-piece planar set. */
-export type SetPlan = { kind: 'relic4', sets: [string] } | { kind: 'relic22', sets: [string, string] } | { kind: 'planar', sets: [string] }
+export type SetPlan = { kind: 'relic4'; sets: [string] } | { kind: 'relic22'; sets: [string, string] } | { kind: 'planar'; sets: [string] }
 
-export interface Change { member: string, slot: string, from: string, to: string }
+export interface Change {
+  member: string
+  slot: string
+  from: string
+  to: string
+}
 
 export interface Move {
   member: string
@@ -60,7 +65,7 @@ export interface SearchInput {
   /** Cheap pre-ranking score of one relic for one member (higher = better). */
   proxy: (member: string, uid: string) => number
   /** Candidates per (member, slot): best `sameSet` of the current piece's set and best `otherSet` of any other set. */
-  perSlot?: { sameSet: number, otherSet: number }
+  perSlot?: { sameSet: number; otherSet: number }
   /** Only try a slot candidate whose proxy beats the current piece's (default true). */
   requireProxyGain?: boolean
   setPlans?: Record<string, SetPlan[]>
@@ -99,11 +104,14 @@ export interface SearchResult {
 }
 
 export const buildKey = (b: Build): string =>
-  Object.keys(b).sort().map(m => `${m}:${SLOTS.map(s => b[m][s] ?? '-').join(',')}`).join('|')
+  Object.keys(b)
+    .sort()
+    .map(m => `${m}:${SLOTS.map(s => b[m][s] ?? '-').join(',')}`)
+    .join('|')
 
 const clone = (b: Build): Build => Object.fromEntries(Object.entries(b).map(([m, s]) => [m, { ...s }]))
 
-export function holderOf(b: Build, uid: string): { member: string, slot: string } | undefined {
+export function holderOf(b: Build, uid: string): { member: string; slot: string } | undefined {
   for (const [member, slots] of Object.entries(b)) for (const [slot, u] of Object.entries(slots)) if (u === uid) return { member, slot }
   return undefined
 }
@@ -112,7 +120,7 @@ export function holderOf(b: Build, uid: string): { member: string, slot: string 
  * Puts `uid` on `member` in `slot`. If another member wears it, that member gets `member`'s previous piece (a swap), so a
  * relic is never on two characters.
  */
-export function assign(b: Build, member: string, slot: string, uid: string): { build: Build, changes: Change[] } {
+export function assign(b: Build, member: string, slot: string, uid: string): { build: Build; changes: Change[] } {
   const out = clone(b)
   const prev = out[member][slot]
   if (prev === uid) return { build: out, changes: [] }
@@ -128,7 +136,12 @@ export function assign(b: Build, member: string, slot: string, uid: string): { b
   return { build: out, changes }
 }
 
-interface Candidate { build: Build, changes: Change[], kind: 'slot' | 'set', description: string }
+interface Candidate {
+  build: Build
+  changes: Change[]
+  kind: 'slot' | 'set'
+  description: string
+}
 
 export async function search(input: SearchInput): Promise<SearchResult> {
   const log = input.log ?? (() => {})
@@ -154,7 +167,9 @@ export async function search(input: SearchInput): Promise<SearchResult> {
     let r = ranked.get(k)
     if (!r) {
       const score = new Map((bySlot.get(slot) ?? []).map(i => [i.uid, input.proxy(member, i.uid)]))
-      r = [...(bySlot.get(slot) ?? [])].sort((a, b) => score.get(b.uid)! - score.get(a.uid)! || (a.uid < b.uid ? -1 : a.uid > b.uid ? 1 : 0))
+      r = [...(bySlot.get(slot) ?? [])].sort(
+        (a, b) => score.get(b.uid)! - score.get(a.uid)! || (a.uid < b.uid ? -1 : a.uid > b.uid ? 1 : 0),
+      )
       ranked.set(k, r)
     }
     return r
@@ -170,12 +185,18 @@ export async function search(input: SearchInput): Promise<SearchResult> {
     const seen = new Set<string>()
     for (let i = 0; i < builds.length; i++) {
       if (cache.has(keys[i]) || seen.has(keys[i])) continue
-      if (evaluations + todo.length >= input.maxEvaluations) { outOfBudget = true; break }
+      if (evaluations + todo.length >= input.maxEvaluations) {
+        outOfBudget = true
+        break
+      }
       seen.add(keys[i])
       todo.push(i)
     }
     if (todo.length) {
-      const res = await input.evaluate(todo.map(i => builds[i]), bar)
+      const res = await input.evaluate(
+        todo.map(i => builds[i]),
+        bar,
+      )
       if (res.length !== todo.length) throw new Error(`evaluate returned ${res.length} results for ${todo.length} builds`)
       todo.forEach((i, j) => cache.set(keys[i], res[j]))
       evaluations += todo.length
@@ -214,7 +235,8 @@ export async function search(input: SearchInput): Promise<SearchResult> {
     const curUid = cur[member][slot]
     const curItem = curUid === undefined ? undefined : items.get(curUid)
     const floor = curUid === undefined ? -Infinity : input.proxy(member, curUid)
-    const same: Candidate[] = [], other: Candidate[] = []
+    const same: Candidate[] = [],
+      other: Candidate[] = []
     for (const i of rankedFor(member, slot)) {
       if (i.uid === curUid) continue
       if (requireGain && !(input.proxy(member, i.uid) > floor)) break
@@ -223,7 +245,12 @@ export async function search(input: SearchInput): Promise<SearchResult> {
       const { build, changes } = assign(cur, member, slot, i.uid)
       // A constrained-out piece does not use up a candidate place: the next one by proxy is tried instead.
       if (input.accept && !input.accept(build)) continue
-      ;(isSame ? same : other).push({ build, changes, kind: 'slot' as const, description: `${slot}: ${curUid ?? '(empty)'} -> ${i.uid} (${i.set})` })
+      ;(isSame ? same : other).push({
+        build,
+        changes,
+        kind: 'slot' as const,
+        description: `${slot}: ${curUid ?? '(empty)'} -> ${i.uid} (${i.set})`,
+      })
       if (same.length >= per.sameSet && other.length >= per.otherSet) break
     }
     return [...same, ...other]
@@ -237,12 +264,13 @@ export async function search(input: SearchInput): Promise<SearchResult> {
     const out: Candidate[] = []
     const seen = new Set<string>()
     for (const freeOnly of [false, true]) {
-      const best = (slot: string, set: string) => rankedFor(member, slot).find(i => {
-        if (i.set !== set) return false
-        if (!freeOnly) return true
-        const h = holderOf(cur, i.uid)
-        return !h || h.member === member
-      })
+      const best = (slot: string, set: string) =>
+        rankedFor(member, slot).find(i => {
+          if (i.set !== set) return false
+          if (!freeOnly) return true
+          const h = holderOf(cur, i.uid)
+          return !h || h.member === member
+        })
       for (const plan of input.setPlans?.[member] ?? []) {
         let picks: Array<[string, Item]> | undefined
         if (plan.kind === 'planar' || plan.kind === 'relic4') {
@@ -252,12 +280,16 @@ export async function search(input: SearchInput): Promise<SearchResult> {
         } else {
           const [a, b] = plan.sets
           let bestSum = -Infinity
-          for (let x = 0; x < 4; x++) for (let y = x + 1; y < 4; y++) {
-            const p = RELIC_SLOTS.map((s, k) => [s, best(s, k === x || k === y ? a : b)] as [string, Item | undefined])
-            if (!p.every(([, i]) => i)) continue
-            const sum = p.reduce((t, [, i]) => t + input.proxy(member, i!.uid), 0)
-            if (sum > bestSum) { bestSum = sum; picks = p as Array<[string, Item]> }
-          }
+          for (let x = 0; x < 4; x++)
+            for (let y = x + 1; y < 4; y++) {
+              const p = RELIC_SLOTS.map((s, k) => [s, best(s, k === x || k === y ? a : b)] as [string, Item | undefined])
+              if (!p.every(([, i]) => i)) continue
+              const sum = p.reduce((t, [, i]) => t + input.proxy(member, i!.uid), 0)
+              if (sum > bestSum) {
+                bestSum = sum
+                picks = p as Array<[string, Item]>
+              }
+            }
         }
         if (!picks) continue
         let build = cur
@@ -270,7 +302,12 @@ export async function search(input: SearchInput): Promise<SearchResult> {
         const key = buildKey(build)
         if (!changes.length || seen.has(key)) continue
         seen.add(key)
-        out.push({ build, changes, kind: 'set', description: `${plan.kind === 'relic22' ? '2+2' : plan.kind === 'relic4' ? '4-pc' : 'planar'} ${plan.sets.join(' + ')}${freeOnly ? ' (unworn pieces)' : ''}` })
+        out.push({
+          build,
+          changes,
+          kind: 'set',
+          description: `${plan.kind === 'relic22' ? '2+2' : plan.kind === 'relic4' ? '4-pc' : 'planar'} ${plan.sets.join(' + ')}${freeOnly ? ' (unworn pieces)' : ''}`,
+        })
       }
     }
     return out
@@ -286,7 +323,10 @@ export async function search(input: SearchInput): Promise<SearchResult> {
         const cands = input.accept ? all.filter(c => input.accept!(c.build)) : all
         if (!cands.length) continue
         // The bar a candidate must beat (below): curEval only rises, so a build scored below one bar stays below every later one.
-        const res = await evalAll(cands.map(c => c.build), curEval.score * (1 + minGain))
+        const res = await evalAll(
+          cands.map(c => c.build),
+          curEval.score * (1 + minGain),
+        )
         let pick = -1
         for (let i = 0; i < cands.length; i++) {
           const e = res[i]
@@ -295,8 +335,17 @@ export async function search(input: SearchInput): Promise<SearchResult> {
           if (e.score > ref) pick = i
         }
         if (pick >= 0) {
-          const c = cands[pick], after = res[pick]!
-          const move: Move = { member, kind: c.kind, description: c.description, changes: c.changes, before: curEval, after, gain: after.score / curEval.score - 1 }
+          const c = cands[pick],
+            after = res[pick]!
+          const move: Move = {
+            member,
+            kind: c.kind,
+            description: c.description,
+            changes: c.changes,
+            before: curEval,
+            after,
+            gain: after.score / curEval.score - 1,
+          }
           moves.push(move)
           log(`  + ${member} ${c.description}: ${fmt(curEval.score)} -> ${fmt(after.score)} (${(100 * move.gain).toFixed(2)}%)`)
           cur = c.build
@@ -331,7 +380,7 @@ export interface PruneInput {
  * the account's piece (a swap when another member in `keys` holds it); kept when it passes `accept`, adds no downed ally and
  * `keep(new, ref)` holds. Passes repeat until nothing changes (at most `maxPasses`). One sim per try. Deterministic.
  */
-export async function pruneNoOps(p: PruneInput): Promise<{ build: Build, reverted: Change[] }> {
+export async function pruneNoOps(p: PruneInput): Promise<{ build: Build; reverted: Change[] }> {
   let cur: Build = clone(p.build)
   const [ref] = await p.evaluate([cur])
   let curEval = ref
@@ -339,20 +388,22 @@ export async function pruneNoOps(p: PruneInput): Promise<{ build: Build, reverte
   const reverted: Change[] = []
   for (let pass = 0; pass < (p.maxPasses ?? 3); pass++) {
     let changed = false
-    for (const k of p.keys) for (const s of SLOTS) {
-      const orig = p.original[k]?.[s], now = cur[k]?.[s]
-      if (!orig || orig === now) continue
-      const h = holderOf(cur, orig)
-      if (h && (!keys.has(h.member) || h.slot !== s)) continue
-      const { build: cand, changes } = assign(cur, k, s, orig)
-      if (p.accept && !p.accept(cand)) continue
-      const [e] = await p.evaluate([cand])
-      if (e.error || e.downed > curEval.downed || !p.keep(e, ref, cand)) continue
-      reverted.push(...changes)
-      cur = cand
-      curEval = e
-      changed = true
-    }
+    for (const k of p.keys)
+      for (const s of SLOTS) {
+        const orig = p.original[k]?.[s],
+          now = cur[k]?.[s]
+        if (!orig || orig === now) continue
+        const h = holderOf(cur, orig)
+        if (h && (!keys.has(h.member) || h.slot !== s)) continue
+        const { build: cand, changes } = assign(cur, k, s, orig)
+        if (p.accept && !p.accept(cand)) continue
+        const [e] = await p.evaluate([cand])
+        if (e.error || e.downed > curEval.downed || !p.keep(e, ref, cand)) continue
+        reverted.push(...changes)
+        cur = cand
+        curEval = e
+        changed = true
+      }
     if (!changed) break
   }
   return { build: cur, reverted }

@@ -9,14 +9,19 @@ import { poolReason, relicPool, rosterConflicts, type PoolRelic } from './pool.t
  * values, times 1.2 for a member wearing 4 pieces of set "Quad", plus 2 for a 2-piece planar "Duo".
  * Member "b" gets nothing from relics whose `onlyA` flag is set, and `bonusB` extra from others.
  */
-interface Synth extends Item { value: number, onlyA?: boolean, bonusB?: number }
+interface Synth extends Item {
+  value: number
+  onlyA?: boolean
+  bonusB?: number
+}
 
 function inventory(): Synth[] {
   const out: Synth[] = []
   let n = 100
   for (const slot of SLOTS) {
     // Two worn pieces (one per member), several spares of the same set, and decoys of other sets.
-    for (let k = 0; k < 6; k++) out.push({ uid: String(n++), slot, set: slot.startsWith('P') || slot.startsWith('L') ? 'Plain' : 'Old', value: 1 + k * 0.1 })
+    for (let k = 0; k < 6; k++)
+      out.push({ uid: String(n++), slot, set: slot.startsWith('P') || slot.startsWith('L') ? 'Plain' : 'Old', value: 1 + k * 0.1 })
     out.push({ uid: String(n++), slot, set: 'Quad', value: 1.1 })
     out.push({ uid: String(n++), slot, set: 'Duo', value: 0.9 })
   }
@@ -35,7 +40,7 @@ function scoreOf(b: Build, items: Map<string, Synth>): number {
   return total
 }
 
-function setup(inv: Synth[], extra: Partial<SearchInput> = {}): { input: SearchInput, calls: Build[][] } {
+function setup(inv: Synth[], extra: Partial<SearchInput> = {}): { input: SearchInput; calls: Build[][] } {
   const items = new Map(inv.map(i => [i.uid, i]))
   // Start: member a wears the k=0 piece of each slot, member b the k=1 piece.
   const start: Build = { a: {}, b: {} }
@@ -51,9 +56,12 @@ function setup(inv: Synth[], extra: Partial<SearchInput> = {}): { input: SearchI
     items: inv,
     proxy: (_m, uid) => items.get(uid)!.value,
     perSlot: { sameSet: 2, otherSet: 2 },
-    evaluate: async (builds) => {
+    evaluate: async builds => {
       calls.push(builds)
-      return builds.map((b): Evaluation => { const s = scoreOf(b, items); return { score: s, parts: [s], downed: 0 } })
+      return builds.map((b): Evaluation => {
+        const s = scoreOf(b, items)
+        return { score: s, parts: [s], downed: 0 }
+      })
     },
     maxEvaluations: 10_000,
     ...extra,
@@ -97,7 +105,11 @@ test('set moves also try pieces nobody else wears, when the best ones are worn b
   for (const i of inv) if (i.set === 'Quad') i.value = 1.45
   // b wears the best Quad Head (b values it +10). A spare Quad Head is slightly worse by proxy.
   inv.push({ uid: '990', slot: 'Head', set: 'Quad', value: 1.5, bonusB: 10 })
-  const { input } = setup(inv, { setPlans: { a: [{ kind: 'relic4', sets: ['Quad'] }], b: [] }, perSlot: { sameSet: 2, otherSet: 0 }, members: ['a', 'b'] })
+  const { input } = setup(inv, {
+    setPlans: { a: [{ kind: 'relic4', sets: ['Quad'] }], b: [] },
+    perSlot: { sameSet: 2, otherSet: 0 },
+    members: ['a', 'b'],
+  })
   input.start.b.Head = '990'
   const r = await search(input)
   assert.equal(holderOf(r.best, '990'), 'b')
@@ -138,12 +150,13 @@ test('a move that downs an ally is refused, and errors are skipped', async () =>
   inv.push({ uid: '997', slot: 'Hands', set: 'Old', value: 40 })
   const { input } = setup(inv)
   const inner = input.evaluate
-  input.evaluate = async (builds) => (await inner(builds)).map((e, i) => {
-    const k = buildKey(builds[i])
-    if (k.includes('999')) return { ...e, downed: 1 }
-    if (k.includes('997')) return { ...e, error: 'no module' }
-    return e
-  })
+  input.evaluate = async builds =>
+    (await inner(builds)).map((e, i) => {
+      const k = buildKey(builds[i])
+      if (k.includes('999')) return { ...e, downed: 1 }
+      if (k.includes('997')) return { ...e, error: 'no module' }
+      return e
+    })
   const r = await search(input)
   assert.equal(holderOf(r.best, '999'), undefined)
   assert.equal(holderOf(r.best, '997'), undefined)
@@ -155,7 +168,15 @@ test('deterministic: same result twice and with the inventory shuffled', async (
   // Ties in the proxy (equal values) are broken by uid.
   inv.push({ uid: '501', slot: 'Feet', set: 'Old', value: 3 }, { uid: '500', slot: 'Feet', set: 'Old', value: 3 })
   const run = async (items: Synth[]) => {
-    const { input } = setup(items, { setPlans: { a: [{ kind: 'relic4', sets: ['Quad'] }, { kind: 'planar', sets: ['Duo'] }], b: [{ kind: 'planar', sets: ['Duo'] }] } })
+    const { input } = setup(items, {
+      setPlans: {
+        a: [
+          { kind: 'relic4', sets: ['Quad'] },
+          { kind: 'planar', sets: ['Duo'] },
+        ],
+        b: [{ kind: 'planar', sets: ['Duo'] }],
+      },
+    })
     const r = await search(input)
     return { best: buildKey(r.best), moves: r.moves.map(m => m.description), evals: r.evaluations }
   }
@@ -181,10 +202,15 @@ test('an empty slot starts from a baseline: the best free piece by proxy, evalua
   const { input, calls } = setup(inv, { members: ['b'] })
   delete input.start.b['Link Rope']
   const r = await search(input)
-  const best = inv.filter(i => i.slot === 'Link Rope' && i.uid !== input.start.a['Link Rope']).sort((x, y) => y.value - x.value || (x.uid < y.uid ? -1 : 1))[0]
+  const best = inv
+    .filter(i => i.slot === 'Link Rope' && i.uid !== input.start.a['Link Rope'])
+    .sort((x, y) => y.value - x.value || (x.uid < y.uid ? -1 : 1))[0]
   assert.deepEqual(r.filled, [{ member: 'b', slot: 'Link Rope', from: '', to: best.uid }])
   assert.equal(calls[0][0].b['Link Rope'], best.uid, 'the start evaluation has the baseline on')
-  assert.ok(calls.flat().every(b => b.b['Link Rope'] !== undefined), 'no build with the slot empty is evaluated')
+  assert.ok(
+    calls.flat().every(b => b.b['Link Rope'] !== undefined),
+    'no build with the slot empty is evaluated',
+  )
 })
 
 test('the baseline is searched like any other piece: a better one of another set replaces it', async () => {
@@ -193,14 +219,18 @@ test('the baseline is searched like any other piece: a better one of another set
   const items = new Map(inv.map(i => [i.uid, i]))
   // The proxy ranks 997 below the baseline but inside the --other-set places; without the proxy filter (with it, only a piece
   // the proxy ranks above the baseline is tried, and the baseline is the proxy's best).
-  const { input } = setup(inv, { members: ['b'], requireProxyGain: false, proxy: (_m, uid) => (uid === '997' ? 1.05 : items.get(uid)!.value) })
+  const { input } = setup(inv, {
+    members: ['b'],
+    requireProxyGain: false,
+    proxy: (_m, uid) => (uid === '997' ? 1.05 : items.get(uid)!.value),
+  })
   delete input.start.b['Link Rope']
   const r = await search(input)
   assert.notEqual(r.filled[0].to, '997')
   assert.equal(holderOf(r.best, '997'), 'b')
 })
 
-test('the baseline never takes a teammate\'s piece, nor one the constraint rejects', async () => {
+test("the baseline never takes a teammate's piece, nor one the constraint rejects", async () => {
   const inv = inventory()
   inv.push({ uid: '996', slot: 'Head', set: 'Old', value: 30 })
   const { input } = setup(inv, { members: ['b', 'a'], accept: b => b.b.Head !== '996' })
@@ -238,16 +268,27 @@ test('pool: every relic on the account (loadouts); the roster own relics always;
 })
 
 test('roster: a character in two teams, or a light cone used beyond the copies owned, is reported', () => {
-  const lcs = new Map([['L1', 1], ['L2', 2]])
-  const ok = rosterConflicts([
-    { team: 'a', key: 'x', character: '1', lightCone: 'L1' }, { team: 'b', key: 'y', character: '2', lightCone: 'L2' },
-    { team: 'b', key: 'z', character: '3', lightCone: 'L2' },
-  ], lcs)
+  const lcs = new Map([
+    ['L1', 1],
+    ['L2', 2],
+  ])
+  const ok = rosterConflicts(
+    [
+      { team: 'a', key: 'x', character: '1', lightCone: 'L1' },
+      { team: 'b', key: 'y', character: '2', lightCone: 'L2' },
+      { team: 'b', key: 'z', character: '3', lightCone: 'L2' },
+    ],
+    lcs,
+  )
   assert.deepEqual(ok, [])
-  const bad = rosterConflicts([
-    { team: 'archer', key: 'sparkle', character: '1306', lightCone: 'L1' },
-    { team: 'phainon', key: 'sparkle', character: '1306', lightCone: 'L1' },
-  ], lcs, () => 'Sparkle')
+  const bad = rosterConflicts(
+    [
+      { team: 'archer', key: 'sparkle', character: '1306', lightCone: 'L1' },
+      { team: 'phainon', key: 'sparkle', character: '1306', lightCone: 'L1' },
+    ],
+    lcs,
+    () => 'Sparkle',
+  )
   assert.equal(bad.length, 2)
   assert.match(bad[0], /Sparkle is in 2 teams/)
   assert.match(bad[1], /light cone L1 is used by 2 members .* has 1/)
@@ -262,7 +303,10 @@ test('exclusivity: a relic another member wears moves by a swap, never onto two 
   const worn = Object.values(r.best).flatMap(s => Object.values(s))
   assert.equal(new Set(worn).size, worn.length, 'no relic on two members')
   assert.equal(holderOf(r.best, '999'), 'b')
-  assert.ok(r.moves.some(m => m.changes.length === 2), 'a swap move was taken')
+  assert.ok(
+    r.moves.some(m => m.changes.length === 2),
+    'a swap move was taken',
+  )
   for (const m of ['a', 'b']) assert.equal(Object.keys(r.best[m]).length, 6, 'every slot still filled')
   // a got b's old Body back in pass 1; pass 2 must upgrade it to the best spare Body (value 1.5).
   assert.equal(inv.find(i => i.uid === r.best.a.Body)!.value, 1.5)
@@ -274,11 +318,18 @@ test('accept (the SPD floor): a rejected piece is never evaluated and the next a
   // 999 is by far the best Body but "lowers SPD"; 998 is second best and allowed. perSlot sameSet 1: without the
   // constraint-aware candidate list, 999 would use up the only same-set place and 998 would never be tried.
   inv.push({ uid: '999', slot: 'Body', set: 'Old', value: 50 }, { uid: '998', slot: 'Body', set: 'Old', value: 40 })
-  const { input, calls } = setup(inv, { members: ['a'], perSlot: { sameSet: 1, otherSet: 0 }, accept: (b) => !Object.values(b.a).includes('999') })
+  const { input, calls } = setup(inv, {
+    members: ['a'],
+    perSlot: { sameSet: 1, otherSet: 0 },
+    accept: b => !Object.values(b.a).includes('999'),
+  })
   const r = await search(input)
   assert.equal(holderOf(r.best, '999'), undefined)
   assert.equal(holderOf(r.best, '998'), 'a')
-  assert.ok(calls.flat().every(b => !Object.values(b).some(s => Object.values(s).includes('999'))), '999 never simulated')
+  assert.ok(
+    calls.flat().every(b => !Object.values(b).some(s => Object.values(s).includes('999'))),
+    '999 never simulated',
+  )
   // Without the constraint the search takes 999.
   const free = await search(setup(inv, { members: ['a'], perSlot: { sameSet: 1, otherSet: 0 } }).input)
   assert.equal(holderOf(free.best, '999'), 'a')
@@ -289,45 +340,72 @@ test('candidate places: a full same-set list does not stop other-set candidates 
   const quadHead = inv.find(i => i.slot === 'Head' && i.set === 'Quad')!.uid // proxy 1.1, below the Old spares 1.2..1.5
   const { input, calls } = setup(inv, { members: ['a'], perSlot: { sameSet: 1, otherSet: 1 } })
   await search(input)
-  assert.ok(calls.flat().some(b => b.a.Head === quadHead), 'the best other-set Head was tried')
+  assert.ok(
+    calls.flat().some(b => b.a.Head === quadHead),
+    'the best other-set Head was tried',
+  )
 })
 
 test('pruneNoOps: changes within the tolerance go back to the original piece; real gains, taken pieces and rejected builds stay', async () => {
   // Value per run = sum of piece values, rounded down to whole units (a step function); `tol` 0.
   const val: Record<string, number> = { o1: 1, o2: 1, o3: 1, n1: 1.4, n2: 3, n3: 1.2, x: 0 }
-  const evaluate = async (bs: Build[]) => bs.map((b): Evaluation => {
-    const s = Math.floor(Object.values(b.a).reduce((t, u) => t + val[u], 0) + 1e-9)
-    return { score: s, parts: [s], downed: Object.values(b.a).includes('x') ? 1 : 0 }
-  })
+  const evaluate = async (bs: Build[]) =>
+    bs.map((b): Evaluation => {
+      const s = Math.floor(Object.values(b.a).reduce((t, u) => t + val[u], 0) + 1e-9)
+      return { score: s, parts: [s], downed: Object.values(b.a).includes('x') ? 1 : 0 }
+    })
   const original: Build = { a: { Head: 'o1', Hands: 'o2', Body: 'o3' }, b: { Head: 'o9' } }
   // n1 (+0.4) and n3 (+0.2) change nothing after flooring; n2 (+2) is real.
   const best: Build = { a: { Head: 'n1', Hands: 'n2', Body: 'n3' }, b: { Head: 'o9' } }
   const within = (tol: number) => (e: Evaluation, ref: Evaluation) => e.parts.every((p, i) => p >= ref.parts[i] - tol - 1e-9)
   const r = await pruneNoOps({ keys: ['a'], build: best, original, evaluate, keep: within(0) })
   assert.deepEqual(r.build.a, { Head: 'o1', Hands: 'n2', Body: 'o3' })
-  assert.deepEqual(r.reverted.map(x => x.slot), ['Head', 'Body'])
+  assert.deepEqual(
+    r.reverted.map(x => x.slot),
+    ['Head', 'Body'],
+  )
   // The original piece is worn by a member outside `keys`: not taken back.
-  const r2 = await pruneNoOps({ keys: ['a'], build: { a: { Head: 'n1', Hands: 'n2', Body: 'o3' }, b: { Head: 'o1' } }, original, evaluate, keep: within(0) })
+  const r2 = await pruneNoOps({
+    keys: ['a'],
+    build: { a: { Head: 'n1', Hands: 'n2', Body: 'o3' }, b: { Head: 'o1' } },
+    original,
+    evaluate,
+    keep: within(0),
+  })
   assert.equal(r2.build.a.Head, 'n1')
   // ... but swapped back when that member is in `keys` (b gets n1, then b's own o9 back on the next try).
-  const r2b = await pruneNoOps({ keys: ['a', 'b'], build: { a: { Head: 'n1', Hands: 'n2', Body: 'o3' }, b: { Head: 'o1' } }, original, evaluate, keep: within(0) })
+  const r2b = await pruneNoOps({
+    keys: ['a', 'b'],
+    build: { a: { Head: 'n1', Hands: 'n2', Body: 'o3' }, b: { Head: 'o1' } },
+    original,
+    evaluate,
+    keep: within(0),
+  })
   assert.deepEqual(r2b.build, { a: { Head: 'o1', Hands: 'n2', Body: 'o3' }, b: { Head: 'o9' } })
   // accept vetoes a revert.
-  const r3 = await pruneNoOps({ keys: ['a'], build: best, original, evaluate, keep: within(0), accept: (b) => b.a.Body !== 'o3' })
+  const r3 = await pruneNoOps({ keys: ['a'], build: best, original, evaluate, keep: within(0), accept: b => b.a.Body !== 'o3' })
   assert.deepEqual(r3.build.a, { Head: 'o1', Hands: 'n2', Body: 'n3' })
   // No drift: each revert is checked against the search's result, not the last step. Unrounded values, tol 0.5:
   // 5.6 -> revert Head 5.2 (-0.4, ok) -> revert Body 5.0 (-0.2 from 5.2 but -0.6 from 5.6: refused).
-  const exact = async (bs: Build[]) => bs.map((b): Evaluation => { const s = Object.values(b.a).reduce((t, u) => t + val[u], 0); return { score: s, parts: [s], downed: 0 } })
+  const exact = async (bs: Build[]) =>
+    bs.map((b): Evaluation => {
+      const s = Object.values(b.a).reduce((t, u) => t + val[u], 0)
+      return { score: s, parts: [s], downed: 0 }
+    })
   const r4 = await pruneNoOps({ keys: ['a'], build: best, original, evaluate: exact, keep: within(0.5) })
   assert.deepEqual(r4.build.a, { Head: 'o1', Hands: 'n2', Body: 'n3' })
   // Passes repeat: Head o1 next to Body n3 costs 1, so Head goes back only after Body did (second pass).
-  const clash = async (bs: Build[]) => (await evaluate(bs)).map((e, i) => {
-    const s = e.parts[0] - (bs[i].a.Head === 'o1' && bs[i].a.Body === 'n3' ? 1 : 0)
-    return { ...e, score: s, parts: [s] }
-  })
+  const clash = async (bs: Build[]) =>
+    (await evaluate(bs)).map((e, i) => {
+      const s = e.parts[0] - (bs[i].a.Head === 'o1' && bs[i].a.Body === 'n3' ? 1 : 0)
+      return { ...e, score: s, parts: [s] }
+    })
   const r6 = await pruneNoOps({ keys: ['a'], build: best, original, evaluate: clash, keep: within(0) })
   assert.deepEqual(r6.build.a, { Head: 'o1', Hands: 'n2', Body: 'o3' })
-  assert.deepEqual(r6.reverted.map(x => x.slot), ['Body', 'Head'])
+  assert.deepEqual(
+    r6.reverted.map(x => x.slot),
+    ['Body', 'Head'],
+  )
   // A revert that downs an ally is refused even when the value holds.
   const downing = async (bs: Build[]) => (await exact(bs)).map((e, i) => ({ ...e, downed: bs[i].a.Head === 'o1' ? 1 : 0 }))
   const r5 = await pruneNoOps({ keys: ['a'], build: best, original, evaluate: downing, keep: within(0.5) })
@@ -337,8 +415,12 @@ test('pruneNoOps: changes within the tolerance go back to the original piece; re
 test('accept also filters set moves', async () => {
   const inv = inventory()
   for (const i of inv) if (i.set === 'Quad') i.value = 1.45
-  const { input } = setup(inv, { members: ['a'], setPlans: { a: [{ kind: 'relic4', sets: ['Quad'] }] }, perSlot: { sameSet: 2, otherSet: 0 },
-    accept: (b) => Object.values(b.a).filter(u => inv.find(i => i.uid === u)!.set === 'Quad').length < 4 })
+  const { input } = setup(inv, {
+    members: ['a'],
+    setPlans: { a: [{ kind: 'relic4', sets: ['Quad'] }] },
+    perSlot: { sameSet: 2, otherSet: 0 },
+    accept: b => Object.values(b.a).filter(u => inv.find(i => i.uid === u)!.set === 'Quad').length < 4,
+  })
   const r = await search(input)
   assert.ok(!r.moves.some(m => m.kind === 'set'))
 })

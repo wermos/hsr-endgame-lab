@@ -40,7 +40,7 @@ export interface ScoredPlacement {
 export const DEFAULT_NOISE_K = 2
 
 /** n, mean, sample sd and SE of the scales that ran (NaN = not run; -Infinity = a failed run, kept). */
-export function sampleStats(xs: number[]): { n: number, mean: number, sd: number, se: number } {
+export function sampleStats(xs: number[]): { n: number; mean: number; sd: number; se: number } {
   const v = xs.filter(x => !Number.isNaN(x))
   const n = v.length
   if (!n) return { n, mean: NaN, sd: NaN, se: NaN }
@@ -68,7 +68,10 @@ export function passes(deltas: number[], base: number[], minRel: number, k = DEF
  * "change how I play?", not "is the pick better than the runner-up?". `preferred` undefined = the check was not run (--no-setting-check:
  * the pick is kept, unchecked). A default that fails to run (a sim error) while the pick runs is replaced.
  */
-export function adoptSetting(o: { pick: number, def: number, preferred?: boolean, pickFails?: boolean, defFails?: boolean }): { chosen: number, why: 'default' | 'passed' | 'default fails' | 'not checked' | 'kept default' } {
+export function adoptSetting(o: { pick: number; def: number; preferred?: boolean; pickFails?: boolean; defFails?: boolean }): {
+  chosen: number
+  why: 'default' | 'passed' | 'default fails' | 'not checked' | 'kept default'
+} {
   if (o.pick === o.def) return { chosen: o.def, why: 'default' }
   if (o.defFails && !o.pickFails) return { chosen: o.pick, why: 'default fails' }
   if (o.preferred === undefined) return { chosen: o.pick, why: 'not checked' }
@@ -95,14 +98,25 @@ export const DEFAULT_MC_SEEDS = 200
  * a failed attempt costs the window); `uncapped`: objective.ts `uncappedPoints` (PF / AS); both for the value engine's attempt price
  * (user 2026-12-25).
  */
-export interface SeedOutcome { cleared: boolean, cycle?: number, clearedAt?: number, points?: number, av?: number, uncapped?: number, downed: number, error?: string }
+export interface SeedOutcome {
+  cleared: boolean
+  cycle?: number
+  clearedAt?: number
+  points?: number
+  av?: number
+  uncapped?: number
+  downed: number
+  error?: string
+}
 
 /** Wilson score interval of k successes in n trials (z = 1.96: 95%). */
-export function wilson(k: number, n: number, z = 1.96): { low: number, high: number } {
-  if (!(Number.isInteger(k) && Number.isInteger(n) && n > 0 && k >= 0 && k <= n)) throw new Error(`wilson: needs 0 <= k <= n, n >= 1 whole numbers; got ${k} / ${n}`)
-  const p = k / n, z2 = z * z
+export function wilson(k: number, n: number, z = 1.96): { low: number; high: number } {
+  if (!(Number.isInteger(k) && Number.isInteger(n) && n > 0 && k >= 0 && k <= n))
+    throw new Error(`wilson: needs 0 <= k <= n, n >= 1 whole numbers; got ${k} / ${n}`)
+  const p = k / n,
+    z2 = z * z
   const mid = (p + z2 / (2 * n)) / (1 + z2 / n)
-  const half = (z / (1 + z2 / n)) * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n))
+  const half = (z / (1 + z2 / n)) * Math.sqrt((p * (1 - p)) / n + z2 / (4 * n * n))
   return { low: Math.max(0, mid - half), high: Math.min(1, mid + half) }
 }
 
@@ -110,7 +124,7 @@ export function wilson(k: number, n: number, z = 1.96): { low: number, high: num
  * The default's result a pick's attempt must beat. MoC: the default's expected-value clear cycle (NouSR count; undefined = the
  * default does not clear, so any clear beats it). PF / AS: the median of the default's own seeded points (NaN = none).
  */
-export type BeatRef = { mode: 'moc', cycle?: number } | { mode: 'pf' | 'as', points: number }
+export type BeatRef = { mode: 'moc'; cycle?: number } | { mode: 'pf' | 'as'; points: number }
 
 /** Whether one attempt beats the default (MoC: clears in fewer cycles; PF / AS: >= (1 + minRel) x the default's points). */
 export function beatsDefault(seed: SeedOutcome, ref: BeatRef, minRel: number): boolean {
@@ -129,7 +143,11 @@ export function median(xs: number[]): number {
 }
 
 /** Chance that one attempt beats the default: k of n seeds, p = k / n and its Wilson 95% interval; `errors` = seeds that failed to run. */
-export function chanceToBeat(seeds: SeedOutcome[], ref: BeatRef, minRel: number): { k: number, n: number, p: number, low: number, high: number, errors: number } {
+export function chanceToBeat(
+  seeds: SeedOutcome[],
+  ref: BeatRef,
+  minRel: number,
+): { k: number; n: number; p: number; low: number; high: number; errors: number } {
   const n = seeds.length
   if (!n) throw new Error('chanceToBeat: no seeds')
   const k = seeds.filter(s => beatsDefault(s, ref, minRel)).length
@@ -140,8 +158,11 @@ export function chanceToBeat(seeds: SeedOutcome[], ref: BeatRef, minRel: number)
  * Newcombe's hybrid score interval (method 10) for p1 - p2 of two independent binomials, from each one's Wilson interval:
  * low = d - sqrt((p1 - l1)^2 + (u2 - p2)^2), high = d + sqrt((u1 - p1)^2 + (p2 - l2)^2), d = p1 - p2.
  */
-export function newcombe(k1: number, n1: number, k2: number, n2: number, z = 1.96): { diff: number, low: number, high: number } {
-  const a = wilson(k1, n1, z), b = wilson(k2, n2, z), p1 = k1 / n1, p2 = k2 / n2
+export function newcombe(k1: number, n1: number, k2: number, n2: number, z = 1.96): { diff: number; low: number; high: number } {
+  const a = wilson(k1, n1, z),
+    b = wilson(k2, n2, z),
+    p1 = k1 / n1,
+    p2 = k2 / n2
   return { diff: p1 - p2, low: p1 - p2 - Math.hypot(p1 - a.low, b.high - p2), high: p1 - p2 + Math.hypot(a.high - p1, p2 - b.low) }
 }
 
@@ -165,7 +186,12 @@ export function looksOf(seeds: number): number[] {
  * cannot (its chance's upper bound below `minChance`, or the difference's upper bound at or below 0), else undefined (look again).
  * Without the default's seeds (they failed to run) only the first bound applies, as in the caller's fallback.
  */
-export function interimVerdict(pick: { k: number, n: number }, def: { k: number, n: number } | undefined, minChance: number, z = LOOK_Z): 'pass' | 'fail' | undefined {
+export function interimVerdict(
+  pick: { k: number; n: number },
+  def: { k: number; n: number } | undefined,
+  minChance: number,
+  z = LOOK_Z,
+): 'pass' | 'fail' | undefined {
   const w = wilson(pick.k, pick.n, z)
   const d = def ? newcombe(pick.k, pick.n, def.k, def.n, z) : undefined
   if (w.low >= minChance && (!d || d.low > 0)) return 'pass'
@@ -187,14 +213,19 @@ export function cannotReach(k: number, n: number, total: number, bar: number, z 
  * The fair verdict (user 2026-12-10): preferred when the pick's chance of A has its lower bound at `minChance` or above AND beats the
  * default's chance of the same event (Newcombe lower bound > 0). The caller then applies `adoptSetting`.
  */
-export function chancePreferred(pick: { k: number, n: number, low: number }, def: { k: number, n: number }, minChance: number): { preferred: boolean, diff: { diff: number, low: number, high: number } } {
+export function chancePreferred(
+  pick: { k: number; n: number; low: number },
+  def: { k: number; n: number },
+  minChance: number,
+): { preferred: boolean; diff: { diff: number; low: number; high: number } } {
   const diff = newcombe(pick.k, pick.n, def.k, def.n)
   return { preferred: pick.low >= minChance && diff.low > 0, diff }
 }
 
 /** P_R = 1 - (1 - p)^R: the chance that at least one of R attempts beats the default. */
 export function withAttempts(p: number, attempts: number): number {
-  if (!(p >= 0 && p <= 1) || !(Number.isInteger(attempts) && attempts >= 1)) throw new Error(`withAttempts: p in [0, 1] and a whole number of attempts >= 1; got ${p} / ${attempts}`)
+  if (!(p >= 0 && p <= 1) || !(Number.isInteger(attempts) && attempts >= 1))
+    throw new Error(`withAttempts: p in [0, 1] and a whole number of attempts >= 1; got ${p} / ${attempts}`)
   return 1 - (1 - p) ** attempts
 }
 
@@ -211,7 +242,7 @@ export function expectedBanked(seeds: SeedOutcome[], ref: BeatRef, minRel: numbe
 }
 
 /** MoC: P(clear by game cycle k) per attempt, k = 0 .. the last cycle any seed cleared in (cumulative). */
-export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number, p: number }> {
+export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number; p: number }> {
   const done = seeds.filter(s => s.error === undefined && s.cleared && s.cycle !== undefined).map(s => s.cycle! - 1)
   if (!done.length || !seeds.length) return []
   const last = Math.max(...done)
@@ -224,7 +255,7 @@ export function clearByCycle(seeds: SeedOutcome[]): Array<{ cycles: number, p: n
  * p = k / n with its Wilson 95% interval. Seeds that failed to run are left out of n (they are reported separately). Undefined
  * when no seed ran.
  */
-export function clearShare(seeds: SeedOutcome[]): { k: number, n: number, p: number, low: number, high: number } | undefined {
+export function clearShare(seeds: SeedOutcome[]): { k: number; n: number; p: number; low: number; high: number } | undefined {
   const ran = seeds.filter(s => s.error === undefined)
   if (!ran.length) return undefined
   const k = ran.filter(s => s.cleared).length
@@ -234,7 +265,10 @@ export function clearShare(seeds: SeedOutcome[]): { k: number, n: number, p: num
 // ------------------------------------------------------------- chance-scored relic search (user 2026-12-10)
 
 /** A run's clear as the chance search reads it (NouSR cycle count; game Cycles Used = cycle - 1). */
-export interface ClearOf { cleared: boolean, cycle?: number }
+export interface ClearOf {
+  cleared: boolean
+  cycle?: number
+}
 
 /**
  * Starward step 2 runs a second relic search scored by the seeded chance for a MoC (setting, default) pair only where the
@@ -268,32 +302,52 @@ export const countedUnits = (v: ScoredPlacement): number => (v.significant === f
 
 /** Per mode, the best feasible placement by units (SPD-lowering ones only when `allowSpdLowering`). */
 export function bestPerMode<T extends ScoredPlacement>(all: T[], nModes: number, allowSpdLowering: boolean): Array<T | undefined> {
-  return Array.from({ length: nModes }, (_, mi) => all
-    .filter(v => v.m === mi && !v.infeasible && (allowSpdLowering || !v.spdLowering))
-    .sort((a, b) => countedUnits(b) - countedUnits(a))[0])
+  return Array.from(
+    { length: nModes },
+    (_, mi) =>
+      all
+        .filter(v => v.m === mi && !v.infeasible && (allowSpdLowering || !v.spdLowering))
+        .sort((a, b) => countedUnits(b) - countedUnits(a))[0],
+  )
 }
 
 /** Value of a relic: sum over modes of max(0, best counted units). */
-export const relicUnits = (best: Array<ScoredPlacement | undefined>): number => best.reduce((t, v) => t + Math.max(0, v ? countedUnits(v) : 0), 0)
+export const relicUnits = (best: Array<ScoredPlacement | undefined>): number =>
+  best.reduce((t, v) => t + Math.max(0, v ? countedUnits(v) : 0), 0)
 
 /**
  * The per-scale change a mode's best placement brings if the optimizer would equip it: it passes the benefit check (`worth`;
  * when not given, a positive mean), else none.
  */
-const equipped = (v: ScoredPlacement | undefined): ScoredPlacement | undefined => (v && (v.worth ?? v.units > 0) && !v.deltas.some(x => x === -Infinity) ? v : undefined)
+const equipped = (v: ScoredPlacement | undefined): ScoredPlacement | undefined =>
+  v && (v.worth ?? v.units > 0) && !v.deltas.some(x => x === -Infinity) ? v : undefined
 
 /**
  * Gain of levelling over equipping as is. `best15[m]` / `bestNow[m]`: the modes' best placements of the +15 relic and the relic
  * as it is now; `base[m]` = the mode's roster value per scale. Compared with `gainPaired` / `gainPasses` (paired per HP scale, or
  * per seed on a chance-priced node; unpaired when the two sit on differently paired nodes).
  */
-export function levellingGain(best15: Array<ScoredPlacement | undefined>, bestNow: Array<ScoredPlacement | undefined>, base: number[][], minRel: number, k = DEFAULT_NOISE_K): { units: number, worth: boolean, perMode: number[][] } {
+export function levellingGain(
+  best15: Array<ScoredPlacement | undefined>,
+  bestNow: Array<ScoredPlacement | undefined>,
+  base: number[][],
+  minRel: number,
+  k = DEFAULT_NOISE_K,
+): { units: number; worth: boolean; perMode: number[][] } {
   const perMode = base.map((b, m) => gainPaired(equipped(best15[m]), equipped(bestNow[m]), b).d)
-  return { units: relicUnits(best15) - relicUnits(bestNow), worth: base.some((b, m) => gainPasses(equipped(best15[m]), equipped(bestNow[m]), b, minRel, k)), perMode }
+  return {
+    units: relicUnits(best15) - relicUnits(bestNow),
+    worth: base.some((b, m) => gainPasses(equipped(best15[m]), equipped(bestNow[m]), b, minRel, k)),
+    perMode,
+  }
 }
 
 /** Paired samples of a gain (`ScoredPlacement.deltas` with its pairing and base). */
-export interface Paired { deltas: number[], pairing?: string, base?: number[] }
+export interface Paired {
+  deltas: number[]
+  pairing?: string
+  base?: number[]
+}
 
 /**
  * `a` minus `b` (undefined = no change: zeros) as paired samples, with the base each is relative to. Same pairing (both per HP
@@ -301,16 +355,22 @@ export interface Paired { deltas: number[], pairing?: string, base?: number[] }
  * (one on a chance node's seeds, one per HP scale) have no common pairing: `d` is undefined and the comparison is unpaired
  * (`unpaired`: difference of the means, SEs in quadrature, difference of the mean relative gains).
  */
-export function gainPaired(a: Paired | undefined, b: Paired | undefined, modeBase: number[]): { d: number[], base: number[], unpaired?: { mean: number, se: number, rel: number } } {
+export function gainPaired(
+  a: Paired | undefined,
+  b: Paired | undefined,
+  modeBase: number[],
+): { d: number[]; base: number[]; unpaired?: { mean: number; se: number; rel: number } } {
   if (a && b && (a.pairing ?? '') !== (b.pairing ?? '')) {
-    const sa = sampleStats(a.deltas), sb = sampleStats(b.deltas)
+    const sa = sampleStats(a.deltas),
+      sb = sampleStats(b.deltas)
     const rel = (x: Paired) => sampleStats(x.deltas.map((d, s) => d / Math.max(1e-9, Math.abs((x.base ?? modeBase)[s])))).mean
     const mean = sa.mean - sb.mean
     return { d: [mean], base: [NaN], unpaired: { mean, se: Math.hypot(sa.se, sb.se), rel: rel(a) - rel(b) } }
   }
   const ref = a ?? b
   const n = ref ? ref.deltas.length : modeBase.length
-  const x = a?.deltas ?? Array(n).fill(0), z = b?.deltas ?? Array(n).fill(0)
+  const x = a?.deltas ?? Array(n).fill(0),
+    z = b?.deltas ?? Array(n).fill(0)
   return { d: x.map((v, s) => v - z[s]), base: ref?.base ?? modeBase }
 }
 
@@ -337,7 +397,8 @@ export function parseBankedResult(s: string | undefined): Map<number, number> {
   if (s === undefined || s === '') return out
   for (const part of s.split(',')) {
     const m = /^\s*(\d+)\s*=\s*(\d+)\s*$/.exec(part)
-    if (!m || Number(m[1]) < 1) throw new Error(`--banked-result "${s}": use node=cycles[,node=cycles] (node 1..3, game Cycles Used >= 0), e.g. 1=0`)
+    if (!m || Number(m[1]) < 1)
+      throw new Error(`--banked-result "${s}": use node=cycles[,node=cycles] (node 1..3, game Cycles Used >= 0), e.g. 1=0`)
     if (out.has(Number(m[1]))) throw new Error(`--banked-result "${s}": node ${m[1]} given twice`)
     out.set(Number(m[1]), Number(m[2]))
   }
@@ -351,7 +412,8 @@ export function parseBankedResult(s: string | undefined): Map<number, number> {
 export function attemptMatches(s: SeedOutcome, banked: number | undefined): boolean {
   if (s.error !== undefined) throw new Error(`chance-priced node: a seeded run failed: ${s.error}`)
   if (!s.cleared) return false
-  if (s.cycle === undefined || !Number.isInteger(s.cycle) || s.cycle < 1) throw new Error(`chance-priced node: a clear without a valid cycle count (${String(s.cycle)})`)
+  if (s.cycle === undefined || !Number.isInteger(s.cycle) || s.cycle < 1)
+    throw new Error(`chance-priced node: a clear without a valid cycle count (${String(s.cycle)})`)
   return banked === undefined || s.cycle - 1 <= banked
 }
 
@@ -360,9 +422,10 @@ export function attemptMatches(s: SeedOutcome, banked: number | undefined): bool
  * banked + 1), and gap = F - banked, the cycles one matching attempt saves. Without a banked result the gap is 1 cycle and no
  * fallback may be given.
  */
-export function chanceFallback(banked: number | undefined, fallback: number | undefined): { gap: number, fallback?: number } {
+export function chanceFallback(banked: number | undefined, fallback: number | undefined): { gap: number; fallback?: number } {
   if (banked === undefined) {
-    if (fallback !== undefined) throw new Error('--chance-fallback needs --banked-result for the node (the fallback is in game Cycles Used)')
+    if (fallback !== undefined)
+      throw new Error('--chance-fallback needs --banked-result for the node (the fallback is in game Cycles Used)')
     return { gap: 1 }
   }
   if (!(Number.isInteger(banked) && banked >= 0)) throw new Error(`banked result ${banked}: a whole number of game cycles >= 0`)
@@ -378,12 +441,23 @@ export function expectedBankedCycles(p: number, attempts: number, banked: number
 }
 
 /** The paired change of the per-attempt chance: p0 -> p1 over the same seeds, its SE from the per-seed differences, and the seeds that moved. */
-export function chanceChange(x0: boolean[], x1: boolean[]): { n: number, p0: number, p1: number, diff: number, se: number, better: number, worse: number } {
+export function chanceChange(
+  x0: boolean[],
+  x1: boolean[],
+): { n: number; p0: number; p1: number; diff: number; se: number; better: number; worse: number } {
   const n = x0.length
   if (!n || x1.length !== n) throw new Error(`chanceChange: needs the same seeds on both builds (${x0.length} / ${x1.length})`)
   const d = x1.map((v, i) => Number(v) - Number(x0[i]))
   const st = sampleStats(d)
-  return { n, p0: x0.filter(Boolean).length / n, p1: x1.filter(Boolean).length / n, diff: st.mean, se: st.se, better: d.filter(v => v > 0).length, worse: d.filter(v => v < 0).length }
+  return {
+    n,
+    p0: x0.filter(Boolean).length / n,
+    p1: x1.filter(Boolean).length / n,
+    diff: st.mean,
+    se: st.se,
+    better: d.filter(v => v > 0).length,
+    worse: d.filter(v => v < 0).length,
+  }
 }
 
 /**
@@ -417,21 +491,28 @@ export function setCounts(sets: string[]): Map<string, number> {
   return c
 }
 /** Bonus tiers lost when piece `index` of `sets` (one kind) becomes set `to`: e.g. [{ set, from: 2, to: 1 }] = 4-piece -> 2-piece. */
-export function tiersLost(sets: string[], index: number, to: string, planar: boolean): Array<{ set: string, from: number, to: number }> {
+export function tiersLost(sets: string[], index: number, to: string, planar: boolean): Array<{ set: string; from: number; to: number }> {
   return tiersLostMany(sets, new Map([[index, to]]), planar)
 }
 /** `tiersLost` for several pieces changed at once (index -> new set), e.g. a set relabel of a whole kind (setceiling.ts). */
-export function tiersLostMany(sets: string[], changes: Map<number, string>, planar: boolean): Array<{ set: string, from: number, to: number }> {
-  const before = setCounts(sets), after = setCounts(sets.map((s, i) => changes.get(i) ?? s))
-  return [...before].map(([set, n]) => ({ set, from: setTier(n, planar), to: setTier(after.get(set) ?? 0, planar) })).filter(x => x.to < x.from)
+export function tiersLostMany(
+  sets: string[],
+  changes: Map<number, string>,
+  planar: boolean,
+): Array<{ set: string; from: number; to: number }> {
+  const before = setCounts(sets),
+    after = setCounts(sets.map((s, i) => changes.get(i) ?? s))
+  return [...before]
+    .map(([set, n]) => ({ set, from: setTier(n, planar), to: setTier(after.get(set) ?? 0, planar) }))
+    .filter(x => x.to < x.from)
 }
 /** "4->2" / "2->0" for a lost tier, in pieces as the game counts bonuses. */
-export const tierLabel = (t: { from: number, to: number }, _planar: boolean): string => `${2 * t.from}->${2 * t.to}` // tier x = 2x pieces
+export const tierLabel = (t: { from: number; to: number }, _planar: boolean): string => `${2 * t.from}->${2 * t.to}` // tier x = 2x pieces
 /**
  * The measuring clone: `r` with its set relabelled (main stat, substats, level and slot untouched), so only the set count of the
  * member changes. `setId` / `name` must be a set of the same kind the member does not wear (one piece of a set gives no bonus).
  */
-export function relabelSet<T extends { set_id: string, name?: string, _uid?: string }>(r: T, setId: string, name: string, uid: string): T {
+export function relabelSet<T extends { set_id: string; name?: string; _uid?: string }>(r: T, setId: string, name: string, uid: string): T {
   return { ...r, set_id: setId, name, _uid: uid }
 }
 
@@ -445,7 +526,12 @@ export function relabelSet<T extends { set_id: string, name?: string, _uid?: str
 export function pricedBonus(deltas: number[], units: number, k = DEFAULT_NOISE_K): number {
   if (!sampleStats(deltas).n) return 0 // nothing measured
   if (units >= 0) return units
-  return significantGain(deltas.map(d => -d), k) ? units : 0
+  return significantGain(
+    deltas.map(d => -d),
+    k,
+  )
+    ? units
+    : 0
 }
 
 // ------------------------------------------------------------------------------------- adaptive HP scales (user 2026-12-06)
@@ -457,7 +543,8 @@ export function pricedBonus(deltas: number[], units: number, k = DEFAULT_NOISE_K
 export function nodeJitter(scales: number[], values: number[]): number {
   const n = scales.length
   if (n < 3) return NaN
-  const mx = scales.reduce((t, x) => t + x, 0) / n, my = values.reduce((t, x) => t + x, 0) / n
+  const mx = scales.reduce((t, x) => t + x, 0) / n,
+    my = values.reduce((t, x) => t + x, 0) / n
   const sxx = scales.reduce((t, x) => t + (x - mx) ** 2, 0)
   const b = sxx > 0 ? scales.reduce((t, x, i) => t + (x - mx) * (values[i] - my), 0) / sxx : 0
   const res = values.map((y, i) => y - (my + b * (scales[i] - mx)))
@@ -468,7 +555,8 @@ export function nodeJitter(scales: number[], values: number[]): number {
 export const minDetectable = (jitter: number, n: number, k = DEFAULT_NOISE_K): number => (k * Math.SQRT2 * jitter) / Math.sqrt(n)
 
 /** n enemy-HP scales evenly over [lo, hi] (the same range as the standard ones), rounded to 1e-6. */
-export const evenScales = (lo: number, hi: number, n: number): number[] => Array.from({ length: n }, (_, i) => Math.round((lo + ((hi - lo) * i) / (n - 1)) * 1e6) / 1e6)
+export const evenScales = (lo: number, hi: number, n: number): number[] =>
+  Array.from({ length: n }, (_, i) => Math.round((lo + ((hi - lo) * i) / (n - 1)) * 1e6) / 1e6)
 
 // ------------------------------------------------------------------------------------------- node settings (ledger 66)
 // A node's setting (Cacophony / Finality's Axiom, kit options such as Pearl's Technique target) is the player's choice, made per
@@ -482,9 +570,18 @@ export const evenScales = (lo: number, hi: number, n: number): number[] => Array
  * `<pick id>=<member key>` other than `policy=` is a player pick (player-picks.ts, job nemesis-pick): "nemesis=sunday" -> { picks:
  * { nemesis: 'sunday' } }.
  */
-export function parseSettingLabel(label: string): { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string, picks?: Record<string, string> } {
-  const out: { stageBuff?: string, kitOptions?: Record<string, Record<string, string>>, policy?: string, picks?: Record<string, string> } = {}
-  for (const part of label.split(' + ').map(s => s.trim()).filter(Boolean)) {
+export function parseSettingLabel(label: string): {
+  stageBuff?: string
+  kitOptions?: Record<string, Record<string, string>>
+  policy?: string
+  picks?: Record<string, string>
+} {
+  const out: { stageBuff?: string; kitOptions?: Record<string, Record<string, string>>; policy?: string; picks?: Record<string, string> } =
+    {}
+  for (const part of label
+    .split(' + ')
+    .map(s => s.trim())
+    .filter(Boolean)) {
     const m = /^([^.=\s]+)\.([^=\s]+)=(.+)$/.exec(part)
     const p = /^policy=([A-Za-z0-9_-]+)$/.exec(part)
     const k = /^([a-z][a-z0-9_]*)=([a-z][a-z0-9_]*)$/.exec(part)
@@ -495,8 +592,7 @@ export function parseSettingLabel(label: string): { stageBuff?: string, kitOptio
     else if (k) {
       if (out.picks?.[k[1]] !== undefined) throw new Error(`setting "${label}": two picks for "${k[1]}"`)
       out.picks = { ...out.picks, [k[1]]: k[2] }
-    }
-    else if (out.stageBuff !== undefined) throw new Error(`setting "${label}": two stage buffs`)
+    } else if (out.stageBuff !== undefined) throw new Error(`setting "${label}": two stage buffs`)
     else out.stageBuff = part
   }
   return out
@@ -509,38 +605,68 @@ export function parseSettingLabel(label: string): { stageBuff?: string, kitOptio
  * `candidates` (the run's own team list, as given on its command line) is returned: the engine finds each team there first, then
  * among the default candidates (2026-12-25: a MoC-only run made with --candidates).
  */
-export function runOverrides(options: Record<string, unknown> | undefined, defaultCycles: number, file = 'run'): { cycles: number, targeting?: string, eidolons?: Record<string, number>, candidates?: string[] } {
+export function runOverrides(
+  options: Record<string, unknown> | undefined,
+  defaultCycles: number,
+  file = 'run',
+): { cycles: number; targeting?: string; eidolons?: Record<string, number>; candidates?: string[] } {
   const o = options ?? {}
   const given = (k: string) => o[k] !== undefined && o[k] !== null && o[k] !== false
-  if (given('hp-scale') && Number(o['hp-scale']) !== 1) throw new Error(`${file}: made with --hp-scale ${String(o['hp-scale'])}; the value engine sets the enemy HP per scale itself and cannot re-read it`)
+  if (given('hp-scale') && Number(o['hp-scale']) !== 1)
+    throw new Error(
+      `${file}: made with --hp-scale ${String(o['hp-scale'])}; the value engine sets the enemy HP per scale itself and cannot re-read it`,
+    )
   const cycles = given('stage-cycles') ? Number(o['stage-cycles']) : defaultCycles
   if (!Number.isInteger(cycles) || cycles < 1) throw new Error(`${file}: stage-cycles ${String(o['stage-cycles'])}`)
   let eidolons: Record<string, number> | undefined
   if (given('eidolon')) {
-    eidolons = Object.fromEntries(String(o.eidolon).split(',').map(kv => kv.split('=')).map(([k, v]) => {
-      const e = Number(v)
-      if (!k?.trim() || !Number.isInteger(e) || e < 0 || e > 6) throw new Error(`${file}: eidolon "${String(o.eidolon)}" is not key=0..6[,key=n]`)
-      return [k.trim(), e]
-    }))
+    eidolons = Object.fromEntries(
+      String(o.eidolon)
+        .split(',')
+        .map(kv => kv.split('='))
+        .map(([k, v]) => {
+          const e = Number(v)
+          if (!k?.trim() || !Number.isInteger(e) || e < 0 || e > 6)
+            throw new Error(`${file}: eidolon "${String(o.eidolon)}" is not key=0..6[,key=n]`)
+          return [k.trim(), e]
+        }),
+    )
   }
-  const candidates = given('candidates') ? String(o.candidates).split(',').map(s => s.trim()).filter(Boolean) : undefined
+  const candidates = given('candidates')
+    ? String(o.candidates)
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+    : undefined
   if (candidates && !candidates.length) throw new Error(`${file}: candidates "${String(o.candidates)}" names no team`)
-  return { cycles, ...(given('targeting') && { targeting: String(o.targeting) }), ...(eidolons && { eidolons }), ...(candidates && { candidates }) }
+  return {
+    cycles,
+    ...(given('targeting') && { targeting: String(o.targeting) }),
+    ...(eidolons && { eidolons }),
+    ...(candidates && { candidates }),
+  }
 }
 
 /** The labels to simulate for a node: the run's own setting first, then the best others by `score` (higher = better), `k` in all. */
-export function topSettings(rows: Array<{ label: string, score: number }>, chosen: string, k: number): string[] {
-  const others = rows.filter(r => r.label !== chosen && Number.isFinite(r.score)).sort((a, b) => b.score - a.score).map(r => r.label)
+export function topSettings(rows: Array<{ label: string; score: number }>, chosen: string, k: number): string[] {
+  const others = rows
+    .filter(r => r.label !== chosen && Number.isFinite(r.score))
+    .sort((a, b) => b.score - a.score)
+    .map(r => r.label)
   return [chosen, ...others].slice(0, Math.max(1, k))
 }
 
 /** Index of the best candidate by its mean over the given scales (higher = better); ties keep the earliest (the run's own). */
 export function bestSettingIndex(valuesPerCandidate: number[][]): number {
-  let best = 0, bestMean = -Infinity
+  let best = 0,
+    bestMean = -Infinity
   valuesPerCandidate.forEach((vs, i) => {
     const ok = vs.filter(Number.isFinite)
     const mean = ok.length === vs.length && ok.length ? ok.reduce((t, x) => t + x, 0) / ok.length : -Infinity
-    if (mean > bestMean + 1e-9) { best = i; bestMean = mean }
+    if (mean > bestMean + 1e-9) {
+      best = i
+      bestMean = mean
+    }
   })
   return best
 }

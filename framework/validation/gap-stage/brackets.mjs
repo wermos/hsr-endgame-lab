@@ -33,11 +33,12 @@ const PERIODS = { moc: 'moc-1036-12', pf: 'pf-2028-4', as: 'as-3023-4' }
 /** Every enemy whose `name` matches, in every stage file of the three periods (summons included: they are stage enemies too). */
 function enemies(stages, name, stagePrefix = '') {
   const out = []
-  for (const [id, s] of Object.entries(stages)) if (id.startsWith(stagePrefix)) for (const e of Object.values(s.enemies)) if (e.name === name) out.push({ id, e })
+  for (const [id, s] of Object.entries(stages))
+    if (id.startsWith(stagePrefix)) for (const e of Object.values(s.enemies)) if (e.name === name) out.push({ id, e })
   return out
 }
 function attack(e, id) {
-  const a = e.attacks.find((x) => x.id === id)
+  const a = e.attacks.find(x => x.id === id)
   if (!a) throw new Error(`${e.id}: no attack ${id}`)
   return a
 }
@@ -45,18 +46,19 @@ function attack(e, id) {
 function allyDelay(stages, name, ids, value) {
   const hit = enemies(stages, name)
   if (hit.length === 0) throw new Error(`no enemy named ${name}`)
-  for (const { e } of hit) for (const id of ids) {
-    const a = attack(e, id)
-    // The engine reads ally_delay from the attack itself even when it runs a fallback shape (stage.ts parseAttack).
-    a.ally_delay = +((a.ally_delay ?? 0) + value).toFixed(4)
-  }
-  return hit.map((h) => h.id)
+  for (const { e } of hit)
+    for (const id of ids) {
+      const a = attack(e, id)
+      // The engine reads ally_delay from the attack itself even when it runs a fallback shape (stage.ts parseAttack).
+      a.ally_delay = +((a.ally_delay ?? 0) + value).toFixed(4)
+    }
+  return hit.map(h => h.id)
 }
 function scale(stages, name, field, factor, stagePrefix = '') {
   const hit = enemies(stages, name, stagePrefix)
   if (hit.length === 0) throw new Error(`no enemy named ${name}`)
   for (const { e } of hit) e[field] = +(e[field] * factor).toFixed(4)
-  return hit.map((h) => h.id)
+  return hit.map(h => h.id)
 }
 
 // Strong Reverberation / Imprisonment / Terror Grip / Phantom Illusion all carry DisableAction (GlobalModifier_Common_Specific
@@ -119,14 +121,14 @@ function speed(stages, level) {
 /** Item 3: AS n3 Silver Knight, the parts the stage data can express. */
 function silverKnight(stages, level) {
   const [{ id, e }] = enemies(stages, 'Silver Knight of Virtuous Gallantry')
-  const st = e.interactions.find((i) => i.kind === 'skill-state')
+  const st = e.interactions.find(i => i.kind === 'skill-state')
   // Skill09 Strength of Honor: "Enters an unselectable state. In the next turn, use Undeniable Fate" (phase 2 pattern skill09,
   // skill10+skill16+...): no damage on the Knight from skill09 to the skill16 of its next turn (0.99: the parser's cap below 1).
   st.states.push({ by: 'skill09', name: 'Strength of Honor (bracket: unselectable)', dmg_reduction: 0.99 })
   if (level === 'high') {
     // The Shield's Taunt (Skill15, position k taunts ally k) sends single-target hits to the statues: read as half the team's damage
     // missing the Knight from Shield's Summon (skill12) to Soul Regained (skill16).
-    const gh = st.states.find((s) => s.by === 'skill12')
+    const gh = st.states.find(s => s.by === 'skill12')
     gh.dmg_reduction = 0.5
     // Undeniable Fate (skill10, 3.2 AoE) + one more instance per Wreath stack (the Honored give 1 each, at most 4): 3.2 x 5.
     attack(e, 'skill10').multiplier = 16
@@ -142,7 +144,11 @@ function guide(stages) {
   // The Arms' Skill02 in FoD (blast 300% + Atrophy 8% Max HP), read as their only attack (upper bound: FoD all fight).
   for (const { id, e } of enemies(stages, 'The Long Arms of Sorrow')) {
     const a = attack(e, 'skill01')
-    a.target = 'blast'; a.multiplier = 3; a.adjacent_multiplier = 3; a.max_hp_ratio = 0.08; a.adjacent_max_hp_ratio = 0.08
+    a.target = 'blast'
+    a.multiplier = 3
+    a.adjacent_multiplier = 3
+    a.max_hp_ratio = 0.08
+    a.adjacent_max_hp_ratio = 0.08
     touched.push(id)
   }
   return touched
@@ -161,16 +167,47 @@ function heals(stages) {
 
 export const VARIANTS = [
   { id: 'base', item: 0, text: 'no change (the stage files as they are)', modes: ['moc', 'pf', 'as'], patch: () => [] },
-  { id: 'cc', item: 1, text: 'crowd control on allies: delay + one lost turn per CC, data chances, aggro EV', modes: ['moc', 'pf'], patch: (s) => cc(s) },
-  { id: 'cc-delay', item: 1, text: 'crowd control: action delay only (no lost turn)', modes: ['moc', 'pf'], patch: (s) => cc(s, { delayOnly: true }) },
-  { id: 'spd', item: 2, text: 'missing enemy turns as SPD (EV reading)', modes: ['moc', 'pf'], patch: (s) => speed(s, 'ev') },
-  { id: 'spd-high', item: 2, text: 'missing enemy turns as SPD (high reading)', modes: ['moc', 'pf'], patch: (s) => speed(s, 'high') },
-  { id: 'cc+spd', item: '1+2', text: 'items 1 and 2 together (cc + spd)', modes: ['moc', 'pf'], patch: (s) => [...cc(s), ...speed(s, 'ev')] },
-  { id: 'as3', item: 3, text: 'AS n3 Strength of Honor unselectable', modes: ['as'], patch: (s) => silverKnight(s, 'ev') },
-  { id: 'as3-high', item: 3, text: 'AS n3 Strength of Honor + Shield Taunt (half damage) + Undeniable Fate with 4 Wreath', modes: ['as'], patch: (s) => silverKnight(s, 'high') },
-  { id: 'as2', item: 4, text: 'AS n2 FoD: Guide SPD x1.2, Arms Skill02 (blast + 8% Max HP Atrophy) all fight', modes: ['as'], patch: (s) => guide(s) },
-  { id: 'tech', item: 5, text: 'Technique AoE hits (Archer 200%, Phainon 200% per wave it reaches, Sparxie 50%): NOUSR_TECHNIQUE_DAMAGE=1', modes: ['moc', 'pf', 'as'], env: { NOUSR_TECHNIQUE_DAMAGE: '1' }, patch: () => [] },
-  { id: 'heal', item: 6, text: 'enemy heals as HP: Yabuli x1.10, Eclipse Wolftroopers x1.2', modes: ['moc'], patch: (s) => heals(s) },
+  {
+    id: 'cc',
+    item: 1,
+    text: 'crowd control on allies: delay + one lost turn per CC, data chances, aggro EV',
+    modes: ['moc', 'pf'],
+    patch: s => cc(s),
+  },
+  {
+    id: 'cc-delay',
+    item: 1,
+    text: 'crowd control: action delay only (no lost turn)',
+    modes: ['moc', 'pf'],
+    patch: s => cc(s, { delayOnly: true }),
+  },
+  { id: 'spd', item: 2, text: 'missing enemy turns as SPD (EV reading)', modes: ['moc', 'pf'], patch: s => speed(s, 'ev') },
+  { id: 'spd-high', item: 2, text: 'missing enemy turns as SPD (high reading)', modes: ['moc', 'pf'], patch: s => speed(s, 'high') },
+  { id: 'cc+spd', item: '1+2', text: 'items 1 and 2 together (cc + spd)', modes: ['moc', 'pf'], patch: s => [...cc(s), ...speed(s, 'ev')] },
+  { id: 'as3', item: 3, text: 'AS n3 Strength of Honor unselectable', modes: ['as'], patch: s => silverKnight(s, 'ev') },
+  {
+    id: 'as3-high',
+    item: 3,
+    text: 'AS n3 Strength of Honor + Shield Taunt (half damage) + Undeniable Fate with 4 Wreath',
+    modes: ['as'],
+    patch: s => silverKnight(s, 'high'),
+  },
+  {
+    id: 'as2',
+    item: 4,
+    text: 'AS n2 FoD: Guide SPD x1.2, Arms Skill02 (blast + 8% Max HP Atrophy) all fight',
+    modes: ['as'],
+    patch: s => guide(s),
+  },
+  {
+    id: 'tech',
+    item: 5,
+    text: 'Technique AoE hits (Archer 200%, Phainon 200% per wave it reaches, Sparxie 50%): NOUSR_TECHNIQUE_DAMAGE=1',
+    modes: ['moc', 'pf', 'as'],
+    env: { NOUSR_TECHNIQUE_DAMAGE: '1' },
+    patch: () => [],
+  },
+  { id: 'heal', item: 6, text: 'enemy heals as HP: Yabuli x1.10, Eclipse Wolftroopers x1.2', modes: ['moc'], patch: s => heals(s) },
 ]
 
 // ------------------------------------------------------------------------------------------------ running
@@ -182,7 +219,8 @@ function arg(name) {
 
 function writeStages(v) {
   const stages = {}
-  for (const f of fs.readdirSync(stageSrc)) if (f.endsWith('.json')) stages[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(stageSrc, f), 'utf8'))
+  for (const f of fs.readdirSync(stageSrc))
+    if (f.endsWith('.json')) stages[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(stageSrc, f), 'utf8'))
   const touched = [...new Set(v.patch(stages))]
   const dir = path.join(work, v.id)
   fs.rmSync(dir, { recursive: true, force: true })
@@ -194,7 +232,13 @@ function writeStages(v) {
 function run(cmd, args, cwd, env, logFile) {
   let out
   try {
-    out = execFileSync(cmd, args, { cwd, env: { ...process.env, ...env }, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] })
+    out = execFileSync(cmd, args, {
+      cwd,
+      env: { ...process.env, ...env },
+      encoding: 'utf8',
+      maxBuffer: 1 << 28,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
   } catch (e) {
     out = `${e.stdout ?? ''}\n${e.stderr ?? ''}\nEXIT ${e.status}`
   }
@@ -203,24 +247,50 @@ function run(cmd, args, cwd, env, logFile) {
 }
 
 function teamNode(r) {
-  return { cleared: r.cleared, cycle: r.cycle, game: r.cleared && r.mode !== 'as' && r.mode !== 'pf' ? r.cycle - 1 : undefined, av: r.clearedAt === undefined ? undefined : +r.clearedAt.toFixed(1), points: r.points, downed: r.downed, setting: r.setting }
+  return {
+    cleared: r.cleared,
+    cycle: r.cycle,
+    game: r.cleared && r.mode !== 'as' && r.mode !== 'pf' ? r.cycle - 1 : undefined,
+    av: r.clearedAt === undefined ? undefined : +r.clearedAt.toFixed(1),
+    points: r.points,
+    downed: r.downed,
+    setting: r.setting,
+  }
 }
 
 function summarizeStarward(file) {
   const j = JSON.parse(fs.readFileSync(file, 'utf8'))
   const matrix = {}
   for (const [team, nodes] of Object.entries(j.base.matrix)) matrix[team] = nodes.map(teamNode)
-  const rosters = j.base.rosters.slice(0, 6).map((r) => ({ teams: r.teams, cycles: r.totals.cycles, points: r.totals.points, tier: r.totals.tier, range: r.range, nodes: r.nodes.map((n) => n.points ?? (n.cleared ? n.cycle - 1 : null)) }))
+  const rosters = j.base.rosters.slice(0, 6).map(r => ({
+    teams: r.teams,
+    cycles: r.totals.cycles,
+    points: r.totals.points,
+    tier: r.totals.tier,
+    range: r.range,
+    nodes: r.nodes.map(n => n.points ?? (n.cleared ? n.cycle - 1 : null)),
+  }))
   return { matrix, rosters, current: j.current }
 }
 
 function summarizeAnchors(out) {
-  return out.split('\n').filter((l) => /^(PASS|GAP|PROMOTE|FAIL|KNOWN-FAIL|FIXED|SKIP)\s/.test(l) && !/screen-/.test(l)).map((l) => l.replace(/\s+/g, ' ').trim())
+  return out
+    .split('\n')
+    .filter(l => /^(PASS|GAP|PROMOTE|FAIL|KNOWN-FAIL|FIXED|SKIP)\s/.test(l) && !/screen-/.test(l))
+    .map(l => l.replace(/\s+/g, ' ').trim())
 }
 
 function summarizeP46(file) {
   const j = JSON.parse(fs.readFileSync(file, 'utf8'))
-  return j.runs.map((r) => ({ team: r.team, cleared: r.stage.cleared, clearCycle: r.stage.clear_cycle, gameCycles: r.stage.cleared ? r.stage.clear_cycle - 1 : null, at: r.stage.cleared_at === undefined ? null : +r.stage.cleared_at.toFixed(1), waves: r.stage.waves.map((w) => w.cleared_at === undefined ? null : +w.cleared_at.toFixed(1)), downed: r.downed.map((d) => d.member) }))
+  return j.runs.map(r => ({
+    team: r.team,
+    cleared: r.stage.cleared,
+    clearCycle: r.stage.clear_cycle,
+    gameCycles: r.stage.cleared ? r.stage.clear_cycle - 1 : null,
+    at: r.stage.cleared_at === undefined ? null : +r.stage.cleared_at.toFixed(1),
+    waves: r.stage.waves.map(w => (w.cleared_at === undefined ? null : +w.cleared_at.toFixed(1))),
+    downed: r.downed.map(d => d.member),
+  }))
 }
 
 function main() {
@@ -229,7 +299,11 @@ function main() {
   const outFile = arg('out') ?? path.join(here, `results-${date}.json`)
   fs.mkdirSync(logs, { recursive: true })
   const prev = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : { variants: {} }
-  const result = { made: new Date().toISOString(), note: 'gap-measure-stage brackets: measurement only (brackets.mjs header)', variants: prev.variants ?? {} }
+  const result = {
+    made: new Date().toISOString(),
+    note: 'gap-measure-stage brackets: measurement only (brackets.mjs header)',
+    variants: prev.variants ?? {},
+  }
   for (const v of VARIANTS) {
     if (only && !only.test(v.id)) continue
     const { dir, touched } = writeStages(v)
@@ -237,12 +311,32 @@ function main() {
     const entry = { item: v.item, text: v.text, env: Object.keys(v.env ?? {}), stagesTouched: touched, starward: {} }
     for (const m of v.modes) {
       const json = path.join(logs, `${v.id}-${m}.json`)
-      run(process.execPath, ['dist/optimize.js', '--starward', PERIODS[m], '--no-optimize', '--workers', '3', '--no-cache', '--json', json], path.join(root, 'framework', 'optimizer'), env, path.join(logs, `${v.id}-${m}.log`))
+      run(
+        process.execPath,
+        ['dist/optimize.js', '--starward', PERIODS[m], '--no-optimize', '--workers', '3', '--no-cache', '--json', json],
+        path.join(root, 'framework', 'optimizer'),
+        env,
+        path.join(logs, `${v.id}-${m}.log`),
+      )
       entry.starward[m] = summarizeStarward(json)
     }
-    entry.anchors = summarizeAnchors(run(process.execPath, [path.join(root, 'framework', 'validation', 'anchors', 'run.mjs')], root, env, path.join(logs, `${v.id}-anchors.log`)))
+    entry.anchors = summarizeAnchors(
+      run(
+        process.execPath,
+        [path.join(root, 'framework', 'validation', 'anchors', 'run.mjs')],
+        root,
+        env,
+        path.join(logs, `${v.id}-anchors.log`),
+      ),
+    )
     const p46 = path.join(logs, `${v.id}-p46.json`)
-    run(process.execPath, ['dist/cli.js', 'run', '../../framework/nousr/archer-lc-moc12-node1.scenario.json', '--no-color', '-o', p46], nousr, env, path.join(logs, `${v.id}-p46.log`))
+    run(
+      process.execPath,
+      ['dist/cli.js', 'run', '../../framework/nousr/archer-lc-moc12-node1.scenario.json', '--no-color', '-o', p46],
+      nousr,
+      env,
+      path.join(logs, `${v.id}-p46.log`),
+    )
     entry.p46 = summarizeP46(p46)
     result.variants[v.id] = entry
     console.log(`${v.id}: done (${touched.length} stage edits)`)
@@ -252,9 +346,13 @@ function main() {
 
 // ------------------------------------------------------------------------------------------------ report (--report <results.json>)
 
-const cell = (c) => c === undefined ? '-' : !c.cleared ? `not cleared${c.downed ? `, ${c.downed} down` : ''}${c.points !== undefined ? ` (${c.points})` : ''}`
-  : `${c.points !== undefined ? c.points : `${c.game} (${c.av} AV)`}${c.downed ? `, ${c.downed} down` : ''}`
-const rosterLine = (r) => `${r.teams.join(' / ')} = ${r.points ?? r.cycles} (${r.nodes.join('+')})`
+const cell = c =>
+  c === undefined
+    ? '-'
+    : !c.cleared
+      ? `not cleared${c.downed ? `, ${c.downed} down` : ''}${c.points !== undefined ? ` (${c.points})` : ''}`
+      : `${c.points !== undefined ? c.points : `${c.game} (${c.av} AV)`}${c.downed ? `, ${c.downed} down` : ''}`
+const rosterLine = r => `${r.teams.join(' / ')} = ${r.points ?? r.cycles} (${r.nodes.join('+')})`
 
 function report(file) {
   const res = JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -266,19 +364,24 @@ function report(file) {
     for (const [m, sw] of Object.entries(v.starward)) {
       const b = base.starward[m]
       const changed = []
-      for (const [team, nodes] of Object.entries(sw.matrix)) nodes.forEach((c, i) => {
-        const o = b.matrix[team]?.[i]
-        if (JSON.stringify({ ...o, setting: 0 }) !== JSON.stringify({ ...c, setting: 0 })) changed.push(`${team} n${i + 1}: ${cell(o)} -> ${cell(c)}`)
-      })
+      for (const [team, nodes] of Object.entries(sw.matrix))
+        nodes.forEach((c, i) => {
+          const o = b.matrix[team]?.[i]
+          if (JSON.stringify({ ...o, setting: 0 }) !== JSON.stringify({ ...c, setting: 0 }))
+            changed.push(`${team} n${i + 1}: ${cell(o)} -> ${cell(c)}`)
+        })
       lines.push(`- ${m}: ${changed.length} team x node cells changed`)
       for (const c of changed) lines.push(`  - ${c}`)
       lines.push(`  - best roster: base ${rosterLine(b.rosters[0])}; variant ${rosterLine(sw.rosters[0])}`)
       lines.push(`  - variant runner-up: ${sw.rosters[1] ? rosterLine(sw.rosters[1]) : '-'}`)
     }
-    const bAnch = new Map(base.anchors.map((a) => [a.split(' ')[1], a]))
+    const bAnch = new Map(base.anchors.map(a => [a.split(' ')[1], a]))
     for (const a of v.anchors) if (bAnch.get(a.split(' ')[1]) !== a) lines.push(`- anchor: ${a}`)
-    const bp = base.p46[0], vp = v.p46[0]
-    lines.push(`- P46: base ${bp.cleared ? `${bp.gameCycles} cycles used, waves ${bp.waves.join(' / ')} AV` : 'not cleared'}${bp.downed.length ? `, down ${bp.downed.join(',')}` : ''}; variant ${vp.cleared ? `${vp.gameCycles} cycles used, waves ${vp.waves.join(' / ')} AV` : `not cleared (waves ${vp.waves.join(' / ')})`}${vp.downed.length ? `, down ${vp.downed.join(',')}` : ''}`)
+    const bp = base.p46[0],
+      vp = v.p46[0]
+    lines.push(
+      `- P46: base ${bp.cleared ? `${bp.gameCycles} cycles used, waves ${bp.waves.join(' / ')} AV` : 'not cleared'}${bp.downed.length ? `, down ${bp.downed.join(',')}` : ''}; variant ${vp.cleared ? `${vp.gameCycles} cycles used, waves ${vp.waves.join(' / ')} AV` : `not cleared (waves ${vp.waves.join(' / ')})`}${vp.downed.length ? `, down ${vp.downed.join(',')}` : ''}`,
+    )
   }
   console.log(lines.join('\n'))
 }

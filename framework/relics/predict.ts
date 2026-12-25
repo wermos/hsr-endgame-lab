@@ -17,9 +17,23 @@ const HSR = (() => {
   }
   throw new Error('export not found')
 })()
-const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : undefined }
+const arg = (n: string) => {
+  const i = process.argv.indexOf(`--${n}`)
+  return i >= 0 ? process.argv[i + 1] : undefined
+}
 
-const exp: ExportFile = JSON.parse(readFileSync(join(HSR, readdirSync(HSR).filter(x => /^archive_output-.*\.json$/.test(x)).sort().at(-1)!), 'utf-8'))
+const exp: ExportFile = JSON.parse(
+  readFileSync(
+    join(
+      HSR,
+      readdirSync(HSR)
+        .filter(x => /^archive_output-.*\.json$/.test(x))
+        .sort()
+        .at(-1)!,
+    ),
+    'utf-8',
+  ),
+)
 const o = makeOracle(exp, arg('char')!, [])
 const now = o.panel(o.equipped)
 let after = now
@@ -40,15 +54,25 @@ if (swaps.length) {
 // ledger row 15); 1e-3 of a tenth-percent is far above float noise and far below any real 0.1 step.
 const pct = (v: number) => `${(Math.floor(1000 * v + 1e-3) / 10).toFixed(1)}%  (exact ${(100 * v).toFixed(3)})`
 const rows: Array<[string, string, (v: number) => string]> = [
-  ['HP', 'HP', v => String(Math.floor(v))], ['ATK', 'ATK', v => String(Math.floor(v))], ['DEF', 'DEF', v => String(Math.floor(v))],
-  ['SPD', 'SPD', v => `${Math.floor(v)}  (exact ${v.toFixed(2)})`], ['CR', 'CRIT Rate', v => pct(v)],
-  ['CD', 'CRIT DMG', v => pct(v)], ['BE', 'Break Effect', v => pct(v)],
-  ['EHR', 'Effect Hit Rate', v => pct(v)], ['RES', 'Effect RES', v => pct(v)],
-  ['ERR', 'Energy Regen', v => pct(v)], ['OHB', 'Outgoing Healing', v => pct(v)], ['elation', 'Elation', v => pct(v ?? 0)],
+  ['HP', 'HP', v => String(Math.floor(v))],
+  ['ATK', 'ATK', v => String(Math.floor(v))],
+  ['DEF', 'DEF', v => String(Math.floor(v))],
+  ['SPD', 'SPD', v => `${Math.floor(v)}  (exact ${v.toFixed(2)})`],
+  ['CR', 'CRIT Rate', v => pct(v)],
+  ['CD', 'CRIT DMG', v => pct(v)],
+  ['BE', 'Break Effect', v => pct(v)],
+  ['EHR', 'Effect Hit Rate', v => pct(v)],
+  ['RES', 'Effect RES', v => pct(v)],
+  ['ERR', 'Energy Regen', v => pct(v)],
+  ['OHB', 'Outgoing Healing', v => pct(v)],
+  ['elation', 'Elation', v => pct(v ?? 0)],
 ]
 console.log(`${o.character.name} — predicted character-screen stats${swaps.length ? ` (now → after equipping ${swaps.join(', ')})` : ''}`)
 for (const [k, label, f] of rows) {
-  const a = f(now[k]), b = f(after[k])
+  const a = f(now[k]),
+    b = f(after[k])
   console.log(`  ${label.padEnd(18)} ${a.padStart(20)}${swaps.length ? `  →  ${b}${a === b ? '' : '   (changes)'}` : ''}`)
 }
-console.log('  (Out of combat, as the character screen shows: set 2-pc stats and unconditional light cone stats included, conditional buffs not. ±1 on flat stats is rounding.)')
+console.log(
+  '  (Out of combat, as the character screen shows: set 2-pc stats and unconditional light cone stats included, conditional buffs not. ±1 on flat stats is rounding.)',
+)

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { BONDMATE_OPTION, leaderOf } from './leader.ts'
 
-test('a technique_bondmate override names the leader; other options and no overrides leave the scenario\'s own', () => {
+test("a technique_bondmate override names the leader; other options and no overrides leave the scenario's own", () => {
   assert.equal(BONDMATE_OPTION, 'technique_bondmate')
   assert.equal(leaderOf({ dhpt: { technique_bondmate: 'anaxa' } }), 'anaxa')
   assert.equal(leaderOf({ dhpt: { technique_bondmate: 'tribbie' }, the_herta: { aim: 'boss' } }), 'tribbie')

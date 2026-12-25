@@ -97,37 +97,53 @@ export interface BankedGain {
  * with a paired bootstrap SE over the seed indices (`resamples` draws, deterministic). Every node must have the same number of seeds
  * in `a` and `b`.
  */
-export function pairedBankedGain(a: ReadonlyArray<readonly number[]>, b: ReadonlyArray<readonly number[]>, k: number, mode: AttemptMode, resamples = 400, seed = 1): BankedGain {
+export function pairedBankedGain(
+  a: ReadonlyArray<readonly number[]>,
+  b: ReadonlyArray<readonly number[]>,
+  k: number,
+  mode: AttemptMode,
+  resamples = 400,
+  seed = 1,
+): BankedGain {
   if (a.length !== b.length) throw new Error(`pairedBankedGain: ${a.length} vs ${b.length} nodes`)
-  a.forEach((x, j) => { if (x.length !== b[j].length || !x.length) throw new Error(`pairedBankedGain: node ${j + 1} has ${x.length} vs ${b[j].length} seeds`) })
+  a.forEach((x, j) => {
+    if (x.length !== b[j].length || !x.length) throw new Error(`pairedBankedGain: node ${j + 1} has ${x.length} vs ${b[j].length} seeds`)
+  })
   const low = lowerIsBetter(mode)
   const sign = low ? 1 : -1
-  const gainOf = (pa: ReadonlyArray<readonly number[]>, pb: ReadonlyArray<readonly number[]>) => sign * (expectedBanked(pa, k, low) - expectedBanked(pb, k, low))
+  const gainOf = (pa: ReadonlyArray<readonly number[]>, pb: ReadonlyArray<readonly number[]>) =>
+    sign * (expectedBanked(pa, k, low) - expectedBanked(pb, k, low))
   const mean = gainOf(a, b)
   // Each node sorted once (worst to best, a stable index order); a resample counts how often it drew each seed and walks the sorted
   // order with those counts, which is the sorted resample itself: the same draws, products and sums as sorting every resample
   // (`pairedBankedGainSlow` in the tests), bit for bit, about 9x faster (the third speed pass, 2026-12-25: it ran on the main thread
   // while workers waited).
   const prep = a.map((x, j) => {
-    const n = x.length, w = new Float64Array(n)
+    const n = x.length,
+      w = new Float64Array(n)
     for (let i = 1; i <= n; i++) w[i - 1] = (i / n) ** k - ((i - 1) / n) ** k
     const order = (v: readonly number[]) => Array.from(v.keys()).sort((p, q) => (low ? v[q] - v[p] : v[p] - v[q]))
     return { n, w, xa: x, xb: b[j], oa: order(x), ob: order(b[j]), c: new Uint32Array(n) }
   })
   const walk = (o: number[], v: readonly number[], c: Uint32Array, w: Float64Array) => {
-    let e = 0, pos = 0
+    let e = 0,
+      pos = 0
     for (const s of o) for (let m = c[s]; m > 0; m--) e += v[s] * w[pos++]
     return e
   }
   const r = rng(seed)
   const reps: number[] = []
   for (let t = 0; t < resamples; t++) {
-    let ea = 0, eb = 0
+    let ea = 0,
+      eb = 0
     for (const p of prep) {
       p.c.fill(0)
       for (let i = 0; i < p.n; i++) p.c[Math.floor(r() * p.n)]++
     }
-    for (const p of prep) { ea += walk(p.oa, p.xa, p.c, p.w); eb += walk(p.ob, p.xb, p.c, p.w) }
+    for (const p of prep) {
+      ea += walk(p.oa, p.xa, p.c, p.w)
+      eb += walk(p.ob, p.xb, p.c, p.w)
+    }
     reps.push(sign * (ea - eb))
   }
   const m = reps.reduce((t, x) => t + x, 0) / reps.length
@@ -153,7 +169,14 @@ export interface AttemptVerdict extends BankedGain {
 }
 
 /** The value engine's rule on attempts: the gain of `to` over `from` (node x seed, same seeds) passes the noise rule and the floor. */
-export function attemptVerdict(from: ReadonlyArray<readonly number[]>, to: ReadonlyArray<readonly number[]>, k: number, mode: AttemptMode, noiseK: number, minGain: number): AttemptVerdict {
+export function attemptVerdict(
+  from: ReadonlyArray<readonly number[]>,
+  to: ReadonlyArray<readonly number[]>,
+  k: number,
+  mode: AttemptMode,
+  noiseK: number,
+  minGain: number,
+): AttemptVerdict {
   const g = pairedBankedGain(from, to, k, mode)
   return { ...g, worth: g.mean > noiseK * g.se && g.mean >= minGain }
 }

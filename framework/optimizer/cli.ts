@@ -15,8 +15,16 @@ export function arg(name: string): string | undefined {
   if (v !== undefined || !used.has(name)) used.set(name, v ?? null)
   return v
 }
-export const flag = (name: string) => { const v = process.argv.includes(`--${name}`); used.set(name, v); return v }
-export const num = (name: string, def: number) => { const v = arg(name) === undefined ? def : Number(arg(name)); used.set(name, v); return v }
+export const flag = (name: string) => {
+  const v = process.argv.includes(`--${name}`)
+  used.set(name, v)
+  return v
+}
+export const num = (name: string, def: number) => {
+  const v = arg(name) === undefined ? def : Number(arg(name))
+  used.set(name, v)
+  return v
+}
 
 /** "path:team" with a Windows drive letter allowed in the path (the team id is after the last colon). */
 export function parseRef(s: string, ov: ScenarioOverrides): TeamRef {

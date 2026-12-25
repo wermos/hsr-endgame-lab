@@ -9,7 +9,10 @@ import { fileURLToPath } from 'node:url'
 import { relicLine, showSub } from './display.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const exportFile = readdirSync(root).filter((f) => /^archive_output-.*\.json$/.test(f)).sort().at(-1)
+const exportFile = readdirSync(root)
+  .filter(f => /^archive_output-.*\.json$/.test(f))
+  .sort()
+  .at(-1)
 if (!exportFile) throw new Error(`no archive_output-*.json in ${root}`)
 const exp = JSON.parse(readFileSync(join(root, exportFile), 'utf8'))
 
@@ -17,9 +20,9 @@ const exp = JSON.parse(readFileSync(join(root, exportFile), 'utf8'))
 export { showPct, showFlat } from './display.ts'
 
 function line(r) {
-  const owner = exp.characters.find((c) => c.id === r.location)?.name ?? (r.location ? r.location : 'unequipped')
+  const owner = exp.characters.find(c => c.id === r.location)?.name ?? (r.location ? r.location : 'unequipped')
   // A 3-line relic's 4th line is already decided (the export's preview_substats): it is added at +3.
-  const pv = (r.preview_substats ?? []).map((s) => showSub(s.key, +s.value)).join(', ')
+  const pv = (r.preview_substats ?? []).map(s => showSub(s.key, +s.value)).join(', ')
   return relicLine(r, owner, { pad: true, ...(pv && { extra: `, 4th at +3: ${pv}` }) })
 }
 
@@ -28,11 +31,17 @@ const ci = args.indexOf('--char')
 let relics
 if (ci >= 0) {
   const name = args[ci + 1]
-  const c = exp.characters.find((x) => x.name === name || x.id === name)
+  const c = exp.characters.find(x => x.name === name || x.id === name)
   if (!c) throw new Error(`no character "${name}" in ${exportFile}`)
-  relics = exp.relics.filter((r) => r.location === c.id)
+  relics = exp.relics.filter(r => r.location === c.id)
 } else {
-  relics = args.map((uid) => exp.relics.find((r) => r._uid === uid) ?? (() => { throw new Error(`no relic uid ${uid}`) })())
+  relics = args.map(
+    uid =>
+      exp.relics.find(r => r._uid === uid) ??
+      (() => {
+        throw new Error(`no relic uid ${uid}`)
+      })(),
+  )
 }
 console.log(`(${exportFile}; values as the game shows them: % truncated, flat floored)`)
 for (const r of relics) console.log(line(r))

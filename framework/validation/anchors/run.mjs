@@ -54,7 +54,10 @@ const numFlag = (name, dflt) => {
   const i = flagAt(name)
   if (i < 0) return dflt
   const v = Number(argv[i + 1])
-  if (!Number.isInteger(v)) { console.log(`${name} needs a whole number`); process.exit(2) }
+  if (!Number.isInteger(v)) {
+    console.log(`${name} needs a whole number`)
+    process.exit(2)
+  }
   return v
 }
 const seeds = spreadMode && isCount(flagAt('--spread') + 1) ? Number(argv[flagAt('--spread') + 1]) : 200
@@ -63,7 +66,10 @@ const baseSeed = numFlag('--seed', 1)
 const jobs = Math.min(availableParallelism(), Math.max(1, numFlag('--jobs', 3)))
 /** Seeds per NouSR process in spread mode (a scenario's seeds run as parts on several processes, merged in seed order). */
 const SEED_PART = 25
-if (spreadMode && !(seeds >= 1)) { console.log('--spread needs at least 1 seed'); process.exit(2) }
+if (spreadMode && !(seeds >= 1)) {
+  console.log('--spread needs at least 1 seed')
+  process.exit(2)
+}
 
 const filter = new RegExp(positional[0] ?? '')
 let anchors
@@ -102,7 +108,10 @@ function prepare(rel) {
 /** The newest stored spread file (spread/spread-<date>.json), or null. */
 function newestSpreadFile() {
   if (!fs.existsSync(spreadDir)) return null
-  const fs_ = fs.readdirSync(spreadDir).filter(f => /^spread-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
+  const fs_ = fs
+    .readdirSync(spreadDir)
+    .filter(f => /^spread-\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort()
   return fs_.length ? fs_[fs_.length - 1] : null
 }
 
@@ -111,7 +120,9 @@ function spreadNote() {
   const f = newestSpreadFile()
   if (!f) return '; no stored spread file (run.mjs --spread --write)'
   const w = spreadStaleness(JSON.parse(fs.readFileSync(path.join(spreadDir, f), 'utf8')), gitCommit(nousr).commit, loadAnchors(here))
-  return w.length ? `; WARNING ${f} is stale (${w.join('; ')}): rerun run.mjs --spread --write and review objective.ts's bars` : `; ${f} current`
+  return w.length
+    ? `; WARNING ${f} is stale (${w.join('; ')}): rerun run.mjs --spread --write and review objective.ts's bars`
+    : `; ${f} current`
 }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'anchors-'))
@@ -125,9 +136,11 @@ try {
 /** `todo` (async functions) with at most `jobs` running at a time; resolves when all are done. */
 async function inParallel(todo) {
   const queue = [...todo]
-  await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => {
-    for (let f; (f = queue.shift()) !== undefined;) await f()
-  }))
+  await Promise.all(
+    Array.from({ length: Math.min(jobs, queue.length) }, async () => {
+      for (let f; (f = queue.shift()) !== undefined;) await f()
+    }),
+  )
 }
 
 async function gate() {
@@ -135,19 +148,27 @@ async function gate() {
   const counts = { PASS: 0, GAP: 0, PROMOTE: 0, FAIL: 0, 'KNOWN-FAIL': 0, FIXED: 0, SKIP: 0 }
   // Every scenario first (`--jobs` at a time), then the anchors in order.
   const scenarios = [...new Set(anchors.map(a => a.scenario))]
-  await inParallel(scenarios.map((s, n) => async () => {
-    let entry = prepare(s)
-    if (entry.file) {
-      const out = path.join(tmp, `${n}.result.json`)
-      // --enemy-log: the stage enemies' actions for `enemy_action_av` anchors (ally-only results are unchanged by it).
-      const err = await new Promise(resolve => execFile(process.execPath, [cli, 'run', path.relative(nousr, entry.file), '-o', out, '--no-color', '--enemy-log'],
-        { cwd: nousr, maxBuffer: 1 << 28 }, (e, _stdout, stderr) => resolve(e ? String(stderr) : undefined)))
-      // The CLI exits non-zero on run warnings too; a written result counts as a run (run.cjs does the same).
-      if (!fs.existsSync(out)) entry = { error: `run failed: ${String(err).slice(0, 300)}` }
-      else entry = { result: JSON.parse(fs.readFileSync(out, 'utf8')) }
-    }
-    results.set(s, entry)
-  }))
+  await inParallel(
+    scenarios.map((s, n) => async () => {
+      let entry = prepare(s)
+      if (entry.file) {
+        const out = path.join(tmp, `${n}.result.json`)
+        // --enemy-log: the stage enemies' actions for `enemy_action_av` anchors (ally-only results are unchanged by it).
+        const err = await new Promise(resolve =>
+          execFile(
+            process.execPath,
+            [cli, 'run', path.relative(nousr, entry.file), '-o', out, '--no-color', '--enemy-log'],
+            { cwd: nousr, maxBuffer: 1 << 28 },
+            (e, _stdout, stderr) => resolve(e ? String(stderr) : undefined),
+          ),
+        )
+        // The CLI exits non-zero on run warnings too; a written result counts as a run (run.cjs does the same).
+        if (!fs.existsSync(out)) entry = { error: `run failed: ${String(err).slice(0, 300)}` }
+        else entry = { result: JSON.parse(fs.readFileSync(out, 'utf8')) }
+      }
+      results.set(s, entry)
+    }),
+  )
   for (const a of anchors) {
     const r = results.get(a.scenario)
     if (r.skip) {
@@ -173,21 +194,31 @@ async function gate() {
     console.log(line(a, q.value, q.note, v))
   }
 
-  console.log(`${anchors.length} anchors: ${counts.PASS} pass, ${counts.GAP} gap, ${counts.PROMOTE} promote, ${counts.FAIL} fail, ${counts['KNOWN-FAIL']} known fail, ${counts.FIXED} fixed, ${counts.SKIP} skip${spreadNote()}`)
-  if (counts.PROMOTE) console.log('PROMOTE: a declared gap now matches the game; set its status to "pass" (and drop gap_reason / gap_bound) with a ledger row.')
-  if (counts.FIXED) console.log('FIXED: an anchor marked known_failure no longer fails; remove known_failure (and settle its status) with a ledger row.')
+  console.log(
+    `${anchors.length} anchors: ${counts.PASS} pass, ${counts.GAP} gap, ${counts.PROMOTE} promote, ${counts.FAIL} fail, ${counts['KNOWN-FAIL']} known fail, ${counts.FIXED} fixed, ${counts.SKIP} skip${spreadNote()}`,
+  )
+  if (counts.PROMOTE)
+    console.log(
+      'PROMOTE: a declared gap now matches the game; set its status to "pass" (and drop gap_reason / gap_bound) with a ledger row.',
+    )
+  if (counts.FIXED)
+    console.log('FIXED: an anchor marked known_failure no longer fails; remove known_failure (and settle its status) with a ledger row.')
   process.exitCode = counts.FAIL || counts.FIXED ? 1 : 0
 }
 
 /** Runs `cli.js run` with the Monte Carlo over `n` seeds from `from`; resolves to { result } or { error }. */
 function runRandom(file, out, n = seeds, from = baseSeed) {
   return new Promise(resolve => {
-    execFile(process.execPath, [cli, 'run', path.relative(nousr, file), '-o', out, '--no-color', '--random', String(n), '--random-seed', String(from)],
-      { cwd: nousr, maxBuffer: 1 << 28 }, (err, _stdout, stderr) => {
+    execFile(
+      process.execPath,
+      [cli, 'run', path.relative(nousr, file), '-o', out, '--no-color', '--random', String(n), '--random-seed', String(from)],
+      { cwd: nousr, maxBuffer: 1 << 28 },
+      (err, _stdout, stderr) => {
         // As in the gate: the CLI exits non-zero on run warnings too; a written result counts as a run.
         if (!fs.existsSync(out)) return resolve({ error: `run failed: ${String(err?.message ?? stderr).slice(0, 300)}` })
         resolve({ result: JSON.parse(fs.readFileSync(out, 'utf8')) })
-      })
+      },
+    )
   })
 }
 
@@ -218,17 +249,22 @@ async function spread() {
   const scenarios = [...new Set(list.map(a => a.scenario))]
   const entries = new Map(scenarios.map(s => [s, prepare(s)]))
   const t0 = Date.now()
-  console.log(`spread: ${list.length} anchors over ${scenarios.length} scenarios, ${seeds} seeds from ${baseSeed}, ${jobs} at a time (minutes)`)
+  console.log(
+    `spread: ${list.length} anchors over ${scenarios.length} scenarios, ${seeds} seeds from ${baseSeed}, ${jobs} at a time (minutes)`,
+  )
   // Each scenario's seeds in parts of SEED_PART (sizes differ by at most one, the larger first), `jobs` parts at a time.
   const parts = new Map()
   const todo = []
   for (const s of scenarios.filter(x => entries.get(x).file)) {
-    const n = Math.ceil(seeds / SEED_PART), size = Math.floor(seeds / n), extra = seeds % n
+    const n = Math.ceil(seeds / SEED_PART),
+      size = Math.floor(seeds / n),
+      extra = seeds % n
     const mine = { started: 0, results: new Array(n), left: n }
     parts.set(s, mine)
     let from = baseSeed
     for (let p = 0; p < n; p++) {
-      const count = size + (p < extra ? 1 : 0), start = from
+      const count = size + (p < extra ? 1 : 0),
+        start = from
       from += count
       todo.push(async () => {
         if (!mine.started) mine.started = Date.now()
@@ -243,11 +279,20 @@ async function spread() {
   }
   await inParallel(todo)
   const rows = []
-  let errors = 0, skips = 0
+  let errors = 0,
+    skips = 0
   for (const a of list) {
     const r = entries.get(a.scenario)
-    if (r.skip) { skips++; console.log(`${'SKIP'.padEnd(8)} ${a.id.padEnd(40)} ${r.skip}`); continue }
-    if (r.error) { errors++; console.log(`${'ERROR'.padEnd(8)} ${a.id.padEnd(40)} ${r.error}`); continue }
+    if (r.skip) {
+      skips++
+      console.log(`${'SKIP'.padEnd(8)} ${a.id.padEnd(40)} ${r.skip}`)
+      continue
+    }
+    if (r.error) {
+      errors++
+      console.log(`${'ERROR'.padEnd(8)} ${a.id.padEnd(40)} ${r.error}`)
+      continue
+    }
     try {
       const ev = readQuantity(a, r.result).value
       const perSeed = seedResults(a, r.result)
@@ -255,8 +300,15 @@ async function spread() {
       const s = spreadOf(a, ev, values)
       console.log(spreadLine(a, s))
       rows.push({
-        id: a.id, scenario: a.scenario, team: a.team, export: r.export, quantity: a.quantity, unit: a.unit, observed: a.observed,
-        spread: s, seeds: perSeed.map((x, i) => ({ seed: x.seed, value: values[i] })),
+        id: a.id,
+        scenario: a.scenario,
+        team: a.team,
+        export: r.export,
+        quantity: a.quantity,
+        unit: a.unit,
+        observed: a.observed,
+        spread: s,
+        seeds: perSeed.map((x, i) => ({ seed: x.seed, value: values[i] })),
       })
     } catch (e) {
       errors++
@@ -264,9 +316,12 @@ async function spread() {
     }
   }
   const secs = (Date.now() - t0) / 1000
-  console.log(`${rows.length} anchors with a spread (${seeds} seeds from ${baseSeed}, ${secs.toFixed(0)} s), ${skips} skip, ${errors} error`)
+  console.log(
+    `${rows.length} anchors with a spread (${seeds} seeds from ${baseSeed}, ${secs.toFixed(0)} s), ${skips} skip, ${errors} error`,
+  )
   if (argv.includes('--write')) {
-    if (errors || skips || positional.length) console.log('not written: a stored spread file covers every anchor (no id filter), with no skip or error')
+    if (errors || skips || positional.length)
+      console.log('not written: a stored spread file covers every anchor (no id filter), with no skip or error')
     else write(rows, secs)
   }
   process.exitCode = errors ? 1 : 0
@@ -283,8 +338,10 @@ function write(rows, secs) {
     nousr: nousrCommit,
     framework: gitCommit(root),
     node: process.version,
-    seeds, base_seed: baseSeed, wall_seconds: Math.round(secs),
-    note: 'EV = the expected-value run (the gate\'s and the optimizer\'s number); seeds = NouSR --random (DESIGN.md "Random targets on crowds"): bounce targets, kits\' random-target groups, Concordant Truce and Let There Be Laughter drawn; procs, kit-side random choices, debuffs, crits and enemy targeting stay expected value. A seed value null = none (not cleared). Percentiles by linear interpolation; a seed without a value counts as later than every value.',
+    seeds,
+    base_seed: baseSeed,
+    wall_seconds: Math.round(secs),
+    note: "EV = the expected-value run (the gate's and the optimizer's number); seeds = NouSR --random (DESIGN.md \"Random targets on crowds\"): bounce targets, kits' random-target groups, Concordant Truce and Let There Be Laughter drawn; procs, kit-side random choices, debuffs, crits and enemy targeting stay expected value. A seed value null = none (not cleared). Percentiles by linear interpolation; a seed without a value counts as later than every value.",
     anchors: rows,
   }
   fs.mkdirSync(spreadDir, { recursive: true })
@@ -294,7 +351,7 @@ function write(rows, secs) {
     `Anchor spread over random enemy targets (${doc.command})`,
     `made ${doc.made}; NouSR ${nousrCommit.commit.slice(0, 7)}${nousrCommit.dirty ? ' (dirty)' : ''}; framework ${doc.framework.commit.slice(0, 7)}${doc.framework.dirty ? ' (dirty)' : ''}; ${seeds} seeds from ${baseSeed}; node ${process.version}`,
     'Exports: ' + [...new Set(rows.map(r => r.export))].join(', '),
-    'Per anchor: EV (the gate\'s number) | the seeds\' mean and 5-95% range (and against the EV in the anchor\'s unit) | where each game value falls.',
+    "Per anchor: EV (the gate's number) | the seeds' mean and 5-95% range (and against the EV in the anchor's unit) | where each game value falls.",
     '',
   ]
   fs.writeFileSync(`${base}.txt`, `${[...head, ...rows.map(r => spreadLine(r, r.spread))].join('\n')}\n`)

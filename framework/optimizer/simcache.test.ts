@@ -7,12 +7,23 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { decode, encode, recheck, relicContent, SimCache, SimCacheMismatch, taskKey, teamKeys } from './simcache.ts'
 
-const relic = (over: Record<string, unknown> = {}) => ({
-  set_id: '101', name: 'Passerby', slot: 'Head', rarity: 5, level: 15, mainstat: 'HP',
-  substats: [{ key: 'CRIT Rate_', value: 3.24, count: 1, step: 2 }], location: '1306', lock: true, discard: false, _uid: '77', ...over,
-}) as never
+const relic = (over: Record<string, unknown> = {}) =>
+  ({
+    set_id: '101',
+    name: 'Passerby',
+    slot: 'Head',
+    rarity: 5,
+    level: 15,
+    mainstat: 'HP',
+    substats: [{ key: 'CRIT Rate_', value: 3.24, count: 1, step: 2 }],
+    location: '1306',
+    lock: true,
+    discard: false,
+    _uid: '77',
+    ...over,
+  }) as never
 
-type Out = { id: number, total: number, error?: string, stage?: { cost: number } }
+type Out = { id: number; total: number; error?: string; stage?: { cost: number } }
 
 test('relicContent / taskKey: uid, location, lock and discard do not count; every simulated field does', () => {
   assert.equal(relicContent(relic({ _uid: 'copy:1', location: '', lock: false, discard: true })), relicContent(relic()))
@@ -25,10 +36,12 @@ test('relicContent / taskKey: uid, location, lock and discard do not count; ever
   assert.notEqual(taskKey('team', { relics: { robin: [relic()] }, count: 1 }), k) // which member wears it
 })
 
-test('taskKey: the death-risk replay\'s options are in the key when asked for; a task without them keeps its old key', () => {
+test("taskKey: the death-risk replay's options are in the key when asked for; a task without them keeps its old key", () => {
   const plain = { relics: { sparkle: [relic()] }, count: 1 }
   // The key a task without a replay always had: sha256 of [teamKey, count, members] (no fourth element).
-  const old = createHash('sha256').update(JSON.stringify(['team', 1, [['sparkle', [relicContent(relic())]]]])).digest('hex')
+  const old = createHash('sha256')
+    .update(JSON.stringify(['team', 1, [['sparkle', [relicContent(relic())]]]]))
+    .digest('hex')
   assert.equal(taskKey('team', plain), old)
   const dr = taskKey('team', { ...plain, deathRisk: { trials: 2000, seed: 1, bounce: 'aggro' } })
   assert.notEqual(dr, old) // a replay result never answers a plain task, nor the reverse
@@ -51,7 +64,20 @@ test('taskKey: the Monte Carlo option is in the key (seeds, base seed, what is d
   // With a death-risk replay too: differs from either alone; the replay-only key is unchanged by the new code.
   const both = taskKey('team', { ...plain, deathRisk: drOpts, monteCarlo: mcOpts })
   assert.notEqual(both, mc)
-  const drOld = createHash('sha256').update(JSON.stringify(['team', 1, [['sparkle', [relicContent(relic())]]], [['bounce', 'aggro'], ['seed', 1], ['trials', 2000]]])).digest('hex')
+  const drOld = createHash('sha256')
+    .update(
+      JSON.stringify([
+        'team',
+        1,
+        [['sparkle', [relicContent(relic())]]],
+        [
+          ['bounce', 'aggro'],
+          ['seed', 1],
+          ['trials', 2000],
+        ],
+      ]),
+    )
+    .digest('hex')
   assert.equal(taskKey('team', { ...plain, deathRisk: drOpts }), drOld)
   assert.notEqual(both, drOld)
 })
@@ -69,16 +95,27 @@ test('encode / decode keep every number exactly, -0 and non-finite ones included
 
 test('teamKeys: the scenario text, the account it names, the team and the overrides count; the path does not', () => {
   const dir = mkdtempSync(join(tmpdir(), 'simcache-'))
-  const sc = (name: string, text: string) => { const p = join(dir, name); writeFileSync(p, text); return p }
+  const sc = (name: string, text: string) => {
+    const p = join(dir, name)
+    writeFileSync(p, text)
+    return p
+  }
   const acc = join(dir, 'acc.json')
   writeFileSync(acc, '{"relics":[]}')
-  const a = sc('a.json', '{"account":"acc.json","x":1}'), b = sc('b.json', '{"account":"acc.json","x":1}'), c = sc('c.json', '{"account":"acc.json","x":2}')
+  const a = sc('a.json', '{"account":"acc.json","x":1}'),
+    b = sc('b.json', '{"account":"acc.json","x":1}'),
+    c = sc('c.json', '{"account":"acc.json","x":2}')
   const accountOf = () => acc
-  const [ka, kb, kc, kd, ke] = teamKeys([
-    { scenarioPath: a, teamId: 't', overrides: { hpScale: 1 } }, { scenarioPath: b, teamId: 't', overrides: { hpScale: 1 } },
-    { scenarioPath: c, teamId: 't', overrides: { hpScale: 1 } }, { scenarioPath: a, teamId: 't', overrides: { hpScale: 0.96 } },
-    { scenarioPath: a, teamId: 'u', overrides: { hpScale: 1 } },
-  ], accountOf)
+  const [ka, kb, kc, kd, ke] = teamKeys(
+    [
+      { scenarioPath: a, teamId: 't', overrides: { hpScale: 1 } },
+      { scenarioPath: b, teamId: 't', overrides: { hpScale: 1 } },
+      { scenarioPath: c, teamId: 't', overrides: { hpScale: 1 } },
+      { scenarioPath: a, teamId: 't', overrides: { hpScale: 0.96 } },
+      { scenarioPath: a, teamId: 'u', overrides: { hpScale: 1 } },
+    ],
+    accountOf,
+  )
   assert.equal(kb, ka) // same text elsewhere
   assert.notEqual(kc, ka) // other text
   assert.notEqual(kd, ka) // other HP scale
@@ -88,14 +125,30 @@ test('teamKeys: the scenario text, the account it names, the team and the overri
 test('SimCache: misses are simulated and stored, hits come back equal (fresh copies) in this process and the next', async () => {
   const file = join(mkdtempSync(join(tmpdir(), 'simcache-')), 'v.jsonl')
   let simulated = 0
-  const sim = async (ts: Array<{ id: number, count: number }>): Promise<Out[]> => ts.map(t => { simulated++; return { id: t.id, total: t.count * 10, stage: { cost: -0 } } })
+  const sim = async (ts: Array<{ id: number; count: number }>): Promise<Out[]> =>
+    ts.map(t => {
+      simulated++
+      return { id: t.id, total: t.count * 10, stage: { cost: -0 } }
+    })
   const tasks = [1, 3].map((count, id) => ({ id, team: 0, relics: { m: [relic()] }, count }))
   const c1 = new SimCache<Out>({ file, teamKeys: ['T'] })
-  assert.deepEqual(await c1.run(tasks, sim), [{ id: 0, total: 10, stage: { cost: -0 } }, { id: 1, total: 30, stage: { cost: -0 } }])
+  assert.deepEqual(await c1.run(tasks, sim), [
+    { id: 0, total: 10, stage: { cost: -0 } },
+    { id: 1, total: 30, stage: { cost: -0 } },
+  ])
   assert.equal(simulated, 2)
-  const again = await c1.run(tasks.map(t => ({ ...t, id: t.id + 5 })), sim)
+  const again = await c1.run(
+    tasks.map(t => ({ ...t, id: t.id + 5 })),
+    sim,
+  )
   assert.equal(simulated, 2)
-  assert.deepEqual(again.map(o => [o.id, o.total]), [[5, 10], [6, 30]])
+  assert.deepEqual(
+    again.map(o => [o.id, o.total]),
+    [
+      [5, 10],
+      [6, 30],
+    ],
+  )
   assert.ok(Object.is(again[0].stage!.cost, -0))
   again[0].stage!.cost = 99 // a caller changing its copy
   assert.ok(Object.is((await c1.run(tasks, sim))[0].stage!.cost, -0))
@@ -120,7 +173,10 @@ test('SimCache: errors are not stored; a torn line is skipped; a re-checked hit 
   assert.equal(new SimCache<Out>({ file, teamKeys: ['T'] }).size, 1)
   // Re-check every hit: the stored total 1 against a fresh 2.
   const strict = new SimCache<Out>({ file, teamKeys: ['T'], recheckEvery: 1 })
-  await assert.rejects(strict.run([task], async ts => ts.map(t => ({ id: t.id, total: 2 }))), SimCacheMismatch)
+  await assert.rejects(
+    strict.run([task], async ts => ts.map(t => ({ id: t.id, total: 2 }))),
+    SimCacheMismatch,
+  )
   // A matching re-check passes.
   assert.deepEqual(await strict.run([task], async ts => ts.map(t => ({ id: t.id, total: 1 }))), [{ id: 0, total: 1 }])
   assert.equal(strict.rechecked, 2)
@@ -131,5 +187,8 @@ test('recheck picks about 1 in 100 keys, the same ones every time', () => {
   const keys = Array.from({ length: 20000 }, (_, i) => taskKey(String(i), { relics: {}, count: 1 }))
   const n = keys.filter(k => recheck(k)).length
   assert.ok(n > 120 && n < 280, `${n} of 20000`)
-  assert.deepEqual(keys.filter(k => recheck(k)), keys.filter(k => recheck(k)))
+  assert.deepEqual(
+    keys.filter(k => recheck(k)),
+    keys.filter(k => recheck(k)),
+  )
 })

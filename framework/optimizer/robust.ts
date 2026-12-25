@@ -33,7 +33,8 @@ export function moveGroups(orig: Build, rec: Build): Change[][] {
   for (const m of Object.keys(rec).sort()) {
     const slots = new Set([...Object.keys(rec[m] ?? {}), ...Object.keys(orig[m] ?? {})])
     for (const slot of [...slots].sort()) {
-      const from = orig[m]?.[slot], to = rec[m]?.[slot]
+      const from = orig[m]?.[slot],
+        to = rec[m]?.[slot]
       if (from !== to) changes.push({ member: m, slot, from: from ?? '', to: to ?? '' })
     }
   }
@@ -46,7 +47,10 @@ export function moveGroups(orig: Build, rec: Build): Change[][] {
     if (j >= 0) parent[find(i)] = find(j)
   })
   const groups = new Map<number, Change[]>()
-  changes.forEach((c, i) => { const r = find(i); groups.set(r, [...(groups.get(r) ?? []), c]) })
+  changes.forEach((c, i) => {
+    const r = find(i)
+    groups.set(r, [...(groups.get(r) ?? []), c])
+  })
   return [...groups.values()]
 }
 
@@ -85,7 +89,7 @@ export interface GateResult {
  * Measures every move group of `cur` at once: `judge(cur, undone)` -> one check per group (gain of `cur` over `cur` with that group
  * undone). Builds valued are counted by the judge's `evaluated` return.
  */
-export type GroupJudge = (cur: Build, undone: Build[], groups: Change[][]) => Promise<{ checks: GroupCheck[], evaluated: number }>
+export type GroupJudge = (cur: Build, undone: Build[], groups: Change[][]) => Promise<{ checks: GroupCheck[]; evaluated: number }>
 
 /** The benefit check's loop with any judge: drop the weakest failing group, measure again, until every group passes. */
 export async function gateBy(orig: Build, rec: Build, judge: GroupJudge, evaluated0 = 0): Promise<GateResult> {
@@ -95,7 +99,11 @@ export async function gateBy(orig: Build, rec: Build, judge: GroupJudge, evaluat
   for (;;) {
     const groups = moveGroups(orig, cur)
     if (!groups.length) return { build: cur, kept: [], dropped, evaluated }
-    const r = await judge(cur, groups.map(g => undo(cur, g)), groups)
+    const r = await judge(
+      cur,
+      groups.map(g => undo(cur, g)),
+      groups,
+    )
     evaluated += r.evaluated
     const checks = r.checks
     const failing = checks.filter(c => !c.pass)
@@ -111,24 +119,31 @@ export async function gateBy(orig: Build, rec: Build, judge: GroupJudge, evaluat
  * `scales` is only used for its length here (the caller's `value` knows what each index means).
  */
 export async function gateMoves(
-  orig: Build, rec: Build, value: (builds: Build[]) => Promise<number[][]>,
-  o: { scales?: readonly number[], minRel?: number, noiseK?: number } = {},
+  orig: Build,
+  rec: Build,
+  value: (builds: Build[]) => Promise<number[][]>,
+  o: { scales?: readonly number[]; minRel?: number; noiseK?: number } = {},
 ): Promise<GateResult> {
   const minRel = o.minRel ?? DEFAULT_MIN_REL
   const k = o.noiseK ?? DEFAULT_NOISE_K
   const nScales = (o.scales ?? DEFAULT_SCALES).length
   const [base] = await value([orig])
   if (base.length !== nScales) throw new Error(`value() returned ${base.length} scales, expected ${nScales}`)
-  return gateBy(orig, rec, async (cur, undone, groups) => {
-    const vals = await value([cur, ...undone])
-    const checks: GroupCheck[] = groups.map((g, i) => {
-      const gains = vals[0].map((v, s) => v - vals[i + 1][s])
-      const rel = gains.map((x, s) => x / Math.max(1e-12, Math.abs(base[s])))
-      const mean = rel.reduce((t, x) => t + x, 0) / rel.length
-      return { changes: g, gains, rel, mean, pass: significantGain(gains, k) && mean >= minRel }
-    })
-    return { checks, evaluated: vals.length }
-  }, 1)
+  return gateBy(
+    orig,
+    rec,
+    async (cur, undone, groups) => {
+      const vals = await value([cur, ...undone])
+      const checks: GroupCheck[] = groups.map((g, i) => {
+        const gains = vals[0].map((v, s) => v - vals[i + 1][s])
+        const rel = gains.map((x, s) => x / Math.max(1e-12, Math.abs(base[s])))
+        const mean = rel.reduce((t, x) => t + x, 0) / rel.length
+        return { changes: g, gains, rel, mean, pass: significantGain(gains, k) && mean >= minRel }
+      })
+      return { checks, evaluated: vals.length }
+    },
+    1,
+  )
 }
 
 /**
@@ -140,20 +155,27 @@ export async function gateMoves(
  * `values(builds)` -> per build, node x seed attempt values (attempts.ts `attemptValue`).
  */
 export async function gateByAttempts(
-  orig: Build, rec: Build, values: (builds: Build[]) => Promise<number[][][]>,
-  o: { attempts: number, mode: AttemptMode, minRel?: number, noiseK?: number, resamples?: number },
+  orig: Build,
+  rec: Build,
+  values: (builds: Build[]) => Promise<number[][][]>,
+  o: { attempts: number; mode: AttemptMode; minRel?: number; noiseK?: number; resamples?: number },
 ): Promise<GateResult> {
   const minRel = o.minRel ?? DEFAULT_MIN_REL
   const k = o.noiseK ?? DEFAULT_NOISE_K
   const [base] = await values([orig])
   const baseTotal = expectedBanked(base, o.attempts, lowerIsBetter(o.mode))
-  return gateBy(orig, rec, async (cur, undone, groups) => {
-    const vals = await values([cur, ...undone])
-    const checks: GroupCheck[] = groups.map((g, i) => {
-      const gain = pairedBankedGain(vals[i + 1], vals[0], o.attempts, o.mode, o.resamples)
-      const rel = gain.mean / Math.max(1e-12, Math.abs(baseTotal))
-      return { changes: g, gains: [gain.mean], rel: [rel], mean: rel, se: gain.se, pass: gain.mean > k * gain.se && rel >= minRel }
-    })
-    return { checks, evaluated: vals.length }
-  }, 1)
+  return gateBy(
+    orig,
+    rec,
+    async (cur, undone, groups) => {
+      const vals = await values([cur, ...undone])
+      const checks: GroupCheck[] = groups.map((g, i) => {
+        const gain = pairedBankedGain(vals[i + 1], vals[0], o.attempts, o.mode, o.resamples)
+        const rel = gain.mean / Math.max(1e-12, Math.abs(baseTotal))
+        return { changes: g, gains: [gain.mean], rel: [rel], mean: rel, se: gain.se, pass: gain.mean > k * gain.se && rel >= minRel }
+      })
+      return { checks, evaluated: vals.length }
+    },
+    1,
+  )
 }

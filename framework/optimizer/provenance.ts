@@ -18,7 +18,10 @@ export function findRepo(start: string): string {
 }
 export const REPO = findRepo(import.meta.dirname)
 
-export interface Commit { commit: string, dirty: boolean }
+export interface Commit {
+  commit: string
+  dirty: boolean
+}
 
 export interface Provenance {
   /** ISO time the run was written. */
@@ -42,7 +45,11 @@ export interface Provenance {
 export function gitCommit(dir: string): Commit {
   try {
     const commit = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
-    const dirty = execFileSync('git', ['-C', dir, 'status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() !== ''
+    const dirty =
+      execFileSync('git', ['-C', dir, 'status', '--porcelain', '--untracked-files=no'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim() !== ''
     return { commit, dirty }
   } catch {
     return { commit: 'unknown', dirty: true }
@@ -69,10 +76,20 @@ export function portableArg(a: string, root = REPO): string {
 
 /** Option values made portable: a string that is a path (or a comma list of paths) loses its folder outside the repo. */
 export function portableOptions(o: Record<string, unknown>, root = REPO): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? v.split(',').map(x => portableArg(x, root)).join(',') : v]))
+  return Object.fromEntries(
+    Object.entries(o).map(([k, v]) => [
+      k,
+      typeof v === 'string'
+        ? v
+            .split(',')
+            .map(x => portableArg(x, root))
+            .join(',')
+        : v,
+    ]),
+  )
 }
 
-export function provenance(o: { exportPath: string, stageFiles: string[], options: Record<string, unknown>, argv?: string[] }): Provenance {
+export function provenance(o: { exportPath: string; stageFiles: string[]; options: Record<string, unknown>; argv?: string[] }): Provenance {
   const nousr = join(REPO, 'tools/nousr')
   return {
     made: new Date().toISOString(),
@@ -81,11 +98,17 @@ export function provenance(o: { exportPath: string, stageFiles: string[], option
     kernel: gitCommit(join(nousr, 'vendor/hsr-optimizer')),
     datamine: datamineOf(o.stageFiles),
     export: basename(o.exportPath),
-    args: (o.argv ?? process.argv.slice(2)).map(a => a.split(',').map(x => portableArg(x)).join(',')),
+    args: (o.argv ?? process.argv.slice(2)).map(a =>
+      a
+        .split(',')
+        .map(x => portableArg(x))
+        .join(','),
+    ),
     options: portableOptions(o.options),
     node: process.version,
   }
 }
 
 /** The stage files of a period's nodes (`<prefix>-node1..N.json` in `dir`: NouSR's STAGE_DIR). */
-export const stageFilesOf = (dir: string, prefix: string, nodes = 3): string[] => Array.from({ length: nodes }, (_, n) => join(dir, `${prefix}-node${n + 1}.json`))
+export const stageFilesOf = (dir: string, prefix: string, nodes = 3): string[] =>
+  Array.from({ length: nodes }, (_, n) => join(dir, `${prefix}-node${n + 1}.json`))

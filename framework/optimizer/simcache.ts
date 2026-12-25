@@ -24,31 +24,57 @@ import { fileURLToPath } from 'node:url'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
 /** What the cache needs from sim.ts (kept structural so this file has no NouSR runtime imports and `node --test` runs it). */
-export interface CacheTask { id: number, team: number, relics: Record<string, ScanRelic[]>, count: number, deathRisk?: object, monteCarlo?: object }
-export interface CacheOut { id: number, error?: string }
-export interface CacheTeamRef { scenarioPath: string, teamId: string, overrides: object }
+export interface CacheTask {
+  id: number
+  team: number
+  relics: Record<string, ScanRelic[]>
+  count: number
+  deathRisk?: object
+  monteCarlo?: object
+}
+export interface CacheOut {
+  id: number
+  error?: string
+}
+export interface CacheTeamRef {
+  scenarioPath: string
+  teamId: string
+  overrides: object
+}
 
 export class SimCacheMismatch extends Error {}
 
 const sha = (s: string | Buffer) => createHash('sha256').update(s).digest('hex')
 
 /** JSON that keeps every number exactly: -0, NaN and the infinities (which plain JSON loses) are written as tagged strings. */
-export const encode = (v: unknown): string => JSON.stringify(v, (_k, x: unknown) =>
-  typeof x === 'number' && (!Number.isFinite(x) || Object.is(x, -0)) ? `\u0000num:${Object.is(x, -0) ? '-0' : String(x)}` : x)
-export const decode = <T>(s: string): T => JSON.parse(s, (_k, x: unknown) =>
-  typeof x === 'string' && x.startsWith('\u0000num:') ? Number(x.slice(5)) : x) as T
+export const encode = (v: unknown): string =>
+  JSON.stringify(v, (_k, x: unknown) =>
+    typeof x === 'number' && (!Number.isFinite(x) || Object.is(x, -0)) ? `\u0000num:${Object.is(x, -0) ? '-0' : String(x)}` : x,
+  )
+export const decode = <T>(s: string): T =>
+  JSON.parse(s, (_k, x: unknown) => (typeof x === 'string' && x.startsWith('\u0000num:') ? Number(x.slice(5)) : x)) as T
 const IGNORED_RELIC_FIELDS = new Set(['_uid', 'location', 'lock', 'discard'])
 
 /** A relic as the simulation sees it: every field but the four it does not read, keys sorted. */
 export function relicContent(r: ScanRelic): string {
   const o = r as unknown as Record<string, unknown>
-  return JSON.stringify(Object.keys(o).filter(k => !IGNORED_RELIC_FIELDS.has(k)).sort().map(k => [k, o[k]]))
+  return JSON.stringify(
+    Object.keys(o)
+      .filter(k => !IGNORED_RELIC_FIELDS.has(k))
+      .sort()
+      .map(k => [k, o[k]]),
+  )
 }
 
 /** The cache key of one task, given the key of its pool team (`teamKey`). */
 export function taskKey(teamKey: string, task: Pick<CacheTask, 'relics' | 'count' | 'deathRisk' | 'monteCarlo'>): string {
-  const members = Object.keys(task.relics).sort().map(m => [m, task.relics[m].map(relicContent).sort()])
-  const sorted = (o: object) => Object.keys(o).sort().map(k => [k, (o as Record<string, unknown>)[k]])
+  const members = Object.keys(task.relics)
+    .sort()
+    .map(m => [m, task.relics[m].map(relicContent).sort()])
+  const sorted = (o: object) =>
+    Object.keys(o)
+      .sort()
+      .map(k => [k, (o as Record<string, unknown>)[k]])
   // Keys of tasks without the Monte Carlo option are the old ones (entries cached before it stay valid).
   const mc = task.monteCarlo === undefined ? [] : [['monteCarlo', sorted(task.monteCarlo)]]
   if (task.deathRisk === undefined && !mc.length) return sha(JSON.stringify([teamKey, task.count, members]))
@@ -87,7 +113,14 @@ export interface SimCacheOptions {
 /** The team keys of a pool: scenario text, the account export it names, team id and overrides. */
 const fileHashes = new Map<string, string>()
 export function teamKeys(refs: CacheTeamRef[], accountOf: (scenarioPath: string, scenarioText: string) => string | undefined): string[] {
-  const read = (p: string) => { let t = fileHashes.get(p); if (t === undefined) { t = sha(readFileSync(p)); fileHashes.set(p, t) } return t }
+  const read = (p: string) => {
+    let t = fileHashes.get(p)
+    if (t === undefined) {
+      t = sha(readFileSync(p))
+      fileHashes.set(p, t)
+    }
+    return t
+  }
   return refs.map(r => {
     const text = readFileSync(r.scenarioPath, 'utf8')
     const account = accountOf(r.scenarioPath, text)
@@ -106,12 +139,19 @@ export class SimCache<O extends CacheOut> {
     if (existsSync(o.file)) {
       for (const line of readFileSync(o.file, 'utf8').split('\n')) {
         if (!line) continue
-        try { const [k, v] = decode<[string, Omit<O, 'id'>]>(line); if (typeof k === 'string' && v && typeof v === 'object') this.map.set(k, v) } catch { /* torn line: skipped */ }
+        try {
+          const [k, v] = decode<[string, Omit<O, 'id'>]>(line)
+          if (typeof k === 'string' && v && typeof v === 'object') this.map.set(k, v)
+        } catch {
+          /* torn line: skipped */
+        }
       }
     }
   }
 
-  get size(): number { return this.map.size }
+  get size(): number {
+    return this.map.size
+  }
 
   /** Runs `tasks` through the cache: hits from the map (a few re-simulated and compared), misses through `simulate`. */
   async run<T extends CacheTask>(tasks: T[], simulate: (tasks: T[]) => Promise<O[]>): Promise<O[]> {
@@ -121,7 +161,10 @@ export class SimCache<O extends CacheOut> {
     const checks: number[] = []
     tasks.forEach((t, i) => {
       const v = this.map.get(keys[i])
-      if (v === undefined) { todo.push(i); return }
+      if (v === undefined) {
+        todo.push(i)
+        return
+      }
       this.hits++
       // A fresh copy per hit: a caller may change what it gets.
       out[i] = { ...decode<Omit<O, 'id'>>(encode(v)), id: t.id } as O
@@ -139,7 +182,9 @@ export class SimCache<O extends CacheOut> {
         const { id: _a, ...fresh } = r
         const { id: _b, ...kept } = out[i]
         if (encode(fresh) !== encode(kept)) {
-          throw new SimCacheMismatch(`sim cache: a re-simulated hit differs from the stored result (key ${keys[i].slice(0, 12)}): the key misses an input. Run with --no-cache, and delete ${this.o.file}.`)
+          throw new SimCacheMismatch(
+            `sim cache: a re-simulated hit differs from the stored result (key ${keys[i].slice(0, 12)}): the key misses an input. Run with --no-cache, and delete ${this.o.file}.`,
+          )
         }
         return
       }
@@ -160,14 +205,16 @@ export class SimCache<O extends CacheOut> {
   }
 }
 
-let versionMemo: { key: string, version: string } | undefined
+let versionMemo: { key: string; version: string } | undefined
 
 /**
  * The cache for a pool running `bundle` on `teams`, or undefined when caching is off (`--no-cache`, `--self-test`). The version is
  * computed once per process. `accountOf` names the export a scenario reads (sim.ts passes NouSR's own resolver).
  */
 export function openSimCache<O extends CacheOut>(
-  bundle: URL, teams: CacheTeamRef[], o: { dataDirs: string[], accountOf: (scenarioPath: string, scenarioText: string) => string | undefined },
+  bundle: URL,
+  teams: CacheTeamRef[],
+  o: { dataDirs: string[]; accountOf: (scenarioPath: string, scenarioText: string) => string | undefined },
 ): SimCache<O> | undefined {
   if (process.argv.includes('--no-cache') || process.argv.includes('--self-test')) return undefined
   const file = fileURLToPath(bundle)

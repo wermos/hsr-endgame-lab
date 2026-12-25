@@ -14,7 +14,12 @@
  */
 import { remainingUpgrades, subValue, type Substat } from '../relics/outcomes.ts'
 
-export interface PlanRelic { rarity: number, level: number, substats: Substat[], preview_substats?: Substat[] }
+export interface PlanRelic {
+  rarity: number
+  level: number
+  substats: Substat[]
+  preview_substats?: Substat[]
+}
 
 export interface UpgradePlan {
   /** The 4 lines after the deterministic preview step (in the relic's order; the preview line last). */
@@ -43,9 +48,16 @@ export function planOf(r: PlanRelic): UpgradePlan {
   return { lines, n: left - (previewFirst ? 1 : 0), previewFirst, levels }
 }
 
-export interface Composition { add: number[], p: number }
+export interface Composition {
+  add: number[]
+  p: number
+}
 
-const fact = (n: number) => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f }
+const fact = (n: number) => {
+  let f = 1
+  for (let i = 2; i <= n; i++) f *= i
+  return f
+}
 /** Multinomial probability of the per-line counts `k` (sum m) with each roll uniform over `k.length` lines. */
 export function multinomial(k: number[]): number {
   const m = k.reduce((t, x) => t + x, 0)
@@ -56,7 +68,11 @@ export function multinomial(k: number[]): number {
 export function compositions(n: number, lines = 4): Composition[] {
   const out: Composition[] = []
   const rec = (i: number, left: number, acc: number[]) => {
-    if (i === lines - 1) { const add = [...acc, left]; out.push({ add, p: multinomial(add) }); return }
+    if (i === lines - 1) {
+      const add = [...acc, left]
+      out.push({ add, p: multinomial(add) })
+      return
+    }
     for (let k = left; k >= 0; k--) rec(i + 1, left - k, [...acc, k])
   }
   rec(0, n, [])
@@ -66,7 +82,8 @@ export function compositions(n: number, lines = 4): Composition[] {
 /** The lines at +15 after `add` rolls per line, each future roll at the mid tier (step `tierStep`). */
 export function finalLines(plan: UpgradePlan, add: number[], tierStep = 1): Array<Substat & { value: number }> {
   return plan.lines.map((l, i) => {
-    const count = l.count + add[i], step = l.step + add[i] * tierStep
+    const count = l.count + add[i],
+      step = l.step + add[i] * tierStep
     return { key: l.key, count, step, value: subValue(l.key, count, step) }
   })
 }
@@ -99,16 +116,42 @@ export interface TreeNode {
  * At each node: continue iff P(worth it | rolls so far) >= pStop (and > 0: some remaining outcome can still win), else stop.
  * `levels[r]` = the level after random roll r + 1; `startLevel` = the level before the first random roll.
  */
-export function decisionTree(n: number, comps: Composition[], worth: number[], value: number[], pStop: number, startLevel: number, levels: number[]): TreeNode {
+export function decisionTree(
+  n: number,
+  comps: Composition[],
+  worth: number[],
+  value: number[],
+  pStop: number,
+  startLevel: number,
+  levels: number[],
+): TreeNode {
   const node = (add: number[]): TreeNode => {
     const rolls = add.reduce((t, x) => t + x, 0)
-    let pw = 0, ev = 0, pt = 0
-    comps.forEach((c, i) => { const q = condProb(add, c.add); if (q > 0) { pw += q * worth[i]; ev += q * value[i]; pt += q } })
-    pw /= pt; ev /= pt
+    let pw = 0,
+      ev = 0,
+      pt = 0
+    comps.forEach((c, i) => {
+      const q = condProb(add, c.add)
+      if (q > 0) {
+        pw += q * worth[i]
+        ev += q * value[i]
+        pt += q
+      }
+    })
+    pw /= pt
+    ev /= pt
     const level = rolls === 0 ? startLevel : levels[rolls - 1]
     if (rolls === n) return { add, rolls, level, pWorth: pw, eValue: ev, decision: 'done' }
     if (!(pw >= pStop && pw > 1e-12)) return { add, rolls, level, pWorth: pw, eValue: ev, decision: 'stop' }
-    return { add, rolls, level, pWorth: pw, eValue: ev, decision: 'continue', children: add.map((_, i) => node(add.map((x, j) => x + (j === i ? 1 : 0)))) }
+    return {
+      add,
+      rolls,
+      level,
+      pWorth: pw,
+      eValue: ev,
+      decision: 'continue',
+      children: add.map((_, i) => node(add.map((x, j) => x + (j === i ? 1 : 0)))),
+    }
   }
   return node(comps[0].add.map(() => 0))
 }
@@ -124,7 +167,11 @@ const shape = (t: TreeNode): string => (t.decision === 'continue' ? `C(${t.child
  */
 export function describeTree(root: TreeNode, names: string[], maxDepth = 4): string[] {
   const out: string[] = []
-  const rng = (xs: number[]) => { const a = Math.min(...xs), b = Math.max(...xs); return pc(a) === pc(b) ? pc(a) : `${pc(a).slice(0, -1)}-${pc(b)}` }
+  const rng = (xs: number[]) => {
+    const a = Math.min(...xs),
+      b = Math.max(...xs)
+    return pc(a) === pc(b) ? pc(a) : `${pc(a).slice(0, -1)}-${pc(b)}`
+  }
   const walk = (nodes: TreeNode[], depth: number, path: string[]) => {
     const t = nodes[0]
     if (t.decision !== 'continue' || depth >= maxDepth) return
@@ -142,7 +189,12 @@ export function describeTree(root: TreeNode, names: string[], maxDepth = 4): str
     if (atEnd) return
     const groups = new Map<string, number[]>()
     for (const i of cont) groups.set(shape(ch[i]), [...(groups.get(shape(ch[i])) ?? []), i])
-    for (const is of groups.values()) walk(nodes.flatMap(n => is.map(i => n.children![i])), depth + 1, [...path, is.map(i => names[i]).join(' or ')])
+    for (const is of groups.values())
+      walk(
+        nodes.flatMap(n => is.map(i => n.children![i])),
+        depth + 1,
+        [...path, is.map(i => names[i]).join(' or ')],
+      )
   }
   walk([root], 0, [])
   return out
@@ -164,8 +216,14 @@ export function pickOrdered(comps: Composition[], k: number, rnd: () => number):
   if (comps.length <= k) return comps.map((_, i) => i)
   const n = comps[0].add.reduce((t, x) => t + x, 0)
   const picked = new Set(comps.map((c, i) => (c.add.some(x => x === n) ? i : -1)).filter(i => i >= 0))
-  const keyed = comps.map((c, i) => ({ i, key: rnd() ** (1 / c.p) })).filter(x => !picked.has(x.i)).sort((a, b) => b.key - a.key)
-  for (const x of keyed) { if (picked.size >= k) break; picked.add(x.i) }
+  const keyed = comps
+    .map((c, i) => ({ i, key: rnd() ** (1 / c.p) }))
+    .filter(x => !picked.has(x.i))
+    .sort((a, b) => b.key - a.key)
+  for (const x of keyed) {
+    if (picked.size >= k) break
+    picked.add(x.i)
+  }
   return [...picked]
 }
 
@@ -175,7 +233,7 @@ export function pickOrdered(comps: Composition[], k: number, rnd: () => number):
  * unsimulated ones always have), else every one is valued (today's result). `after` >= the sample: no stop. Opt-in (`--stop-after n`,
  * user 2026-12-15); measured at n = 12.
  */
-export function firstLook(ordered: number[], after: number): { first: number[], rest: number[] } {
+export function firstLook(ordered: number[], after: number): { first: number[]; rest: number[] } {
   if (!(Number.isInteger(after) && after >= 1)) throw new Error(`--stop-after takes a whole number >= 1, got ${after}`)
   return ordered.length > after ? { first: ordered.slice(0, after), rest: ordered.slice(after) } : { first: ordered, rest: [] }
 }
@@ -185,10 +243,19 @@ export function fillNearest(comps: Composition[], simulated: Map<number, number>
   return comps.map((c, i) => {
     const v = simulated.get(i)
     if (v !== undefined) return v
-    let best = Infinity, sum = 0, cnt = 0
+    let best = Infinity,
+      sum = 0,
+      cnt = 0
     for (const [j, x] of simulated) {
       const d = c.add.reduce((t, a, q) => t + Math.abs(a - comps[j].add[q]), 0)
-      if (d < best) { best = d; sum = x; cnt = 1 } else if (d === best) { sum += x; cnt++ }
+      if (d < best) {
+        best = d
+        sum = x
+        cnt = 1
+      } else if (d === best) {
+        sum += x
+        cnt++
+      }
     }
     return sum / cnt
   })
@@ -199,14 +266,20 @@ export function fillNearest(comps: Composition[], simulated: Map<number, number>
  * win on with E[value at +15] > 0, in rank order, up to `top`); flagged when more than half are off-set (a set other than the
  * one it wears in that slot).
  */
-export function farmFlags(rows: Array<{ winner: string, set: string, slot: string, wornSet: string, offSet: boolean, eValue15: number }>, top = 5): string[] {
+export function farmFlags(
+  rows: Array<{ winner: string; set: string; slot: string; wornSet: string; offSet: boolean; eValue15: number }>,
+  top = 5,
+): string[] {
   const byChar = new Map<string, typeof rows>()
   for (const x of rows) if (x.winner && x.eValue15 > 0) byChar.set(x.winner, [...(byChar.get(x.winner) ?? []), x])
   const out: string[] = []
   for (const [ch, xs] of byChar) {
     const topX = xs.slice(0, top)
     const off = topX.filter(x => x.offSet)
-    if (off.length * 2 > topX.length) out.push(`- **${ch}**: ${off.length} of its top ${topX.length} candidates are off-set (${[...new Set(off.map(x => `${x.set} ${x.slot}`))].join(', ')}; it wears ${[...new Set(off.map(x => `${x.wornSet} in ${x.slot}`))].join(', ')}): farming its own set may beat levelling these.`)
+    if (off.length * 2 > topX.length)
+      out.push(
+        `- **${ch}**: ${off.length} of its top ${topX.length} candidates are off-set (${[...new Set(off.map(x => `${x.set} ${x.slot}`))].join(', ')}; it wears ${[...new Set(off.map(x => `${x.wornSet} in ${x.slot}`))].join(', ')}): farming its own set may beat levelling these.`,
+      )
   }
   return out
 }
@@ -218,11 +291,14 @@ export function farmFlags(rows: Array<{ winner: string, set: string, slot: strin
  */
 export const DECIDED_SPREAD = 0.5
 export const DECIDED_MIN_VALUE = 0.1
-export function rollSpreadOf(dist: Array<{ p: number, u: number }>): number {
+export function rollSpreadOf(dist: Array<{ p: number; u: number }>): number {
   const d = [...dist].sort((a, b) => a.u - b.u)
   const total = d.reduce((t, x) => t + x.p, 0)
   const e = d.reduce((t, x) => t + x.p * x.u, 0) / total
-  const q = (f: number) => { let t = 0; return (d.find(x => (t += x.p) >= f * total - 1e-12) ?? d[d.length - 1]).u }
+  const q = (f: number) => {
+    let t = 0
+    return (d.find(x => (t += x.p) >= f * total - 1e-12) ?? d[d.length - 1]).u
+  }
   return e > 1e-9 ? (q(0.9) - q(0.1)) / e : Infinity
 }
 

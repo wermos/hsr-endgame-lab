@@ -24,7 +24,9 @@ const isPair = x => Array.isArray(x) && x.length === 2 && x.every(isNum) && x[0]
 /** Problems with one anchor object (empty = valid). `file` is its file name, which must be `<id>.json`. */
 export function anchorProblems(a, file) {
   const p = []
-  const need = (k, ok, what) => { if (!ok(a[k])) p.push(`${k}: ${what}`) }
+  const need = (k, ok, what) => {
+    if (!ok(a[k])) p.push(`${k}: ${what}`)
+  }
   const str = x => typeof x === 'string' && x.trim() !== ''
   need('id', x => str(x) && /^[a-z0-9-]+$/.test(x), 'a lowercase id (a-z, 0-9, -)')
   if (file !== undefined && str(a.id) && file !== `${a.id}.json`) p.push(`id: file name ${file} is not ${a.id}.json`)
@@ -34,7 +36,8 @@ export function anchorProblems(a, file) {
   need('team', str, 'the team id in the scenario')
   need('quantity', x => x && KINDS.includes(x.kind), `{ kind: ${KINDS.join(' | ')} }`)
   const q = a.quantity ?? {}
-  if (['wave_av', 'wave_cycle'].includes(q.kind) && !(Number.isInteger(q.wave) && q.wave >= 1)) p.push('quantity.wave: a wave number from 1')
+  if (['wave_av', 'wave_cycle'].includes(q.kind) && !(Number.isInteger(q.wave) && q.wave >= 1))
+    p.push('quantity.wave: a wave number from 1')
   if (q.kind === 'stat') {
     if (!str(q.member)) p.push('quantity.member: the member key')
     if (!(q.stat in STATS)) p.push(`quantity.stat: one of ${Object.keys(STATS).join(', ')}`)
@@ -44,18 +47,23 @@ export function anchorProblems(a, file) {
   // --enemy-log). Matching by the enemy's stage name (its key in data/stages) and the attack id: one entry per part of a chain.
   const nth = x => Number.isInteger(x) && x >= 1
   if (q.kind === 'action_av') {
-    if (!str(q.member)) p.push('quantity.member: the member key (or a memosprite\'s unit id)')
+    if (!str(q.member)) p.push("quantity.member: the member key (or a memosprite's unit id)")
     if (!nth(q.nth)) p.push('quantity.nth: which matching action, from 1')
-    if (q.action_kind !== undefined && ![q.action_kind].flat().every(k => ACTION_KINDS.includes(k))) p.push(`quantity.action_kind: one or a list of ${ACTION_KINDS.join(', ')}`)
+    if (q.action_kind !== undefined && ![q.action_kind].flat().every(k => ACTION_KINDS.includes(k)))
+      p.push(`quantity.action_kind: one or a list of ${ACTION_KINDS.join(', ')}`)
     if (q.action !== undefined && !str(q.action)) p.push('quantity.action: the action name')
     if (q.min_av !== undefined && !isNum(q.min_av)) p.push('quantity.min_av: a number (AV)')
   }
   if (q.kind === 'enemy_action_av') {
-    if (!str(q.enemy)) p.push('quantity.enemy: the enemy\'s stage name (its key in data/stages)')
+    if (!str(q.enemy)) p.push("quantity.enemy: the enemy's stage name (its key in data/stages)")
     if (!str(q.attack)) p.push('quantity.attack: the attack id')
     if (!nth(q.nth)) p.push('quantity.nth: which matching action, from 1')
   }
-  need('observed', x => isNum(x) || (Array.isArray(x) && x.length >= 1 && x.every(isNum)), 'a number, or a list of numbers (several recordings)')
+  need(
+    'observed',
+    x => isNum(x) || (Array.isArray(x) && x.length >= 1 && x.every(isNum)),
+    'a number, or a list of numbers (several recordings)',
+  )
   need('unit', x => x === 'abs' || x === 'rel', '"abs" or "rel"')
   if (a.unit === 'rel' && [a.observed].flat().some(v => !(v > 0))) p.push('observed: must be > 0 for unit "rel"')
   need('tolerance', isPair, '[lo, hi] on the miss, lo <= hi')
@@ -63,28 +71,41 @@ export function anchorProblems(a, file) {
   if (a.status === 'gap') {
     need('gap_reason', str, 'why the sim differs (required for a gap)')
     // null = no bound: the sim has no value today (it does not clear), so the gap cannot widen; it stays GAP until it PROMOTEs.
-    need('gap_bound', x => x === null || isPair(x), '[lo, hi]: the largest miss accepted while the gap is open, or null when the sim has no value today (required for a gap)')
+    need(
+      'gap_bound',
+      x => x === null || isPair(x),
+      '[lo, hi]: the largest miss accepted while the gap is open, or null when the sim has no value today (required for a gap)',
+    )
     // The bound need not contain the tolerance (Phainon's bar [-2, -1] excludes 0): a match is a PROMOTE whatever the bound.
-    need('gap_bound_source', str, 'where the bound comes from (an objective.ts bar, or today\'s miss)')
+    need('gap_bound_source', str, "where the bound comes from (an objective.ts bar, or today's miss)")
   } else if (a.gap_bound !== undefined) p.push('gap_bound: only for a gap')
   // A known failure (the user, 2026-12-08): a FAIL the user decided to keep as a failure rather than widen the bar. It is still
   // printed and counted as a failure (KNOWN-FAIL), but does not stop the gate; when the anchor no longer fails, the runner says
   // FIXED and exits 1 until the field is removed (with a ledger row), so the record cannot go stale.
   if (a.known_failure !== undefined) {
     const k = a.known_failure
-    if (!(k && str(k.since) && str(k.decided) && str(k.reason))) p.push('known_failure: { since, decided, reason } (all strings), or leave it out')
+    if (!(k && str(k.since) && str(k.decided) && str(k.reason)))
+      p.push('known_failure: { since, decided, reason } (all strings), or leave it out')
   }
   return p
 }
 
 /** Every `*.json` anchor in `dir` (not recursive), sorted by id. Throws listing every problem found. */
 export function loadAnchors(dir) {
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()
+  const files = fs
+    .readdirSync(dir)
+    .filter(f => f.endsWith('.json'))
+    .sort()
   const anchors = []
   const problems = []
   for (const f of files) {
     let a
-    try { a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) } catch (e) { problems.push(`${f}: ${e.message}`); continue }
+    try {
+      a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+    } catch (e) {
+      problems.push(`${f}: ${e.message}`)
+      continue
+    }
     for (const x of anchorProblems(a, f)) problems.push(`${f}: ${x}`)
     anchors.push(a)
   }
@@ -109,15 +130,23 @@ export function readQuantity(anchor, result) {
     const v = m.stats?.[q.stat]
     if (!isNum(v)) throw new Error(`${anchor.id}: the result has no stats.${q.stat} for ${q.member}`)
     // The character screen's display rule (framework/relics/display.ts, AGENTS.md R1): flat floored, percentages truncated.
-    return { value: STATS[q.stat] === 'flat' ? Number(showFlat(v)) : Number.parseFloat(showPct(100 * v)), note: `exact ${STATS[q.stat] === 'flat' ? v.toFixed(2) : (100 * v).toFixed(3)}` }
+    return {
+      value: STATS[q.stat] === 'flat' ? Number(showFlat(v)) : Number.parseFloat(showPct(100 * v)),
+      note: `exact ${STATS[q.stat] === 'flat' ? v.toFixed(2) : (100 * v).toFixed(3)}`,
+    }
   }
   const run = result.runs?.find(r => r.team === anchor.team)
   if (!run) throw new Error(`${anchor.id}: team ${anchor.team} not in the result`)
   if (q.kind === 'action_av') {
     if (!Array.isArray(run.actions)) throw new Error(`${anchor.id}: the run has no actions (run without --no-log)`)
     const kinds = q.action_kind === undefined ? undefined : [q.action_kind].flat()
-    const hits = run.actions.filter(a => a.actor === q.member && (kinds === undefined || kinds.includes(a.kind))
-      && (q.action === undefined || a.action === q.action) && (q.min_av === undefined || a.at >= q.min_av))
+    const hits = run.actions.filter(
+      a =>
+        a.actor === q.member &&
+        (kinds === undefined || kinds.includes(a.kind)) &&
+        (q.action === undefined || a.action === q.action) &&
+        (q.min_av === undefined || a.at >= q.min_av),
+    )
     const a = hits[q.nth - 1]
     return a ? { value: a.at, note: `${a.action}, cycle ${a.cycle}` } : { value: null, note: `${hits.length} matching action(s)` }
   }
@@ -125,7 +154,17 @@ export function readQuantity(anchor, result) {
     if (!Array.isArray(run.enemy_actions)) throw new Error(`${anchor.id}: the run has no enemy_actions (run with --enemy-log)`)
     const hits = run.enemy_actions.filter(a => a.name === q.enemy && a.attack === q.attack)
     const a = hits[q.nth - 1]
-    return a ? { value: a.at, note: `${a.enemy}; with ${run.enemy_actions.filter(b => b.enemy === a.enemy && b.at === a.at && b.attack !== a.attack).map(b => b.attack).join(' + ') || 'nothing else'} at that AV` } : { value: null, note: `${hits.length} matching action(s)` }
+    return a
+      ? {
+          value: a.at,
+          note: `${a.enemy}; with ${
+            run.enemy_actions
+              .filter(b => b.enemy === a.enemy && b.at === a.at && b.attack !== a.attack)
+              .map(b => b.attack)
+              .join(' + ') || 'nothing else'
+          } at that AV`,
+        }
+      : { value: null, note: `${hits.length} matching action(s)` }
   }
   const s = run.stage
   if (!s) throw new Error(`${anchor.id}: the run has no stage (not a real-stage scenario)`)
@@ -133,8 +172,12 @@ export function readQuantity(anchor, result) {
     if (!s.score) throw new Error(`${anchor.id}: the stage has no score (not PF / AS)`)
     return { value: s.score.points, note: s.cleared ? `cleared at ${s.cleared_at.toFixed(1)} AV` : 'not cleared' }
   }
-  if (q.kind === 'clear_cycle') return s.cleared ? { value: s.clear_cycle, note: `at ${s.cleared_at.toFixed(1)} AV` } : { value: null, note: `not cleared${run.downed?.length ? `, ${run.downed.length} downed` : ''}` }
-  if (q.kind === 'clear_av') return s.cleared ? { value: s.cleared_at, note: `cycle ${s.clear_cycle}` } : { value: null, note: 'not cleared' }
+  if (q.kind === 'clear_cycle')
+    return s.cleared
+      ? { value: s.clear_cycle, note: `at ${s.cleared_at.toFixed(1)} AV` }
+      : { value: null, note: `not cleared${run.downed?.length ? `, ${run.downed.length} downed` : ''}` }
+  if (q.kind === 'clear_av')
+    return s.cleared ? { value: s.cleared_at, note: `cycle ${s.clear_cycle}` } : { value: null, note: 'not cleared' }
   // wave_av: AV from the start of the wave (a MoC wave change restarts the clock, EN2): this wave's clear minus the previous one's.
   const w = s.waves?.find(x => x.wave === q.wave)
   // A wave the team reached but did not clear is listed without cleared_at ({ "wave": 2 }).
@@ -199,10 +242,20 @@ export function seedResults(anchor, result) {
   if (!mc || !Array.isArray(mc.per_seed)) throw new Error(`${anchor.id}: the run has no monte_carlo.per_seed (run with --random <n>)`)
   return mc.per_seed.map(s => ({
     seed: s.seed,
-    result: { runs: [{ team: anchor.team, stage: {
-      cleared: s.cleared, cleared_at: s.cleared_at, clear_cycle: s.clear_cycle, waves: s.waves ?? [],
-      ...(s.points !== undefined && { score: { points: s.points } }),
-    } }] },
+    result: {
+      runs: [
+        {
+          team: anchor.team,
+          stage: {
+            cleared: s.cleared,
+            cleared_at: s.cleared_at,
+            clear_cycle: s.clear_cycle,
+            waves: s.waves ?? [],
+            ...(s.points !== undefined && { score: { points: s.points } }),
+          },
+        },
+      ],
+    },
   }))
 }
 
@@ -226,7 +279,8 @@ export function quantile(sorted, p) {
  *   equals the EV: the seeds equal to it).
  */
 export function spreadOf(anchor, ev, seeds) {
-  if (!SPREAD_KINDS.includes(anchor.quantity.kind)) throw new Error(`${anchor.id}: a ${anchor.quantity.kind} anchor has no random-target spread`)
+  if (!SPREAD_KINDS.includes(anchor.quantity.kind))
+    throw new Error(`${anchor.id}: a ${anchor.quantity.kind} anchor has no random-target spread`)
   if (!seeds.length) throw new Error(`${anchor.id}: no seeds`)
   const vals = seeds.map(v => (v === null ? Infinity : v))
   const sorted = [...vals].sort((a, b) => a - b)
@@ -239,14 +293,22 @@ export function spreadOf(anchor, ev, seeds) {
   const rel = x => (x === null || !isNum(ev) ? null : anchor.unit === 'rel' ? x / ev - 1 : x - ev)
   const share = f => vals.filter(f).length / n
   const game = [anchor.observed].flat().map(o => {
-    const below = share(v => v <= o), above = share(v => v >= o)
+    const below = share(v => v <= o),
+      above = share(v => v >= o)
     const evv = isNum(ev) ? ev : Infinity // no EV value: the sim never got there, so the game is below it
     return { value: o, at_or_below: below, at_or_above: above, beyond: o < evv ? below : o > evv ? above : share(v => v === o) }
   })
   return {
-    ev: isNum(ev) ? ev : null, n, none: n - got.length, mean, sd,
-    min: got.length ? Math.min(...got) : null, max: got.length ? Math.max(...got) : null,
-    p5: p(0.05), p50: p(0.5), p95: p(0.95),
+    ev: isNum(ev) ? ev : null,
+    n,
+    none: n - got.length,
+    mean,
+    sd,
+    min: got.length ? Math.min(...got) : null,
+    max: got.length ? Math.max(...got) : null,
+    p5: p(0.05),
+    p50: p(0.5),
+    p95: p(0.95),
     rel_to_ev: { p5: rel(p(0.05)), p95: rel(p(0.95)) },
     game,
   }
@@ -255,11 +317,31 @@ export function spreadOf(anchor, ev, seeds) {
 /** One spread report line: the EV, the game, the seeds' mean and 5-95% range, and where the game value falls among the seeds. */
 export function spreadLine(anchor, s) {
   const k = anchor.quantity.kind
-  const what = { clear_cycle: 'clear cycle', clear_av: 'clear AV', points: 'points', wave_av: `wave ${anchor.quantity.wave} AV`, wave_cycle: `wave ${anchor.quantity.wave} cycle` }[k]
-  const num = v => (v === null ? 'none' : k === 'clear_av' || k === 'wave_av' ? v.toFixed(1) : k === 'points' ? Math.round(v).toLocaleString('en-US') : Number.isInteger(v) ? String(v) : v.toFixed(2))
+  const what = {
+    clear_cycle: 'clear cycle',
+    clear_av: 'clear AV',
+    points: 'points',
+    wave_av: `wave ${anchor.quantity.wave} AV`,
+    wave_cycle: `wave ${anchor.quantity.wave} cycle`,
+  }[k]
+  const num = v =>
+    v === null
+      ? 'none'
+      : k === 'clear_av' || k === 'wave_av'
+        ? v.toFixed(1)
+        : k === 'points'
+          ? Math.round(v).toLocaleString('en-US')
+          : Number.isInteger(v)
+            ? String(v)
+            : v.toFixed(2)
   const pct = x => `${(100 * x).toFixed(1)}%`
-  const relTxt = s.rel_to_ev.p5 === null ? '' : ` = EV ${fmt(s.rel_to_ev.p5, anchor.unit, k)}..${s.rel_to_ev.p95 === null ? 'none' : fmt(s.rel_to_ev.p95, anchor.unit, k)}`
-  const games = s.game.map(g => `game ${num(g.value)}: ${pct(g.beyond)} of seeds at or beyond it (<= ${pct(g.at_or_below)}, >= ${pct(g.at_or_above)})`).join('; ')
+  const relTxt =
+    s.rel_to_ev.p5 === null
+      ? ''
+      : ` = EV ${fmt(s.rel_to_ev.p5, anchor.unit, k)}..${s.rel_to_ev.p95 === null ? 'none' : fmt(s.rel_to_ev.p95, anchor.unit, k)}`
+  const games = s.game
+    .map(g => `game ${num(g.value)}: ${pct(g.beyond)} of seeds at or beyond it (<= ${pct(g.at_or_below)}, >= ${pct(g.at_or_above)})`)
+    .join('; ')
   return `${anchor.id.padEnd(40)} ${what}: EV ${num(s.ev)} | seeds mean ${num(s.mean)}, 5-95% ${num(s.p5)}..${num(s.p95)}${relTxt}${s.none ? `, ${s.none}/${s.n} without a value` : ''} | ${games}`
 }
 
@@ -269,7 +351,8 @@ export function spreadLine(anchor, s) {
  */
 export function spreadStaleness(stored, nousr, anchors) {
   const w = []
-  if (stored.nousr?.commit !== nousr) w.push(`made on NouSR ${String(stored.nousr?.commit).slice(0, 7)}, tools/nousr is at ${String(nousr).slice(0, 7)}`)
+  if (stored.nousr?.commit !== nousr)
+    w.push(`made on NouSR ${String(stored.nousr?.commit).slice(0, 7)}, tools/nousr is at ${String(nousr).slice(0, 7)}`)
   if (stored.nousr?.dirty) w.push('made on a NouSR tree with uncommitted changes')
   const have = new Set((stored.anchors ?? []).map(a => a.id))
   const missing = anchors.filter(a => SPREAD_KINDS.includes(a.quantity.kind) && !have.has(a.id)).map(a => a.id)
@@ -280,19 +363,32 @@ export function spreadStaleness(stored, nousr, anchors) {
 /** A number as a line shows it: relative misses in percent, AVs to 0.1, counts whole. */
 export function fmt(x, unit, kind) {
   if (unit === 'rel') return `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1)}%`
-  const digits = AV_KINDS.includes(kind) ? 1 : (Number.isInteger(x) ? 0 : 1)
+  const digits = AV_KINDS.includes(kind) ? 1 : Number.isInteger(x) ? 0 : 1
   return `${x >= 0 ? '+' : ''}${x.toFixed(digits)}`
 }
 
 const plain = (v, kind) => (AV_KINDS.includes(kind) ? v.toFixed(1) : Number.isInteger(v) ? v.toLocaleString('en-US') : String(v))
 
-const actionWhat = q => `${q.member} ${q.action ?? [q.action_kind ?? 'action'].flat().join('/')} #${q.nth} AV${q.min_av === undefined ? '' : ` (counted from ${q.min_av} AV)`}`
+const actionWhat = q =>
+  `${q.member} ${q.action ?? [q.action_kind ?? 'action'].flat().join('/')} #${q.nth} AV${q.min_av === undefined ? '' : ` (counted from ${q.min_av} AV)`}`
 
 /** One report line for an anchor. */
 export function line(anchor, value, note, verdict) {
   const k = anchor.quantity.kind
-  const what = { clear_cycle: 'clear cycle', clear_av: 'clear AV', points: 'points', wave_av: `wave ${anchor.quantity.wave} AV`, wave_cycle: `wave ${anchor.quantity.wave} cycle`, stat: `${anchor.quantity.member} ${anchor.quantity.stat}`, action_av: actionWhat(anchor.quantity), enemy_action_av: `${anchor.quantity.attack} #${anchor.quantity.nth} AV` }[k]
-  const obs = [anchor.observed].flat().map(v => plain(v, k)).join(' / ')
+  const what = {
+    clear_cycle: 'clear cycle',
+    clear_av: 'clear AV',
+    points: 'points',
+    wave_av: `wave ${anchor.quantity.wave} AV`,
+    wave_cycle: `wave ${anchor.quantity.wave} cycle`,
+    stat: `${anchor.quantity.member} ${anchor.quantity.stat}`,
+    action_av: actionWhat(anchor.quantity),
+    enemy_action_av: `${anchor.quantity.attack} #${anchor.quantity.nth} AV`,
+  }[k]
+  const obs = [anchor.observed]
+    .flat()
+    .map(v => plain(v, k))
+    .join(' / ')
   const sim = value === null ? 'none' : plain(value, k)
   const range = m => (m[0] === m[1] ? fmt(m[0], anchor.unit, k) : `${fmt(m[0], anchor.unit, k)}..${fmt(m[1], anchor.unit, k)}`)
   const miss = verdict.miss ? `miss ${range(verdict.miss)}` : 'no value'

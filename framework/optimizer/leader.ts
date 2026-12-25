@@ -24,9 +24,11 @@ export function leaderOf(kitOptions: Record<string, Record<string, unknown>> | u
   for (const [member, opts] of Object.entries(kitOptions ?? {})) {
     const v = opts[BONDMATE_OPTION]
     if (v === undefined) continue
-    if (typeof v !== 'string' || v === '') throw new Error(`kitOptions: ${member}.${BONDMATE_OPTION} must be a member key, got ${JSON.stringify(v)}`)
+    if (typeof v !== 'string' || v === '')
+      throw new Error(`kitOptions: ${member}.${BONDMATE_OPTION} must be a member key, got ${JSON.stringify(v)}`)
     named.add(v)
   }
-  if (named.size > 1) throw new Error(`kitOptions: ${BONDMATE_OPTION} names ${[...named].join(' and ')}; the overworld leader is one member`)
+  if (named.size > 1)
+    throw new Error(`kitOptions: ${BONDMATE_OPTION} names ${[...named].join(' and ')}; the overworld leader is one member`)
   return named.values().next().value
 }

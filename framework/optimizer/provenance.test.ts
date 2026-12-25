@@ -12,7 +12,11 @@ test('portableArg: repo paths become repo-relative, outside paths lose their fol
   assert.equal(portableArg('C:\\Users\\someone\\Downloads\\archive_output-1.json', 'D:\\repo'), 'archive_output-1.json')
   assert.equal(portableArg('runs/x.json'), 'runs/x.json')
   assert.equal(portableArg('expected'), 'expected')
-  assert.deepEqual(portableOptions({ json: join(REPO, 'a.json'), workers: 4, list: `${join(REPO, 'a')},b` }), { json: 'a.json', workers: 4, list: 'a,b' })
+  assert.deepEqual(portableOptions({ json: join(REPO, 'a.json'), workers: 4, list: `${join(REPO, 'a')},b` }), {
+    json: 'a.json',
+    workers: 4,
+    list: 'a,b',
+  })
 })
 
 test('datamineOf: the commit named in each stage file, distinct; a file without one is flagged', () => {
@@ -30,7 +34,8 @@ test('datamineOf: the commit named in each stage file, distinct; a file without 
 test('provenance: commits, kernel, datamine, export file name, args and options, with no absolute path', () => {
   const stages = stageFilesOf(join(REPO, 'tools', 'nousr', 'data', 'stages'), 'moc-1036-12')
   const p = provenance({
-    exportPath: join(REPO, 'archive_output-2026-12-06T18-01-55.json'), stageFiles: stages,
+    exportPath: join(REPO, 'archive_output-2026-12-06T18-01-55.json'),
+    stageFiles: stages,
     options: { pfScore: 'expected', json: join(REPO, 'framework', 'optimizer', 'runs', 'r.json') },
     argv: ['--starward', 'moc-1036-12', '--json', join(REPO, 'framework', 'optimizer', 'runs', 'r.json')],
   })
@@ -51,5 +56,6 @@ test('every run JSON writer records the provenance', () => {
     assert.match(src, /provenance: runProvenance\(/, `${f} writes a run JSON without its provenance`)
   }
   // The value engine's commands take theirs from the engine (value.ts `loadEngine`).
-  for (const f of ['farmplans.ts', 'setceiling.ts']) assert.match(readFileSync(join(import.meta.dirname, f), 'utf8'), /provenance: prov,/, `${f} writes a run JSON without its provenance`)
+  for (const f of ['farmplans.ts', 'setceiling.ts'])
+    assert.match(readFileSync(join(import.meta.dirname, f), 'utf8'), /provenance: prov,/, `${f} writes a run JSON without its provenance`)
 })

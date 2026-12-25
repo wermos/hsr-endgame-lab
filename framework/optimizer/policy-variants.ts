@@ -27,20 +27,42 @@
  */
 import { readFileSync } from 'node:fs'
 
-export interface Condition { what: string, [k: string]: unknown }
-export interface Rule { unit: string, use: string, when?: Condition[], [k: string]: unknown }
-export interface Match { unit: string, use: string, nth?: number, [k: string]: unknown }
+export interface Condition {
+  what: string
+  [k: string]: unknown
+}
+export interface Rule {
+  unit: string
+  use: string
+  when?: Condition[]
+  [k: string]: unknown
+}
+export interface Match {
+  unit: string
+  use: string
+  nth?: number
+  [k: string]: unknown
+}
 export type PolicyEdit =
-  | { op: 'insert', before?: Match, after?: Match, rule: Rule }
-  | { op: 'remove', match: Match }
-  | { op: 'replace', match: Match, rule: Rule }
-  | { op: 'when', match: Match, when: Condition[] }
-  | { op: 'condition', match: Match, set?: Condition, drop?: string }
-  | { op: 'survival', healers: string[] }
+  | { op: 'insert'; before?: Match; after?: Match; rule: Rule }
+  | { op: 'remove'; match: Match }
+  | { op: 'replace'; match: Match; rule: Rule }
+  | { op: 'when'; match: Match; when: Condition[] }
+  | { op: 'condition'; match: Match; set?: Condition; drop?: string }
+  | { op: 'survival'; healers: string[] }
 
 /** The scenario override (sim.ts ScenarioOverrides.policy): the edits themselves, so the sim cache key holds the variant's content. */
-export interface PolicyOverride { team: string, variant: string, edits: PolicyEdit[] }
-export interface PolicyVariant { name: string, edits: PolicyEdit[], source?: string, note?: string }
+export interface PolicyOverride {
+  team: string
+  variant: string
+  edits: PolicyEdit[]
+}
+export interface PolicyVariant {
+  name: string
+  edits: PolicyEdit[]
+  source?: string
+  note?: string
+}
 
 export const BASE_VARIANT = 'base'
 /** The `teams` key whose variants every team searches (also teams the file does not list). */
@@ -50,23 +72,32 @@ const NAME = /^[A-Za-z0-9_-]+$/
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T
 const describe = (m: Match) => JSON.stringify(m)
 /** JSON with object keys sorted, so a match's `when: [{ min: 2, what: ... }]` equals a rule written `{ what: ..., min: 2 }` (review PV-9). */
-const canon = (x: unknown): string => JSON.stringify(x, (_k, v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : v))
+const canon = (x: unknown): string =>
+  JSON.stringify(x, (_k, v: unknown) =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+      : v,
+  )
 
 /** Index of the rule `m` addresses (exactly one match, or the nth). */
 export function findRule(policy: Rule[], m: Match): number {
-  if (!m || typeof m.unit !== 'string' || typeof m.use !== 'string') throw new Error(`policy edit: a match needs unit and use (${JSON.stringify(m)})`)
+  if (!m || typeof m.unit !== 'string' || typeof m.use !== 'string')
+    throw new Error(`policy edit: a match needs unit and use (${JSON.stringify(m)})`)
   const { nth, ...fields } = m
   const hits = policy.flatMap((r, i) => (Object.entries(fields).every(([k, v]) => canon(r[k]) === canon(v)) ? [i] : []))
   if (nth !== undefined) {
-    if (!Number.isInteger(nth) || nth < 0 || nth >= hits.length) throw new Error(`policy edit: match ${describe(m)}: nth ${nth} but ${hits.length} rule(s) match`)
+    if (!Number.isInteger(nth) || nth < 0 || nth >= hits.length)
+      throw new Error(`policy edit: match ${describe(m)}: nth ${nth} but ${hits.length} rule(s) match`)
     return hits[nth]
   }
-  if (hits.length !== 1) throw new Error(`policy edit: match ${describe(m)} addresses ${hits.length} rules (needs exactly one; add fields or nth)`)
+  if (hits.length !== 1)
+    throw new Error(`policy edit: match ${describe(m)} addresses ${hits.length} rules (needs exactly one; add fields or nth)`)
   return hits[0]
 }
 
 function checkRule(r: Rule, what: string): Rule {
-  if (!r || typeof r.unit !== 'string' || typeof r.use !== 'string') throw new Error(`policy edit: ${what} needs a rule with unit and use (${JSON.stringify(r)})`)
+  if (!r || typeof r.unit !== 'string' || typeof r.use !== 'string')
+    throw new Error(`policy edit: ${what} needs a rule with unit and use (${JSON.stringify(r)})`)
   return clone(r)
 }
 
@@ -83,8 +114,12 @@ export function applyPolicyEdits(policy: Rule[], edits: PolicyEdit[]): Rule[] {
         else out.push(rule)
         break
       }
-      case 'remove': out.splice(findRule(out, e.match), 1); break
-      case 'replace': out[findRule(out, e.match)] = checkRule(e.rule, 'replace'); break
+      case 'remove':
+        out.splice(findRule(out, e.match), 1)
+        break
+      case 'replace':
+        out[findRule(out, e.match)] = checkRule(e.rule, 'replace')
+        break
       case 'when': {
         if (!Array.isArray(e.when)) throw new Error(`policy edit when: "when" must be a list (match ${describe(e.match)})`)
         const i = findRule(out, e.match)
@@ -93,7 +128,8 @@ export function applyPolicyEdits(policy: Rule[], edits: PolicyEdit[]): Rule[] {
         break
       }
       case 'condition': {
-        if ((e.set === undefined) === (e.drop === undefined)) throw new Error(`policy edit condition: set or drop, exactly one (match ${describe(e.match)})`)
+        if ((e.set === undefined) === (e.drop === undefined))
+          throw new Error(`policy edit condition: set or drop, exactly one (match ${describe(e.match)})`)
         const r = out[findRule(out, e.match)]
         const when = r.when ?? []
         if (e.set) {
@@ -112,12 +148,14 @@ export function applyPolicyEdits(policy: Rule[], edits: PolicyEdit[]): Rule[] {
         break
       }
       case 'survival': {
-        if (!Array.isArray(e.healers) || e.healers.some(h => typeof h !== 'string')) throw new Error('policy edit survival: "healers" must be a list of member keys')
+        if (!Array.isArray(e.healers) || e.healers.some(h => typeof h !== 'string'))
+          throw new Error('policy edit survival: "healers" must be a list of member keys')
         const next = withSurvival(out, e.healers)
         out.splice(0, out.length, ...next)
         break
       }
-      default: throw new Error(`policy edit: unknown op "${(e as { op?: unknown }).op}"`)
+      default:
+        throw new Error(`policy edit: unknown op "${(e as { op?: unknown }).op}"`)
     }
   }
   return out
@@ -137,7 +175,11 @@ export function applyPolicyEdits(policy: Rule[], edits: PolicyEdit[]): Rule[] {
  */
 export function withSurvival(policy: Rule[], healers: string[]): Rule[] {
   const below: Condition = { what: 'team.allies_below_zero', min: 1 }
-  const sp = (min?: number, max?: number): Condition => ({ what: 'team.skill_points', ...(min !== undefined && { min }), ...(max !== undefined && { max }) })
+  const sp = (min?: number, max?: number): Condition => ({
+    what: 'team.skill_points',
+    ...(min !== undefined && { min }),
+    ...(max !== undefined && { max }),
+  })
   const characters = new Set(policy.filter(r => r.use === 'basic').map(r => r.unit))
   const healing = [...characters].filter(u => healers.includes(u))
   const aim = 'lowest-toughness-first'
@@ -155,7 +197,14 @@ export function withSurvival(policy: Rule[], healers: string[]): Rule[] {
       const skillRule = policy.find(x => x.unit === m && x.use === 'skill')
       const k = Number(skillRule?.when?.find(c => c.what === 'team.skill_points')?.min ?? 0)
       // An ally-targeted Skill (Sparkle's, Sunday's) keeps its rule's ally.
-      if (skillRule) out.push({ unit: m, use: 'skill', ...(skillRule.target !== undefined && { target: skillRule.target }), enemy_target: aim, when: [below, sp(Math.max(k, healing.length ? 2 : 1))] })
+      if (skillRule)
+        out.push({
+          unit: m,
+          use: 'skill',
+          ...(skillRule.target !== undefined && { target: skillRule.target }),
+          enemy_target: aim,
+          when: [below, sp(Math.max(k, healing.length ? 2 : 1))],
+        })
       out.push({ unit: m, use: 'basic', enemy_target: aim, when: healing.length ? [below, sp(undefined, 1)] : [below] })
     }
     out.push(clone(r))
@@ -170,18 +219,28 @@ export function withSurvival(policy: Rule[], healers: string[]): Rule[] {
  * defined, that base is never redefined or listed, and that a default variant is not also searched.
  */
 export function parsePolicyVariants(json: unknown): Map<string, PolicyVariant[]> {
-  const f = json as { variants?: Record<string, { edits?: PolicyEdit[], source?: string, note?: string }>, teams?: Record<string, string[]>, default?: string[] }
-  if (!f || typeof f !== 'object' || typeof f.variants !== 'object' || typeof f.teams !== 'object') throw new Error('policy variants: needs "variants" and "teams" objects')
+  const f = json as {
+    variants?: Record<string, { edits?: PolicyEdit[]; source?: string; note?: string }>
+    teams?: Record<string, string[]>
+    default?: string[]
+  }
+  if (!f || typeof f !== 'object' || typeof f.variants !== 'object' || typeof f.teams !== 'object')
+    throw new Error('policy variants: needs "variants" and "teams" objects')
   for (const [name, v] of Object.entries(f.variants!)) {
     if (!NAME.test(name)) throw new Error(`policy variants: name "${name}" must be letters, digits, _ or -`)
     if (name === BASE_VARIANT) throw new Error(`policy variants: "${BASE_VARIANT}" is the scenario's own policy and cannot be defined`)
     if (!Array.isArray(v?.edits) || !v.edits.length) throw new Error(`policy variants: "${name}" needs a non-empty "edits" list`)
   }
   const defaults = f.default ?? []
-  if (!Array.isArray(defaults) || new Set(defaults).size !== defaults.length) throw new Error('policy variants: "default" must be a list of variant names, each once')
+  if (!Array.isArray(defaults) || new Set(defaults).size !== defaults.length)
+    throw new Error('policy variants: "default" must be a list of variant names, each once')
   for (const n of defaults) if (!f.variants![n]) throw new Error(`policy variants: "default" lists "${n}", which is not defined`)
   const baseEdits = defaults.flatMap(n => f.variants![n].edits!)
-  const base: PolicyVariant = { name: BASE_VARIANT, edits: baseEdits, ...(defaults.length ? { note: `default play: ${defaults.join(', ')}` } : {}) }
+  const base: PolicyVariant = {
+    name: BASE_VARIANT,
+    edits: baseEdits,
+    ...(defaults.length ? { note: `default play: ${defaults.join(', ')}` } : {}),
+  }
   const variant = (team: string, n: string): PolicyVariant => {
     if (n === BASE_VARIANT) throw new Error(`policy variants: team "${team}": "${BASE_VARIANT}" is always searched; do not list it`)
     if (defaults.includes(n)) throw new Error(`policy variants: team "${team}" lists "${n}", which is in "default" (base already plays it)`)
@@ -202,7 +261,8 @@ export function parsePolicyVariants(json: unknown): Map<string, PolicyVariant[]>
 }
 
 /** A team's variants (base first), from its own list or the "*" one; undefined when the file has neither (base = the scenario as is). */
-export const variantsFor = (variants: Map<string, PolicyVariant[]>, team: string): PolicyVariant[] | undefined => variants.get(team) ?? variants.get(ALL_TEAMS)
+export const variantsFor = (variants: Map<string, PolicyVariant[]>, team: string): PolicyVariant[] | undefined =>
+  variants.get(team) ?? variants.get(ALL_TEAMS)
 /** `--policy-variants <file>|none`: the file's variants, or none. */
 export function loadPolicyVariants(file: string | undefined): Map<string, PolicyVariant[]> {
   if (!file || file === 'none') return new Map()
@@ -210,4 +270,5 @@ export function loadPolicyVariants(file: string | undefined): Map<string, Policy
 }
 
 /** The scenario override for a variant (undefined for a variant without edits: base with no "default", the scenario as is, and the sim cache key unchanged). */
-export const policyOverride = (team: string, v: PolicyVariant): PolicyOverride | undefined => (v.edits.length ? { team, variant: v.name, edits: v.edits } : undefined)
+export const policyOverride = (team: string, v: PolicyVariant): PolicyOverride | undefined =>
+  v.edits.length ? { team, variant: v.name, edits: v.edits } : undefined

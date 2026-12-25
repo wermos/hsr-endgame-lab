@@ -1,7 +1,27 @@
 // node --test farmplans-model.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assign, bestBuild, calibrationFactor, positives, rollValues, probeIndexes, splitPlans, dropsAfter, Inventory, meanSe, pairedDiff, planarBonus, planVerdict, quantileTrials, relicBonus, runTrial, type DropT, type SetTable, type Wearer } from './farmplans-model.ts'
+import {
+  assign,
+  bestBuild,
+  calibrationFactor,
+  positives,
+  rollValues,
+  probeIndexes,
+  splitPlans,
+  dropsAfter,
+  Inventory,
+  meanSe,
+  pairedDiff,
+  planarBonus,
+  planVerdict,
+  quantileTrials,
+  relicBonus,
+  runTrial,
+  type DropT,
+  type SetTable,
+  type Wearer,
+} from './farmplans-model.ts'
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`)
 const table = (o: Partial<SetTable> = {}): SetTable => ({ four: {}, two: {}, twoTwo: {}, none: 0, ...o })
@@ -10,8 +30,16 @@ const table = (o: Partial<SetTable> = {}): SetTable => ({ four: {}, two: {}, two
 function wearer(o: Partial<Wearer> = {}): Wearer {
   const worn = Object.fromEntries(['Head', 'Hands', 'Body', 'Feet'].map(s => [s, { set: 'A', vec: { 'CRIT DMG': 10 } }]))
   return {
-    key: 'k', mode: 0, w: { 'CRIT DMG': 1, SPD: 2 }, unit: 0.1,
-    worn: { ...worn, Feet: { set: 'A', vec: { 'CRIT DMG': 10, SPD: 5 } }, 'Planar Sphere': { set: 'P', vec: {} }, 'Link Rope': { set: 'P', vec: {} } },
+    key: 'k',
+    mode: 0,
+    w: { 'CRIT DMG': 1, SPD: 2 },
+    unit: 0.1,
+    worn: {
+      ...worn,
+      Feet: { set: 'A', vec: { 'CRIT DMG': 10, SPD: 5 } },
+      'Planar Sphere': { set: 'P', vec: {} },
+      'Link Rope': { set: 'P', vec: {} },
+    },
     relic: table({ four: { A: 0, B: 3 }, two: { A: -2, B: -1 }, twoTwo: { 'A|B': -0.5 }, none: -4 }),
     planar: table({ four: { P: 0, Q: 1 }, none: -2 }),
     ...o,
@@ -39,7 +67,8 @@ test('planarBonus: a pair or nothing', () => {
 })
 
 test('bestBuild: no farmed piece, or a copy of the worn piece, gains nothing', () => {
-  const wr = wearer(), inv = new Inventory(wr)
+  const wr = wearer(),
+    inv = new Inventory(wr)
   assert.deepEqual(bestBuild(inv), { gain: 0, stats: 0, bonus: 0, pick: {} })
   inv.add('Head', { set: 'A', vec: { 'CRIT DMG': 10 }, ref: 0 })
   near(bestBuild(inv).gain, 0)
@@ -50,7 +79,8 @@ test('bestBuild: a better piece of the same set is taken for its stats', () => {
   const inv = new Inventory(wearer())
   inv.add('Head', { set: 'A', vec: { 'CRIT DMG': 30 }, ref: 7 })
   const b = bestBuild(inv)
-  near(b.gain, 0.1 * 20); near(b.bonus, 0)
+  near(b.gain, 0.1 * 20)
+  near(b.bonus, 0)
   assert.equal(b.pick.Head.ref, 7)
 })
 
@@ -78,25 +108,37 @@ test('Inventory: the SPD floor drops a piece with less flat SPD than the worn on
   inv.add('Feet', { set: 'A', vec: { 'CRIT DMG': 99, SPD: 4 }, ref: 0 })
   assert.equal(inv.top.size, 0)
   for (let i = 1; i <= 5; i++) inv.add('Head', { set: 'A', vec: { 'CRIT DMG': i }, ref: i })
-  assert.deepEqual(inv.top.get('Head|A')!.map(p => p.ref), [5, 4, 3])
-  assert.deepEqual(inv.options('Head', new Set([5])).map(p => p.ref), [4])
+  assert.deepEqual(
+    inv.top.get('Head|A')!.map(p => p.ref),
+    [5, 4, 3],
+  )
+  assert.deepEqual(
+    inv.options('Head', new Set([5])).map(p => p.ref),
+    [4],
+  )
 })
 
 test('bestBuild: a disallowed relabel (-Infinity: SPD-lowering or a turn-order break) is never chosen', () => {
   const wr = wearer({ relic: table({ four: { A: 0, B: -Infinity }, two: { A: -2, B: -1 }, twoTwo: { 'A|B': -0.5 }, none: -4 }) })
   const inv = new Inventory(wr)
-  ;['Head', 'Hands', 'Body', 'Feet'].forEach((s, i) => inv.add(s, { set: 'B', vec: { 'CRIT DMG': 100, ...(s === 'Feet' && { SPD: 5 }) }, ref: i }))
+  ;['Head', 'Hands', 'Body', 'Feet'].forEach((s, i) =>
+    inv.add(s, { set: 'B', vec: { 'CRIT DMG': 100, ...(s === 'Feet' && { SPD: 5 }) }, ref: i }),
+  )
   const b = bestBuild(inv)
   assert.ok(Number.isFinite(b.gain))
   assert.ok(Object.keys(b.pick).length < 4)
 })
 
 test('assign: one farmed piece serves one wearer per mode; wearers of different modes may share it', () => {
-  const a = wearer({ key: 'a', mode: 0 }), b = wearer({ key: 'b', mode: 0, unit: 0.05 }), c = wearer({ key: 'c', mode: 1 })
+  const a = wearer({ key: 'a', mode: 0 }),
+    b = wearer({ key: 'b', mode: 0, unit: 0.05 }),
+    c = wearer({ key: 'c', mode: 1 })
   const invs = [a, b, c].map(w => new Inventory(w))
   for (const inv of invs) inv.add('Head', { set: 'A', vec: { 'CRIT DMG': 30 }, ref: 0 })
   const out = assign(invs)
-  near(out[0].gain, 2); near(out[1].gain, 0); near(out[2].gain, 2)
+  near(out[0].gain, 2)
+  near(out[1].gain, 0)
+  near(out[2].gain, 2)
 })
 
 test('runTrial: checkpoints grow with the drops; nothing at 0 drops', () => {
@@ -106,13 +148,17 @@ test('runTrial: checkpoints grow with the drops; nothing at 0 drops', () => {
     { setIndex: 1, slot: 'Link Rope', vec: {} },
   ]
   const cps = runTrial([wearer({ planar: table({ four: { P: 0, Q: 1 }, none: -2 }) })], drops, ['A', 'Q'], [0, 1, 3])
-  near(cps[0].total, 0); near(cps[1].total, 2); near(cps[2].total, 3)
+  near(cps[0].total, 0)
+  near(cps[1].total, 2)
+  near(cps[2].total, 3)
 })
 
 test('dropsAfter / meanSe / pairedDiff / quantileTrials / planVerdict', () => {
   assert.equal(dropsAfter(1, 40, 2.1), Math.round(42 * 2.1))
   assert.equal(dropsAfter(4, 40, 2.1), 353)
-  const m = meanSe([1, 2, 3, 4]); near(m.mean, 2.5); near(m.se, Math.sqrt((2.25 + 0.25 + 0.25 + 2.25) / 3 / 4))
+  const m = meanSe([1, 2, 3, 4])
+  near(m.mean, 2.5)
+  near(m.se, Math.sqrt((2.25 + 0.25 + 0.25 + 2.25) / 3 / 4))
   near(pairedDiff([3, 4], [1, 3]).mean, 1.5)
   assert.deepEqual(quantileTrials([5, 1, 3, 9, 7], [0, 0.5, 1]), [1, 0, 3])
   const rows = [
@@ -122,17 +168,24 @@ test('dropsAfter / meanSe / pairedDiff / quantileTrials / planVerdict', () => {
   ]
   const v = planVerdict(rows)
   assert.equal(v.best!.id, 'c1')
-  assert.equal(v.sameKind!.row.id, 'c2'); assert.equal(v.sameKind!.clear, true) // paired: C1 - C2 = 1 every trial
-  assert.equal(v.otherKind!.row.id, 'p1'); assert.equal(v.otherKind!.clear, false)
+  assert.equal(v.sameKind!.row.id, 'c2')
+  assert.equal(v.sameKind!.clear, true) // paired: C1 - C2 = 1 every trial
+  assert.equal(v.otherKind!.row.id, 'p1')
+  assert.equal(v.otherKind!.clear, false)
 })
 
 test('bestBuild: gains are relative to the current build even when the table does not price the current sets at 0 (a 2+2 priced additively)', () => {
   const t = table({ four: {}, two: { A: -1, B: -1 }, twoTwo: {}, none: -4 }) // current 2A + 2B: additive -1 + -1 + 4 = 2, not 0
-  const wr = wearer({ relic: t, worn: { ...wearer().worn, Body: { set: 'B', vec: { 'CRIT DMG': 10 } }, Feet: { set: 'B', vec: { 'CRIT DMG': 10, SPD: 5 } } } })
+  const wr = wearer({
+    relic: t,
+    worn: { ...wearer().worn, Body: { set: 'B', vec: { 'CRIT DMG': 10 } }, Feet: { set: 'B', vec: { 'CRIT DMG': 10, SPD: 5 } } },
+  })
   const inv = new Inventory(wr)
   inv.add('Head', { set: 'A', vec: { 'CRIT DMG': 30 }, ref: 0 })
   const b = bestBuild(inv)
-  near(b.gain, 2); near(b.bonus, 0); near(b.stats, 2)
+  near(b.gain, 2)
+  near(b.bonus, 0)
+  near(b.stats, 2)
 })
 
 test('calibration: the scale multiplies stats and set gains; 0 freezes the wearer', () => {
@@ -140,30 +193,70 @@ test('calibration: the scale multiplies stats and set gains; 0 freezes the weare
   inv.add('Head', { set: 'B', vec: { 'CRIT DMG': 30 }, ref: 1 })
   inv.add('Hands', { set: 'B', vec: { 'CRIT DMG': 60 }, ref: 2 })
   const b = bestBuild(inv)
-  near(b.stats, 0.5 * 0.1 * 70); near(b.bonus, 0.5 * -0.5); near(b.gain, 0.5 * (7 - 0.5))
+  near(b.stats, 0.5 * 0.1 * 70)
+  near(b.bonus, 0.5 * -0.5)
+  near(b.gain, 0.5 * (7 - 0.5))
   const z = new Inventory(wearer({ scale: 0 }))
   z.add('Head', { set: 'A', vec: { 'CRIT DMG': 99 }, ref: 0 })
   assert.deepEqual(bestBuild(z), { gain: 0, stats: 0, bonus: 0, pick: {} })
 })
 
 test('calibrationFactor: sim / model clipped to [0, 1]; 1 without evidence; 0 when fewer than 2 probes are confirmed', () => {
-  near(calibrationFactor([{ model: 10, sim: 2 }, { model: 30, sim: 6 }]), 0.2)
-  near(calibrationFactor([{ model: 1, sim: 5 }, { model: 1, sim: 1 }]), 1)
+  near(
+    calibrationFactor([
+      { model: 10, sim: 2 },
+      { model: 30, sim: 6 },
+    ]),
+    0.2,
+  )
+  near(
+    calibrationFactor([
+      { model: 1, sim: 5 },
+      { model: 1, sim: 1 },
+    ]),
+    1,
+  )
   near(calibrationFactor([{ model: 1, sim: 5 }]), 0) // one confirmed probe: could be the noise rule's false positive
   near(calibrationFactor([{ model: 1, sim: 5 }], 1), 1)
   // the leak: one positive probe among four against a hugely inflated model gave 1.33 / 182; now 0
-  near(calibrationFactor([{ model: 30, sim: 0 }, { model: 40, sim: 0 }, { model: 50, sim: 0 }, { model: 62, sim: 1.33 }]), 0)
-  near(calibrationFactor([{ model: 30, sim: 0 }, { model: 40, sim: 0.5 }, { model: 50, sim: 0 }, { model: 62, sim: 1.33 }]), 1.83 / 182)
+  near(
+    calibrationFactor([
+      { model: 30, sim: 0 },
+      { model: 40, sim: 0 },
+      { model: 50, sim: 0 },
+      { model: 62, sim: 1.33 },
+    ]),
+    0,
+  )
+  near(
+    calibrationFactor([
+      { model: 30, sim: 0 },
+      { model: 40, sim: 0.5 },
+      { model: 50, sim: 0 },
+      { model: 62, sim: 1.33 },
+    ]),
+    1.83 / 182,
+  )
   assert.equal(positives([{ sim: 0 }, { sim: 2 }, { sim: -1 }]), 1)
-  near(calibrationFactor([{ model: 2, sim: -1 }, { model: 2, sim: 0.5 }]), 0)
+  near(
+    calibrationFactor([
+      { model: 2, sim: -1 },
+      { model: 2, sim: 0.5 },
+    ]),
+    0,
+  )
   near(calibrationFactor([]), 1)
   near(calibrationFactor([{ model: 0, sim: 3 }]), 1)
 })
 
 test('rollValues: bars per middle roll, calibrated, positive only, best first', () => {
   const r = rollValues({ SPD: 0.05, 'CRIT DMG': 0.004, 'ATK%': 0, 'Effect RES': -1 }, 1, 0.5)
-  assert.deepEqual(r.map(x => x[0]), ['SPD', 'CRIT DMG'])
-  near(r[0][1], 0.05 * 2.3 * 0.5); near(r[1][1], 0.004 * 5.832 * 0.5)
+  assert.deepEqual(
+    r.map(x => x[0]),
+    ['SPD', 'CRIT DMG'],
+  )
+  near(r[0][1], 0.05 * 2.3 * 0.5)
+  near(r[1][1], 0.004 * 5.832 * 0.5)
   assert.deepEqual(rollValues({ SPD: 1 }, 1, 0), [])
 })
 
@@ -193,8 +286,13 @@ test('splitPlans: cavern for cw weeks + planar for the rest; values add, standar
   const v: Record<string, Record<number, number>> = { C: { 4: 1, 8: 3, 12: 4 }, P: { 4: 2, 8: 2.5, 12: 2.6 } }
   const at = (id: string, w: number) => ({ mean: v[id][w], se: 0.1 })
   const rows = splitPlans(['C'], ['P'], [4, 8, 12], 12, at)
-  assert.deepEqual(rows.map(r => `${r.cw}+${r.pw}`), ['8+4', '12+0', '4+8', '0+12'])
-  near(rows[0].mean, 5); near(rows[0].se, Math.hypot(0.1, 0.1))
-  near(rows[1].mean, 4); near(rows[1].se, 0.1) // a single-domain plan: the empty part has no error
+  assert.deepEqual(
+    rows.map(r => `${r.cw}+${r.pw}`),
+    ['8+4', '12+0', '4+8', '0+12'],
+  )
+  near(rows[0].mean, 5)
+  near(rows[0].se, Math.hypot(0.1, 0.1))
+  near(rows[1].mean, 4)
+  near(rows[1].se, 0.1) // a single-domain plan: the empty part has no error
   assert.equal(splitPlans(['C'], ['P'], [4, 8], 12, at).length, 2) // 4+8 and 8+4; 0+12 / 12+0 need a 12-week checkpoint
 })

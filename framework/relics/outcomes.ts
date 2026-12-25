@@ -11,7 +11,11 @@
  * of its roll tiers (0, 1 or 2 each) — the archiver's own fields.
  */
 
-export interface Substat { key: string, count: number, step: number }
+export interface Substat {
+  key: string
+  count: number
+  step: number
+}
 
 export interface RelicIn {
   rarity: number
@@ -43,7 +47,10 @@ export function subValue(key: string, count: number, step: number): number {
 }
 
 /** One possible end state: the 4 lines' final (count, step), in the relic's line order, and its probability. */
-export interface Outcome { lines: Substat[], p: number }
+export interface Outcome {
+  lines: Substat[]
+  p: number
+}
 
 export function remainingUpgrades(r: RelicIn): number {
   if (r.rarity !== 5) throw new Error(`only 5-star relics are modelled (got ${r.rarity}-star)`)
@@ -69,9 +76,9 @@ export function outcomes(r: RelicIn): Outcome[] {
   }
 
   // State key: added (count, step) per line. Probability mass merged per state.
-  let states = new Map<string, { add: number[], p: number }>([['0,0,0,0,0,0,0,0', { add: [0, 0, 0, 0, 0, 0, 0, 0], p: 1 }]])
+  let states = new Map<string, { add: number[]; p: number }>([['0,0,0,0,0,0,0,0', { add: [0, 0, 0, 0, 0, 0, 0, 0], p: 1 }]])
   for (let u = 0; u < left; u++) {
-    const next = new Map<string, { add: number[], p: number }>()
+    const next = new Map<string, { add: number[]; p: number }>()
     for (const s of states.values()) {
       for (let line = 0; line < 4; line++) {
         for (let tier = 0; tier < 3; tier++) {

@@ -36,7 +36,15 @@ export interface FinalPassInput {
   log?: (line: string) => void
 }
 
-export interface FinalMove { key: string, slot: string, from: string, to: string, gain: number, se: number, rel: number }
+export interface FinalMove {
+  key: string
+  slot: string
+  from: string
+  to: string
+  gain: number
+  se: number
+  rel: number
+}
 
 export interface FinalPassResult {
   build: Build
@@ -44,13 +52,14 @@ export interface FinalPassResult {
   /** Candidate builds priced (each on at least the first look's seeds). */
   tried: number
   /** Candidates the sim refused, with its error (skipped). */
-  refused: Array<{ key: string, slot: string, uid: string, error: string }>
+  refused: Array<{ key: string; slot: string; uid: string; error: string }>
   /** Candidate x seed battles asked for (cache hits included). */
   seeds: number
 }
 
 export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
-  if (!o.looks.length || o.looks.some((n, i) => !(Number.isInteger(n) && n >= 2) || (i > 0 && n <= o.looks[i - 1]))) throw new Error(`finalPass: looks must be ascending whole numbers >= 2, got ${o.looks.join(', ')}`)
+  if (!o.looks.length || o.looks.some((n, i) => !(Number.isInteger(n) && n >= 2) || (i > 0 && n <= o.looks[i - 1])))
+    throw new Error(`finalPass: looks must be ascending whole numbers >= 2, got ${o.looks.join(', ')}`)
   const N = o.looks[o.looks.length - 1]
   const ok = (v: number[][] | { error: string }, what: string): number[][] => {
     if (!Array.isArray(v)) throw new Error(`finalPass: ${what} failed to run (${v.error})`)
@@ -60,7 +69,8 @@ export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
   const baseTotal = expectedBanked(base, o.attempts, lowerIsBetter(o.mode))
   let cur = o.start
   const moves: FinalMove[] = []
-  let tried = 0, seeds = 0
+  let tried = 0,
+    seeds = 0
   const refused: FinalPassResult['refused'] = []
   for (const key of o.keys) {
     for (const slot of SLOTS) {
@@ -69,7 +79,7 @@ export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
       let open = cands.map(uid => ({ uid, build: assign(cur, key, slot, uid).build })).filter(c => !o.accept || o.accept(c.build))
       if (!open.length) continue
       tried += open.length
-      let best: { uid: string, build: Build, gain: number, se: number, rel: number } | undefined
+      let best: { uid: string; build: Build; gain: number; se: number; rel: number } | undefined
       for (const n of o.looks) {
         const vals = await o.values([cur, ...open.map(c => c.build)], n)
         const ref = ok(vals[0], `${key} ${slot}'s current build`)
@@ -78,9 +88,15 @@ export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
         const next: typeof open = []
         open.forEach((c, i) => {
           const v = vals[i + 1]
-          if (!Array.isArray(v)) { refused.push({ key, slot, uid: c.uid, error: v.error }); return }
+          if (!Array.isArray(v)) {
+            refused.push({ key, slot, uid: c.uid, error: v.error })
+            return
+          }
           const g = pairedBankedGain(ref, v, o.attempts, o.mode)
-          if (!last) { if (g.mean + o.lookZ * g.se > 0) next.push(c); return }
+          if (!last) {
+            if (g.mean + o.lookZ * g.se > 0) next.push(c)
+            return
+          }
           const rel = g.mean / Math.max(1e-12, Math.abs(baseTotal))
           if (g.mean > o.noiseK * g.se && rel >= o.minRel && (!best || g.mean > best.gain)) best = { ...c, gain: g.mean, se: g.se, rel }
         })

@@ -30,7 +30,7 @@ test('parseBanked / parseBankedSettings: team@node:setting keeps the played sett
   assert.throws(() => parseBankedSettings('archer_rmc@1:policy=a,archer_rmc@2:policy=b', TEAMS, 3), /banked on two nodes/)
 })
 
-test('relicsOf / excludedFor: locked relics minus the searched team\'s own pieces', () => {
+test("relicsOf / excludedFor: locked relics minus the searched team's own pieces", () => {
   const original = {
     'b:anaxa': { Head: 'a1', Hands: 'a2' },
     'b:tribbie': { Head: 't1' },
@@ -45,18 +45,46 @@ test('relicsOf / excludedFor: locked relics minus the searched team\'s own piece
 })
 
 test('rankBy pinned: only assignments with the banked team on its node', () => {
-  const r = rankBy(['X', 'Y', 'Z', 'W'], 3, (t, n) => ({ cost: t.charCodeAt(0) + n }), () => [], ns => ({ cost: ns.reduce((s, x) => s + x.cost, 0) }), undefined, [undefined, 'Y', 'Z'])
+  const r = rankBy(
+    ['X', 'Y', 'Z', 'W'],
+    3,
+    (t, n) => ({ cost: t.charCodeAt(0) + n }),
+    () => [],
+    ns => ({ cost: ns.reduce((s, x) => s + x.cost, 0) }),
+    undefined,
+    [undefined, 'Y', 'Z'],
+  )
   assert.ok(r.ranked.length > 0)
-  for (const a of r.ranked) { assert.equal(a.teams[1], 'Y'); assert.equal(a.teams[2], 'Z') }
+  for (const a of r.ranked) {
+    assert.equal(a.teams[1], 'Y')
+    assert.equal(a.teams[2], 'Z')
+  }
   assert.deepEqual(r.ranked.map(a => a.teams[0]).sort(), ['W', 'X'])
-  const free = rankBy(['X', 'Y', 'Z'], 3, () => ({ cost: 1 }), () => [], () => ({ cost: 1 }))
+  const free = rankBy(
+    ['X', 'Y', 'Z'],
+    3,
+    () => ({ cost: 1 }),
+    () => [],
+    () => ({ cost: 1 }),
+  )
   assert.equal(free.ranked.length, 6)
 })
 
 test('rankBy pinned: a roster without the banked team is not listed as unfieldable either', () => {
   // X and W share a character; with Y pinned, X + Z + W (no Y) is not a roster at all, so it is not reported.
   const conflicts = (ts: string[]) => (ts.includes('X') && ts.includes('W') ? ['X and W share a character'] : [])
-  const r = rankBy(['X', 'Y', 'Z', 'W'], 3, () => ({ cost: 1 }), conflicts, () => ({ cost: 1 }), undefined, [undefined, 'Y', undefined])
-  assert.deepEqual(r.unfieldable.map(u => u.teams.join('+')), ['X+Y+W'])
+  const r = rankBy(
+    ['X', 'Y', 'Z', 'W'],
+    3,
+    () => ({ cost: 1 }),
+    conflicts,
+    () => ({ cost: 1 }),
+    undefined,
+    [undefined, 'Y', undefined],
+  )
+  assert.deepEqual(
+    r.unfieldable.map(u => u.teams.join('+')),
+    ['X+Y+W'],
+  )
   assert.ok(r.ranked.every(a => a.teams[1] === 'Y'))
 })

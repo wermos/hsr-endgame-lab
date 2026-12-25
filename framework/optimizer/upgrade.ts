@@ -61,24 +61,61 @@ import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
 import { runProvenance, setMocScore, setPfScore } from './sim'
 import { levellingGain } from './value-rules'
-import { compositions, DECIDED_MIN_VALUE, DECIDED_SPREAD, decisionTree, describeTree, farmFlags, fillNearest, firstLook, rollSpreadOf, finalLines, lineName, pickOrdered, planOf, showSub, type TreeNode, type UpgradePlan } from './upgrade-plan'
+import {
+  compositions,
+  DECIDED_MIN_VALUE,
+  DECIDED_SPREAD,
+  decisionTree,
+  describeTree,
+  farmFlags,
+  fillNearest,
+  firstLook,
+  rollSpreadOf,
+  finalLines,
+  lineName,
+  pickOrdered,
+  planOf,
+  showSub,
+  type TreeNode,
+  type UpgradePlan,
+} from './upgrade-plan'
 import { relicLine, setOf, type DisplayRelic } from '../relics/display'
 import { loadEngine, type AttemptResult, type Placement, type PlacementValue, type RelicValue } from './value'
 import type { ExportRelic } from '../relics/oracle'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 
 function rng(seed: number) {
-  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+  return () => {
+    seed |= 0
+    seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
 }
 
 /** A +15 copy of `r` with `add` rolls per line at tier step `tierStep` each. */
 export function levelled(r: ExportRelic, plan: UpgradePlan, add: number[], tierStep: number, tag: string): ScanRelic {
   const { preview_substats: _p, ...rest } = r as ExportRelic & { preview_substats?: unknown }
-  return { ...rest, level: 15, location: '', substats: finalLines(plan, add, tierStep), _uid: `up:${r._uid}:${tag}` } as unknown as ScanRelic
+  return {
+    ...rest,
+    level: 15,
+    location: '',
+    substats: finalLines(plan, add, tierStep),
+    _uid: `up:${r._uid}:${tag}`,
+  } as unknown as ScanRelic
 }
 
 interface Row {
-  uid: string, slot: string, set: string, main: string, level: number, owner: string, lines: string, bound: number, boundRank: number
+  uid: string
+  slot: string
+  set: string
+  main: string
+  level: number
+  owner: string
+  lines: string
+  bound: number
+  boundRank: number
   /** P(levelling is worth it: the +15 relic's gain over the relic as it is now passes the benefit-check rule). */
   pWorth: number
   /** P(the +15 relic itself passes the benefit check), the old column (equipping and levelling together). */
@@ -86,33 +123,59 @@ interface Row {
   /** P(levelling gain >= half an error bar). */
   pHalfBar: number
   /** Value of the relic as it is now (current level and lines), error-bar units; and whether it already passes the check. */
-  valueNow: number, worthNow: boolean, placementNow: string
+  valueNow: number
+  worthNow: boolean
+  placementNow: string
   /** E[value at +15]; E[levelling gain] = E[value at +15] - value now. */
-  eValue15: number, eValue: number
-  placement: string, placementsTried: string[], spdLowering: string, instruction: string, tree: string[]
+  eValue15: number
+  eValue: number
+  placement: string
+  placementsTried: string[]
+  spdLowering: string
+  instruction: string
+  tree: string[]
   /** The relic as the game shows it (display.ts `relicLine`). */
   relic: string
   /** P(worth levelling) after the next roll, by the line it goes into ("" at +15). */
   nextRoll: string
   /** The character it would win on, the set that character wears in this slot, and whether this relic is off that set. */
-  winner: string, wornSet: string, offSet: boolean
+  winner: string
+  wornSet: string
+  offSet: boolean
   /** Its winning placement (the group it competes in) and a representative +15 copy (the probability-weighted median value). */
-  winPl?: Placement, repr: ScanRelic
+  winPl?: Placement
+  repr: ScanRelic
   /** The relic as it is now (the levelling baseline). */
   nowRelic: ScanRelic
   /** Top `--attempt-top` only: its median +15 outcome against the relic as it is, on `winPl`, by attempts (user 2026-12-25). */
   byAttempts?: AttemptResult & { text: string }
   /** (P90 - P10) / E of the +15 value over the roll outcomes; "decided at +0" when the rolls barely matter (F-10). */
-  rollSpread: number, decidedAt0: boolean
+  rollSpread: number
+  decidedAt0: boolean
   /** Downed-ally changes of its best placements at enemy HP x1, reported apart from the value (F-09). */
   downedNote: string
   /** Sequential valuation (F-10): the relic of its group assumed levelled first, and this relic's values when valued alone. */
-  after?: string, alone?: { pWorth: number, eValue: number, placement: string }
-  compositions: number, simulated: number, massSimulated: number,
+  after?: string
+  alone?: { pWorth: number; eValue: number; placement: string }
+  compositions: number
+  simulated: number
+  massSimulated: number
   /** Early stop A1: none of the first `after` of `of` sampled compositions was worth levelling, so the rest were not simulated. */
-  stoppedEarly?: { after: number, of: number }
-  sims: number, spot: boolean, root: TreeNode
-  perComposition: Array<{ add: number[], p: number, units: number, levelUnits: number, worthLevel: boolean, worth15: boolean, posShare: number, best: string[], deltas: Array<number[] | undefined> }>
+  stoppedEarly?: { after: number; of: number }
+  sims: number
+  spot: boolean
+  root: TreeNode
+  perComposition: Array<{
+    add: number[]
+    p: number
+    units: number
+    levelUnits: number
+    worthLevel: boolean
+    worth15: boolean
+    posShare: number
+    best: string[]
+    deltas: Array<number[] | undefined>
+  }>
 }
 
 export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
@@ -120,11 +183,17 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   setPfScore(pfScoreOf(arg('pf-score'), 'uncapped'))
   // MoC value as plain AV to clear (objective.ts MocScore; 2026-12-06, the PF-cap principle): relics outlive this period's cycle boundary.
   setMocScore(mocScoreOf(arg('moc-score'), 'av'))
-  const K = num('top', 40), S = num('samples', 24), P = num('placements', 2), pStop = num('stop-p', 0.05), spot = num('spot', 0)
+  const K = num('top', 40),
+    S = num('samples', 24),
+    P = num('placements', 2),
+    pStop = num('stop-p', 0.05),
+    spot = num('spot', 0)
   // Early stop A1 (user 2026-12-14; opt-in, user 2026-12-15): with --stop-after n, a relic none of whose first n simulated
   // compositions is worth levelling stops there. Off by default: it loses long shots (P(worth levelling) 5-20%) that --stop-p keeps.
   const stopAfter = arg('stop-after') === undefined ? Infinity : num('stop-after', NaN)
-  console.log(`Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; noise rule mean > ${num('noise-k', 2)} x SE; inputs ${files.join(', ')}`)
+  console.log(
+    `Upgrade planner — PROVISIONAL (engine still changing); PF points counted ${arg('pf-score') ?? 'uncapped'}; MoC counted ${arg('moc-score') ?? 'av'}; noise rule mean > ${num('noise-k', 2)} x SE; inputs ${files.join(', ')}`,
+  )
   const eng = await loadEngine(entryUrl, files, { weights: !flag('self-test') })
   const { ctx, modes } = eng
   console.log(`  export: ${basename(ctx.exportPath)}`)
@@ -134,33 +203,66 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     // Set-bonus measurement, raw (`--self-test`): per member and active tier, the team value per HP scale with the set as worn
     // and with one piece relabelled to an unworn set (value.ts), so a 0.00 can be told from a lost relabel.
     const moved = [...eng.bonus.values()].filter(v => v.base.some((x, i) => x !== v.relabelled[i])).length
-    const wrong = [...eng.bonus].filter(([k, v]) => k.split('|')[2] === (eng.judge.relicOf(v.clone).name ?? eng.judge.relicOf(v.clone).set_id))
-    console.log(`  set-bonus relabel: ${moved} of ${eng.bonus.size} measured tiers change the team value at >= 1 HP scale; clones still carrying their original set: ${wrong.length} (must be 0)`)
+    const wrong = [...eng.bonus].filter(
+      ([k, v]) => k.split('|')[2] === (eng.judge.relicOf(v.clone).name ?? eng.judge.relicOf(v.clone).set_id),
+    )
+    console.log(
+      `  set-bonus relabel: ${moved} of ${eng.bonus.size} measured tiers change the team value at >= 1 HP scale; clones still carrying their original set: ${wrong.length} (must be 0)`,
+    )
     if (wrong.length || !moved) process.exitCode = 1
-    for (const [k, v] of eng.bonus) console.log(`    set bonus ${k} ${v.label}: base ${v.base.map(x => x.toFixed(1)).join(' / ')} | relabelled ${v.relabelled.map(x => x.toFixed(1)).join(' / ')} | ${v.units.toFixed(3)} bars (clone ${eng.judge.relicOf(v.clone).set_id} ${eng.judge.relicOf(v.clone).name})`)
+    for (const [k, v] of eng.bonus)
+      console.log(
+        `    set bonus ${k} ${v.label}: base ${v.base.map(x => x.toFixed(1)).join(' / ')} | relabelled ${v.relabelled.map(x => x.toFixed(1)).join(' / ')} | ${v.units.toFixed(3)} bars (clone ${eng.judge.relicOf(v.clone).set_id} ${eng.judge.relicOf(v.clone).name})`,
+      )
     await eng.close()
     return
   }
 
   // ---- (2) prefilter: proxy upper bound
   // --relics may name a finished +15 piece too: its only composition is itself, so the row answers "worth equipping?".
-  const only = arg('relics')?.split(',').map(x => x.trim())
-  const cands = ctx.exp.relics.filter(r => r.rarity === 5 && (r.level < 15 || !!only?.includes(r._uid))) as Array<ExportRelic & { preview_substats?: Array<{ key: string, count: number, step: number }> }>
-  const bounds: Array<{ r: ExportRelic, plan: UpgradePlan, bound: number, by: string[] }> = []
+  const only = arg('relics')
+    ?.split(',')
+    .map(x => x.trim())
+  const cands = ctx.exp.relics.filter(r => r.rarity === 5 && (r.level < 15 || !!only?.includes(r._uid))) as Array<
+    ExportRelic & { preview_substats?: Array<{ key: string; count: number; step: number }> }
+  >
+  const bounds: Array<{ r: ExportRelic; plan: UpgradePlan; bound: number; by: string[] }> = []
   let unreadable = 0
   for (const r of cands) {
     let plan: UpgradePlan
-    try { plan = planOf(r as never) } catch { unreadable++; continue }
-    const best = plan.n === 0
-      ? [levelled(r, plan, [0, 0, 0, 0], 2, 'ub')]
-      : [0, 1, 2, 3].map(i => levelled(r, plan, [0, 1, 2, 3].map(j => (j === i ? plan.n : 0)), 2, `ub${i}`))
+    try {
+      plan = planOf(r as never)
+    } catch {
+      unreadable++
+      continue
+    }
+    const best =
+      plan.n === 0
+        ? [levelled(r, plan, [0, 0, 0, 0], 2, 'ub')]
+        : [0, 1, 2, 3].map(i =>
+            levelled(
+              r,
+              plan,
+              [0, 1, 2, 3].map(j => (j === i ? plan.n : 0)),
+              2,
+              `ub${i}`,
+            ),
+          )
     let bound = 0
     const by: string[] = []
     modes.forEach((m, mi) => {
-      let bm = 0, bk = ''
+      let bm = 0,
+        bk = ''
       for (const k of m.keys) {
         const brk = eng.breakCost(mi, k, best[0]).cost // a set tier it breaks, priced by its measured value (not excluded)
-        for (const h of best) { if (!eng.allowSpd && eng.lowersSpd(k, h)) continue; const g = eng.proxyGain(m, k, h) - brk; if (g > bm) { bm = g; bk = eng.who({ m: mi, key: k }) } }
+        for (const h of best) {
+          if (!eng.allowSpd && eng.lowersSpd(k, h)) continue
+          const g = eng.proxyGain(m, k, h) - brk
+          if (g > bm) {
+            bm = g
+            bk = eng.who({ m: mi, key: k })
+          }
+        }
       }
       bound += bm
       if (bk) by.push(`${bk} ${bm.toFixed(3)}`)
@@ -170,7 +272,11 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   bounds.sort((a, b) => b.bound - a.bound)
   // --relics uid,uid: value exactly these (probes; the prefilter rank is still reported).
   const chosen = only
-    ? only.map(u => { const i = bounds.findIndex(b => b.r._uid === u); if (i < 0) throw new Error(`--relics: ${u} is not a readable 5-star relic (below +15 unless named here)`); return { ...bounds[i], rank: i + 1, spot: false } })
+    ? only.map(u => {
+        const i = bounds.findIndex(b => b.r._uid === u)
+        if (i < 0) throw new Error(`--relics: ${u} is not a readable 5-star relic (below +15 unless named here)`)
+        return { ...bounds[i], rank: i + 1, spot: false }
+      })
     : bounds.slice(0, K).map((b, i) => ({ ...b, rank: i + 1, spot: false }))
   if (spot > 0 && !only) {
     const below = bounds.slice(K)
@@ -182,16 +288,22 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     for (const b of [...near, ...far]) chosen.push({ ...b, rank: bounds.indexOf(b) + 1, spot: true })
   }
   const nPos = bounds.filter(b => b.bound > 0).length
-  console.log(`\nPrefilter: ${cands.length} five-star relics below +15 (${unreadable} unreadable); ${nPos} have a positive best-case proxy bound; top ${K} kept (bound ${chosen[0]?.bound.toFixed(3)} .. ${chosen[Math.min(K, chosen.length) - 1]?.bound.toFixed(3)} error bars)${spot ? ` + ${chosen.length - Math.min(K, bounds.length)} spot-check relics below the cut` : ''}`)
-  for (const b of bounds.slice(0, 10)) console.log(`    bound ${b.bound.toFixed(3)} ${b.r._uid} ${b.r.slot} ${b.r.name} ${b.r.mainstat}: ${b.by.join('; ')}`)
+  console.log(
+    `\nPrefilter: ${cands.length} five-star relics below +15 (${unreadable} unreadable); ${nPos} have a positive best-case proxy bound; top ${K} kept (bound ${chosen[0]?.bound.toFixed(3)} .. ${chosen[Math.min(K, chosen.length) - 1]?.bound.toFixed(3)} error bars)${spot ? ` + ${chosen.length - Math.min(K, bounds.length)} spot-check relics below the cut` : ''}`,
+  )
+  for (const b of bounds.slice(0, 10))
+    console.log(`    bound ${b.bound.toFixed(3)} ${b.r._uid} ${b.r.slot} ${b.r.name} ${b.r.mainstat}: ${b.by.join('; ')}`)
   const nComp = chosen.reduce((t, c) => t + Math.min(S, compositions(c.plan.n).length), 0)
-  console.log(`  planned: ${nComp} simulated compositions x up to ${P * modes.length} placements x ${eng.scales.length} HP scales = at most ${nComp * P * modes.length * eng.scales.length} sims (fewer: shared builds are cached)`)
+  console.log(
+    `  planned: ${nComp} simulated compositions x up to ${P * modes.length} placements x ${eng.scales.length} HP scales = at most ${nComp * P * modes.length * eng.scales.length} sims (fewer: shared builds are cached)`,
+  )
 
   // ---- (3)-(6) per relic
   type Chosen = (typeof chosen)[number]
   /** Values one relic against the engine's current baseline (all of steps 3-6). `tag` labels the log line. */
   const valueRelic = async (c: Chosen, tag: string): Promise<Row> => {
-    const tR = performance.now(), s0 = eng.judge.pool.sims
+    const tR = performance.now(),
+      s0 = eng.judge.pool.sims
     const { r, plan } = c
     const comps = compositions(plan.n)
     const ordered = pickOrdered(comps, S, rng(20261206 + Number(r._uid))) // per relic: a re-valuation simulates the same compositions
@@ -199,10 +311,21 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const hypOf = new Map(picked.map(i => [i, levelled(r, plan, comps[i].add, 1, comps[i].add.join(''))]))
     // Placements: the proxy screen's top-P per mode for each simulated composition, pooled by probability; the P most likely per
     // mode (top-1 alone left the second slot empty whenever every composition agreed: Yao Guang's PF sphere was missed, 2026-12-06).
-    const tally = new Map<string, { pl: Placement, w: number }>()
-    picked.forEach(i => { for (const pl of eng.screen(hypOf.get(i)!, P)) { const k = `${pl.m}|${pl.key}`; const t = tally.get(k) ?? { pl, w: 0 }; t.w += comps[i].p; tally.set(k, t) } })
+    const tally = new Map<string, { pl: Placement; w: number }>()
+    picked.forEach(i => {
+      for (const pl of eng.screen(hypOf.get(i)!, P)) {
+        const k = `${pl.m}|${pl.key}`
+        const t = tally.get(k) ?? { pl, w: 0 }
+        t.w += comps[i].p
+        tally.set(k, t)
+      }
+    })
     const placements: Placement[] = modes.flatMap((m, mi) => {
-      const top = [...tally.values()].filter(t => t.pl.m === mi).sort((a, b) => b.w - a.w).slice(0, P).map(t => t.pl)
+      const top = [...tally.values()]
+        .filter(t => t.pl.m === mi)
+        .sort((a, b) => b.w - a.w)
+        .slice(0, P)
+        .map(t => t.pl)
       const holder = m.keys.find(k => eng.build[k][r.slot] === r._uid)
       if (holder && !top.some(p => p.key === holder)) top.push({ m: mi, key: holder })
       return top
@@ -214,7 +337,16 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const look = firstLook(ordered, Number.isFinite(stopAfter) ? stopAfter : ordered.length)
     const valueOf = (is: number[]) => is.map(i => ({ relic: hypOf.get(i)!, origUid: r._uid, placements }))
     const first = [...look.first].sort((a, b) => a - b) // index order: with no stop, the very call (and order) of before A1
-    const firstVals: RelicValue[] = await eng.value([...valueOf(first), { relic: nowRelic, origUid: r._uid, placements: eng.allowSpd ? placements : [...placements, ...eng.screenLowering(nowRelic).filter(p => !placements.some(q => q.m === p.m && q.key === p.key))] }])
+    const firstVals: RelicValue[] = await eng.value([
+      ...valueOf(first),
+      {
+        relic: nowRelic,
+        origUid: r._uid,
+        placements: eng.allowSpd
+          ? placements
+          : [...placements, ...eng.screenLowering(nowRelic).filter(p => !placements.some(q => q.m === p.m && q.key === p.key))],
+      },
+    ])
     const now = firstVals.pop()!
     const base = modes.map(m => m.rosterBase)
     const valueByIdx = new Map(first.map((i, n) => [i, firstVals[n]]))
@@ -237,38 +369,71 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const win = new Map<string, number>()
     const winPl = new Map<string, PlacementValue>()
     const pSim = idx.reduce((t, i) => t + comps[i].p, 0)
-    idx.forEach((i, n) => vals[n].best.forEach(b => { if (b && b.units > 0) { win.set(eng.who(b), (win.get(eng.who(b)) ?? 0) + comps[i].p * b.units / pSim); winPl.set(eng.who(b), b) } }))
+    idx.forEach((i, n) =>
+      vals[n].best.forEach(b => {
+        if (b && b.units > 0) {
+          win.set(eng.who(b), (win.get(eng.who(b)) ?? 0) + (comps[i].p * b.units) / pSim)
+          winPl.set(eng.who(b), b)
+        }
+      }),
+    )
     const top = [...win].sort((a, b) => b[1] - a[1])[0]
-    const withBreak = (w: string | undefined) => (w ? `${w}${[winPl.get(w)?.breaks, winPl.get(w)?.setting, eng.chanceNote(winPl.get(w))].filter(Boolean).map(x => ` (${x})`).join('')}` : '')
+    const withBreak = (w: string | undefined) =>
+      w
+        ? `${w}${[winPl.get(w)?.breaks, winPl.get(w)?.setting, eng.chanceNote(winPl.get(w))]
+            .filter(Boolean)
+            .map(x => ` (${x})`)
+            .join('')}`
+        : ''
     const nowBest = now.best.filter(b => b && b.units > 0).sort((a, b) => b!.units - a!.units)[0]
     // SPD-lowering placements that would beat the allowed best (left out of the value; CLAUDE.md OP2).
     const lowNotes = new Map<string, number>()
-    for (const v of [now, ...vals]) v.bestSpdLowering.forEach((b, mi) => {
-      if (!b || b.units <= Math.max(0, v.best[mi]?.units ?? 0)) return
-      const k = `${eng.who(b)} SPD ${b.spd.map(x => `${Math.floor(x.before)}->${Math.floor(x.after)}`).join(', ')}`
-      lowNotes.set(k, Math.max(lowNotes.get(k) ?? -Infinity, b.units))
-    })
-    const spdLowering = [...lowNotes].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, u]) => `${k}: up to ${u.toFixed(2)} bars (SPD-lowering, not counted)`).join('; ')
+    for (const v of [now, ...vals])
+      v.bestSpdLowering.forEach((b, mi) => {
+        if (!b || b.units <= Math.max(0, v.best[mi]?.units ?? 0)) return
+        const k = `${eng.who(b)} SPD ${b.spd.map(x => `${Math.floor(x.before)}->${Math.floor(x.after)}`).join(', ')}`
+        lowNotes.set(k, Math.max(lowNotes.get(k) ?? -Infinity, b.units))
+      })
+    const spdLowering = [...lowNotes]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .map(([k, u]) => `${k}: up to ${u.toFixed(2)} bars (SPD-lowering, not counted)`)
+      .join('; ')
     const startLevel = plan.previewFirst ? plan.levels[0] : r.level
     const tree = decisionTree(plan.n, comps, worth, units, pStop, startLevel, plan.previewFirst ? plan.levels.slice(1) : plan.levels)
     const names = plan.lines.map(l => lineName(l.key))
     const pv = plan.previewFirst ? `level to +${plan.levels[0]} (adds the known 4th line ${names[3]}); then ` : ''
     const desc = describeTree(tree, names)
     const asIsNote = now.worth ? `equip as is (optimizer move: ${nowBest ? eng.who(nowBest) : '?'}, ${now.units.toFixed(2)} bars now)` : ''
-    const instruction = plan.n === 0
-      ? (pWorth >= pStop ? `${pv}done: worth it (P ${Math.round(100 * pWorth)}%)` : asIsNote ? `${asIsNote}; levelling adds nothing` : `do not level (P ${Math.round(100 * pWorth)}%)`)
-      : tree.decision === 'stop'
-        ? (asIsNote ? `${asIsNote}; levelling adds nothing (P(worth levelling) ${Math.round(100 * pWorth)}%)`
-          : pWorth <= 1e-12 ? 'do not level: no outcome wins' : `do not level (P(worth levelling) ${Math.round(100 * pWorth)}% < ${Math.round(100 * pStop)}%)`)
-        : `${pv}${desc[0] ?? ''}${asIsNote ? ` (${asIsNote} already)` : ''}`
-    const extra = plan.previewFirst ? ` [+ ${showSub(plan.lines[3].key, (r as { preview_substats?: Array<{ value: number }> }).preview_substats?.[0]?.value ?? 0)} at +${plan.levels[0]}]` : ''
+    const instruction =
+      plan.n === 0
+        ? pWorth >= pStop
+          ? `${pv}done: worth it (P ${Math.round(100 * pWorth)}%)`
+          : asIsNote
+            ? `${asIsNote}; levelling adds nothing`
+            : `do not level (P ${Math.round(100 * pWorth)}%)`
+        : tree.decision === 'stop'
+          ? asIsNote
+            ? `${asIsNote}; levelling adds nothing (P(worth levelling) ${Math.round(100 * pWorth)}%)`
+            : pWorth <= 1e-12
+              ? 'do not level: no outcome wins'
+              : `do not level (P(worth levelling) ${Math.round(100 * pWorth)}% < ${Math.round(100 * pStop)}%)`
+          : `${pv}${desc[0] ?? ''}${asIsNote ? ` (${asIsNote} already)` : ''}`
+    const extra = plan.previewFirst
+      ? ` [+ ${showSub(plan.lines[3].key, (r as { preview_substats?: Array<{ value: number }> }).preview_substats?.[0]?.value ?? 0)} at +${plan.levels[0]}]`
+      : ''
     const lines = r.substats.map(s => showSub(s.key, s.value)).join(', ') + extra
     const owner = r.location ? ctx.charName(r.location) : 'unequipped'
     const relicPlain = relicLine(r as unknown as DisplayRelic, owner, { extra })
     const relic = relicLine(r as unknown as DisplayRelic, owner, { extra, sep: ' · ' }) // Markdown-safe
     // P(worth levelling) after the next random roll, by line (whatever the stop rule says), so a stricter cut can be read off.
-    const full = plan.n > 0 ? decisionTree(plan.n, comps, worth, units, 0, startLevel, plan.previewFirst ? plan.levels.slice(1) : plan.levels) : undefined
-    const nextRoll = full?.children ? `at +${full.children[0].level}: ${full.children.map((ch, i) => `${names[i]} ${Math.round(100 * ch.pWorth)}%`).join(', ')}` : ''
+    const full =
+      plan.n > 0
+        ? decisionTree(plan.n, comps, worth, units, 0, startLevel, plan.previewFirst ? plan.levels.slice(1) : plan.levels)
+        : undefined
+    const nextRoll = full?.children
+      ? `at +${full.children[0].level}: ${full.children.map((ch, i) => `${names[i]} ${Math.round(100 * ch.pWorth)}%`).join(', ')}`
+      : ''
     const wp = top ? winPl.get(top[0]) : undefined
     // An empty slot (nothing worn there: e.g. a character without a Link Rope) has no worn set.
     const wornUid = wp ? eng.build[wp.key][r.slot] : undefined
@@ -282,20 +447,78 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     const decidedAt0 = plan.n > 0 && eValue15 >= DECIDED_MIN_VALUE && rollSpread < DECIDED_SPREAD
     const dn = new Map<string, number>()
     for (const v of vals) for (const b of v.best) if (b && b.downed !== 0) dn.set(eng.who(b), b.downed)
-    const downedNote = [...dn].map(([w, d]) => `${w}: ${d < 0 ? `keeps ${-d} more ally(s) alive` : `${d} more ally(s) downed`} at enemy HP x1 (not in the value)`).join('; ')
-    const instr0 = decidedAt0 && tree.decision !== 'stop' ? `decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread ${Math.round(100 * rollSpread)}% of E): equip at +0 and check, then ${instruction}` : instruction
-    const instr = stoppedEarly ? `${instr0} (stopped early: none of the first ${look.first.length} of ${ordered.length} sampled outcomes is worth levelling)` : instr0
+    const downedNote = [...dn]
+      .map(([w, d]) => `${w}: ${d < 0 ? `keeps ${-d} more ally(s) alive` : `${d} more ally(s) downed`} at enemy HP x1 (not in the value)`)
+      .join('; ')
+    const instr0 =
+      decidedAt0 && tree.decision !== 'stop'
+        ? `decided at +0 (value from the set / main stat, not the rolls: +15 outcomes spread ${Math.round(100 * rollSpread)}% of E): equip at +0 and check, then ${instruction}`
+        : instruction
+    const instr = stoppedEarly
+      ? `${instr0} (stopped early: none of the first ${look.first.length} of ${ordered.length} sampled outcomes is worth levelling)`
+      : instr0
     const row: Row = {
-      winPl: wp ? { m: wp.m, key: wp.key } : undefined, repr: hyps[med.n], nowRelic, rollSpread, decidedAt0, downedNote,
-      uid: r._uid, slot: r.slot, set: r.name ?? r.set_id, main: r.mainstat, level: r.level, owner, lines, relic, nextRoll,
-      winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '', wornSet, offSet: !!wp && !!wornSet && wornSet !== setOf(r as unknown as DisplayRelic),
-      bound: c.bound, boundRank: c.rank, pWorth, pWorth15, pHalfBar: pHalf, valueNow: now.units, worthNow: now.worth, placementNow: nowBest ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}${nowBest.chance ? ` (${eng.chanceNote(nowBest)})` : ''}` : '',
-      eValue15, eValue, placement: top ? withBreak(top[0]) : '(none gains)', placementsTried: placements.map(eng.who), spdLowering,
-      instruction: instr, tree: plan.previewFirst && tree.decision !== 'stop' ? [`level to +${plan.levels[0]} (adds the known 4th line ${names[3]})`, ...desc] : desc,
-      compositions: comps.length, simulated: idx.length, ...(stoppedEarly && { stoppedEarly: { after: look.first.length, of: ordered.length } }), massSimulated: pSim, sims: eng.judge.pool.sims - s0, spot: c.spot, root: tree,
-      perComposition: idx.map((i, n) => ({ add: comps[i].add, p: comps[i].p, units: vals[n].units, levelUnits: lg[n].units, worthLevel: lg[n].worth, worth15: vals[n].worth, posShare: Math.max(0, ...vals[n].best.map(b => b?.posShare ?? 0)), best: vals[n].best.map(b => (b ? `${eng.who(b)} ${b.units.toFixed(3)}` : '-')), deltas: vals[n].best.map(b => (b?.chance ? undefined : b?.deltas.map(x => Math.round(10 * x) / 10))), ...(vals[n].best.some(b => b?.chance) && { chance: vals[n].best.map(b => b?.chance) }) })),
+      winPl: wp ? { m: wp.m, key: wp.key } : undefined,
+      repr: hyps[med.n],
+      nowRelic,
+      rollSpread,
+      decidedAt0,
+      downedNote,
+      uid: r._uid,
+      slot: r.slot,
+      set: r.name ?? r.set_id,
+      main: r.mainstat,
+      level: r.level,
+      owner,
+      lines,
+      relic,
+      nextRoll,
+      winner: wp ? ctx.charName(ctx.memberOf.get(wp.key)!.m.character) : '',
+      wornSet,
+      offSet: !!wp && !!wornSet && wornSet !== setOf(r as unknown as DisplayRelic),
+      bound: c.bound,
+      boundRank: c.rank,
+      pWorth,
+      pWorth15,
+      pHalfBar: pHalf,
+      valueNow: now.units,
+      worthNow: now.worth,
+      placementNow: nowBest
+        ? `${eng.who(nowBest)}${nowBest.setting ? ` (${nowBest.setting})` : ''}${nowBest.breaks ? ` (${nowBest.breaks})` : ''}${nowBest.chance ? ` (${eng.chanceNote(nowBest)})` : ''}`
+        : '',
+      eValue15,
+      eValue,
+      placement: top ? withBreak(top[0]) : '(none gains)',
+      placementsTried: placements.map(eng.who),
+      spdLowering,
+      instruction: instr,
+      tree:
+        plan.previewFirst && tree.decision !== 'stop'
+          ? [`level to +${plan.levels[0]} (adds the known 4th line ${names[3]})`, ...desc]
+          : desc,
+      compositions: comps.length,
+      simulated: idx.length,
+      ...(stoppedEarly && { stoppedEarly: { after: look.first.length, of: ordered.length } }),
+      massSimulated: pSim,
+      sims: eng.judge.pool.sims - s0,
+      spot: c.spot,
+      root: tree,
+      perComposition: idx.map((i, n) => ({
+        add: comps[i].add,
+        p: comps[i].p,
+        units: vals[n].units,
+        levelUnits: lg[n].units,
+        worthLevel: lg[n].worth,
+        worth15: vals[n].worth,
+        posShare: Math.max(0, ...vals[n].best.map(b => b?.posShare ?? 0)),
+        best: vals[n].best.map(b => (b ? `${eng.who(b)} ${b.units.toFixed(3)}` : '-')),
+        deltas: vals[n].best.map(b => (b?.chance ? undefined : b?.deltas.map(x => Math.round(10 * x) / 10))),
+        ...(vals[n].best.some(b => b?.chance) && { chance: vals[n].best.map(b => b?.chance) }),
+      })),
     }
-    console.log(`  [${tag}]${c.spot ? ' SPOT' : ''} ${relicPlain}  bound ${c.bound.toFixed(3)}  now ${now.units.toFixed(2)}${now.worth ? '*' : ''}  P(worth levelling) ${(100 * pWorth).toFixed(0).padStart(3)}% (+15 alone ${(100 * pWorth15).toFixed(0)}%)  E[gain] ${eValue.toFixed(3)}  ${idx.length}/${comps.length} comps, ${row.sims} sims, ${((performance.now() - tR) / 1000).toFixed(0)} s  -> ${instr}`)
+    console.log(
+      `  [${tag}]${c.spot ? ' SPOT' : ''} ${relicPlain}  bound ${c.bound.toFixed(3)}  now ${now.units.toFixed(2)}${now.worth ? '*' : ''}  P(worth levelling) ${(100 * pWorth).toFixed(0).padStart(3)}% (+15 alone ${(100 * pWorth15).toFixed(0)}%)  E[gain] ${eValue.toFixed(3)}  ${idx.length}/${comps.length} comps, ${row.sims} sims, ${((performance.now() - tR) / 1000).toFixed(0)} s  -> ${instr}`,
+    )
     return row
   }
   const rows: Row[] = []
@@ -316,14 +539,19 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     // Only a relic the plan would actually level is taken as levelled (P(worth levelling) >= the stop rule).
     if (!(topR.eValue15 > 0) || !topR.winPl || topR.pWorth < pStop) continue
     const restore = await eng.setBase(topR.winPl.m, topR.winPl.key, topR.repr, topR.uid)
-    console.log(`  sequential: ${topR.uid} (${topR.set} ${topR.slot}) taken as levelled on ${eng.who(topR.winPl)}; re-valuing ${xs.length - 1} substitute(s)`)
+    console.log(
+      `  sequential: ${topR.uid} (${topR.set} ${topR.slot}) taken as levelled on ${eng.who(topR.winPl)}; re-valuing ${xs.length - 1} substitute(s)`,
+    )
     for (const x of xs.slice(1)) {
       const c = chosen.find(y => y.r._uid === x.uid)!
       const nx = await valueRelic(c, `after ${topR.uid}`)
       nx.after = `${topR.uid} (${topR.set} ${topR.slot} on ${topR.winner}) taken as levelled first`
       nx.alone = { pWorth: x.pWorth, eValue: x.eValue, placement: x.placement }
       // "Farm instead?" compares with the set the winner wears on the account's build, not with the relic assumed levelled.
-      if (nx.winner === x.winner) { nx.wornSet = x.wornSet; nx.offSet = x.offSet }
+      if (nx.winner === x.winner) {
+        nx.wornSet = x.wornSet
+        nx.offSet = x.offSet
+      }
       rows[rows.indexOf(x)] = nx
       reval++
     }
@@ -334,14 +562,25 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   // account's build (not after a substitute). The EV instruction stands; a disagreement is shown next to it.
   const attemptTop = num('attempt-top', 5)
   if (!(Number.isInteger(attemptTop) && attemptTop >= 0)) throw new Error(`--attempt-top takes a whole number >= 0, got ${attemptTop}`)
-  const byAtt = rows.filter(x => !x.spot && x.winPl).sort(rank).slice(0, attemptTop)
+  const byAtt = rows
+    .filter(x => !x.spot && x.winPl)
+    .sort(rank)
+    .slice(0, attemptTop)
   if (byAtt.length) {
     const tA = performance.now()
     // As the EV value floors "value now" at 0 (a piece worse than the worn one is not worn): the relic as it is against the worn piece
     // first; levelling is then the median +15 outcome against the better of the two.
     const nowVsWorn = await eng.attemptCompare(byAtt.map(x => ({ pl: x.winPl!, to: { relic: x.nowRelic, origUid: x.uid } })))
-    const res = await eng.attemptCompare(byAtt.map((x, n) => ({ pl: x.winPl!, ...(nowVsWorn[n].worth && { from: { relic: x.nowRelic, origUid: x.uid } }), to: { relic: x.repr, origUid: x.uid } })))
-    console.log(`\nTop ${byAtt.length} by attempts (median +15 outcome vs the relic as it is when that already beats the worn piece, else vs the worn piece; on its best placement; ${((performance.now() - tA) / 1000).toFixed(0)} s):`)
+    const res = await eng.attemptCompare(
+      byAtt.map((x, n) => ({
+        pl: x.winPl!,
+        ...(nowVsWorn[n].worth && { from: { relic: x.nowRelic, origUid: x.uid } }),
+        to: { relic: x.repr, origUid: x.uid },
+      })),
+    )
+    console.log(
+      `\nTop ${byAtt.length} by attempts (median +15 outcome vs the relic as it is when that already beats the worn piece, else vs the worn piece; on its best placement; ${((performance.now() - tA) / 1000).toFixed(0)} s):`,
+    )
     byAtt.forEach((x, n) => {
       const against = nowVsWorn[n].worth ? 'vs the relic as it is' : 'vs the worn piece'
       x.byAttempts = { ...res[n], text: `${against}: ${eng.attemptText(res[n])}` }
@@ -353,52 +592,114 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   // Report grouped by best placement: groups in the order of their best row, rows inside a group by rank.
   const main0 = rows.filter(x => !x.spot)
   const gOf = new Map<string, Row[]>()
-  for (const x of main0) { const k = x.alone ? groupKey({ ...x, winPl: rows.find(y => y.uid === x.after?.split(' ')[0])?.winPl } as Row) : groupKey(x); gOf.set(k, [...(gOf.get(k) ?? []), x]) }
+  for (const x of main0) {
+    const k = x.alone ? groupKey({ ...x, winPl: rows.find(y => y.uid === x.after?.split(' ')[0])?.winPl } as Row) : groupKey(x)
+    gOf.set(k, [...(gOf.get(k) ?? []), x])
+  }
   // Groups in the order of their best row (a substitute valued after the top one can be the group's real candidate).
   const bestOf = (xs: Row[]) => [...xs].sort(rank)[0]
-  const gList = [...gOf.values()].map(xs => xs.sort((a, b) => Number(!!a.after) - Number(!!b.after) || rank(a, b))).sort((a, b) => rank(bestOf(a), bestOf(b)))
+  const gList = [...gOf.values()]
+    .map(xs => xs.sort((a, b) => Number(!!a.after) - Number(!!b.after) || rank(a, b)))
+    .sort((a, b) => rank(bestOf(a), bestOf(b)))
   const main = gList.flat()
   const spots = rows.filter(x => x.spot)
-  const rankIn = (x: { pWorth: number, eValue: number }) => main.filter(y => y.pWorth > x.pWorth || (y.pWorth === x.pWorth && y.eValue > x.eValue)).length + 1
+  const rankIn = (x: { pWorth: number; eValue: number }) =>
+    main.filter(y => y.pWorth > x.pWorth || (y.pWorth === x.pWorth && y.eValue > x.eValue)).length + 1
   const wall = (performance.now() - t0) / 1000
   const date = new Date().toLocaleDateString('sv-SE') // local YYYY-MM-DD
   const out = arg('out') ?? `runs/upgrade-${date}`
   const md: string[] = []
   md.push(`# Upgrade plan ${date} (PROVISIONAL: the engine is still changing)`, '')
-  md.push(`Made by \`node dist/optimize.js --upgrade ${files.join(',')}\` (framework/optimizer/upgrade.ts; method in its header). Export: \`${ctx.exportPath.split(/[\\/]/).at(-1)}\`.`, '')
+  md.push(
+    `Made by \`node dist/optimize.js --upgrade ${files.join(',')}\` (framework/optimizer/upgrade.ts; method in its header). Export: \`${ctx.exportPath.split(/[\\/]/).at(-1)}\`.`,
+    '',
+  )
   md.push('Rosters valued (value.ts; per mode the roster the Starward run recommends, else the current one on current builds):', '')
-  for (const m of modes) md.push(`- **${m.mode.toUpperCase()} ${m.prefix}** (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} — ${m.build === 'recommended' ? 'recommended build (after the benefit check)' : 'current builds'}`)
-  md.push('', `**Noise rule** (user 2026-12-06): each enemy Max HP scale is a paired sample (the same scale with and without the change); a gain counts only when mean(delta) > ${eng.noiseK} x SE(delta) over the scales (\`--noise-k\`), and it must also be >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value. A node whose step jitter makes the smallest detectable gain exceed that 1% bar runs at ${eng.scales.length} scales instead of ${eng.std.length} (\`--scales-noisy\`). Per node:`, '', ...eng.noiseRows.map(r => `- ${r}`), '')
-  md.push(`Value = sum over modes of the best placement's mean gain over enemy Max HP x ${eng.std.join(' / ')} (noisy nodes: ${eng.scales.length} scales), in error-bar units (MoC: AV/100 over the team's bar; PF/AS: relative points over the bar). PF points ${arg('pf-score') ?? 'uncapped'} (objective.ts \`pfPoints\`, user 2026-12-06); MoC counted ${eng.mocScore} (\`--moc-score\`; 'av' = plain AV to clear per node, no cycle-boundary penalties; 2026-12-06).`)
-  md.push(`**Value now** = the relic as it is (current level and lines) on the same placements; * = it already passes the benefit check (an optimizer move, no levelling needed). **E[gain]** = E[value at +15] - value now. **P(worth levelling)** = P(the +15 relic's per-scale gain over the relic as it is now passes the benefit check in at least one mode: a significant gain by the noise rule and >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value on average; about 0.2 error bars). **P(>=½ bar)** = P(levelling gain >= 0.5 error bars). **Stop rule:** level on while P(worth levelling | rolls so far) >= ${Math.round(100 * pStop)}%; stop at once when nothing left can win.`)
-  md.push(`**SPD-lowering placements** (a member's character-screen SPD drops) are left out of every value ${eng.allowSpd ? '— NOT here: this run has --allow-spd-lowering' : 'and listed apart (CLAUDE.md OP2: not recommended until settled; `--allow-spd-lowering` counts them)'}.`)
-  md.push(`Future rolls at the mid tier; line choice exact (compositions). Relics shown as the game shows them (uid, slot, +level, set, main, substats with percent truncated and flat floored, wearer; framework/relics/display.ts, as show.mjs). A 3-liner's known 4th line is shown in [brackets] with the level it appears at. **P by the next roll** = P(worth levelling) after the next upgrade, by the line it goes into (the decision trees below give it at every milestone, so a stricter cut than ${Math.round(100 * pStop)}% can be read off).`, '')
-  md.push(only ? `Relics valued: ${only.join(', ')} (--relics).` : `Prefilter: ${cands.length} five-star relics below +15; ${nPos} with a positive best-case proxy bound (all rolls high into the line the member values most; a set tier it breaks priced at its measured value${eng.allowSpd ? '' : '; SPD-lowering placements left out'}); the top ${K} by the bound are valued in full.`)
-  md.push(`Set bonuses: each fielded member's active bonus tiers were measured by sim (one piece relabelled to an unworn set; stats unchanged); a placement that breaks a tier is screened at its stat gain minus that measured value and then simulated like any other (marked "breaks X 4->2" in the best placement).`)
-  md.push(`Compute: ${eng.judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min on ${eng.judge.pool.size} workers (at most ${S} compositions + the relic as it is x ${P} placements per mode x ${eng.scales.length} scales per relic; ${reval} substitute(s) re-valued sequentially).`, '')
+  for (const m of modes)
+    md.push(
+      `- **${m.mode.toUpperCase()} ${m.prefix}** (${m.file.split(/[\\/]/).at(-1)}): ${m.teams.map((t, n) => `n${n + 1} ${t}${m.settings[n] ? ` [${m.settings[n]}]` : ''}`).join(', ')} — ${m.build === 'recommended' ? 'recommended build (after the benefit check)' : 'current builds'}`,
+    )
+  md.push(
+    '',
+    `**Noise rule** (user 2026-12-06): each enemy Max HP scale is a paired sample (the same scale with and without the change); a gain counts only when mean(delta) > ${eng.noiseK} x SE(delta) over the scales (\`--noise-k\`), and it must also be >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value. A node whose step jitter makes the smallest detectable gain exceed that 1% bar runs at ${eng.scales.length} scales instead of ${eng.std.length} (\`--scales-noisy\`). Per node:`,
+    '',
+    ...eng.noiseRows.map(r => `- ${r}`),
+    '',
+  )
+  md.push(
+    `Value = sum over modes of the best placement's mean gain over enemy Max HP x ${eng.std.join(' / ')} (noisy nodes: ${eng.scales.length} scales), in error-bar units (MoC: AV/100 over the team's bar; PF/AS: relative points over the bar). PF points ${arg('pf-score') ?? 'uncapped'} (objective.ts \`pfPoints\`, user 2026-12-06); MoC counted ${eng.mocScore} (\`--moc-score\`; 'av' = plain AV to clear per node, no cycle-boundary penalties; 2026-12-06).`,
+  )
+  md.push(
+    `**Value now** = the relic as it is (current level and lines) on the same placements; * = it already passes the benefit check (an optimizer move, no levelling needed). **E[gain]** = E[value at +15] - value now. **P(worth levelling)** = P(the +15 relic's per-scale gain over the relic as it is now passes the benefit check in at least one mode: a significant gain by the noise rule and >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value on average; about 0.2 error bars). **P(>=½ bar)** = P(levelling gain >= 0.5 error bars). **Stop rule:** level on while P(worth levelling | rolls so far) >= ${Math.round(100 * pStop)}%; stop at once when nothing left can win.`,
+  )
+  md.push(
+    `**SPD-lowering placements** (a member's character-screen SPD drops) are left out of every value ${eng.allowSpd ? '— NOT here: this run has --allow-spd-lowering' : 'and listed apart (CLAUDE.md OP2: not recommended until settled; `--allow-spd-lowering` counts them)'}.`,
+  )
+  md.push(
+    `Future rolls at the mid tier; line choice exact (compositions). Relics shown as the game shows them (uid, slot, +level, set, main, substats with percent truncated and flat floored, wearer; framework/relics/display.ts, as show.mjs). A 3-liner's known 4th line is shown in [brackets] with the level it appears at. **P by the next roll** = P(worth levelling) after the next upgrade, by the line it goes into (the decision trees below give it at every milestone, so a stricter cut than ${Math.round(100 * pStop)}% can be read off).`,
+    '',
+  )
+  md.push(
+    only
+      ? `Relics valued: ${only.join(', ')} (--relics).`
+      : `Prefilter: ${cands.length} five-star relics below +15; ${nPos} with a positive best-case proxy bound (all rolls high into the line the member values most; a set tier it breaks priced at its measured value${eng.allowSpd ? '' : '; SPD-lowering placements left out'}); the top ${K} by the bound are valued in full.`,
+  )
+  md.push(
+    `Set bonuses: each fielded member's active bonus tiers were measured by sim (one piece relabelled to an unworn set; stats unchanged); a placement that breaks a tier is screened at its stat gain minus that measured value and then simulated like any other (marked "breaks X 4->2" in the best placement).`,
+  )
+  md.push(
+    `Compute: ${eng.judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min on ${eng.judge.pool.size} workers (at most ${S} compositions + the relic as it is x ${P} placements per mode x ${eng.scales.length} scales per relic; ${reval} substitute(s) re-valued sequentially).`,
+    '',
+  )
   const pc = (x: number) => `${(100 * x).toFixed(0)}%`
-  md.push(`Rows are **grouped by best placement** (G1, G2, ...; one relic per member slot): inside a group the first row is valued on the build as it is, and the others (F-10, sequential) against the build with that first relic levelled (its median +15 outcome), so they show what a SECOND candidate adds; their stand-alone values are in the notes. Nodes with downed allies at enemy HP x1 are not valued (F-09), except a banked MoC node, which is priced by its clear chance (CHANCE-PRICED below; user 2026-12-12), and downed-ally changes are notes, not value.`, '')
+  md.push(
+    `Rows are **grouped by best placement** (G1, G2, ...; one relic per member slot): inside a group the first row is valued on the build as it is, and the others (F-10, sequential) against the build with that first relic levelled (its median +15 outcome), so they show what a SECOND candidate adds; their stand-alone values are in the notes. Nodes with downed allies at enemy HP x1 are not valued (F-09), except a banked MoC node, which is priced by its clear chance (CHANCE-PRICED below; user 2026-12-12), and downed-ally changes are notes, not value.`,
+    '',
+  )
   if (eng.downedNodes.size) md.push(...[...eng.downedNodes.values()].map(d => `- NOT VALUED (downed allies on this build): ${d}`), '')
-  if (eng.chanceLines.length) md.push(...eng.chanceLines.map(l => `- CHANCE-PRICED (banked node; chance-banked-design-2026-12.md): ${l}`), '')
-  md.push('| # | group | relic (uid, slot, +level, set, main, substats now, worn by) | best placement | value now | E[value +15] | E[gain] | P(worth levelling) | P by the next roll | P(>=½ bar) | instruction | notes |', '|---|---|---|---|---|---|---|---|---|---|---|---|')
-  let gi = 0, n = 0
+  if (eng.chanceLines.length)
+    md.push(...eng.chanceLines.map(l => `- CHANCE-PRICED (banked node; chance-banked-design-2026-12.md): ${l}`), '')
+  md.push(
+    '| # | group | relic (uid, slot, +level, set, main, substats now, worn by) | best placement | value now | E[value +15] | E[gain] | P(worth levelling) | P by the next roll | P(>=½ bar) | instruction | notes |',
+    '|---|---|---|---|---|---|---|---|---|---|---|---|',
+  )
+  let gi = 0,
+    n = 0
   for (const xs of gList) {
     gi++
     for (const x of xs) {
       n++
-      const notes = [x.after ? `valued after ${x.after}; alone: P ${pc(x.alone!.pWorth)}, E[gain] ${x.alone!.eValue.toFixed(3)}` : '', x.spdLowering, x.downedNote].filter(Boolean).join('; ')
-      md.push(`| ${n} | G${gi} | ${x.relic} | ${x.placement} | ${x.valueNow.toFixed(3)}${x.worthNow ? '*' : ''} | ${x.eValue15.toFixed(3)} | ${x.eValue.toFixed(3)} | ${pc(x.pWorth)} | ${x.nextRoll || '-'} | ${pc(x.pHalfBar)} | ${x.instruction} | ${notes || '-'} |`)
+      const notes = [
+        x.after ? `valued after ${x.after}; alone: P ${pc(x.alone!.pWorth)}, E[gain] ${x.alone!.eValue.toFixed(3)}` : '',
+        x.spdLowering,
+        x.downedNote,
+      ]
+        .filter(Boolean)
+        .join('; ')
+      md.push(
+        `| ${n} | G${gi} | ${x.relic} | ${x.placement} | ${x.valueNow.toFixed(3)}${x.worthNow ? '*' : ''} | ${x.eValue15.toFixed(3)} | ${x.eValue.toFixed(3)} | ${pc(x.pWorth)} | ${x.nextRoll || '-'} | ${pc(x.pHalfBar)} | ${x.instruction} | ${notes || '-'} |`,
+      )
     }
   }
   // "Farm instead?" (user 2026-12-06): a character whose top candidates (by P(worth levelling), up to 5) are mostly off-set.
   if (byAtt.length) {
     md.push('', `## Top ${byAtt.length} by attempts (user 2026-12-25)`, '')
-    md.push(`The best-case (EV) price above plays every hit at its average and every target by aggro. Here the top ${byAtt.length} relics (by P(worth levelling), then E[gain]) are checked on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn): the relic's median +15 outcome against the relic as it is when that already beats the worn piece (else against the worn piece, as the EV value floors \"value now\" at 0), on the placement it wins, as the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points; attempts.ts), in error-bar units with its paired SE. "Worth it" = gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster. Valued on the account's build (no substitute assumed levelled).`, '')
+    md.push(
+      `The best-case (EV) price above plays every hit at its average and every target by aggro. Here the top ${byAtt.length} relics (by P(worth levelling), then E[gain]) are checked on ${eng.chanceTask.seeds} seeded attempts (crits, enemy targets, allies' targets and Imprisonment drawn): the relic's median +15 outcome against the relic as it is when that already beats the worn piece (else against the worn piece, as the EV value floors \"value now\" at 0), on the placement it wins, as the expected best of ${eng.attempts} attempts (MoC AV to clear, a failed attempt counting the window, PF / AS uncapped points; attempts.ts), in error-bar units with its paired SE. "Worth it" = gain > ${eng.noiseK} x SE and >= ${(100 * eng.minRel).toFixed(0)}% of the roster. Valued on the account's build (no substitute assumed levelled).`,
+      '',
+    )
     md.push('| relic | placement | EV: E[gain] / P(worth levelling) | by attempts: median +15 outcome | agree? |', '|---|---|---|---|---|')
     for (const x of byAtt) {
       const a = x.byAttempts!
       const evYes = x.pWorth >= pStop
-      const agree = a.skipped || a.error ? '-' : a.worth === evYes ? 'yes' : evYes ? 'no: EV says level, attempts see no clear gain at the median outcome' : 'no: attempts see a gain EV does not'
+      const agree =
+        a.skipped || a.error
+          ? '-'
+          : a.worth === evYes
+            ? 'yes'
+            : evYes
+              ? 'no: EV says level, attempts see no clear gain at the median outcome'
+              : 'no: attempts see a gain EV does not'
       md.push(`| ${x.relic} | ${x.placement} | ${x.eValue.toFixed(3)} / ${pc(x.pWorth)} | ${a.text} | ${agree} |`)
     }
   }
@@ -408,28 +709,82 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   const asIs = main.filter(x => x.worthNow)
   md.push('', `## Equip as is (already worth it at the current level: optimizer moves, not levelling questions)`, '')
   if (!asIs.length) md.push('(none)')
-  for (const x of asIs) md.push(`- ${x.relic}: ${x.valueNow.toFixed(3)} bars now on ${x.placementNow}; levelling adds E ${x.eValue.toFixed(3)} (P(worth levelling) ${pc(x.pWorth)})`)
+  for (const x of asIs)
+    md.push(
+      `- ${x.relic}: ${x.valueNow.toFixed(3)} bars now on ${x.placementNow}; levelling adds E ${x.eValue.toFixed(3)} (P(worth levelling) ${pc(x.pWorth)})`,
+    )
   if (spots.length) {
     md.push('', `## Spot check of the prefilter (${spots.length} relics below the cut, valued in full)`, '')
     md.push('| relic | bound rank | value now | P(worth levelling) | E[gain] | would rank | instruction |', '|---|---|---|---|---|---|---|')
-    for (const x of spots) md.push(`| ${x.relic} | ${x.boundRank} | ${x.valueNow.toFixed(3)}${x.worthNow ? '*' : ''} | ${pc(x.pWorth)} | ${x.eValue.toFixed(3)} | ${rankIn(x)} of ${main.length + 1} | ${x.instruction} |`)
+    for (const x of spots)
+      md.push(
+        `| ${x.relic} | ${x.boundRank} | ${x.valueNow.toFixed(3)}${x.worthNow ? '*' : ''} | ${pc(x.pWorth)} | ${x.eValue.toFixed(3)} | ${rankIn(x)} of ${main.length + 1} | ${x.instruction} |`,
+      )
   }
   md.push('', '## Decision trees (relics worth levelling now)', '')
   for (const x of main.filter(y => y.root.decision === 'continue' || (y.root.decision === 'done' && y.pWorth >= pStop))) {
-    md.push(`**${x.relic}** (${x.simulated}/${x.compositions} compositions simulated, ${(100 * x.massSimulated).toFixed(0)}% of the probability; placements tried: ${x.placementsTried.join('; ')})`, '')
+    md.push(
+      `**${x.relic}** (${x.simulated}/${x.compositions} compositions simulated, ${(100 * x.massSimulated).toFixed(0)}% of the probability; placements tried: ${x.placementsTried.join('; ')})`,
+      '',
+    )
     for (const l of x.tree) md.push(`- ${l}`)
     md.push('')
   }
   writeFileSync(`${out}.md`, md.join('\n'))
-  writeFileSync(`${out}.json`, JSON.stringify({
-    provenance: runProvenance(ctx.exportPath, modes.map(m => m.prefix), { pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, inputs: files.join(',') }),
-    date, files, export: basename(ctx.exportPath), pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, allowSpdLowering: eng.allowSpd, noiseK: eng.noiseK, standardScales: eng.std, noise: eng.noiseRows, scales: eng.scales, minRel: eng.minRel, stopP: pStop, top: K, samples: S, placements: P,
-    modes: modes.map(m => ({ mode: m.mode, prefix: m.prefix, file: m.file, teams: m.teams, settings: m.settings, build: m.build, rosterBase: m.rosterBase })),
-    prefilter: { candidates: cands.length, positive: nPos, bounds: bounds.slice(0, 200).map((b, i) => ({ rank: i + 1, uid: b.r._uid, bound: b.bound })) },
-    relics: main.map(({ root: _r, ...x }) => ({ ...x, tree: x.tree })), trees: Object.fromEntries(main.map(x => [x.uid, x.root])),
-    spot: spots.map(({ root: _r, ...x }) => ({ ...x, wouldRank: rankIn(x) })),
-    revalued: reval, notValued: [...eng.downedNodes.values()], chancePriced: eng.chanceLines, chance: { seeds: eng.chanceTask.seeds, baseSeed: eng.chanceTask.baseSeed, attempts: eng.attempts, runs: eng.chanceStats.runs, seconds: eng.chanceStats.ms / 1000 }, setBonuses: Object.fromEntries([...eng.bonus].map(([k, v]) => [k, v])),
-    sims: eng.judge.pool.sims, wallSeconds: wall,
-  }))
+  writeFileSync(
+    `${out}.json`,
+    JSON.stringify({
+      provenance: runProvenance(
+        ctx.exportPath,
+        modes.map(m => m.prefix),
+        { pfScore: arg('pf-score') ?? 'uncapped', mocScore: eng.mocScore, inputs: files.join(',') },
+      ),
+      date,
+      files,
+      export: basename(ctx.exportPath),
+      pfScore: arg('pf-score') ?? 'uncapped',
+      mocScore: eng.mocScore,
+      allowSpdLowering: eng.allowSpd,
+      noiseK: eng.noiseK,
+      standardScales: eng.std,
+      noise: eng.noiseRows,
+      scales: eng.scales,
+      minRel: eng.minRel,
+      stopP: pStop,
+      top: K,
+      samples: S,
+      placements: P,
+      modes: modes.map(m => ({
+        mode: m.mode,
+        prefix: m.prefix,
+        file: m.file,
+        teams: m.teams,
+        settings: m.settings,
+        build: m.build,
+        rosterBase: m.rosterBase,
+      })),
+      prefilter: {
+        candidates: cands.length,
+        positive: nPos,
+        bounds: bounds.slice(0, 200).map((b, i) => ({ rank: i + 1, uid: b.r._uid, bound: b.bound })),
+      },
+      relics: main.map(({ root: _r, ...x }) => ({ ...x, tree: x.tree })),
+      trees: Object.fromEntries(main.map(x => [x.uid, x.root])),
+      spot: spots.map(({ root: _r, ...x }) => ({ ...x, wouldRank: rankIn(x) })),
+      revalued: reval,
+      notValued: [...eng.downedNodes.values()],
+      chancePriced: eng.chanceLines,
+      chance: {
+        seeds: eng.chanceTask.seeds,
+        baseSeed: eng.chanceTask.baseSeed,
+        attempts: eng.attempts,
+        runs: eng.chanceStats.runs,
+        seconds: eng.chanceStats.ms / 1000,
+      },
+      setBonuses: Object.fromEntries([...eng.bonus].map(([k, v]) => [k, v])),
+      sims: eng.judge.pool.sims,
+      wallSeconds: wall,
+    }),
+  )
   console.log(`\n${eng.judge.pool.sims} sims, ${(wall / 60).toFixed(1)} min; wrote ${out}.md and ${out}.json`)
 }

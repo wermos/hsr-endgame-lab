@@ -18,7 +18,11 @@ export interface PoolRelic {
   location: string
 }
 
-export const normName = (s: string): string => s.replace(/<[^>]*>/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+export const normName = (s: string): string =>
+  s
+    .replace(/<[^>]*>/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
 
 export interface PoolOptions {
   /** Character ids of the roster (every member of every team optimized together, optimized or not). */
@@ -46,13 +50,22 @@ export function relicPool<T extends PoolRelic>(relics: T[], o: PoolOptions): T[]
   return relics.filter(r => poolReason(r, o) !== undefined)
 }
 
-export interface RosterMember { team: string, key: string, character: string, lightCone: string }
+export interface RosterMember {
+  team: string
+  key: string
+  character: string
+  lightCone: string
+}
 
 /**
  * What stops a roster from being fielded together: a character in two teams, or one light cone needed by more members
  * than the account has copies of. `lightConeCopies` = copies of each light cone id the account owns.
  */
-export function rosterConflicts(members: RosterMember[], lightConeCopies: Map<string, number>, nameOf: (id: string) => string = id => id): string[] {
+export function rosterConflicts(
+  members: RosterMember[],
+  lightConeCopies: Map<string, number>,
+  nameOf: (id: string) => string = id => id,
+): string[] {
   const out: string[] = []
   const byChar = new Map<string, string[]>()
   const byLc = new Map<string, string[]>()
@@ -60,10 +73,12 @@ export function rosterConflicts(members: RosterMember[], lightConeCopies: Map<st
     byChar.set(m.character, [...(byChar.get(m.character) ?? []), m.team])
     byLc.set(m.lightCone, [...(byLc.get(m.lightCone) ?? []), `${m.team}/${m.key}`])
   }
-  for (const [c, ts] of byChar) if (ts.length > 1) out.push(`${nameOf(c)} is in ${ts.length} teams of the roster (${ts.join(', ')}): a character can be fielded once`)
+  for (const [c, ts] of byChar)
+    if (ts.length > 1) out.push(`${nameOf(c)} is in ${ts.length} teams of the roster (${ts.join(', ')}): a character can be fielded once`)
   for (const [lc, users] of byLc) {
     const have = lightConeCopies.get(lc) ?? 0
-    if (users.length > have) out.push(`light cone ${lc} is used by ${users.length} members (${users.join(', ')}) but the account has ${have}`)
+    if (users.length > have)
+      out.push(`light cone ${lc} is used by ${users.length} members (${users.join(', ')}) but the account has ${have}`)
   }
   return out
 }

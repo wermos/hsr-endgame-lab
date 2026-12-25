@@ -26,16 +26,60 @@ import { DEFAULT_STARWARD_RUNS, setCeiling } from './setceiling'
 const RETIRED = ['scenario', 'roster', 'compare', 'bench']
 
 async function main(): Promise<void> {
-  if (arg('starward')) { await starward(new URL(import.meta.url), arg('starward')!); return }
-  if (arg('upgrade')) { await upgrade(new URL(import.meta.url), arg('upgrade')!.split(',').map(s => s.trim())); return }
-  if (arg('recon')) { await recon(new URL(import.meta.url), arg('recon')!.split(',').map(s => s.trim())); return }
-  if (arg('set-ceiling')) { await setCeiling(new URL(import.meta.url), arg('set-ceiling')!, (arg('starward-runs')?.split(',') ?? DEFAULT_STARWARD_RUNS).map(s => s.trim())); return }
+  if (arg('starward')) {
+    await starward(new URL(import.meta.url), arg('starward')!)
+    return
+  }
+  if (arg('upgrade')) {
+    await upgrade(
+      new URL(import.meta.url),
+      arg('upgrade')!
+        .split(',')
+        .map(s => s.trim()),
+    )
+    return
+  }
+  if (arg('recon')) {
+    await recon(
+      new URL(import.meta.url),
+      arg('recon')!
+        .split(',')
+        .map(s => s.trim()),
+    )
+    return
+  }
+  if (arg('set-ceiling')) {
+    await setCeiling(
+      new URL(import.meta.url),
+      arg('set-ceiling')!,
+      (arg('starward-runs')?.split(',') ?? DEFAULT_STARWARD_RUNS).map(s => s.trim()),
+    )
+    return
+  }
   if (process.argv.includes('--farm')) throw new Error('--farm was retired on 2026-12-24 (user): use --farm-plans (farmplans.ts)')
-  if (arg('stat-sweep')) { await statSweep(new URL(import.meta.url), arg('stat-sweep')!.split(',').map(s => s.trim())); return }
-  if (arg('farm-plans')) { await farmPlans(new URL(import.meta.url), arg('farm-plans')!.split(',').map(s => s.trim())); return }
+  if (arg('stat-sweep')) {
+    await statSweep(
+      new URL(import.meta.url),
+      arg('stat-sweep')!
+        .split(',')
+        .map(s => s.trim()),
+    )
+    return
+  }
+  if (arg('farm-plans')) {
+    await farmPlans(
+      new URL(import.meta.url),
+      arg('farm-plans')!
+        .split(',')
+        .map(s => s.trim()),
+    )
+    return
+  }
   const old = RETIRED.find(r => process.argv.includes(`--${r}`))
   if (old) throw new Error(`--${old} was retired on 2026-12-26 (user, maintenance plan 2.7): use --starward (rosters on real stages)`)
-  throw new Error('give a command: --starward <period-floor>, --upgrade / --recon / --stat-sweep / --farm-plans <starward runs>, or --set-ceiling <character|all>')
+  throw new Error(
+    'give a command: --starward <period-floor>, --upgrade / --recon / --stat-sweep / --farm-plans <starward runs>, or --set-ceiling <character|all>',
+  )
 }
 
 // Entry (last, so every constant above is initialized): a worker runs sims; the main thread runs the optimizer.

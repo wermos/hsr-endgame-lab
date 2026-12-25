@@ -29,8 +29,8 @@ export function parseBankedSettings(spec: string | undefined, teams: string[], n
   return parseBankedItems(spec, teams, nodes).map(x => x?.setting)
 }
 
-function parseBankedItems(spec: string | undefined, teams: string[], nodes: number): Array<{ team: string, setting?: string } | undefined> {
-  const out: Array<{ team: string, setting?: string } | undefined> = Array.from({ length: nodes }, () => undefined)
+function parseBankedItems(spec: string | undefined, teams: string[], nodes: number): Array<{ team: string; setting?: string } | undefined> {
+  const out: Array<{ team: string; setting?: string } | undefined> = Array.from({ length: nodes }, () => undefined)
   if (spec === undefined || spec.trim() === '') return out
   for (const raw of spec.split(',')) {
     const item = raw.trim()

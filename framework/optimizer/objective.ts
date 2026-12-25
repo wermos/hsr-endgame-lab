@@ -58,10 +58,18 @@ export const PENALTY = {
 export const cycleEndAV = (n: number, first = 150, later = 100): number => (n <= 0 ? 0 : first + later * (n - 1))
 
 /** A wave's clear as NouSR reports it (`StageResult.waves[i]`): elapsed AV and the cycle it fell in. */
-export interface WaveClear { at: number, cycle: number }
+export interface WaveClear {
+  at: number
+  cycle: number
+}
 
 /** A stage run's clear, as NouSR reports it. `waveClears` = the cleared waves in order, given when a wave change restarts the cycle. */
-export interface ClearInfo { cleared?: boolean, clearedAt?: number, cycle?: number, waveClears?: WaveClear[] }
+export interface ClearInfo {
+  cleared?: boolean
+  clearedAt?: number
+  cycle?: number
+  waveClears?: WaveClear[]
+}
 
 /**
  * A cleared run cut into cycle grids [review F-03]: in a plain MoC stage each wave change starts the cycle in progress over as a
@@ -71,16 +79,21 @@ export interface ClearInfo { cleared?: boolean, clearedAt?: number, cycle?: numb
  * from its own start. Without `waveClears` (one wave, or a mode with no restart: PF / AS) the run is one grid.
  * All cycles come from NouSR, none is recomputed from AV. Throws when the waves do not add up to the reported clear.
  */
-export function cycleSegments(n: ClearInfo & { clearedAt: number, cycle: number }): Array<{ clearedAt: number, cycle: number }> {
+export function cycleSegments(n: ClearInfo & { clearedAt: number; cycle: number }): Array<{ clearedAt: number; cycle: number }> {
   const ws = n.waveClears
   if (!ws || ws.length <= 1) return [{ clearedAt: n.clearedAt, cycle: n.cycle }]
   const last = ws[ws.length - 1]
-  if (Math.abs(last.at - n.clearedAt) > 1e-6 || last.cycle !== n.cycle) throw new Error(`cycleSegments: the last wave (${last.at} AV, cycle ${last.cycle}) is not the clear (${n.clearedAt} AV, cycle ${n.cycle})`)
-  let at = 0, cyc = 1
+  if (Math.abs(last.at - n.clearedAt) > 1e-6 || last.cycle !== n.cycle)
+    throw new Error(
+      `cycleSegments: the last wave (${last.at} AV, cycle ${last.cycle}) is not the clear (${n.clearedAt} AV, cycle ${n.cycle})`,
+    )
+  let at = 0,
+    cyc = 1
   return ws.map(w => {
     if (w.cycle < cyc || w.at < at - 1e-9) throw new Error(`cycleSegments: waves out of order (${JSON.stringify(ws)})`)
     const s = { clearedAt: w.at - at, cycle: w.cycle - cyc + 1 }
-    at = w.at; cyc = w.cycle
+    at = w.at
+    cyc = w.cycle
     return s
   })
 }
@@ -90,7 +103,7 @@ export function cycleSegments(n: ClearInfo & { clearedAt: number, cycle: number 
  * that for a stage without a mode module (battle.ts, MoC), i.e. one with no `score`. Review F-03: the optimizer's distance to a
  * cycle boundary is measured per wave from these, never from the elapsed AV on one grid.
  */
-export function waveClearsOf(s: { score?: unknown, waves: Array<{ clearedAt?: number, cycle?: number }> }): { waveClears?: WaveClear[] } {
+export function waveClearsOf(s: { score?: unknown; waves: Array<{ clearedAt?: number; cycle?: number }> }): { waveClears?: WaveClear[] } {
   if (s.score !== undefined || s.waves.length <= 1) return {}
   const ws: WaveClear[] = []
   for (const w of s.waves) {
@@ -101,14 +114,19 @@ export function waveClearsOf(s: { score?: unknown, waves: Array<{ clearedAt?: nu
 }
 
 /** One run for the prune rule: its cost (positive, lower is better) and its clear as NouSR reports it. */
-export interface PruneRun extends ClearInfo { cost: number }
+export interface PruneRun extends ClearInfo {
+  cost: number
+}
 
 /** A search Evaluation's runs for `keepWithin`: cost = minus each part, the clear from the matching stage outcome (if any). */
-export function pruneRuns(e: { parts: number[], stages?: Array<ClearInfo | undefined> }): PruneRun[] {
+export function pruneRuns(e: { parts: number[]; stages?: Array<ClearInfo | undefined> }): PruneRun[] {
   return e.parts.map((p, i) => {
     const s = e.stages?.[i]
     return {
-      cost: -p, ...(s && { cleared: s.cleared }), ...(s?.clearedAt !== undefined && { clearedAt: s.clearedAt }), ...(s?.cycle !== undefined && { cycle: s.cycle }),
+      cost: -p,
+      ...(s && { cleared: s.cleared }),
+      ...(s?.clearedAt !== undefined && { clearedAt: s.clearedAt }),
+      ...(s?.cycle !== undefined && { cycle: s.cycle }),
       ...(s?.waveClears && { waveClears: s.waveClears }),
     }
   })
@@ -122,7 +140,8 @@ export function pruneRuns(e: { parts: number[], stages?: Array<ClearInfo | undef
  */
 export function keepWithin(cand: PruneRun[], ref: PruneRun[], tolRel: number, target?: number): boolean {
   for (let i = 0; i < ref.length; i++) {
-    const c = cand[i], r = ref[i]
+    const c = cand[i],
+      r = ref[i]
     if (c.cost > r.cost + Math.max(PENALTY.TIE_BREAK_AV, tolRel * r.cost) + 1e-9) return false
     if (r.cleared && c.cleared === false) return false
     if (c.cycle !== undefined && r.cycle !== undefined && c.cycle > r.cycle) return false
@@ -131,9 +150,15 @@ export function keepWithin(cand: PruneRun[], ref: PruneRun[], tolRel: number, ta
   const next = (rs: PruneRun[]): number | undefined => {
     if (!rs.every(r => r.cleared !== false && r.cycle !== undefined && r.clearedAt !== undefined)) return undefined
     const excess = rs.reduce((t, r) => t + gameCycles(r.cycle!), 0) - target
-    return excess > 0 ? cycleGap(rs.flatMap(r => cycleSegments(r as PruneRun & { clearedAt: number, cycle: number })), 1) : 0
+    return excess > 0
+      ? cycleGap(
+          rs.flatMap(r => cycleSegments(r as PruneRun & { clearedAt: number; cycle: number })),
+          1,
+        )
+      : 0
   }
-  const nc = next(cand), nr = next(ref)
+  const nc = next(cand),
+    nr = next(ref)
   return nc === undefined || nr === undefined || nc <= nr + PENALTY.TIE_BREAK_AV + 1e-9
 }
 
@@ -156,7 +181,7 @@ export interface StageOutcome {
   /** Waves cleared. */
   wavesCleared: number
   /** Per wave (index 0 = wave 1): HP left and max HP of the enemies the run reported in it (summons included). */
-  waveHp: Array<{ left: number, max: number }>
+  waveHp: Array<{ left: number; max: number }>
   downed: number
 }
 
@@ -192,7 +217,8 @@ export function stageCost(o: StageOutcome, capAV: number): number {
  */
 export function plainAvCost(o: StageOutcome, capAV: number): number {
   const stageHp = o.waveHp.reduce((t, h) => t + h.max, 0)
-  if (o.cleared && o.clearedAt !== undefined) return o.clearedAt - PENALTY.TIE_BREAK_AV * Math.min(1, Math.max(0, o.overkill) / Math.max(1, stageHp))
+  if (o.cleared && o.clearedAt !== undefined)
+    return o.clearedAt - PENALTY.TIE_BREAK_AV * Math.min(1, Math.max(0, o.overkill) / Math.max(1, stageHp))
   return capAV + PENALTY.NOT_CLEARED + PENALTY.NOT_CLEARED_PER_HP * remainingShare(o)
 }
 
@@ -206,7 +232,14 @@ export function mocScoreOf(s: string | undefined, def: MocScore): MocScore {
 }
 
 /** One team's result on one node, for the roster maths. `cost` = `stageCost`; `cycle` / `waveClears` as NouSR reports them. */
-export interface NodeResult { cost: number, cleared: boolean, clearedAt?: number, cycle?: number, waveClears?: WaveClear[], downed: number }
+export interface NodeResult {
+  cost: number
+  cleared: boolean
+  clearedAt?: number
+  cycle?: number
+  waveClears?: WaveClear[]
+  downed: number
+}
 
 export interface RosterTotals {
   /** Lower is better: OVER_TARGET per cycle above the target + GAP_WEIGHT x gap + summed node costs (+ OVER_POOL). */
@@ -249,7 +282,7 @@ export const GAP_WEIGHT = 20
  * (its own start = 0); the cheapest split over the grids (exact, small DP). A grid that NouSR closed exactly on a boundary
  * costs 0 to drop (any cut does it).
  */
-export function cycleGap(nodes: Array<{ clearedAt: number, cycle: number }>, excess: number): number {
+export function cycleGap(nodes: Array<{ clearedAt: number; cycle: number }>, excess: number): number {
   if (excess <= 0) return 0
   let best = new Array<number>(excess + 1).fill(Infinity)
   best[0] = 0
@@ -267,8 +300,9 @@ export function cycleGap(nodes: Array<{ clearedAt: number, cycle: number }>, exc
   return best[excess]
 }
 
-export function rosterTotals(nodes: NodeResult[], o: { pool?: number, target?: number } = {}): RosterTotals {
-  const pool = o.pool ?? STARWARD.pool, target = o.target ?? STARWARD.target
+export function rosterTotals(nodes: NodeResult[], o: { pool?: number; target?: number } = {}): RosterTotals {
+  const pool = o.pool ?? STARWARD.pool,
+    target = o.target ?? STARWARD.target
   const allCleared = nodes.every(n => n.cleared && n.cycle !== undefined && n.clearedAt !== undefined)
   const cycles = allCleared ? nodes.reduce((t, n) => t + gameCycles(n.cycle!), 0) : Infinity
   const withinPool = cycles <= pool
@@ -283,13 +317,18 @@ export function rosterTotals(nodes: NodeResult[], o: { pool?: number, target?: n
     cost = sum + PENALTY.OVER_POOL + OVER_TARGET * failedExcess
   } else {
     const excess = Math.max(0, Math.min(cycles - target, failedExcess))
-    const ns = nodes.flatMap(n => cycleSegments(n as NodeResult & { clearedAt: number, cycle: number }))
+    const ns = nodes.flatMap(n => cycleSegments(n as NodeResult & { clearedAt: number; cycle: number }))
     gap = withinPool ? cycleGap(ns, excess) : Infinity
     // The cost uses the AV to the NEXT cycle down (at most 100 AV, so GAP_WEIGHT x it stays below OVER_TARGET).
     const next = excess > 0 ? cycleGap(ns, 1) : 0
-    cost = OVER_TARGET * excess + (Number.isFinite(next) ? GAP_WEIGHT * Math.min(next, 150) : 0) + sum + (withinPool ? 0 : PENALTY.OVER_POOL)
+    cost =
+      OVER_TARGET * excess + (Number.isFinite(next) ? GAP_WEIGHT * Math.min(next, 150) : 0) + sum + (withinPool ? 0 : PENALTY.OVER_POOL)
   }
-  const tier = !withinPool ? 'failed' : cycles <= target ? `full stars (<=${target} cycles)` : `cleared, ${cycles - target} cycle(s) over ${target}`
+  const tier = !withinPool
+    ? 'failed'
+    : cycles <= target
+      ? `full stars (<=${target} cycles)`
+      : `cleared, ${cycles - target} cycle(s) over ${target}`
   return { cost, cycles, gap, withinPool, tier: downed > 0 && withinPool ? `${tier}, ${downed} downed` : tier, downed }
 }
 
@@ -301,12 +340,18 @@ export interface Assignment<N = NodeResult, T extends { cost: number } = RosterT
 }
 
 function* combinations<T>(xs: T[], k: number, from = 0, acc: T[] = []): Generator<T[]> {
-  if (acc.length === k) { yield [...acc]; return }
+  if (acc.length === k) {
+    yield [...acc]
+    return
+  }
   for (let i = from; i <= xs.length - (k - acc.length); i++) yield* combinations(xs, k, i + 1, [...acc, xs[i]])
 }
 
 function* permutations<T>(xs: T[]): Generator<T[]> {
-  if (xs.length <= 1) { yield [...xs]; return }
+  if (xs.length <= 1) {
+    yield [...xs]
+    return
+  }
   for (let i = 0; i < xs.length; i++) for (const p of permutations([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...p]
 }
 
@@ -316,29 +361,39 @@ function* permutations<T>(xs: T[]): Generator<T[]> {
  * `only` restricts to rosters made of exactly these teams (any order).
  */
 export function rankAssignments(
-  teams: string[], nodeCount: number, result: (team: string, node: number) => NodeResult,
-  conflicts: (teams: string[]) => string[], opts: { pool?: number, target?: number, only?: string[] } = {},
-): { ranked: Assignment[], unfieldable: Array<{ teams: string[], why: string[] }> } {
+  teams: string[],
+  nodeCount: number,
+  result: (team: string, node: number) => NodeResult,
+  conflicts: (teams: string[]) => string[],
+  opts: { pool?: number; target?: number; only?: string[] } = {},
+): { ranked: Assignment[]; unfieldable: Array<{ teams: string[]; why: string[] }> } {
   return rankBy(teams, nodeCount, result, conflicts, nodes => rosterTotals(nodes, opts), opts.only)
 }
 
 /** `rankAssignments` for any node result and roster totals (lowest `cost` first): Pure Fiction / Apocalyptic Shadow use `scoreTotals`. */
 export function rankBy<N, T extends { cost: number }>(
-  teams: string[], nodeCount: number, result: (team: string, node: number) => N,
-  conflicts: (teams: string[]) => string[], totalsOf: (nodes: N[]) => T, onlyTeams?: string[],
+  teams: string[],
+  nodeCount: number,
+  result: (team: string, node: number) => N,
+  conflicts: (teams: string[]) => string[],
+  totalsOf: (nodes: N[]) => T,
+  onlyTeams?: string[],
   /** Per node, a team every assignment must put there (a banked MoC node, banked.ts); undefined = open. */
   pinned?: Array<string | undefined>,
-): { ranked: Array<Assignment<N, T>>, unfieldable: Array<{ teams: string[], why: string[] }> } {
+): { ranked: Array<Assignment<N, T>>; unfieldable: Array<{ teams: string[]; why: string[] }> } {
   const opts = { only: onlyTeams }
   const rosterTotals = totalsOf
   const ranked: Array<Assignment<N, T>> = []
-  const unfieldable: Array<{ teams: string[], why: string[] }> = []
+  const unfieldable: Array<{ teams: string[]; why: string[] }> = []
   const only = opts.only && [...opts.only].sort().join('|')
   for (const combo of combinations(teams, nodeCount)) {
     if (only !== undefined && [...combo].sort().join('|') !== only) continue
     if (pinned?.some(t => t !== undefined && !combo.includes(t))) continue
     const why = conflicts(combo)
-    if (why.length) { unfieldable.push({ teams: combo, why }); continue }
+    if (why.length) {
+      unfieldable.push({ teams: combo, why })
+      continue
+    }
     for (const p of permutations(combo)) {
       if (pinned?.some((t, n) => t !== undefined && p[n] !== t)) continue
       const nodes = p.map((t, n) => result(t, n))
@@ -352,7 +407,12 @@ export function rankBy<N, T extends { cost: number }>(
 /** The best assignment of each distinct roster (set of teams), best roster first. */
 export function bestPerRoster<A extends { teams: string[] }>(ranked: A[]): A[] {
   const seen = new Set<string>()
-  return ranked.filter(a => { const k = [...a.teams].sort().join('|'); if (seen.has(k)) return false; seen.add(k); return true })
+  return ranked.filter(a => {
+    const k = [...a.teams].sort().join('|')
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
 }
 
 // ------------------------------------------------------------------------- Pure Fiction / Apocalyptic Shadow (Starward)
@@ -364,13 +424,16 @@ export type ScoreMode = 'pf' | 'as'
  * ChallengeBossTargetConfig 5000-5003 and game text): Pure Fiction 60,000 / 75,000 / 90,000 stars, 99,000 Prismatic Star (user confirmed in game);
  * Apocalyptic Shadow 6,000 / 7,800 / 9,900 stars, 10,200 Prismatic Star.
  */
-export const SCORE_STARWARD: Readonly<Record<ScoreMode, { lines: readonly number[], prismatic: number }>> = {
+export const SCORE_STARWARD: Readonly<Record<ScoreMode, { lines: readonly number[]; prismatic: number }>> = {
   pf: { lines: [60000, 75000, 90000], prismatic: 99000 },
   as: { lines: [6000, 7800, 9900], prismatic: 10200 },
 }
 
 /** One team's result on one score node. `points` NaN = the run failed (error). */
-export interface ScoreNode { points: number, downed: number }
+export interface ScoreNode {
+  points: number
+  downed: number
+}
 
 export interface ScoreTotals {
   /** Lower is better: minus the summed points (Infinity when a node failed). */
@@ -403,7 +466,8 @@ export function scoreTotals(nodes: ScoreNode[], mode: ScoreMode): ScoreTotals {
   const margins = [...s.lines, s.prismatic].map(l => points - l)
   const fmt = (x: number) => Math.round(x).toLocaleString('en-US')
   const next = [...s.lines, s.prismatic][steps]
-  const tier = !ok ? 'failed (a node errored)'
+  const tier = !ok
+    ? 'failed (a node errored)'
     : `${stars} star${stars === 1 ? '' : 's'}${prismatic ? ' + Prismatic' : ''}${next !== undefined ? `, ${fmt(next - points)} short of ${fmt(next)}` : `, ${fmt(points - s.prismatic)} above Prismatic`}${downed ? `, ${downed} downed` : ''}`
   return { cost: ok ? -points : Infinity, points, stars, prismatic, margins, tier, downed }
 }
@@ -417,9 +481,9 @@ export function scoreTotals(nodes: ScoreNode[], mode: ScoreMode): ScoreTotals {
  * Continuous at the boundary (a clear exactly at the limit = max). It measures headroom: how much harder the node could get
  * before the team drops below the max.
  */
-export function uncappedPoints(o: { points: number, max?: number, cleared: boolean, clearedAt?: number, limitAV?: number }): number {
+export function uncappedPoints(o: { points: number; max?: number; cleared: boolean; clearedAt?: number; limitAV?: number }): number {
   if (!o.cleared || o.clearedAt === undefined || !(o.clearedAt > 0) || o.max === undefined || o.limitAV === undefined) return o.points
-  return o.max * o.limitAV / o.clearedAt
+  return (o.max * o.limitAV) / o.clearedAt
 }
 
 /**
@@ -449,7 +513,11 @@ export function pfScoreOf(s: string | undefined, def: PfScore): PfScore {
 }
 
 /** A PF node's points under `how` (b = the PF error bar for 'expected'). */
-export function pfPoints(o: { points: number, max?: number, cleared: boolean, clearedAt?: number, limitAV?: number }, how: PfScore, b: number): number {
+export function pfPoints(
+  o: { points: number; max?: number; cleared: boolean; clearedAt?: number; limitAV?: number },
+  how: PfScore,
+  b: number,
+): number {
   if (how === 'capped') return o.points
   const u = uncappedPoints(o)
   return how === 'uncapped' || o.max === undefined ? u : expectedPoints(u, o.max, b)
@@ -502,10 +570,19 @@ export type Mode = 'moc' | ScoreMode
  * The optimizer's PF price (`expectedPoints` in sim.ts `stagePoints`) keeps the nominal width `PF_PRICE_BAR`: the EV run is
  * the price (user decision 2026-12-09 (a)); these bars judge verdicts and ranges.
  */
-export interface ErrorBar { lo: number, hi: number, unit: 'cycles' | 'relative', validated: boolean, note: string }
+export interface ErrorBar {
+  lo: number
+  hi: number
+  unit: 'cycles' | 'relative'
+  validated: boolean
+  note: string
+}
 
 /** The smallest interval holding every given one. */
-export const hull = (...bs: ReadonlyArray<readonly [number, number]>): [number, number] => [Math.min(...bs.map(b => b[0])), Math.max(...bs.map(b => b[1]))]
+export const hull = (...bs: ReadonlyArray<readonly [number, number]>): [number, number] => [
+  Math.min(...bs.map(b => b[0])),
+  Math.max(...bs.map(b => b[1])),
+]
 
 /** A bar rounded outwards: MoC to whole cycles, PF / AS to 0.5% (1e-9 slack, so a float hair past a step does not add one). */
 export function roundOut(b: readonly [number, number], unit: ErrorBar['unit']): [number, number] {
@@ -532,7 +609,8 @@ export type SpreadUnit = 'cycles' | 'relative' | 'pf-clear-av'
  */
 export function spreadInBarUnits(how: SpreadUnit, ev: number, seeds: ReadonlyArray<number | null>): [number, number] {
   if (!(Number.isFinite(ev) && ev > 0)) throw new Error(`spreadInBarUnits: the EV run has no value (${ev})`)
-  if (!seeds.length || seeds.some(v => v === null || !Number.isFinite(v))) throw new Error('spreadInBarUnits: a seed without a value (not cleared); set this bar by hand')
+  if (!seeds.length || seeds.some(v => v === null || !Number.isFinite(v)))
+    throw new Error('spreadInBarUnits: a seed without a value (not cleared); set this bar by hand')
   const e = (seeds as number[]).map(v => (how === 'cycles' ? v - ev : how === 'relative' ? v / ev - 1 : ev / v - 1)).sort((a, b) => a - b)
   return [quantile(e, 0.05), quantile(e, 0.95)]
 }
@@ -558,8 +636,20 @@ const fmtBar = (b: readonly [number, number], unit: ErrorBar['unit']): string =>
  */
 export const AS_NODE_BARS: Readonly<Record<number, ErrorBar>> = {
   1: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 1 +-5% (anchor +0.7%, ledger 56)' },
-  2: { lo: -0.10, hi: 0.10, unit: 'relative', validated: true, note: 'AS node 2 +-10% (anchor -8.0%: sim 3,029 vs game 3,293 with the targeting of the recording and the survival-aware play, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106, 214)' },
-  3: { lo: -0.05, hi: 0.05, unit: 'relative', validated: true, note: 'AS node 3 +-5% (anchor +0.5%: sim 3,265 vs game 3,249, recording rec-0023, a pass since ledger 225, in-sample: rec-0023 fed ledgers 211 / 213 / 215; statue order B -1.8% on fdd960b; ledger 211, 215)' },
+  2: {
+    lo: -0.1,
+    hi: 0.1,
+    unit: 'relative',
+    validated: true,
+    note: 'AS node 2 +-10% (anchor -8.0%: sim 3,029 vs game 3,293 with the targeting of the recording and the survival-aware play, Archer / Rin / Hyacine on the left Long Arm; ledger 47 corrected, 106, 214)',
+  },
+  3: {
+    lo: -0.05,
+    hi: 0.05,
+    unit: 'relative',
+    validated: true,
+    note: 'AS node 3 +-5% (anchor +0.5%: sim 3,265 vs game 3,249, recording rec-0023, a pass since ledger 225, in-sample: rec-0023 fed ledgers 211 / 213 / 215; statue order B -1.8% on fdd960b; ledger 211, 215)',
+  },
 }
 /**
  * The team each AS anchor recorded (framework/nousr/as-user-run-node<n>.scenario.json; node 3:
@@ -575,7 +665,7 @@ export const AS_ANCHOR_TEAMS: Readonly<Record<number, string>> = { 1: 'elation',
  * NouSR b258a82, 200 seeds): Phainon / Dan Heng PT / Sunday / Sparkle EV 3,274, seeds 3,247-3,314 (5-95%: -0.82%..+1.22%; Stardeath
  * Verdict's bounces drawn), inside +-5%: the bar stays +-5%.
  */
-export const AS_SPREADS: Readonly<Record<number, { anchor: string, spread: readonly [number, number] }>> = {
+export const AS_SPREADS: Readonly<Record<number, { anchor: string; spread: readonly [number, number] }>> = {
   1: { anchor: 'as3022-n1-elation-points', spread: [-0.006903876792352603, 0] },
   2: { anchor: 'as3022-n2-archer-hyacine-points', spread: [0, 0] },
   3: { anchor: 'as3022-n3-phainon-points', spread: [-0.007044410413476254, 0.007457886676875969] },
@@ -583,11 +673,17 @@ export const AS_SPREADS: Readonly<Record<number, { anchor: string, spread: reado
 
 /** An AS node's bar: the misses' bar (`AS_NODE_BARS`) with the node anchor's spread, rounded outwards. */
 export function asNodeBar(node: number): ErrorBar {
-  const b = AS_NODE_BARS[node], s = AS_SPREADS[node]
+  const b = AS_NODE_BARS[node],
+    s = AS_SPREADS[node]
   if (!s) return b
   const [lo, hi] = roundOut(hull([b.lo, b.hi], s.spread), 'relative')
   const inside = lo === b.lo && hi === b.hi
-  return { ...b, lo, hi, note: `${b.note}${inside ? '; random-target spread inside' : `; widened to ${fmtBar([lo, hi], 'relative')} by the random-target spread ${fmtBar(s.spread, 'relative')}`}` }
+  return {
+    ...b,
+    lo,
+    hi,
+    note: `${b.note}${inside ? '; random-target spread inside' : `; widened to ${fmtBar([lo, hi], 'relative')} by the random-target spread ${fmtBar(s.spread, 'relative')}`}`,
+  }
 }
 
 /** An AS node bar for `team`: validated only on the anchor's own team. */
@@ -635,8 +731,18 @@ export interface BarAnchor {
   frozen?: string
 }
 
-export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: number, game: readonly number[] }> = [
-  { team: 'elation', node: 2, scenario: 'elation-team-moc12-node2', anchor: 'moc1036-n2-elation-clear', sim: 3, game: [2], fromMisses: [-2, 0], spread: [0, 0], ledger: 'ledger 32, 42, 54, 84, 143' },
+export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string; sim: number; game: readonly number[] }> = [
+  {
+    team: 'elation',
+    node: 2,
+    scenario: 'elation-team-moc12-node2',
+    anchor: 'moc1036-n2-elation-clear',
+    sim: 3,
+    game: [2],
+    fromMisses: [-2, 0],
+    spread: [0, 0],
+    ledger: 'ledger 32, 42, 54, 84, 143',
+  },
   // Widened to [0, +3] until the TL1 carry-over check (user 2026-12-07, ledger 87); TL1 measured (ledger 89) and the TL2 / TL3 fix
   // merged (ledger 94): misses 0 / +1 -> back to [0, +1] as the user's rule says.
   // Sim 9 -> 11 on NouSR 1354a05 (Souldragon Coreflame fix, ledgers 116, 119, 123): misses 0 / -1 -> [-1, 0]. The anchor itself is
@@ -645,7 +751,18 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // Random-target spread 8..11 around the EV 10 (ledger 143): the bar [-2, +1].
   // Sim 10 -> 9 on NouSR 0faf314 (PH-SD: Coreflame by the skill's game target selection, ledger 176; seeds mean 9.30, 5-95% 8..10):
   // the user keeps the fix and the anchor as a known failure (2026-12-13, ledger 181); the bar is held at its sim-10 values.
-  { team: 'phainon_dhpt_sunday_sparkle', node: 3, scenario: 'phainon-team-moc12-node3', anchor: 'moc1036-n3-phainon-clear', sim: 9, game: [11, 10], fromMisses: [0, 1], spread: [-2, 1], ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143, 176, 181', frozen: 'user 2026-12-13: known failure after PH-SD (ledger 176 / 181); bar held at its sim-10 values' },
+  {
+    team: 'phainon_dhpt_sunday_sparkle',
+    node: 3,
+    scenario: 'phainon-team-moc12-node3',
+    anchor: 'moc1036-n3-phainon-clear',
+    sim: 9,
+    game: [11, 10],
+    fromMisses: [0, 1],
+    spread: [-2, 1],
+    ledger: 'ledger 36, 44, 84, 87, 89, 94, 104, 116, 119, 123, 137, 143, 176, 181',
+    frozen: 'user 2026-12-13: known failure after PH-SD (ledger 176 / 181); bar held at its sim-10 values',
+  },
   // J3 (ledger 76: 10 Cycles Used = NouSR 11), pinned on the DEFAULT policy (no SP reserve; review PV-3: ledger 84's carry-over fit
   // used this policy, cycle 11 with carry-over and 12 without; the export of the run, 2026-12-07T04-11-37, and the one before the
   // recording, 2026-12-06T18-01-55, both give 11). Miss 0. Bar [-1, +1]: one recording (run-to-run spread ~1 cycle, as Phainon's
@@ -661,7 +778,17 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
   // Sim 12 -> 13 on NouSR b258a82 (an enemy turn's last action sets its next turn: the Judge's / Envoy's extra actions; job
   // as-n3-followups): miss -2 -> fromMisses [-2, +1]; spread-2026-12-18 EV 13, seeds 10..14 = EV -3..+1 -> the bar [-3, +1]
   // (rule (c), bars only widen; the wave-1 sub-anchor now matches the recording, 4 vs 4). Lead / user: or hold as on 2026-12-09.
-  { team: 'herta_dhpt', node: 3, scenario: 'herta-dhpt-moc12-node3', anchor: 'moc1036-n3-herta-dhpt-clear', sim: 13, game: [11], fromMisses: [-2, 1], spread: [-3, 1], ledger: 'ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3; job as-n3-followups' },
+  {
+    team: 'herta_dhpt',
+    node: 3,
+    scenario: 'herta-dhpt-moc12-node3',
+    anchor: 'moc1036-n3-herta-dhpt-clear',
+    sim: 13,
+    game: [11],
+    fromMisses: [-2, 1],
+    spread: [-3, 1],
+    ledger: 'ledger 76, 82, 84, 94, 137, 143, 149, 198, 199; review PV-3; job as-n3-followups',
+  },
 ]
 
 /**
@@ -688,14 +815,38 @@ export const MOC_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, sim: num
  * 319.6-386.2 AV -> -11.4%..+7.1%, the same bar. NouSR 3fabff3 (the Truce at the stage level 85, ledger 224; spread-2026-12-20.json): EV
  * 325.84 AV, misses +8.6% / +12.4% (inside fromMisses); seeds 308.7-386.2 AV -> -15.6%..+5.6% -> the bar [-16%, +28%] (ledger 225).
  */
-export const PF_ANCHORS: ReadonlyArray<BarAnchor & { scenario: string, quantity: 'clear-av' | 'points', sim: number, game: readonly number[] }> = [
-  { team: 'elation', node: 1, scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json', anchor: 'pf2028-n1-elation-clear-av', quantity: 'clear-av', sim: 325.8405821430087, game: [290, 300], fromMisses: [-0.05, 0.28], spread: [-0.156210537206405, 0.05554101621285734], ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198' },
+export const PF_ANCHORS: ReadonlyArray<
+  BarAnchor & { scenario: string; quantity: 'clear-av' | 'points'; sim: number; game: readonly number[] }
+> = [
+  {
+    team: 'elation',
+    node: 1,
+    scenario: 'framework/validation/anchors/scenarios/i1-pf2028-n1-elation.scenario.json',
+    anchor: 'pf2028-n1-elation-clear-av',
+    quantity: 'clear-av',
+    sim: 325.8405821430087,
+    game: [290, 300],
+    fromMisses: [-0.05, 0.28],
+    spread: [-0.156210537206405, 0.05554101621285734],
+    ledger: 'P29, ledger 67, 75, 117, 140, 143, 153, 160, 181, 198',
+  },
   // PF 2028 node 1, Herta (4-star) / The Herta / Tribbie / Dan Heng PT, Delirium, The Herta entering (recording rec-0933,
   // 2026-12-14; anchors/pf2028-n1-herta-herta-dhpt-points.json, user 2026-12-14, ledger 203). The anchor is the score (the node is
   // not maxed: points = uncapped points): miss e = game / sim - 1 = 25,800 / 25,680 - 1 = +0.47% on NouSR addffec (ledger 221; 25,760 / +0.16% on cde1bc3),
   // inside the nominal +-5% (fromMisses keeps the nominal width: bars only widen). Spread (spread/spread-2026-12-19.json, NouSR
   // addffec): seeds 24,558-26,880 (5-95%) = EV -4.4%..+4.7% -> the bar [-5%, +5%].
-  { team: 'herta_herta_dhpt', node: 1, scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json', anchor: 'pf2028-n1-herta-herta-dhpt-points', quantity: 'points', sim: 25680, game: [25800], fromMisses: [-0.05, 0.05], spread: [-0.04361370716510904, 0.04672897196261672], ledger: 'ledger 203, 221' },
+  {
+    team: 'herta_herta_dhpt',
+    node: 1,
+    scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json',
+    anchor: 'pf2028-n1-herta-herta-dhpt-points',
+    quantity: 'points',
+    sim: 25680,
+    game: [25800],
+    fromMisses: [-0.05, 0.05],
+    spread: [-0.04361370716510904, 0.04672897196261672],
+    ledger: 'ledger 203, 221',
+  },
 ]
 
 /** PF nominal bar (no anchor) [D, 2026-12-05]. */
@@ -710,7 +861,7 @@ export const PF_PRICE_BAR = 0.05
  * The spreads of the teams anchored on a MoC / PF node (spread only, not their misses), hulled; undefined when none is anchored
  * there. A team without an anchor on that node is widened by it (header: "Bars from the anchors' random-target spread").
  */
-export function nodeSpread(mode: 'moc' | 'pf', node: number): { spread: [number, number], teams: string[] } | undefined {
+export function nodeSpread(mode: 'moc' | 'pf', node: number): { spread: [number, number]; teams: string[] } | undefined {
   const on = (mode === 'moc' ? MOC_ANCHORS : PF_ANCHORS).filter(a => a.node === node)
   return on.length ? { spread: hull(...on.map(a => a.spread)), teams: on.map(a => a.team) } : undefined
 }
@@ -730,7 +881,11 @@ export function errorBar(mode: Mode, team: string, node?: number, opts: { nodeSp
   const unit: ErrorBar['unit'] = mode === 'moc' ? 'cycles' : 'relative'
   const label = mode === 'moc' ? 'MoC' : 'PF'
   const a = (mode === 'moc' ? MOC_ANCHORS : PF_ANCHORS).find(x => x.team === team)
-  const own = a ? roundOut(hull(a.fromMisses, a.spread), unit) : mode === 'moc' ? [-1, 1] as [number, number] : [...PF_NOMINAL] as [number, number]
+  const own = a
+    ? roundOut(hull(a.fromMisses, a.spread), unit)
+    : mode === 'moc'
+      ? ([-1, 1] as [number, number])
+      : ([...PF_NOMINAL] as [number, number])
   const onNode = a !== undefined && node === a.node
   const ns = !onNode && node !== undefined && opts.nodeSpread === true ? nodeSpread(mode, node) : undefined
   const bar = ns ? roundOut(hull(own, ns.spread), unit) : own
@@ -739,7 +894,9 @@ export function errorBar(mode: Mode, team: string, node?: number, opts: { nodeSp
     ? `game = sim ${fmtBar(own, unit)} (anchor node ${a.node}: misses ${fmtBar(a.fromMisses, unit)}, random-target spread ${fmtBar(roundOut(a.spread, unit), unit)}; ${a.ledger})${onNode ? '' : `, applied off its node${node === undefined ? '' : ` (node ${node})`}`}`
     : `no anchor, nominal ${fmtBar(own, unit)}`
   const held = a?.frozen ? `; bar held (${a.frozen})` : ''
-  const widened = wider ? `; widened to ${fmtBar(bar, unit)} by the random-target spread of ${ns.teams.join(' / ')} on node ${node} (${fmtBar(roundOut(ns.spread, unit), unit)})` : ''
+  const widened = wider
+    ? `; widened to ${fmtBar(bar, unit)} by the random-target spread of ${ns.teams.join(' / ')} on node ${node} (${fmtBar(roundOut(ns.spread, unit), unit)})`
+    : ''
   return { lo: bar[0], hi: bar[1], unit, validated: onNode, note: `${team} ${label}: ${base}${widened}${held}` }
 }
 
@@ -751,17 +908,38 @@ export const barWidth = (b: ErrorBar): number => Math.max(Math.abs(b.lo), Math.a
  * before / after (MoC game cycles, lower is better; PF / AS points, higher is better). `swapped` = the team playing the node (or its
  * setting) changes; `relics` = the team's relics change.
  */
-export interface NodeChange { node: number, fromTeam: string, toTeam: string, from: number, to: number, swapped: boolean, relics: boolean }
+export interface NodeChange {
+  node: number
+  fromTeam: string
+  toTeam: string
+  from: number
+  to: number
+  swapped: boolean
+  relics: boolean
+}
 
 /**
  * Review PV-2: a roster's node changes against the baseline roster. `fromSettings[n]` = the setting the BASELINE's team played on node
  * n when the baseline was ranked (step 1), not the live chosen table: a setting switched later (step 2's re-check on the optimized
  * build) is then a change and carries the node's bar, as a team change does.
  */
-export function nodeChanges(o: { fromTeams: string[], toTeams: string[], fromSettings: string[], toSettings: string[], from: number[], to: number[], relics: boolean[] }): NodeChange[] {
+export function nodeChanges(o: {
+  fromTeams: string[]
+  toTeams: string[]
+  fromSettings: string[]
+  toSettings: string[]
+  from: number[]
+  to: number[]
+  relics: boolean[]
+}): NodeChange[] {
   return o.toTeams.map((t, n) => ({
-    node: n + 1, fromTeam: o.fromTeams[n], toTeam: t, from: o.from[n], to: o.to[n],
-    swapped: o.fromTeams[n] !== t || o.fromSettings[n] !== o.toSettings[n], relics: o.relics[n],
+    node: n + 1,
+    fromTeam: o.fromTeams[n],
+    toTeam: t,
+    from: o.from[n],
+    to: o.to[n],
+    swapped: o.fromTeams[n] !== t || o.fromSettings[n] !== o.toSettings[n],
+    relics: o.relics[n],
   }))
 }
 
@@ -805,7 +983,11 @@ export function verdict(mode: Mode, nodes: NodeChange[]): Verdict {
   if (!swapped.length) {
     const recommend = gain > 1e-9
     return {
-      recommend, gain, bar: 0, validated: true, rule: 'noise',
+      recommend,
+      gain,
+      bar: 0,
+      validated: true,
+      rule: 'noise',
       text: `${recommend ? 'RECOMMEND' : 'no gain (no recommendation)'}: gain ${fmt(gain)}${moc ? '' : ' of the changed nodes'}; relic moves inside unchanged teams, judged by the benefit check's noise rule, no level-bias bar`,
     }
   }
@@ -821,7 +1003,11 @@ export function verdict(mode: Mode, nodes: NodeChange[]): Verdict {
   const recommend = gain > bar + 1e-9
   const where = `${swapped.length} node(s) swapped: ${swapped.map(n => `n${n.node} ${n.fromTeam === n.toTeam ? `${n.toTeam} (setting)` : `${n.fromTeam}->${n.toTeam}`}`).join(', ')}${swapped.length > 1 ? ', bars in quadrature' : ''}`
   return {
-    recommend, gain, bar, validated, rule: 'bar',
+    recommend,
+    gain,
+    bar,
+    validated,
+    rule: 'bar',
     text: `${recommend ? 'RECOMMEND' : 'within error bars (no recommendation)'}: gain ${fmt(gain)}${moc ? '' : ' of the changed nodes'} vs bar ${fmt(bar)} (${where})${validated ? '' : ' [unvalidated bar]'}`,
   }
 }
@@ -832,11 +1018,20 @@ export function verdict(mode: Mode, nodes: NodeChange[]): Verdict {
  * per-node floor of 0 cycles. `teams[i]` played node i.
  */
 export function rosterRange(mode: Mode, teams: string[], perNode: number[]): [number, number] {
-  let centre = 0, floor = 0
+  let centre = 0,
+    floor = 0
   const halves: number[] = []
   teams.forEach((t, i) => {
-    const b = errorBar(mode, t, i + 1), v = perNode[i]
-    if (b.unit === 'cycles') { centre += v + (b.lo + b.hi) / 2; halves.push((b.hi - b.lo) / 2); floor += Math.max(0, v + b.lo) } else { centre += v * (1 + (b.lo + b.hi) / 2); halves.push(v * (b.hi - b.lo) / 2) }
+    const b = errorBar(mode, t, i + 1),
+      v = perNode[i]
+    if (b.unit === 'cycles') {
+      centre += v + (b.lo + b.hi) / 2
+      halves.push((b.hi - b.lo) / 2)
+      floor += Math.max(0, v + b.lo)
+    } else {
+      centre += v * (1 + (b.lo + b.hi) / 2)
+      halves.push((v * (b.hi - b.lo)) / 2)
+    }
   })
   const h = quadrature(halves)
   if (mode !== 'moc') return [centre - h, centre + h]
@@ -855,15 +1050,19 @@ export function mergeBuilds(
   optimized: Record<string, Record<string, string>>,
   original: Record<string, Record<string, string>>,
   fallback: (member: string, slot: string, taken: Set<string>) => string | undefined,
-): { build: Record<string, Record<string, string>>, lost: Array<{ member: string, slot: string, wanted: string, got: string }> } {
+): { build: Record<string, Record<string, string>>; lost: Array<{ member: string; slot: string; wanted: string; got: string }> } {
   const taken = new Set<string>()
   const build: Record<string, Record<string, string>> = {}
-  const lost: Array<{ member: string, slot: string, wanted: string, got: string }> = []
+  const lost: Array<{ member: string; slot: string; wanted: string; got: string }> = []
   // Original relics of members visited later are reserved only after the optimized picks: first pass takes optimized
   // picks in priority order, second pass fills the rest.
   for (const m of order) {
     build[m] = {}
-    for (const [slot, uid] of Object.entries(optimized[m])) if (!taken.has(uid)) { build[m][slot] = uid; taken.add(uid) }
+    for (const [slot, uid] of Object.entries(optimized[m]))
+      if (!taken.has(uid)) {
+        build[m][slot] = uid
+        taken.add(uid)
+      }
   }
   for (const m of order) {
     for (const [slot, uid] of Object.entries(optimized[m])) {
