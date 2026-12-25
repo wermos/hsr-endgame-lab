@@ -6,22 +6,19 @@
  *
  *   - a move group = the changes from the account's build to the recommended one that must be undone together (undoing a
  *     change puts the account's relic back; if another member now wears that relic, that member's change joins the group);
- *   - its gain = roster value of the recommended build minus the same build with the group undone, measured at several enemy
- *     Max HP scales (sim.ts `hpScale`, default 0.96 / 0.98 / 1 / 1.02 / 1.04): small HP changes move kills a little in time,
- *     so a timing step scatters across the scales while a real effect stands out of that scatter;
- *   - kept only if the gain passes the noise rule [D, user 2026-12-06: a statistical test, the same as the relic-value engine,
- *     value-rules.ts `significantGain`]: each scale is a paired sample, and mean(gain) > k x SE(gain) (k = 2 by default,
- *     `--noise-k`), and its mean is at least `minRel` of the account build's value. (Until 2026-12-06 it had to be positive at
- *     EVERY scale, which dropped a real +30% move for one tiny negative scale: The Herta's Head in MoC 1036 n3, +21,985 /
- *     +12,875 / +13,067 / -5.6 / +10,085);
+ *   - its gain = the change in the roster's expected banked result after k attempts (attempts.ts) between the recommended build
+ *     and the same build with the group undone, on the same seeded attempts (crits, targets and allies' crowd control drawn: the
+ *     timing scatter a lucky kill step rides on), with a paired bootstrap SE;
+ *   - kept only if the gain passes the one decision rule (maintenance plan 2.1, attempts.ts `decide`): mean > k x SE (`--noise-k`,
+ *     the noise rule of 2026-12-06) and at least `minRel` of the account build's expected banked total;
  *   - otherwise the weakest failing group is undone and every group is measured again (gains interact), until all pass.
  *
  * Leave-one-out keeps pieces that only work together (two pieces of a 2-piece set: undoing either loses the set).
- * Since 2026-12-25 (user, option B) Starward judges by attempts instead of HP scales (`gateByAttempts`); `--gate-by scales` keeps
- * the scales. Pure logic; the caller supplies `value` (starward.ts runs the sims).
+ * By attempts since 2026-12-25 (user, option B); the HP-scale judge (`gateMoves`) was retired on 2026-12-26 (plan 2.1). Pure logic;
+ * the caller supplies the values (starward.ts runs the sims). `DEFAULT_SCALES` stays for the value engine's EV screen.
  */
 import type { Build, Change } from './search'
-import { DEFAULT_NOISE_K, significantGain } from './value-rules.ts'
+import { DEFAULT_NOISE_K } from './value-rules.ts'
 import { expectedBanked, lowerIsBetter, pairedBankedGain, type AttemptMode } from './attempts.ts'
 
 export const DEFAULT_SCALES = [0.96, 0.98, 1, 1.02, 1.04] as const
@@ -112,38 +109,6 @@ export async function gateBy(orig: Build, rec: Build, judge: GroupJudge, evaluat
     dropped.push(worst)
     cur = undo(cur, worst.changes)
   }
-}
-
-/**
- * `value(builds)` -> per build, the roster value at each scale (higher is better; MoC passes minus the cost).
- * `scales` is only used for its length here (the caller's `value` knows what each index means).
- */
-export async function gateMoves(
-  orig: Build,
-  rec: Build,
-  value: (builds: Build[]) => Promise<number[][]>,
-  o: { scales?: readonly number[]; minRel?: number; noiseK?: number } = {},
-): Promise<GateResult> {
-  const minRel = o.minRel ?? DEFAULT_MIN_REL
-  const k = o.noiseK ?? DEFAULT_NOISE_K
-  const nScales = (o.scales ?? DEFAULT_SCALES).length
-  const [base] = await value([orig])
-  if (base.length !== nScales) throw new Error(`value() returned ${base.length} scales, expected ${nScales}`)
-  return gateBy(
-    orig,
-    rec,
-    async (cur, undone, groups) => {
-      const vals = await value([cur, ...undone])
-      const checks: GroupCheck[] = groups.map((g, i) => {
-        const gains = vals[0].map((v, s) => v - vals[i + 1][s])
-        const rel = gains.map((x, s) => x / Math.max(1e-12, Math.abs(base[s])))
-        const mean = rel.reduce((t, x) => t + x, 0) / rel.length
-        return { changes: g, gains, rel, mean, pass: significantGain(gains, k) && mean >= minRel }
-      })
-      return { checks, evaluated: vals.length }
-    },
-    1,
-  )
 }
 
 /**

@@ -163,6 +163,40 @@ export function smoothValue(s: SeedOutcome, mode: AttemptMode): number | undefin
   return v !== undefined && Number.isFinite(v) ? v : undefined
 }
 
+/**
+ * The one decision rule (maintenance plan 2.1, user 2026-12-26: "one rule makes sense"): `b` replaces `a` when its paired best-of-k gain
+ * on the same seeds is > noiseK x SE and >= minRel of `a`'s expected banked result. EV at x1 only screens; this decides the setting
+ * check, the chance search, the final pass and the benefit check alike.
+ */
+export interface Decision extends BankedGain {
+  /** The gain relative to |a's expected banked result|. */
+  rel: number
+  worth: boolean
+}
+
+export function decide(
+  a: ReadonlyArray<readonly number[]>,
+  b: ReadonlyArray<readonly number[]>,
+  k: number,
+  mode: AttemptMode,
+  noiseK: number,
+  minRel: number,
+): Decision {
+  const g = pairedBankedGain(a, b, k, mode)
+  const rel = g.mean / Math.max(1e-12, Math.abs(g.base))
+  return { ...g, rel, worth: g.mean > noiseK * g.se && rel >= minRel }
+}
+
+/**
+ * The rule at an interim look of a group-sequential check (early stopping, user 2026-12-14; z = value-rules.ts LOOK_Z): 'fail' when the
+ * gain cannot plausibly be positive (mean + z x SE <= 0), 'pass' when it is clear at z and above the floor, else undefined (look again).
+ */
+export function interimDecision(d: Decision, z: number, minRel: number): 'pass' | 'fail' | undefined {
+  if (d.mean + z * d.se <= 0) return 'fail'
+  if (d.mean > z * d.se && d.rel >= minRel) return 'pass'
+  return undefined
+}
+
 export interface AttemptVerdict extends BankedGain {
   /** mean > noiseK x SE and mean >= minGain (the 1% floor in the mode's unit). */
   worth: boolean

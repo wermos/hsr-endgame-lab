@@ -2,8 +2,8 @@
  * The judge: NouSR's `runTeam` on scenarios held in memory, with members' relics replaced (no scenario file is written).
  * Runs in worker threads, one Fribbels kernel per worker; one task = one team build at one enemy count.
  * Only public functions of NouSR's run API are used (loadScenarioFile, buildBattleSetup + Battle = runTeam), plus its death-risk
- * recorder and replay for the down-risk column (downrisk.ts), and its Monte Carlo option (`BattleSetup.random`) for the setting check
- * by chance (value-rules.ts `chanceToBeat`).
+ * recorder and replay for the down-risk column (downrisk.ts), and its Monte Carlo option (`BattleSetup.random`) for the seeded
+ * attempts the decisions are priced by (attempts.ts).
  */
 import { readFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'

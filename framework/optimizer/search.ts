@@ -33,6 +33,8 @@ export interface Evaluation {
   error?: string
   /** Per part, the stage run's clear as NouSR reports it (objective.ts `ClearInfo`; for the prune rule's cycle test). */
   stages?: Array<ClearInfo | undefined>
+  /** Node x seed attempt values (attempts.ts), for a `beats` rule. */
+  values?: number[][]
 }
 
 /** A set-changing move: 4-piece relic set, 2+2 relic sets, or a 2-piece planar set. */
@@ -69,16 +71,17 @@ export interface SearchInput {
   /** Only try a slot candidate whose proxy beats the current piece's (default true). */
   requireProxyGain?: boolean
   setPlans?: Record<string, SetPlan[]>
-  /**
-   * Scores builds; must return one evaluation per build, in order. `bar` (a candidate step's): a build is taken only with a score
-   * above it, and the bar only rises within a search, so an evaluator may stop early on a build it can show stays at or below it and
-   * return any score <= bar for it (the chance search's early stop, user 2026-12-14). Undefined: score every build in full.
-   */
-  evaluate: (builds: Build[], bar?: number) => Promise<Evaluation[]>
+  /** Scores builds; must return one evaluation per build, in order. */
+  evaluate: (builds: Build[]) => Promise<Evaluation[]>
   /** Most builds to evaluate, the start included. */
   maxEvaluations: number
   /** Accept a move only when its gain is above this (relative, default 0). */
   minGain?: number
+  /**
+   * When set, a candidate qualifies when it beats the current build by this rule instead of by score x (1 + minGain) (the chance
+   * search: attempts.ts `decide` on the evaluations' `values`, maintenance plan 2.1); among those that qualify the highest score wins.
+   */
+  beats?: (cand: Evaluation, cur: Evaluation) => boolean
   /**
    * A hard constraint checked before a candidate is evaluated (no sim spent on it): false = never try this build.
    * Used for "no character's SPD may drop" (optimize.ts --spd-floor).
@@ -214,7 +217,7 @@ export async function search(input: SearchInput): Promise<SearchResult> {
   let evaluations = 0
   let outOfBudget = false
   /** Evaluates what is not cached yet, within the budget. Returns undefined for builds the budget did not reach. */
-  async function evalAll(builds: Build[], bar?: number): Promise<(Evaluation | undefined)[]> {
+  async function evalAll(builds: Build[]): Promise<(Evaluation | undefined)[]> {
     const keys = builds.map(buildKey)
     const todo: number[] = []
     const seen = new Set<string>()
@@ -228,10 +231,7 @@ export async function search(input: SearchInput): Promise<SearchResult> {
       todo.push(i)
     }
     if (todo.length) {
-      const res = await input.evaluate(
-        todo.map(i => builds[i]),
-        bar,
-      )
+      const res = await input.evaluate(todo.map(i => builds[i]))
       if (res.length !== todo.length) throw new Error(`evaluate returned ${res.length} results for ${todo.length} builds`)
       todo.forEach((i, j) => cache.set(keys[i], res[j]))
       evaluations += todo.length
@@ -357,15 +357,15 @@ export async function search(input: SearchInput): Promise<SearchResult> {
         const all = coord === 'sets' ? setCandidates(member) : slotCandidates(member, coord)
         const cands = input.accept ? all.filter(c => input.accept!(c.build)) : all
         if (!cands.length) continue
-        // The bar a candidate must beat (below): curEval only rises, so a build scored below one bar stays below every later one.
-        const res = await evalAll(
-          cands.map(c => c.build),
-          curEval.score * (1 + minGain),
-        )
+        const res = await evalAll(cands.map(c => c.build))
         let pick = -1
         for (let i = 0; i < cands.length; i++) {
           const e = res[i]
           if (!e || e.error || e.downed > curEval.downed) continue
+          if (input.beats) {
+            if (input.beats(e, curEval) && (pick < 0 || e.score > res[pick]!.score)) pick = i
+            continue
+          }
           const ref = pick < 0 ? curEval.score * (1 + minGain) : res[pick]!.score
           if (e.score > ref) pick = i
         }
@@ -379,7 +379,7 @@ export async function search(input: SearchInput): Promise<SearchResult> {
             changes: c.changes,
             before: curEval,
             after,
-            gain: after.score / curEval.score - 1,
+            gain: input.beats ? (after.score - curEval.score) / Math.abs(curEval.score) : after.score / curEval.score - 1,
           }
           moves.push(move)
           log(`  + ${member} ${c.description}: ${fmt(curEval.score)} -> ${fmt(after.score)} (${(100 * move.gain).toFixed(2)}%)`)

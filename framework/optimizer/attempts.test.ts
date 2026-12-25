@@ -1,7 +1,16 @@
 // node --test attempts.test.ts   (from framework/optimizer)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { attemptValue, bestOfDistribution, chanceOfTotal, expectedBanked, expectedBestOf, pairedBankedGain } from './attempts.ts'
+import {
+  attemptValue,
+  bestOfDistribution,
+  chanceOfTotal,
+  decide,
+  expectedBanked,
+  expectedBestOf,
+  interimDecision,
+  pairedBankedGain,
+} from './attempts.ts'
 
 const close = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} vs ${b}`)
 
@@ -224,4 +233,21 @@ test('pairedBankedGain (one sort per node) equals the sort-every-resample bootst
       `case ${c}: ${fast.mean}/${fast.se} vs ${slow.mean}/${slow.se}`,
     )
   }
+})
+
+test('decide: the one rule (gain > k SE and >= the floor of the base); interimDecision stops a clear loser or a clear winner', () => {
+  // PF points: b is a + 150 on every seed (SE 0): a 1% floor on a base of ~10,200 passes, a 2% floor does not.
+  const a = [Array.from({ length: 40 }, (_, i) => 10_000 + 37 * ((i * 7) % 11))]
+  const b = [a[0].map(x => x + 150)]
+  const d = decide(a, b, 3, 'pf', 2, 0.01)
+  assert.ok(d.se < 1e-9)
+  assert.ok(d.worth && Math.abs(d.mean - 150) < 1e-9 && d.rel > 0.014)
+  assert.equal(decide(a, b, 3, 'pf', 2, 0.02).worth, false)
+  assert.equal(interimDecision(d, 3, 0.01), 'pass')
+  assert.equal(interimDecision(decide(b, a, 3, 'pf', 2, 0.01), 3, 0.01), 'fail')
+  // MoC: the same values both ways is no gain, and not a clear fail either when there is noise around 0.
+  const m = [Array.from({ length: 60 }, (_, i) => (i % 3 === 0 ? 30 : 2))]
+  const same = decide(m, m, 3, 'moc', 2, 0.01)
+  assert.equal(same.worth, false)
+  assert.equal(interimDecision(same, 3, 0.01), 'fail') // mean 0, SE 0: cannot be positive
 })

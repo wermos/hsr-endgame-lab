@@ -63,8 +63,8 @@ export function passes(deltas: number[], base: number[], minRel: number, k = DEF
 
 /**
  * Review PV-1 / PV-7: a node setting other than the default (the scenario's own kit options and base policy, at the pick's stage buff)
- * replaces the default only when it beats THE DEFAULT under the setting check (since 2026-12-10 by chance, `chancePreferred`; the older HP-scale
- * check was removed on 2026-12-26): the question is
+ * replaces the default only when it beats THE DEFAULT under the setting check (since 2026-12-26 the one decision rule, attempts.ts
+ * `decide`; before that by chance, from 2026-12-10): the question is
  * "change how I play?", not "is the pick better than the runner-up?". `preferred` undefined = the check was not run (--no-setting-check:
  * the pick is kept, unchecked). A default that fails to run (a sim error) while the pick runs is replaced.
  */
@@ -78,17 +78,7 @@ export function adoptSetting(o: { pick: number; def: number; preferred?: boolean
   return o.preferred ? { chosen: o.pick, why: 'passed' } : { chosen: o.def, why: 'kept default' }
 }
 
-/**
- * Setting choice by chance (user 2026-12-10, setting-choice-design-2026-12.md: 2b with V2, then "the fair version"). The event A = "one
- * attempt beats the default's result" (MoC: clears in fewer cycles than the default's expected-value clear; PF / AS: >= gate-min more
- * points than the median of the default's seeds) is measured for BOTH plays by Monte Carlo at the stage's own HP (NouSR
- * `BattleSetup.random`: enemy targets, crits, the enemies' targets of allies and their Imprisonment of allies drawn). A pick other than the default replaces it when
- * (1) the Wilson 95% lower bound of P_pick(A) is at least `--min-chance` (default 0.2) and (2) P_pick(A) - P_default(A) is above 0 at
- * its Newcombe 95% lower bound (the default can reach the same result by luck: the pick must be better at it, not only able to).
- * The default stays the reported fallback; with R attempts (`--attempts`, default 3, reported only) P_R = 1 - (1 - p)^R and the
- * expected banked result P_R x pick + (1 - P_R) x default. Pricing stays expected value (decision 2026-12-09).
- */
-export const DEFAULT_MIN_CHANCE = 0.2
+/** Attempts per node (`--attempts`) and seeded runs per check (`--mc-seeds`). */
 export const DEFAULT_ATTEMPTS = 3
 export const DEFAULT_MC_SEEDS = 200
 
@@ -120,20 +110,6 @@ export function wilson(k: number, n: number, z = 1.96): { low: number; high: num
   return { low: Math.max(0, mid - half), high: Math.min(1, mid + half) }
 }
 
-/**
- * The default's result a pick's attempt must beat. MoC: the default's expected-value clear cycle (NouSR count; undefined = the
- * default does not clear, so any clear beats it). PF / AS: the median of the default's own seeded points (NaN = none).
- */
-export type BeatRef = { mode: 'moc'; cycle?: number } | { mode: 'pf' | 'as'; points: number }
-
-/** Whether one attempt beats the default (MoC: clears in fewer cycles; PF / AS: >= (1 + minRel) x the default's points). */
-export function beatsDefault(seed: SeedOutcome, ref: BeatRef, minRel: number): boolean {
-  if (seed.error !== undefined) return false
-  if (ref.mode === 'moc') return seed.cleared && seed.cycle !== undefined && (ref.cycle === undefined || seed.cycle < ref.cycle)
-  if (seed.points === undefined || !Number.isFinite(seed.points)) return false
-  return Number.isNaN(ref.points) ? seed.points > 0 : seed.points >= ref.points * (1 + minRel) && seed.points > ref.points
-}
-
 /** The median of the finite values (NaN when none). */
 export function median(xs: number[]): number {
   const v = xs.filter(Number.isFinite).sort((a, b) => a - b)
@@ -142,36 +118,12 @@ export function median(xs: number[]): number {
   return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2
 }
 
-/** Chance that one attempt beats the default: k of n seeds, p = k / n and its Wilson 95% interval; `errors` = seeds that failed to run. */
-export function chanceToBeat(
-  seeds: SeedOutcome[],
-  ref: BeatRef,
-  minRel: number,
-): { k: number; n: number; p: number; low: number; high: number; errors: number } {
-  const n = seeds.length
-  if (!n) throw new Error('chanceToBeat: no seeds')
-  const k = seeds.filter(s => beatsDefault(s, ref, minRel)).length
-  return { k, n, p: k / n, ...wilson(k, n), errors: seeds.filter(s => s.error !== undefined).length }
-}
-
 /**
- * Newcombe's hybrid score interval (method 10) for p1 - p2 of two independent binomials, from each one's Wilson interval:
- * low = d - sqrt((p1 - l1)^2 + (u2 - p2)^2), high = d + sqrt((u1 - p1)^2 + (p2 - l2)^2), d = p1 - p2.
- */
-export function newcombe(k1: number, n1: number, k2: number, n2: number, z = 1.96): { diff: number; low: number; high: number } {
-  const a = wilson(k1, n1, z),
-    b = wilson(k2, n2, z),
-    p1 = k1 / n1,
-    p2 = k2 / n2
-  return { diff: p1 - p2, low: p1 - p2 - Math.hypot(p1 - a.low, b.high - p2), high: p1 - p2 + Math.hypot(a.high - p1, p2 - b.low) }
-}
-
-/**
- * Early stopping (user 2026-12-14, perf-2026-12.md 6.6: "B", group sequential). The setting check and the chance search look at their
+ * Early stopping (user 2026-12-14, perf-2026-12.md 6.6: "B", group sequential). The setting check and the final pass look at their
  * seeds in four looks (`looksOf`: a quarter of the seeds each); at an interim look a comparison stops once it is clear at
- * LOOK_Z = 3.0 (Haybittle-Peto: the interim bound is strict enough that the last look keeps today's 95% rule unchanged); the last
- * look is today's rule on every seed. Seed i is the same battle however the looks cut the seeds (sim.ts seed parts), so a comparison
- * that reaches the last look gives exactly today's result. `--no-early-stop` plays every seed.
+ * LOOK_Z = 3.0 (Haybittle-Peto: the interim bound is strict enough that the last look keeps the rule unchanged; attempts.ts
+ * `interimDecision`); the last look is the rule on every seed. Seed i is the same battle however the looks cut the seeds (sim.ts seed
+ * parts), so a comparison that reaches the last look gives exactly the full-sample result. `--no-early-stop` plays every seed.
  */
 export const LOOK_Z = 3.0
 
@@ -181,64 +133,11 @@ export function looksOf(seeds: number): number[] {
   return [...new Set([1, 2, 3, 4].map(j => Math.max(1, Math.round((seeds * j) / 4))))]
 }
 
-/**
- * The setting check at an interim look (`chancePreferred`'s rule at `z`): 'pass' when the pick clears both bounds, 'fail' when it
- * cannot (its chance's upper bound below `minChance`, or the difference's upper bound at or below 0), else undefined (look again).
- * Without the default's seeds (they failed to run) only the first bound applies, as in the caller's fallback.
- */
-export function interimVerdict(
-  pick: { k: number; n: number },
-  def: { k: number; n: number } | undefined,
-  minChance: number,
-  z = LOOK_Z,
-): 'pass' | 'fail' | undefined {
-  const w = wilson(pick.k, pick.n, z)
-  const d = def ? newcombe(pick.k, pick.n, def.k, def.n, z) : undefined
-  if (w.low >= minChance && (!d || d.low > 0)) return 'pass'
-  if (w.high < minChance || (d && d.high <= 0)) return 'fail'
-  return undefined
-}
-
-/**
- * The chance search at an interim look: true when a build with k beating seeds of n cannot reach the search's bar (its score k + 1
- * must exceed `bar`) even if its remaining `total - n` seeds beat at its chance's upper bound at `z`. Its score so far, k + 1, is then
- * at most `bar`, so the search never takes it.
- */
-export function cannotReach(k: number, n: number, total: number, bar: number, z = LOOK_Z): boolean {
-  if (!(n < total)) return false
-  return k + (total - n) * wilson(k, n, z).high + 1 <= bar
-}
-
-/**
- * The fair verdict (user 2026-12-10): preferred when the pick's chance of A has its lower bound at `minChance` or above AND beats the
- * default's chance of the same event (Newcombe lower bound > 0). The caller then applies `adoptSetting`.
- */
-export function chancePreferred(
-  pick: { k: number; n: number; low: number },
-  def: { k: number; n: number },
-  minChance: number,
-): { preferred: boolean; diff: { diff: number; low: number; high: number } } {
-  const diff = newcombe(pick.k, pick.n, def.k, def.n)
-  return { preferred: pick.low >= minChance && diff.low > 0, diff }
-}
-
-/** P_R = 1 - (1 - p)^R: the chance that at least one of R attempts beats the default. */
+/** P_R = 1 - (1 - p)^R: the chance that at least one of R attempts succeeds. */
 export function withAttempts(p: number, attempts: number): number {
   if (!(p >= 0 && p <= 1) || !(Number.isInteger(attempts) && attempts >= 1))
     throw new Error(`withAttempts: p in [0, 1] and a whole number of attempts >= 1; got ${p} / ${attempts}`)
   return 1 - (1 - p) ** attempts
-}
-
-/**
- * Expected banked result after R attempts: P_R x (the mean result of the attempts that beat the default) + (1 - P_R) x the default's
- * (an approximation: the first beating attempt is banked, not the best of several). MoC in game cycles, PF / AS in points.
- */
-export function expectedBanked(seeds: SeedOutcome[], ref: BeatRef, minRel: number, attempts: number, defaultValue: number): number {
-  const wins = seeds.filter(s => beatsDefault(s, ref, minRel))
-  const pR = withAttempts(wins.length / seeds.length, attempts)
-  if (!wins.length) return defaultValue
-  const win = wins.reduce((t, s) => t + (ref.mode === 'moc' ? s.cycle! - 1 : s.points!), 0) / wins.length
-  return pR * win + (1 - pR) * defaultValue
 }
 
 /** MoC: P(clear by game cycle k) per attempt, k = 0 .. the last cycle any seed cleared in (cumulative). */
@@ -283,18 +182,12 @@ export function chanceSearchApplies(mode: string, pick: ClearOf | undefined, def
 }
 
 /**
- * The chance search's score of one build: k seeds of n beat the default's result, but only if the build's own EV run keeps the
- * start's clear (cleared, in no more cycles); otherwise 0, so the search never trades the EV result for luck. k + 1 keeps a
- * relative gain finite when the start beats no seed.
+ * The chance search's screen (EV screens; maintenance plan 2.1): a build is priced by attempts only while its own EV run still clears in
+ * at most the start build's cycles, so no move that loses the EV clear is taken.
  */
-/**
- * The chance search's score of one build: k (search seeds that beat the default's result) + 1 while the build's EV run still clears
- * in at most the start build's cycles, else 0, so no move that loses the EV clear is taken and a build with k = 0 still beats one
- * that lost the clear.
- */
-export function chanceScore(k: number, ev: ClearOf | undefined, start: ClearOf): number {
-  if (!ev?.cleared || ev.cycle === undefined || !start.cleared || start.cycle === undefined) return 0
-  return ev.cycle <= start.cycle ? k + 1 : 0
+export function keepsClear(ev: ClearOf | undefined, start: ClearOf): boolean {
+  if (!ev?.cleared || ev.cycle === undefined || !start.cleared || start.cycle === undefined) return false
+  return ev.cycle <= start.cycle
 }
 
 /** Units that count: an insignificant gain is 0 (a loss keeps its value). */

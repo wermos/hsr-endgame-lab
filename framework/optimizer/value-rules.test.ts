@@ -13,19 +13,14 @@ import {
   gainPasses,
   parseBankedResult,
 } from './value-rules.ts'
-import { cannotReach, interimVerdict, LOOK_Z, looksOf } from './value-rules.ts'
+import { LOOK_Z, looksOf } from './value-rules.ts'
 import {
   adoptSetting,
-  beatsDefault,
   bestPerMode,
-  chancePreferred,
-  chanceScore,
+  keepsClear,
   chanceSearchApplies,
-  newcombe,
-  chanceToBeat,
   clearByCycle,
   clearShare,
-  expectedBanked,
   median,
   wilson,
   withAttempts,
@@ -388,55 +383,11 @@ test('wilson: the 95% interval of the Node 1 measurement (17 of 200 = 8.5%: 5.4-
   assert.throws(() => wilson(1.5, 4), /0 <= k <= n/)
 })
 
-test("beatsDefault: MoC fewer cycles than the default's EV clear (any clear when it does not clear); PF / AS >= gate-min more points", () => {
-  const moc = { mode: 'moc' as const, cycle: 2 }
-  assert.equal(beatsDefault({ cleared: true, cycle: 1, downed: 0 }, moc, 0.01), true)
-  assert.equal(beatsDefault({ cleared: true, cycle: 2, downed: 0 }, moc, 0.01), false) // the same cycle is no gain
-  assert.equal(beatsDefault({ cleared: false, downed: 0 }, moc, 0.01), false)
-  assert.equal(beatsDefault({ cleared: true, cycle: 1, downed: 0, error: 'x' }, moc, 0.01), false)
-  assert.equal(beatsDefault({ cleared: true, cycle: 9, downed: 0 }, { mode: 'moc' }, 0.01), true)
-  const pf = { mode: 'pf' as const, points: 30000 }
-  assert.equal(beatsDefault({ cleared: true, points: 30300, downed: 0 }, pf, 0.01), true)
-  assert.equal(beatsDefault({ cleared: true, points: 30299, downed: 0 }, pf, 0.01), false)
-  assert.equal(beatsDefault({ cleared: false, points: 31000, downed: 0 }, { mode: 'as', points: NaN }, 0.01), true)
-  assert.equal(beatsDefault({ cleared: false, downed: 0 }, pf, 0.01), false)
-})
-
-test('chanceToBeat and chancePreferred: P46-like 17 / 200 fails p_min 0.2, 160 / 200 passes; errors counted, never a win', () => {
-  const ref = { mode: 'moc' as const, cycle: 2 }
-  const none = { k: 0, n: 200 }
-  const low = chanceToBeat(seedsOf([...Array(17).fill(1), ...Array(183).fill(undefined)]), ref, 0.01)
-  assert.deepEqual([low.k, low.n, low.p], [17, 200, 0.085])
-  assert.equal(chancePreferred(low, none, 0.2).preferred, false)
-  assert.equal(chancePreferred(low, none, 0.05).preferred, true)
-  const high = chanceToBeat(seedsOf([...Array(160).fill(1), ...Array(40).fill(2)]), ref, 0.01)
-  assert.equal(high.k, 160)
-  assert.equal(chancePreferred(high, none, 0.2).preferred, true)
-  const err = chanceToBeat(
-    [
-      { cleared: true, cycle: 1, downed: 0, error: 'boom' },
-      { cleared: true, cycle: 1, downed: 0 },
-    ],
-    ref,
-    0.01,
-  )
-  assert.deepEqual([err.k, err.errors], [1, 1])
-  assert.throws(() => chanceToBeat([], ref, 0.01), /no seeds/)
-})
-
-test('withAttempts and expectedBanked: P_3 at p = 0.8 is 99.2%; 0 cycles won, 1 cycle fallback', () => {
+test('withAttempts: P_3 at p = 0.8 is 99.2%', () => {
   assert.ok(Math.abs(withAttempts(0.8, 3) - 0.992) < 1e-12)
   assert.equal(withAttempts(0, 3), 0)
   assert.throws(() => withAttempts(1.2, 3), /p in \[0, 1\]/)
   assert.throws(() => withAttempts(0.5, 0), /attempts/)
-  // 160 of 200 clear in NouSR cycle 1 (0 Cycles Used), the rest in cycle 2; default 1 Cycle Used: 0.992 x 0 + 0.008 x 1.
-  const seeds = seedsOf([...Array(160).fill(1), ...Array(40).fill(2)])
-  assert.ok(Math.abs(expectedBanked(seeds, { mode: 'moc', cycle: 2 }, 0.01, 3, 1) - 0.008) < 1e-12)
-  // Nothing beats the default: the default's.
-  assert.equal(expectedBanked(seedsOf([2, 3]), { mode: 'moc', cycle: 2 }, 0.01, 3, 1), 1)
-  // PF: wins average 33,000 points, p = 0.5, R = 1: 0.5 x 33,000 + 0.5 x 30,000.
-  const pfSeeds = [32000, 34000, 29000, 30000].map(points => ({ cleared: true, points, downed: 0 }))
-  assert.equal(expectedBanked(pfSeeds, { mode: 'pf', points: 30000 }, 0.01, 1, 30000), 31500)
 })
 
 test('clearByCycle: cumulative per game cycle; median of finite values', () => {
@@ -463,35 +414,6 @@ test('clearShare: cleared seeds of those that ran, with the Wilson interval; fai
   assert.equal(clearShare([]), undefined)
 })
 
-test('the fair verdict: the pick must beat the default on the same event (Elation n1 0b: 63 / 200 vs the default 65 / 200 -> kept)', () => {
-  const pick = { k: 63, n: 200, ...wilson(63, 200) }
-  // The default itself beats its own EV result by luck as often: no preference although the pick alone passes p_min.
-  assert.equal(pick.low >= 0.2, true)
-  assert.equal(chancePreferred(pick, { k: 65, n: 200 }, 0.2).preferred, false)
-  // Archer n1 on its own relics: 63 / 200 vs the default's 3 / 200 -> passes.
-  const r = chancePreferred(pick, { k: 3, n: 200 }, 0.2)
-  assert.equal(r.preferred, true)
-  assert.ok(Math.abs(r.diff.diff - 0.3) < 1e-12)
-  // Ahead on the point estimate only: 70 / 200 vs 60 / 200 is +5%, 95% about -4% to +14%: not significant, kept.
-  const ahead = chancePreferred({ k: 70, n: 200, ...wilson(70, 200) }, { k: 60, n: 200 }, 0.2)
-  assert.ok(ahead.diff.diff > 0 && ahead.diff.low < 0)
-  assert.equal(ahead.preferred, false)
-  // Better than the default but below p_min: kept (both conditions).
-  const small = { k: 30, n: 200, ...wilson(30, 200) }
-  assert.equal(chancePreferred(small, { k: 0, n: 200 }, 0.2).preferred, false)
-})
-
-test('newcombe: worked values (Newcombe 1998, example: 56/70 vs 48/80 -> 0.2000, 95% 0.0524 to 0.3339)', () => {
-  const r = newcombe(56, 70, 48, 80)
-  assert.ok(Math.abs(r.diff - 0.2) < 1e-12)
-  assert.ok(Math.abs(r.low - 0.0524) < 5e-4, String(r.low))
-  assert.ok(Math.abs(r.high - 0.3339) < 5e-4, String(r.high))
-  // Equal counts: the interval straddles 0 symmetrically.
-  const e = newcombe(10, 50, 10, 50)
-  assert.equal(e.diff, 0)
-  assert.ok(Math.abs(e.low + e.high) < 1e-12 && e.low < 0)
-})
-
 test('chance search (user 2026-12-10): MoC only, where the pick EV-clears in fewer cycles than the default or the default does not clear', () => {
   assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 1 }, { cleared: true, cycle: 2 }), true) // Node 1: 0 vs 1 Cycles Used
   assert.equal(chanceSearchApplies('moc', { cleared: true, cycle: 1 }, { cleared: false }), true) // the default does not clear
@@ -506,17 +428,16 @@ test('chance search (user 2026-12-10): MoC only, where the pick EV-clears in few
   assert.equal(chanceSearchApplies('as', { cleared: true, cycle: 1 }, { cleared: false }), false)
 })
 
-test('chance score: seeds + 1 while the EV clear holds, 0 once it is lost', () => {
+test('keepsClear: the chance search screen holds while the EV clear holds (no more cycles), not once it is lost', () => {
   const start = { cleared: true, cycle: 1 }
-  assert.equal(chanceScore(29, { cleared: true, cycle: 1 }, start), 30)
-  assert.equal(chanceScore(0, { cleared: true, cycle: 1 }, start), 1) // k 0 still beats a lost clear
-  assert.equal(chanceScore(40, { cleared: true, cycle: 0 }, start), 41) // a faster EV clear counts too
-  assert.equal(chanceScore(40, { cleared: true, cycle: 2 }, start), 0) // one cycle more: lost
-  assert.equal(chanceScore(40, { cleared: false, cycle: 1 }, start), 0)
-  assert.equal(chanceScore(40, { cleared: true }, start), 0)
-  assert.equal(chanceScore(40, undefined, start), 0)
-  assert.equal(chanceScore(40, { cleared: true, cycle: 1 }, { cleared: false, cycle: 1 }), 0)
-  assert.equal(chanceScore(40, { cleared: true, cycle: 1 }, { cleared: true }), 0)
+  assert.equal(keepsClear({ cleared: true, cycle: 1 }, start), true)
+  assert.equal(keepsClear({ cleared: true, cycle: 0 }, start), true) // a faster EV clear counts too
+  assert.equal(keepsClear({ cleared: true, cycle: 2 }, start), false) // one cycle more: lost
+  assert.equal(keepsClear({ cleared: false, cycle: 1 }, start), false)
+  assert.equal(keepsClear({ cleared: true }, start), false)
+  assert.equal(keepsClear(undefined, start), false)
+  assert.equal(keepsClear({ cleared: true, cycle: 1 }, { cleared: false, cycle: 1 }), false)
+  assert.equal(keepsClear({ cleared: true, cycle: 1 }, { cleared: true }), false)
 })
 
 // ---- chance-priced banked MoC nodes (user 2026-12-12; chance-banked-design-2026-12.md)
@@ -679,7 +600,7 @@ test('levelling gain with a chance-priced best placement: per seed against the a
   assert.equal(g2.worth, true)
 })
 
-test("early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones, the last look is today's rule", () => {
+test('early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones', () => {
   assert.equal(LOOK_Z, 3)
   assert.deepEqual(looksOf(200), [50, 100, 150, 200])
   assert.deepEqual(looksOf(100), [25, 50, 75, 100])
@@ -687,59 +608,4 @@ test("early stopping (user 2026-12-14): four looks, z = 3.0 at the interim ones,
   assert.deepEqual(looksOf(3), [1, 2, 3])
   assert.deepEqual(looksOf(1), [1])
   assert.throws(() => looksOf(0))
-  // newcombe at another z: wider at 3 than at 1.96 (45/50 vs 22/50: low 0.1796 at z = 3).
-  assert.ok(Math.abs(newcombe(45, 50, 22, 50, 3).low - 0.1796) < 1e-4)
-  assert.ok(newcombe(45, 50, 22, 50, 3).low < newcombe(45, 50, 22, 50).low)
-  // A clear pass at 50 seeds: 90% vs 44% (Wilson low 0.707 at z = 3, difference low 0.180 > 0).
-  assert.equal(interimVerdict({ k: 45, n: 50 }, { k: 22, n: 50 }, 0.2), 'pass')
-  assert.equal(interimVerdict({ k: 35, n: 100 }, { k: 8, n: 100 }, 0.2), 'pass')
-  // Not yet clear: 4% vs 6% (Wilson high 0.214 >= 0.2 at z = 3), 34% vs 10% (Wilson low 0.178 < 0.2), 30% vs 4% (low 0.149).
-  assert.equal(interimVerdict({ k: 2, n: 50 }, { k: 3, n: 50 }, 0.2), undefined)
-  assert.equal(interimVerdict({ k: 17, n: 50 }, { k: 5, n: 50 }, 0.2), undefined)
-  assert.equal(interimVerdict({ k: 15, n: 50 }, { k: 2, n: 50 }, 0.2), undefined)
-  // A clear fail: the pick's upper bound under the bar (1/100: high 0.0835), or the difference's upper bound <= 0 (5/100 vs 60/100).
-  assert.equal(interimVerdict({ k: 1, n: 100 }, { k: 3, n: 100 }, 0.2), 'fail')
-  assert.equal(interimVerdict({ k: 40, n: 100 }, { k: 90, n: 100 }, 0.2), 'fail')
-  assert.equal(interimVerdict({ k: 40, n: 100 }, { k: 90, n: 100 }, 0.2, 1.96), 'fail')
-  // The bar exactly at the Wilson bound passes (>=), as chancePreferred does; without the default's seeds only the first bound counts.
-  assert.equal(interimVerdict({ k: 30, n: 50 }, undefined, 0.2), 'pass')
-  assert.equal(interimVerdict({ k: 30, n: 50 }, undefined, wilson(30, 50, 3).low), 'pass') // exactly at the bar
-  assert.equal(interimVerdict({ k: 12, n: 50 }, undefined, 0.2), undefined)
-  assert.equal(interimVerdict({ k: 1, n: 100 }, undefined, 0.2), 'fail')
-  // At z = 1.96 the interim rule is chancePreferred's own (stricter z: never a pass chancePreferred would not give).
-  for (const [k, n, kd, nd] of [
-    [45, 50, 22, 50],
-    [17, 50, 5, 50],
-    [35, 100, 8, 100],
-    [70, 200, 16, 200],
-    [58, 200, 47, 200],
-  ]) {
-    const w = wilson(k, n)
-    assert.equal(
-      interimVerdict({ k, n }, { k: kd, n: nd }, 0.2, 1.96) === 'pass',
-      chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred,
-    )
-    if (interimVerdict({ k, n }, { k: kd, n: nd }, 0.2) === 'pass')
-      assert.ok(chancePreferred({ k, n, low: w.low }, { k: kd, n: nd }, 0.2).preferred)
-  }
-})
-
-test('chance search early stop: a build is dropped only when even its upper-bound chance cannot reach the bar', () => {
-  // 0 of 75 beat, bar 2.5: 0 + 25 x 0.1071 + 1 = 3.68 > 2.5 -> look again; bar 4 -> dropped (3.68 <= 4).
-  assert.equal(cannotReach(0, 75, 100, 2.5), false)
-  assert.equal(cannotReach(0, 75, 100, 4), true)
-  // The score is k + 1: 0 + 2.68 alone is under a bar of 3, but the score 3.68 is not, so it plays on.
-  assert.equal(cannotReach(0, 75, 100, 3), false)
-  // 1 of 25 vs a bar of 11 (projected 25.99): look again; 1 of 25 vs a bar of 27: dropped.
-  assert.equal(cannotReach(1, 25, 100, 11), false)
-  assert.equal(cannotReach(1, 25, 100, 27), true)
-  // The last look never drops (n = total: today's full score decides).
-  assert.equal(cannotReach(0, 100, 100, 50), false)
-  // A dropped build's score so far (k + 1) is at most the bar, so the search (score > bar) never takes it.
-  for (const [k, n, bar] of [
-    [0, 75, 4],
-    [1, 25, 27],
-    [3, 50, 60],
-  ])
-    if (cannotReach(k, n, 100, bar)) assert.ok(k + 1 <= bar)
 })

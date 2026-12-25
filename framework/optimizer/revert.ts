@@ -51,14 +51,19 @@ export function revertOptions(build: Build, original: Build, keys: string[], exc
   return out
 }
 
-/** Greedy revert: each round scores every option in one batch and keeps the best one whose score is >= the current one. */
-export async function revertWhileNotWorse(
+/**
+ * Greedy revert: each round scores every option in one batch and keeps the best one (by `rank`) that is `notWorse` than the current
+ * build (default: a number score >= the current one; the chance search passes the one decision rule, maintenance plan 2.1).
+ */
+export async function revertWhileNotWorse<T = number>(
   start: Build,
   original: Build,
   keys: string[],
   exclude: Set<string>,
-  score: (builds: Build[]) => Promise<number[]>,
-): Promise<{ build: Build; score: number; reverted: Revert[]; evaluations: number }> {
+  score: (builds: Build[]) => Promise<T[]>,
+  notWorse: (opt: T, cur: T) => boolean = (o, c) => (o as number) >= (c as number),
+  rank: (x: T) => number = x => x as number,
+): Promise<{ build: Build; score: T; reverted: Revert[]; evaluations: number }> {
   let build = start
   let [cur] = await score([start])
   let evaluations = 1
@@ -69,7 +74,7 @@ export async function revertWhileNotWorse(
     const s = await score(opts.map(o => o.build))
     evaluations += opts.length
     let best = -1
-    for (let j = 0; j < opts.length; j++) if (s[j] >= cur && (best < 0 || s[j] > s[best])) best = j
+    for (let j = 0; j < opts.length; j++) if (notWorse(s[j], cur) && (best < 0 || rank(s[j]) > rank(s[best]))) best = j
     if (best < 0) break
     build = opts[best].build
     cur = s[best]

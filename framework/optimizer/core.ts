@@ -398,8 +398,8 @@ export interface SearchOpts {
   start: Build
   weights: Record<string, StatVec>
   setPlans: Record<string, SetPlan[]>
-  /** search.ts `SearchInput.evaluate` (`bar`: the chance search's early stop). */
-  evaluate: (builds: Build[], bar?: number) => Promise<import('./search').Evaluation[]>
+  /** search.ts `SearchInput.evaluate`. */
+  evaluate: (builds: Build[]) => Promise<import('./search').Evaluation[]>
   budget: number
   /** Phase B budget (no SPD floor, from phase A's result); 0 = skip. Used only with `spdFloor`. */
   freeBudget: number
@@ -410,8 +410,10 @@ export interface SearchOpts {
   prune?: { original: Build; keep: (cand: Evaluation, ref: Evaluation, b: Build) => boolean }
   perSlot: { sameSet: number; otherSet: number }
   requireProxyGain: boolean
-  /** Accept a move only above this relative gain (search.ts `minGain`; the chance search's noise guard). */
+  /** Accept a move only above this relative gain (search.ts `minGain`). */
   minGain?: number
+  /** search.ts `beats`: the chance search's decision rule. */
+  beats?: (cand: Evaluation, cur: Evaluation) => boolean
   /** Relics the search may not use (banked.ts: a banked MoC node's pieces). None of them may be in `start`. */
   exclude?: Set<string>
   /** Members held as they are (in `start`, never changed; their pieces are never taken): a banked team in a joint search. */
@@ -445,6 +447,7 @@ export async function searchTwoPhase(ctx: Ctx, o: SearchOpts): Promise<TwoPhase>
     evaluate: o.evaluate,
     log: o.log,
     ...(o.minGain !== undefined && { minGain: o.minGain }),
+    ...(o.beats && { beats: o.beats }),
   }
   const floor = o.spdFloor
   const order = spdOrderPairs(ctx, o.keys)
