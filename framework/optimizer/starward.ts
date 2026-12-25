@@ -427,6 +427,14 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   /** Each build's seeds played so far, by base seed, entry and build (seed i is the same battle whichever look plays it). */
   const mcStore = new Map<string, SeedOutcome[] | { error: string }>()
   const mcStats = { runs: 0, ms: 0, seeds: 0 }
+  /** Wall time and seeds played per step (the summary's "time by step" line; 2026-12-25, the third speed pass). */
+  const steps: Array<{ step: string, seconds: number, seeds: number }> = []
+  let stepAt = { step: '', t: performance.now(), seeds: 0 }
+  const step = (name: string) => {
+    const now = performance.now()
+    if (stepAt.step) steps.push({ step: stepAt.step, seconds: (now - stepAt.t) / 1000, seeds: mcStats.seeds - stepAt.seeds })
+    stepAt = { step: name, t: now, seeds: mcStats.seeds }
+  }
   /**
    * The first `n` seeds of `task` for team x node entries on the given builds (sim.ts `SimTask.monteCarlo`), through the pool and the
    * sim cache: only the seeds not yet played run, as one task per build from the next seed on.
@@ -551,7 +559,6 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     }
     return out
   }
-  const chanceCheck = async (pick: Played, def: Played): Promise<Chance> => (await chanceChecks([[pick, def]]))[0]
   const pct = (x: number) => `${(100 * x).toFixed(1)}%`
   /** Only the cycles where the chance rises (cumulative), so a long tail of single seeds stays short. */
   const byCycleText = (xs: Array<{ cycles: number, p: number }> | undefined) => {
@@ -603,6 +610,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     return mode === 'moc' ? `game ${lo}-${hi} cycles` : `game ${Math.round(lo).toLocaleString('en-US')}-${Math.round(hi).toLocaleString('en-US')} pts`
   }
   try {
+    step('(0) settings')
     // (0) Every team on every node under every setting, as it is.
     const all = ctx.entries.map(e => e.idx)
     const baseList = await evaluateTeams(pool, counts, all.map(i => ({ team: i, relics: relicsFor(ctx, ctx.original, i) })), spec.objective)
@@ -632,6 +640,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // only when it passes the setting check by chance (user 2026-12-10, V2): one attempt beats the default's result with a chance whose
     // 95% lower bound is >= --min-chance, from seeded runs at the stage's own HP (independent of the x1 run that made the pick).
     if (pairs.length && flag('no-setting-check')) console.log('\n(0b) Setting check OFF (--no-setting-check): the x1 picks are kept unchecked; not for recommendations')
+    step('(0b) setting check')
     if (pairs.length && !flag('no-setting-check')) {
       const tC = performance.now()
       const own = (i: number): Played => ({ idx: i, build: subBuild(ctx.original, keysOf(ctx, i)), ev: base.get(i) })
@@ -656,6 +665,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // Review PV-2: the settings the step-1 baseline is ranked under (the roster verdicts compare a later setting change with these).
     const baseChosen = chosen.map(p => [...p])
 
+    step('(1) current builds')
     console.log(`\n(1) Current builds, each team on each node (best setting):`)
     printMatrix(teamIds, i => `${fmtEval(spec.objective, base.get(i))}${settingTag(i) ? ` [${settingTag(i)}]` : ''}`, idxOf)
     const baseRank = rank((t, n) => spec.node(base.get(idxOf(t, n))))
@@ -701,6 +711,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // 1b (user 2026-12-10): relics are searched for the x1 pick AND its default, so each play is judged on its own best build.
     const live = [...new Set([...chosen.flat(), ...pairs.flatMap(p => [p.best, p.def])])].sort((a, b) => a - b).filter(i => !base.get(i)!.error)
     const liveKeys = live.flatMap(i => keysOf(ctx, i))
+    step('(2) weights and per-team searches')
     const tW = performance.now()
     const w = await memberWeights(ctx, pool, counts, spec.objective, liveKeys, ctx.original, base)
     console.log(`\n(2) Proxy weights: ${w.probes} probe builds in ${((performance.now() - tW) / 1000).toFixed(0)} s`)
@@ -820,14 +831,21 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         g.searchedOn.push(i)
         groups.set(`${c}|${n}`, g)
       }
-      for (const { c, n, searchedOn } of groups.values()) {
+      // Each team x node's best pairs first, then every check by chance in one batch (each pair is decided on its own seeds, so the
+      // batch gives each the result it gets alone; the looks fill the pool together), then the choices in group order.
+      const plans = [...groups.values()].map(({ c, n, searchedOn }) => {
         const cands = searchedOn.flatMap(i => entryOf[c][n].map(j => ({ i, j, b: buildFor(i, j), ev: judge.teamEval(buildFor(i, j), j) })))
         let best = cands[0]
         for (const x of cands) if (better(x.ev, best.ev)) best = x
         const def = defaultOf(best.j)
         let defPair = cands.find(x => x.j === def)!
         for (const x of cands) if (x.j === def && better(x.ev, defPair.ev)) defPair = x
-        const r = best.j !== def && !flag('no-setting-check') ? await chanceCheck({ idx: best.j, build: best.b, ev: best.ev }, { idx: def, build: defPair.b, ev: defPair.ev }) : undefined
+        return { c, n, searchedOn, cands, best, def, defPair, check: best.j !== def && !flag('no-setting-check') }
+      })
+      const checkedPlans = plans.filter(x => x.check)
+      const checkResults = await chanceChecks(checkedPlans.map(x => [{ idx: x.best.j, build: x.best.b, ev: x.best.ev }, { idx: x.def, build: x.defPair.b, ev: x.defPair.ev }]))
+      for (const { c, n, searchedOn, cands, best, def, defPair, check } of plans) {
+        const r = check ? checkResults[checkedPlans.findIndex(x => x.c === c && x.n === n)] : undefined
         const d = adoptSetting({ pick: best.j, def, ...(r?.chance && { preferred: r.preferred }), ...(r && { pickFails: r.pickFails, defFails: r.defFails }) })
         const fin = d.chosen === best.j ? best : defPair
         const was = chosen[c][n]
@@ -886,6 +904,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       for (const a of perRoster) { if (picks.length >= num('top', 3) + (curBest ? 1 : 0)) break; if (!picks.includes(a)) picks.push(a) }
     }
     const jointFrom = arg('joint-from') ? (JSON.parse(readFileSync(arg('joint-from')!, 'utf8')) as { joint?: Array<{ teams: string[], best: Record<string, Record<string, string>> }> }).joint ?? [] : []
+    step('(3) joint search')
     console.log(`\n(3) Joint re-optimization of ${picks.length} rosters (relics exclusive inside each roster), SPD floor, then phase B without it`)
     const tJ = performance.now()
     const joint = await Promise.all(picks.map(async (a) => {
@@ -946,6 +965,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       if (!(Number.isInteger(perSlotF) && perSlotF >= 1)) throw new Error(`--final-per-slot takes a whole number >= 1, got ${perSlotF}`)
       const looks = earlyStop ? looksOf(gateSeeds) : [gateSeeds]
       const noiseK = num('noise-k', DEFAULT_NOISE_K)
+      step('(4) final pass')
       console.log('')
       console.log(`(4) Final pass by attempts (user 2026-12-25): each slot against its top ${perSlotF} free pieces by proxy and the account's piece; a piece is taken when it raises the roster's expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} by > ${noiseK} x SE over ${gateSeeds} seeds (looks at ${looks.join(' / ')}) and by >= ${(100 * minRel).toFixed(1)}%`)
       for (const j of joint) {
@@ -982,6 +1002,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // (5) Benefit check (robust.ts): each move of each recommended build, undone, judged by attempts (or at enemy Max HP scales).
     const gates = new Map<number, GateResult>()
     if (!flag('no-gate')) {
+      step('(5) benefit check')
       const tG = performance.now()
       const judgeB = gateJudge([...new Set(joint.flatMap(j => j.idxs))])
       try {
@@ -1016,6 +1037,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     const heldItems = joint.flatMap(j => heldOf(j).flatMap(i => [{ idx: i, build: ctx.original }, { idx: i, build: j.r.safe.best }]))
     const heldSeeds = heldItems.length ? await mcOf(heldItems) : []
     let heldAt = 0
+    step('reports')
     const reports: unknown[] = []
     for (const j of joint) {
       const { a, idxs, keys, r, jj, totalsOf } = j
@@ -1117,6 +1139,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
       const slower = j.keys.filter(k => spd(k, j.r.safe.best[k]) < spd(k, ctx.original[k]) - 1e-9)
       if (slower.length) console.log(`      recommended build lowers SPD vs the account for: ${slower.map(k => `${rosterLabel(k)} ${spd(k, ctx.original[k]).toFixed(1)}->${spd(k, j.r.safe.best[k]).toFixed(1)}`).join(', ')}`)
     }
+    step('finalists')
     // Finalists by attempts (user 2026-12-25, option B): each roster's recommended build priced by its expected banked result after
     // --attempts tries (best of k per node, attempts.ts) and, MoC, P(full stars) = the chance the nodes' banked results sum to <= the
     // target, on the benefit check's seeds. A banked node counts its --banked-result (else its EV result) on every seed.
@@ -1176,7 +1199,10 @@ Finalists by attempts (user 2026-12-25): expected banked result after ${attempts
       }
       out.vsCurrent = { current: curTotals, verdicts }
     }
+    step('')
     const wall = (performance.now() - t0) / 1000
+    console.log(`time by step: ${steps.map(x => `${x.step} ${x.seconds.toFixed(0)} s${x.seeds ? ` (${x.seeds.toLocaleString('en-US')} seeds)` : ''}`).join('; ')}`)
+    out.steps = steps
     console.log(`\n${pool.sims} sims, ${wall.toFixed(0)} s wall, ${(pool.sims / pool.busyMs * 1000).toFixed(1)} sims/s on ${pool.size} workers`)
     out.sims = pool.sims
     out.wallSeconds = wall
