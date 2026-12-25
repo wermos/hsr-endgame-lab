@@ -1552,6 +1552,10 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         console.log(
           `  ${j.a.teams.join(' / ')}: ${fr.tried} candidate pieces, ${fr.seeds.toLocaleString('en-US')} seeded attempts asked; ${fr.moves.length ? fr.moves.map(desc).join('; ') : 'no piece clearly better'}`,
         )
+        // Seed use (maintenance plan 2.11): candidates priced at each look, and where each taken piece stood in its slot's list.
+        console.log(
+          `    seed use: candidates priced per look ${looks.map((n, i) => `${n}: ${fr.reached[i]}`).join(', ')}${fr.moves.length ? `; taken pieces' place ${fr.moves.map(m => (m.to === ctx.original[m.key]?.[m.slot] ? 'own' : `#${m.rank}`)).join(', ')} (of top ${perSlotF} by proxy + own)` : ''}`,
+        )
         if (fr.refused.length)
           console.log(
             `    skipped (the sim refused the build): ${fr.refused.map(x => `${rosterLabel(x.key)} ${x.slot} ${x.uid}: ${x.error.slice(0, 140)}`).join('; ')}`,
@@ -1565,6 +1569,7 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
           roster: j.a.teams,
           tried: fr.tried,
           seeds: fr.seeds,
+          reached: looks.map((n, i) => ({ look: n, candidates: fr.reached[i] })),
           refused: fr.refused.map(x => ({ ...x, key: rosterLabel(x.key) })),
           moves: fr.moves.map(m => ({ ...m, key: rosterLabel(m.key) })),
         })

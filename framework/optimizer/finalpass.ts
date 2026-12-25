@@ -44,6 +44,8 @@ export interface FinalMove {
   gain: number
   se: number
   rel: number
+  /** 1-based place of the taken piece in its slot's candidate list (the caller's order, e.g. proxy rank then the account's piece). */
+  rank: number
 }
 
 export interface FinalPassResult {
@@ -55,6 +57,8 @@ export interface FinalPassResult {
   refused: Array<{ key: string; slot: string; uid: string; error: string }>
   /** Candidate x seed battles asked for (cache hits included). */
   seeds: number
+  /** Per look (same order as `looks`): candidates still open, i.e. priced on that look's seeds (maintenance plan 2.11). */
+  reached: number[]
 }
 
 export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
@@ -72,15 +76,19 @@ export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
   let tried = 0,
     seeds = 0
   const refused: FinalPassResult['refused'] = []
+  const reached = o.looks.map(() => 0)
   for (const key of o.keys) {
     for (const slot of SLOTS) {
       const from = cur[key]?.[slot] ?? ''
-      const cands = [...new Set(o.candidates(key, slot, cur))].filter(u => u !== from && !holderOf(cur, u))
-      let open = cands.map(uid => ({ uid, build: assign(cur, key, slot, uid).build })).filter(c => !o.accept || o.accept(c.build))
+      const cands = [...new Set(o.candidates(key, slot, cur))]
+        .map((uid, i) => ({ uid, rank: i + 1 }))
+        .filter(c => c.uid !== from && !holderOf(cur, c.uid))
+      let open = cands.map(c => ({ ...c, build: assign(cur, key, slot, c.uid).build })).filter(c => !o.accept || o.accept(c.build))
       if (!open.length) continue
       tried += open.length
-      let best: { uid: string; build: Build; gain: number; se: number; rel: number } | undefined
-      for (const n of o.looks) {
+      let best: { uid: string; rank: number; build: Build; gain: number; se: number; rel: number } | undefined
+      for (const [li, n] of o.looks.entries()) {
+        reached[li] += open.length
         const vals = await o.values([cur, ...open.map(c => c.build)], n)
         const ref = ok(vals[0], `${key} ${slot}'s current build`)
         seeds += open.length * n
@@ -105,10 +113,10 @@ export async function finalPass(o: FinalPassInput): Promise<FinalPassResult> {
       }
       if (best) {
         cur = best.build
-        moves.push({ key, slot, from, to: best.uid, gain: best.gain, se: best.se, rel: best.rel })
+        moves.push({ key, slot, from, to: best.uid, gain: best.gain, se: best.se, rel: best.rel, rank: best.rank })
         o.log?.(`${key} ${slot} ${from || '-'} -> ${best.uid}: expected banked ${best.gain.toFixed(3)} better (SE ${best.se.toFixed(3)})`)
       }
     }
   }
-  return { build: cur, moves, tried, seeds, refused }
+  return { build: cur, moves, tried, seeds, refused, reached }
 }

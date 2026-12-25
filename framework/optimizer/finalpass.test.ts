@@ -54,6 +54,10 @@ test('finalPass fills an empty slot with the piece that clears most often, takes
     ['bronya.Link Rope:->k', 'sunday.Hands:h1->h2'],
   )
   for (const m of r.moves) assert.ok(m.gain > 2 * m.se)
+  assert.deepEqual(
+    r.moves.map(m => m.rank),
+    [3, 1],
+  ) // 'k' is third in Bronya's list, 'h2' first in Sunday's
 })
 
 test('finalPass: the interim looks stop a clearly worse candidate early', async () => {
@@ -70,6 +74,7 @@ test('finalPass: the interim looks stop a clearly worse candidate early', async 
   const afterFirst = seen.filter(s => s.n > 50 && s.n <= 200).flatMap(s => s.ropes)
   assert.ok(seen.some(s => s.n === 50 && s.ropes.includes('w')))
   assert.ok(!afterFirst.includes('w'), JSON.stringify(seen))
+  assert.deepEqual(r.reached, [12, 1, 1, 1]) // 6 slots x 2 at the first look; the 5 others tie (gain 0) and stop with 'w'
 })
 
 test("finalPass never takes a teammate's piece, nor a build accept rejects, and keeps the current piece when nothing is clearly better", async () => {
