@@ -77,7 +77,8 @@ Each decision changes results or a standard (AGENTS.md G1). Options are listed w
 
 **Answered 2026-12-26** (CLAUDE.md "Maintenance plan decisions"): the recommendation was taken for 2.1, 2.2 (plus a
 current-period-only switch), 2.3, 2.4, 2.7, 2.8, 2.9, 2.10 and 2.11. 2.5: 8 workers by default, 16 only when the machine is idle.
-2.6 is still open.
+2.6 answered the same day: keep Pure Fiction live (no freeze, no delete) until the mode ends in 5.0 (user: "we should keep
+working on PF cuz that simulator will be useful up until they sunset that game mode"); the freeze or delete waits for 5.0.
 
 ### 2.1 One pricing language (option A, deferred on 2026-12-25)
 
@@ -276,7 +277,7 @@ and every kit, and proving the two agree. The engine items, the cache and D4a ar
    mode rules.
 3. **Split `battle.ts`** (3,059 lines, the most-changed file in December) along its seams: types, pricing, units, debuffs,
    policy, ally crowd control. Do it in a quiet week.
-4. **An archive folder for retired stages** (goes with the PF freeze, 2.6).
+4. **An archive folder for retired stages** (for PF at 5.0; 2.6 keeps PF live until then).
 5. **Shared types out of implementation files**, and turn on `noUnusedLocals`.
 
 ### 3.4 Docs and process

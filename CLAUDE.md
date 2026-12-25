@@ -69,7 +69,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger, open g
   `--set-ceiling` price over the basket (`optimizer/basket.json`: live period + recent MoC / AS periods), `current` = live only.
 - 2026-12-26 (maintenance plan section 2): empty-slot weights with a baseline piece in (2.3); Dan Heng PT / Sunday read at use
   (2.4); 8 workers by default, 16 only on an idle machine (2.5); unused optimizer paths retired (2.7); prettier on `framework/`
-  (2.8); this docs shape (2.9); 2.6 (Pure Fiction freeze or delete) open.
+  (2.8); this docs shape (2.9); Pure Fiction stays live, kept and improved, until the mode ends in 5.0 (2.6; freeze or delete then).
 - 2026-12-08: durable state lives in `.work/` (AGENTS.md W7). Git (2026-12-05): commit at checkpoints, never push (the user
   publishes); history rewrites allowed on the user's repos, never changing author / committer dates.
 - Candidate pool (2026-12-09): Ruan Mei and Bronya joined at MoC 1037; original Silver Wolf after her light cone module and Skill implant.
@@ -85,7 +85,6 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger, open g
 - Scenarios follow the newest export (`"account": "../../archive_output-*.json"`). A new export moves results: `run.cjs --check`.
 
 ## Open items
-- 2.6 Pure Fiction: freeze or delete (user; freezing explained 2026-12-26).
 - Engine plug-in mechanics (maintenance plan 3.3) before MoC 1038 (~2027-01-25). AS label 3022 vs 3023: fix at the next reset.
 - Next AS: score Archer + Hyacine on Node 2 with the recorded left-Arm play (deferred 2026-12-09, ledger 132; needs a per-team
   targeting setting).

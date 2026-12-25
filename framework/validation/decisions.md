@@ -140,6 +140,10 @@ names the entry it changes. CLAUDE.md lists the ones in force, one line each, po
   `--gate-scales` and other `--gate-by` values are refused. Chance-priced banked nodes (2026-12-12 / 12-13) are retired: the seeded
   attempts draw the downs, so a banked node whose EV run wipes is priced by attempts like any node (`--banked-result`,
   `--chance-fallback`, `--no-chance-pricing` refused in the value engine; Starward keeps `--banked-result` for P(full stars)).
+- 2026-12-26, 2.6 (follows "Maintenance plan decisions" 2.6 open; user: "I think we should keep working on PF cuz that simulator will
+  be useful up until they sunset that game mode"): Pure Fiction is neither frozen nor deleted: its stages, kits, anchors and
+  Starward branch stay live and keep getting fixes until the mode ends in 5.0; freeze or delete is decided then. The basket keeps
+  no past PF period (its long-term value ends at 5.0); a live, unfinished PF period is Starward's like any mode.
 - 2026-12-26 (how 2.2 was built): `optimizer/basket.json` lists the live runs and the recent ones; a recent period is priced with
   its run's roster and settings on what each character wears now (`<file>@now`), because its run's build is from an older export.
 - 2026-12-26 (how 2.9 was built): CLAUDE.md cut to pins, live periods, trust summary, one-line decisions, account and open items;
