@@ -22,9 +22,11 @@ together need 11 or fewer. The sim has no plan that does that reliably.
 |---|---|---|---|---|
 | 1 | Archer / Rin / Sparkle / Trailblazer (Remembrance) | banked | **1** | done |
 | 2 | Phainon / Dan Heng PT / Sunday / **Bronya** | Dan Heng PT's Technique Bondmate: Phainon; Phainon first in the line-up; Bronya's Link Rope below | 14 | clears in 63.5%; within 16 in 20.5% |
-| 3 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | Pearl's Technique on Silver Wolf LV.999 | 2 | 94.5% within 2 |
+| 3 | Sparxie / Yao Guang / Pearl / Silver Wolf LV.999 | Pearl's Technique on Silver Wolf LV.999 (Yao Guang works as well) | 2 | 94.5% within 2 |
 
 Predicted total: **17 Cycles Used** (1 + 14 + 2).
+
+Rechecked on 2026-12-26 with the faster engine and the one decision rule: same plan (ledger 240).
 
 The relics of Archer, Rin, Sparkle and the Trailblazer are now locked to Node 1: moving them would reset it.
 

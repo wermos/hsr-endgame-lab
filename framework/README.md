@@ -90,7 +90,11 @@ setting changes must beat its error bars: both the outgoing and the incoming tea
 the team's own once for a setting change; all of them combine in quadrature (sqrt of the sum of squares: MoC in cycles, PF / AS
 in points over the changed nodes). PF / AS gains are relative to the changed
 nodes' points, not the 3-node total. Relic moves inside an unchanged team are judged by the benefit check's noise rule
-(mean gain > k x SE, `--noise-k`, plus the 1% floor; by attempts since 2026-12-25, below), not by the level-bias bar. Ranges combine the node
+(mean gain > k x SE, `--noise-k`, plus the 1% floor; by attempts since 2026-12-25, below), not by the level-bias bar. Since
+2026-12-26 (ledger 240) the roster and build verdicts are decided by attempts too: a roster replaces the current one (on current
+builds) when its expected banked result after `--attempts` tries on the same seeds gains > k x SE and >= 1%, and a team or setting
+swap must also beat its bar with that gain (the bar is the model's bias, which seeds cannot show); the EV verdict is printed beside
+it as the screen. `vsCurrent[].verdict.recommend` (what the value engine prices) is this decision. Ranges combine the node
 bars the same way (centred, half-widths in quadrature). Cycles are always NouSR's (`clear_cycle`); since a MoC wave change restarts the cycle as a fresh 150 AV, the "AV short
 of 12" gap is measured per wave from NouSR's wave clears (`cycleSegments`), never from the elapsed AV on one grid (review F-03).
 **The one decision rule (user 2026-12-26, maintenance plan 2.1; `attempts.ts` `decide`):** EV at enemy HP x1 proposes; seeded

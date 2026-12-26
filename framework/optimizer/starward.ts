@@ -53,8 +53,9 @@
  * on the account's pieces unless keeping them passes the rule, one slot or the whole account build at once (revert.ts). The found
  * build is held through the joint search (EV would undo it); the benefit check judges its moves by attempts like any other.
  * --chance-budget 60 builds; --no-chance-search skips it. Every result carries its margin to the Starward lines
- * and the error-bar verdict (objective.ts `verdict`: a node whose team or setting changes must beat its bar, several such nodes in
- * quadrature; relic moves inside unchanged teams are judged by the noise rule of the benefit check; user 2026-12-06, F-06 / F-07).
+ * and its verdict against the current roster, decided by attempts (the one decision rule, 2026-12-26): the paired best-of-k gain over
+ * the current roster on current builds, which for a node whose team or setting changes must also beat the error bar (objective.ts
+ * `verdict`, several such nodes in quadrature; user 2026-12-06, F-06 / F-07); the EV verdict is printed as the screen.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
@@ -723,6 +724,26 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
   /** One benefit check of `rec` against `ref` on the roster entries `idxs`, by attempts. */
   const gateOf = (ref: Build, rec: Build, idxs: number[]): Promise<GateResult> =>
     gateByAttempts(ref, rec, attemptValuesFor(idxs), { attempts, mode, minRel, noiseK })
+  const bankedRes = parseBankedResult(arg('banked-result'))
+  /**
+   * A roster's node x seed attempt values on `build` (the roster verdicts, the finalists): a banked MoC node counts its
+   * --banked-result (else its EV result, `evOf`) on every seed, since it is not replayed.
+   */
+  const rosterAttempts = async (idxs: number[], build: Build, evOf: (i: number) => TeamEval | undefined): Promise<number[][]> => {
+    const [vals] = await attemptValuesFor(idxs)([build])
+    return vals.map((v, n) => {
+      if (!banked[n]) return v
+      const ev = evOf(idxs[n])
+      if (!ev) throw new Error(`banked node ${n + 1}: no result for ${tag(idxs[n])}`)
+      const r = spec.node(ev)
+      const fixed =
+        bankedRes.get(n + 1) ?? (mode === 'moc' ? (r.cleared && r.cycle !== undefined ? gameCycles(r.cycle) : failCycles) : r.points)
+      return v.map(() => fixed)
+    })
+  }
+  /** The one decision rule's words for a roster verdict (maintenance plan 2.1): the paired gain over the baseline after k attempts. */
+  const decisionText = (d: Decision) =>
+    `gain ${mode === 'moc' ? `${d.mean.toFixed(2)} cycle(s)` : Math.round(d.mean).toLocaleString('en-US')} (SE ${mode === 'moc' ? d.se.toFixed(2) : Math.round(d.se).toLocaleString('en-US')}, ${(100 * d.rel).toFixed(1)}% of ${mode === 'moc' ? d.base.toFixed(2) : Math.round(d.base).toLocaleString('en-US')}) expected banked after ${attempts} attempt${attempts === 1 ? '' : 's'}`
   const gateRule = () =>
     `by attempts (user 2026-12-25): a move stays only if it raises the roster's expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} (best of ${attempts}; ${mode === 'moc' ? `game Cycles Used, a node not cleared counting ${failCycles}` : 'points'}) by > ${noiseK} x SE (paired bootstrap over ${gateSeeds} seeds, crits / targets / ally CC drawn) and by >= ${(100 * minRel).toFixed(1)}% of the current builds' total`
   type Played = { idx: number; build: Build; ev: TeamEval | undefined }
@@ -1652,8 +1673,27 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
         console.log(
           `  chance-searched in step 2 (held in the joint search; the benefit check by attempts judged their moves): ${held.join(', ')}`,
         )
+      // The one decision rule (maintenance plan 2.1): the recommended build against the current builds by attempts on the same seeds
+      // (the benefit check kept each move by the same rule); the EV verdict is the screen.
+      let buildDecision: Decision | undefined, buildText: string
+      if (!changedTeams.length) buildText = 'no change'
+      else {
+        try {
+          buildDecision = decide(
+            await rosterAttempts(idxs, orig, i => jj.teamEval(orig, i)),
+            await rosterAttempts(idxs, r.safe.best, i => jj.teamEval(r.safe.best, i)),
+            attempts,
+            mode,
+            noiseK,
+            minRel,
+          )
+          buildText = `${buildDecision.worth ? 'RECOMMEND' : 'no recommendation'}: ${decisionText(buildDecision)}${buildDecision.worth ? '' : ' (not clear of the noise rule)'}`
+        } catch (e) {
+          buildText = `not judged by attempts (${(e as Error).message})`
+        }
+      }
       console.log(
-        `  build verdict: ${v.text} (teams changed: ${changedTeams.join(', ') || 'none'})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`,
+        `  build verdict: ${buildText} (teams changed: ${changedTeams.join(', ') || 'none'}; EV screen: ${v.text})${r.safe.stoppedBy === 'budget' ? '; search NOT converged (stopped by its budget): the best found, not the optimum (review F-11)' : ''}`,
       )
       if (jd) {
         console.log(`  down risk, recommended build (not priced): ${rosterLine(jd.recommended)}`)
@@ -1722,7 +1762,9 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
           current: rosterRange(mode, a.teams, nodesOf(orig).map(spec.perNode)),
           recommended: rosterRange(mode, a.teams, nodesOf(r.safe.best).map(spec.perNode)),
         },
-        verdict: v,
+        verdict: buildDecision
+          ? { ...v, recommend: buildDecision.worth, text: buildText, ev: { recommend: v.recommend, text: v.text }, attempts: buildDecision }
+          : v,
         changedTeams,
         stages: {
           current: idxs.map(i => jj.teamEval(orig, i)?.stages?.[0]),
@@ -1798,22 +1840,21 @@ export async function starward(entryUrl: URL, prefix: string): Promise<void> {
     // Finalists by attempts (user 2026-12-25, option B): each roster's recommended build priced by its expected banked result after
     // --attempts tries (best of k per node, attempts.ts) and, MoC, P(full stars) = the chance the nodes' banked results sum to <= the
     // target, on the benefit check's seeds. A banked node counts its --banked-result (else its EV result) on every seed.
-    const bankedRes = parseBankedResult(arg('banked-result'))
-    const finalists: Array<{ j: (typeof joint)[number]; perNode: number[]; total: number; pFull?: number; error?: string }> = []
+    const finalists: Array<{
+      j: (typeof joint)[number]
+      nodes?: number[][]
+      perNode: number[]
+      total: number
+      pFull?: number
+      error?: string
+    }> = []
     for (const j of sorted) {
       try {
-        const [vals] = await attemptValuesFor(j.idxs)([j.r.safe.best])
-        const nodes = vals.map((v, n) => {
-          if (!banked[n]) return v
-          const ev = spec.node(j.jj.teamEval(j.r.safe.best, j.idxs[n]))
-          const fixed =
-            bankedRes.get(n + 1) ??
-            (mode === 'moc' ? (ev.cleared && ev.cycle !== undefined ? gameCycles(ev.cycle) : failCycles) : ev.points)
-          return v.map(() => fixed)
-        })
+        const nodes = await rosterAttempts(j.idxs, j.r.safe.best, i => j.jj.teamEval(j.r.safe.best, i))
         const perNode = nodes.map(v => expectedBestOf(v, attempts, lowerIsBetter(mode)))
         finalists.push({
           j,
+          nodes,
           perNode,
           total: perNode.reduce((t, x) => t + x, 0),
           ...(mode === 'moc' && { pFull: chanceOfTotal(nodes, attempts, STARWARD.target) }),
@@ -1851,7 +1892,19 @@ Finalists by attempts (user 2026-12-25): expected banked result after ${attempts
     const curBase = bestPerRoster(baseRank.ranked).find(a => [...a.teams].sort().join('|') === curKey)
     if (cur && curBase) {
       const curTotals = curBase.totals
-      console.log(`\nAgainst the current roster on current builds (${spec.describe(curTotals)}):`)
+      // The one decision rule (maintenance plan 2.1): the current roster's attempts on current builds (its step-1 settings, PV-2) are
+      // the baseline each finalist is paired against. A swap's error bar (objective.ts `verdict`, decision 2026-12-09 (c): the model's
+      // bias, which seeds cannot show) must also be beaten by the attempts gain; the EV verdict is printed as the screen.
+      const curIdxs = curBase.teams.map((t, n) => baseChosen[teamIds.indexOf(t)][n])
+      let curNodes: number[][] | undefined, curErr: string | undefined
+      try {
+        curNodes = await rosterAttempts(curIdxs, ctx.original, i => base.get(i))
+      } catch (e) {
+        curErr = (e as Error).message
+      }
+      console.log(
+        `\nAgainst the current roster on current builds (${spec.describe(curTotals)}${curNodes ? `; expected banked after ${attempts} attempt${attempts === 1 ? '' : 's'} ${expectedBankedAttempts(curNodes, attempts, lowerIsBetter(mode)).toFixed(mode === 'moc' ? 2 : 0)}` : ''}).\nOne decision rule (user 2026-12-26): a roster replaces it only when its expected banked result after ${attempts} attempt${attempts === 1 ? '' : 's'} on the same seeds is better by > ${noiseK} x SE and by >= ${(100 * minRel).toFixed(1)}%; a team or setting swap must also beat its error bar:`,
+      )
       const verdicts: unknown[] = []
       for (const j of sorted) {
         const ts = j.totalsOf(j.r.safe.best)
@@ -1882,8 +1935,31 @@ Finalists by attempts (user 2026-12-25): expected banked result after ${attempts
             relics: j.idxs.map(i => keysOf(ctx, i).some(k => JSON.stringify(j.r.safe.best[k]) !== JSON.stringify(ctx.original[k]))),
           }),
         )
-        console.log(`  ${j.a.teams.join(' / ').padEnd(64)} ${spec.describe(ts)}: ${v.text}`)
-        verdicts.push({ teams: j.a.teams, totals: ts, verdict: v, teamsChanged })
+        const f = finalists.find(x => x.j === j)
+        let d: Decision | undefined
+        let recommend = false
+        let text: string
+        if (!curNodes) text = `not judged: the current roster's attempts failed (${curErr})`
+        else if (!f?.nodes) text = `not judged: ${f?.error ?? 'not priced by attempts'}`
+        else if (v.rule === 'none') text = 'no change'
+        else {
+          d = decide(curNodes, f.nodes, attempts, mode, noiseK, minRel)
+          const swap = v.rule === 'bar'
+          const beatsBar = !swap || d.mean > v.barAbs + 1e-9
+          recommend = d.worth && beatsBar
+          const barText = swap
+            ? `; swap bar ${mode === 'moc' ? `${v.barAbs.toFixed(2)} cycle(s)` : Math.round(v.barAbs).toLocaleString('en-US')} ${beatsBar ? 'beaten' : 'not beaten'}${v.validated ? '' : ' [unvalidated bar]'}`
+            : ''
+          text = `${recommend ? 'RECOMMEND' : 'no recommendation'}: ${decisionText(d)}${d.worth ? '' : ' (not clear of the noise rule)'}${barText}`
+        }
+        console.log(`  ${j.a.teams.join(' / ').padEnd(64)} ${spec.describe(ts)}: ${text}`)
+        console.log(`  ${''.padEnd(64)} EV screen: ${v.text}`)
+        verdicts.push({
+          teams: j.a.teams,
+          totals: ts,
+          verdict: { ...v, recommend, text, ev: { recommend: v.recommend, text: v.text }, ...(d && { attempts: d }) },
+          teamsChanged,
+        })
       }
       out.vsCurrent = { current: curTotals, verdicts }
     }

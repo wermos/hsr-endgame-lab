@@ -5,7 +5,7 @@
 //   - a home path or drive path in a tracked text file (AGENTS.md Gi5; failure class F9), and `git diff --check` on the work tree;
 //   - a "ledger N" cited in CLAUDE.md, AGENTS.md, playbook.md, the decisions file or the README beyond the ledger's last row;
 //   - a backticked repo path in CLAUDE.md, AGENTS.md, playbook.md, framework/README.md or the reset runbook that does not exist;
-//   - CLAUDE.md "Pins" that disagree with the NouSR gitlink, the datamine's SOURCE.txt or the vendored Fribbels HEAD.
+//   - CLAUDE.md "Pins" that disagree with the staged NouSR gitlink, the datamine's SOURCE.txt or the vendored Fribbels HEAD.
 // Warn:
 //   - CLAUDE.md over 12 KB (the lean shape, target ~120 lines);
 //   - untracked files under framework/ older than 3 days (records are committed: AGENTS.md K5 / W7).
@@ -25,7 +25,18 @@ const read = rel => fs.readFileSync(path.join(root, rel), 'utf8')
   const pattern = '([A-Za-z]:[\\\\/]+Users[\\\\/]|/c/Users/|/home/[a-z]|/Users/[A-Za-z])'
   let out = ''
   try {
-    out = git(['grep', '-n', '-I', '-E', pattern, '--', '.', ':!**/package-lock.json', ':!tools/nousr'])
+    out = git([
+      'grep',
+      '-n',
+      '-I',
+      '-E',
+      pattern,
+      '--',
+      '.',
+      ':!**/package-lock.json',
+      ':!tools/nousr',
+      ':!framework/validation/docs-check.mjs',
+    ])
   } catch (e) {
     if (e.status !== 1) throw e // 1 = no match
   }
@@ -89,9 +100,10 @@ for (const doc of PATH_DOCS) {
     return m?.[1]
   }
   const nousrPin = pin(/NouSR ([0-9a-f]{7,40}) \(the `tools\/nousr` gitlink\)/, 'NouSR pin')
-  const gitlink = git(['ls-tree', 'HEAD', 'tools/nousr']).split(/\s+/)[2]
+  // The staged gitlink (the index): what the next commit records, so a bump and its pin pass the gate together once staged.
+  const gitlink = git(['ls-files', '-s', 'tools/nousr']).split(/\s+/)[1]
   if (nousrPin && !gitlink.startsWith(nousrPin))
-    fails.push(`CLAUDE.md pins NouSR ${nousrPin}, the committed gitlink is ${gitlink.slice(0, 7)}`)
+    fails.push(`CLAUDE.md pins NouSR ${nousrPin}, the staged gitlink is ${gitlink.slice(0, 7)} (git add tools/nousr after a bump)`)
   const dmPin = pin(/Datamine ([0-9a-f]{7,40})/, 'datamine pin')
   const source = path.join(root, 'tools/nousr/.gamedata/SOURCE.txt')
   if (dmPin && fs.existsSync(source) && !fs.readFileSync(source, 'utf8').startsWith(dmPin))

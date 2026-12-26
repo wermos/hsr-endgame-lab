@@ -154,3 +154,8 @@ names the entry it changes. CLAUDE.md lists the ones in force, one line each, po
 - 2026-12-26 (how 2.9 was built): CLAUDE.md cut to pins, live periods, trust summary, one-line decisions, account and open items;
   these texts moved here verbatim, the old "Current state" to `framework/archive/state-history-2026-12.md`; `.work/STATUS.md`
   split into "Now" and `.work/log/<yyyy-mm>.md`.
+- 2026-12-26 (how 2.1 reaches the roster verdict; open to the user, ledger 240): Starward's verdict against the current roster and
+  each roster's build verdict were still EV with error bars after 2.1 and recommended a roster whose node never clears by attempts.
+  Now decided by attempts like the rest: the paired best-of-k gain over the current roster on current builds (> --noise-k x SE,
+  >= --gate-min); a node whose team or setting changes keeps the 2026-12-09 (c) bar, which that gain must also beat (the bar is the
+  model's bias; seeds show only noise). The EV verdict is printed as the screen.

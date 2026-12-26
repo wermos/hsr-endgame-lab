@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { isMainThread } from 'node:worker_threads'
 
 /** The parent repository's root: the first folder up from this module (source or dist/ bundle) that holds tools/nousr. */
 export function findRepo(start: string): string {
@@ -26,6 +27,7 @@ export interface Commit {
 export interface Provenance {
   /** ISO time the run was written. */
   made: string
+  /** The framework and NouSR commits when the run started (`COMMITS_AT_START`). */
   framework: Commit
   nousr: Commit
   /** Fribbels' optimizer (the damage kernel), NouSR's submodule `vendor/hsr-optimizer`. */
@@ -89,13 +91,20 @@ export function portableOptions(o: Record<string, unknown>, root = REPO): Record
   )
 }
 
-export function provenance(o: { exportPath: string; stageFiles: string[]; options: Record<string, unknown>; argv?: string[] }): Provenance {
+const commitsNow = () => {
   const nousr = join(REPO, 'tools/nousr')
+  return { framework: gitCommit(REPO), nousr: gitCommit(nousr), kernel: gitCommit(join(nousr, 'vendor/hsr-optimizer')) }
+}
+/**
+ * The commits when this module loaded, i.e. when the run started (2026-12-26: read at write time, a run of an hour recorded a NouSR
+ * commit made while it ran, not the one its bundle was built from). Main thread only: workers load the bundle for every pool.
+ */
+const COMMITS_AT_START = isMainThread ? commitsNow() : undefined
+
+export function provenance(o: { exportPath: string; stageFiles: string[]; options: Record<string, unknown>; argv?: string[] }): Provenance {
   return {
     made: new Date().toISOString(),
-    framework: gitCommit(REPO),
-    nousr: gitCommit(nousr),
-    kernel: gitCommit(join(nousr, 'vendor/hsr-optimizer')),
+    ...(COMMITS_AT_START ?? commitsNow()),
     datamine: datamineOf(o.stageFiles),
     export: basename(o.exportPath),
     args: (o.argv ?? process.argv.slice(2)).map(a =>

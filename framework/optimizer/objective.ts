@@ -953,6 +953,9 @@ export interface Verdict {
   gain: number
   /** The bar the gain had to beat, in the gain's units (0 when only relics moved: the noise rule judged those). */
   bar: number
+  /** The bar in the mode's own unit (MoC cycles, PF / AS points; `bar` x the changed nodes' points before): what an attempts gain
+   *  of a team swap must also beat (the roster verdict, maintenance plan 2.1). */
+  barAbs: number
   validated: boolean
   /** 'bar' = some node's team / setting changed; 'noise' = relic moves inside unchanged teams only; 'none' = nothing changed. */
   rule: 'bar' | 'noise' | 'none'
@@ -980,13 +983,14 @@ export function verdict(mode: Mode, nodes: NodeChange[]): Verdict {
   const denom = moc ? 1 : Math.max(1, sum(changed.map(n => Math.abs(n.from))))
   const gain = moc ? sum(nodes.map(n => n.from - n.to)) : sum(nodes.map(n => n.to - n.from)) / denom
   const fmt = (x: number) => (moc ? `${Number.isInteger(x) ? x : x.toFixed(2)} cycle(s)` : `${(100 * x).toFixed(1)}%`)
-  if (!changed.length) return { recommend: false, gain: 0, bar: 0, validated: true, rule: 'none', text: 'no change' }
+  if (!changed.length) return { recommend: false, gain: 0, bar: 0, barAbs: 0, validated: true, rule: 'none', text: 'no change' }
   if (!swapped.length) {
     const recommend = gain > 1e-9
     return {
       recommend,
       gain,
       bar: 0,
+      barAbs: 0,
       validated: true,
       rule: 'noise',
       text: `${recommend ? 'RECOMMEND' : 'no gain (no recommendation)'}: gain ${fmt(gain)}${moc ? '' : ' of the changed nodes'}; relic moves inside unchanged teams, judged by the benefit check's noise rule, no level-bias bar`,
@@ -1007,6 +1011,7 @@ export function verdict(mode: Mode, nodes: NodeChange[]): Verdict {
     recommend,
     gain,
     bar,
+    barAbs: moc ? bar : bar * denom,
     validated,
     rule: 'bar',
     text: `${recommend ? 'RECOMMEND' : 'within error bars (no recommendation)'}: gain ${fmt(gain)}${moc ? '' : ' of the changed nodes'} vs bar ${fmt(bar)} (${where})${validated ? '' : ' [unvalidated bar]'}`,
