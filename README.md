@@ -29,7 +29,7 @@ Every number traces back to the game's own data, to Fribbels' damage formulas, o
 - [Reading the results](#reading-the-results)
 - [How far to trust it](#how-far-to-trust-it)
 - [Repository layout](#repository-layout)
-- [Credits](#credits)
+- [License and credits](#license-and-credits)
 
 ## What you get
 
@@ -257,7 +257,9 @@ Before a commit, `node framework/check.mjs` runs the whole check: docs, formatti
 and anchors. `--fast` runs only the type checks and tests. A few anchors replay recorded runs on the export of the day they were
 recorded, so they need that export.
 
-## Credits
+## License and credits
+
+This repository is MIT licensed ([`LICENSE`](LICENSE)). The submodules keep their own licenses.
 
 - [NouSR](https://github.com/smttyZ/nousr) by Smitty (MIT): the simulator this project forks.
 - [Fribbels' HSR Optimizer](https://github.com/fribbels/hsr-optimizer) (MIT): the damage kernel and the game metadata.
