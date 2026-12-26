@@ -210,6 +210,14 @@ test('ownedChoice: worn piece kept when already the set; else the best available
   ]
   assert.equal(ownedChoice(planarPair({ id: '313', name: 'S' }), wornS, ownS, new Set()).pieces['Link Rope'], '1')
   assert.deepEqual(ownedChoice(planarPair({ id: '313', name: 'S' }), wornS, [{ ...own[2], spd: 5.9 }], new Set()).missing, ['Link Rope'])
+  // The sustain floor (sustain.ts, ledger 242): a shield / heal unit's owned piece may not carry less of its sustain stat.
+  const wornU = { ...worn, 'Link Rope': { ...worn['Link Rope'], sus: 43.2 } }
+  const ownU: OwnedPiece[] = [
+    { ...own[2], sus: 3.8 }, // best proxy, but an ATK% rope traded for less of the sustain stat
+    { ...own[0], sus: 43.2 },
+  ]
+  assert.equal(ownedChoice(planarPair({ id: '313', name: 'S' }), wornU, ownU, new Set()).pieces['Link Rope'], '1')
+  assert.equal(ownedChoice(planarPair({ id: '313', name: 'S' }), worn, ownU, new Set()).pieces['Link Rope'], '3') // no floor
   const c = ownedChoice(planarPair({ id: '399', name: 'None owned' }), worn, own, new Set())
   assert.deepEqual(c.missing, ['Planar Sphere', 'Link Rope'])
 })

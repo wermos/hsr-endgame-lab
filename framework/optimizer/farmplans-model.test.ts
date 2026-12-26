@@ -117,6 +117,25 @@ test('Inventory: the SPD floor drops a piece with less flat SPD than the worn on
     [4],
   )
 })
+test('Inventory: the sustain floor drops a piece with less of the sustain stat than the worn one (sustain.ts, ledger 242)', () => {
+  const base = wearer()
+  const wr = wearer({
+    sustain: { stat: 'ATK', base: 1000 },
+    worn: { ...base.worn, Body: { set: 'A', vec: { 'ATK%': 43.2 } } },
+  })
+  const inv = new Inventory(wr)
+  inv.add('Body', { set: 'B', vec: { 'CRIT DMG': 64.8, SPD: 6 }, ref: 1 }) // CRIT DMG main: the shield's ATK is gone
+  inv.add('Body', { set: 'B', vec: { 'ATK%': 43.2, 'CRIT DMG': 5 }, ref: 2 })
+  inv.add('Body', { set: 'C', vec: { 'ATK%': 40, ATK: 33, 'CRIT DMG': 1 }, ref: 3 }) // 40 + 3.3 >= 43.2: kept
+  assert.deepEqual([...inv.top.keys()].sort(), ['Body|B', 'Body|C'])
+  assert.deepEqual(
+    inv.top.get('Body|B')!.map(p => p.ref),
+    [2],
+  )
+  const free = new Inventory(wearer({ worn: wr.worn })) // no floor without a sustain entry
+  free.add('Body', { set: 'B', vec: { 'CRIT DMG': 64.8, SPD: 6 }, ref: 1 })
+  assert.equal(free.top.size, 1)
+})
 
 test('bestBuild: a disallowed relabel (-Infinity: SPD-lowering or a turn-order break) is never chosen', () => {
   const wr = wearer({ relic: table({ four: { A: 0, B: -Infinity }, two: { A: -2, B: -1 }, twoTwo: { 'A|B': -0.5 }, none: -4 }) })

@@ -240,6 +240,21 @@ test('seeded variants reproduce the ledger probes exactly (ledger 80 J1 rule set
   )
 })
 
+test('anaxa_sp2 holds back only Anaxa (ledger 242), on both Herta teams', () => {
+  const v = loadPolicyVariants(resolve(HERE, 'policy-variants.json'))
+  for (const [team, file] of [
+    ['herta_dhpt', 'teams/herta-dhpt.scenario.json'],
+    ['herta_anaxa', '../nousr/herta-anaxa.scenario.json'],
+  ] as const) {
+    const orig = policyOf(file, team)
+    const out = applyPolicyEdits(orig, own(v.get(team)!.find(x => x.name === 'anaxa_sp2')!))
+    assert.deepEqual(out.find(r => r.unit === 'anaxa' && r.use === 'skill')!.when, [{ what: 'team.skill_points', min: 2 }])
+    assert.deepEqual(out.map((r, i) => (JSON.stringify(r) === JSON.stringify(orig[i]) ? '' : `${r.unit}.${r.use}`)).filter(Boolean), [
+      'anaxa.skill',
+    ])
+  }
+})
+
 // Survival-aware play (job as-n2-calib round 2): generated from the policy; every rule needs an ally below 0 HP.
 test('survival op: heal, aim to break and keep a Skill Point for the healer, inserted where the job built them', () => {
   const below = { what: 'team.allies_below_zero', min: 1 }

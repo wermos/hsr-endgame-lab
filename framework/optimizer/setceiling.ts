@@ -53,7 +53,8 @@
 import { appendFileSync, writeFileSync } from 'node:fs'
 import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
-import { dot, parseRelic, statVec } from './proxy'
+import { dot, parseRelic, statVec, sustainFor } from './proxy'
+import { lowersSustain, sustainOf, type Sustain } from './sustain'
 import { SLOTS } from './search'
 import { runProvenance, setMocScore, setPfScore, splitKey } from './sim'
 import { loadEngine, type PlacementValue } from './value'
@@ -331,6 +332,21 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   const relicByUid = ctx.relicByUid
   const proxyOf = (k: string, r: ScanRelic) => dot(eng.weights[k] ?? {}, statVec(parseRelic(ctx.source, r)))
   const spdOf = (r: ScanRelic) => statVec(parseRelic(ctx.source, r)).SPD ?? 0
+  // The sustain floor (sustain.ts, ledger 242): a shield / heal unit's piece may not carry less of its sustain stat than the worn one.
+  const sustains = new Map<string, Sustain | undefined>()
+  const sustainOfKey = (k: string) => {
+    if (!sustains.has(k)) {
+      const m = ctx.memberOf.get(k)!.m
+      sustains.set(k, sustainFor(m.character, m.lightCone?.id))
+    }
+    return sustains.get(k)
+  }
+  const susOf = (k: string, r: ScanRelic): number | undefined => {
+    const su = sustainOfKey(k)
+    return su ? sustainOf(su, statVec(parseRelic(ctx.source, r))) : undefined
+  }
+  const keepsSustain = (k: string, r: ScanRelic, cur: ScanRelic) =>
+    !lowersSustain(sustainOfKey(k), statVec(parseRelic(ctx.source, r)), statVec(parseRelic(ctx.source, cur)))
   const owned5 = ctx.exp.relics.filter(r => r.rarity === 5)
   const ownedFor = (k: string): OwnedPiece[] =>
     owned5.map(r => ({
@@ -341,6 +357,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
       level: r.level,
       proxy: proxyOf(k, ctx.relicOf(r._uid!)),
       spd: spdOf(ctx.relicOf(r._uid!)),
+      sus: susOf(k, ctx.relicOf(r._uid!)),
     }))
   const ownedCache = new Map<string, OwnedPiece[]>()
   const ownedOf = (k: string) => {
@@ -356,7 +373,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
     Object.fromEntries(
       SLOTS.map(s => {
         const r = judge.relicOf(build[k][s])
-        return [s, { uid: build[k][s], set_id: r.set_id, mainstat: r.mainstat, spd: spdOf(r) }]
+        return [s, { uid: build[k][s], set_id: r.set_id, mainstat: r.mainstat, spd: spdOf(r), sus: susOf(k, r) }]
       }),
     )
   /** The layout of an option to use for its owned lens / cost (a 2+2 has six). */
@@ -393,7 +410,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
         ).relic as unknown as ScanRelic
         if (proxyOf(k, drop) >= pc - 1e-12) {
           n1++
-          if (spdOf(drop) >= sc - 1e-9) n2++
+          if (spdOf(drop) >= sc - 1e-9 && keepsSustain(k, drop, cur)) n2++ // SPD and sustain floors
         }
       }
       return { main, p, q: qOf(n1, draws).q, qSpd: qOf(n2, draws).q }
@@ -432,7 +449,8 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
           curSpd = spdOf(cur)
         // An owned piece of the set (any main stat, free in the reference mode) at least as good covers the slot (per variant).
         const good = own.filter(p => p.slot === slot && p.set_id === s.id && !unav.has(p.uid) && p.proxy >= curProxy - 1e-12)
-        const goodSpd = good.some(p => (p.spd ?? 0) >= curSpd - 1e-9)
+        const curSus = susOf(ref.key, cur)
+        const goodSpd = good.some(p => (p.spd ?? 0) >= curSpd - 1e-9 && (curSus === undefined || (p.sus ?? 0) >= curSus - 1e-9))
         if (goodSpd) continue
         let d: Domain
         try {

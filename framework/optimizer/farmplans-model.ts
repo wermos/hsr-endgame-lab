@@ -10,7 +10,8 @@
  * relative to the current build: a 4-piece of S, a 2-piece of S with no other bonus, a 2+2 of S with a set the wearer now wears, no
  * bonus at all, a planar pair of S. A 2+2 of two sets the table does not hold is priced additively: two(S) + two(T) - none.
  * A set with no table entry (not modelled by the sim) gives no bonus. A relabel that lowers SPD or breaks a turn order is not
- * allowed (-Infinity; the SPD-lowering rule, decisions.md 2026-12-06), nor a farmed piece with less flat SPD than the piece it replaces (the SPD floor).
+ * allowed (-Infinity; the SPD-lowering rule, decisions.md 2026-12-06), nor a farmed piece with less flat SPD than the piece it replaces (the SPD floor),
+ * nor one with less of a shield / heal unit's sustain stat (the sustain floor, sustain.ts, ledger 242).
  *
  * The Monte Carlo: a trial draws the plan's drops in order (the driver: drops.ts, the same random numbers for every domain of a
  * kind, so domains differ by their sets, not by luck). Every wearer keeps its best 3 farmed pieces per (slot, set) by its own proxy.
@@ -18,6 +19,8 @@
  * set (exact: the bonus depends only on the sets, so within one set the higher proxy always wins), and a farmed piece serves one
  * wearer per mode (greedy by gain when two wearers of a mode want the same piece). Plan value at a checkpoint = sum of the gains.
  */
+
+import { lowersSustain, type Sustain } from './sustain.ts'
 
 export type Vec = Record<string, number>
 export const RELIC4 = ['Head', 'Hands', 'Body', 'Feet'] as const
@@ -60,6 +63,8 @@ export interface Wearer {
    * Sparkle): the end build's flat SPD gain must stay below it. Undefined: no limit.
    */
   spdRoom?: number
+  /** The sustain floor (sustain.ts, ledger 242): a farmed piece may not carry less of this shield / heal stat than the worn one. */
+  sustain?: Sustain
 }
 
 function counts(sets: string[]): Array<[string, number]> {
@@ -86,7 +91,10 @@ export function planarBonus(t: SetTable, sets: string[]): number {
   return sets.length === 2 && sets[0] && sets[0] === sets[1] ? (t.four[sets[0]] ?? t.none) : t.none
 }
 
-/** Best 3 farmed pieces per (slot, set) by the wearer's proxy; a piece with less flat SPD than the worn one is not kept (SPD floor). */
+/**
+ * Best 3 farmed pieces per (slot, set) by the wearer's proxy; a piece with less flat SPD than the worn one is not kept (SPD floor),
+ * nor one with less of the wearer's sustain stat (the sustain floor, sustain.ts).
+ */
 export class Inventory {
   readonly top = new Map<string, Array<Piece & { p: number }>>() // `${slot}|${set}`
   readonly wr: Wearer
@@ -97,7 +105,7 @@ export class Inventory {
   }
   add(slot: string, piece: Piece): void {
     const worn = this.wr.worn[slot]
-    if (!worn || spdOf(piece.vec) < spdOf(worn.vec) - 1e-9) return
+    if (!worn || spdOf(piece.vec) < spdOf(worn.vec) - 1e-9 || lowersSustain(this.wr.sustain, piece.vec, worn.vec)) return
     const p = dot(this.wr.w, piece.vec)
     const k = `${slot}|${piece.set}`
     const xs = this.top.get(k) ?? []

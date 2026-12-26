@@ -35,7 +35,7 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { arg, flag, num } from './cli'
 import { mocScoreOf, pfScoreOf } from './objective'
-import { parseRelic, statVec, SUB_TO_STAT } from './proxy'
+import { parseRelic, statVec, SUB_TO_STAT, sustainFor } from './proxy'
 import { SLOTS } from './search'
 import { runProvenance, setMocScore, setPfScore, splitKey } from './sim'
 import { spdOrderPairs } from './core'
@@ -322,6 +322,10 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   })
   for (const [k, r] of room)
     log(`  SPD room: ${name(k)} on ${nodeOf(ws.find(x => x.key === k)?.mi ?? 0, k)} may gain < ${r.toFixed(2)} flat SPD (turn order)`)
+  const sustainOfKey = (key: string) => {
+    const m = ctx.memberOf.get(key)!.m
+    return sustainFor(m.character, m.lightCone?.id)
+  }
   const wearers: Wearer[] = ws.map(({ mi, key }, w) => ({
     key,
     mode: mi,
@@ -336,7 +340,13 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
     relic: tables[w].relic,
     planar: tables[w].planar,
     ...(room.has(key) && { spdRoom: room.get(key)! }),
+    ...(sustainOfKey(key) && { sustain: sustainOfKey(key)! }),
   }))
+  for (const w of wearers)
+    if (w.sustain)
+      log(
+        `  sustain floor: ${name(w.key)} on ${nodeOf(w.mode, w.key)}: a farmed piece keeps at least the worn piece's ${w.sustain.stat} (base ${w.sustain.base.toFixed(0)}; sustain.ts)`,
+      )
 
   // ---- 3. drops (one stream per kind and trial)
   const kinds = [...new Set(domains.map(d => d.kind))]
@@ -985,6 +995,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
           unit: w.unit,
           barsPerPoint: Object.fromEntries(Object.entries(w.w).map(([k, v]) => [k, v * w.unit])),
           ...(w.spdRoom !== undefined && { spdRoom: w.spdRoom }),
+          ...(w.sustain && { sustain: w.sustain }),
           relic: tables[i].relic,
           planar: tables[i].planar,
           ...(reasonsKnown && { refused: refused[i] }),

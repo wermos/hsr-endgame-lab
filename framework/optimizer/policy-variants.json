@@ -29,6 +29,11 @@
         { "op": "condition", "match": { "unit": "tribbie", "use": "skill" }, "set": { "what": "team.skill_points", "min": 3 } }
       ]
     },
+    "anaxa_sp2": {
+      "source": "ledger 242 (MoC 1036 node 3, J3 scenario on the newest export): the default rules let Anaxa's Skill (and the Eagle of Twilight Line advances) spend The Herta's Skill Points; Anaxa's Skill only at SP >= 2 on current relics: EV cycle 10 vs 13, 70-71% vs 61% of 200 drawn runs cleared; sp_reserve (Tribbie also held back) EV 12 / 67%. A searched alternative, not the calibration",
+      "note": "Anaxa's Skill only at SP >= 2 (Tribbie unchanged)",
+      "edits": [{ "op": "condition", "match": { "unit": "anaxa", "use": "skill" }, "set": { "what": "team.skill_points", "min": 2 } }]
+    },
     "n1_video": {
       "source": "policy study framework/validation/policy-study-moc1036-n1.md (3 creator 0-cycle clears of MoC 1036 n1, ledger 96 / 100): with Vonwacq 24372 on RMC + 3279 on Sparkle, 0 Cycles Used, 45.7% nobody downed (20,000 replays)",
       "note": "Rin Basic only; one Sparkle Ultimate in wave 1 inside Archer's circuit, the other Ultimates held for wave 2 (RMC's at Mem's Charge >= 60); Archer ends his chain when Mem is ready",
@@ -49,8 +54,8 @@
   },
   "teams": {
     "archer_robin": ["j1"],
-    "herta_dhpt": ["sp_reserve"],
-    "herta_anaxa": ["sp_reserve"],
+    "herta_dhpt": ["sp_reserve", "anaxa_sp2"],
+    "herta_anaxa": ["sp_reserve", "anaxa_sp2"],
     "archer_rmc": ["n1_video"]
   }
 }

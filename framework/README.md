@@ -145,7 +145,10 @@ the same seeds; the gain's SE is a paired bootstrap over seed indices (400 resam
   instruction follows the result; `--set-ceiling` checks each farm / re-equip verdict (a verdict not confirmed falls back to re-equip
   or keep); `--farm-plans` counts wearers by attempts; `--stat-sweep` shows the variants with the largest gain. A check that cannot
   run (a turn-order rule, a failed run) leaves the EV answer, marked. Nodes with downed allies are left out of the EV screen only
-  (F-09): the attempts draw the downs.
+  (F-09): the attempts draw the downs. **Sustain floor** (`optimizer/sustain.ts`, `sustain-stats.json`; ledger 242, user 2026-12-26):
+  since the screens price stats on runs with nobody downed, a shield / heal unit's scaling stat reads as near worthless there, so
+  `--upgrade` placements, `--farm-plans` pieces and `--set-ceiling` owned pieces and drop costs may not give Dan Heng PT less ATK,
+  Hyacine less HP or Pearl less DEF than the piece worn (STAT% + flat against the character's + light cone's base), like the SPD floor.
 **Banked MoC nodes (`--banked team@node,...`, user 2026-12-10; `optimizer/banked.ts`):** relics worn by the characters of an
 already-cleared MoC node cannot be used on another node (moving them resets that node). A banked team is pinned to its node in every
 roster (`rankBy` `pinned`), keeps its default setting (no setting check) and its relics as the export shows them (export after the
@@ -180,7 +183,8 @@ the optimized builds (review PV-1); a policy condition can count a member's Ulti
 (PV-2); roster headers and the JSON report print a chosen variant's rules in words (PV-5). The probes' exact policies:
 `optimizer/fixtures/policy-probes.json`. Seeded: `archer_robin` `j1` (Robin's Ultimate outside Archer's circuit at SP >= 8, Rin's
 Basic when Robin's Ultimate is ready, Archer re-targets in Concerto) and `herta_dhpt` / `herta_anaxa` `sp_reserve` (Anaxa's Skill
-at SP >= 2, Tribbie's at SP >= 3). `--policy-variants <file>|none` swaps or turns them off.
+at SP >= 2, Tribbie's at SP >= 3) and `anaxa_sp2` (Anaxa's Skill at SP >= 2 only; ledger 242: the default rules let Anaxa spend The
+Herta's Skill Points). `--policy-variants <file>|none` swaps or turns them off.
 **Survival-aware play (job as-n2-calib round 2; decided 2026-12-18, user: the Starward default for every team):** the edit `{ "op": "survival", "healers":
 [...] }` (`withSurvival`) adds rules that fire only while an ally stands below 0 HP (a `negative-hp` stage's Death Rattle): each
 healer's Skill first, the other characters' Skill / Basic ATK on the enemy closest to a Weakness Break (NouSR `enemy_target`

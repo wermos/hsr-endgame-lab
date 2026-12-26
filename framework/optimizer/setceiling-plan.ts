@@ -158,7 +158,10 @@ export function currentOption(kind: OptionKind, worn: Record<string, { set_id: s
 
 // ------------------------------------------------------------------------------------------------------------- owned lens
 
-/** `spd`: the piece's flat SPD (main stat + lines); when both sides give it, an owned piece may not carry less than the worn one. */
+/**
+ * `spd`: the piece's flat SPD (main stat + lines); `sus`: its sustain stat for a shield / heal unit (sustain.ts, ledger 242). When
+ * both sides give one, an owned piece may not carry less than the worn one.
+ */
 export interface OwnedPiece {
   uid: string
   set_id: string
@@ -167,18 +170,20 @@ export interface OwnedPiece {
   level: number
   proxy: number
   spd?: number
+  sus?: number
 }
 export interface WornPiece {
   uid: string
   set_id: string
   mainstat: string
   spd?: number
+  sus?: number
 }
 
 /**
  * The account's own pieces for an option: per option slot, the worn piece when it already is the target set, else the owned piece
  * of the target set (any main stat: the proxy weighs main stats too, and the real build is simulated), not in `unavailable` (worn
- * by another member of the mode) and not carrying less flat SPD than the worn piece (the SPD floor, the SPD-lowering rule, decisions.md 2026-12-06: the engine does
+ * by another member of the mode), not carrying less of a shield / heal unit's sustain stat (sustain.ts) and not carrying less flat SPD than the worn piece (the SPD floor, the SPD-lowering rule, decisions.md 2026-12-06: the engine does
  * not count SPD-lowering builds), with the highest proxy (ties: higher level, then lower uid). `missing` = slots with no such
  * piece. `changed` = the slots whose piece changes.
  */
@@ -203,7 +208,8 @@ export function ownedChoice(
           p.slot === slot &&
           p.set_id === s.id &&
           !unavailable.has(p.uid) &&
-          (p.spd === undefined || w.spd === undefined || p.spd >= w.spd - 1e-9),
+          (p.spd === undefined || w.spd === undefined || p.spd >= w.spd - 1e-9) &&
+          (p.sus === undefined || w.sus === undefined || p.sus >= w.sus - 1e-9),
       )
       .sort((a, b) => b.proxy - a.proxy || b.level - a.level || Number(a.uid) - Number(b.uid))[0]
     if (c) {

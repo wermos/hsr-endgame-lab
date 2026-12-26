@@ -17,6 +17,9 @@ import { EQUIPMENT } from '../../tools/nousr/src/equipment/index'
 import type { ScanRelic } from '../../tools/nousr/src/scenario/types'
 import type { KernelUnit, ScenarioKernel } from '../../tools/nousr/src/kernel/types'
 import type { SetPlan } from './search'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { sustainStatOf, type Sustain } from './sustain'
 
 export type StatVec = Record<string, number>
 
@@ -70,6 +73,26 @@ const BUMPS: Array<[string, number]> = [
   ['SPD', 6],
   ['SPD', -6],
 ]
+
+let sustainTable: Record<string, unknown> | undefined
+/**
+ * The sustain floor's entry for a character (sustain.ts; `sustain-stats.json` beside the optimizer sources, read from the bundle in
+ * dist/), with its base stat: the character's + the light cone's at level 80 (Fribbels' game data). Undefined: no floor.
+ */
+export function sustainFor(charId: string, lcId: string | undefined): Sustain | undefined {
+  sustainTable ??= JSON.parse(readFileSync(resolve(import.meta.dirname, '../sustain-stats.json'), 'utf8')) as Record<string, unknown>
+  const stat = sustainStatOf(sustainTable, charId)
+  if (!stat) return undefined
+  const md = getGameMetadata() as unknown as {
+    characters: Record<string, { stats?: Record<string, number> }>
+    lightCones: Record<string, { stats?: Record<string, number> }>
+  }
+  const c = md.characters[charId]?.stats?.[stat]
+  if (c === undefined || !(c > 0)) throw new Error(`sustain floor: no base ${stat} for character ${charId}`)
+  const l = lcId ? md.lightCones[lcId]?.stats?.[stat] : 0
+  if (l === undefined) throw new Error(`sustain floor: no base ${stat} for light cone ${lcId}`)
+  return { stat, base: c + l }
+}
 
 export function elementOf(kernelCharId: string): string {
   const c = (getGameMetadata().characters as Record<string, { element?: string }>)[kernelCharId]

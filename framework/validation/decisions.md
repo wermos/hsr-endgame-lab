@@ -159,3 +159,7 @@ names the entry it changes. CLAUDE.md lists the ones in force, one line each, po
   Now decided by attempts like the rest: the paired best-of-k gain over the current roster on current builds (> --noise-k x SE,
   >= --gate-min); a node whose team or setting changes keeps the 2026-12-09 (c) bar, which that gain must also beat (the bar is the
   model's bias; seeds show only noise). The EV verdict is printed as the screen.
+- 2026-12-26 (user "Build all three", after ledger 242): (1) a searched play variant `anaxa_sp2` (Anaxa's Skill only at SP >= 2)
+  for The Herta's teams; (2) the sustain floor in the relic screens: a shield / heal unit (`optimizer/sustain-stats.json`) may not be
+  given a piece with less of its scaling stat than the worn one; (3) Starward MoC 1036 rerun on the current engine so the basket's
+  stand-in carries current settings, then the value chain again.

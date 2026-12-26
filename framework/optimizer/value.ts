@@ -39,7 +39,8 @@ import { resolve } from 'node:path'
 import { arg, flag, num, parseRef } from './cli'
 import { keysOf, loadCtx, memberWeights, spdOrderPairs, weightLines, type Ctx } from './core'
 import { barWidth, errorBar, type Mode } from './objective'
-import { dot, parseRelic, statVec, type StatVec } from './proxy'
+import { dot, parseRelic, statVec, sustainFor, type StatVec } from './proxy'
+import { lowersSustain as lowersSustainOf, type Sustain } from './sustain'
 import { DEFAULT_MIN_REL, DEFAULT_SCALES } from './robust'
 import { PLANAR_SLOTS, SLOTS, type Build } from './search'
 import {
@@ -775,10 +776,25 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
    * seen here, the full valuation measures the character screen)?
    */
   const lowersSpd = (key: string, relic: ScanRelic) => (vecOf(relic).SPD ?? 0) < (wornVec(key, relic.slot).SPD ?? 0) - 1e-9
-  /** Top `p` placements per mode for `relic` by `screenScore` (breaks priced, not deprioritized; SPD-lowering last unless allowed). */
+  /** The sustain floor (sustain.ts, ledger 242): per member, the stat its shield / heal scales with, if any. */
+  const sustains = new Map<string, Sustain | undefined>()
+  const sustainOfKey = (key: string): Sustain | undefined => {
+    if (!sustains.has(key)) {
+      const m = ctx.memberOf.get(key)!.m
+      sustains.set(key, sustainFor(m.character, m.lightCone?.id))
+    }
+    return sustains.get(key)
+  }
+  /** Does `relic` carry less of the member's sustain stat than the piece it wears (sustain.ts)? Such a placement is not screened. */
+  const lowersSustain = (key: string, relic: ScanRelic) => lowersSustainOf(sustainOfKey(key), vecOf(relic), wornVec(key, relic.slot))
+  /**
+   * Top `p` placements per mode for `relic` by `screenScore` (breaks priced, not deprioritized; SPD-lowering last unless allowed;
+   * sustain-lowering ones left out, sustain.ts).
+   */
   const screen = (relic: ScanRelic, p: number): Placement[] =>
     modes.flatMap((m, mi) =>
       m.keys
+        .filter(k => !lowersSustain(k, relic))
         .map(k => ({ m: mi, key: k, low: !allowSpd && lowersSpd(k, relic), g: screenScore(mi, k, relic) }))
         .sort((a, b) => Number(a.low) - Number(b.low) || b.g - a.g)
         .slice(0, p)
@@ -1107,6 +1123,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
     value,
     selfTest,
     lowersSpd,
+    lowersSustain,
     screenLowering,
     toUnits,
     label,

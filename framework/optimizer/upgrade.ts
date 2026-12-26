@@ -33,6 +33,7 @@
  *    the as-is relic's passes the benefit-check rule, value-rules.ts `levellingGain` / `passes`: mean > 2 SE over the paired HP
  *    scales (the noise rule, 2026-12-06) and >= 1% of the roster's value on average); E[gain] = E[value at +15] - value now; P(gain >= half a bar); the placement it
  *    would win. Placements that LOWER a member's SPD are left out and listed apart (the SPD-lowering rule, decisions.md 2026-12-06; `--allow-spd-lowering`).
+ *    Placements that lower a shield / heal unit's sustain stat are left out (the sustain floor, sustain.ts, ledger 242).
  *    MoC is valued as plain AV to clear (objective.ts `plainAvCost`).
  * 6. Stop rule (upgrade-plan.ts `decisionTree`): at each milestone, given the rolls so far, P(worth levelling); level on iff it is
  *    >= `--stop-p` (default 5%, user 2026-12-06: a large stock of upgrade materials, so long shots are taken; the .md shows
@@ -264,6 +265,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
         const brk = eng.breakCost(mi, k, best[0]).cost // a set tier it breaks, priced by its measured value (not excluded)
         for (const h of best) {
           if (!eng.allowSpd && eng.lowersSpd(k, h)) continue
+          if (eng.lowersSustain(k, h)) continue // the sustain floor (sustain.ts, ledger 242)
           const g = eng.proxyGain(m, k, h) - brk
           if (g > bm) {
             bm = g
@@ -653,6 +655,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
   )
   md.push(
     `**SPD-lowering placements** (a member's character-screen SPD drops) are left out of every value ${eng.allowSpd ? '— NOT here: this run has --allow-spd-lowering' : 'and listed apart (the SPD-lowering rule, decisions.md 2026-12-06: not recommended until settled; `--allow-spd-lowering` counts them)'}.`,
+    "**Sustain floor** (sustain.ts, ledger 242): a placement that gives a shield / heal unit (sustain-stats.json: Dan Heng PT's ATK, Hyacine's HP, Pearl's DEF) less of that stat than the piece it wears is not valued; the screens price stats on runs with nobody downed, where that stat reads as near worthless.",
   )
   md.push(
     `Future rolls at the mid tier; line choice exact (compositions). Relics shown as the game shows them (uid, slot, +level, set, main, substats with percent truncated and flat floored, wearer; framework/relics/display.ts, as show.mjs). A 3-liner's known 4th line is shown in [brackets] with the level it appears at. **P by the next roll** = P(worth levelling) after the next upgrade, by the line it goes into (the decision trees below give it at every milestone, so a stricter cut than ${Math.round(100 * pStop)}% can be read off).`,
