@@ -113,31 +113,36 @@ checked on 200 drawn attempts.
 - **Sprightly Vonwacq ropes** 23443, 31869 and 30130 (all +0, main ATK%, unequipped): not clearly better anywhere. Don't level
   them.
 
-### On hold: Anaxa on The Herta's team
+### Anaxa on The Herta's team: no relic change
 
-The only gains the attempts confirm are all for Anaxa, on MoC 1036 Node 3 (The Herta, Anaxa, Tribbie, Dan Heng PT), a past
-period standing in for future ones:
+The value check found gains for Anaxa on MoC 1036 Node 3 (The Herta, Anaxa, Tribbie, Dan Heng PT), a past period standing in
+for future ones: a Diviner of Distant Reach Body instead of his CRIT Rate Body 22875, and his Sprightly Vonwacq planars instead
+of Izumo Gensei and Takama Divine Realm. Don't take them: they come mostly from the sim's default play, not from the relics:
 
-- a Diviner of Distant Reach Body instead of his +15 CRIT Rate Body 22875 (18803, 24878, 24563 or 21816; +0.2 to +0.4 bars at
-  the likely +15 result);
-- his own Sprightly Vonwacq planar pieces instead of Izumo Gensei and Takama Divine Realm (+0.43 bars).
+- **The default play has Anaxa use his Skill whenever there is a Skill Point.** His extra turns (the Eagle of Twilight Line
+  4-piece) then spend points The Herta, who does about 75% of the damage, needs for her Enhanced Skill. A weaker Anaxa wastes
+  fewer points, so the team clears faster.
+- **Played better, his current build wins.** With his Skill kept for 2 or more Skill Points (a Basic ATK otherwise), the sim
+  clears that node in 10 cycles instead of 13 on his current relics, ahead of every relic swap. With that play the Sprightly
+  Vonwacq swap is a toss-up (it clears a little more often, but a cycle later).
+- **That node is decided by survival.** The team goes down in about 40% of drawn attempts (Anaxa most often), so anything that
+  shortens the fight looks like a relic gain there.
 
-Both go against expectations: losing a CRIT Rate main stat, the Eagle of Twilight Line 4-piece and Izumo's CRIT Rate should cost
-damage. Don't level or swap for these until it's clear why the sim prefers them.
+When you play The Herta with Anaxa: give The Herta the Skill Points, and let Anaxa Basic ATK at 1 point.
 
 ### Farming
 
 - **Best plan by the model:** Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 3 weeks, then Smelted
   Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 9 weeks, +2.32 bars.
-- **By attempts only Anaxa's part holds** (+0.40 bars, the Sprightly Vonwacq pieces above). The farmed build for Dan Heng PT,
-  priced at +0.88 by the model, makes the same Node 3 fail in the sim. So farming adds about what Anaxa's own pieces already
-  give. Skip it.
-- **Set checks:** everyone but Anaxa (above) keeps their sets. The EV's farm picks (Archer in As Navigator Isee Sees It, the
-  Trailblazer and The Herta in World-Remaking Deliverer, Dan Heng PT and Tribbie in Eagle of Twilight Line, Sprightly Vonwacq
-  for Dan Heng PT and Bronya) are not clearly better by attempts.
+- **By attempts it isn't worth it.** Only Anaxa's part holds (+0.40 bars), and that is the play effect above. The farmed build
+  for Dan Heng PT, priced at +0.88 by the model, makes the same Node 3 fail: it trades his ATK% main stats for SPD, and his shield
+  scales with ATK. Skip farming.
+- **Set checks:** everyone keeps their sets. The EV's picks (Archer in As Navigator Isee Sees It, the Trailblazer and The Herta
+  in World-Remaking Deliverer, Dan Heng PT and Tribbie in Eagle of Twilight Line, Sprightly Vonwacq for Dan Heng PT and Bronya)
+  are not clearly better by attempts; Anaxa's Sprightly Vonwacq is the toss-up above.
 
 ### What the checks can't see yet
 
 - Node 2's EV runs jitter by about 100 AV, so small relic gains there don't show.
-- The farm model prices a wearer's cavern and planar pieces one kind at a time. Dan Heng PT's farmed relics and planars each
-  helped alone and failed together, so a split plan can look better on paper than it is.
+- The relic screens price stats on runs where nobody goes down, so a shield or heal stat (Dan Heng PT's ATK) looks almost
+  worthless to them. The attempts catch this for the candidates they check, not for the rest.
