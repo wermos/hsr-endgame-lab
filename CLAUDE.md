@@ -21,7 +21,7 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger, open g
 
 ## Pins
 - Datamine 957e082 (4.7.0; `tools/nousr/.gamedata/SOURCE.txt`). Fribbels' kernel 96abed7 (+ patch F7; `tools/nousr/vendor/hsr-optimizer`).
-- NouSR b955de3 (the `tools/nousr` gitlink). Export used by the live plan: 2026-12-24T01-34-35.
+- NouSR 2dc22b9 (the `tools/nousr` gitlink). Export used by the live plan: 2026-12-24T01-34-35.
 - Anchors of recorded runs stay pinned to their recording's export (ledger 50); scenarios follow the newest export.
 
 ## Live periods (resets 04:00 CST = 01:30 IST)
