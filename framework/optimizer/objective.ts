@@ -832,20 +832,21 @@ export const PF_ANCHORS: ReadonlyArray<
   },
   // PF 2028 node 1, Herta (4-star) / The Herta / Tribbie / Dan Heng PT, Delirium, The Herta entering (recording rec-0933,
   // 2026-12-14; anchors/pf2028-n1-herta-herta-dhpt-points.json, user 2026-12-14, ledger 203). The anchor is the score (the node is
-  // not maxed: points = uncapped points): miss e = game / sim - 1 = 25,800 / 25,680 - 1 = +0.47% on NouSR addffec (ledger 221; 25,760 / +0.16% on cde1bc3),
-  // inside the nominal +-5% (fromMisses keeps the nominal width: bars only widen). Spread (spread/spread-2026-12-19.json, NouSR
-  // addffec): seeds 24,558-26,880 (5-95%) = EV -4.4%..+4.7% -> the bar [-5%, +5%].
+  // not maxed: points = uncapped points): miss e = game / sim - 1 = 25,800 / 25,920 - 1 = -0.46% on NouSR 8208190 (ledger 238: Dan
+  // Heng PT's Empyreanity read at use; 25,680 / +0.47% on addffec, ledger 221; 25,760 / +0.16% on cde1bc3), inside the nominal +-5%
+  // (fromMisses keeps the nominal width: bars only widen). Spread (spread/spread-2026-12-26.json, NouSR 8208190): seeds 24,560-26,880
+  // (5-95%) = EV -5.2%..+3.7% -> the bar [-5.5%, +5%] (2026-12-19 on addffec: -4.4%..+4.7%).
   {
     team: 'herta_herta_dhpt',
     node: 1,
     scenario: 'framework/validation/anchors/scenarios/rec0933-pf2028-n1-herta-herta-dhpt.scenario.json',
     anchor: 'pf2028-n1-herta-herta-dhpt-points',
     quantity: 'points',
-    sim: 25680,
+    sim: 25920,
     game: [25800],
     fromMisses: [-0.05, 0.05],
-    spread: [-0.04361370716510904, 0.04672897196261672],
-    ledger: 'ledger 203, 221',
+    spread: [-0.05246913580246915, 0.03703703703703698],
+    ledger: 'ledger 203, 221, 238',
   },
 ]
 
