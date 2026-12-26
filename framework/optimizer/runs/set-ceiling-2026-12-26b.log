@@ -1,0 +1,102 @@
+Set ceiling on the value engine — PF points uncapped; MoC counted av; inputs runs/starward-moc-1037-12.json, runs/starward-moc-1036-12.json@now, runs/starward-as-3023-4.json@now; characters: all
+MOC 1037 moc-1037-12 (starward-moc-1037-12.json): n1 archer_rmc [policy=n1_video + nemesis=archer], n2 phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon + lead=phainon], n3 elation [pearl.technique_target=yaoguang] on the recommended build; node values at scale 1: 378.4 AV, 1602.6 AV, 448.2 AV
+MOC 1036 moc-1036-12 (starward-moc-1036-12.json): n1 archer_rmc [policy=n1_video], n2 elation [pearl.technique_target=sw], n3 herta_dhpt [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base + lead=the_herta] on current builds; node values at scale 1: 226.6 AV, 329.6 AV, 1399.0 AV
+AS 3023 as-3023-4 (starward-as-3023-4.json): n1 elation [Demon City's Collapse + pearl.technique_target=sparxie], n2 archer_hyacine [Unstoppable Momentum], n3 herta_dhpt [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] on current builds; node values at scale 1: 3807 pts, 3344 pts, 3116 pts
+  settings MOC 1037 n2 phainon_dhpt_sunday_bronya: dhpt.technique_bondmate=phainon + lead=phainon | dhpt.technique_bondmate=phainon + lead=bronya <- baseline | dhpt.technique_bondmate=bronya + lead=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC 1037 n3 elation: pearl.technique_target=yaoguang <- baseline | pearl.technique_target=sw | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS 3023 n1 elation: Demon City's Collapse + pearl.technique_target=sparxie <- baseline | Magic Time + pearl.technique_target=yaoguang | Magic Time + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS 3023 n2 archer_hyacine: Unstoppable Momentum <- baseline | Unstoppable Force | Innervation (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS 3023 n3 herta_dhpt: Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC 1037 n1 archer_rmc: jitter 20.1 AV; detectable gain 25.4 AV at 5 scales vs the 1% bar 24.3 -> NOISY: 9 scales, detectable 18.9 AV
+    MOC 1037 n2 phainon_dhpt_sunday_bronya: jitter 11.7 AV; detectable gain 14.8 AV at 5 scales vs the 1% bar 24.3
+    MOC 1037 n3 elation: jitter 21.7 AV; detectable gain 27.5 AV at 5 scales vs the 1% bar 24.3 -> NOISY: 9 scales, detectable 20.5 AV
+    MOC 1036 n1 archer_rmc: jitter 0.0 AV; detectable gain 0.0 AV at 5 scales vs the 1% bar 19.6
+    MOC 1036 n2 elation: jitter 10.8 AV; detectable gain 13.6 AV at 5 scales vs the 1% bar 19.6
+    MOC 1036 n3 herta_dhpt: jitter 45.9 AV; detectable gain 58.1 AV at 5 scales vs the 1% bar 19.6 -> NOISY: 9 scales, detectable 43.3 AV
+    AS 3023 n1 elation: jitter 0.0 pts; detectable gain 0.0 pts at 5 scales vs the 1% bar 102.7
+    AS 3023 n2 archer_hyacine: jitter 802.7 pts; detectable gain 1015.4 pts at 5 scales vs the 1% bar 102.7 -> NOISY: 9 scales, detectable 756.8 pts
+    AS 3023 n3 herta_dhpt: jitter 15.3 pts; detectable gain 19.4 pts at 5 scales vs the 1% bar 102.7
+  MoC counted as: AV to clear (objective.ts plainAvCost); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 171 sims in 1 s on 8 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2340 probe sims in 2 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 974 sims in 1 s
+    Archer MOC 1037: Genius of Brilliant Stars 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.06 bars
+    Rin Tohsaka MOC 1037: Eagle of Twilight Line 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle MOC 1037: Sacerdos' Relived Ordeal 2-piece worth 94.20 bars, Diviner of Distant Reach 2-piece worth 94.20 bars, Sprightly Vonwacq 2-piece worth 80.81 bars
+    Trailblazer MOC 1037: Hero of Triumphant Song 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00), Sprightly Vonwacq 2-piece worth 0.17 bars
+    Phainon MOC 1037: Wavestrider Captain 4-piece worth 0.59 bars, Arcadia of Woven Dreams 2-piece worth 0.87 bars
+    Dan Heng • Permansor Terrae MOC 1037: Self-Enshrouded Recluse 4-piece worth 0.12 bars, Lushaka, the Sunken Seas 2-piece worth 0.45 bars
+    Sunday MOC 1037: Sacerdos' Relived Ordeal 4-piece worth 0.50 bars, Lushaka, the Sunken Seas 2-piece worth 0.62 bars
+    Bronya MOC 1037: Sacerdos' Relived Ordeal 4-piece worth 0.19 bars
+    Sparxie MOC 1037: Ever-Glorious Magical Girl 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.05 bars
+    Yao Guang MOC 1037: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.08 bars
+    Pearl MOC 1037: Dreamlit Actor 4-piece worth 0.05 bars, Sprightly Vonwacq 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Silver Wolf LV.999 MOC 1037: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+    Archer MOC 1036: Genius of Brilliant Stars 4-piece worth 27.00 bars, Tengoku@Livestream 2-piece worth 36.82 bars
+    Rin Tohsaka MOC 1036: Eagle of Twilight Line 4-piece worth 17.89 bars
+    Sparkle MOC 1036: Sacerdos' Relived Ordeal 2-piece worth 0.08 bars, Diviner of Distant Reach 2-piece worth 0.08 bars, Sprightly Vonwacq 2-piece worth 42.34 bars
+    Trailblazer MOC 1036: Hero of Triumphant Song 4-piece worth -0.00 bars, Sprightly Vonwacq 2-piece worth 65.02 bars
+    Sparxie MOC 1036: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang MOC 1036: Diviner of Distant Reach 4-piece worth 0.00 bars, Sprightly Vonwacq 2-piece worth 0.20 bars
+    Pearl MOC 1036: Dreamlit Actor 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth -0.00 bars
+    Silver Wolf LV.999 MOC 1036: Ever-Glorious Magical Girl 4-piece worth 0.06 bars, Punklorde Stage Zero 2-piece worth 0.02 bars
+    The Herta MOC 1036: Scholar Lost in Erudition 4-piece worth -0.31 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.29 bars
+    Anaxa MOC 1036: Eagle of Twilight Line 4-piece worth -0.43 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.07 bars
+    Tribbie MOC 1036: Poet of Mourning Collapse 4-piece worth -0.18 bars (a gain from breaking that fails the noise rule: priced 0.00), Bone Collection's Serene Demesne 2-piece worth 0.09 bars
+    Dan Heng • Permansor Terrae MOC 1036: Self-Enshrouded Recluse 4-piece worth -0.13 bars (a gain from breaking that fails the noise rule: priced 0.00), Lushaka, the Sunken Seas 2-piece worth -0.16 bars
+    Sparxie AS 3023: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang AS 3023: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.04 bars
+    Pearl AS 3023: Dreamlit Actor 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
+    Silver Wolf LV.999 AS 3023: Ever-Glorious Magical Girl 4-piece worth 0.11 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+    Archer AS 3023: Genius of Brilliant Stars 4-piece worth 0.30 bars, Tengoku@Livestream 2-piece worth 0.77 bars
+    Rin Tohsaka AS 3023: Eagle of Twilight Line 4-piece worth -0.51 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle AS 3023: Sacerdos' Relived Ordeal 2-piece worth 0.03 bars, Diviner of Distant Reach 2-piece worth 0.03 bars, Sprightly Vonwacq 2-piece worth -0.46 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Hyacine AS 3023: Warrior Goddess of Sun and Thunder 4-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    The Herta AS 3023: Scholar Lost in Erudition 4-piece worth 0.14 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.18 bars
+    Anaxa AS 3023: Eagle of Twilight Line 4-piece worth 0.17 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.10 bars
+    Tribbie AS 3023: Poet of Mourning Collapse 4-piece worth 0.14 bars, Bone Collection's Serene Demesne 2-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Dan Heng • Permansor Terrae AS 3023: Self-Enshrouded Recluse 4-piece worth 0.11 bars, Lushaka, the Sunken Seas 2-piece worth 0.17 bars
+  export: archive_output-2026-12-24T01-34-35.json
+  sets the sim can run: 23 relic, 16 planar; not modelled (cannot be simulated): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
+
+Relabels: 16 characters on 36 nodes, 1028 options (~64 per character) = 2312 builds x ~14 sims (node settings x HP scales) = ~32625 sims (cached ones are not repeated); then 2+2 pairs of the 3 best 2-piece probes
+  32636 sims in 25 s
+  self-test (current sets relabelled to themselves): largest change 0 (0 expected)
+  2+2 pairs: 9 options, 261 sims
+  owned lens: 34 owned builds simulated (861 sims, 53 s); costs from 2000 random drops per (member, slot, main stat)
+  combined pairs simulated: 2
+
+Top 5 options by attempts (each on the mode where it counts most; relabelled pieces vs the current build):
+  Bronya Sprightly Vonwacq (MOC 1037): EV 0.81 bars; -0.63 +- 0.43 bars by attempts (best of 3, 200 seeds; phainon_dhpt_sunday_bronya 1928 -> 1991 AV): not clearly better
+  Anaxa Lushaka, the Sunken Seas (MOC 1036): EV 0.70 bars; +0.08 +- 0.12 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1364 AV): not clearly better
+  Dan Heng • Permansor Terrae Sprightly Vonwacq (MOC 1036): EV 0.67 bars; -0.26 +- 0.15 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1466 AV): not clearly better
+  Anaxa Sprightly Vonwacq (MOC 1036): EV 0.65 bars; +0.23 +- 0.12 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1319 AV): not clearly better
+  Dan Heng • Permansor Terrae Eagle of Twilight Line (4) (MOC 1037): EV 0.61 bars; -0.16 +- 0.39 bars by attempts (best of 3, 200 seeds; phainon_dhpt_sunday_bronya 1928 -> 1944 AV): not clearly better
+
+Verdicts by attempts (8 checks; the EV verdict only screens):
+  Archer relic: keep (EV said farm As Navigator Isee Sees It (4); by attempts: +0.01 +- 0.01 bars by attempts (best of 3, 200 seeds; archer_hyacine 3355 -> 3366 pts): not clearly better)
+  Trailblazer relic: keep (EV said farm World-Remaking Deliverer (4); by attempts: +0.09 +- 0.03 bars by attempts (best of 3, 200 seeds; archer_rmc 342 -> 333 AV): not clearly better)
+  Bronya planar: keep (EV said farm Sprightly Vonwacq; by attempts: -0.63 +- 0.43 bars by attempts (best of 3, 200 seeds; phainon_dhpt_sunday_bronya 1928 -> 1991 AV): not clearly better)
+  The Herta relic: keep (EV said farm World-Remaking Deliverer (4); by attempts: -0.62 +- 0.15 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1576 AV): clearly worse)
+  Anaxa planar: re-equip owned Sprightly Vonwacq (by attempts: +0.43 +- 0.12 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1259 AV): worth it); EV said farm Lushaka, the Sunken Seas, by attempts +0.08 +- 0.12 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1364 AV): not clearly better
+  Tribbie relic: keep (EV said farm Eagle of Twilight Line (4); by attempts: -0.01 +- 0.15 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1393 AV): not clearly better)
+  Tribbie planar: keep (EV said re-equip Giant Tree of Rapt Brooding; by attempts: -0.47 +- 0.18 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1531 AV): clearly worse)
+  Archer: relic keep (EV said farm As Navigator Isee Sees It (4); by attempts: +0.01 +- 0.01 bars by attempts (best of 3, 200 seeds; archer_hyacine 3355 -> 3366 pts): not clearly better) | planar keep
+  Rin Tohsaka: relic keep | planar keep
+  Sparkle: relic keep | planar keep
+  Trailblazer: relic keep (EV said farm World-Remaking Deliverer (4); by attempts: +0.09 +- 0.03 bars by attempts (best of 3, 200 seeds; archer_rmc 342 -> 333 AV): not clearly better) | planar keep
+  Phainon: relic keep | planar keep
+  Dan Heng • Permansor Terrae: relic keep (the best ceiling, Eagle of Twilight Line (4) +0.61 bars, out of reach: ~>=172,350 TP at Path of Gelid Wind) | planar keep (the best ceiling, Sprightly Vonwacq +0.67 bars, out of reach: ~197,726 TP at Smelted Heart)
+  Sunday: relic keep | planar keep
+  Bronya: relic keep | planar keep (EV said farm Sprightly Vonwacq; by attempts: -0.63 +- 0.43 bars by attempts (best of 3, 200 seeds; phainon_dhpt_sunday_bronya 1928 -> 1991 AV): not clearly better)
+  Sparxie: relic keep | planar keep
+  Yao Guang: relic keep | planar keep
+  Pearl: relic keep | planar keep
+  Silver Wolf LV.999: relic keep | planar keep
+  The Herta: relic keep (EV said farm World-Remaking Deliverer (4); by attempts: -0.62 +- 0.15 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1576 AV): clearly worse) | planar keep (Sigonia, the Unclaimed Desolation +0.33 bars is not counted: "no bonus" does as well, so the gain is from dropping the current set, not from its bonus)
+  Anaxa: relic keep (Genius of Brilliant Stars (4) +0.56 bars is not counted: "no bonus" does as well, so the gain is from dropping the current set, not from its bonus) | planar re-equip owned Sprightly Vonwacq (by attempts: +0.43 +- 0.12 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1259 AV): worth it); EV said farm Lushaka, the Sunken Seas, by attempts +0.08 +- 0.12 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1364 AV): not clearly better
+  Tribbie: relic keep (EV said farm Eagle of Twilight Line (4); by attempts: -0.01 +- 0.15 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1393 AV): not clearly better) | planar keep (EV said re-equip Giant Tree of Rapt Brooding; by attempts: -0.47 +- 0.18 bars by attempts (best of 3, 200 seeds; herta_dhpt 1389 -> 1531 AV): clearly worse)
+  Hyacine: relic keep | planar keep
+
+37321 sims, 2.4 min; wrote runs/set-ceiling-2026-12-26b.md, runs/set-ceiling-2026-12-26b.json and runs/set-ceiling-2026-12-26b.log
