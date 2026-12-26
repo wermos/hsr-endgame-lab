@@ -21,13 +21,13 @@ to game text / data, Fribbels' kernel, or an in-game observation (ledger, open g
 
 ## Pins
 - Datamine 957e082 (4.7.0; `tools/nousr/.gamedata/SOURCE.txt`). Fribbels' kernel 96abed7 (+ patch F7; `tools/nousr/vendor/hsr-optimizer`).
-- NouSR 8208190 (the `tools/nousr` gitlink). Export used by the live plan: 2026-12-24T01-34-35.
+- NouSR b955de3 (the `tools/nousr` gitlink). Export used by the live plan: 2026-12-24T01-34-35.
 - Anchors of recorded runs stay pinned to their recording's export (ledger 50); scenarios follow the newest export.
 
 ## Live periods (resets 04:00 CST = 01:30 IST)
 | Mode | Ends (IST) | State | Plan |
 |---|---|---|---|
-| MoC 1037 "Echo of Darkness" | 2027-01-25 01:29 | Node 1 banked at 1 (2026-12-24, rec-2346, ledger 231); Nodes 2-3 open | `playbook.md` (P57; ledger 232-233) |
+| MoC 1037 "Echo of Darkness" | 2027-01-25 01:29 | Node 1 banked at 1 (2026-12-24, rec-2346, ledger 231); Nodes 2-3 open | `playbook.md` (P57; ledger 232-233, rechecked 240) |
 | AS "Navigator's Netherveil" (data group 3022; our files say 3023) | 2026-12-28 01:29 | banked 10,243, Prismatic (ledger 210) | none |
 | PF 2028 | 2027-01-11 01:29 | banked 99,640, Prismatic (ledger 223) | none |
 
