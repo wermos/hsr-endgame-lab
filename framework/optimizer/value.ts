@@ -30,7 +30,7 @@
  * PF points: `--pf-score`, default 'uncapped' here (objective.ts `pfPoints`; relics outlive this patch's 40,000 cap); MoC:
  * MoC: plain AV to clear per node (`plainAvCost`); the Starward cycles cost is not used here (retired in the value engine 2026-12-26).
  * SPD-lowering placements (a touched member's character-screen SPD drops) are left out of `best` / `worth` and kept in
- * `bestSpdLowering` (CLAUDE.md OP2) unless `--allow-spd-lowering`; rules in value-rules.ts.
+ * `bestSpdLowering` (the SPD-lowering rule, decisions.md 2026-12-06) unless `--allow-spd-lowering`; rules in value-rules.ts.
  *
  * `scaledJudge` (the pooled perturbed sims) is also starward.ts's benefit check.
  */
@@ -278,7 +278,7 @@ export interface PlacementValue extends Placement {
   infeasible?: string
   /** Character-screen SPD of the members it touches, before -> after (the member, and a swap partner). */
   spd: Array<{ key: string; before: number; after: number }>
-  /** Some touched member's SPD drops (CLAUDE.md OP2): left out of `best` / `worth` unless --allow-spd-lowering. */
+  /** Some touched member's SPD drops (the SPD-lowering rule, decisions.md 2026-12-06): left out of `best` / `worth` unless --allow-spd-lowering. */
   spdLowering: boolean
   /** Set tiers this placement breaks on the member ("breaks Sacerdos' Relived Ordeal 4->2"), '' when none. */
   breaks: string
@@ -784,7 +784,7 @@ export async function loadEngine(entryUrl: URL, files: string[], o: { log?: (s: 
         .slice(0, p)
         .map(({ m, key }) => ({ m, key })),
     )
-  /** Per mode the top SPD-lowering placement by `screenScore`, to report what is left out (CLAUDE.md OP2). */
+  /** Per mode the top SPD-lowering placement by `screenScore`, to report what is left out (the SPD-lowering rule, decisions.md 2026-12-06). */
   const screenLowering = (relic: ScanRelic): Placement[] =>
     modes.flatMap((m, mi) =>
       m.keys

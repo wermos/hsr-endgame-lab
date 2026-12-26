@@ -62,10 +62,10 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
 - **PF / AS rules** live in `src/modes/pureFiction.ts` / `apocalypticShadow.ts`: check the period's scoring ability configs
   still match (module headers name them). A new period's Grit buffs (PF, MazeBuff ids) or period buff / Steadfast params (AS) that
   the stage file lacks stop the run with an error naming the stage (review-harsh F-22 / F-23): decode them, never patch a default.
-- **Ally debuffs and crowd control** (reviews SU-5, FX-7, BR-3): if a new stage's enemies debuff or control allies (DEF down,
-  Imprison, Freeze, Entanglement), the engine ignores them and so also the dispels and resists that answer them (Sunday's Haven in
-  Palm, Fu Xuan's Liuren, Dan Heng PT's and Bronya's dispels, Mem's dispel, Herta's Puppet). Note the stage in `data-report.md` and
-  widen that node's bar.
+- **Ally debuffs and crowd control** (reviews SU-5, FX-7, BR-3; modelled since 2026-12-14): check that a new stage's debuffs and
+  crowd control on allies (DEF down, Imprison, Freeze, Entanglement) are decoded: chance-based ones run in the drawn runs only,
+  certain ones in EV (NouSR DESIGN.md "Ally crowd control"). An undecoded enemy passive is a run warning: decode it or note it in
+  `data-report.md` and widen that node's bar.
 - Tests: `npm test` (fully green, no exceptions: AGENTS.md X1), `npm run typecheck`, `npm run build`.
 
 ## 5. Scenarios and the optimizer
@@ -91,8 +91,10 @@ Pick the group by its **dates**, not its name (AS 3022 and 3023 are both "Naviga
   modelled (the kit stops the run on a stage whose enemies lack a team element); both first, then `silverwolf-team` and a review
   of the module. A new team with Dan Heng PT gets a `dhpt.technique_bondmate` kit variant (its values = the other members; a
   variant is also the run's leader, `leader.ts`). Write the advice into
-  CLAUDE.md "Current state" and the ledger's open predictions (with the command), and mark the previous period's advice SUPERSEDED
-  in the same commit (review F-02); a change is only a recommendation when its gain exceeds the error bar (`objective.ts`).
+  `playbook.md` (only modes not yet at full stars / Prismatic) and the ledger's open predictions (with the command), update
+  CLAUDE.md "Live periods", and mark the previous period's advice SUPERSEDED in the same commit (review F-02); a change is only a
+  recommendation when it passes the one decision rule and its gain exceeds the error bar (`objective.ts`). Starward and the value
+  commands run only on modes not yet finished (decisions 2026-12-25 / 2.2).
 
 ## 6. In-game anchors (before trusting a period's numbers)
 Per mode, one **full-fight recording** of a node with a team we simulate, plus its **results screen**. Write the prediction into
@@ -100,8 +102,9 @@ Per mode, one **full-fight recording** of a node with a team we simulate, plus i
 - **MoC:** the results screen's "Cycles Used: Cycle N" counts cycle BOUNDARIES crossed: NouSR cycle c -> game N = c - 1
   (ledger 42; `objective.ts gameCycles`). Compare N, and from the recording the AV/time of each wave clear and boss phase change.
 - **PF:** the node's points from the results screen vs `stage.score.points`, and per wave (`parts`: wave 1 Ensemble, wave 2/3
-  Boss) from the recording's score counter. PF 2028 is anchored on node 1 for Elation only (recording I1, a clear AV turned into
-  uncapped points: `objective.ts` `PF_ANCHORS`, 2026-12-09); other PF teams and nodes have the nominal bar.
+  Boss) from the recording's score counter. PF 2028 is anchored on node 1 for Elation (recording I1, a clear AV turned into
+  uncapped points: `objective.ts` `PF_ANCHORS`, 2026-12-09) and Herta / The Herta / Tribbie / Dan Heng PT (rec-0933, ledger 203);
+  other PF teams and nodes have the nominal bar.
 - **AS:** the node's points vs `stage.score` (`parts`: Boss HP, action value left) and when Steadfast Safeguard broke.
 - Also: a boss's first two turns (pattern check), and one enemy HP bar read at a known moment if possible.
 
@@ -113,6 +116,13 @@ random-target spread (user 2026-12-09 (c)): after the new period's anchors exist
 `node framework/validation/anchors/run.mjs --spread --write` and paste the `spread` literals `objective.test.ts` asks for
 (`MOC_ANCHORS`, `AS_SPREADS`, `PF_ANCHORS`); the old period's spreads and node spreads go with its anchors. Every ❌ is investigated before building on it;
 open guesses go to `framework/validation/assumptions.md`, engine readings to `tools/nousr/docs/in-game-checks.md`.
+
+## 8. Close out the period that ended
+- CLAUDE.md "Live periods": the old row out, the new one in; `playbook.md`: the ended mode's section out (a banked mode leaves it).
+- `optimizer/basket.json`: the ended period's runs from `live` to `recent` (keep the last one or two per remaining mode; no PF).
+- Scenarios: put the period id in new per-node scenario names (`-moc1037-n1`); rename or retire the old period's.
+- Move the old period's run files to `optimizer/runs/<period>/`; the AS label (data group 3022 vs our 3023 files) at the next AS.
+- A prediction row for the new plan; the new period's first anchor once a recording exists.
 
 ## Dry run (2026-12-05, current periods, commit 957e082)
 `fetch.mjs --verify` / `--extra --verify`: downloaded files byte-identical to the local copies (ElationSkill, AvatarConfigLD,

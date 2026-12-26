@@ -32,7 +32,7 @@
  *    boots for Dan Heng PT gained as much at +0 as at +15): P(worth levelling) = P(per mode, the +15 relic's per-scale gain minus
  *    the as-is relic's passes the benefit-check rule, value-rules.ts `levellingGain` / `passes`: mean > 2 SE over the paired HP
  *    scales (the noise rule, 2026-12-06) and >= 1% of the roster's value on average); E[gain] = E[value at +15] - value now; P(gain >= half a bar); the placement it
- *    would win. Placements that LOWER a member's SPD are left out and listed apart (CLAUDE.md OP2; `--allow-spd-lowering`).
+ *    would win. Placements that LOWER a member's SPD are left out and listed apart (the SPD-lowering rule, decisions.md 2026-12-06; `--allow-spd-lowering`).
  *    MoC is valued as plain AV to clear (objective.ts `plainAvCost`).
  * 6. Stop rule (upgrade-plan.ts `decisionTree`): at each milestone, given the rolls so far, P(worth levelling); level on iff it is
  *    >= `--stop-p` (default 5%, user 2026-12-06: a large stock of upgrade materials, so long shots are taken; the .md shows
@@ -393,7 +393,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
             .join('')}`
         : ''
     const nowBest = now.best.filter(b => b && b.units > 0).sort((a, b) => b!.units - a!.units)[0]
-    // SPD-lowering placements that would beat the allowed best (left out of the value; CLAUDE.md OP2).
+    // SPD-lowering placements that would beat the allowed best (left out of the value; the SPD-lowering rule, decisions.md 2026-12-06).
     const lowNotes = new Map<string, number>()
     for (const v of [now, ...vals])
       v.bestSpdLowering.forEach((b, mi) => {
@@ -652,7 +652,7 @@ export async function upgrade(entryUrl: URL, files: string[]): Promise<void> {
     `**Value now** = the relic as it is (current level and lines) on the same placements; * = it already passes the benefit check (an optimizer move, no levelling needed). **E[gain]** = E[value at +15] - value now. **P(worth levelling)** = P(the +15 relic's per-scale gain over the relic as it is now passes the benefit check in at least one mode: a significant gain by the noise rule and >= ${(100 * eng.minRel).toFixed(0)}% of the roster's value on average; about 0.2 error bars). **P(>=½ bar)** = P(levelling gain >= 0.5 error bars). **Stop rule:** level on while P(worth levelling | rolls so far) >= ${Math.round(100 * pStop)}%; stop at once when nothing left can win.`,
   )
   md.push(
-    `**SPD-lowering placements** (a member's character-screen SPD drops) are left out of every value ${eng.allowSpd ? '— NOT here: this run has --allow-spd-lowering' : 'and listed apart (CLAUDE.md OP2: not recommended until settled; `--allow-spd-lowering` counts them)'}.`,
+    `**SPD-lowering placements** (a member's character-screen SPD drops) are left out of every value ${eng.allowSpd ? '— NOT here: this run has --allow-spd-lowering' : 'and listed apart (the SPD-lowering rule, decisions.md 2026-12-06: not recommended until settled; `--allow-spd-lowering` counts them)'}.`,
   )
   md.push(
     `Future rolls at the mid tier; line choice exact (compositions). Relics shown as the game shows them (uid, slot, +level, set, main, substats with percent truncated and flat floored, wearer; framework/relics/display.ts, as show.mjs). A 3-liner's known 4th line is shown in [brackets] with the level it appears at. **P by the next roll** = P(worth levelling) after the next upgrade, by the line it goes into (the decision trees below give it at every milestone, so a stricter cut than ${Math.round(100 * pStop)}% can be read off).`,

@@ -47,7 +47,7 @@ calibration makes the sim the referee.
 
 ## Relabels that are not allowed
 
-557 of run 1's 2,709 relabels were refused, all by the SPD rule (CLAUDE.md OP2), none by an error:
+557 of run 1's 2,709 relabels were refused, all by the SPD rule (the SPD-lowering rule, decisions.md 2026-12-06), none by an error:
 
 - Poet of Mourning Collapse as a 4-piece (its 4-piece lowers SPD by 8%): 18 wearers.
 - Sparkle (Sacerdos' Relived Ordeal + Diviner of Distant Reach), Yao Guang (Diviner), Pearl (Dreamlit Actor) and Hyacine

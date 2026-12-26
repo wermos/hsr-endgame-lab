@@ -17,7 +17,7 @@
  *    0.96-1.04 paired, 9 scales on noisy nodes), gain = objective change vs the current build, in error-bar units (bars).
  *    The noise rule (value-rules.ts): a gain counts when mean > 2 x SE over the paired scales; it "passes" when also >= 1% of the
  *    mode's roster. Account value of an option = the sum over modes of its counted gain floored at 0 (loadouts: a mode where it does
- *    not help keeps its old pieces). SPD-lowering builds and turn-order breaks (Archer slower than Sparkle) do not count (OP2).
+ *    not help keeps its old pieces). SPD-lowering builds and turn-order breaks (Archer slower than Sparkle) do not count (the SPD-lowering rule, decisions.md 2026-12-06).
  *    Self-test: the current sets relabelled to themselves (per build: a character may wear other sets in another mode) must change
  *    nothing (the run is INVALID otherwise). Reference: "no bonus" of each kind (every piece a different filler set).
  * 2. Owned lens: for the `--top` options per kind (by account value), the account's own pieces of the target set (any main stat),
@@ -26,7 +26,7 @@
  * 3. Cost to acquire (the same `--top` options): the reference build = the mode where the option counts most. A slot needs farming
  *    unless the worn piece already is the target set or an owned piece of it is AT LEAST AS GOOD: proxy value >= the worn piece's
  *    (the engine's sim-measured stat weights of that member on that node: a linear proxy calibrated by finite differences of the
- *    sim; it weighs main stats too, so any main stat may qualify) AND carries no less flat SPD (the SPD floor, CLAUDE.md OP2: the
+ *    sim; it weighs main stats too, so any main stat may qualify) AND carries no less flat SPD (the SPD floor, the SPD-lowering rule, decisions.md 2026-12-06: the
  *    engine does not count SPD-lowering builds, and the proxy alone reads a node where stats barely matter, e.g. MoC n3 for the
  *    Elation team, as "any piece will do"). A drop of the target set in that slot is at least as good with
  *    probability q = sum over main stats of MAIN_ODDS x q(main), each q(main) from `--draws` random +15 drops (drops.ts
@@ -744,7 +744,7 @@ export async function setCeiling(entryUrl: URL, who: string, files: string[]): P
   )
   if (invalid) md.push(`**INVALID: the self-test failed (a relabel to the current sets moved the result by ${selfDev}).**`, '')
   md.push(
-    "**How to read:** each character keeps its exact pieces; only the set ids change (relabel), so a gain is purely the set bonus, simulated on the node(s) where the Starward runs field the character. Gains in error-bar units (bars: MoC AV/100 over the team's bar, PF/AS relative points over the bar) +- the standard error over the paired enemy-HP scales; `*` = passes the benefit check (mean > 2 SE and >= 1% of the roster), `~` = significant but under 1%, `SPD-` = lowers the character-screen SPD (not counted, OP2). **total** = sum over modes of the counted gains (floored at 0: loadouts let a mode keep its old set). **owned** = the account's own pieces of that set (any main stat, no less flat SPD, best by the sim-derived proxy, not worn by another member of the mode's roster), simulated as a real build. **TP** = expected Trailblaze Power until every slot that needs it has a drop of the set (any main stat) at least as good by the sim-derived proxy and with no less flat SPD (in brackets: the proxy alone, without the SPD floor); levelling not counted; `>=` = a slot had no qualifying drop in the sample (rule-of-three bound).",
+    "**How to read:** each character keeps its exact pieces; only the set ids change (relabel), so a gain is purely the set bonus, simulated on the node(s) where the Starward runs field the character. Gains in error-bar units (bars: MoC AV/100 over the team's bar, PF/AS relative points over the bar) +- the standard error over the paired enemy-HP scales; `*` = passes the benefit check (mean > 2 SE and >= 1% of the roster), `~` = significant but under 1%, `SPD-` = lowers the character-screen SPD (not counted: the SPD-lowering rule). **total** = sum over modes of the counted gains (floored at 0: loadouts let a mode keep its old set). **owned** = the account's own pieces of that set (any main stat, no less flat SPD, best by the sim-derived proxy, not worn by another member of the mode's roster), simulated as a real build. **TP** = expected Trailblaze Power until every slot that needs it has a drop of the set (any main stat) at least as good by the sim-derived proxy and with no less flat SPD (in brackets: the proxy alone, without the SPD floor); levelling not counted; `>=` = a slot had no qualifying drop in the sample (rule-of-three bound).",
     '',
   )
   md.push(

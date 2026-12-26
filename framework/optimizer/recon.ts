@@ -14,7 +14,7 @@
  * summed over modes. No SPD / ERR refusal and no main-stat refusal (fixed 2026-12-06: the old pricing scored 1,498 of ~3,450
  * candidates 0 unsimulated, and every box whose main stat differed from the worn one). Hard rules only (one relic per slot;
  * Archer slower than Sparkle). PF points uncapped and MoC plain AV by default (objective.ts `pfPoints`, `MocScore`); placements
- * that lower a member's SPD are left out (CLAUDE.md OP2) unless `--allow-spd-lowering`.
+ * that lower a member's SPD are left out (the SPD-lowering rule, decisions.md 2026-12-06) unless `--allow-spd-lowering`.
  * Then per target and slot: E[best of the boxes landing in the slot] = framework/relics/orderstats.ts `expectedSlotGain`
  * (Binomial(n, 1/6)), with a bootstrap standard error over the samples. Allocation: the event stores one relic per slot type
  * (6 in total); each slot type goes to one target, boxes split over up to 3 targets (steps of 10).

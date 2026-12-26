@@ -7,7 +7,7 @@
  *   scale", which a long step-like node (MoC 1036 n3, +-100-160 AV from any change) passed by chance (2026-12-06 runs).
  *   Scales a placement did not run are NaN and left out. No per-node constants: noisy nodes get more scales instead (value.ts).
  * - `bestPerMode`: per mode the best placement by mean error-bar units, leaving out infeasible ones and, unless allowed,
- *   SPD-LOWERING ones (2026-12-06, CLAUDE.md OP2: the Starward optimizer lists SPD-lowering moves apart, "not recommended
+ *   SPD-LOWERING ones (2026-12-06, the SPD-lowering rule, decisions.md 2026-12-06: the Starward optimizer lists SPD-lowering moves apart, "not recommended
  *   until settled"; `--allow-spd-lowering` opts in).
  * - `levellingGain`: the levelling question (coordinator 2026-12-06: ATK boots on Dan Heng PT were "worth levelling" because
  *   ANY non-SPD boots gained the same at +0): per mode the +15 relic's best per-scale change minus the as-is relic's best (each

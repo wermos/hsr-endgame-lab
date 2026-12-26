@@ -59,6 +59,16 @@ function frameworkTests() {
 const vite = path.join(nousr, 'node_modules', 'vite', 'bin', 'vite.js')
 const STEPS = [
   {
+    // Docs and records (user 2026-12-26, maintenance plan 2.9): home paths, `git diff --check`, ledger citations, backticked paths,
+    // CLAUDE.md pins; warns on CLAUDE.md size and old untracked files. validation/docs-check.mjs.
+    id: 'docs',
+    group: 'fast',
+    title: 'docs and records',
+    cwd: root,
+    cmd: [node, path.join(here, 'validation', 'docs-check.mjs')],
+    summary: /(docs: [^\n]*)/,
+  },
+  {
     // The formatter (user 2026-12-26, maintenance plan 2.8): framework code as prettier prints it (.prettierrc.json; data and docs
     // left out by .prettierignore). Fix with: node framework/node_modules/prettier/bin/prettier.cjs --write framework
     id: 'format',

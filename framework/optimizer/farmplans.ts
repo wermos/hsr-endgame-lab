@@ -276,7 +276,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
       let x: number
       if (v.infeasible || v.error || (!eng.allowSpd && v.spdLowering) || !Number.isFinite(v.units)) {
         x = -Infinity
-        // Why: a turn order the engine checks (e.g. Archer slower than Sparkle), SPD lowered (CLAUDE.md OP2), or anything else.
+        // Why: a turn order the engine checks (e.g. Archer slower than Sparkle), SPD lowered (the SPD-lowering rule, decisions.md 2026-12-06), or anything else.
         if (v.infeasible?.includes('would not stay slower')) refused[j.w].order++
         else if (!v.infeasible && !v.error && v.spdLowering) refused[j.w].spd++
         else refused[j.w].other++
@@ -923,7 +923,7 @@ export async function farmPlans(entryUrl: URL, files: string[]): Promise<void> {
   })
   md.push(
     '',
-    `Set tables: ${tablesFrom ? `read from \`${tablesFrom.split(/[\\/]/).at(-1)}\`` : 'simulated in this run'}. Relabels not allowed: ${entries.filter(x => x === -Infinity).length} (${why()}; a relabel that leaves a set whose bonus gives SPD, or makes Poet of Mourning Collapse's 4-piece, lowers SPD: CLAUDE.md OP2).`,
+    `Set tables: ${tablesFrom ? `read from \`${tablesFrom.split(/[\\/]/).at(-1)}\`` : 'simulated in this run'}. Relabels not allowed: ${entries.filter(x => x === -Infinity).length} (${why()}; a relabel that leaves a set whose bonus gives SPD, or makes Poet of Mourning Collapse's 4-piece, lowers SPD: the SPD-lowering rule, decisions.md 2026-12-06).`,
     '',
   )
   md.push(

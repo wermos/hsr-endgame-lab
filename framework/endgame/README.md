@@ -15,13 +15,8 @@ Formula: stat = MonsterTemplateConfig base × MonsterConfig ratio × EliteGroup 
 A new period: `new-reset.md`.
 
 ## Current modes
-| Mode | Period | Dates (UTC+8) | Key rule |
-|---|---|---|---|
-| Memory of Chaos | Survival of the Fittest (group 1036) | 2026-11-02 → 12-14 | Ally Ult → +5 Punchline; each cycle start Aha extra turn at fixed 20 Punchline (no consumption) |
-| MoC (next) | Echo of Darkness (1037) | 12-14 → 2027-01-25 | (community summary) Basic ATK DMG +50%; Basic ATKs stack hits (max 15) that deal True DMG each cycle |
-| Pure Fiction | Fiction Made Truth (2028) | 11-30 → 2027-01-11 | Punchline → Grit; Surging Grit: Aha extra turn at 20, enemies +50% DMG taken, Aha SPD +40 |
-| Apocalyptic Shadow | Navigator's Netherveil (3023) | 11-16 → 12-28 | Breaking Steadfast Safeguard activates all allies' Ults; Skill DMG taken +25%, Elation DMG taken +15% |
-| Anomaly Arbitration | Hidden Stage | 11-11 → 12-23 06:00 | Knights Lv95 (6 cycles), King Lv100; harsh per-knight traits |
+The live periods are in CLAUDE.md "Live periods" (the one place). The tables below are the stage notes of 2026-12-04 (MoC 1036
+"Survival of the Fittest", PF 2028, AS "Navigator's Netherveil"), kept as history.
 
 ## MoC 12 "Survival of the Fittest" (Lv95, ATK 625.5, DEF 1150; Starward: 45 cycles over 3 nodes)
 | Node | Wave | Enemy | HP | SPD | Tough | Weak |

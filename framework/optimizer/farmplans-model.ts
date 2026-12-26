@@ -10,7 +10,7 @@
  * relative to the current build: a 4-piece of S, a 2-piece of S with no other bonus, a 2+2 of S with a set the wearer now wears, no
  * bonus at all, a planar pair of S. A 2+2 of two sets the table does not hold is priced additively: two(S) + two(T) - none.
  * A set with no table entry (not modelled by the sim) gives no bonus. A relabel that lowers SPD or breaks a turn order is not
- * allowed (-Infinity; CLAUDE.md OP2), nor a farmed piece with less flat SPD than the piece it replaces (the SPD floor).
+ * allowed (-Infinity; the SPD-lowering rule, decisions.md 2026-12-06), nor a farmed piece with less flat SPD than the piece it replaces (the SPD floor).
  *
  * The Monte Carlo: a trial draws the plan's drops in order (the driver: drops.ts, the same random numbers for every domain of a
  * kind, so domains differ by their sets, not by luck). Every wearer keeps its best 3 farmed pieces per (slot, set) by its own proxy.

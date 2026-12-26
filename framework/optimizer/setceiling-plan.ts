@@ -178,7 +178,7 @@ export interface WornPiece {
 /**
  * The account's own pieces for an option: per option slot, the worn piece when it already is the target set, else the owned piece
  * of the target set (any main stat: the proxy weighs main stats too, and the real build is simulated), not in `unavailable` (worn
- * by another member of the mode) and not carrying less flat SPD than the worn piece (the SPD floor, CLAUDE.md OP2: the engine does
+ * by another member of the mode) and not carrying less flat SPD than the worn piece (the SPD floor, the SPD-lowering rule, decisions.md 2026-12-06: the engine does
  * not count SPD-lowering builds), with the highest proxy (ties: higher level, then lower uid). `missing` = slots with no such
  * piece. `changed` = the slots whose piece changes.
  */
@@ -308,7 +308,7 @@ export interface ModeScore {
 }
 type PerMode = Array<ModeScore | undefined>
 
-/** Whether a mode's result is usable at all (simulated, no refusal, and not SPD-lowering unless allowed: CLAUDE.md OP2). */
+/** Whether a mode's result is usable at all (simulated, no refusal, and not SPD-lowering unless allowed: the SPD-lowering rule, decisions.md 2026-12-06). */
 const usable = (x: ModeScore | undefined, allowSpd: boolean): x is ModeScore =>
   !!x && !x.infeasible && !x.error && (allowSpd || !x.spdLowering) && Number.isFinite(x.units)
 /** Units that count in a mode: a significant gain, else 0 (a loss is floored at 0: with loadouts a mode keeps its old pieces). */

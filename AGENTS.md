@@ -17,14 +17,17 @@ in-game recordings. It will be reused for many resets, so it must stay simple, m
 ## 1. Decisions
 
 - **G1. The user decides** what the system models, every approximation, file formats and schemas, public interfaces, new
-  dependencies, error bars, and what is recommended. Agents do transcription, tests, plumbing and bug fixes.
+  dependencies, error bars, and what is recommended. Agents do transcription, tests, plumbing and bug fixes. Standing
+  delegation (user 2026-12-11 / 12-19, `framework/validation/decisions.md`): behaviour the game data shows is built faithfully
+  without asking, and a fix that both the datamine and the recordings back is built without asking; a reading the data is
+  silent on, or that a recording contradicts, still goes to the user.
   *Why: a number is only trustworthy if every modelling choice behind it was made in the open.*
 - **G2. Ask with a label:** `[Design · big]`, `[Design · small]`, `[Go-ahead]`, `[In-game]` or `[FYI]`. A design question
   shows **Today** (current code or behaviour), **Effect** (what goes wrong, with a worked number), **Options** (one line each
   on what it does to results) and a **Recommendation**. *Why: permission requests and design questions must not look alike,
   and the user decides fastest from cause and effect (format from NouSR's CONTRIBUTING.md).*
 - **G3. Decisions are records.** A decision the user makes or delegates is written where it applies (`[D]` items in
-  `framework/endgame/stage-sim-spec.md`, a dated `[D, user date]` note in the code header, CLAUDE.md "Decisions so far",
+  `framework/endgame/stage-sim-spec.md`, a dated `[D, user date]` note in the code header, `framework/validation/decisions.md` (append-only; CLAUDE.md lists those in force),
   NouSR DESIGN.md tables for engine rules) and is never edited away: a reversal is a new dated entry. *Why: a later reader
   must be able to see why a number is what it is.*
 - **G4. Stay in scope.** Change only what the task needs; no drive-by refactors or reformatting of neighbouring code;
@@ -237,7 +240,8 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
   `merge(<branch>):`, so `git log --grep "^kit(herta)"` finds an area across both repositories; a body with what
   changed and why, ledger / assumption / audit ids, tests added, "Mutations x/y", the suite count, and the NouSR commit for a parent commit; then the attribution trailer the
   session specifies. *Why: the log is the project's changelog (NouSR's own commits are the model).*
-- **Gi7. No rewriting shared history** (amend, rebase, force) and `git diff --check` is clean before a commit. *Why:
+- **Gi7. History is a record:** rewrite it (amend, rebase, force) only on the user's repos and with author / committer dates
+  kept (user 2026-12-05); pushed history only on the user's request. `git diff --check` is clean before a commit. *Why:
   history is a record; whitespace and conflict markers slip in on this machine (M5).*
 
 ## 10. Parallel work
@@ -261,8 +265,9 @@ Follow [`tools/nousr/CONTRIBUTING.md`](tools/nousr/CONTRIBUTING.md) "How to add 
   *Why: a recursive delete through a junction deletes the original.*
 
 - **W7. State lives on disk, not in the chat.** The lead's in-flight plan, running jobs (PIDs, agent ids, worktrees),
-  merge order, open questions and run scripts / outputs go to `.work/` (git-ignored, local: `STATUS.md` first, then
-  `brief-common.md`, `scripts/`, `runs-out/`), updated at every step; agents keep `STATUS-<job>.md` in their worktree and
+  merge order, open questions and run scripts / outputs go to `.work/` (git-ignored, local: `STATUS.md` first, its "Now"
+  under 100 lines, progress lines appended to `log/<yyyy-mm>.md`; then `brief-common.md`, `scripts/`, `runs-out/`), updated at
+  every step; agents keep `STATUS-<job>.md` in their worktree and
   send run outputs to `.work/runs-out/<job>/`. Never only the conversation or the OS temp scratchpad. Findings and
   decisions still go to the committed records (§14). *Why: the user's rule (2026-12-08): context is compacted and the temp
   scratchpad can be wiped by a reboot; whatever is only in the chat is lost.*
@@ -329,7 +334,8 @@ as verified.
 | Engine design, primitives, approximations | `tools/nousr/DESIGN.md` ("local fork" sections) |
 | Stage / optimizer decisions | `framework/endgame/stage-sim-spec.md` (`[D]` items) |
 | Datamine audits | `framework/endgame/datamine-audit-<yyyy-mm>.md` (ids A1, B2, ...) |
-| Advice given | run files in `framework/optimizer/runs/` (`starward-*`, `upgrade-*`, `recon-*`, `farm-*`), summarised in CLAUDE.md "Current state" with predictions in the ledger (runbook step 5; `recommendations-2026-12.md` is superseded) |
-| In-flight work: plan, running jobs, agent ids, merge order, run scripts and outputs (local, git-ignored) | `.work/STATUS.md` (W7) |
-| Project state, the user's decisions, account | `CLAUDE.md` |
+| Advice given | `playbook.md` (what to field and level, live unfinished modes only), from run files in `framework/optimizer/runs/` (`starward-*`, `upgrade-*`, `farm-plans-*`, `set-ceiling-*`), with predictions in the ledger |
+| In-flight work: plan, running jobs, agent ids, merge order, run scripts and outputs (local, git-ignored) | `.work/STATUS.md` ("Now", under 100 lines) and `.work/log/<yyyy-mm>.md` (the dated log) (W7) |
+| The user's dated decisions (append-only) | `framework/validation/decisions.md` |
+| Pins, live periods, trust summary, decisions in force, account, open items | `CLAUDE.md` (lean; the gate's `docs` step checks it) |
 | Superseded tools and outputs | `framework/archive/` (with a README row) |

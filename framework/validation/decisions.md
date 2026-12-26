@@ -144,6 +144,11 @@ names the entry it changes. CLAUDE.md lists the ones in force, one line each, po
   be useful up until they sunset that game mode"): Pure Fiction is neither frozen nor deleted: its stages, kits, anchors and
   Starward branch stay live and keep getting fixes until the mode ends in 5.0; freeze or delete is decided then. The basket keeps
   no past PF period (its long-term value ends at 5.0); a live, unfinished PF period is Starward's like any mode.
+  Confirmed by the user the same day: "past PF periods should not count in the long-term relic basket. I just meant that we
+  shouldn't stop working on and refining our PF simulator until the game devs themselves stop working on it."
+- 2026-12-06, recorded 2026-12-26 (cited since as "CLAUDE.md OP2", which never existed; `assumptions.md` OP2 is another claim):
+  the SPD-lowering rule. A move that lowers a member's character-screen SPD is listed apart and not recommended until settled
+  (Starward, and the value engine's `bestSpdLowering`); `--allow-spd-lowering` counts them. Source: `optimizer/value-rules.ts` header.
 - 2026-12-26 (how 2.2 was built): `optimizer/basket.json` lists the live runs and the recent ones; a recent period is priced with
   its run's roster and settings on what each character wears now (`<file>@now`), because its run's build is from an older export.
 - 2026-12-26 (how 2.9 was built): CLAUDE.md cut to pins, live periods, trust summary, one-line decisions, account and open items;

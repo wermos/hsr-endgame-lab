@@ -137,7 +137,7 @@ test('levelling gain counts each mode separately and is worth it if any mode pas
   assert.deepEqual(g.perMode[0], [0, 0, 0, 0, 0])
 })
 
-test('SPD-lowering placements are left out of the best unless allowed (CLAUDE.md OP2)', () => {
+test('SPD-lowering placements are left out of the best unless allowed (the SPD-lowering rule, decisions.md 2026-12-06)', () => {
   const all: ScoredPlacement[] = [
     { m: 0, deltas: [300, 300, 300, 300, 300], units: 3, spdLowering: true },
     { m: 0, deltas: [20, 20, 20, 20, 20], units: 0.2 },
