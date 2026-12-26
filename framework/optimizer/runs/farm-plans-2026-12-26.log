@@ -1,0 +1,115 @@
+Farm plans on the value engine — PF points uncapped; MoC counted av; inputs runs/starward-moc-1037-12.json, runs/starward-moc-1036-12.json@now, runs/starward-as-3023-4.json@now
+MOC 1037 moc-1037-12 (starward-moc-1037-12.json): n1 archer_rmc [policy=n1_video + nemesis=archer], n2 phainon_dhpt_sunday_bronya [dhpt.technique_bondmate=phainon + lead=phainon], n3 elation [pearl.technique_target=yaoguang] on the recommended build; node values at scale 1: 378.4 AV, 1602.6 AV, 448.2 AV
+MOC 1036 moc-1036-12 (starward-moc-1036-12.json): n1 archer_rmc [policy=n1_video], n2 elation [pearl.technique_target=sw], n3 herta_dhpt [the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] on current builds; node values at scale 1: 226.6 AV, 329.6 AV, 1399.0 AV
+AS 3023 as-3023-4 (starward-as-3023-4.json): n1 elation [Demon City's Collapse + pearl.technique_target=sparxie], n2 archer_hyacine [Unstoppable Momentum], n3 herta_dhpt [Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base] on current builds; node values at scale 1: 3807 pts, 3344 pts, 3116 pts
+  settings MOC 1037 n2 phainon_dhpt_sunday_bronya: dhpt.technique_bondmate=phainon + lead=phainon | dhpt.technique_bondmate=phainon + lead=bronya <- baseline | dhpt.technique_bondmate=bronya + lead=phainon (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings MOC 1037 n3 elation: pearl.technique_target=yaoguang <- baseline | pearl.technique_target=sw | pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS 3023 n1 elation: Demon City's Collapse + pearl.technique_target=sparxie <- baseline | Magic Time + pearl.technique_target=yaoguang | Magic Time + pearl.technique_target=sparxie (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS 3023 n2 archer_hyacine: Unstoppable Momentum <- baseline | Unstoppable Force | Innervation (top 3 under this run's scoring, --settings-top; the run's own first)
+  settings AS 3023 n3 herta_dhpt: Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=base | Land of Fertility + the_herta.aim=most-stacks + dhpt.technique_bondmate=the_herta + policy=sp_reserve | Land of Fertility + the_herta.aim=boss + dhpt.technique_bondmate=the_herta + policy=sp_reserve <- baseline (top 3 under this run's scoring, --settings-top; the run's own first)
+  noise rule: a gain counts when mean > 2 x SE over the paired HP scales (--noise-k; user 2026-12-06), and >= 1% of the roster; noisy nodes run 9 scales (--scales-noisy):
+    MOC 1037 n1 archer_rmc: jitter 20.1 AV; detectable gain 25.4 AV at 5 scales vs the 1% bar 24.3 -> NOISY: 9 scales, detectable 18.9 AV
+    MOC 1037 n2 phainon_dhpt_sunday_bronya: jitter 11.7 AV; detectable gain 14.8 AV at 5 scales vs the 1% bar 24.3
+    MOC 1037 n3 elation: jitter 21.7 AV; detectable gain 27.5 AV at 5 scales vs the 1% bar 24.3 -> NOISY: 9 scales, detectable 20.5 AV
+    MOC 1036 n1 archer_rmc: jitter 0.0 AV; detectable gain 0.0 AV at 5 scales vs the 1% bar 19.6
+    MOC 1036 n2 elation: jitter 10.8 AV; detectable gain 13.6 AV at 5 scales vs the 1% bar 19.6
+    MOC 1036 n3 herta_dhpt: jitter 45.9 AV; detectable gain 58.1 AV at 5 scales vs the 1% bar 19.6 -> NOISY: 9 scales, detectable 43.3 AV
+    AS 3023 n1 elation: jitter 0.0 pts; detectable gain 0.0 pts at 5 scales vs the 1% bar 102.7
+    AS 3023 n2 archer_hyacine: jitter 802.7 pts; detectable gain 1015.4 pts at 5 scales vs the 1% bar 102.7 -> NOISY: 9 scales, detectable 756.8 pts
+    AS 3023 n3 herta_dhpt: jitter 15.3 pts; detectable gain 19.4 pts at 5 scales vs the 1% bar 102.7
+  MoC counted as: AV to clear (objective.ts plainAvCost); SPD-lowering placements left out of the value (reported apart; --allow-spd-lowering to include)
+  baselines: 171 sims in 2 s on 8 workers; enemy HP scales 1 / 0.96 / 0.98 / 1.02 / 1.04 (+ 0.97 / 0.99 / 1.01 / 1.03 on noisy nodes)
+  proxy weights (placement screen; mean over the 5 standard HP scales): 2340 probe sims in 4 s
+  set bonuses measured (one piece relabelled to an unworn set; 5 HP scales, 9 on noisy nodes): 974 sims in 1 s
+    Archer MOC 1037: Genius of Brilliant Stars 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.06 bars
+    Rin Tohsaka MOC 1037: Eagle of Twilight Line 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle MOC 1037: Sacerdos' Relived Ordeal 2-piece worth 94.20 bars, Diviner of Distant Reach 2-piece worth 94.20 bars, Sprightly Vonwacq 2-piece worth 80.81 bars
+    Trailblazer MOC 1037: Hero of Triumphant Song 4-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00), Sprightly Vonwacq 2-piece worth 0.17 bars
+    Phainon MOC 1037: Wavestrider Captain 4-piece worth 0.59 bars, Arcadia of Woven Dreams 2-piece worth 0.87 bars
+    Dan Heng • Permansor Terrae MOC 1037: Self-Enshrouded Recluse 4-piece worth 0.12 bars, Lushaka, the Sunken Seas 2-piece worth 0.45 bars
+    Sunday MOC 1037: Sacerdos' Relived Ordeal 4-piece worth 0.50 bars, Lushaka, the Sunken Seas 2-piece worth 0.62 bars
+    Bronya MOC 1037: Sacerdos' Relived Ordeal 4-piece worth 0.19 bars
+    Sparxie MOC 1037: Ever-Glorious Magical Girl 4-piece worth 0.06 bars, Tengoku@Livestream 2-piece worth 0.05 bars
+    Yao Guang MOC 1037: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.08 bars
+    Pearl MOC 1037: Dreamlit Actor 4-piece worth 0.05 bars, Sprightly Vonwacq 2-piece worth -0.02 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Silver Wolf LV.999 MOC 1037: Ever-Glorious Magical Girl 4-piece worth 0.08 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+    Archer MOC 1036: Genius of Brilliant Stars 4-piece worth 27.00 bars, Tengoku@Livestream 2-piece worth 36.82 bars
+    Rin Tohsaka MOC 1036: Eagle of Twilight Line 4-piece worth 17.89 bars
+    Sparkle MOC 1036: Sacerdos' Relived Ordeal 2-piece worth 0.08 bars, Diviner of Distant Reach 2-piece worth 0.08 bars, Sprightly Vonwacq 2-piece worth 42.34 bars
+    Trailblazer MOC 1036: Hero of Triumphant Song 4-piece worth -0.00 bars, Sprightly Vonwacq 2-piece worth 65.02 bars
+    Sparxie MOC 1036: Ever-Glorious Magical Girl 4-piece worth 0.00 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang MOC 1036: Diviner of Distant Reach 4-piece worth 0.00 bars, Sprightly Vonwacq 2-piece worth 0.20 bars
+    Pearl MOC 1036: Dreamlit Actor 4-piece worth 0.02 bars, Sprightly Vonwacq 2-piece worth -0.00 bars
+    Silver Wolf LV.999 MOC 1036: Ever-Glorious Magical Girl 4-piece worth 0.06 bars, Punklorde Stage Zero 2-piece worth 0.02 bars
+    The Herta MOC 1036: Scholar Lost in Erudition 4-piece worth -0.31 bars, Izumo Gensei and Takama Divine Realm 2-piece worth -0.29 bars
+    Anaxa MOC 1036: Eagle of Twilight Line 4-piece worth -0.43 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.07 bars
+    Tribbie MOC 1036: Poet of Mourning Collapse 4-piece worth -0.18 bars (a gain from breaking that fails the noise rule: priced 0.00), Bone Collection's Serene Demesne 2-piece worth 0.09 bars
+    Dan Heng • Permansor Terrae MOC 1036: Self-Enshrouded Recluse 4-piece worth -0.13 bars (a gain from breaking that fails the noise rule: priced 0.00), Lushaka, the Sunken Seas 2-piece worth -0.16 bars
+    Sparxie AS 3023: Ever-Glorious Magical Girl 4-piece worth 0.02 bars, Tengoku@Livestream 2-piece worth 0.02 bars
+    Yao Guang AS 3023: Diviner of Distant Reach 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.04 bars
+    Pearl AS 3023: Dreamlit Actor 4-piece worth 0.07 bars, Sprightly Vonwacq 2-piece worth 0.02 bars
+    Silver Wolf LV.999 AS 3023: Ever-Glorious Magical Girl 4-piece worth 0.11 bars, Punklorde Stage Zero 2-piece worth 0.05 bars
+    Archer AS 3023: Genius of Brilliant Stars 4-piece worth 0.30 bars, Tengoku@Livestream 2-piece worth 0.77 bars
+    Rin Tohsaka AS 3023: Eagle of Twilight Line 4-piece worth -0.51 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Sparkle AS 3023: Sacerdos' Relived Ordeal 2-piece worth 0.03 bars, Diviner of Distant Reach 2-piece worth 0.03 bars, Sprightly Vonwacq 2-piece worth -0.46 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Hyacine AS 3023: Warrior Goddess of Sun and Thunder 4-piece worth -0.25 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    The Herta AS 3023: Scholar Lost in Erudition 4-piece worth 0.14 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.18 bars
+    Anaxa AS 3023: Eagle of Twilight Line 4-piece worth 0.17 bars, Izumo Gensei and Takama Divine Realm 2-piece worth 0.10 bars
+    Tribbie AS 3023: Poet of Mourning Collapse 4-piece worth 0.14 bars, Bone Collection's Serene Demesne 2-piece worth -0.06 bars (a gain from breaking that fails the noise rule: priced 0.00)
+    Dan Heng • Permansor Terrae AS 3023: Self-Enshrouded Recluse 4-piece worth 0.11 bars, Lushaka, the Sunken Seas 2-piece worth 0.17 bars
+  export: archive_output-2026-12-24T01-34-35.json
+  wearers: 36 (MOC 1037 12, MOC 1036 12, AS 3023 12); sets the sim can run: 23 relic, 16 planar; not modelled (no bonus priced): Passerby of Wandering Cloud, Knight of Purity Palace, Hunter of Glacial Forest, Champion of Streetwise Boxing, Firesmith of Lava-Forging, Band of Sizzling Thunder, Wastelander of Banditry Desert, Prisoner in Deep Confinement, Iron Cavalry Against the Scourge, Divine-Querying Master Smith, The Edacious Heretic, Space Sealing Station, Belobog of the Architects, Celestial Differentiator, Talia: Kingdom of Banditry, Firmament Frontline: Glamoth, Penacony, Land of the Dreams, Duran, Dynasty of Running Wolves, Forge of the Kalpagni Lantern, Revelry by the Sea, City of Converging Stars, Fallen Star Anchorage, Cosmic Life Sciences Institute, God's Moment of Joy, Subspace ASC Center
+
+Set tables: 3087 relabels over 36 wearers x ~14 sims (node settings x HP scales) = ~43561 sims (cached ones are not repeated)
+Monte Carlo: 32 domains x 200 trials x up to 1058 drops (12 weeks); finalists: 3 plans x 3 trials
+    set tables: 3538 of ~43561 sims, 1 min
+    set tables: 4812 of ~43561 sims, 2 min
+    set tables: 7171 of ~43561 sims, 3 min
+    set tables: 9230 of ~43561 sims, 4 min
+    set tables: 10589 of ~43561 sims, 5 min
+    set tables: 11527 of ~43561 sims, 6 min
+    set tables: 12482 of ~43561 sims, 7 min
+    set tables: 13794 of ~43561 sims, 8 min
+    set tables: 15129 of ~43561 sims, 9 min
+    set tables: 15889 of ~43561 sims, 10 min
+    set tables: 16638 of ~43561 sims, 11 min
+    set tables: 18632 of ~43561 sims, 12 min
+    set tables: 20644 of ~43561 sims, 13 min
+    set tables: 22050 of ~43561 sims, 14 min
+    set tables: 23796 of ~43561 sims, 15 min
+    set tables: 25435 of ~43561 sims, 16 min
+    set tables: 27255 of ~43561 sims, 17 min
+    set tables: 28591 of ~43561 sims, 18 min
+    set tables: 30242 of ~43561 sims, 19 min
+    set tables: 31941 of ~43561 sims, 20 min
+    set tables: 33782 of ~43561 sims, 21 min
+    set tables: 36234 of ~43561 sims, 22 min
+    set tables: 38034 of ~43561 sims, 23 min
+    set tables: 39909 of ~43561 sims, 24 min
+    set tables: 42362 of ~43561 sims, 25 min
+  43533 sims in 1534 s
+  table entries: 758 significant, 1803 within noise or current (0), 598 not allowed (SPD lowered 595, turn order 0, other 3)
+  most SPD refusals: Sparkle MOC 1037 n1 83, Sunday MOC 1037 n2 36, Bronya MOC 1037 n2 36, Yao Guang MOC 1037 n3 36, Pearl MOC 1037 n3 36, Sparkle MOC 1036 n1 83, Yao Guang MOC 1036 n2 36, Pearl MOC 1036 n2 36, Yao Guang AS 3023 n1 36, Pearl AS 3023 n1 36, Sparkle AS 3023 n2 83, Hyacine AS 3023 n2 36 (leaving a set whose bonus gives SPD lowers SPD)
+  SPD room: Archer on MOC 1037 n1 may gain < 36.62 flat SPD (turn order)
+  SPD room: Archer on MOC 1036 n1 may gain < 36.62 flat SPD (turn order)
+  SPD room: Archer on AS 3023 n2 may gain < 36.62 flat SPD (turn order)
+  drops drawn and valued in 17.1 s
+  calibration pass (uncalibrated model, 40 trials): 203.5 s
+  calibration probes: 327 end builds (39 in a second round for wearers with one confirmed probe), 4505 sims in 268 s; 80 farmed pieces of unmodelled sets given distinct unmodelled set ids (no bonus, as the model prices them)
+  Monte Carlo (calibrated, 200 trials) in 503.2 s
+  finalists: 54 end builds, 414 sims in 19 s
+  by attempts: 35 end builds of the top 5 plans' median trials, 138 s
+    Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 3 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 9 weeks: model +2.25, by attempts +0.40 counted (all wearers -6.49 +- 1.47)
+    Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 4 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 8 weeks: model +2.26, by attempts +0.42 counted (all wearers -6.55 +- 1.39)
+    Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 6 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 6 weeks: model +2.26, by attempts +0.34 counted (all wearers -7.59 +- 1.23)
+    Path of the Secret Actor (Dreamlit Actor / The Edacious Heretic) for 4 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 8 weeks: model +2.21, by attempts +0.40 counted (all wearers -9.15 +- 1.56)
+    Path of the Secret Actor (Dreamlit Actor / The Edacious Heretic) for 3 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 9 weeks: model +2.20, by attempts +4.68 counted (all wearers -3.14 +- 1.51)
+  better-piece sim check: 54 variants, 486 sims in 22 s
+
+# Farm plans 2026-12-26
+
+Made by `node dist/optimize.js --farm-plans basket --workers 8` (framework/optimizer/farmplans.ts; method in its header and farmplans-model.ts). Export: `archive_output-2026-12-24T01-34-35.json`. 200 trials per plan; 88 five-star drops a week at 240 TP a day. Values are bars (error-bar units) summed over the modes, after calibration against the sim.
+
+**Best plan over 12 weeks: farm Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 3 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 9 weeks: +2.32 +- 0.02 bars.** Next: Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 4 weeks, then Smelted Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 8 weeks +2.32 (too close to call: difference +0.00 +- 0.02). Mostly from Anaxa MOC 1036 n3 +0.89; Dan Heng • Permansor Terrae MOC 1036 n3 +0.86; Tribbie MOC 1036 n3 +0.52.
+
+Wrote runs/farm-plans-2026-12-26.md, runs/farm-plans-2026-12-26.json, runs/farm-plans-2026-12-26.log (44.9 min)

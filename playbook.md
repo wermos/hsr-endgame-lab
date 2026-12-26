@@ -97,29 +97,47 @@ as good as Broken Keel 14634 within the noise; 14634 needs no swap, so it stays.
 
 ## Relic levelling and farming
 
-From the 2026-12-25 runs on MoC only (PF and AS are banked, so they are left out): `framework/optimizer/runs/upgrade-2026-12-25.md`,
-`farm-plans-2026-12-25.md`, `set-ceiling-2026-12-25.md`. Each run's top candidates were also checked on 200 drawn attempts.
+From the 2026-12-26 runs over the long-term basket: live MoC 1037, plus MoC 1036 and AS 3023 standing in for future periods
+(`framework/optimizer/runs/upgrade-2026-12-26.md`, `farm-plans-2026-12-26.md`, `set-ceiling-2026-12-26.md`). Every verdict was
+checked on 200 drawn attempts.
 
-**Nothing to level or farm for MoC this period.**
+**Nothing to level or farm for MoC 1037.**
 
 ### Levelling
 
-- **15212** (Link Rope, +0 Broken Keel, main ATK%; SPD 2, CRIT DMG 5.1%, Effect RES 3.4%, Break Effect 5.8%; unequipped) tops
-  the list for Bronya. That is only because her rope slot is empty in the export, so it was scored against no rope at all.
-  Wear 14634 as above; this is no reason to level 15212.
-- **Three Sprightly Vonwacq ropes for Sparkle** (23443, 31869, 30130; all +0, main ATK%, unequipped): the EV price says level
-  (25-35% chance of being worth it), but by attempts each is clearly worse than her current rope. Don't level them.
+- **Nothing for the current teams.** The EV price likes several pieces for Bronya (Sacerdos' Relived Ordeal Head 16656, Diviner
+  of Distant Reach Hands 22007 and Body 22546, Sprightly Vonwacq Planar Sphere 23570), but by attempts none is clearly better
+  than what she wears.
+- **15212** (Link Rope, +0 Broken Keel, main ATK%; SPD 2, CRIT DMG 5.1%, Effect RES 3.4%, Break Effect 5.8%; unequipped): by
+  attempts its likely +15 result is clearly worse than Bronya's rope. Don't level it.
+- **Sprightly Vonwacq ropes** 23443, 31869 and 30130 (all +0, main ATK%, unequipped): not clearly better anywhere. Don't level
+  them.
+
+### On hold: Anaxa on The Herta's team
+
+The only gains the attempts confirm are all for Anaxa, on MoC 1036 Node 3 (The Herta, Anaxa, Tribbie, Dan Heng PT), a past
+period standing in for future ones:
+
+- a Diviner of Distant Reach Body instead of his +15 CRIT Rate Body 22875 (18803, 24878, 24563 or 21816; +0.2 to +0.4 bars at
+  the likely +15 result);
+- his own Sprightly Vonwacq planar pieces instead of Izumo Gensei and Takama Divine Realm (+0.43 bars).
+
+Both go against expectations: losing a CRIT Rate main stat, the Eagle of Twilight Line 4-piece and Izumo's CRIT Rate should cost
+damage. Don't level or swap for these until it's clear why the sim prefers them.
 
 ### Farming
 
-- **Best plan:** Path of Hidden Salvation (World-Remaking Deliverer / Self-Enshrouded Recluse), +0.18 bars, all from the
-  Trailblazer on Node 1. By attempts it is not clearly better. Skip it.
-- **Set checks:** Archer in As Navigator Isee Sees It (Path of Insight: As Navigator Isee Sees It / Divine-Querying Master Smith)
-  and the Trailblazer in World-Remaking Deliverer price at +0.41 / +0.48 bars, but neither is clearly better by attempts. Both
-  are on Node 1, which is banked.
+- **Best plan by the model:** Path of Gelid Wind (Hunter of Glacial Forest / Eagle of Twilight Line) for 3 weeks, then Smelted
+  Heart (Talia: Kingdom of Banditry / Sprightly Vonwacq) for 9 weeks, +2.32 bars.
+- **By attempts only Anaxa's part holds** (+0.40 bars, the Sprightly Vonwacq pieces above). The farmed build for Dan Heng PT,
+  priced at +0.88 by the model, makes the same Node 3 fail in the sim. So farming adds about what Anaxa's own pieces already
+  give. Skip it.
+- **Set checks:** everyone but Anaxa (above) keeps their sets. The EV's farm picks (Archer in As Navigator Isee Sees It, the
+  Trailblazer and The Herta in World-Remaking Deliverer, Dan Heng PT and Tribbie in Eagle of Twilight Line, Sprightly Vonwacq
+  for Dan Heng PT and Bronya) are not clearly better by attempts.
 
 ### What the checks can't see yet
 
 - Node 2's EV runs jitter by about 100 AV, so small relic gains there don't show.
-- Bronya was left out of the farming and set checks because of her empty rope slot. After you equip 14634, a new export lets
-  them include her.
+- The farm model prices a wearer's cavern and planar pieces one kind at a time. Dan Heng PT's farmed relics and planars each
+  helped alone and failed together, so a split plan can look better on paper than it is.
